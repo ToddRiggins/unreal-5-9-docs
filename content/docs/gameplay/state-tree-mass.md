@@ -41,6 +41,34 @@ StateTree is a general-purpose hierarchical state machine: it combines the **sel
 
 Transition triggers are `OnStateSucceeded`, `OnStateFailed`, `OnStateCompleted`, `OnTick`, `OnEvent` (tagged event), and `OnDelegate`; targets are `Succeeded`, `Failed`, `GotoState`, `Parent`, `NextState`, `NextSelectableState`, and the next-parent variants. When several trigger at once, higher `EStateTreeTransitionPriority` wins.
 
+```blueprint
+{
+  "id": "guard",
+  "graph": "StateTree",
+  "gapX": 120,
+  "rowGap": 60,
+  "title": "Example StateTree for a guard: Root selects its children in order (Combat if it has a target, Investigate if it heard a noise, otherwise Patrol); transitions move between them on events and completion",
+  "caption": "An example StateTree (the state names, conditions, and event tags are illustrative). Root tries its children top to bottom and enters the first whose Enter Conditions pass. Each state runs its tasks, and its transitions fire on a trigger (OnEvent, OnStateSucceeded, OnStateCompleted) toward a target state. A global evaluator would supply perception values to the conditions.",
+  "nodes": [
+    {"id":"root","type":"sm-entry","title":"Root","col":0,"row":1},
+    {"id":"combat","type":"state","title":"Combat","subtitle":"Enter: Has Target · Task: Attack","col":1,"row":0},
+    {"id":"inv","type":"state","title":"Investigate","subtitle":"Enter: Heard Noise · Task: Move To","col":1,"row":1},
+    {"id":"patrol","type":"state","title":"Patrol","subtitle":"No condition · Task: Move To point","col":1,"row":2},
+    {"id":"lost","type":"state","title":"Return To Patrol","subtitle":"Task: Wait 2 s","col":2,"row":1}
+  ],
+  "links": [
+    "root => combat : 1st",
+    "root => inv : 2nd",
+    "root => patrol : 3rd",
+    "inv => combat : OnEvent AI.TargetSeen",
+    "patrol => inv : OnEvent AI.Noise",
+    "combat => lost : OnStateCompleted",
+    "inv => lost : OnStateSucceeded",
+    "lost => patrol : OnStateSucceeded"
+  ]
+}
+```
+
 ### 5.9 changes
 
 From the official 5.9 release notes:

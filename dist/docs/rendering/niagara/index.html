@@ -330,7 +330,7 @@
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 1,711 words</span>
+  <path d="M16 17H8" /></svg> 1,820 words</span>
       <span class="meta-pill">Intermediate</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
@@ -428,6 +428,7 @@
 </tr>
 </tbody></table></div>
 <p>Modules accumulate into a temporary namespace and stack in order; any module writing the same particle attribute affects modules below it. <strong>Dynamic Inputs</strong> drive one module input with a small graph without creating a module; <strong>micro expressions</strong> turn inline values into HLSL snippets. <strong>Particle State</strong> modules (such as lifetime) live in particle groups.</p>
+<figure class="figure bp-figure" data-graph="Niagara Emitter"><img class="bp-diagram" src="../../../assets/blueprints/rendering-niagara-stack.svg" alt="Niagara emitter stack in execution order: Emitter Update (Emitter State, Spawn Rate), Particle Spawn (Initialize Particle, Shape Location, Add Velocity), Particle Update (Particle State, Gravity Force, Drag, Scale Color, Solve Forces and Velocity), and Render (Sprite Renderer)" width="954" height="292" loading="lazy" decoding="async"><figcaption>Stack groups run left to right, and modules run top to bottom within each group. Emitter Update spawns particles. Particle Spawn runs once per new particle; Particle Update runs every frame for each living particle. Force modules such as Gravity Force and Drag only accumulate forces; Solve Forces and Velocity, kept below them, applies those forces to velocity and position. Renderers then draw the result.</figcaption></figure>
 <h2 id="renderers"><a class="heading-anchor" href="#renderers" aria-label="Link to Renderers">#</a>Renderers</h2>
 <ul>
 <li><strong>Sprite Renderer</strong> — camera-facing sprites with a material; the default for smoke, fire, sparks, and glow.</li>
@@ -479,6 +480,7 @@ UNiagaraComponent* FX = UNiagaraFunctionLibrary::<span class="hljs-built_in">Spa
 
 </div></div>
 <p>The C++ example uses <code>UNiagaraFunctionLibrary::SpawnSystemAtLocation(const UObject* WorldContextObject, UNiagaraSystem* SystemTemplate, FVector Location, ...)</code>. <code>UNiagaraComponent::SetNiagaraVariableFloat(const FString&amp;, float)</code> and <code>SetVariableFloat(FName, float)</code> are both available in 5.9. Add <code>"Niagara"</code> to <code>PublicDependencyModuleNames</code> in your Build.cs, and include the Niagara plugin if your project has it disabled.</p>
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/rendering-niagara-spawn.svg" alt="Explode custom event calls Spawn System at Location with NS_Explosion at the actor's location, then Set Niagara Variable (Float) sets User.Intensity to 5.0 on the returned Niagara component" width="1116" height="340" loading="lazy" decoding="async"><figcaption>Spawn System at Location returns the Niagara Component, so you can set user parameters on it right away. Use the full name, User.Intensity, and the parameter must exist under User Parameters in the system. For frequently spawned effects, set Pooling Method to Auto Release.</figcaption></figure>
 <h2 id="cpu-vs-gpu-simulation"><a class="heading-anchor" href="#cpu-vs-gpu-simulation" aria-label="Link to CPU vs GPU simulation">#</a>CPU vs GPU simulation</h2>
 <p><strong>Sim Target</strong> controls where Particle Spawn, Particle Update, and Simulation Stages execute. System and Emitter scripts always run on the CPU so they can interact with the game thread.</p>
 <div class="table-wrap"><table>

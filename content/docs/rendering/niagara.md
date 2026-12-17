@@ -61,6 +61,27 @@ Common modules by purpose:
 
 Modules accumulate into a temporary namespace and stack in order; any module writing the same particle attribute affects modules below it. **Dynamic Inputs** drive one module input with a small graph without creating a module; **micro expressions** turn inline values into HLSL snippets. **Particle State** modules (such as lifetime) live in particle groups.
 
+```blueprint
+{
+  "id": "stack",
+  "graph": "Niagara Emitter",
+  "gapX": 46,
+  "title": "Niagara emitter stack in execution order: Emitter Update (Emitter State, Spawn Rate), Particle Spawn (Initialize Particle, Shape Location, Add Velocity), Particle Update (Particle State, Gravity Force, Drag, Scale Color, Solve Forces and Velocity), and Render (Sprite Renderer)",
+  "caption": "Stack groups run left to right, and modules run top to bottom within each group. Emitter Update spawns particles. Particle Spawn runs once per new particle; Particle Update runs every frame for each living particle. Force modules such as Gravity Force and Drag only accumulate forces; Solve Forces and Velocity, kept below them, applies those forces to velocity and position. Renderers then draw the result.",
+  "nodes": [
+    {"id":"eu","type":"stack","color":["#b8452e","#7d2e1f"],"title":"Emitter Update","subtitle":"every frame, per emitter","col":0,"inputs":["label:Emitter State","label:Spawn Rate"],"outputs":["order:"]},
+    {"id":"ps","type":"stack","color":["#2f8a4e","#1e5a33"],"title":"Particle Spawn","subtitle":"once, per new particle","col":1,"inputs":["order:","label:Initialize Particle","label:Shape Location","label:Add Velocity"],"outputs":["order:"]},
+    {"id":"pu","type":"stack","color":["#2f8a4e","#1e5a33"],"title":"Particle Update","subtitle":"every frame, per particle","col":2,"inputs":["order:","label:Particle State","label:Gravity Force","label:Drag","label:Scale Color","label:Solve Forces and Velocity"],"outputs":["order:"]},
+    {"id":"re","type":"stack","color":["#8c2f3d","#5c1f28"],"title":"Render","subtitle":"renderers, not modules","col":3,"inputs":["order:","label:Sprite Renderer"]}
+  ],
+  "links": [
+    "eu.out -> ps.in",
+    "ps.out -> pu.in",
+    "pu.out -> re.in"
+  ]
+}
+```
+
 ## Renderers
 
 - **Sprite Renderer** — camera-facing sprites with a material; the default for smoke, fire, sparks, and glow.
@@ -116,6 +137,29 @@ if (FX)
 :::
 
 The C++ example uses `UNiagaraFunctionLibrary::SpawnSystemAtLocation(const UObject* WorldContextObject, UNiagaraSystem* SystemTemplate, FVector Location, ...)`. `UNiagaraComponent::SetNiagaraVariableFloat(const FString&, float)` and `SetVariableFloat(FName, float)` are both available in 5.9. Add `"Niagara"` to `PublicDependencyModuleNames` in your Build.cs, and include the Niagara plugin if your project has it disabled.
+
+```blueprint
+{
+  "id": "spawn",
+  "graph": "Event Graph",
+  "gapX": 50,
+  "rowGap": 60,
+  "title": "Explode custom event calls Spawn System at Location with NS_Explosion at the actor's location, then Set Niagara Variable (Float) sets User.Intensity to 5.0 on the returned Niagara component",
+  "caption": "Spawn System at Location returns the Niagara Component, so you can set user parameters on it right away. Use the full name, User.Intensity, and the parameter must exist under User Parameters in the system. For frequently spawned effects, set Pooling Method to Auto Release.",
+  "nodes": [
+    {"id":"ev","type":"event","title":"Explode","subtitle":"Custom Event","col":0,"row":0,"outputs":["exec"]},
+    {"id":"loc","type":"pure","title":"Get Actor Location","subtitle":"Target is Actor","col":0,"row":0,"dy":30,"inputs":["object:Target=self"],"outputs":["vector:Return Value"]},
+    {"id":"sp","type":"function","title":"Spawn System at Location","subtitle":"Target is Niagara Function Library","col":1,"row":0,"inputs":["exec","object:System Template=NS_Explosion","vector:Location","rotator:Rotation","vector:Scale=X 1.0 Y 1.0 Z 1.0","bool:Auto Destroy=true","bool:Auto Activate=true","enum:Pooling Method=None"],"outputs":["exec","object:Return Value"]},
+    {"id":"sv","type":"function","title":"Set Niagara Variable (Float)","subtitle":"Target is Niagara Component","col":2,"row":0,"inputs":["exec","object:Target","string:In Variable Name=User.Intensity","float:In Value=5.0"],"outputs":["exec"]}
+  ],
+  "links": [
+    "ev -> sp",
+    "loc.returnvalue -> sp.location",
+    "sp -> sv",
+    "sp.returnvalue -> sv.target"
+  ]
+}
+```
 
 ## CPU vs GPU simulation
 

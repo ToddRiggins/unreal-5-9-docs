@@ -86,13 +86,50 @@ The standard workflow is one master **Material** with parameters (Scalar Paramet
 - **Material Functions** keep graphs maintainable: select nodes, right-click **Create Material Function**, or call an existing function with the `F` shortcut or the **Material Function Call** node.
 - **Material Parameter Collections** expose global scalar/vector parameters (for example wind strength or wetness) to any material and to Blueprint/Python through `UKismetMaterialLibrary`.
 
+```blueprint
+{
+  "id": "pbr",
+  "graph": "Material Graph",
+  "gapX": 56,
+  "rowGap": 26,
+  "title": "Master material graph: TexCoord feeds three Texture Sample Parameters (BaseColorMap, ORMMap, NormalMap). BaseColorMap RGB times the Tint vector parameter drives Base Color; ORM channels drive Ambient Occlusion (R), Roughness (G) and Metallic (B); NormalMap drives Normal; BaseColorMap times EmissiveStrength drives Emissive Color",
+  "caption": "A typical master material for the PBR workflow. Texture Sample Parameters (Param2D) and the Tint and EmissiveStrength parameters become the overrides every Material Instance can change without recompiling. The ORM texture packs Occlusion, Roughness, and Metallic into R, G, and B; set its sampler to Linear Color (sRGB off). The output node shows only some of its inputs here; the exact set depends on the blend mode and shading model.",
+  "nodes": [
+    {"id":"tc","type":"mat","title":"TexCoord[0]","col":0,"row":1,"outputs":["mat:"]},
+    {"id":"bc","type":"mattex","title":"BaseColorMap","subtitle":"Param2D","col":1,"row":0,"inputs":["mat:UVs"],"outputs":["mat:RGB","red:R","green:G","blue:B","alpha:A"]},
+    {"id":"tint","type":"matparam","title":"Tint","subtitle":"Param (1,1,1,1)","col":1,"row":0,"dy":10,"outputs":["mat:","red:R","green:G","blue:B","alpha:A"]},
+    {"id":"orm","type":"mattex","title":"ORMMap","subtitle":"Param2D","col":1,"row":1,"inputs":["mat:UVs"],"outputs":["mat:RGB","red:R","green:G","blue:B","alpha:A"]},
+    {"id":"nrm","type":"mattex","title":"NormalMap","subtitle":"Param2D","col":1,"row":2,"inputs":["mat:UVs"],"outputs":["mat:RGB","red:R","green:G","blue:B","alpha:A"]},
+    {"id":"em","type":"matparam","title":"EmissiveStrength","subtitle":"Param (0)","col":1,"row":3,"outputs":["mat:"]},
+    {"id":"mul","type":"mat","title":"Multiply","col":2,"row":0,"inputs":["mat:A","mat:B"],"outputs":["mat:"]},
+    {"id":"mul2","type":"mat","title":"Multiply","col":2,"row":3,"inputs":["mat:A","mat:B"],"outputs":["mat:"]},
+    {"id":"out","type":"matresult","title":"M_MasterPBR","col":3,"row":0,"inputs":["mat:Base Color","mat:Metallic","mat:Specular","mat:Roughness","mat:Emissive Color","mat:Normal","mat:World Position Offset","mat:Ambient Occlusion"]}
+  ],
+  "links": [
+    "tc.out -> bc.uvs",
+    "tc.out -> orm.uvs",
+    "tc.out -> nrm.uvs",
+    "bc.rgb -> mul.a",
+    "tint.out -> mul.b",
+    "mul.out -> out.basecolor",
+    "orm.b -> out.metallic",
+    "orm.g -> out.roughness",
+    "orm.r -> out.ambientocclusion",
+    "nrm.rgb -> out.normal",
+    "bc.rgb -> mul2.a",
+    "em.out -> mul2.b",
+    "mul2.out -> out.emissivecolor"
+  ]
+}
+```
+
 ### Blueprint: runtime material instance
 
 :::tabs
 :::tab Blueprint
 1. On the mesh component, use **Create Dynamic Material Instance** (or `UKismetMaterialLibrary` -> **Create Dynamic Material Instance**) with the parent material and optional name.
 2. Call **Set Scalar Parameter Value** and **Set Vector Parameter Value** on the returned dynamic instance, using the exact parameter names from the Material.
-3. Assign the instance with **Set Material** on the mesh component, or use the dynamic instance directly on the component.
+3. The mesh component version already applies the new instance to that material slot, so no extra step is needed. Only the `UKismetMaterialLibrary` version needs **Set Material** on the mesh component afterward.
 :::
 :::tab C++
 ```cpp
@@ -111,6 +148,36 @@ if (MID)
 ```
 :::
 :::
+
+```blueprint
+{
+  "id": "mid",
+  "graph": "Event Graph",
+  "gapX": 50,
+  "rowGap": 60,
+  "title": "Event BeginPlay calls Create Dynamic Material Instance on the Rock Mesh component with M_MasterPBR, then calls Set Scalar Parameter Value for EmissiveStrength and Set Vector Parameter Value for Tint on the returned instance",
+  "caption": "Runtime overrides. Create Dynamic Material Instance on a mesh component makes the instance and applies it to that element in one step. Only the Kismet Material Library version needs a separate Set Material. The parameter names must match the master material's parameters exactly. A misspelled name is silently ignored. Promote the Return Value to a variable if you will change the parameters again later.",
+  "nodes": [
+    {"id":"bp","type":"event","title":"Event BeginPlay","col":0,"row":0,"outputs":["exec"]},
+    {"id":"mesh","type":"variable","title":"Rock Mesh","col":0,"row":0,"dy":30,"outputs":["object"]},
+    {"id":"cdmi","type":"function","title":"Create Dynamic Material Instance","subtitle":"Target is Primitive Component","col":1,"row":0,"inputs":["exec","object:Target","int:Element Index=0","object:Source Material=M_MasterPBR","name:Optional Name=None"],"outputs":["exec","object:Return Value"]},
+    {"id":"ssp","type":"function","title":"Set Scalar Parameter Value","subtitle":"Target is Material Instance Dynamic","col":2,"row":0,"inputs":["exec","object:Target","name:Parameter Name=EmissiveStrength","float:Value=5.0"],"outputs":["exec"]},
+    {"id":"svp","type":"function","title":"Set Vector Parameter Value","subtitle":"Target is Material Instance Dynamic","col":3,"row":0,"inputs":["exec","object:Target","name:Parameter Name=Tint","color:Value=R 1.0 G 0.4 B 0.1"],"outputs":["exec"]},
+    {"id":"rr","type":"reroute","col":2,"row":0,"dy":24},
+    {"id":"rr2","type":"reroute","col":2,"row":0,"align":"right","dy":-40}
+  ],
+  "links": [
+    "bp -> cdmi",
+    "mesh.out -> cdmi.target",
+    "cdmi -> ssp",
+    "cdmi.returnvalue -> ssp.target",
+    "ssp -> svp",
+    "cdmi.returnvalue -> rr",
+    "rr -> rr2",
+    "rr2 -> svp.target"
+  ]
+}
+```
 
 `UMaterialInstanceDynamic::Create` is declared as `Create(UMaterialInterface* ParentMaterial, UObject* InOuter, FName Name = NAME_None)`. `SetScalarParameterValue` and `SetVectorParameterValue` are Blueprint-callable and take an `FName` matching the parameter's name. Keep a `UPROPERTY` reference to the MID (or assign it to the mesh) so garbage collection does not reclaim it. Build.cs only needs `Core`, `CoreUObject`, and `Engine`.
 
@@ -138,6 +205,30 @@ Enable it under **Project Settings > Engine > Rendering > Substrate**:
 - **Closure-Per-Pixel Override** — platform closure count or forced project count. **Opaque material rough refraction (Experimental)** needs Adaptive GBuffer and at least two closures.
 
 Substrate materials feed the **Front Material** input on the Material Output node with Substrate BSDF nodes such as **Substrate Slab BSDF** and layering operators. Materials using only legacy root-node inputs still work: `TEMPLATE_USES_SUBSTRATE` is 0 for legacy inputs and 1 when Front Material is connected. Substrate requires DBuffer Decals; on mobile deferred the GBuffer is not used and only DBuffer decals are supported.
+
+```blueprint
+{
+  "id": "substrate",
+  "graph": "Material Graph",
+  "gapX": 60,
+  "rowGap": 26,
+  "title": "Substrate material graph: texture and parameter nodes feed a Substrate Slab BSDF (Diffuse Albedo, Roughness, Normal), whose output connects to the Front Material input of the material output node",
+  "caption": "With Substrate enabled (Beta in 5.9, requires an editor restart), surface inputs move onto BSDF nodes such as Substrate Slab BSDF. The slab connects to Front Material instead of Base Color, Roughness, and so on, and connecting it makes the material use Substrate. The slab shows only some of its inputs here; check Epic's Substrate Materials Overview for the full node catalog.",
+  "nodes": [
+    {"id":"bc","type":"mattex","title":"AlbedoMap","subtitle":"Param2D","col":0,"row":0,"inputs":["mat:UVs"],"outputs":["mat:RGB","red:R","green:G","blue:B","alpha:A"]},
+    {"id":"r","type":"matparam","title":"Roughness","subtitle":"Param (0.6)","col":0,"row":1,"outputs":["mat:"]},
+    {"id":"nrm","type":"mattex","title":"NormalMap","subtitle":"Param2D","col":0,"row":2,"inputs":["mat:UVs"],"outputs":["mat:RGB","red:R","green:G","blue:B","alpha:A"]},
+    {"id":"slab","type":"mat","title":"Substrate Slab BSDF","col":1,"row":0,"dy":40,"inputs":["mat:Diffuse Albedo","mat:F0","mat:F90","mat:Roughness","mat:Anisotropy","mat:Normal","mat:Tangent","mat:Emissive Color"],"outputs":["mat:"]},
+    {"id":"out","type":"matresult","title":"M_SubstrateRock","col":2,"row":0,"dy":60,"inputs":["mat:Front Material"]}
+  ],
+  "links": [
+    "bc.rgb -> slab.diffusealbedo",
+    "r.out -> slab.roughness",
+    "nrm.rgb -> slab.normal",
+    "slab.out -> out.frontmaterial"
+  ]
+}
+```
 
 :::missing Can't find information
 The full Substrate node catalog and current 5.9 migration caveats were not retrievable in this workspace; the settings and pipeline behavior above are verified from the 5.9 engine headers and Substrate/Decal documentation. Check Epic's Substrate Materials Overview before converting existing master materials.

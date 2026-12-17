@@ -323,12 +323,12 @@
     <p class="lead">Unreal Engine 5.9 guide to StateTree, Mass Entity crowds, Mass Gameplay, and the new experimental Mass Characters plugin, with 5.9 completion and forced transition changes.</p>
     <div class="doc-meta">
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
-  <path d="M12 6v6l4 2" /></svg> 9 min read</span>
+  <path d="M12 6v6l4 2" /></svg> 10 min read</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 2,038 words</span>
+  <path d="M16 17H8" /></svg> 2,094 words</span>
       <span class="meta-pill">Advanced</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
@@ -389,6 +389,7 @@
 </tr>
 </tbody></table></div>
 <p>Transition triggers are <code>OnStateSucceeded</code>, <code>OnStateFailed</code>, <code>OnStateCompleted</code>, <code>OnTick</code>, <code>OnEvent</code> (tagged event), and <code>OnDelegate</code>; targets are <code>Succeeded</code>, <code>Failed</code>, <code>GotoState</code>, <code>Parent</code>, <code>NextState</code>, <code>NextSelectableState</code>, and the next-parent variants. When several trigger at once, higher <code>EStateTreeTransitionPriority</code> wins.</p>
+<figure class="figure bp-figure" data-graph="StateTree"><img class="bp-diagram" src="../../../assets/blueprints/gameplay-state-tree-mass-guard.svg" alt="Example StateTree for a guard: Root selects its children in order (Combat if it has a target, Investigate if it heard a noise, otherwise Patrol); transitions move between them on events and completion" width="792" height="384" loading="lazy" decoding="async"><figcaption>An example StateTree (the state names, conditions, and event tags are illustrative). Root tries its children top to bottom and enters the first whose Enter Conditions pass. Each state runs its tasks, and its transitions fire on a trigger (OnEvent, OnStateSucceeded, OnStateCompleted) toward a target state. A global evaluator would supply perception values to the conditions.</figcaption></figure>
 <h3 id="5-9-changes"><a class="heading-anchor" href="#5-9-changes" aria-label="Link to 5.9 changes">#</a>5.9 changes</h3>
 <p>From the official 5.9 release notes:</p>
 <ul>

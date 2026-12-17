@@ -83,11 +83,59 @@ void AMyScatterActor::CleanupNow()
 
 ## Common graph patterns
 
-- **Scatter on a Landscape**: **Get Landscape Data** or **PCG Volume** bounds → **Surface Sampler** (start around 0.1–1 points/m² depending on mesh size) → **Transform Points** (random rotation/scale, surface alignment) → **Static Mesh Spawner** → **Output**. Mesh Entries are picked by weight (three weight-1 entries = 25% each), **By Attribute**, or **Weighted By Category**; the chosen mesh and bounds are written to the points. Spawned static meshes render as instances.
+- **Scatter on a Landscape**: **Get Landscape Data** or **PCG Volume** bounds → **Surface Sampler** (start around 0.1–1 points/m² depending on mesh size) → **Transform Points** (random rotation/scale, surface alignment) → **Static Mesh Spawner** → **Output**. Mesh Entries are picked by weight (three weight-1 entries = about 33% each), **By Attribute**, or **Weighted By Category**; the chosen mesh and bounds are written to the points. Spawned static meshes render as instances.
 - **Filter by slope**: points sampled on a Landscape carry normals. **Normal To Density** compares each normal against a target **Normal** (default Up Vector), with Offset, Strength, and a **Density Mode** (Set, Minimum, Maximum, Add, Subtract, Multiply, Divide). Follow it with a **Density Filter** or **Attribute Filter** on `$Density` — for example keep trees on flat ground and rocks on steep faces.
 - **Density noise**: **Spatial Noise** (Perlin2D, Caustic2D, Voronoi2D, FractionalBrownian2D, EdgeMask2D) writes spatially consistent noise to an attribute; combine it with density via **Match and Set Attributes**, **Density Remap**, or a filter for clearings and clumps. **Point Neighborhood** smooths density over a radius, and **Self Pruning** removes overlapping points before spawning large assets.
 - **Spawn Actors**: use **Spawn Actor** when objects need components or gameplay logic. Merge modes are **Collapse Actors**, **Merge PCG only**, and **No Merging** (one Actor per point with attribute overrides). Attach mode matters in World Partition: **Attached** streams with the PCG owner, **In Folder** only organizes the Outliner, and **Not attached** is independent.
 - **Spline road or fence**: draw with **Draw Spline**, or read a spline with **Get Spline Data** + **Spline Sampler** (Distance with 100 cm increment, or Subdivision) → **Transform Points** → **Static Mesh Spawner** or **Spawn Spline Mesh**. For grammar-based fences and walls, use Shape Grammar nodes (**Spline to Segment**, **Subdivide Spline**, **Duplicate Cross-Sections**) with weighted rules such as `{[A,P]:2,[BL,P]:1}*`.
+
+```blueprint
+{
+  "id": "scatter",
+  "graph": "PCG Graph",
+  "gapX": 32,
+  "title": "PCG graph: Get Landscape Data feeds Surface Sampler, then Normal To Density, Density Filter, Transform Points, and Static Mesh Spawner",
+  "caption": "The Scatter on a Landscape and Filter by slope patterns in one graph. Surface Sampler makes points on the Landscape. Normal To Density turns slope into density (flat ground near 1), and Density Filter keeps the points between its bounds. Transform Points randomizes rotation and scale, and Static Mesh Spawner picks a weighted mesh entry per point and spawns instances. Node subtitles show the key Details settings. The Output node from the pattern above is left off to save width; add it when a parent graph or Get Generated Graph Output needs the points.",
+  "nodes": [
+    {"id":"gld","type":"pcg","color":["#2c5f8a","#1c3d59"],"title":"Get Landscape Data","col":0,"outputs":["surface:Out"]},
+    {"id":"ss","type":"pcg","color":["#2e7d6b","#1d5246"],"title":"Surface Sampler","subtitle":"0.1 pts/m² · 50 cm","col":1,"inputs":["surface:Surface","pcgdata:Bounding Shape"],"outputs":["points:Out"]},
+    {"id":"ntd","type":"pcg","color":["#7a3f8f","#4d2859"],"title":"Normal To Density","subtitle":"Normal (0,0,1) · Set","col":2,"inputs":["points:In"],"outputs":["points:Out"]},
+    {"id":"df","type":"pcg","color":["#7a3f8f","#4d2859"],"title":"Density Filter","subtitle":"Lower 0.6 · Upper 1.0","col":3,"inputs":["points:In"],"outputs":["points:Out"]},
+    {"id":"tp","type":"pcg","color":["#2c5f8a","#1c3d59"],"title":"Transform Points","subtitle":"Random yaw · scale","col":4,"inputs":["points:In"],"outputs":["points:Out"]},
+    {"id":"sms","type":"pcg","color":["#8a5a1e","#593a13"],"title":"Static Mesh Spawner","subtitle":"Weighted meshes","col":5,"inputs":["points:In"],"outputs":["points:Out"]}
+  ],
+  "links": [
+    "gld.out -> ss.surface",
+    "ss.out -> ntd.in",
+    "ntd.out -> df.in",
+    "df.out -> tp.in",
+    "tp.out -> sms.in"
+  ]
+}
+```
+
+```blueprint
+{
+  "id": "spline",
+  "graph": "PCG Graph",
+  "gapX": 44,
+  "title": "PCG graph for a fence: Get Spline Data feeds Spline Sampler (Distance mode, 100 cm), then Transform Points, then Static Mesh Spawner, then Output",
+  "caption": "The Spline road or fence pattern. Get Spline Data reads the spline from the actor, and Spline Sampler in Distance mode drops a point every 100 cm along it. Transform Points adds small offsets, and Static Mesh Spawner places a fence segment on each point. For grammar-based fences and walls, use the Shape Grammar nodes instead.",
+  "nodes": [
+    {"id":"gsd","type":"pcg","color":["#2c5f8a","#1c3d59"],"title":"Get Spline Data","subtitle":"Actor Filter: Self","col":0,"outputs":["spline:Out"]},
+    {"id":"sps","type":"pcg","color":["#2e7d6b","#1d5246"],"title":"Spline Sampler","subtitle":"Distance · 100 cm · On Spline","col":1,"inputs":["spline:Spline","pcgdata:Bounding Shape"],"outputs":["points:Out"]},
+    {"id":"tp","type":"pcg","color":["#2c5f8a","#1c3d59"],"title":"Transform Points","subtitle":"Small yaw jitter","col":2,"inputs":["points:In"],"outputs":["points:Out"]},
+    {"id":"sms","type":"pcg","color":["#8a5a1e","#593a13"],"title":"Static Mesh Spawner","subtitle":"SM_FenceSegment","col":3,"inputs":["points:In"],"outputs":["points:Out"]},
+    {"id":"out","type":"pcg","title":"Output","col":4,"inputs":["pcgdata:Out"]}
+  ],
+  "links": [
+    "gsd.out -> sps.spline",
+    "sps.out -> tp.in",
+    "tp.out -> sms.in",
+    "sms.out -> out.out"
+  ]
+}
+```
 
 ## PCG Editor Mode
 

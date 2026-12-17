@@ -26,6 +26,9 @@ const PIN_COLORS = {
   vector: '#f5c518', rotator: '#96a8ff', transform: '#f57c00', object: '#00a8f0', actor: '#00a8f0', class: '#00a8f0',
   component: '#00a8f0', interface: '#e6fca8', softobject: '#93f0ff', softclass: '#93f0ff', struct: '#1a73e8', color: '#1a73e8',
   enum: '#0d9488', byte: '#0d9488', delegate: '#ff3838', pose: '#e2e8f0', wildcard: '#9aa0a6',
+  // other visual editors: MetaSounds, Material Editor, PCG, Niagara stack
+  trigger: '#e9ecf1', audio: '#f06aa6', time: '#e6b450', mat: '#c8ccd4', red: '#ff5a5a', green: '#5adc6e', blue: '#5a9cff', alpha: '#c4c4c4',
+  points: '#3fd0e6', surface: '#b48cff', spline: '#8fd14f', pcgdata: '#9aa0a6', label: '#8b93a0', order: '#d0d4da',
 };
 const HEADERS = {
   event: ['#9e2020', '#681313'], function: ['#1e5d8c', '#133d5e'], message: ['#1e5d8c', '#133d5e'],
@@ -33,6 +36,13 @@ const HEADERS = {
   anim: ['#3a3d5c', '#24263b'], pose: ['#3a3d5c', '#24263b'], entry: ['#6b3b8f', '#45265c'], return: ['#6b3b8f', '#45265c'],
   collapsed: ['#4b4f57', '#30333a'], set: ['#3b3f47', '#2a2d33'], timeline: ['#434954', '#292d35'],
 };
+// Header styles for the non-Blueprint editors. Kept separate from HEADERS so existing Blueprint SVGs stay byte-identical:
+// their gradients are only emitted when a graph uses them. A node may also set "color": ["#top", "#bottom"].
+const EXTRA_HEADERS = {
+  mat: ['#454a54', '#2b2e35'], mattex: ['#1e5d8c', '#133d5e'], matparam: ['#2b7a45', '#1b502c'], matresult: ['#7a5326', '#4a321a'],
+  ms: ['#2c4a66', '#1c3043'], msio: ['#5a3a6e', '#3a2547'], pcg: ['#454a54', '#2b2e35'], stack: ['#454a54', '#2b2e35'],
+};
+const EXEC_LIKE = new Set(['exec', 'trigger', 'order']);
 const DEFAULT_ICON = { event: 'event', function: 'f', message: 'envelope', pure: 'f', flow: 'flow', cast: 'cast', macro: 'macro', anim: 'pose', pose: 'pose', entry: 'f', return: 'f', collapsed: 'collapsed', timeline: 'timeline' };
 
 const FONT = "'Segoe UI', Roboto, Inter, 'Helvetica Neue', Arial, sans-serif";
@@ -127,14 +137,15 @@ function pinPos(n, pin) {
   const rowY = n.y + n.headerH + (n.compact ? (n.type === 'math' ? 6 : 4) : 8) + pin.index * ROW + ROW / 2;
   const y = (n.type === 'variable' || n.type === 'get') && pin.dir === 'out' ? n.y + n.h / 2 : rowY;
   if (n.type === 'reroute') return { x: n.x + 8, y: n.y + 8, cx: n.x + 8 };
-  if (pin.dir === 'in') { const cx = n.x + 14; return { cx, x: cx - (pin.type === 'exec' ? 6 : 5), y }; }
+  if (pin.dir === 'in') { const cx = n.x + 14; return { cx, x: cx - (EXEC_LIKE.has(pin.type) ? 6 : 5), y }; }
   const cx = n.x + n.w - 18;
-  return { cx, x: pin.type === 'exec' ? cx + 7 : cx + 11, y };
+  return { cx, x: EXEC_LIKE.has(pin.type) ? cx + 7 : cx + 11, y };
 }
 
 function pinGlyph(p, cx, y, connected) {
   const c = PIN_COLORS[p.type];
-  if (p.type === 'exec') {
+  if (p.type === 'label') return '<rect x="' + r1(cx - 3) + '" y="' + r1(y - 3) + '" width="6" height="6" rx="1.5" fill="' + c + '" opacity=".8"/>';
+  if (EXEC_LIKE.has(p.type)) {
     const pts = [[cx - 6, y - 6.5], [cx + 1, y - 6.5], [cx + 7, y], [cx + 1, y + 6.5], [cx - 6, y + 6.5]].map(q => q.map(r1).join(',')).join(' ');
     return '<polygon points="' + pts + '" fill="' + (connected ? c : 'none') + '" stroke="' + c + '" stroke-width="1.6" stroke-linejoin="round"/>';
   }
@@ -335,6 +346,7 @@ export function renderBlueprintSvg(spec, { name = 'graph' } = {}) {
     '<filter id="sh" x="-10%" y="-10%" width="125%" height="135%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#000" flood-opacity=".55"/></filter>' +
     '<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>' +
     Object.entries(HEADERS).map(([k, [a, b]]) => '<linearGradient id="h-' + k + '" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="' + a + '"/><stop offset=".62" stop-color="' + b + '"/><stop offset="1" stop-color="' + b + '" stop-opacity=".55"/></linearGradient>').join('') +
+    nodes.filter(n => n.color || EXTRA_HEADERS[n.type]).map(n => n.color ? ['n-' + n.id.replace(/[^a-zA-Z0-9_-]/g, ''), n.color] : [n.type, EXTRA_HEADERS[n.type]]).filter((e, i, arr) => arr.findIndex(f => f[0] === e[0]) === i).map(([k, [a, b]]) => '<linearGradient id="h-' + k + '" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="' + a + '"/><stop offset=".62" stop-color="' + b + '"/><stop offset="1" stop-color="' + b + '" stop-opacity=".55"/></linearGradient>').join('') +
     '<marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#e8eaee"/></marker>' +
     '</defs>');
   out.push('<rect x="0.5" y="0.5" width="' + (W - 1) + '" height="' + (H - 1) + '" rx="12" fill="#18191c"/>');
@@ -378,7 +390,7 @@ export function renderBlueprintSvg(spec, { name = 'graph' } = {}) {
   for (const l of links) {
     const a = pinPos(l.s.n, l.s.pin), b = pinPos(l.t.n, l.t.pin);
     const c = PIN_COLORS[l.type] || '#cccccc';
-    const thick = l.type === 'exec' || l.type === 'pose' ? 2.6 : 2;
+    const thick = EXEC_LIKE.has(l.type) || l.type === 'pose' ? 2.6 : 2;
     out.push('<path d="' + wirePath(a, b) + '" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="' + (thick + 2.2) + '" stroke-linecap="round"/>');
     out.push('<path d="' + wirePath(a, b) + '" fill="none" stroke="' + c + '" stroke-width="' + thick + '" stroke-linecap="round"/>');
   }
@@ -419,7 +431,7 @@ function renderNode(n, connected) {
   } else if (n.type === 'math') {
     o.push('<text x="' + r1(x + w / 2) + '" y="' + r1(y + h / 2 + 7) + '" text-anchor="middle" font-family="' + FONT + '" font-size="' + (n.title.length > 2 ? 13 : 21) + '" font-weight="700" fill="#d7dbe2">' + esc(n.title) + '</text>');
   } else {
-    const hk = HEADERS[n.type] ? n.type : 'function';
+    const hk = n.color ? 'n-' + n.id.replace(/[^a-zA-Z0-9_-]/g, '') : (HEADERS[n.type] || EXTRA_HEADERS[n.type]) ? n.type : 'function';
     o.push('<g clip-path="url(#' + clip + ')"><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + n.headerH + '" fill="url(#h-' + hk + ')"/><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + n.headerH + '" fill="url(#gloss)"/><rect x="' + x + '" y="' + (y + n.headerH - 1) + '" width="' + w + '" height="1" fill="#000" fill-opacity=".45"/></g>');
     if (n.type === 'set') {
       o.push('<text x="' + (x + 12) + '" y="' + (y + 16.5) + '" font-family="' + FONT + '" font-size="12" font-weight="800" letter-spacing=".8" fill="#ffffff">' + esc(n.title && n.title !== n.id ? n.title : 'SET') + '</text>');
@@ -438,14 +450,14 @@ function renderNode(n, connected) {
   for (const p of n.inputs) {
     const pos = pinPos(n, p); const con = isConn(p);
     o.push(pinGlyph(p, pos.cx, pos.y, con));
-    let lx = pos.cx + (p.type === 'exec' ? 12 : 16);
+    let lx = pos.cx + (EXEC_LIKE.has(p.type) ? 12 : (p.type === 'label' ? 10 : 16));
     if (p.label) { o.push('<text x="' + r1(lx) + '" y="' + r1(pos.y + 4.2) + '" font-family="' + FONT + '" font-size="12" fill="#e4e6ea">' + esc(p.label) + '</text>'); lx += textWidth(p.label, 12) + 8; }
     if (!con && p.default !== undefined && p.default !== '') o.push(defaultPill(p, lx, pos.y));
   }
   for (const p of n.outputs) {
     const pos = pinPos(n, p); const con = isConn(p);
     o.push(pinGlyph(p, pos.cx, pos.y, con));
-    if (p.label && !(n.type === 'variable' || n.type === 'get')) o.push('<text x="' + r1(pos.cx - (p.type === 'exec' ? 12 : 10)) + '" y="' + r1(pos.y + 4.2) + '" text-anchor="end" font-family="' + FONT + '" font-size="12" fill="#e4e6ea">' + esc(p.label) + '</text>');
+    if (p.label && !(n.type === 'variable' || n.type === 'get')) o.push('<text x="' + r1(pos.cx - (EXEC_LIKE.has(p.type) ? 12 : 10)) + '" y="' + r1(pos.y + 4.2) + '" text-anchor="end" font-family="' + FONT + '" font-size="12" fill="#e4e6ea">' + esc(p.label) + '</text>');
   }
   o.push('</g>');
   return o.join('');

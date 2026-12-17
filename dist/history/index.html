@@ -62,7 +62,7 @@
   <path d="M12 7v5l4 2" /></svg> Update history</div>
   <h1>Every update to this manual, logged.</h1>
   <p>A dated changelog of what changed on the Unreal 5.9 Docs site: new and revised guides, corrections, and newly verified Unreal Engine 5.9 information, with links to the pages that changed and the sources used.</p>
-  <div class="hero-stats"><div class="hero-stat"><b>3</b><span>logged updates</span></div><div class="hero-stat"><b>1</b><span>update day</span></div><div class="hero-stat"><b>31</b><span>recorded changes</span></div><div class="hero-stat"><b>2026-12-17</b><span>last updated</span></div></div>
+  <div class="hero-stats"><div class="hero-stat"><b>4</b><span>logged updates</span></div><div class="hero-stat"><b>1</b><span>update day</span></div><div class="hero-stat"><b>39</b><span>recorded changes</span></div><div class="hero-stat"><b>2026-12-17</b><span>last updated</span></div></div>
 </div></section>
 <div class="page-wrap"><div class="learn-grid history-grid"><article class="learn-card history-card accent-fuchsia" id="update-2026-12-17">
   <div class="learn-head">
@@ -74,6 +74,63 @@
   <path d="M16 2v3" />
   <rect x="3" y="3" width="18" height="18" rx="2" />
   <path d="M3 9h18" /></svg> <time datetime="2026-12-17">December 17, 2026</time></a><span class="history-latest">Latest</span></div>
+      <h2>Node-graph diagrams for UE's other visual editors: 11 new graphs (65 site-wide)</h2>
+      <p>Extended the diagram renderer beyond Blueprints to the Material Editor, MetaSounds, PCG, StateTree, Behavior Trees, and Niagara, with editor-specific pin types (audio, trigger, material channels, PCG points, surfaces, and splines) and stack layouts. 11 new zoomable SVG graphs across 6 guides bring the site to 65 diagrams. Fixes caught along the way are listed below.</p>
+    </div>
+  </div>
+  <div class="history-body">
+    <h3 class="history-sub"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h8" />
+  <path d="M13 12h8" />
+  <path d="M13 19h8" />
+  <path d="m3 17 2 2 4-4" />
+  <path d="m3 7 2 2 4-4" /></svg> Changes</h3>
+    <ul class="history-changes">
+        <li><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z" />
+  <path d="M14.487 7.858A1 1 0 0 1 14 7V2" />
+  <path d="M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516" />
+  <path d="M8 18h1" /></svg><a href="../docs/rendering/materials/index.html">Materials: 3 diagrams (PBR master material with Texture Sample Parameters and a packed ORM texture; runtime Create Dynamic Material Instance with Set Scalar/Vector Parameter Value; Substrate Slab BSDF into Front Material)</a></li>
+        <li><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z" />
+  <path d="M14.487 7.858A1 1 0 0 1 14 7V2" />
+  <path d="M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516" />
+  <path d="M8 18h1" /></svg><a href="../docs/rendering/materials/index.html">Materials fix: the Blueprint steps now note that the mesh component's Create Dynamic Material Instance already applies the instance; only the Kismet Material Library version needs Set Material</a></li>
+        <li><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z" />
+  <path d="M14.487 7.858A1 1 0 0 1 14 7V2" />
+  <path d="M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516" />
+  <path d="M8 18h1" /></svg><a href="../docs/audio-ui/metasounds/index.html">MetaSounds: 2 diagrams (MSS_Impact with Random Get, Wave Player, and volume applied after the player; two layers with Mono Mixer and Trigger Accumulator)</a></li>
+        <li><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z" />
+  <path d="M14.487 7.858A1 1 0 0 1 14 7V2" />
+  <path d="M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516" />
+  <path d="M8 18h1" /></svg><a href="../docs/world/pcg/index.html">PCG: 2 diagrams (Landscape scatter with slope filtering via Normal To Density and Density Filter; spline fence with Spline Sampler in Distance mode)</a></li>
+        <li><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z" />
+  <path d="M14.487 7.858A1 1 0 0 1 14 7V2" />
+  <path d="M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516" />
+  <path d="M8 18h1" /></svg><a href="../docs/world/pcg/index.html">PCG fix: three weight-1 Static Mesh Spawner entries give about 33% each, not 25%</a></li>
+        <li><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z" />
+  <path d="M14.487 7.858A1 1 0 0 1 14 7V2" />
+  <path d="M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516" />
+  <path d="M8 18h1" /></svg><a href="../docs/gameplay/state-tree-mass/index.html">StateTree: 1 diagram (example guard tree with Root selection order and OnEvent / OnStateSucceeded / OnStateCompleted transitions)</a></li>
+        <li><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z" />
+  <path d="M14.487 7.858A1 1 0 0 1 14 7V2" />
+  <path d="M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516" />
+  <path d="M8 18h1" /></svg><a href="../docs/gameplay/ai-navigation/index.html">AI &amp; Navigation: 1 diagram (Behavior Tree Selector with a Blackboard decorator aborting a lower-priority Patrol sequence)</a></li>
+        <li><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z" />
+  <path d="M14.487 7.858A1 1 0 0 1 14 7V2" />
+  <path d="M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516" />
+  <path d="M8 18h1" /></svg><a href="../docs/rendering/niagara/index.html">Niagara: 2 diagrams (emitter stack groups in execution order, with forces before Solve Forces and Velocity; Spawn System at Location with Set Niagara Variable (Float) on User.Intensity)</a></li>
+    </ul>
+    
+  </div>
+</article>
+<article class="learn-card history-card accent-cyan" id="update-2026-12-17-1">
+  <div class="learn-head">
+    <span class="lh-icon"><svg class="icon icon-xl" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+  <path d="M3 3v5h5" />
+  <path d="M12 7v5l4 2" /></svg></span>
+    <div>
+      <div class="history-date"><a href="#update-2026-12-17-1"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
+  <path d="M16 2v3" />
+  <rect x="3" y="3" width="18" height="18" rx="2" />
+  <path d="M3 9h18" /></svg> <time datetime="2026-12-17">December 17, 2026</time></a></div>
       <h2>Blueprint diagrams Phase 2: 29 more graphs across 18 guides (54 site-wide)</h2>
       <p>Rolled the Unreal Editor-style Blueprint diagrams out beyond the Blueprint section. 29 new zoomable SVG graphs now appear in 18 Gameplay, C++, Audio &amp; UI, Getting Started, Editor, Animation, World, and Build guides, for 54 Blueprint diagrams across the site. Prose fixes caught along the way are listed below.</p>
     </div>
@@ -177,13 +234,13 @@
     </ul>
   </div>
 </article>
-<article class="learn-card history-card accent-cyan" id="update-2026-12-17-1">
+<article class="learn-card history-card accent-violet" id="update-2026-12-17-2">
   <div class="learn-head">
     <span class="lh-icon"><svg class="icon icon-xl" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
   <path d="M3 3v5h5" />
   <path d="M12 7v5l4 2" /></svg></span>
     <div>
-      <div class="history-date"><a href="#update-2026-12-17-1"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
+      <div class="history-date"><a href="#update-2026-12-17-2"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
   <rect x="3" y="3" width="18" height="18" rx="2" />
   <path d="M3 9h18" /></svg> <time datetime="2026-12-17">December 17, 2026</time></a></div>
@@ -237,13 +294,13 @@
     </ul>
   </div>
 </article>
-<article class="learn-card history-card accent-violet" id="update-2026-12-17-2">
+<article class="learn-card history-card accent-amber" id="update-2026-12-17-3">
   <div class="learn-head">
     <span class="lh-icon"><svg class="icon icon-xl" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
   <path d="M3 3v5h5" />
   <path d="M12 7v5l4 2" /></svg></span>
     <div>
-      <div class="history-date"><a href="#update-2026-12-17-2"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
+      <div class="history-date"><a href="#update-2026-12-17-3"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
   <rect x="3" y="3" width="18" height="18" rx="2" />
   <path d="M3 9h18" /></svg> <time datetime="2026-12-17">December 17, 2026</time></a></div>

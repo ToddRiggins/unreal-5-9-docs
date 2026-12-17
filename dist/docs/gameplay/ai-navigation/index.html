@@ -328,7 +328,7 @@
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 1,932 words</span>
+  <path d="M16 17H8" /></svg> 2,003 words</span>
       <span class="meta-pill">Intermediate</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
@@ -497,6 +497,7 @@ PerceptionComponent-&gt;OnTargetPerceptionUpdated.<span class="hljs-built_in">Ad
 </tr>
 </tbody></table></div>
 <p>Execution is event-driven: the tree ticks from the Root when something changes or a task finishes. Tasks return <code>Succeeded</code>, <code>Failed</code>, or <code>InProgress</code> (<code>EBTNodeResult::Type</code>); an <code>InProgress</code> task calls <code>FinishLatentTask(OwnerComp, Result)</code> when it completes. Decorator <strong>abort mode</strong> decides whether a condition change interrupts the running branch (<code>Self</code>), lower-priority siblings, both, or nothing — the usual reason a tree "ignores" a newly true condition.</p>
+<figure class="figure bp-figure" data-graph="Behavior Tree"><img class="bp-diagram" src="../../../assets/blueprints/gameplay-ai-navigation-bt-flow.svg" alt="Example Behavior Tree BT_Enemy: Root runs a Selector; its first child is a Chase sequence guarded by a Blackboard decorator (TargetActor Is Set, Observer Aborts Lower Priority) that runs Move To TargetActor; its second child is a Patrol sequence that runs Move To PatrolLocation then Wait 2 s" width="1084" height="396" loading="lazy" decoding="async"><figcaption>An example tree (the key and node names are illustrative). The Selector tries its children in order (left to right in the editor, top to bottom here) and stops at the first that succeeds. The Blackboard decorator on Chase uses Observer Aborts: Lower Priority. When TargetActor becomes set, the Patrol branch is aborted and Chase takes over. Each Sequence runs its tasks in order and fails as soon as one fails.</figcaption></figure>
 <h3 id="custom-c-task"><a class="heading-anchor" href="#custom-c-task" aria-label="Link to Custom C++ task">#</a>Custom C++ task</h3>
 <p>Subclass <code>UBTTaskNode</code> and override <code>ExecuteTask(UBehaviorTreeComponent&amp; OwnerComp, uint8* NodeMemory)</code>. Use <code>OwnerComp.GetOwner()</code> (the AIController) and <code>OwnerComp.GetBlackboardComponent()</code> (available because <code>UBehaviorTreeComponent</code> derives from <code>UBrainComponent</code>). Set <code>bNotifyTick = true</code> if you need <code>TickTask</code>.</p>
 <div class="code-block"><div class="cb-head"><span class="cb-lang">C++</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-cpp"><span class="hljs-comment">// MoveToTargetTask.h</span>

@@ -329,7 +329,7 @@
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 1,624 words</span>
+  <path d="M16 17H8" /></svg> 1,732 words</span>
       <span class="meta-pill">Intermediate</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
@@ -408,6 +408,8 @@
 <li>Save, then trigger the asset from gameplay using the APIs below.</li>
 </ol>
 
+<figure class="figure bp-figure" data-graph="MetaSound Source"><img class="bp-diagram" src="../../../assets/blueprints/audio-ui-metasounds-impact.svg" alt="MSS_Impact MetaSound Source: On Play triggers Wave Player (Mono) Play; Random Get (WaveAsset:Array) picks the Wave Asset from the ImpactArray graph variable and re-rolls on the Next graph input; Out Mono is multiplied by the Volume graph input into the Out Mono output; the player's On Finished drives the On Finished output" width="1256" height="386" loading="lazy" decoding="async"><figcaption>The workflow steps above as a graph. Triggers (white arrows) are the execution-like pins, and audio wires (pink) carry the signal. Random Get (WaveAsset:Array) replaces the Sound Cue Random node. Wave Player has no volume pin, so gain is applied after it with a multiply. Wiring On Finished is required for a one-shot (UE.Source.OneShot) Source to stop.</figcaption></figure>
+<figure class="figure bp-figure" data-graph="MetaSound Source"><img class="bp-diagram" src="../../../assets/blueprints/audio-ui-metasounds-layers.svg" alt="Two Wave Player (Mono) layers start from On Play; a Mono Mixer (2) sums their audio into Out Mono, and a Trigger Accumulator waits for both On Finished triggers before firing the On Finished output" width="1060" height="408" loading="lazy" decoding="async"><figcaption>Layering, from step 5: both players start on On Play. The Mono Mixer sums the layers, with a gain per input. The Trigger Accumulator fires only after it has received every one of its inputs. That way the Source reports On Finished when the longer layer ends, not the first one.</figcaption></figure>
 <p>Use <strong>Promote to Graph Input</strong> for values gameplay must set, and <strong>Promote to Graph Variable</strong> for internal state such as arrays and counters. Graph Inputs can be Float, Int32, Bool, Trigger, Object (<code>USoundWave</code>), Enum, or array types; gameplay controls Graph Inputs, not Graph Variables.</p>
 <h2 id="node-library-essentials"><a class="heading-anchor" href="#node-library-essentials" aria-label="Link to Node library essentials">#</a>Node library essentials</h2>
 <div class="table-wrap"><table>

@@ -325,12 +325,12 @@
     <p class="lead">Unreal Engine 5.9 materials: Material Editor, PBR inputs, blend modes and shading models, material types, instances, functions, Custom HLSL, post-process materials, and the Substrate framework.</p>
     <div class="doc-meta">
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
-  <path d="M12 6v6l4 2" /></svg> 9 min read</span>
+  <path d="M12 6v6l4 2" /></svg> 10 min read</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 1,855 words</span>
+  <path d="M16 17H8" /></svg> 2,063 words</span>
       <span class="meta-pill">Beginner</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
@@ -488,6 +488,7 @@
 <li><strong>Material Functions</strong> keep graphs maintainable: select nodes, right-click <strong>Create Material Function</strong>, or call an existing function with the <code>F</code> shortcut or the <strong>Material Function Call</strong> node.</li>
 <li><strong>Material Parameter Collections</strong> expose global scalar/vector parameters (for example wind strength or wetness) to any material and to Blueprint/Python through <code>UKismetMaterialLibrary</code>.</li>
 </ul>
+<figure class="figure bp-figure" data-graph="Material Graph"><img class="bp-diagram" src="../../../assets/blueprints/rendering-materials-pbr.svg" alt="Master material graph: TexCoord feeds three Texture Sample Parameters (BaseColorMap, ORMMap, NormalMap). BaseColorMap RGB times the Tint vector parameter drives Base Color; ORM channels drive Ambient Occlusion (R), Roughness (G) and Metallic (B); NormalMap drives Normal; BaseColorMap times EmissiveStrength drives Emissive Color" width="864" height="1008" loading="lazy" decoding="async"><figcaption>A typical master material for the PBR workflow. Texture Sample Parameters (Param2D) and the Tint and EmissiveStrength parameters become the overrides every Material Instance can change without recompiling. The ORM texture packs Occlusion, Roughness, and Metallic into R, G, and B; set its sampler to Linear Color (sRGB off). The output node shows only some of its inputs here; the exact set depends on the blend mode and shading model.</figcaption></figure>
 <h3 id="blueprint-runtime-material-instance"><a class="heading-anchor" href="#blueprint-runtime-material-instance" aria-label="Link to Blueprint: runtime material instance">#</a>Blueprint: runtime material instance</h3>
 <div class="tabs" data-tabs="tabs-0"><div class="tab-list" role="tablist" aria-label="Choose a workflow"><button class="tab-btn" type="button" role="tab" id="tabs-0-tab-0" aria-controls="tabs-0-panel-0" aria-selected="true" data-tab-btn=""><svg class="icon tab-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"></rect>
   <path d="M7 11v4a2 2 0 0 0 2 2h4"></path>
@@ -496,7 +497,7 @@
 <ol>
 <li>On the mesh component, use <strong>Create Dynamic Material Instance</strong> (or <code>UKismetMaterialLibrary</code> -&gt; <strong>Create Dynamic Material Instance</strong>) with the parent material and optional name.</li>
 <li>Call <strong>Set Scalar Parameter Value</strong> and <strong>Set Vector Parameter Value</strong> on the returned dynamic instance, using the exact parameter names from the Material.</li>
-<li>Assign the instance with <strong>Set Material</strong> on the mesh component, or use the dynamic instance directly on the component.</li>
+<li>The mesh component version already applies the new instance to that material slot, so no extra step is needed. Only the <code>UKismetMaterialLibrary</code> version needs <strong>Set Material</strong> on the mesh component afterward.</li>
 </ol>
 
 </div>
@@ -515,6 +516,7 @@ UMaterialInstanceDynamic* MID = UMaterialInstanceDynamic::<span class="hljs-buil
 }</code></pre></div>
 
 </div></div>
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/rendering-materials-mid.svg" alt="Event BeginPlay calls Create Dynamic Material Instance on the Rock Mesh component with M_MasterPBR, then calls Set Scalar Parameter Value for EmissiveStrength and Set Vector Parameter Value for Tint on the returned instance" width="1242" height="312" loading="lazy" decoding="async"><figcaption>Runtime overrides. Create Dynamic Material Instance on a mesh component makes the instance and applies it to that element in one step. Only the Kismet Material Library version needs a separate Set Material. The parameter names must match the master material's parameters exactly. A misspelled name is silently ignored. Promote the Return Value to a variable if you will change the parameters again later.</figcaption></figure>
 <p><code>UMaterialInstanceDynamic::Create</code> is declared as <code>Create(UMaterialInterface* ParentMaterial, UObject* InOuter, FName Name = NAME_None)</code>. <code>SetScalarParameterValue</code> and <code>SetVectorParameterValue</code> are Blueprint-callable and take an <code>FName</code> matching the parameter's name. Keep a <code>UPROPERTY</code> reference to the MID (or assign it to the mesh) so garbage collection does not reclaim it. Build.cs only needs <code>Core</code>, <code>CoreUObject</code>, and <code>Engine</code>.</p>
 <h2 id="custom-hlsl"><a class="heading-anchor" href="#custom-hlsl" aria-label="Link to Custom HLSL">#</a>Custom HLSL</h2>
 <p>The <strong>Custom</strong> expression lets you write HLSL inline. Add inputs and outputs in its Details panel; use <code>Return</code> for the main output and <code>AdditionalOutputs</code> for extra values. In 5.9, <strong>Custom HLSL</strong> has a <strong>Preamble</strong> property pasted after the include paths for helper functions, and the HLSL Code editor supports <strong>Find</strong> (<code>Ctrl+F</code>/<code>F3</code>).</p>
@@ -532,6 +534,7 @@ return saturate(dot(normalize(Normal), normalize(ViewDir)));</code></pre></div>
 <li><strong>Closure-Per-Pixel Override</strong> — platform closure count or forced project count. <strong>Opaque material rough refraction (Experimental)</strong> needs Adaptive GBuffer and at least two closures.</li>
 </ul>
 <p>Substrate materials feed the <strong>Front Material</strong> input on the Material Output node with Substrate BSDF nodes such as <strong>Substrate Slab BSDF</strong> and layering operators. Materials using only legacy root-node inputs still work: <code>TEMPLATE_USES_SUBSTRATE</code> is 0 for legacy inputs and 1 when Front Material is connected. Substrate requires DBuffer Decals; on mobile deferred the GBuffer is not used and only DBuffer decals are supported.</p>
+<figure class="figure bp-figure" data-graph="Material Graph"><img class="bp-diagram" src="../../../assets/blueprints/rendering-materials-substrate.svg" alt="Substrate material graph: texture and parameter nodes feed a Substrate Slab BSDF (Diffuse Albedo, Roughness, Normal), whose output connects to the Front Material input of the material output node" width="712" height="678" loading="lazy" decoding="async"><figcaption>With Substrate enabled (Beta in 5.9, requires an editor restart), surface inputs move onto BSDF nodes such as Substrate Slab BSDF. The slab connects to Front Material instead of Base Color, Roughness, and so on, and connecting it makes the material use Substrate. The slab shows only some of its inputs here; check Epic's Substrate Materials Overview for the full node catalog.</figcaption></figure>
 <div class="callout missing" role="note"><span class="callout-title">Can't find information</span>
 <p>The full Substrate node catalog and current 5.9 migration caveats were not retrievable in this workspace; the settings and pipeline behavior above are verified from the 5.9 engine headers and Substrate/Decal documentation. Check Epic's Substrate Materials Overview before converting existing master materials.</p>
 

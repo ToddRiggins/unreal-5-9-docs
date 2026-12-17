@@ -1,6 +1,45 @@
 [
   {
     "date": "2026-12-17",
+    "title": "Node-graph diagrams for UE's other visual editors: 11 new graphs (65 site-wide)",
+    "summary": "Extended the diagram renderer beyond Blueprints to the Material Editor, MetaSounds, PCG, StateTree, Behavior Trees, and Niagara, with editor-specific pin types (audio, trigger, material channels, PCG points, surfaces, and splines) and stack layouts. 11 new zoomable SVG graphs across 6 guides bring the site to 65 diagrams. Fixes caught along the way are listed below.",
+    "changes": [
+      {
+        "text": "Materials: 3 diagrams (PBR master material with Texture Sample Parameters and a packed ORM texture; runtime Create Dynamic Material Instance with Set Scalar/Vector Parameter Value; Substrate Slab BSDF into Front Material)",
+        "slug": "rendering/materials"
+      },
+      {
+        "text": "Materials fix: the Blueprint steps now note that the mesh component's Create Dynamic Material Instance already applies the instance; only the Kismet Material Library version needs Set Material",
+        "slug": "rendering/materials"
+      },
+      {
+        "text": "MetaSounds: 2 diagrams (MSS_Impact with Random Get, Wave Player, and volume applied after the player; two layers with Mono Mixer and Trigger Accumulator)",
+        "slug": "audio-ui/metasounds"
+      },
+      {
+        "text": "PCG: 2 diagrams (Landscape scatter with slope filtering via Normal To Density and Density Filter; spline fence with Spline Sampler in Distance mode)",
+        "slug": "world/pcg"
+      },
+      {
+        "text": "PCG fix: three weight-1 Static Mesh Spawner entries give about 33% each, not 25%",
+        "slug": "world/pcg"
+      },
+      {
+        "text": "StateTree: 1 diagram (example guard tree with Root selection order and OnEvent / OnStateSucceeded / OnStateCompleted transitions)",
+        "slug": "gameplay/state-tree-mass"
+      },
+      {
+        "text": "AI & Navigation: 1 diagram (Behavior Tree Selector with a Blackboard decorator aborting a lower-priority Patrol sequence)",
+        "slug": "gameplay/ai-navigation"
+      },
+      {
+        "text": "Niagara: 2 diagrams (emitter stack groups in execution order, with forces before Solve Forces and Velocity; Spawn System at Location with Set Niagara Variable (Float) on User.Intensity)",
+        "slug": "rendering/niagara"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-17",
     "title": "Blueprint diagrams Phase 2: 29 more graphs across 18 guides (54 site-wide)",
     "summary": "Rolled the Unreal Editor-style Blueprint diagrams out beyond the Blueprint section. 29 new zoomable SVG graphs now appear in 18 Gameplay, C++, Audio & UI, Getting Started, Editor, Animation, World, and Build guides, for 54 Blueprint diagrams across the site. Prose fixes caught along the way are listed below.",
     "changes": [

@@ -163,6 +163,34 @@ A **Behavior Tree** asset is a decision graph executed by `UBehaviorTreeComponen
 
 Execution is event-driven: the tree ticks from the Root when something changes or a task finishes. Tasks return `Succeeded`, `Failed`, or `InProgress` (`EBTNodeResult::Type`); an `InProgress` task calls `FinishLatentTask(OwnerComp, Result)` when it completes. Decorator **abort mode** decides whether a condition change interrupts the running branch (`Self`), lower-priority siblings, both, or nothing — the usual reason a tree "ignores" a newly true condition.
 
+```blueprint
+{
+  "id": "bt-flow",
+  "graph": "Behavior Tree",
+  "gapX": 70,
+  "rowGap": 34,
+  "title": "Example Behavior Tree BT_Enemy: Root runs a Selector; its first child is a Chase sequence guarded by a Blackboard decorator (TargetActor Is Set, Observer Aborts Lower Priority) that runs Move To TargetActor; its second child is a Patrol sequence that runs Move To PatrolLocation then Wait 2 s",
+  "caption": "An example tree (the key and node names are illustrative). The Selector tries its children in order (left to right in the editor, top to bottom here) and stops at the first that succeeds. The Blackboard decorator on Chase uses Observer Aborts: Lower Priority. When TargetActor becomes set, the Patrol branch is aborted and Chase takes over. Each Sequence runs its tasks in order and fails as soon as one fails.",
+  "nodes": [
+    {"id":"root","type":"sm-entry","title":"Root","col":0,"row":1},
+    {"id":"sel","type":"state","title":"Selector","subtitle":"First child that succeeds","col":1,"row":1},
+    {"id":"chase","type":"state","title":"Sequence: Chase","subtitle":"Decorator: TargetActor Is Set (Aborts Lower Priority)","col":2,"row":0},
+    {"id":"patrol","type":"state","title":"Sequence: Patrol","subtitle":"No decorator · runs when nothing higher applies","col":2,"row":2},
+    {"id":"mt1","type":"state","title":"Move To","subtitle":"Blackboard Key: TargetActor","col":3,"row":0},
+    {"id":"mt2","type":"state","title":"Move To","subtitle":"Blackboard Key: PatrolLocation","col":3,"row":2,"dy":-30},
+    {"id":"wait","type":"state","title":"Wait","subtitle":"Wait Time: 2.0 s","col":3,"row":2,"dy":10}
+  ],
+  "links": [
+    "root => sel",
+    "sel => chase : 1st",
+    "sel => patrol : 2nd",
+    "chase => mt1",
+    "patrol => mt2 : 1",
+    "patrol => wait : 2"
+  ]
+}
+```
+
 ### Custom C++ task
 
 Subclass `UBTTaskNode` and override `ExecuteTask(UBehaviorTreeComponent& OwnerComp, uint8* NodeMemory)`. Use `OwnerComp.GetOwner()` (the AIController) and `OwnerComp.GetBlackboardComponent()` (available because `UBehaviorTreeComponent` derives from `UBrainComponent`). Set `bNotifyTick = true` if you need `TickTask`.

@@ -61,6 +61,68 @@ Pin types are **Trigger** (execution-like), **Audio** (signal buffer), **Time** 
 7. Save, then trigger the asset from gameplay using the APIs below.
 :::
 
+```blueprint
+{
+  "id": "impact",
+  "graph": "MetaSound Source",
+  "gapX": 56,
+  "rowGap": 30,
+  "title": "MSS_Impact MetaSound Source: On Play triggers Wave Player (Mono) Play; Random Get (WaveAsset:Array) picks the Wave Asset from the ImpactArray graph variable and re-rolls on the Next graph input; Out Mono is multiplied by the Volume graph input into the Out Mono output; the player's On Finished drives the On Finished output",
+  "caption": "The workflow steps above as a graph. Triggers (white arrows) are the execution-like pins, and audio wires (pink) carry the signal. Random Get (WaveAsset:Array) replaces the Sound Cue Random node. Wave Player has no volume pin, so gain is applied after it with a multiply. Wiring On Finished is required for a one-shot (UE.Source.OneShot) Source to stop.",
+  "nodes": [
+    {"id":"play","type":"msio","title":"On Play","col":0,"row":0,"outputs":["trigger:"]},
+    {"id":"next","type":"variable","title":"Next","col":0,"row":0,"dy":30,"outputs":["trigger"]},
+    {"id":"arr","type":"variable","title":"ImpactArray","col":0,"row":0,"dy":16,"outputs":["object[]"]},
+    {"id":"rg","type":"ms","title":"Random Get (WaveAsset:Array)","col":1,"row":0,"dy":60,"inputs":["trigger:Next","trigger:Reset","object[]:In Array"],"outputs":["trigger:On Next","trigger:On Reset","object:Value"]},
+    {"id":"wp","type":"ms","title":"Wave Player (Mono)","col":2,"row":0,"inputs":["trigger:Play","trigger:Stop","object:Wave Asset","time:Start Time=0.0","float:Pitch Shift=0.0","bool:Loop=false"],"outputs":["trigger:On Play","trigger:On Finished","trigger:On Nearly Finished","audio:Out Mono"]},
+    {"id":"vol","type":"variable","title":"Volume","col":2,"row":0,"dy":50,"outputs":["float"]},
+    {"id":"mul","type":"math","title":"×","col":3,"row":0,"dy":140,"inputs":["audio","float"],"outputs":["audio"]},
+    {"id":"fin","type":"msio","title":"On Finished","col":4,"row":0,"dy":20,"inputs":["trigger:"]},
+    {"id":"om","type":"msio","title":"Out Mono","col":4,"row":0,"dy":40,"inputs":["audio:"]}
+  ],
+  "links": [
+    "play.out -> wp.play",
+    "next.out -> rg.next",
+    "arr.out -> rg.inarray",
+    "rg.value -> wp.waveasset",
+    "wp.onfinished -> fin.in",
+    "wp.outmono -> mul.in",
+    "vol.out -> mul.in2",
+    "mul.out -> om.in"
+  ]
+}
+```
+
+```blueprint
+{
+  "id": "layers",
+  "graph": "MetaSound Source",
+  "gapX": 56,
+  "rowGap": 30,
+  "title": "Two Wave Player (Mono) layers start from On Play; a Mono Mixer (2) sums their audio into Out Mono, and a Trigger Accumulator waits for both On Finished triggers before firing the On Finished output",
+  "caption": "Layering, from step 5: both players start on On Play. The Mono Mixer sums the layers, with a gain per input. The Trigger Accumulator fires only after it has received every one of its inputs. That way the Source reports On Finished when the longer layer ends, not the first one.",
+  "nodes": [
+    {"id":"play","type":"msio","title":"On Play","col":0,"row":0,"dy":80,"outputs":["trigger:"]},
+    {"id":"w1","type":"ms","title":"Wave Player (Mono)","subtitle":"Wave Asset: SW_Impact_Body","col":1,"row":0,"inputs":["trigger:Play","trigger:Stop","object:Wave Asset=SW_Impact_Body"],"outputs":["trigger:On Play","trigger:On Finished","audio:Out Mono"]},
+    {"id":"w2","type":"ms","title":"Wave Player (Mono)","subtitle":"Wave Asset: SW_Impact_Tail","col":1,"row":1,"inputs":["trigger:Play","trigger:Stop","object:Wave Asset=SW_Impact_Tail"],"outputs":["trigger:On Play","trigger:On Finished","audio:Out Mono"]},
+    {"id":"acc","type":"ms","title":"Trigger Accumulator","col":2,"row":0,"inputs":["trigger:In 0","trigger:In 1","trigger:Auto Reset"],"outputs":["trigger:Out"]},
+    {"id":"mix","type":"ms","title":"Mono Mixer (2)","col":2,"row":1,"inputs":["audio:In 0","float:Gain 0=1.0","audio:In 1","float:Gain 1=0.7"],"outputs":["audio:Out"]},
+    {"id":"fin","type":"msio","title":"On Finished","col":3,"row":0,"dy":20,"inputs":["trigger:"]},
+    {"id":"om","type":"msio","title":"Out Mono","col":3,"row":1,"dy":30,"inputs":["audio:"]}
+  ],
+  "links": [
+    "play.out -> w1.play",
+    "play.out -> w2.play",
+    "w1.onfinished -> acc.in0",
+    "w2.onfinished -> acc.in1",
+    "w1.outmono -> mix.in0",
+    "w2.outmono -> mix.in1",
+    "acc.out -> fin.in",
+    "mix.out -> om.in"
+  ]
+}
+```
+
 Use **Promote to Graph Input** for values gameplay must set, and **Promote to Graph Variable** for internal state such as arrays and counters. Graph Inputs can be Float, Int32, Bool, Trigger, Object (`USoundWave`), Enum, or array types; gameplay controls Graph Inputs, not Graph Variables.
 
 ## Node library essentials
