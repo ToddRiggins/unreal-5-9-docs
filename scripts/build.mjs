@@ -8,10 +8,13 @@ import hljs from 'highlight.js';
 import { SITE, SECTIONS, SECTION_BY_ID, LEARNING_PATHS, COVERAGE_GAPS, SOURCES } from '../src/site.config.mjs';
 import { CURATED_API } from '../src/api-curated.mjs';
 import * as T from '../src/templates.mjs';
+import { renderBlueprintSvg } from './blueprint-svg.mjs';
 
 const DIST = 'dist';
 const CONTENT = 'content/docs';
 const TODAY = SITE.updated;
+const BLUEPRINT_SVGS = new Map(); // file name -> svg markup, written to dist/assets/blueprints/
+const BLUEPRINT_WARNINGS = [];
 
 // ---------- utilities ----------
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -165,6 +168,22 @@ function postprocessHtml(html, ctx) {
     const cls = $code.attr('class') || '';
     const lang = cls.replace(/^language-/, '').trim();
     const text = $code.text().replace(/\n$/, '');
+    // Blueprint graph diagrams: ```blueprint fences containing a JSON graph spec render to an Unreal-style SVG.
+    if ((lang === 'blueprint' || lang === 'bp') && text.trim().startsWith('{')) {
+      let spec;
+      try { spec = JSON.parse(text); } catch (e) { throw new Error(`Blueprint diagram JSON error in ${ctx.slug || 'page'}: ${e.message}`); }
+      ctx.bpCounter = (ctx.bpCounter || 0) + 1;
+      const base = (ctx.slug || 'page').replace(/[^a-z0-9]+/gi, '-');
+      const fileName = `${base}-${String(spec.id || ctx.bpCounter).replace(/[^a-z0-9-]+/gi, '-').toLowerCase()}.svg`;
+      if (BLUEPRINT_SVGS.has(fileName)) throw new Error(`Duplicate Blueprint diagram file name ${fileName}`);
+      const { svg, width, height, warnings } = renderBlueprintSvg(spec, { name: fileName });
+      BLUEPRINT_WARNINGS.push(...warnings);
+      BLUEPRINT_SVGS.set(fileName, svg);
+      const alt = spec.title || spec.caption || 'Unreal Engine Blueprint graph';
+      const cap = spec.caption ? `<figcaption>${esc(spec.caption)}</figcaption>` : '';
+      $code.parent('pre').replaceWith(`<figure class="figure bp-figure" data-graph="${esc(spec.graph || 'Blueprint Graph')}"><img class="bp-diagram" src="${ctx.prefix}assets/blueprints/${fileName}" alt="${esc(alt)}" width="${width}" height="${height}" loading="lazy" decoding="async">${cap}</figure>`);
+      return;
+    }
     const { html: inner, label, langClass } = highlightCode(text, lang);
     const $pre = $code.parent('pre');
     const block = `<div class="code-block"><div class="cb-head"><span class="cb-lang">${esc(label)}</span><button class="copy-btn" type="button" data-copy aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="hljs language-${esc(langClass)}">${inner}</code></pre></div>`;
@@ -327,13 +346,17 @@ for (const sec of SECTIONS) {
 // render markdown pages
 const rendered = new Map();
 for (const page of pages) {
-  const ctx = { prefix: '../../../', tabCounter: 0 };
+  const ctx = { prefix: '../../../', tabCounter: 0, slug: page.slug, bpCounter: 0 };
   const { html, toc, text } = renderMarkdown(page.body, ctx);
   const words = text.split(/\s+/).filter(Boolean).length;
   page.wordCount = words; page.readingTime = Math.max(1, Math.round(words / 215));
   page.text = text; page.toc = toc; page.contentHtml = html;
   rendered.set(page.slug, page);
 }
+
+// Blueprint diagrams
+for (const [fileName, svg] of BLUEPRINT_SVGS) await write(path.join('assets/blueprints', fileName), svg);
+if (BLUEPRINT_WARNINGS.length) { console.warn(`Blueprint diagram layout warnings (${BLUEPRINT_WARNINGS.length}):`); for (const w of BLUEPRINT_WARNINGS) console.warn('  - ' + w); }
 
 // docs pages
 for (let i = 0; i < pages.length; i++) {
@@ -616,6 +639,7 @@ await fs.writeFile('404.html', root404);
 const totalWords = pages.reduce((n, p) => n + p.wordCount, 0);
 console.log(`Built ${pages.length} docs pages, ${SECTIONS.length} sections, ${totalWords.toLocaleString()} words.`);
 for (const sec of SECTIONS) console.log(`  ${sec.id.padEnd(11)} ${String(pagesBySection[sec.id].length).padStart(2)} pages`);
+console.log(`Blueprint diagrams: ${BLUEPRINT_SVGS.size} SVGs in dist/assets/blueprints/`);
 console.log(`API index: ${apiData.count} symbols, ${apiData.curated.length} curated; palette top ${apiData.top.length}`);
 console.log(`Search index size: ${(fss.statSync(path.join(DIST, 'assets/js/search-index.js')).size / 1024).toFixed(0)} KB; API data: ${(fss.statSync(path.join(DIST, 'assets/data/api-index.js')).size / 1024).toFixed(0)} KB`);
 console.log('Root 404: 404.html → styled not-found page using dist/ assets');

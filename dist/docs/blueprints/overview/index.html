@@ -321,12 +321,12 @@
     <p class="lead">What Blueprints are, the Blueprint asset types, a tour of the Blueprint Editor, the build-compile-test workflow, and when to choose C++ instead.</p>
     <div class="doc-meta">
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
-  <path d="M12 6v6l4 2" /></svg> 7 min read</span>
+  <path d="M12 6v6l4 2" /></svg> 8 min read</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 1,524 words</span>
+  <path d="M16 17H8" /></svg> 1,657 words</span>
       <span class="meta-pill">Beginner</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
@@ -415,6 +415,8 @@
 <li><strong>Event Graph</strong> reacts to gameplay events: <code>Event BeginPlay</code>, <code>Event Tick</code>, overlaps, input, custom events, and network RPCs. Each event node starts an execution chain that runs only when that event fires.</li>
 <li><strong>Construction Script</strong> runs when an actor spawns (editor or runtime) and re-runs in the editor whenever you move the actor or change a property. It configures components per instance — sizing a fence to bridge a gap or coloring lights and particles.</li>
 </ul>
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/blueprints-overview-event-graph-anatomy.svg" alt="Event Graph anatomy: Event BeginPlay drives a Print String function call whose In String comes from the pure Get Display Name node reading Self" width="893" height="500" loading="lazy" decoding="async"><figcaption>Event Graph anatomy: the red event starts an execution chain (white wires), the blue function runs when its exec pin fires, and the green pure node has no exec pins — it computes Get Display Name on demand and feeds the string (magenta wire) into Print String.</figcaption></figure>
+<figure class="figure bp-figure" data-graph="Construction Script"><img class="bp-diagram" src="../../../assets/blueprints/blueprints-overview-construction-script.svg" alt="Construction Script pushing the instance-editable Color Target variable into the PointLight component with Set Light Color" width="740" height="260" loading="lazy" decoding="async"><figcaption>A typical Construction Script: whenever a placed instance is spawned, moved, or edited, it pushes the Instance Editable Color Target (Linear Color struct, blue wire) into the PointLight component, so each placed actor previews its own color in the editor.</figcaption></figure>
 <h3 id="toolbar-and-shortcuts"><a class="heading-anchor" href="#toolbar-and-shortcuts" aria-label="Link to Toolbar and shortcuts">#</a>Toolbar and shortcuts</h3>
 <p>The toolbar's <strong>Compile</strong> button validates the Blueprint and generates its class; <strong>Save</strong> writes the asset; <strong>Class Defaults</strong> opens class-level properties; <strong>Browse</strong> locates the asset. These shortcuts from the official Blueprint Editor Cheat Sheet are worth memorizing:</p>
 <div class="table-wrap"><table>
@@ -529,6 +531,7 @@
 <td>Text diffs and merges</td>
 </tr>
 </tbody></table></div>
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/blueprints-overview-cpp-exposure.svg" alt="C++ functions surfaced in Blueprint: a BlueprintImplementableEvent event, a BlueprintCallable Apply Damage node, and a BlueprintPure Get Health Percent node feeding a Branch" width="1199" height="460" loading="lazy" decoding="async"><figcaption>How C++ shows up in a graph: a UFUNCTION(BlueprintImplementableEvent) becomes a red event you implement, UFUNCTION(BlueprintCallable) becomes a blue node with exec pins, and UFUNCTION(BlueprintPure) becomes a green node with no exec pins. Here, a hypothetical C++ Health Component exposes Apply Damage and Get Health Percent.</figcaption></figure>
 <figure class="figure"><img src="../../../media/blueprint-14.webp" alt="BP_JumpPad variables overridden on a placed instance in the level editor" loading="lazy" decoding="async"><figcaption>Per-instance overrides in the Level Editor: the placed Jump Pad's Velocity is changed to 0, 0, 800 without editing the Blueprint asset.</figcaption></figure>
 <p>The productive pattern is a <strong>C++ base with Blueprint children</strong>: programmers mark functions <code>UFUNCTION(BlueprintCallable)</code>, expose tuning values with <code>UPROPERTY(EditAnywhere, BlueprintReadWrite)</code>, and provide <code>BlueprintImplementableEvent</code> hooks; designers create Blueprint subclasses for concrete actors, effects, and UI. See <a href="../../../docs/cpp/getting-started/index.html">C++ Getting Started</a> and <a href="../../../docs/cpp/reflection-and-macros/index.html">Reflection: UCLASS, UPROPERTY, UFUNCTION &amp; UHT</a>.</p>
 <h2 id="a-note-on-unreal-engine-6"><a class="heading-anchor" href="#a-note-on-unreal-engine-6" aria-label="Link to A note on Unreal Engine 6">#</a>A note on Unreal Engine 6</h2>

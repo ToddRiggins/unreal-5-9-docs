@@ -83,6 +83,31 @@ Create one from the AnimGraph with **right-click → State Machines → Add New 
 
 Transition details include **Blend Logic** (*Standard* or *Inertialization*), **Blend Duration**, and **Blend Profile**; inertialization requests need an Inertialization or Dead Blending node later in the AnimGraph.
 
+```blueprint
+{
+  "id": "state-machine",
+  "graph": "State Machine · Locomotion",
+  "gapX": 120,
+  "rowGap": 70,
+  "title": "Locomotion state machine: Entry to Idle/Run, Idle/Run to Jump Start when Is Falling, Jump Start to Fall Loop, Fall Loop to Land when not falling, and Land back to Idle/Run",
+  "caption": "Inside the Locomotion state machine: Entry sets the default state, each state holds its own pose graph, and every arrow is a transition whose rule (circle icon) returns true to fire — here driven by the Is Falling variable and each state's remaining animation time.",
+  "nodes": [
+    {"id":"entry","type":"sm-entry","title":"Entry","col":0,"row":1},
+    {"id":"idle","type":"state","title":"Idle/Run","subtitle":"Blend Space Player","col":1,"row":1},
+    {"id":"jump","type":"state","title":"Jump Start","subtitle":"Sequence Player","col":2,"row":0},
+    {"id":"fall","type":"state","title":"Fall Loop","subtitle":"Sequence Player","col":3,"row":1},
+    {"id":"land","type":"state","title":"Land","subtitle":"Sequence Player","col":2,"row":2}
+  ],
+  "links": [
+    "entry => idle",
+    "idle => jump : Is Falling",
+    "jump => fall : Time Remaining < 0.1",
+    "fall => land : NOT Is Falling",
+    "land => idle : Time Remaining < 0.1"
+  ]
+}
+```
+
 **Conduits** are graph-less states that only route transitions. Use them as shared junctions so one rule replaces duplicated exits. Enable **Allow Conduit Entry States** on the State Machine node if conduits may be entry points.
 
 ## Event Graph, variables, and thread safety
@@ -95,6 +120,41 @@ Transition details include **Blend Logic** (*Standard* or *Inertialization*), **
 | `Blueprint Post Evaluate Animation` | `NativePostEvaluateAnimation()` | Game thread |
 
 Epic's header recommends gathering data from components and actors in `NativeUpdateAnimation`, then doing the bulk of the work in `NativeThreadSafeUpdateAnimation`, which runs on a worker thread just before the graph update. In Blueprint, mark variables read by the thread-safe update as **Thread Safe** and only read thread-safe data there.
+
+```blueprint
+{
+  "id": "update-animation",
+  "graph": "Event Graph",
+  "gapX": 52,
+  "rowGap": 64,
+  "title": "Animation Blueprint Event Graph: Event Blueprint Update Animation checks Try Get Pawn Owner with Is Valid, sets Ground Speed from Vector Length XY of the velocity and Is Falling from the movement component",
+  "caption": "AnimBP Event Graph (game thread): Try Get Pawn Owner is guarded by Is Valid (the editor preview has no pawn), then Ground Speed = Vector Length XY of Get Velocity and Is Falling = the movement component's Is Falling. The AnimGraph and transitions only read these cached variables.",
+  "nodes": [
+    {"id":"ev","type":"event","title":"Event Blueprint Update Animation","col":0,"row":0,"outputs":["exec","float:Delta Time X"]},
+    {"id":"pawn","type":"pure","title":"Try Get Pawn Owner","subtitle":"Target is Anim Instance","col":0,"row":0,"inputs":["object:Target=self"],"outputs":["object:Return Value"]},
+    {"id":"iv","type":"macro","title":"Is Valid","col":1,"row":0,"inputs":["exec","object:Input Object"],"outputs":["exec:Is Valid","exec:Is Not Valid"]},
+    {"id":"vel","type":"pure","title":"Get Velocity","subtitle":"Target is Actor","col":2,"row":0,"dy":70,"inputs":["object:Target"],"outputs":["vector:Return Value"]},
+    {"id":"len","type":"pure","title":"Vector Length XY","col":3,"row":0,"dy":70,"inputs":["vector:A"],"outputs":["float:Return Value"]},
+    {"id":"set1","type":"set","col":4,"row":0,"inputs":["exec","float:Ground Speed"],"outputs":["exec","float"]},
+    {"id":"pawn2","type":"pure","title":"Try Get Pawn Owner","subtitle":"Target is Anim Instance","col":1,"row":1,"inputs":["object:Target=self"],"outputs":["object:Return Value"]},
+    {"id":"gmc","type":"pure","title":"Get Movement Component","subtitle":"Target is Pawn","col":2,"row":1,"inputs":["object:Target"],"outputs":["object:Return Value"]},
+    {"id":"fall","type":"pure","title":"Is Falling","col":3,"row":1,"inputs":["object:Target"],"outputs":["bool:Return Value"]},
+    {"id":"set2","type":"set","col":4,"row":1,"inputs":["exec","bool:Is Falling"],"outputs":["exec","bool"]}
+  ],
+  "links": [
+    "ev -> iv",
+    "pawn.returnvalue -> iv.inputobject",
+    "pawn.returnvalue -> vel.target",
+    "iv.isvalid -> set1",
+    "vel.returnvalue -> len.a",
+    "len.returnvalue -> set1.groundspeed",
+    "set1 -> set2",
+    "pawn2.returnvalue -> gmc.target",
+    "gmc.returnvalue -> fall.target",
+    "fall.returnvalue -> set2.isfalling"
+  ]
+}
+```
 
 ```cpp
 // MyAnimInstance.h
@@ -164,6 +224,52 @@ void UMyAnimInstance::NativeThreadSafeUpdateAnimation(float DeltaSeconds)
 
 An **Animation Montage** is a triggered animation asset built from **Sections**, **Slots**, and **Slot Groups**. Place a **Slot** node (default `DefaultSlot`) in the AnimGraph before Output Pose; the montage plays into the matching slot and overrides the pose beneath it. Use separate slot groups when upper- and lower-body actions must play together.
 
+```blueprint
+{
+  "id": "animgraph-slot",
+  "graph": "AnimGraph",
+  "gapX": 70,
+  "title": "AnimGraph: the Locomotion state machine feeds Slot DefaultSlot, which feeds Output Pose",
+  "caption": "The minimal montage-ready AnimGraph: the Locomotion state machine's pose (white pose wire) passes through Slot 'DefaultSlot' before Output Pose, so any montage played on DefaultSlot overrides the locomotion pose while it plays.",
+  "nodes": [
+    {"id":"sm","type":"anim","title":"Locomotion","subtitle":"State Machine","col":0,"outputs":["pose"]},
+    {"id":"slot","type":"anim","title":"Slot 'DefaultSlot'","col":1,"inputs":["pose:Source"],"outputs":["pose"]},
+    {"id":"out","type":"anim","title":"Output Pose","subtitle":"Animation Graph","col":2,"inputs":["pose:Result"]}
+  ],
+  "links": [
+    "sm.out -> slot.source",
+    "slot.out -> out.result"
+  ]
+}
+```
+
+```blueprint
+{
+  "id": "layered-blend",
+  "graph": "AnimGraph",
+  "gapX": 64,
+  "rowGap": 30,
+  "title": "AnimGraph upper-body layering: Locomotion is saved to a cached pose, one copy feeds the Base Pose of Layered blend per bone and another goes through Slot UpperBody into Blend Poses 0, then Output Pose",
+  "caption": "Upper-body layering: the Locomotion state machine is stored once with Save cached pose, then read twice with Use cached pose. One copy is the Base Pose; the other passes through Slot 'UpperBody' into Blend Poses 0 of Layered blend per bone (Branch Filter on spine_01 in Details), so upper-body montages play while the legs keep running.",
+  "nodes": [
+    {"id":"sm","type":"anim","title":"Locomotion","subtitle":"State Machine","col":0,"row":0,"outputs":["pose"]},
+    {"id":"save","type":"anim","title":"Save cached pose 'Locomotion'","col":1,"row":0,"inputs":["pose"]},
+    {"id":"use1","type":"anim","title":"Use cached pose 'Locomotion'","col":0,"row":1,"outputs":["pose"]},
+    {"id":"use2","type":"anim","title":"Use cached pose 'Locomotion'","col":0,"row":2,"outputs":["pose"]},
+    {"id":"slot","type":"anim","title":"Slot 'UpperBody'","col":1,"row":2,"inputs":["pose:Source"],"outputs":["pose"]},
+    {"id":"lbpb","type":"anim","title":"Layered blend per bone","col":2,"row":1,"dy":20,"inputs":["pose:Base Pose","pose:Blend Poses 0","float:Blend Weights 0=1.0"],"outputs":["pose"]},
+    {"id":"out","type":"anim","title":"Output Pose","subtitle":"Animation Graph","col":3,"row":1,"dy":20,"inputs":["pose:Result"]}
+  ],
+  "links": [
+    "sm.out -> save.in",
+    "use1.out -> lbpb.basepose",
+    "use2.out -> slot.source",
+    "slot.out -> lbpb.blendposes0",
+    "lbpb.out -> out.result"
+  ]
+}
+```
+
 - **Play Anim Montage** is the simple Blueprint entry; **Play Montage** adds **On Completed**, **On Blend Out**, **On Interrupted**, **On Notify Begin**, **On Notify End**, and **Notify Name**.
 - C++ playback lives on `UAnimInstance`:
 
@@ -178,6 +284,31 @@ if (UAnimInstance* Anim = GetMesh()->GetAnimInstance())
 ```
 
 Verified `UAnimInstance` methods include `Montage_Play` (returning a float play length), `Montage_Stop`, `Montage_JumpToSection`, `Montage_SetPlayRate`, `Montage_IsPlaying`, and `Montage_GetPosition`.
+
+```blueprint
+{
+  "id": "play-montage",
+  "graph": "Event Graph",
+  "gapX": 60,
+  "title": "Character Event Graph: the Attack custom event calls Play Montage on the Mesh with AM_Attack; On Notify Begin applies melee damage and On Completed and On Interrupted clear Is Attacking",
+  "caption": "Play Montage (latent, clock icon) on the character's Mesh: the top exec pin continues immediately, On Notify Begin fires at the montage's notify (passing Notify Name), and On Completed / On Interrupted are where the attack state is cleared. Play Anim Montage is simpler but has none of these callbacks.",
+  "nodes": [
+    {"id":"ev","type":"event","title":"Attack","subtitle":"Custom Event","col":0,"outputs":["exec"]},
+    {"id":"mesh","type":"variable","title":"Mesh","col":0,"dy":12,"outputs":["object"]},
+    {"id":"pm","type":"function","title":"Play Montage","latent":true,"col":1,"inputs":["exec","object:In Skeletal Mesh Component","object:Montage to Play=AM_Attack","float:Play Rate=1.0","float:Starting Position=0.0","name:Starting Section=None","bool:Should Stop All Montages=true"],"outputs":["exec","exec:On Completed","exec:On Blend Out","exec:On Interrupted","exec:On Notify Begin","exec:On Notify End","name:Notify Name"]},
+    {"id":"set","type":"set","col":2,"inputs":["exec","bool:Is Attacking=false"],"outputs":["exec","bool"]},
+    {"id":"dmg","type":"function","title":"Apply Melee Damage","subtitle":"Target is BP Character","col":2,"dy":6,"inputs":["exec","object:Target=self","name:Notify Name"],"outputs":["exec"]}
+  ],
+  "links": [
+    "ev -> pm",
+    "mesh.out -> pm.inskeletalmeshcomponent",
+    "pm.oncompleted -> set",
+    "pm.oninterrupted -> set",
+    "pm.onnotifybegin -> dmg",
+    "pm.notifyname -> dmg.notifyname"
+  ]
+}
+```
 
 ## Anim Notifies, Notify States, and Events
 

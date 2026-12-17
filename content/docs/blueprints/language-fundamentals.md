@@ -66,6 +66,35 @@ Add variables from **My Blueprint → + Add → Variable**, then set type and de
 
 Drag variables from My Blueprint into a graph: <kbd>Ctrl</kbd> forces **Get**, <kbd>Alt</kbd> forces **Set**, and dropping on a compatible pin creates a connected node.
 
+```blueprint
+{
+  "id": "get-set-branch",
+  "graph": "Event Graph",
+  "gapX": 56,
+  "title": "Custom event Take Hit subtracts Damage from Health, sets Health, and branches to Destroy Actor when Health is at or below zero",
+  "caption": "Variables and flow control together: Take Hit reads Health (Get), subtracts Damage, writes the result (SET), then a Branch tests Health <= 0 and only the True path runs Destroy Actor. Green wires carry floats, red wires carry booleans, white wires carry execution.",
+  "nodes": [
+    {"id":"ev","type":"event","title":"Take Hit","subtitle":"Custom Event","col":0,"outputs":["exec","float:Damage"]},
+    {"id":"hget","type":"variable","title":"Health","col":0,"outputs":["float"],"dy":8},
+    {"id":"sub","type":"math","title":"−","col":1,"dy":80,"inputs":["float","float"],"outputs":["float"]},
+    {"id":"set","type":"set","col":2,"inputs":["exec","float:Health"],"outputs":["exec","float"]},
+    {"id":"lte","type":"math","title":"<=","col":3,"dy":70,"inputs":["float","float=0.0"],"outputs":["bool"]},
+    {"id":"br","type":"flow","title":"Branch","col":4,"inputs":["exec","bool:Condition"],"outputs":["exec:True","exec:False"]},
+    {"id":"destroy","type":"function","title":"Destroy Actor","subtitle":"Target is Actor","col":5,"inputs":["exec","object:Target=self"],"outputs":["exec"]}
+  ],
+  "links": [
+    "ev -> set",
+    "hget.out -> sub.in",
+    "ev.damage -> sub.in2",
+    "sub.out -> set.health",
+    "set -> br",
+    "set.out -> lte.in",
+    "lte.out -> br.condition",
+    "br.true -> destroy"
+  ]
+}
+```
+
 ## Nodes: events, functions, pure and impure
 
 Events, function calls, and flow control are **impure**: they have exec pins and run when those pins fire. Pure nodes (green, no exec pins) compute a value whenever an output is requested.
@@ -86,9 +115,68 @@ For graph readability, press <kbd>C</kbd> with nodes selected to wrap them in a 
 | **While Loop** | Repeats while a condition is true. | Ensure it can become false; a bad loop freezes the game thread. |
 | **Switch on …** | Routes by Integer, String, Name, or Enum. | Cleaner than chained Branches. |
 
+```blueprint
+{
+  "id": "for-each-loop",
+  "graph": "Event Graph",
+  "gapX": 60,
+  "title": "Event BeginPlay gets all BP_Lamp actors, loops over the array with For Each Loop hiding each actor, then prints a message on Completed",
+  "caption": "For Each Loop over an array: Get All Actors Of Class returns an Actor array (grid pin), Loop Body fires once per element with Array Element and Array Index, and Completed fires once after the last element.",
+  "nodes": [
+    {"id":"ev","type":"event","title":"Event BeginPlay","col":0,"outputs":["exec"]},
+    {"id":"gaa","type":"function","title":"Get All Actors Of Class","subtitle":"Target is Kismet System Library","col":1,"inputs":["exec","class:Actor Class=BP_Lamp"],"outputs":["exec","actor[]:Out Actors"]},
+    {"id":"loop","type":"flow","title":"For Each Loop","col":2,"inputs":["exec","actor[]:Array"],"outputs":["exec:Loop Body","actor:Array Element","int:Array Index","exec:Completed"]},
+    {"id":"hide","type":"function","title":"Set Actor Hidden In Game","subtitle":"Target is Actor","col":3,"inputs":["exec","actor:Target","bool:New Hidden=true"],"outputs":["exec"]},
+    {"id":"print","type":"function","title":"Print String","subtitle":"Target is Kismet System Library","col":3,"inputs":["exec","string:In String=All lamps hidden"],"outputs":["exec"]}
+  ],
+  "links": [
+    "ev -> gaa",
+    "gaa -> loop",
+    "gaa.outactors -> loop.array",
+    "loop.loopbody -> hide",
+    "loop.arrayelement -> hide.target",
+    "loop.completed -> print"
+  ]
+}
+```
+
 ### Timers and latent nodes
 
 **Delay** resumes a chain later; **Timeline** evaluates curves with `Update` and `Finished`; **Set Timer by Event** and **Set Timer by Function Name** schedule callbacks and return a Timer Handle. Use timers instead of Tick, store the handle, and call **Clear and Invalidate Timer by Handle** to stop it or in `EndPlay`.
+
+```blueprint
+{
+  "id": "timers",
+  "graph": "Event Graph",
+  "gapX": 56,
+  "rowGap": 46,
+  "title": "Set Timer by Event schedules a looping Regenerate custom event every 0.5 seconds, stores the Timer Handle, and End Play clears it",
+  "caption": "Timers instead of Tick: BeginPlay schedules the Regenerate custom event every 0.5 s (its red delegate pin wires into Event), stores the returned Timer Handle in Regen Timer, and End Play calls Clear and Invalidate Timer by Handle so the callback never outlives the actor.",
+  "nodes": [
+    {"id":"bp","type":"event","title":"Event BeginPlay","col":0,"row":0,"outputs":["exec"]},
+    {"id":"regen","type":"event","title":"Regenerate","subtitle":"Custom Event","col":0,"row":1,"outputs":["delegate","exec"]},
+    {"id":"timer","type":"function","title":"Set Timer by Event","subtitle":"Target is Kismet System Library","col":1,"row":0,"inputs":["exec","delegate:Event","float:Time=0.5","bool:Looping=true","float:Initial Start Delay=0.0","float:Initial Start Delay Variance=0.0"],"outputs":["exec","struct:Return Value"]},
+    {"id":"seth","type":"set","col":2,"row":0,"inputs":["exec","struct:Regen Timer"],"outputs":["exec","struct"]},
+    {"id":"hget","type":"variable","title":"Health","col":1,"row":1,"dy":104,"outputs":["float"]},
+    {"id":"add","type":"math","title":"+","col":2,"row":1,"dy":96,"inputs":["float","float=5.0"],"outputs":["float"]},
+    {"id":"sethealth","type":"set","col":3,"row":1,"inputs":["exec","float:Health"],"outputs":["exec","float"]},
+    {"id":"endplay","type":"event","title":"Event End Play","col":0,"row":2,"outputs":["exec","enum:End Play Reason"]},
+    {"id":"rt","type":"variable","title":"Regen Timer","col":0,"row":2,"dy":6,"outputs":["struct"]},
+    {"id":"clear","type":"function","title":"Clear and Invalidate Timer by Handle","subtitle":"Target is Kismet System Library","col":1,"row":2,"inputs":["exec","struct:Handle"],"outputs":["exec"]}
+  ],
+  "links": [
+    "bp -> timer",
+    "regen.out -> timer.event",
+    "timer -> seth",
+    "timer.returnvalue -> seth.regentimer",
+    "regen.then -> sethealth",
+    "hget.out -> add.in",
+    "add.out -> sethealth.health",
+    "endplay -> clear",
+    "rt.out -> clear.handle"
+  ]
+}
+```
 
 ## Casting and the Cast Failed pitfall
 
@@ -97,6 +185,33 @@ For graph readability, press <kbd>C</kbd> with nodes selected to wrap them in a 
 ![Cast To PlayerController with Cast Failed left unconnected](media/enhanced-input/07.png "A Cast To PlayerController node in a BeginPlay chain. If the object is not a Player Controller, execution exits through Cast Failed.")
 
 The classic mistake is leaving `Cast Failed` unconnected: when an overlap or trace hits a wall or different pawn, the chain silently stops. Wire `Cast Failed` to a log or fallback, never assume a hit is the player, cast once and cache the result instead of casting on Tick, and prefer an **Interface** when unrelated classes share a call.
+
+```blueprint
+{
+  "id": "cast-failed",
+  "graph": "Event Graph",
+  "gapX": 64,
+  "title": "Event ActorBeginOverlap casts Other Actor to BP_FirstPersonCharacter; success caches Player Ref, Cast Failed logs a message instead of silently stopping",
+  "caption": "Handling both cast outcomes: on success the typed As BP First Person Character reference is cached in Player Ref (cast once, reuse later); Cast Failed is wired to a log-only Print String so overlaps from other actors are visible instead of silently ending the chain.",
+  "nodes": [
+    {"id":"ev","type":"event","title":"Event ActorBeginOverlap","col":0,"outputs":["exec","actor:Other Actor"]},
+    {"id":"cast","type":"cast","title":"Cast To BP_FirstPersonCharacter","col":1,"inputs":["exec","object:Object"],"outputs":["exec","exec:Cast Failed","object:As BP First Person Character"]},
+    {"id":"setref","type":"set","col":2,"inputs":["exec","object:Player Ref"],"outputs":["exec","object"]},
+    {"id":"fail","type":"function","title":"Print String","subtitle":"Target is Kismet System Library","col":2,"dy":52,"inputs":["exec","string:In String=Overlap ignored: not the player","bool:Print to Screen=false","bool:Print to Log=true"],"outputs":["exec"]}
+  ],
+  "links": [
+    "ev -> cast",
+    "ev.otheractor -> cast.object",
+    "cast.then -> setref",
+    "cast.asbpfirstpersoncharacter -> setref.playerref",
+    "cast.castfailed -> fail"
+  ],
+  "comments": [
+    {"title":"Success: cache the typed reference","nodes":["setref"],"color":"#3fa35f"},
+    {"title":"Cast Failed: log it, never leave it empty","nodes":["fail"],"color":"#d19a2a"}
+  ]
+}
+```
 
 ## Interfaces
 
@@ -148,6 +263,48 @@ void UHealthComponent::ApplyDamage(float Amount)
 4. Call **Unbind Event from OnHealthChanged** or **Unbind All Events** when the listener is removed.
 :::
 :::
+
+```blueprint
+{
+  "id": "event-dispatcher",
+  "graph": "Event Graph",
+  "gapX": 60,
+  "rowGap": 92,
+  "rowGaps": [
+    92,
+    40
+  ],
+  "title": "Event Dispatcher: the character's Apply Damage function calls On Health Changed; the HUD binds HandleHealthChanged in Event Construct and updates its progress bar",
+  "caption": "One dispatcher, two Blueprints: the owner only calls On Health Changed with the new value; the HUD binds its HandleHealthChanged custom event in Event Construct (red delegate wire) and converts the value to a 0–1 percent for the Health Bar. The owner never references the HUD.",
+  "nodes": [
+    {"id":"fn","type":"entry","title":"Apply Damage","col":0,"row":0,"outputs":["exec","float:Amount"]},
+    {"id":"h","type":"variable","title":"Health","col":1,"row":0,"dy":64,"outputs":["float"]},
+    {"id":"call","type":"function","title":"Call On Health Changed","icon":"envelope","col":2,"row":0,"inputs":["exec","object:Target=self","float:New Health"],"outputs":["exec"]},
+    {"id":"con","type":"event","title":"Event Construct","col":0,"row":1,"outputs":["exec"]},
+    {"id":"mc","type":"variable","title":"My Character","col":0,"row":1,"outputs":["object"]},
+    {"id":"bind","type":"function","title":"Bind Event to On Health Changed","col":1,"row":1,"inputs":["exec","object:Target","delegate:Event"],"outputs":["exec"]},
+    {"id":"handler","type":"event","title":"HandleHealthChanged","subtitle":"Custom Event","col":0,"row":2,"outputs":["delegate","exec","float:New Health"]},
+    {"id":"bar","type":"variable","title":"Health Bar","col":1,"row":2,"outputs":["object"]},
+    {"id":"div","type":"math","title":"/","col":1,"row":2,"dy":60,"inputs":["float","float=100.0"],"outputs":["float"]},
+    {"id":"pct","type":"function","title":"Set Percent","subtitle":"Target is Progress Bar","col":2,"row":2,"inputs":["exec","object:Target","float:In Percent"],"outputs":["exec"]}
+  ],
+  "links": [
+    "fn -> call",
+    "h.out -> call.newhealth",
+    "con -> bind",
+    "mc.out -> bind.target",
+    "handler.out -> bind.event",
+    "handler.then -> pct",
+    "handler.newhealth -> div.in",
+    "div.out -> pct.inpercent",
+    "bar.out -> pct.target"
+  ],
+  "comments": [
+    {"title":"Owner · BP_FirstPersonCharacter › Apply Damage","nodes":["fn","h","call"],"color":"#3d86c6"},
+    {"title":"Listener · HUD Widget Blueprint › Event Graph","nodes":["con","mc","bind","handler","div","bar","pct"],"color":"#8b5cf6"}
+  ]
+}
+```
 
 ## Blueprint Native Events and Implementable Events
 

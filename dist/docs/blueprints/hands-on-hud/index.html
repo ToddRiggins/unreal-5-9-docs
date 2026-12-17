@@ -321,12 +321,12 @@
     <p class="lead">Build a working UMG HUD in Blueprint: lay out health, energy, and ammo widgets, spawn them from the character, bind values, and test in PIE.</p>
     <div class="doc-meta">
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
-  <path d="M12 6v6l4 2" /></svg> 7 min read</span>
+  <path d="M12 6v6l4 2" /></svg> 8 min read</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 1,580 words</span>
+  <path d="M16 17H8" /></svg> 1,709 words</span>
       <span class="meta-pill">Beginner</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
@@ -385,6 +385,7 @@
 </tr>
 </tbody></table></div>
 <p>Add test hooks in the Event Graph: on Jump, subtract <code>0.25</code> from <code>Energy</code>; on an <strong>F</strong> key event, subtract <code>0.25</code> from <code>Health</code>; on <strong>R</strong>, set <code>Ammo</code> to <code>MaxAmmo</code>. Compile and save.</p>
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/blueprints-hands-on-hud-test-hooks.svg" alt="Test hooks in BP_FirstPersonCharacter: On Jumped subtracts 0.25 from Energy, the F key subtracts 0.25 from Health, and R sets Ammo to MaxAmmo" width="668" height="574" loading="lazy" decoding="async"><figcaption>BP_FirstPersonCharacter test hooks: Event On Jumped drains Energy by 0.25, the F key drains Health by 0.25, and R refills Ammo from MaxAmmo (cyan integer wires). Each chain is read → math → SET, so the HUD bindings have something to show.</figcaption></figure>
 <h2 id="3-spawn-the-hud-from-beginplay"><a class="heading-anchor" href="#3-spawn-the-hud-from-beginplay" aria-label="Link to 3. Spawn the HUD from BeginPlay">#</a>3. Spawn the HUD from BeginPlay</h2>
 <ol class="steps-list">
 <li>In <code>BP_FirstPersonCharacter</code>'s Event Graph, add <strong>Event Begin Play</strong> followed by <strong>Create Widget</strong>, with <strong>Class</strong> set to <code>HUD</code>.</li>
@@ -432,6 +433,7 @@
 
 <figure class="figure"><img src="../../../media/umg-39.png" alt="Event Construct casting the player character to BP_FirstPersonCharacter" loading="lazy" decoding="async"><figcaption>Event Construct → Get Player Character → Cast To BP_FirstPersonCharacter; the As pin is promoted to My Character.</figcaption></figure>
 <figure class="figure"><img src="../../../media/umg-42.png" alt="Progress bar Percent binding reading Health from My Character" loading="lazy" decoding="async"><figcaption>A binding graph for a Progress Bar's Percent pin: My Character → Get Health → Return Node.</figcaption></figure>
+<figure class="figure bp-figure" data-graph="Function · Get Health Percent"><img class="bp-diagram" src="../../../assets/blueprints/blueprints-hands-on-hud-binding-guard.svg" alt="Progress bar binding function guarded with Is Valid: returns My Character's Health when valid and 0.0 when My Character is not valid" width="804" height="300" loading="lazy" decoding="async"><figcaption>A guarded Percent binding (the generated binding function, renamed Get Health Percent): Is Valid checks the cached My Character reference; the valid path returns its Health, the Is Not Valid path returns 0.0, so the bar never reads a null object.</figcaption></figure>
 <p>Now do the same for the ammo counter. In <code>HUD_AmmoCount</code> → <strong>Graph</strong>, repeat the <code>Event Construct → Get Player Character → Cast To BP_FirstPersonCharacter → Set My Character</code> setup and compile. In the <strong>Designer</strong>, select the first <code>25</code> Text widget, click <strong>Bind</strong> for its text, and choose <strong>Create Binding</strong>. In the binding graph connect <code>My Character → Get Ammo</code> to the <strong>Return Node</strong> (a <strong>To Text</strong> conversion node is inserted automatically). Repeat for the second <code>25</code> text using <strong>Get MaxAmmo</strong>, or leave it static if max ammo never changes. Compile and save.</p>
 <div class="callout note" role="note"><span class="callout-title">Bindings run repeatedly</span>
 <p>A binding function runs whenever UMG refreshes the widget, so keep bindings tiny and side-effect free. For busy HUDs, push updates from gameplay events or use a ViewModel — see <a href="../../../docs/audio-ui/viewmodel-commonui/index.html">UMG ViewModel &amp; In-World Widgets</a>.</p>
@@ -445,6 +447,7 @@
 <li>In <strong>OnFireProjectile</strong>, add a <strong>Branch</strong> on <code>FirstPersonCharacterReference → Get Ammo &gt; 0</code> before the firing logic. After Montage Play, subtract <code>1</code> from <code>Ammo</code> and set it on the character. Compile and save.</li>
 </ol>
 
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/blueprints-hands-on-hud-rifle-pickup.svg" alt="BP_Rifle overlap: Create HUD Ammo Count Widget, promote it to HUD Ammo Count Ref, Add to Viewport, then continue to the existing Cast To BP_FirstPersonCharacter" width="1530" height="478" loading="lazy" decoding="async"><figcaption>BP_Rifle's pickup overlap after the edit: Create Widget (shown as Create HUD Ammo Count Widget once Class is set) → SET HUD Ammo Count Ref → Add to Viewport, then on into the template's existing Cast To BP_FirstPersonCharacter, which still receives Other Actor through a reroute.</figcaption></figure>
 <h2 id="8-test-in-pie"><a class="heading-anchor" href="#8-test-in-pie" aria-label="Link to 8. Test in PIE">#</a>8. Test in PIE</h2>
 <p>Press <strong>Play</strong> (<kbd>Alt</kbd>+<kbd>P</kbd>). The health and energy bars appear upper-left at full. Jump (<kbd>Space</kbd>) to drain energy, press <kbd>F</kbd> to drain health, pick up the rifle to add the ammo counter, fire to decrement ammo, and press <kbd>R</kbd> to reload. If a bar does not move, check the cast and <code>My Character</code> validity; if the ammo widget never appears, verify the overlap wiring in <code>BP_Rifle</code>.</p>
 <h2 id="the-same-hud-in-c"><a class="heading-anchor" href="#the-same-hud-in-c" aria-label="Link to The same HUD in C++">#</a>The same HUD in C++</h2>

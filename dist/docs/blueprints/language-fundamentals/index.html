@@ -321,12 +321,12 @@
     <p class="lead">Blueprint language reference: graph types, execution and data wires, variables, flow control, casting, interfaces, event dispatchers, and common compile errors.</p>
     <div class="doc-meta">
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
-  <path d="M12 6v6l4 2" /></svg> 7 min read</span>
+  <path d="M12 6v6l4 2" /></svg> 8 min read</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 1,525 words</span>
+  <path d="M16 17H8" /></svg> 1,741 words</span>
       <span class="meta-pill">Intermediate</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
@@ -457,6 +457,7 @@
 </tbody></table></div>
 <figure class="figure"><img src="../../../media/blueprint-14.webp" alt="Two editable Jump Pad variables appear in the Level Editor Details panel" loading="lazy" decoding="async"><figcaption>Instance Editable variables on placed actors in the level editor; each instance can override them.</figcaption></figure>
 <p>Drag variables from My Blueprint into a graph: <kbd>Ctrl</kbd> forces <strong>Get</strong>, <kbd>Alt</kbd> forces <strong>Set</strong>, and dropping on a compatible pin creates a connected node.</p>
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/blueprints-language-fundamentals-get-set-branch.svg" alt="Custom event Take Hit subtracts Damage from Health, sets Health, and branches to Destroy Actor when Health is at or below zero" width="1240" height="262" loading="lazy" decoding="async"><figcaption>Variables and flow control together: Take Hit reads Health (Get), subtracts Damage, writes the result (SET), then a Branch tests Health &lt;= 0 and only the True path runs Destroy Actor. Green wires carry floats, red wires carry booleans, white wires carry execution.</figcaption></figure>
 <h2 id="nodes-events-functions-pure-and-impure"><a class="heading-anchor" href="#nodes-events-functions-pure-and-impure" aria-label="Link to Nodes: events, functions, pure and impure">#</a>Nodes: events, functions, pure and impure</h2>
 <p>Events, function calls, and flow control are <strong>impure</strong>: they have exec pins and run when those pins fire. Pure nodes (green, no exec pins) compute a value whenever an output is requested.</p>
 <p>Pure nodes must be side-effect free. A pure function that rolls a random number or changes state may run more than once if its output feeds several places; when in doubt, make the function impure, call it once, and store the result.</p>
@@ -506,12 +507,15 @@
 <td>Cleaner than chained Branches.</td>
 </tr>
 </tbody></table></div>
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/blueprints-language-fundamentals-for-each-loop.svg" alt="Event BeginPlay gets all BP_Lamp actors, loops over the array with For Each Loop hiding each actor, then prints a message on Completed" width="1214" height="352" loading="lazy" decoding="async"><figcaption>For Each Loop over an array: Get All Actors Of Class returns an Actor array (grid pin), Loop Body fires once per element with Array Element and Array Index, and Completed fires once after the last element.</figcaption></figure>
 <h3 id="timers-and-latent-nodes"><a class="heading-anchor" href="#timers-and-latent-nodes" aria-label="Link to Timers and latent nodes">#</a>Timers and latent nodes</h3>
 <p><strong>Delay</strong> resumes a chain later; <strong>Timeline</strong> evaluates curves with <code>Update</code> and <code>Finished</code>; <strong>Set Timer by Event</strong> and <strong>Set Timer by Function Name</strong> schedule callbacks and return a Timer Handle. Use timers instead of Tick, store the handle, and call <strong>Clear and Invalidate Timer by Handle</strong> to stop it or in <code>EndPlay</code>.</p>
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/blueprints-language-fundamentals-timers.svg" alt="Set Timer by Event schedules a looping Regenerate custom event every 0.5 seconds, stores the Timer Handle, and End Play clears it" width="1046" height="696" loading="lazy" decoding="async"><figcaption>Timers instead of Tick: BeginPlay schedules the Regenerate custom event every 0.5 s (its red delegate pin wires into Event), stores the returned Timer Handle in Regen Timer, and End Play calls Clear and Invalidate Timer by Handle so the callback never outlives the actor.</figcaption></figure>
 <h2 id="casting-and-the-cast-failed-pitfall"><a class="heading-anchor" href="#casting-and-the-cast-failed-pitfall" aria-label="Link to Casting and the Cast Failed pitfall">#</a>Casting and the Cast Failed pitfall</h2>
 <p><strong>Cast To X</strong> checks whether an object is an instance of class <code>X</code> (or a subclass). Success gives a typed reference through the <code>As X</code> pin; failure exits through <strong>Cast Failed</strong>.</p>
 <figure class="figure"><img src="../../../media/enhanced-input/07.png" alt="Cast To PlayerController with Cast Failed left unconnected" loading="lazy" decoding="async"><figcaption>A Cast To PlayerController node in a BeginPlay chain. If the object is not a Player Controller, execution exits through Cast Failed.</figcaption></figure>
 <p>The classic mistake is leaving <code>Cast Failed</code> unconnected: when an overlap or trace hits a wall or different pawn, the chain silently stops. Wire <code>Cast Failed</code> to a log or fallback, never assume a hit is the player, cast once and cache the result instead of casting on Tick, and prefer an <strong>Interface</strong> when unrelated classes share a call.</p>
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/blueprints-language-fundamentals-cast-failed.svg" alt="Event ActorBeginOverlap casts Other Actor to BP_FirstPersonCharacter; success caches Player Ref, Cast Failed logs a message instead of silently stopping" width="1084" height="474" loading="lazy" decoding="async"><figcaption>Handling both cast outcomes: on success the typed As BP First Person Character reference is cached in Player Ref (cast once, reuse later); Cast Failed is wired to a log-only Print String so overlaps from other actors are visible instead of silently ending the chain.</figcaption></figure>
 <h2 id="interfaces"><a class="heading-anchor" href="#interfaces" aria-label="Link to Interfaces">#</a>Interfaces</h2>
 <p>A <strong>Blueprint Interface</strong> (<code>BPI_</code>) declares function names and parameters only — no variables, components, or graphs. Implementers provide the functions; callers invoke them on any object that implements the interface without casting.</p>
 <ol>
@@ -561,6 +565,7 @@
 </ol>
 
 </div></div>
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/blueprints-language-fundamentals-event-dispatcher.svg" alt="Event Dispatcher: the character's Apply Damage function calls On Health Changed; the HUD binds HandleHealthChanged in Event Construct and updates its progress bar" width="928" height="708" loading="lazy" decoding="async"><figcaption>One dispatcher, two Blueprints: the owner only calls On Health Changed with the new value; the HUD binds its HandleHealthChanged custom event in Event Construct (red delegate wire) and converts the value to a 0–1 percent for the Health Bar. The owner never references the HUD.</figcaption></figure>
 <h2 id="blueprint-native-events-and-implementable-events"><a class="heading-anchor" href="#blueprint-native-events-and-implementable-events" aria-label="Link to Blueprint Native Events and Implementable Events">#</a>Blueprint Native Events and Implementable Events</h2>
 <div class="table-wrap"><table>
 <thead>

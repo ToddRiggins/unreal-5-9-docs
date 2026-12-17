@@ -326,7 +326,7 @@
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 1,635 words</span>
+  <path d="M16 17H8" /></svg> 1,800 words</span>
       <span class="meta-pill">Advanced</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
@@ -440,6 +440,7 @@
 </ol>
 
 </div></div>
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/blueprints-advanced-patterns-interface-call.svg" alt="Interface message call: Try Interact checks Does Implement Interface for BPI_Interactable before sending the Interact message; BP_Door implements Event Interact" width="1164" height="582" loading="lazy" decoding="async"><figcaption>Calling through an interface: the caller tests Does Implement Interface, then sends the Interact message (envelope icon) to whatever actor it holds — no cast to BP_Door. The door, chest, or lever each implement Event Interact their own way.</figcaption></figure>
 <p>Two C++ rules matter with Blueprints. Mark the interface <code>UINTERFACE(MinimalAPI, Blueprintable)</code> so Blueprint classes can implement it. And because Blueprint classes implementing a C++ interface do not contain the C++ interface subobject, <code>Cast&lt;IInteractable&gt;</code> fails for them — always use the generated <code>Execute_</code> wrapper (and <code>Implements&lt;UInteractable&gt;()</code> for checks). See <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/interfaces-in-unreal-engine?application_version=5.9" target="_blank" rel="noopener noreferrer">Interfaces in Unreal Engine</a>.</p>
 <h2 id="event-dispatchers-for-ui-and-gameplay-events"><a class="heading-anchor" href="#event-dispatchers-for-ui-and-gameplay-events" aria-label="Link to Event Dispatchers for UI and gameplay events">#</a>Event Dispatchers for UI and gameplay events</h2>
 <p>Event Dispatchers decouple the sender from receivers:</p>
@@ -448,6 +449,7 @@
 <li>An <strong>interactable</strong> broadcasts <code>OnInteracted(Instigator)</code>; lights, sounds, quest trackers, and doors listen without the interactable knowing they exist.</li>
 </ul>
 <p>In Blueprint, add the dispatcher and its parameters, call <strong>Call</strong> where state changes, and use <strong>Bind Event</strong> in listeners (<code>Event Construct</code> for widgets, <code>BeginPlay</code> for actors). In C++, declare a dynamic multicast delegate with <code>DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam</code>, expose it with <code>UPROPERTY(BlueprintAssignable)</code>, and broadcast with <code>Broadcast(...)</code>; C++ listeners use <code>AddDynamic</code> / <code>RemoveDynamic</code>.</p>
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/blueprints-advanced-patterns-component-dispatcher.svg" alt="BPC_Health component subtracts damage and calls On Health Changed; the owning character binds Update Damage Vignette at BeginPlay and unbinds at End Play" width="1220" height="892" loading="lazy" decoding="async"><figcaption>A dispatcher on an Actor Component: BPC_Health updates its own state and calls On Health Changed; any listener binds at BeginPlay (or Event Construct for widgets) and unbinds in End Play, so the component never needs to know who is listening.</figcaption></figure>
 <p>Make dispatchers describe <strong>what happened</strong> (<code>OnHealthChanged</code>), not what the listener should do (<code>UpdateHealthBar</code>); never rely on listener order; and unbind in <code>EndPlay</code> or widget <code>Destruct</code>.</p>
 <h2 id="soft-references-and-async-loading"><a class="heading-anchor" href="#soft-references-and-async-loading" aria-label="Link to Soft references and async loading">#</a>Soft references and async loading</h2>
 <p>A hard reference (a direct object pointer pin or <code>UPROPERTY()</code> pointer) pulls the referenced asset into memory when the Blueprint loads; hundreds of unique icons, meshes, and sounds can load just because a Blueprint mentions them.</p>
@@ -456,6 +458,7 @@
 <li><strong>Blueprint:</strong> set the variable type to <code>Soft Object Reference</code> (or <code>Soft Class Reference</code>), pick the asset in Details, and resolve it when needed. <strong>Async Load Asset</strong> loads without blocking; blocking load helpers belong in loading screens. The Asset Manager can group and preload bundles.</li>
 <li><strong>C++:</strong> load through <code>FStreamableManager</code>, keep the returned handle alive while the load is in flight, and use a callback when the asset resolves.</li>
 </ul>
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/blueprints-advanced-patterns-async-load.svg" alt="Event Construct passes a soft object reference to Async Load Asset; on Completed the loaded object is cast to Texture2D and applied with Set Brush from Texture" width="1092" height="282" loading="lazy" decoding="async"><figcaption>Async Load Asset (latent, clock icon): the soft reference (pale-cyan pin) holds only a path, the top exec pin continues immediately, and Completed fires once the texture is in memory; the result is cast to Texture2D and pushed into an Image widget.</figcaption></figure>
 <div class="code-block"><div class="cb-head"><span class="cb-lang">C++</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-cpp"><span class="hljs-comment">// ItemActor.h (excerpt)</span>
 <span class="hljs-built_in">UPROPERTY</span>(EditAnywhere, Category = <span class="hljs-string">"Visual"</span>)
 TSoftObjectPtr&lt;UTexture2D&gt; Icon;
@@ -559,6 +562,7 @@ TSoftObjectPtr&lt;UTexture2D&gt; Icon;
 <td><code>UFUNCTION(Client, Reliable) void ClientShowPrompt();</code>.</td>
 </tr>
 </tbody></table></div>
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/blueprints-advanced-patterns-replication.svg" alt="Replication flow: the owning client calls a Run on Server event, the server toggles a RepNotify variable behind Switch Has Authority, and OnRep_bIsOpen plays or reverses the door timeline on every machine" width="1230" height="900" loading="lazy" decoding="async"><figcaption>Server-authoritative replication: input on the owning client calls Server Interact (Run on Server, Reliable); the server-side door flips the RepNotify variable Is Open behind Switch Has Authority (SET w/ Notify); OnRep_bIsOpen then runs on the server and every client to play the visuals.</figcaption></figure>
 <p>Guidelines:</p>
 <ul>
 <li>Put gameplay-changing logic behind authority (<code>Switch Has Authority → Authority</code>); client versions are presentation only.</li>

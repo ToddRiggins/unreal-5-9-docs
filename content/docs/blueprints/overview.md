@@ -66,6 +66,54 @@ The tab row above the graph holds **Viewport**, **EventGraph**, **Construction S
 - **Event Graph** reacts to gameplay events: `Event BeginPlay`, `Event Tick`, overlaps, input, custom events, and network RPCs. Each event node starts an execution chain that runs only when that event fires.
 - **Construction Script** runs when an actor spawns (editor or runtime) and re-runs in the editor whenever you move the actor or change a property. It configures components per instance — sizing a fence to bridge a gap or coloring lights and particles.
 
+```blueprint
+{
+  "id": "event-graph-anatomy",
+  "graph": "Event Graph",
+  "gapX": 70,
+  "rowGap": 84,
+  "title": "Event Graph anatomy: Event BeginPlay drives a Print String function call whose In String comes from the pure Get Display Name node reading Self",
+  "caption": "Event Graph anatomy: the red event starts an execution chain (white wires), the blue function runs when its exec pin fires, and the green pure node has no exec pins — it computes Get Display Name on demand and feeds the string (magenta wire) into Print String.",
+  "nodes": [
+    {"id":"ev","type":"event","title":"Event BeginPlay","col":0,"row":0,"outputs":["exec"]},
+    {"id":"self","type":"variable","title":"Self","col":0,"row":1,"outputs":["object"]},
+    {"id":"name","type":"pure","title":"Get Display Name","subtitle":"Target is Kismet System Library","col":1,"row":1,"inputs":["object:Object"],"outputs":["string:Return Value"]},
+    {"id":"print","type":"function","title":"Print String","subtitle":"Target is Kismet System Library","col":2,"row":0,"inputs":["exec","string:In String","bool:Print to Screen=true","bool:Print to Log=true","float:Duration=2.0"],"outputs":["exec"]}
+  ],
+  "links": [
+    "ev -> print",
+    "self.out -> name.object",
+    "name.returnvalue -> print.instring"
+  ],
+  "comments": [
+    {"title":"1 · Event: starts the chain","nodes":["ev"],"color":"#d14b4b"},
+    {"title":"2 · Pure node: no exec pins","nodes":["self","name"],"color":"#3fa35f"},
+    {"title":"3 · Function call: runs when exec fires","nodes":["print"],"color":"#3d86c6"}
+  ]
+}
+```
+
+```blueprint
+{
+  "id": "construction-script",
+  "graph": "Construction Script",
+  "gapX": 70,
+  "title": "Construction Script pushing the instance-editable Color Target variable into the PointLight component with Set Light Color",
+  "caption": "A typical Construction Script: whenever a placed instance is spawned, moved, or edited, it pushes the Instance Editable Color Target (Linear Color struct, blue wire) into the PointLight component, so each placed actor previews its own color in the editor.",
+  "nodes": [
+    {"id":"cs","type":"entry","title":"Construction Script","col":0,"outputs":["exec"]},
+    {"id":"pl","type":"variable","title":"PointLight","col":1,"dy":80,"outputs":["object"]},
+    {"id":"ct","type":"variable","title":"Color Target","col":1,"outputs":["struct"]},
+    {"id":"set","type":"function","title":"Set Light Color","subtitle":"Target is Light Component","col":2,"inputs":["exec","object:Target","struct:New Light Color","bool:b SRGB=true"],"outputs":["exec"]}
+  ],
+  "links": [
+    "cs -> set",
+    "pl.out -> set.target",
+    "ct.out -> set.newlightcolor"
+  ]
+}
+```
+
 ### Toolbar and shortcuts
 
 The toolbar's **Compile** button validates the Blueprint and generates its class; **Save** writes the asset; **Class Defaults** opens class-level properties; **Browse** locates the asset. These shortcuts from the official Blueprint Editor Cheat Sheet are worth memorizing:
@@ -125,6 +173,39 @@ Pan with right-click drag, zoom with the mouse wheel, and double-click a functio
 | Large systems and refactoring | Harder to search, diff, and enforce patterns | Strong typing, tooling, code review |
 | Engine extension | Limited to exposed APIs | Full engine and plugin API |
 | Source control | Binary assets; needs careful locking and merges | Text diffs and merges |
+
+```blueprint
+{
+  "id": "cpp-exposure",
+  "graph": "Event Graph",
+  "gapX": 76,
+  "rowGap": 92,
+  "title": "C++ functions surfaced in Blueprint: a BlueprintImplementableEvent event, a BlueprintCallable Apply Damage node, and a BlueprintPure Get Health Percent node feeding a Branch",
+  "caption": "How C++ shows up in a graph: a UFUNCTION(BlueprintImplementableEvent) becomes a red event you implement, UFUNCTION(BlueprintCallable) becomes a blue node with exec pins, and UFUNCTION(BlueprintPure) becomes a green node with no exec pins. Here, a hypothetical C++ Health Component exposes Apply Damage and Get Health Percent.",
+  "nodes": [
+    {"id":"ev","type":"event","title":"Event On Hit By Projectile","col":0,"row":0,"outputs":["exec","float:Damage"],"minW":300},
+    {"id":"hc","type":"variable","title":"Health Component","col":0,"row":1,"outputs":["object"]},
+    {"id":"apply","type":"function","title":"Apply Damage","subtitle":"Target is Health Component","col":1,"row":0,"inputs":["exec","object:Target","float:Amount"],"outputs":["exec"]},
+    {"id":"pct","type":"pure","title":"Get Health Percent","subtitle":"Target is Health Component","col":1,"row":1,"inputs":["object:Target"],"outputs":["float:Return Value"]},
+    {"id":"lte","type":"math","title":"<=","col":2,"row":1,"inputs":["float","float=0.0"],"outputs":["bool"]},
+    {"id":"br","type":"flow","title":"Branch","col":3,"row":0,"inputs":["exec","bool:Condition"],"outputs":["exec:True","exec:False"]}
+  ],
+  "links": [
+    "ev -> apply",
+    "ev.damage -> apply.amount",
+    "hc.out -> apply.target",
+    "hc.out -> pct.target",
+    "pct.returnvalue -> lte.in",
+    "lte.out -> br.condition",
+    "apply -> br"
+  ],
+  "comments": [
+    {"title":"UFUNCTION(BlueprintImplementableEvent)","nodes":["ev"],"color":"#d14b4b"},
+    {"title":"UFUNCTION(BlueprintCallable)","nodes":["apply"],"color":"#3d86c6"},
+    {"title":"UFUNCTION(BlueprintPure)","nodes":["pct"],"color":"#3fa35f"}
+  ]
+}
+```
 
 ![BP_JumpPad variables overridden on a placed instance in the level editor](media/blueprint-14.png "Per-instance overrides in the Level Editor: the placed Jump Pad's Velocity is changed to 0, 0, 800 without editing the Blueprint asset.")
 

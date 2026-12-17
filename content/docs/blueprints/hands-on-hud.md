@@ -42,6 +42,40 @@ Open `Content/FirstPerson/Blueprints/BP_FirstPersonCharacter`, click **+ Add** i
 
 Add test hooks in the Event Graph: on Jump, subtract `0.25` from `Energy`; on an **F** key event, subtract `0.25` from `Health`; on **R**, set `Ammo` to `MaxAmmo`. Compile and save.
 
+```blueprint
+{
+  "id": "test-hooks",
+  "graph": "Event Graph",
+  "gapX": 56,
+  "rowGap": 34,
+  "title": "Test hooks in BP_FirstPersonCharacter: On Jumped subtracts 0.25 from Energy, the F key subtracts 0.25 from Health, and R sets Ammo to MaxAmmo",
+  "caption": "BP_FirstPersonCharacter test hooks: Event On Jumped drains Energy by 0.25, the F key drains Health by 0.25, and R refills Ammo from MaxAmmo (cyan integer wires). Each chain is read → math → SET, so the HUD bindings have something to show.",
+  "nodes": [
+    {"id":"j","type":"event","title":"Event On Jumped","col":0,"row":0,"outputs":["exec"]},
+    {"id":"e","type":"variable","title":"Energy","col":0,"row":0,"outputs":["float"]},
+    {"id":"s1","type":"math","title":"−","col":1,"row":0,"dy":58,"inputs":["float","float=0.25"],"outputs":["float"]},
+    {"id":"set1","type":"set","col":2,"row":0,"inputs":["exec","float:Energy"],"outputs":["exec","float"]},
+    {"id":"f","type":"event","title":"F","icon":"key","col":0,"row":1,"outputs":["exec:Pressed","exec:Released","struct:Key"]},
+    {"id":"h","type":"variable","title":"Health","col":0,"row":1,"outputs":["float"]},
+    {"id":"s2","type":"math","title":"−","col":1,"row":1,"dy":82,"inputs":["float","float=0.25"],"outputs":["float"]},
+    {"id":"set2","type":"set","col":2,"row":1,"inputs":["exec","float:Health"],"outputs":["exec","float"]},
+    {"id":"r","type":"event","title":"R","icon":"key","col":0,"row":2,"outputs":["exec:Pressed","exec:Released","struct:Key"]},
+    {"id":"ma","type":"variable","title":"MaxAmmo","col":1,"row":2,"dy":82,"outputs":["int"]},
+    {"id":"set3","type":"set","col":2,"row":2,"inputs":["exec","int:Ammo"],"outputs":["exec","int"]}
+  ],
+  "links": [
+    "j -> set1",
+    "e.out -> s1.in",
+    "s1.out -> set1.energy",
+    "f.pressed -> set2",
+    "h.out -> s2.in",
+    "s2.out -> set2.health",
+    "r.pressed -> set3",
+    "ma.out -> set3.ammo"
+  ]
+}
+```
+
 ## 3. Spawn the HUD from BeginPlay
 
 :::steps
@@ -102,6 +136,32 @@ Open `HUD_AmmoCount`:
 
 ![Progress bar Percent binding reading Health from My Character](media/umg-42.png "A binding graph for a Progress Bar's Percent pin: My Character → Get Health → Return Node.")
 
+```blueprint
+{
+  "id": "binding-guard",
+  "graph": "Function · Get Health Percent",
+  "gapX": 60,
+  "title": "Progress bar binding function guarded with Is Valid: returns My Character's Health when valid and 0.0 when My Character is not valid",
+  "caption": "A guarded Percent binding (the generated binding function, renamed Get Health Percent): Is Valid checks the cached My Character reference; the valid path returns its Health, the Is Not Valid path returns 0.0, so the bar never reads a null object.",
+  "nodes": [
+    {"id":"fn","type":"entry","title":"Get Health Percent","col":0,"outputs":["exec"]},
+    {"id":"mc","type":"variable","title":"My Character","col":0,"dy":10,"outputs":["object"]},
+    {"id":"iv","type":"macro","title":"Is Valid","col":1,"inputs":["exec","object:Input Object"],"outputs":["exec:Is Valid","exec:Is Not Valid"]},
+    {"id":"hp","type":"variable","title":"Health","col":1,"dy":58,"inputs":["object:Target"],"outputs":["float"]},
+    {"id":"ret1","type":"return","title":"Return Node","col":2,"inputs":["exec","float:Return Value"]},
+    {"id":"ret2","type":"return","title":"Return Node","col":2,"inputs":["exec","float:Return Value=0.0"]}
+  ],
+  "links": [
+    "fn -> iv",
+    "mc.out -> iv.inputobject",
+    "mc.out -> hp.target",
+    "iv.isvalid -> ret1",
+    "hp.out -> ret1.returnvalue",
+    "iv.isnotvalid -> ret2"
+  ]
+}
+```
+
 Now do the same for the ammo counter. In `HUD_AmmoCount` → **Graph**, repeat the `Event Construct → Get Player Character → Cast To BP_FirstPersonCharacter → Set My Character` setup and compile. In the **Designer**, select the first `25` Text widget, click **Bind** for its text, and choose **Create Binding**. In the binding graph connect `My Character → Get Ammo` to the **Return Node** (a **To Text** conversion node is inserted automatically). Repeat for the second `25` text using **Get MaxAmmo**, or leave it static if max ammo never changes. Compile and save.
 
 :::note Bindings run repeatedly
@@ -117,6 +177,35 @@ A binding function runs whenever UMG refreshes the widget, so keep bindings tiny
 2. Insert **Create Widget** (Class: `HUD_AmmoCount`) → promote Return Value to `HUD Ammo Count Ref` → **Add to Viewport**, then connect its output to the existing **Cast To BP_FirstPersonCharacter** node.
 3. In **OnFireProjectile**, add a **Branch** on `FirstPersonCharacterReference → Get Ammo > 0` before the firing logic. After Montage Play, subtract `1` from `Ammo` and set it on the character. Compile and save.
 :::
+
+```blueprint
+{
+  "id": "rifle-pickup",
+  "graph": "Event Graph",
+  "gapX": 50,
+  "rowGap": 40,
+  "title": "BP_Rifle overlap: Create HUD Ammo Count Widget, promote it to HUD Ammo Count Ref, Add to Viewport, then continue to the existing Cast To BP_FirstPersonCharacter",
+  "caption": "BP_Rifle's pickup overlap after the edit: Create Widget (shown as Create HUD Ammo Count Widget once Class is set) → SET HUD Ammo Count Ref → Add to Viewport, then on into the template's existing Cast To BP_FirstPersonCharacter, which still receives Other Actor through a reroute.",
+  "nodes": [
+    {"id":"ov","type":"event","title":"On Component Begin Overlap (SphereCollision)","col":0,"row":0,"outputs":["exec","object:Overlapped Component","actor:Other Actor","object:Other Comp","int:Other Body Index","bool:From Sweep","struct:Sweep Result"]},
+    {"id":"cw","type":"function","title":"Create HUD Ammo Count Widget","col":1,"row":0,"inputs":["exec","class:Class=HUD_AmmoCount","object:Owning Player"],"outputs":["exec","object:Return Value"]},
+    {"id":"set","type":"set","col":2,"row":0,"inputs":["exec","object:HUD Ammo Count Ref"],"outputs":["exec","object"]},
+    {"id":"atv","type":"function","title":"Add to Viewport","subtitle":"Target is User Widget","col":3,"row":0,"inputs":["exec","object:Target","int:ZOrder=0"],"outputs":["exec"]},
+    {"id":"rr","type":"reroute","col":1,"row":1,"align":"left","dy":120},
+    {"id":"cast","type":"cast","title":"Cast To BP_FirstPersonCharacter","col":3,"row":1,"inputs":["exec","object:Object"],"outputs":["exec","exec:Cast Failed","object:As BP First Person Character"],"dx":60}
+  ],
+  "links": [
+    "ov -> cw",
+    "cw -> set",
+    "cw.returnvalue -> set.hudammocountref",
+    "set -> atv",
+    "set.out -> atv.target",
+    "atv -> cast",
+    "ov.otheractor -> rr",
+    "rr -> cast.object"
+  ]
+}
+```
 
 ## 8. Test in PIE
 

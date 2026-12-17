@@ -321,12 +321,12 @@
     <p class="lead">Build a reusable interaction system in Blueprint with BPI_Interactable, a base BP_Interactable actor, a Timeline-driven BP_Door, and an interaction trace.</p>
     <div class="doc-meta">
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
-  <path d="M12 6v6l4 2" /></svg> 7 min read</span>
+  <path d="M12 6v6l4 2" /></svg> 8 min read</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 1,525 words</span>
+  <path d="M16 17H8" /></svg> 1,783 words</span>
       <span class="meta-pill">Intermediate</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
@@ -389,6 +389,7 @@
 </ol>
 
 <p>The base actor enforces the gate, fires the dispatcher, and calls an overridable function; <code>BP_Door</code> only implements <code>Activate</code>.</p>
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/blueprints-hands-on-interaction-base-interact.svg" alt="BP_Interactable Event Interact branches on Can Interact, then calls the On Interacted dispatcher and the overridable Activate function with the Instigator" width="954" height="376" loading="lazy" decoding="async"><figcaption>BP_Interactable's Event Graph: Event Interact (from BPI_Interactable) is gated by Can Interact; on True it calls the On Interacted dispatcher and then the overridable Activate function, passing Instigator to both through a reroute node.</figcaption></figure>
 <h2 id="3-create-bp-door-as-a-child-blueprint"><a class="heading-anchor" href="#3-create-bp-door-as-a-child-blueprint" aria-label="Link to 3. Create BP_Door as a child Blueprint">#</a>3. Create BP_Door as a child Blueprint</h2>
 <p>Right-click <code>BP_Interactable</code> in the Content Browser and choose <strong>Create Child Blueprint Class</strong>; name it <code>BP_Door</code>.</p>
 <ol class="steps-list">
@@ -397,15 +398,17 @@
 <li>Size <code>InteractionBox</code> to cover the doorway. Let the meshes block the player physically; leave <strong>Visibility</strong> blocking on <code>InteractionBox</code> for the trace.</li>
 <li>Add a <strong>Timeline</strong> component named <code>DoorTimeline</code>. In the Timeline editor add a <strong>Float Track</strong> <code>DoorAlpha</code> with keys <code>(0.0 s, 0.0)</code> and <code>(1.0 s, 1.0)</code>, length <code>1.0</code> second, then close the editor.</li>
 <li>Add a private Boolean variable <code>bIsOpen</code> (default <strong>false</strong>, eye icon off).</li>
-<li>Under <strong>My Blueprint → Functions → Override</strong>, choose <code>Activate</code>. Branch on <code>bIsOpen</code>:<ul>
-<li><strong>False</strong> (open the door): set <code>bIsOpen</code> true and <code>bCanInteract</code> false; wire to <code>DoorTimeline</code>'s <strong>Play from Start</strong> input.</li>
-<li><strong>True</strong> (close the door): set <code>bIsOpen</code> false and <code>bCanInteract</code> false; wire to <code>DoorTimeline</code>'s <strong>Reverse</strong> input.</li>
+<li>Under <strong>My Blueprint → Functions → Override</strong>, choose <code>Activate</code>. Because it has no return value, it appears as <strong>Event Activate</strong> in the Event Graph. Branch on <code>bIsOpen</code>:<ul>
+<li><strong>False</strong> (open the door): set <code>bIsOpen</code> true and <code>bCanInteract</code> false, then drag in <code>DoorTimeline</code> and call <strong>Play from Start</strong> (Target is Timeline Component).</li>
+<li><strong>True</strong> (close the door): set <code>bIsOpen</code> false and <code>bCanInteract</code> false, then call <strong>Reverse</strong> on <code>DoorTimeline</code>.</li>
 </ul>
 </li>
-<li>From <code>DoorTimeline</code> <strong>Update</strong>, connect <code>Lerp (Rotator)</code> A = <code>(0, 0, 0)</code>, B = <code>(0, 90, 0)</code>, Alpha = <code>DoorAlpha</code>, into <strong>Set Relative Rotation</strong> targeting <code>DoorHinge</code>. On <strong>Finished</strong>, set <code>bCanInteract</code> back to true.</li>
+<li>From <code>DoorTimeline</code> <strong>Update</strong>, connect <code>Lerp (Rotator)</code> A = <code>(0, 0, 0)</code>, B = Yaw <code>90</code> (the rotator pin reads <code>X 0.0  Y 0.0  Z 90.0</code>; Z is Yaw), Alpha = <code>DoorAlpha</code>, into <strong>Set Relative Rotation</strong> targeting <code>DoorHinge</code>. On <strong>Finished</strong>, set <code>bCanInteract</code> back to true.</li>
 <li>Compile and save <code>BP_Door</code>.</li>
 </ol>
 
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/blueprints-hands-on-interaction-door-activate.svg" alt="BP_Door's Event Activate override branches on Is Open: True closes the door and calls Reverse on DoorTimeline; False opens it and calls Play from Start; both lock Can Interact" width="1224" height="546" loading="lazy" decoding="async"><figcaption>BP_Door › Event Activate: overriding the parent's Activate function (it has no outputs) places it as an event in the Event Graph. Branch on Is Open. True closes the door (Is Open = false) and calls Reverse on the DoorTimeline component; False opens it (Is Open = true) and calls Play from Start. Both paths lock Can Interact until the timeline finishes.</figcaption></figure>
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/blueprints-hands-on-interaction-door-timeline.svg" alt="DoorTimeline Update drives Set Relative Rotation on DoorHinge with Lerp (Rotator) from 0 to 90 degrees yaw using Door Alpha; Finished sets Can Interact back to true" width="1016" height="464" loading="lazy" decoding="async"><figcaption>BP_Door's Event Graph: the DoorTimeline node's Update pin fires every frame while it plays, Lerp (Rotator) blends from (0, 0, 0) to Yaw 90 (shown as Z) by the Door Alpha track, and Set Relative Rotation turns DoorHinge. Finished re-opens the Can Interact gate.</figcaption></figure>
 <p><code>bCanInteract</code> is the gate: while the timeline moves, the base actor rejects <code>Interact</code> calls, so spamming the use key cannot flip the door mid-swing.</p>
 <div class="callout tip" role="note"><span class="callout-title">Hinge pivot</span>
 <p>If the door rotates around its center instead of its edge, the pivot of <code>DoorMesh</code> is centered. Offset <code>DoorMesh</code> under <code>DoorHinge</code> so the mesh's edge aligns with the hinge component's location, and rotate the hinge, not the mesh.</p>
@@ -423,6 +426,8 @@
 <li>Compile and save the character.</li>
 </ol>
 
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/blueprints-hands-on-interaction-trace.svg" alt="IA_Interact Started runs Line Trace By Channel from the player view point to 300 cm along the view rotation's forward vector" width="1572" height="558" loading="lazy" decoding="async"><figcaption>BP_FirstPersonCharacter, part 1: on IA_Interact Started, Get Player View Point supplies the camera location and rotation; End = Location + Get Forward Vector × 300. Line Trace By Channel traces Visibility from Start to End, ignoring self, with debug drawing for one frame.</figcaption></figure>
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/blueprints-hands-on-interaction-trace-hit.svg" alt="Line Trace result: Break Hit Result's Hit Actor is checked with Does Implement Interface; on True the Interact message is sent to the hit actor with Self as Instigator" width="1306" height="414" loading="lazy" decoding="async"><figcaption>BP_FirstPersonCharacter, part 2: Break Hit Result exposes Hit Actor; Does Implement Interface guards the call so walls and props are skipped; on True the Interact message from BPI_Interactable goes to the hit actor with Instigator = Self — no cast to BP_Door.</figcaption></figure>
 <p>The message call needs only the interface contract; a door, chest, or lever each runs its own implementation. Guarding with <strong>Does Implement Interface</strong> avoids sending messages to walls and props.</p>
 <h2 id="5-notify-other-actors-with-oninteracted"><a class="heading-anchor" href="#5-notify-other-actors-with-oninteracted" aria-label="Link to 5. Notify other actors with OnInteracted">#</a>5. Notify other actors with OnInteracted</h2>
 <p>The optional <code>BP_DoorIndicator</code> shows why the dispatcher exists. Create an Actor Blueprint with a <strong>Point Light</strong> component:</p>

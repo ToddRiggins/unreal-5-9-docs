@@ -322,12 +322,12 @@
     <p class="lead">Build runtime character animation in UE 5.9 with Animation Blueprints: AnimGraph nodes, State Machines and conduits, blend spaces, montages, notifies, root motion, and C++ hooks.</p>
     <div class="doc-meta">
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
-  <path d="M12 6v6l4 2" /></svg> 8 min read</span>
+  <path d="M12 6v6l4 2" /></svg> 9 min read</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 1,670 words</span>
+  <path d="M16 17H8" /></svg> 1,901 words</span>
       <span class="meta-pill">Intermediate</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
@@ -435,6 +435,7 @@
 <li>In the transition graph, return <code>true</code> when the transition should fire. A transition can also define a <strong>Can Enter Transition</strong> graph, evaluated when another transition tries to enter the destination state.</li>
 </ol>
 <p>Transition details include <strong>Blend Logic</strong> (<em>Standard</em> or <em>Inertialization</em>), <strong>Blend Duration</strong>, and <strong>Blend Profile</strong>; inertialization requests need an Inertialization or Dead Blending node later in the AnimGraph.</p>
+<figure class="figure bp-figure" data-graph="State Machine · Locomotion"><img class="bp-diagram" src="../../../assets/blueprints/animation-animation-blueprints-state-machine.svg" alt="Locomotion state machine: Entry to Idle/Run, Idle/Run to Jump Start when Is Falling, Jump Start to Fall Loop, Fall Loop to Land when not falling, and Land back to Idle/Run" width="938" height="404" loading="lazy" decoding="async"><figcaption>Inside the Locomotion state machine: Entry sets the default state, each state holds its own pose graph, and every arrow is a transition whose rule (circle icon) returns true to fire — here driven by the Is Falling variable and each state's remaining animation time.</figcaption></figure>
 <p><strong>Conduits</strong> are graph-less states that only route transitions. Use them as shared junctions so one rule replaces duplicated exits. Enable <strong>Allow Conduit Entry States</strong> on the State Machine node if conduits may be entry points.</p>
 <h2 id="event-graph-variables-and-thread-safety"><a class="heading-anchor" href="#event-graph-variables-and-thread-safety" aria-label="Link to Event Graph, variables, and thread safety">#</a>Event Graph, variables, and thread safety</h2>
 <div class="table-wrap"><table>
@@ -467,6 +468,7 @@
 </tr>
 </tbody></table></div>
 <p>Epic's header recommends gathering data from components and actors in <code>NativeUpdateAnimation</code>, then doing the bulk of the work in <code>NativeThreadSafeUpdateAnimation</code>, which runs on a worker thread just before the graph update. In Blueprint, mark variables read by the thread-safe update as <strong>Thread Safe</strong> and only read thread-safe data there.</p>
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/animation-animation-blueprints-update-animation.svg" alt="Animation Blueprint Event Graph: Event Blueprint Update Animation checks Try Get Pawn Owner with Is Valid, sets Ground Speed from Vector Length XY of the velocity and Is Falling from the movement component" width="1470" height="440" loading="lazy" decoding="async"><figcaption>AnimBP Event Graph (game thread): Try Get Pawn Owner is guarded by Is Valid (the editor preview has no pawn), then Ground Speed = Vector Length XY of Get Velocity and Is Falling = the movement component's Is Falling. The AnimGraph and transitions only read these cached variables.</figcaption></figure>
 <div class="code-block"><div class="cb-head"><span class="cb-lang">C++</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-cpp"><span class="hljs-comment">// MyAnimInstance.h</span>
 <span class="hljs-meta">#<span class="hljs-keyword">pragma</span> once</span>
 
@@ -527,6 +529,8 @@
 }</code></pre></div>
 <h2 id="montages-and-slots"><a class="heading-anchor" href="#montages-and-slots" aria-label="Link to Montages and slots">#</a>Montages and slots</h2>
 <p>An <strong>Animation Montage</strong> is a triggered animation asset built from <strong>Sections</strong>, <strong>Slots</strong>, and <strong>Slot Groups</strong>. Place a <strong>Slot</strong> node (default <code>DefaultSlot</code>) in the AnimGraph before Output Pose; the montage plays into the matching slot and overrides the pose beneath it. Use separate slot groups when upper- and lower-body actions must play together.</p>
+<figure class="figure bp-figure" data-graph="AnimGraph"><img class="bp-diagram" src="../../../assets/blueprints/animation-animation-blueprints-animgraph-slot.svg" alt="AnimGraph: the Locomotion state machine feeds Slot DefaultSlot, which feeds Output Pose" width="648" height="172" loading="lazy" decoding="async"><figcaption>The minimal montage-ready AnimGraph: the Locomotion state machine's pose (white pose wire) passes through Slot 'DefaultSlot' before Output Pose, so any montage played on DefaultSlot overrides the locomotion pose while it plays.</figcaption></figure>
+<figure class="figure bp-figure" data-graph="AnimGraph"><img class="bp-diagram" src="../../../assets/blueprints/animation-animation-blueprints-layered-blend.svg" alt="AnimGraph upper-body layering: Locomotion is saved to a cached pose, one copy feeds the Base Pose of Layered blend per bone and another goes through Slot UpperBody into Blend Poses 0, then Output Pose" width="1156" height="436" loading="lazy" decoding="async"><figcaption>Upper-body layering: the Locomotion state machine is stored once with Save cached pose, then read twice with Use cached pose. One copy is the Base Pose; the other passes through Slot 'UpperBody' into Blend Poses 0 of Layered blend per bone (Branch Filter on spine_01 in Details), so upper-body montages play while the legs keep running.</figcaption></figure>
 <ul>
 <li><strong>Play Anim Montage</strong> is the simple Blueprint entry; <strong>Play Montage</strong> adds <strong>On Completed</strong>, <strong>On Blend Out</strong>, <strong>On Interrupted</strong>, <strong>On Notify Begin</strong>, <strong>On Notify End</strong>, and <strong>Notify Name</strong>.</li>
 <li>C++ playback lives on <code>UAnimInstance</code>:</li>
@@ -539,6 +543,7 @@
     Anim-&gt;<span class="hljs-built_in">Montage_Stop</span>(<span class="hljs-number">0.2f</span>, AttackMontage);
 }</code></pre></div>
 <p>Verified <code>UAnimInstance</code> methods include <code>Montage_Play</code> (returning a float play length), <code>Montage_Stop</code>, <code>Montage_JumpToSection</code>, <code>Montage_SetPlayRate</code>, <code>Montage_IsPlaying</code>, and <code>Montage_GetPosition</code>.</p>
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/animation-animation-blueprints-play-montage.svg" alt="Character Event Graph: the Attack custom event calls Play Montage on the Mesh with AM_Attack; On Notify Begin applies melee damage and On Completed and On Interrupted clear Is Attacking" width="896" height="338" loading="lazy" decoding="async"><figcaption>Play Montage (latent, clock icon) on the character's Mesh: the top exec pin continues immediately, On Notify Begin fires at the montage's notify (passing Notify Name), and On Completed / On Interrupted are where the attack state is cleared. Play Anim Montage is simpler but has none of these callbacks.</figcaption></figure>
 <h2 id="anim-notifies-notify-states-and-events"><a class="heading-anchor" href="#anim-notifies-notify-states-and-events" aria-label="Link to Anim Notifies, Notify States, and Events">#</a>Anim Notifies, Notify States, and Events</h2>
 <div class="table-wrap"><table>
 <thead>

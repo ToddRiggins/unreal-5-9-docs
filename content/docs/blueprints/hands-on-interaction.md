@@ -51,6 +51,33 @@ Create a Blueprint Class with parent **Actor** named `BP_Interactable`. This act
 
 The base actor enforces the gate, fires the dispatcher, and calls an overridable function; `BP_Door` only implements `Activate`.
 
+```blueprint
+{
+  "id": "base-interact",
+  "graph": "Event Graph",
+  "gapX": 60,
+  "title": "BP_Interactable Event Interact branches on Can Interact, then calls the On Interacted dispatcher and the overridable Activate function with the Instigator",
+  "caption": "BP_Interactable's Event Graph: Event Interact (from BPI_Interactable) is gated by Can Interact; on True it calls the On Interacted dispatcher and then the overridable Activate function, passing Instigator to both through a reroute node.",
+  "nodes": [
+    {"id":"ei","type":"event","title":"Event Interact","col":0,"row":0,"outputs":["exec","actor:Instigator"]},
+    {"id":"can","type":"variable","title":"Can Interact","col":0,"row":1,"outputs":["bool"]},
+    {"id":"br","type":"flow","title":"Branch","col":1,"row":0,"inputs":["exec","bool:Condition"],"outputs":["exec:True","exec:False"]},
+    {"id":"rr","type":"reroute","col":1,"row":1,"dy":64,"align":"center"},
+    {"id":"call","type":"function","title":"Call On Interacted","icon":"envelope","col":2,"row":0,"inputs":["exec","object:Target=self","actor:Instigator"],"outputs":["exec"]},
+    {"id":"act","type":"function","title":"Activate","subtitle":"Target is BP Interactable","col":3,"row":1,"inputs":["exec","object:Target=self","actor:Instigator"],"outputs":["exec"]}
+  ],
+  "links": [
+    "ei -> br",
+    "can.out -> br.condition",
+    "br.true -> call",
+    "call -> act",
+    "ei.instigator -> rr",
+    "rr -> call.instigator",
+    "rr -> act.instigator"
+  ]
+}
+```
+
 ## 3. Create BP_Door as a child Blueprint
 
 Right-click `BP_Interactable` in the Content Browser and choose **Create Child Blueprint Class**; name it `BP_Door`.
@@ -61,12 +88,76 @@ Right-click `BP_Interactable` in the Content Browser and choose **Create Child B
 3. Size `InteractionBox` to cover the doorway. Let the meshes block the player physically; leave **Visibility** blocking on `InteractionBox` for the trace.
 4. Add a **Timeline** component named `DoorTimeline`. In the Timeline editor add a **Float Track** `DoorAlpha` with keys `(0.0 s, 0.0)` and `(1.0 s, 1.0)`, length `1.0` second, then close the editor.
 5. Add a private Boolean variable `bIsOpen` (default **false**, eye icon off).
-6. Under **My Blueprint → Functions → Override**, choose `Activate`. Branch on `bIsOpen`:
-   - **False** (open the door): set `bIsOpen` true and `bCanInteract` false; wire to `DoorTimeline`'s **Play from Start** input.
-   - **True** (close the door): set `bIsOpen` false and `bCanInteract` false; wire to `DoorTimeline`'s **Reverse** input.
-7. From `DoorTimeline` **Update**, connect `Lerp (Rotator)` A = `(0, 0, 0)`, B = `(0, 90, 0)`, Alpha = `DoorAlpha`, into **Set Relative Rotation** targeting `DoorHinge`. On **Finished**, set `bCanInteract` back to true.
+6. Under **My Blueprint → Functions → Override**, choose `Activate`. Because it has no return value, it appears as **Event Activate** in the Event Graph. Branch on `bIsOpen`:
+   - **False** (open the door): set `bIsOpen` true and `bCanInteract` false, then drag in `DoorTimeline` and call **Play from Start** (Target is Timeline Component).
+   - **True** (close the door): set `bIsOpen` false and `bCanInteract` false, then call **Reverse** on `DoorTimeline`.
+7. From `DoorTimeline` **Update**, connect `Lerp (Rotator)` A = `(0, 0, 0)`, B = Yaw `90` (the rotator pin reads `X 0.0  Y 0.0  Z 90.0`; Z is Yaw), Alpha = `DoorAlpha`, into **Set Relative Rotation** targeting `DoorHinge`. On **Finished**, set `bCanInteract` back to true.
 8. Compile and save `BP_Door`.
 :::
+
+```blueprint
+{
+  "id": "door-activate",
+  "graph": "Event Graph",
+  "gapX": 52,
+  "rowGap": 82,
+  "title": "BP_Door's Event Activate override branches on Is Open: True closes the door and calls Reverse on DoorTimeline; False opens it and calls Play from Start; both lock Can Interact",
+  "caption": "BP_Door › Event Activate: overriding the parent's Activate function (it has no outputs) places it as an event in the Event Graph. Branch on Is Open. True closes the door (Is Open = false) and calls Reverse on the DoorTimeline component; False opens it (Is Open = true) and calls Play from Start. Both paths lock Can Interact until the timeline finishes.",
+  "nodes": [
+    {"id":"fn","type":"event","title":"Event Activate","col":0,"row":0,"outputs":["exec","actor:Instigator"]},
+    {"id":"open","type":"variable","title":"Is Open","col":0,"row":0,"outputs":["bool"]},
+    {"id":"br","type":"flow","title":"Branch","col":1,"row":0,"inputs":["exec","bool:Condition"],"outputs":["exec:True","exec:False"]},
+    {"id":"s1","type":"set","col":2,"row":0,"inputs":["exec","bool:Is Open=false"],"outputs":["exec","bool"]},
+    {"id":"s2","type":"set","col":3,"row":0,"inputs":["exec","bool:Can Interact=false"],"outputs":["exec","bool"]},
+    {"id":"tl","type":"variable","title":"DoorTimeline","col":3,"row":0,"dy":10,"outputs":["object"]},
+    {"id":"rev","type":"function","title":"Reverse","subtitle":"Target is Timeline Component","col":4,"row":0,"inputs":["exec","object:Target"],"outputs":["exec"]},
+    {"id":"s3","type":"set","col":2,"row":1,"inputs":["exec","bool:Is Open=true"],"outputs":["exec","bool"]},
+    {"id":"s4","type":"set","col":3,"row":1,"inputs":["exec","bool:Can Interact=false"],"outputs":["exec","bool"]},
+    {"id":"tl2","type":"variable","title":"DoorTimeline","col":3,"row":1,"dy":10,"outputs":["object"]},
+    {"id":"play","type":"function","title":"Play from Start","subtitle":"Target is Timeline Component","col":4,"row":1,"inputs":["exec","object:Target"],"outputs":["exec"]}
+  ],
+  "links": [
+    "fn -> br",
+    "open.out -> br.condition",
+    "br.true -> s1",
+    "s1 -> s2",
+    "s2 -> rev",
+    "tl.out -> rev.target",
+    "br.false -> s3",
+    "s3 -> s4",
+    "s4 -> play",
+    "tl2.out -> play.target"
+  ],
+  "comments": [
+    {"title":"True · close the door","nodes":["s1","s2","tl","rev"],"color":"#d19a2a"},
+    {"title":"False · open the door","nodes":["s3","s4","tl2","play"],"color":"#3fa35f"}
+  ]
+}
+```
+
+```blueprint
+{
+  "id": "door-timeline",
+  "graph": "Event Graph",
+  "gapX": 60,
+  "title": "DoorTimeline Update drives Set Relative Rotation on DoorHinge with Lerp (Rotator) from 0 to 90 degrees yaw using Door Alpha; Finished sets Can Interact back to true",
+  "caption": "BP_Door's Event Graph: the DoorTimeline node's Update pin fires every frame while it plays, Lerp (Rotator) blends from (0, 0, 0) to Yaw 90 (shown as Z) by the Door Alpha track, and Set Relative Rotation turns DoorHinge. Finished re-opens the Can Interact gate.",
+  "nodes": [
+    {"id":"tl","type":"timeline","title":"DoorTimeline","col":0,"inputs":["exec:Play","exec:Play from Start","exec:Stop","exec:Reverse","exec:Reverse from End","exec:Set New Time","float:New Time=0.0"],"outputs":["exec:Update","exec:Finished","enum:Direction","float:Door Alpha"]},
+    {"id":"hinge","type":"variable","title":"DoorHinge","col":1,"dy":60,"outputs":["object"]},
+    {"id":"lerp","type":"pure","title":"Lerp (Rotator)","col":1,"inputs":["rotator:A=X 0.0 Y 0.0 Z 0.0","rotator:B=X 0.0 Y 0.0 Z 90.0","float:Alpha","bool:Shortest Path=true"],"outputs":["rotator:Return Value"]},
+    {"id":"set","type":"set","col":1,"dy":4,"inputs":["exec","bool:Can Interact=true"],"outputs":["exec","bool"]},
+    {"id":"srr","type":"function","title":"Set Relative Rotation","subtitle":"Target is Scene Component","col":2,"inputs":["exec","object:Target","rotator:New Rotation","bool:Sweep=false","bool:Teleport=false"],"outputs":["exec","struct:Sweep Hit Result"]}
+  ],
+  "links": [
+    "tl.update -> srr",
+    "tl.dooralpha -> lerp.alpha",
+    "lerp.returnvalue -> srr.newrotation",
+    "hinge.out -> srr.target",
+    "tl.finished -> set"
+  ]
+}
+```
 
 `bCanInteract` is the gate: while the timeline moves, the base actor rejects `Interact` calls, so spamming the use key cannot flip the door mid-swing.
 
@@ -88,6 +179,66 @@ The input side uses Enhanced Input: create an **Input Action** named `IA_Interac
 5. Branch on the result. On **True**, drag from `Hit Actor`, search for the `Interact` interface function, and choose the `Interact` message from `BPI_Interactable` (not a cast). Wire `Instigator` to `Self`.
 6. Compile and save the character.
 :::
+
+```blueprint
+{
+  "id": "trace",
+  "graph": "Event Graph",
+  "gapX": 38,
+  "rowGap": 36,
+  "title": "IA_Interact Started runs Line Trace By Channel from the player view point to 300 cm along the view rotation's forward vector",
+  "caption": "BP_FirstPersonCharacter, part 1: on IA_Interact Started, Get Player View Point supplies the camera location and rotation; End = Location + Get Forward Vector × 300. Line Trace By Channel traces Visibility from Start to End, ignoring self, with debug drawing for one frame.",
+  "nodes": [
+    {"id":"ia","type":"event","title":"EnhancedInputAction IA_Interact","icon":"input","col":0,"row":0,"outputs":["exec:Triggered","exec:Started","exec:Ongoing","exec:Canceled","exec:Completed","bool:Action Value","float:Elapsed Seconds","float:Triggered Seconds","object:Input Action"]},
+    {"id":"gc","type":"pure","title":"Get Controller","subtitle":"Target is Pawn","col":0,"row":1,"inputs":["object:Target=self"],"outputs":["object:Return Value"]},
+    {"id":"vp","type":"pure","title":"Get Player View Point","subtitle":"Target is Controller","col":1,"row":1,"inputs":["object:Target"],"outputs":["vector:Out Location","rotator:Out Rotation"]},
+    {"id":"fv","type":"pure","title":"Get Forward Vector","col":2,"row":1,"dy":84,"inputs":["rotator:In Rot"],"outputs":["vector:Return Value"]},
+    {"id":"mul","type":"math","title":"×","col":3,"row":1,"dy":84,"inputs":["vector","float=300.0"],"outputs":["vector"]},
+    {"id":"add","type":"math","title":"+","col":4,"row":1,"inputs":["vector","vector"],"outputs":["vector"]},
+    {"id":"lt","type":"function","title":"Line Trace By Channel","subtitle":"Target is Kismet System Library","col":5,"row":0,"dy":30,"inputs":["exec","vector:Start","vector:End","enum:Trace Channel=Visibility","bool:Trace Complex=false","object[]:Actors to Ignore","enum:Draw Debug Type=For One Frame","bool:Ignore Self=true"],"outputs":["exec","struct:Out Hit","bool:Return Value"]}
+  ],
+  "links": [
+    "ia.started -> lt",
+    "gc.returnvalue -> vp.target",
+    "vp.outrotation -> fv.inrot",
+    "fv.returnvalue -> mul.in",
+    "mul.out -> add.in2",
+    "vp.outlocation -> add.in",
+    "vp.outlocation -> lt.start",
+    "add.out -> lt.end"
+  ]
+}
+```
+
+```blueprint
+{
+  "id": "trace-hit",
+  "graph": "Event Graph",
+  "gapX": 44,
+  "rowGap": 30,
+  "title": "Line Trace result: Break Hit Result's Hit Actor is checked with Does Implement Interface; on True the Interact message is sent to the hit actor with Self as Instigator",
+  "caption": "BP_FirstPersonCharacter, part 2: Break Hit Result exposes Hit Actor; Does Implement Interface guards the call so walls and props are skipped; on True the Interact message from BPI_Interactable goes to the hit actor with Instigator = Self — no cast to BP_Door.",
+  "nodes": [
+    {"id":"lt","type":"function","title":"Line Trace By Channel","subtitle":"Target is Kismet System Library","col":0,"row":0,"inputs":["exec"],"outputs":["exec","struct:Out Hit","bool:Return Value"]},
+    {"id":"brk","type":"pure","title":"Break Hit Result","col":1,"row":1,"inputs":["struct:Hit"],"outputs":["bool:Blocking Hit","vector:Location","vector:Impact Point","actor:Hit Actor","object:Hit Component"]},
+    {"id":"does","type":"pure","title":"Does Implement Interface","subtitle":"Target is Kismet System Library","col":2,"row":1,"inputs":["object:Test Object","class:Interface=BPI_Interactable"],"outputs":["bool:Return Value"]},
+    {"id":"br","type":"flow","title":"Branch","col":3,"row":0,"inputs":["exec","bool:Condition"],"outputs":["exec:True","exec:False"]},
+    {"id":"self","type":"variable","title":"Self","col":3,"row":1,"outputs":["object"]},
+    {"id":"rr","type":"reroute","col":3,"row":1,"dy":62,"align":"center"},
+    {"id":"msg","type":"message","title":"Interact","subtitle":"Target is BPI Interactable","col":4,"row":0,"inputs":["exec","object:Target","actor:Instigator"],"outputs":["exec"]}
+  ],
+  "links": [
+    "lt -> br",
+    "lt.outhit -> brk.hit",
+    "brk.hitactor -> does.testobject",
+    "brk.hitactor -> rr",
+    "rr -> msg.target",
+    "does.returnvalue -> br.condition",
+    "br.true -> msg",
+    "self.out -> msg.instigator"
+  ]
+}
+```
 
 The message call needs only the interface contract; a door, chest, or lever each runs its own implementation. Guarding with **Does Implement Interface** avoids sending messages to walls and props.
 

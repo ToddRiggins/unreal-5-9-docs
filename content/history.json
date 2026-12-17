@@ -1,6 +1,50 @@
 [
   {
     "date": "2026-12-17",
+    "title": "Blueprint diagrams: 25 Unreal Editor-style graphs across the Blueprint and Animation Blueprint guides",
+    "summary": "Added a built-in Blueprint diagram renderer that turns node descriptions in the docs into crisp, zoomable SVG graphs styled like the UE 5.9 Blueprint editor (typed pin colors, default-value pills, comment boxes, exec and data wires). Phase 1 adds 25 diagrams to the five Blueprint guides and the Animation Blueprints guide, alongside the existing Epic screenshots.",
+    "changes": [
+      {
+        "text": "Blueprints Overview: 3 diagrams (Event Graph anatomy, Construction Script, calling exposed C++)",
+        "slug": "blueprints/overview"
+      },
+      {
+        "text": "Blueprint Language Fundamentals: 5 diagrams (Get/Set and Branch, For Each Loop, timers, Cast Failed, Event Dispatchers)",
+        "slug": "blueprints/language-fundamentals"
+      },
+      {
+        "text": "Advanced Blueprint Patterns: 4 diagrams (interface message calls, component dispatchers, async soft-reference loading, server-authoritative replication with RepNotify)",
+        "slug": "blueprints/advanced-patterns"
+      },
+      {
+        "text": "Hands-On Interaction System: 5 diagrams (base Interact gate, Event Activate door logic, door Timeline, interaction trace, hit handling); clarified that the door calls Play from Start / Reverse on the DoorTimeline component and that the hinge rotation is Yaw (Z)",
+        "slug": "blueprints/hands-on-interaction"
+      },
+      {
+        "text": "Hands-On HUD: 3 diagrams (test hooks, guarded progress-bar binding, rifle pickup creating the ammo widget)",
+        "slug": "blueprints/hands-on-hud"
+      },
+      {
+        "text": "Animation Blueprints: 5 diagrams (Update Animation event graph, Slot before Output Pose, upper-body layered blend with cached poses, Locomotion state machine, Play Montage callbacks)",
+        "slug": "animation/animation-blueprints"
+      },
+      {
+        "text": "Diagrams open full-screen in the image lightbox and work in both dark and light themes"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Blueprint Visual Scripting (Unreal Engine 5.9 documentation)",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/blueprints-visual-scripting-in-unreal-engine?application_version=5.9"
+      },
+      {
+        "title": "Animation Blueprints (Unreal Engine 5.9 documentation)",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.9"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-17",
     "title": "Initial publication of the Unreal Engine 5.9 documentation site",
     "summary": "Published the Unreal 5.9 Docs community field manual on GitHub Pages: 67 in-depth guides across 12 sections, a C++ API Explorer indexing 64,355 engine symbols, and 4 Learning Paths with progress tracking. Added this Update History page to log future changes.",
     "changes": [
