@@ -466,6 +466,68 @@ ${T.paletteAndLightbox({ prefix: '../' })}
 </body></html>`;
 await write('learn/index.html', fileifyLinks(learnHtml));
 
+// history page (update log, driven by content/history.json)
+let historyEntries = [];
+try { historyEntries = JSON.parse(await fs.readFile('content/history.json', 'utf8')); } catch (e) { console.warn(`WARN: content/history.json missing or invalid (${e.message})`); }
+if (!Array.isArray(historyEntries)) historyEntries = [];
+historyEntries = historyEntries.filter(e => e && e.date).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+const HISTORY_ACCENTS = ['fuchsia', 'cyan', 'violet', 'amber', 'emerald', 'blue', 'pink', 'orange', 'teal', 'lime'];
+const formatHistoryDate = (d) => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d));
+  if (!m) return String(d);
+  const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  return `${months[Number(m[2]) - 1]} ${Number(m[3])}, ${m[1]}`;
+};
+const historyDays = new Set(historyEntries.map(e => e.date)).size;
+const historyChangeCount = historyEntries.reduce((n, e) => n + (Array.isArray(e.changes) ? e.changes.length : 0), 0);
+const historyLast = historyEntries[0]?.date || SITE.updated;
+const historyCards = historyEntries.map((e, idx) => {
+  const accent = HISTORY_ACCENTS[idx % HISTORY_ACCENTS.length];
+  const anchor = `update-${e.date}${historyEntries.slice(0, idx).some(x => x.date === e.date) ? `-${idx}` : ''}`;
+  const changes = Array.isArray(e.changes) ? e.changes : [];
+  const sources = Array.isArray(e.sources) ? e.sources : [];
+  const changeItems = changes.map(c => {
+    const label = esc(c.label || c.text || '');
+    if (!label) return '';
+    return c.slug
+      ? `<li>${T.icon('file-pen-line', 'icon icon-sm')}<a href="../docs/${esc(String(c.slug).replace(/^docs\//, '').replace(/\/$/, ''))}/">${label}</a></li>`
+      : `<li>${T.icon('circle-check', 'icon icon-sm')}<span>${label}</span></li>`;
+  }).join('\n        ');
+  const sourceItems = sources.map(src => `<li><a href="${esc(src.url)}" target="_blank" rel="noopener">${T.icon('external-link', 'icon icon-sm')}${esc(src.title || src.url)}</a></li>`).join('\n        ');
+  return `<article class="learn-card history-card accent-${accent}" id="${anchor}">
+  <div class="learn-head">
+    <span class="lh-icon">${T.icon('history', 'icon icon-xl')}</span>
+    <div>
+      <div class="history-date"><a href="#${anchor}">${T.icon('calendar', 'icon icon-sm')} <time datetime="${esc(e.date)}">${esc(formatHistoryDate(e.date))}</time></a>${idx === 0 ? '<span class="history-latest">Latest</span>' : ''}</div>
+      <h2>${esc(e.title || 'Update')}</h2>
+      ${e.summary ? `<p>${esc(e.summary)}</p>` : ''}
+    </div>
+  </div>
+  <div class="history-body">
+    ${changeItems ? `<h3 class="history-sub">${T.icon('list-checks', 'icon icon-sm')} Changes</h3>\n    <ul class="history-changes">\n        ${changeItems}\n    </ul>` : ''}
+    ${sourceItems ? `<h3 class="history-sub">${T.icon('book-open', 'icon icon-sm')} Sources</h3>\n    <ul class="history-sources">\n        ${sourceItems}\n    </ul>` : ''}
+  </div>
+</article>`;
+}).join('\n');
+const historyHtml = `${T.head({ title: 'Update History', description: 'A dated log of every update to the Unreal 5.9 Docs site: new guides, corrections, and newly verified Unreal Engine 5.9 information.', prefix: '../', page: 'history' })}
+${T.topbar({ prefix: '../', active: 'history', page: 'history' })}
+<div class="page-shell" style="padding-top:0">
+<main id="main" class="main">
+<section class="page-hero"><div class="page-hero-inner">
+  <div class="eyebrow">${T.icon('history', 'icon icon-sm')} Update history</div>
+  <h1>Every update to this manual, logged.</h1>
+  <p>A dated changelog of what changed on the Unreal 5.9 Docs site: new and revised guides, corrections, and newly verified Unreal Engine 5.9 information, with links to the pages that changed and the sources used.</p>
+  <div class="hero-stats"><div class="hero-stat"><b>${historyEntries.length}</b><span>logged update${historyEntries.length === 1 ? '' : 's'}</span></div><div class="hero-stat"><b>${historyDays}</b><span>update day${historyDays === 1 ? '' : 's'}</span></div><div class="hero-stat"><b>${historyChangeCount}</b><span>recorded changes</span></div><div class="hero-stat"><b>${esc(historyLast)}</b><span>last updated</span></div></div>
+</div></section>
+<div class="page-wrap"><div class="learn-grid history-grid">${historyCards || '<p>No updates have been logged yet.</p>'}</div></div>
+${T.footer({ prefix: '../' })}
+</div>
+${T.paletteAndLightbox({ prefix: '../' })}
+<script defer src="../assets/js/search-index.js"></script>
+<script defer src="../assets/js/site.js"></script>
+</body></html>`;
+await write('history/index.html', fileifyLinks(historyHtml));
+
 // search page
 const searchHtml = `${T.head({ title: 'Search', description: 'Search all Unreal Engine 5.9 guides, headings, and API symbols.', prefix: '../', page: 'search' })}
 ${T.topbar({ prefix: '../', active: '', page: 'search' })}
@@ -511,6 +573,12 @@ const searchPages = pages.map(p => ({
   t: p.title, p: p.slug, s: p.section, st: SECTION_BY_ID[p.section].title, a: SECTION_BY_ID[p.section].accent, i: SECTION_BY_ID[p.section].icon,
   d: p.description, tags: p.tags, level: p.level, h: p.toc.map(x => ({ l: x.level === 'h2' ? 2 : 3, i: x.id, t: x.text })), x: p.text.slice(0, 12000),
 }));
+searchPages.push({
+  t: 'Update History', p: 'history', u: 'history/index.html', s: 'history', st: 'Site', a: 'fuchsia', i: 'history',
+  d: 'Dated log of every update to the Unreal 5.9 Docs site, with links to changed guides and sources.', tags: ['history', 'changelog', 'updates', 'update log'], level: '',
+  h: historyEntries.map(e => ({ l: 2, i: `update-${e.date}`, t: `${e.date} · ${e.title || 'Update'}` })),
+  x: historyEntries.map(e => [e.date, e.title, e.summary, ...(e.changes || []).map(c => c.label || c.text || '')].filter(Boolean).join(' ')).join(' ').slice(0, 12000),
+});
 const searchIndex = JSON.stringify({ pages: searchPages, api: apiData.top });
 await write('assets/js/search-index.js', `window.__SEARCH_INDEX__=${searchIndex};\n`);
 
@@ -530,10 +598,25 @@ rootIndex = rootIndex.replace(/\b(href|src)="([^"]+)"/g, (m, attr, val) => {
 rootIndex = rootIndex.replace('data-root="./"', 'data-root="dist/"');
 await fs.writeFile('index.html', rootIndex);
 
+// Root 404 page: GitHub Pages serves /404.html for any missing URL, so rewrite its relative
+// URLs into dist/ (like the root index.html) and add a <base> pointing at the site root, so
+// links and assets still resolve when the missing URL is nested (e.g. /docs/old-page/).
+const toDistUrls = (html) => html.replace(/\b(href|src)="([^"]+)"/g, (m, attr, val) => {
+  if (/^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(val)) return m;
+  const clean = val.replace(/^\.\//, '');
+  if (clean.startsWith('dist/')) return m;
+  return `${attr}="dist/${clean}"`;
+});
+let root404 = await fs.readFile(path.join(DIST, '404.html'), 'utf8');
+root404 = toDistUrls(root404).replace('data-root="./"', 'data-root="dist/"');
+root404 = root404.replace('<meta charset="utf-8">', `<meta charset="utf-8">\n<base href="${SITE.basePath || '/unreal-5-9-docs/'}">`);
+await fs.writeFile('404.html', root404);
+
 // report
 const totalWords = pages.reduce((n, p) => n + p.wordCount, 0);
 console.log(`Built ${pages.length} docs pages, ${SECTIONS.length} sections, ${totalWords.toLocaleString()} words.`);
 for (const sec of SECTIONS) console.log(`  ${sec.id.padEnd(11)} ${String(pagesBySection[sec.id].length).padStart(2)} pages`);
 console.log(`API index: ${apiData.count} symbols, ${apiData.curated.length} curated; palette top ${apiData.top.length}`);
 console.log(`Search index size: ${(fss.statSync(path.join(DIST, 'assets/js/search-index.js')).size / 1024).toFixed(0)} KB; API data: ${(fss.statSync(path.join(DIST, 'assets/data/api-index.js')).size / 1024).toFixed(0)} KB`);
+console.log('Root 404: 404.html → styled not-found page using dist/ assets');
 console.log('Root launcher: index.html → loads the full site from dist/ (works when opened directly from disk)');

@@ -112,7 +112,7 @@ if (fss.existsSync('dist/index.html')) {
   }
   const searchJs = fss.readFileSync('dist/assets/js/search-index.js', 'utf8');
   const m = searchJs.match(/window\.__SEARCH_INDEX__=(\{.*\});/s);
-  if (m) { const idx = JSON.parse(m[1]); if (idx.pages.length !== files.length) warnings.push(`Search index pages ${idx.pages.length} != md files ${files.length}`); }
+  if (m) { const idx = JSON.parse(m[1]); if (idx.pages.filter(p => !p.u).length !== files.length) warnings.push(`Search index pages ${idx.pages.length} != md files ${files.length}`); }
   console.log(`Built site: ${htmlFiles.length} HTML files, ${linksChecked} local links/assets checked`);
 }
 

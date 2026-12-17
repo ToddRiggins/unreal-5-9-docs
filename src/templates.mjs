@@ -63,6 +63,7 @@ export function topbar({ prefix = './', active = '', page = 'home' }) {
       ${link('api', 'API Explorer', 'api/')}
       ${link('learn', 'Learning Paths', 'learn/')}
       ${link('release', "What's New", 'docs/release/whats-new-5-9/')}
+      ${link('history', 'History', 'history/')}
     </nav>
     <div class="topbar-actions">
       <button class="search-trigger" type="button" data-search-open aria-label="Search documentation and API">
@@ -109,6 +110,7 @@ export function sidebar({ prefix = '../../', pagesBySection, currentSlug = '', o
     <strong>Unreal Engine 5.9.0</strong>
     <p>Released December 10, 2026. Built from Epic’s 5.9 docs, release notes, and the locally installed engine.</p>
     <a href="${prefix}docs/reference/sources-and-gaps/">Sources &amp; coverage gaps ${icon('arrow-up-right', 'icon icon-sm')}</a>
+    <a class="sidebar-foot-history" href="${prefix}history/">${icon('history', 'icon icon-sm')} Update history</a>
   </div>
 </aside>
 <div class="sidebar-scrim" id="sidebar-scrim"></div>`;
@@ -148,6 +150,7 @@ export function footer({ prefix = './' }) {
         <li><a href="${prefix}docs/reference/console-commands-cvars/">Console commands</a></li>
         <li><a href="${prefix}docs/reference/glossary/">Glossary</a></li>
         <li><a href="${prefix}docs/reference/sources-and-gaps/">Sources &amp; gaps</a></li>
+        <li><a href="${prefix}history/">Update history</a></li>
         <li><a href="${prefix}search/">Search</a></li>
       </ul>
     </div>

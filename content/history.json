@@ -1,0 +1,35 @@
+[
+  {
+    "date": "2026-12-17",
+    "title": "Initial publication of the Unreal Engine 5.9 documentation site",
+    "summary": "Published the Unreal 5.9 Docs community field manual on GitHub Pages: 67 in-depth guides across 12 sections, a C++ API Explorer indexing 64,355 engine symbols, and 4 Learning Paths with progress tracking. Added this Update History page to log future changes.",
+    "changes": [
+      {
+        "text": "Published 67 guides across 12 sections (Getting Started, 5.9 Release, Editor, Blueprints, C++, Gameplay, Rendering & VFX, Animation & Film, Audio & UI, World Building, Build & Ship, Reference)",
+        "slug": "start/overview"
+      },
+      {
+        "text": "Added the C++ API Explorer with 64,355 indexed symbols and 27 curated class tours"
+      },
+      {
+        "text": "Added 4 Learning Paths: New to Unreal, C++ Programmer, Rendering & Environments, and Animation, Audio & UI"
+      },
+      {
+        "text": "Added the Update History page and a History link in the site navigation"
+      },
+      {
+        "text": "Fixed the GitHub Pages 404 page so missing URLs show the site's styled \"page not found\" page"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Unreal Engine 5.9 Release Notes",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-9-release-notes?application_version=5.9"
+      },
+      {
+        "title": "Unreal Engine 5.9 Released (Epic Developer Community forum)",
+        "url": "https://forums.unrealengine.com/t/unreal-engine-5-9-released/2880274"
+      }
+    ]
+  }
+]

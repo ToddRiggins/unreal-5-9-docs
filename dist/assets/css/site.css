@@ -745,3 +745,22 @@ body.no-sidebar .sidebar { display: none; } body.no-sidebar .main { margin-left:
   .docs-main, .main { margin: 0 !important; width: 100% !important; }
   .page-shell { padding-top: 0; } .doc-layout { display: block; padding: 0; } body { background: #fff; color: #000; }
 }
+
+/* ==========================================================================
+   Update History page
+   ========================================================================== */
+.history-card .learn-head p { font-size: 13.5px; line-height: 1.6; margin-top: 6px; max-width: 90ch; }
+.history-date { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 11.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.history-date a { display: inline-flex; align-items: center; gap: 6px; color: var(--accent) !important; }
+.history-latest { font-size: 10.5px; letter-spacing: .08em; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
+.history-body { padding: 14px 22px 18px; display: grid; gap: 6px; }
+.history-sub { display: flex; align-items: center; gap: 6px; margin: 6px 0 4px; font-size: 11.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.history-changes, .history-sources { list-style: none; margin: 0 0 6px; padding: 0; display: grid; gap: 2px; }
+.history-changes li, .history-sources li { display: flex; align-items: flex-start; gap: 10px; padding: 6px 9px; border-radius: 10px; font-size: 13.5px; line-height: 1.55; color: var(--text-2); }
+.history-changes li:hover, .history-sources li:hover { background: var(--surface-hover); }
+.history-changes li .icon, .history-sources li .icon { flex: 0 0 auto; margin-top: 4px; color: var(--accent); }
+.history-changes a, .history-sources a { color: var(--text-2) !important; }
+.history-changes a:hover, .history-sources a:hover { color: var(--accent) !important; }
+.history-sources a { display: inline-flex; align-items: flex-start; gap: 8px; }
+.sidebar-foot a.sidebar-foot-history { display: flex; margin-top: 8px; }
+@media (max-width: 720px) { .history-body { padding: 12px 14px 14px; } }

@@ -177,7 +177,7 @@
         let desc = p.d || '';
         const xi = (p.x || '').toLowerCase().indexOf(q);
         if (xi >= 0 && (!desc.toLowerCase().includes(q))) { const start = Math.max(0, xi - 45); desc = (start > 0 ? '…' : '') + p.x.slice(start, xi + q.length + 95).replace(/\s+/g, ' ') + '…'; }
-        out.push({ type: p.st || 'Guide', title: p.t, desc, href: root + 'docs/' + p.p + '/index.html', icon: p.i, accent: p.a });
+        out.push({ type: p.st || 'Guide', title: p.t, desc, href: root + (p.u || 'docs/' + p.p + '/index.html'), icon: p.i, accent: p.a });
       }
     }
     if (filter !== 'docs') {
@@ -256,7 +256,7 @@
       // headings
       const heads = [];
       for (const p of index.pages) { for (const h of (p.h || [])) { if (terms.every((w) => h.t.toLowerCase().includes(w) || p.t.toLowerCase().includes(w) || (p.d || '').toLowerCase().includes(w))) { if (h.t.toLowerCase().includes(q) || terms.every((w) => h.t.toLowerCase().includes(w))) heads.push({ p, h }); } } }
-      if (heads.length) { const topHeads = heads.slice(0, 10); html += `<div class="palette-group-label" style="padding-left:2px;margin-top:8px">Section headings · ${topHeads.length}</div>`; for (const { p, h } of topHeads) { html += `<a class="sr-card accent-${p.a}" href="${root}docs/${p.p}/index.html#${h.i}"><span class="sr-icon"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/><path d="M4 18h10"/><path d="M4 6h16"/></svg></span><div><h3>${highlight(h.t, q)} <span class="sr-kind">${h.l === 2 ? 'Section' : 'Subsection'}</span></h3><p>${esc(p.t)} · ${highlight((p.d || '').slice(0, 110), q)}</p></div></a>`; count++; } }
+      if (heads.length) { const topHeads = heads.slice(0, 10); html += `<div class="palette-group-label" style="padding-left:2px;margin-top:8px">Section headings · ${topHeads.length}</div>`; for (const { p, h } of topHeads) { html += `<a class="sr-card accent-${p.a}" href="${root}${p.u || 'docs/' + p.p + '/index.html'}#${h.i}"><span class="sr-icon"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/><path d="M4 18h10"/><path d="M4 6h16"/></svg></span><div><h3>${highlight(h.t, q)} <span class="sr-kind">${h.l === 2 ? 'Section' : 'Subsection'}</span></h3><p>${esc(p.t)} · ${highlight((p.d || '').slice(0, 110), q)}</p></div></a>`; count++; } }
       // api
       const apiHits = index.api.map((a) => { const n = a[0].toLowerCase(); let s = 0; if (n === q) s = 100; else if (n.startsWith(q)) s = 70; else if (n.includes(q)) s = 40; else if ((a[2] || '').toLowerCase().includes(q)) s = 10; return { a, s }; }).filter((x) => x.s > 0).sort((a, b) => b.s - a.s).slice(0, 12);
       if (apiHits.length) { html += `<div class="palette-group-label" style="padding-left:2px;margin-top:8px">C++ API symbols · ${apiHits.length}</div>`; for (const { a } of apiHits) { html += `<a class="sr-card accent-blue" href="${root}api/index.html#class=${encodeURIComponent(a[0])}"><span class="sr-icon"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></svg></span><div><h3>${highlight(a[0], q)} <span class="sr-kind">${esc(a[1])}</span></h3><p>Module ${highlight(a[2], q)} · ${esc(a[3])} area · open in API Explorer</p></div></a>`; count++; } }
@@ -265,7 +265,7 @@
       spResults.innerHTML = html;
     };
     function srCard(p, q, kind) {
-      return `<a class="sr-card accent-${p.a || 'cyan'}" href="${root}docs/${p.p}/index.html"><span class="sr-icon"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg></span><div><h3>${highlight(p.t, q)} <span class="sr-kind">${esc(kind)}</span></h3><p>${highlight(p.d || '', q)}</p></div></a>`;
+      return `<a class="sr-card accent-${p.a || 'cyan'}" href="${root}${p.u || 'docs/' + p.p + '/index.html'}"><span class="sr-icon"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg></span><div><h3>${highlight(p.t, q)} <span class="sr-kind">${esc(kind)}</span></h3><p>${highlight(p.d || '', q)}</p></div></a>`;
     }
     spForm.addEventListener('submit', (e) => { e.preventDefault(); const q = spInput.value.trim(); const url = new URL(window.location.href); if (q) url.searchParams.set('q', q); else url.searchParams.delete('q'); history.replaceState(null, '', url); runSearchPage(q); });
     spInput.addEventListener('input', () => { const q = spInput.value.trim(); runSearchPage(q); });
