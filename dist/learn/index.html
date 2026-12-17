@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning Paths — Unreal 5.9 Docs</title>
+<meta name="description" content="Role-based learning paths for Unreal Engine 5.9: newcomer, C++ programmer, rendering and environments, animation/audio/UI.">
+<meta name="theme-color" content="#060916">
+<meta property="og:title" content="Learning Paths — Unreal 5.9 Docs">
+<meta property="og:description" content="Role-based learning paths for Unreal Engine 5.9: newcomer, C++ programmer, rendering and environments, animation/audio/UI.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<script>try{var t=localStorage.getItem('ue59-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+
+</head>
+<body data-page="learn" data-root="../">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn nav-toggle" id="nav-toggle" aria-label="Open documentation navigation" aria-controls="sidebar" aria-expanded="false"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" /></svg></button>
+    <a class="brand" href="../index.html" aria-label="Unreal 5.9 Docs home">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.5v8.2C5 16.6 7.9 20 12 20s7-3.4 7-7.3V4.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M9.2 8.2v4.4c0 1.6.9 2.7 2.3 3.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".72"/><circle cx="18.4" cy="5.1" r="1.7" fill="currentColor"/></svg></span>
+      <span class="brand-text">Unreal 5.9 <small>Docs</small></span>
+    </a>
+    <span class="version-pill" title="Version 5.9.0, released December 10, 2026"><span class="dot"></span>v5.9.0 · Dec 10, 2026</span>
+    <nav class="top-links" aria-label="Primary">
+      <a class="top-link" href="../docs/start/overview/index.html">Documentation</a>
+      <a class="top-link" href="../api/index.html">API Explorer</a>
+      <a class="top-link active" href="../learn/index.html">Learning Paths</a>
+      <a class="top-link" href="../docs/release/whats-new-5-9/index.html">What's New</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-trigger" type="button" data-search-open aria-label="Search documentation and API">
+        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg><span>Search docs, API…</span><kbd>Ctrl K</kbd>
+      </button>
+      <button class="icon-btn theme-toggle" type="button" id="theme-toggle" aria-label="Toggle color theme" title="Toggle dark / light theme">
+        <svg class="icon icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" /></svg><svg class="icon icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page-shell" style="padding-top:0">
+<main id="main" class="main">
+<section class="page-hero"><div class="page-hero-inner">
+  <div class="eyebrow"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15" />
+  <circle cx="18" cy="19" r="3" />
+  <circle cx="6" cy="5" r="3" /></svg> Learning paths</div>
+  <h1>Pick a route. Track every step.</h1>
+  <p>Four guided sequences through the manual. Check off steps as you finish them — progress is stored locally in this browser.</p>
+  <div class="hero-stats"><div class="hero-stat"><b>4</b><span>learning paths</span></div><div class="hero-stat"><b>31</b><span>curated steps</span></div><div class="hero-stat"><b>2–4 wks</b><span>typical pace per path</span></div></div>
+</div></section>
+<div class="page-wrap"><div class="learn-grid"><section class="learn-card accent-cyan" id="newcomer" data-path="newcomer">
+  <div class="learn-head">
+    <span class="lh-icon"><svg class="icon icon-xl" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" /></svg></span>
+    <div><h2>New to Unreal</h2><p>Go from installing 5.9 to a playable, packaged prototype. No prior Unreal experience assumed.</p></div>
+    <div class="lh-meta">
+      <span class="lh-duration"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" /></svg> 2–3 weeks</span>
+      <div class="learn-progress"><div class="bar"><i data-path-bar="newcomer"></i></div><span class="pct" data-path-pct="newcomer">0%</span></div>
+    </div>
+  </div>
+  <ol class="learn-steps"><li class="learn-step" data-step="newcomer:0"><button class="step-check" type="button" aria-label="Mark step complete" data-step-check><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></button><span class="step-num">01</span><a class="step-link" href="../docs/start/install-setup/index.html">Install UE 5.9 and set up your toolchain</a><a class="step-go" href="../docs/start/install-setup/index.html" aria-label="Open guide"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a></li><li class="learn-step" data-step="newcomer:1"><button class="step-check" type="button" aria-label="Mark step complete" data-step-check><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></button><span class="step-num">02</span><a class="step-link" href="../docs/start/first-project/index.html">Create and tour your first project</a><a class="step-go" href="../docs/start/first-project/index.html" aria-label="Open guide"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a></li><li class="learn-step" data-step="newcomer:2"><button class="step-check" type="button" aria-label="Mark step complete" data-step-check><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></button><span class="step-num">03</span><a class="step-link" href="../docs/start/editor-tour/index.html">Learn the editor panels and viewport</a><a class="step-go" href="../docs/start/editor-tour/index.html" aria-label="Open guide"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a></li><li class="learn-step" data-step="newcomer:3"><button class="step-check" type="button" aria-label="Mark step complete" data-step-check><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></button><span class="step-num">04</span><a class="step-link" href="../docs/editor/actors-levels-outliner/index.html">Understand actors, levels, and Play In Editor</a><a class="step-go" href="../docs/editor/actors-levels-outliner/index.html" aria-label="Open guide"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a></li><li class="learn-step" data-step="newcomer:4"><button class="step-check" type="button" aria-label="Mark step complete" data-step-check><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></button><span class="step-num">05</span><a class="step-link" href="../docs/blueprints/language-fundamentals/index.html">Build your first Blueprint graph</a><a class="step-go" href="../docs/blueprints/language-fundamentals/index.html" aria-label="Open guide"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a></li><li class="learn-step" data-step="newcomer:5"><button class="step-check" type="button" aria-label="Mark step complete" data-step-check><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></button><span class="step-num">06</span><a class="step-link" href="../docs/gameplay/enhanced-input/index.html">Add input with Enhanced Input</a><a class="step-go" href="../docs/gameplay/enhanced-input/index.html" aria-label="Open guide"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a></li><li class="learn-step" data-step="newcomer:6"><button class="step-check" type="button" aria-label="Mark step complete" data-step-check><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></button><span class="step-num">07</span><a class="step-link" href="../docs/blueprints/hands-on-hud/index.html">Build an in-game HUD</a><a class="step-go" href="../docs/blueprints/hands-on-hud/index.html" aria-label="Open guide"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a></li><li class="learn-step" data-step="newcomer:7"><button class="step-check" type="button" aria-label="Mark step complete" data-step-check><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></button><span class="step-num">08</span><a class="step-link" href="../docs/build/packaging/index.html">Package a Development build</a><a class="step-go" href="../docs/build/packaging/index.html" aria-label="Open guide"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a></li></ol>
+</section>
+<section class="learn-card accent-blue" id="cpp" data-path="cpp">
+  <div class="learn-head">
+    <span class="lh-icon"><svg class="icon icon-xl" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1" />
+  <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1" /></svg></span>
+    <div><h2>C++ Programmer</h2><p>For developers who know C++ and want Unreal’s reflection system, object model, and gameplay architecture.</p></div>
+    <div class="lh-meta">
+      <span class="lh-duration"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" /></svg> 3–4 weeks</span>
+      <div class="learn-progress"><div class="bar"><i data-path-bar="cpp"></i></div><span class="pct" data-path-pct="cpp">0%</span></div>
+    </div>
+  </div>
+  <ol class="learn-steps"><li class="learn-step" data-step="cpp:0"><button class="step-check" type="button" aria-label="Mark step complete" data-step-check><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></button><span class="step-num">01</span><a class="step-link" href="../docs/cpp/getting-started/index.html">Project setup, IDE, and first compile</a><a class="step-go" href="../docs/cpp/getting-started/index.html" aria-label="Open guide"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a></li><li class="learn-step" data-step="cpp:1"><button class="step-check" type="button" aria-label="Mark step complete" data-step-check><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></button><span class="step-num">02</span><a class="step-link" href="../docs/cpp/reflection-and-macros/index.html">Reflection: UCLASS, UPROPERTY, UFUNCTION</a><a class="step-go" href="../docs/cpp/reflection-and-macros/index.html" aria-label="Open guide"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a></li><li class="learn-step" data-step="cpp:2"><button class="step-check" type="button" aria-label="Mark step complete" data-step-check><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></button><span class="step-num">03</span><a class="step-link" href="../docs/cpp/architecture-and-lifecycle/index.html">UObject, AActor, components, and lifecycle</a><a class="step-go" href="../docs/cpp/architecture-and-lifecycle/index.html" aria-label="Open guide"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a></li><li class="learn-step" data-step="cpp:3"><button class="step-check" type="button" aria-label="Mark step complete" data-step-check><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></button><span class="step-num">04</span><a class="step-link" href="../docs/cpp/strings-containers-memory/index.html">Strings, containers, pointers, and GC</a><a class="step-go" href="../docs/cpp/strings-containers-memory/index.html" aria-label="Open guide"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a></li><li class="learn-step" data-step="cpp:4"><button class="step-check" type="button" aria-label="Mark step complete" data-step-check><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></button><span class="step-num">05</span><a class="step-link" href="../docs/cpp/delegates-interfaces/index.html">Delegates, interfaces, and subsystems</a><a class="step-go" href="../docs/cpp/delegates-interfaces/index.html" aria-label="Open guide"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a></li><li class="learn-step" data-step="cpp:5"><button class="step-check" type="button" aria-label="Mark step complete" data-step-check><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></button><span class="step-num">06</span><a class="step-link" href="../docs/gameplay/framework/index.html">Gameplay Framework in C++</a><a class="step-go" href="../docs/gameplay/framework/index.html" aria-label="Open guide"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a></li><li class="learn-step" data-step="cpp:6"><button class="step-check" type="button" aria-label="Mark step complete" data-step-check><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></button><span class="step-num">07</span><a class="step-link" href="../docs/gameplay/enhanced-input/index.html">Enhanced Input in C++</a><a class="step-go" href="../docs/gameplay/enhanced-input/index.html" aria-label="Open guide"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a></li><li class="learn-step" data-step="cpp:7"><button class="step-check" type="button" aria-label="Mark step complete" data-step-check><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></button><span class="step-num">08</span><a class="step-link" href="../docs/cpp/cookbook/index.html">Cookbook: actors, traces, saves, timers</a><a class="step-go" href="../docs/cpp/cookbook/index.html" aria-label="Open guide"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a></li></ol>
+</section>
+<section class="learn-card accent-pink" id="visual" data-path="visual">
+  <div class="learn-head">
+    <span class="lh-icon"><svg class="icon icon-xl" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m14.31 8 5.74 9.94" />
+  <path d="M9.69 8h11.48" />
+  <path d="m7.38 12 5.74-9.94" />
+  <path d="M9.69 16 3.95 6.06" />
+  <path d="M14.31 16H2.83" />
+  <path d="m16.62 12-5.74 9.94" /></svg></span>
+    <div><h2>Rendering &amp; Environments</h2><p>Build a look: lighting, Lumen, Nanite, materials, Niagara, foliage, and post processing.</p></div>
+    <div class="lh-meta">
+      <span class="lh-duration"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" /></svg> 2–3 weeks</span>
+      <div class="learn-progress"><div class="bar"><i data-path-bar="visual"></i></div><span class="pct" data-path-pct="visual">0%</span></div>
+    </div>
+  </div>
+  <ol class="learn-steps"><li class="learn-step" data-step="visual:0"><button class="step-check" type="button" aria-label="Mark step complete" data-step-check><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></button><span class="step-num">01</span><a class="step-link" href="../docs/rendering/overview/index.html">How UE 5.9 renders a frame</a><a class="step-go" href="../docs/rendering/overview/index.html" aria-label="Open guide"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a></li><li class="learn-step" data-step="visual:1"><button class="step-check" type="button" aria-label="Mark step complete" data-step-check><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></button><span class="step-num">02</span><a class="step-link" href="../docs/rendering/lighting-postprocess/index.html">Lighting, sky, fog, and post process</a><a class="step-go" href="../docs/rendering/lighting-postprocess/index.html" aria-label="Open guide"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a></li><li class="learn-step" data-step="visual:2"><button class="step-check" type="button" aria-label="Mark step complete" data-step-check><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></button><span class="step-num">03</span><a class="step-link" href="../docs/rendering/lumen/index.html">Lumen global illumination and reflections</a><a class="step-go" href="../docs/rendering/lumen/index.html" aria-label="Open guide"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a></li><li class="learn-step" data-step="visual:3"><button class="step-check" type="button" aria-label="Mark step complete" data-step-check><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></button><span class="step-num">04</span><a class="step-link" href="../docs/rendering/materials/index.html">Materials and Substrate</a><a class="step-go" href="../docs/rendering/materials/index.html" aria-label="Open guide"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a></li><li class="learn-step" data-step="visual:4"><button class="step-check" type="button" aria-label="Mark step complete" data-step-check><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></button><span class="step-num">05</span><a class="step-link" href="../docs/rendering/nanite/index.html">Nanite virtualized geometry</a><a class="step-go" href="../docs/rendering/nanite/index.html" aria-label="Open guide"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a></li><li class="learn-step" data-step="visual:5"><button class="step-check" type="button" aria-label="Mark step complete" data-step-check><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></button><span class="step-num">06</span><a class="step-link" href="../docs/rendering/niagara/index.html">Niagara visual effects</a><a class="step-go" href="../docs/rendering/niagara/index.html" aria-label="Open guide"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a></li><li class="learn-step" data-step="visual:6"><button class="step-check" type="button" aria-label="Mark step complete" data-step-check><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></button><span class="step-num">07</span><a class="step-link" href="../docs/world/world-partition/index.html">World Partition and landscape</a><a class="step-go" href="../docs/world/world-partition/index.html" aria-label="Open guide"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a></li><li class="learn-step" data-step="visual:7"><button class="step-check" type="button" aria-label="Mark step complete" data-step-check><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></button><span class="step-num">08</span><a class="step-link" href="../docs/build/profiling-insights/index.html">Profile and optimize frames</a><a class="step-go" href="../docs/build/profiling-insights/index.html" aria-label="Open guide"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a></li></ol>
+</section>
+<section class="learn-card accent-orange" id="techart" data-path="techart">
+  <div class="learn-head">
+    <span class="lh-icon"><svg class="icon icon-xl" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.296 3.464 3.02 3.956" />
+  <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z" />
+  <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+  <path d="m6.18 5.276 3.1 3.899" /></svg></span>
+    <div><h2>Animation, Audio &amp; UI</h2><p>Bring characters to life, score the experience, and build interfaces with 5.9’s new UMG tooling.</p></div>
+    <div class="lh-meta">
+      <span class="lh-duration"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" /></svg> 2–3 weeks</span>
+      <div class="learn-progress"><div class="bar"><i data-path-bar="techart"></i></div><span class="pct" data-path-pct="techart">0%</span></div>
+    </div>
+  </div>
+  <ol class="learn-steps"><li class="learn-step" data-step="techart:0"><button class="step-check" type="button" aria-label="Mark step complete" data-step-check><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></button><span class="step-num">01</span><a class="step-link" href="../docs/animation/overview/index.html">Animation pipeline overview</a><a class="step-go" href="../docs/animation/overview/index.html" aria-label="Open guide"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a></li><li class="learn-step" data-step="techart:1"><button class="step-check" type="button" aria-label="Mark step complete" data-step-check><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></button><span class="step-num">02</span><a class="step-link" href="../docs/animation/animation-blueprints/index.html">Animation Blueprints and state machines</a><a class="step-go" href="../docs/animation/animation-blueprints/index.html" aria-label="Open guide"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a></li><li class="learn-step" data-step="techart:2"><button class="step-check" type="button" aria-label="Mark step complete" data-step-check><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></button><span class="step-num">03</span><a class="step-link" href="../docs/animation/sequencer/index.html">Sequencer and cinematic workflows</a><a class="step-go" href="../docs/animation/sequencer/index.html" aria-label="Open guide"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a></li><li class="learn-step" data-step="techart:3"><button class="step-check" type="button" aria-label="Mark step complete" data-step-check><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></button><span class="step-num">04</span><a class="step-link" href="../docs/animation/control-rig-metahuman/index.html">Control Rig, MetaHuman, and GaiA</a><a class="step-go" href="../docs/animation/control-rig-metahuman/index.html" aria-label="Open guide"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a></li><li class="learn-step" data-step="techart:4"><button class="step-check" type="button" aria-label="Mark step complete" data-step-check><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></button><span class="step-num">05</span><a class="step-link" href="../docs/audio-ui/metasounds/index.html">MetaSounds and the Audio Mixer</a><a class="step-go" href="../docs/audio-ui/metasounds/index.html" aria-label="Open guide"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a></li><li class="learn-step" data-step="techart:5"><button class="step-check" type="button" aria-label="Mark step complete" data-step-check><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></button><span class="step-num">06</span><a class="step-link" href="../docs/audio-ui/umg-slate/index.html">UMG, Slate, and Common UI</a><a class="step-go" href="../docs/audio-ui/umg-slate/index.html" aria-label="Open guide"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a></li><li class="learn-step" data-step="techart:6"><button class="step-check" type="button" aria-label="Mark step complete" data-step-check><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></button><span class="step-num">07</span><a class="step-link" href="../docs/audio-ui/viewmodel-commonui/index.html">UMG ViewModel and in-world widgets</a><a class="step-go" href="../docs/audio-ui/viewmodel-commonui/index.html" aria-label="Open guide"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a></li></ol>
+</section></div></div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.5v8.2C5 16.6 7.9 20 12 20s7-3.4 7-7.3V4.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M9.2 8.2v4.4c0 1.6.9 2.7 2.3 3.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".72"/><circle cx="18.4" cy="5.1" r="1.7" fill="currentColor"/></svg></span><span class="brand-text">Unreal 5.9 <small>Docs</small></span></a>
+      <p>A clean, colorful, searchable field manual for Unreal Engine 5.9 — editor, Blueprints, C++, rendering, animation, audio, UI, world building, and shipping.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Learn</h4>
+      <ul>
+        <li><a href="../docs/start/overview/index.html">Start here</a></li>
+        <li><a href="../learn/index.html">Learning paths</a></li>
+        <li><a href="../docs/release/whats-new-5-9/index.html">What’s new in 5.9</a></li>
+        <li><a href="../docs/blueprints/overview/index.html">Blueprints</a></li>
+        <li><a href="../docs/cpp/getting-started/index.html">C++ programming</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="../api/index.html">API Explorer</a></li>
+        <li><a href="../docs/editor/unreal-assistant-mcp/index.html">Unreal Assistant &amp; MCP</a></li>
+        <li><a href="../docs/rendering/lumen/index.html">Lumen &amp; Nanite</a></li>
+        <li><a href="../docs/gameplay/enhanced-input/index.html">Enhanced Input</a></li>
+        <li><a href="../docs/build/packaging/index.html">Packaging &amp; shipping</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Reference</h4>
+      <ul>
+        <li><a href="../docs/reference/shortcuts/index.html">Shortcuts</a></li>
+        <li><a href="../docs/reference/console-commands-cvars/index.html">Console commands</a></li>
+        <li><a href="../docs/reference/glossary/index.html">Glossary</a></li>
+        <li><a href="../docs/reference/sources-and-gaps/index.html">Sources &amp; gaps</a></li>
+        <li><a href="../search/index.html">Search</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>Unofficial community documentation for Unreal Engine 5.9. Unreal Engine is a trademark of Epic Games, Inc. Not affiliated with or endorsed by Epic Games.</p>
+    <p>Version 5.9.0 · Built December 2026</p>
+  </div>
+</footer>
+</div>
+<div class="palette-overlay" id="palette-overlay" role="dialog" aria-modal="true" aria-label="Search documentation">
+  <div class="palette" role="combobox" aria-expanded="true" aria-haspopup="listbox">
+    <div class="palette-input-row">
+      <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg>
+      <input class="palette-input" id="palette-input" type="text" placeholder="Search guides, headings, C++ classes…" autocomplete="off" spellcheck="false" aria-controls="palette-results" aria-label="Search query">
+      <kbd class="palette-esc">Esc</kbd>
+    </div>
+    <div class="palette-filters" role="tablist" aria-label="Filter results">
+      <button class="pf-btn active" data-palette-filter="all" role="tab" aria-selected="true">All</button>
+      <button class="pf-btn" data-palette-filter="docs" role="tab" aria-selected="false">Guides</button>
+      <button class="pf-btn" data-palette-filter="api" role="tab" aria-selected="false">API <span class="pf-count">64k</span></button>
+      <span class="palette-hint">↑↓ navigate · ↵ open · Ctrl K</span>
+    </div>
+    <div class="palette-results" id="palette-results" role="listbox"></div>
+    <div class="palette-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> select</span><span><kbd>↵</kbd> open</span><span><kbd>Esc</kbd> close</span>
+      <span class="spacer"></span>
+      <a href="../search/index.html" style="color:inherit">Open full search page →</a>
+    </div>
+  </div>
+</div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+  <button class="lb-close" type="button" id="lightbox-close" aria-label="Close image preview"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></svg></button>
+  <img alt="">
+</div>
+<script defer src="../assets/js/search-index.js"></script>
+<script defer src="../assets/js/site.js"></script>
+</body></html>

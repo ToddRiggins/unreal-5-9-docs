@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unreal 5.9 Docs — The Community Field Manual</title>
+<meta name="description" content="A clean, colorful, searchable field manual for Unreal Engine 5.9: the editor, Blueprints, C++, rendering, animation, audio, UI, world building, shipping, and the 5.9 release.">
+<meta name="theme-color" content="#060916">
+<meta property="og:title" content="Unreal 5.9 Docs — The Community Field Manual">
+<meta property="og:description" content="A clean, colorful, searchable field manual for Unreal Engine 5.9: the editor, Blueprints, C++, rendering, animation, audio, UI, world building, shipping, and the 5.9 release.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+<script>try{var t=localStorage.getItem('ue59-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="preload" href="./fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./assets/css/site.css">
+
+</head>
+<body data-page="home" data-root="./">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn nav-toggle" id="nav-toggle" aria-label="Open documentation navigation" aria-controls="sidebar" aria-expanded="false"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" /></svg></button>
+    <a class="brand" href="./index.html" aria-label="Unreal 5.9 Docs home">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.5v8.2C5 16.6 7.9 20 12 20s7-3.4 7-7.3V4.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M9.2 8.2v4.4c0 1.6.9 2.7 2.3 3.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".72"/><circle cx="18.4" cy="5.1" r="1.7" fill="currentColor"/></svg></span>
+      <span class="brand-text">Unreal 5.9 <small>Docs</small></span>
+    </a>
+    <span class="version-pill" title="Version 5.9.0, released December 10, 2026"><span class="dot"></span>v5.9.0 · Dec 10, 2026</span>
+    <nav class="top-links" aria-label="Primary">
+      <a class="top-link" href="./docs/start/overview/index.html">Documentation</a>
+      <a class="top-link" href="./api/index.html">API Explorer</a>
+      <a class="top-link" href="./learn/index.html">Learning Paths</a>
+      <a class="top-link" href="./docs/release/whats-new-5-9/index.html">What's New</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-trigger" type="button" data-search-open aria-label="Search documentation and API">
+        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg><span>Search docs, API…</span><kbd>Ctrl K</kbd>
+      </button>
+      <button class="icon-btn theme-toggle" type="button" id="theme-toggle" aria-label="Toggle color theme" title="Toggle dark / light theme">
+        <svg class="icon icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" /></svg><svg class="icon icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page-shell" style="padding-top:0">
+<main id="main" class="main">
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <div class="eyebrow">
+        <span class="hero-pill"><span class="pulse"></span> Unreal Engine 5.9.0 · Released Dec 10, 2026</span>
+        <span class="hero-pill hot"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" /></svg> 60+ guides · 64k API symbols</span>
+      </div>
+      <h1>Master <span class="grad">Unreal Engine 5.9</span>, from first graph to final build.</h1>
+      <p class="lede">A complete, clean, searchable field manual for the editor, Blueprints, C++, rendering, animation, audio, UI, world building, and everything new in 5.9 — built from Epic’s official docs and the engine on this machine.</p>
+      <button class="hero-search" type="button" data-search-open>
+        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg><span>Search the editor, Blueprints, C++, API, 5.9 features…</span><kbd>Ctrl K</kbd><span class="go">Search <svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg></span>
+      </button>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="docs/start/overview/index.html"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+  <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" />
+  <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" />
+  <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" /></svg> Start learning</a>
+        <a class="btn btn-ghost btn-lg" href="api/index.html"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1" />
+  <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1" /></svg> Explore the API</a>
+        <a class="btn btn-ghost btn-lg" href="docs/release/whats-new-5-9/index.html"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" /></svg> What’s new in 5.9</a>
+      </div>
+      <div class="hero-stats"><div class="hero-stat"><b>60+</b><span>deep-dive guides</span></div><div class="hero-stat"><b>12</b><span>sections, start to ship</span></div><div class="hero-stat"><b>64k</b><span>indexed C++ API symbols</span></div><div class="hero-stat"><b>5.9.0</b><span>release · Dec 10, 2026</span></div></div>
+    </div>
+    <div class="hero-art"><svg viewBox="0 0 600 560" role="img" aria-label="Illustration of an Unreal Engine 5.9 editor window with Blueprint nodes, C++ code, and a 5.9 orb">
+  <defs>
+    <linearGradient id="ha-orb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5ee7ff"/><stop offset=".45" stop-color="#7c6cff"/><stop offset=".8" stop-color="#f055a5"/><stop offset="1" stop-color="#ffb454"/></linearGradient>
+    <linearGradient id="ha-card" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#18264d"/><stop offset="1" stop-color="#0b1228"/></linearGradient>
+    <linearGradient id="ha-line" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#f055a5"/></linearGradient>
+    <radialGradient id="ha-glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#6d5cff" stop-opacity=".55"/><stop offset="1" stop-color="#6d5cff" stop-opacity="0"/></radialGradient>
+    <filter id="ha-shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#02040c" flood-opacity=".55"/></filter>
+    <filter id="ha-blur"><feGaussianBlur stdDeviation="22"/></filter>
+  </defs>
+  <circle cx="310" cy="270" r="250" fill="url(#ha-glow)"/>
+  <g opacity=".55" stroke="#8fb3ff" fill="none">
+    <ellipse cx="310" cy="278" rx="238" ry="108" stroke-opacity=".25" stroke-dasharray="3 8" transform="rotate(-18 310 278)"/>
+    <ellipse cx="310" cy="278" rx="212" ry="86" stroke-opacity=".2" transform="rotate(24 310 278)"/>
+    <circle cx="310" cy="274" r="150" stroke-opacity=".16"/>
+    <circle cx="310" cy="274" r="188" stroke-opacity=".1" stroke-dasharray="1 10"/>
+  </g>
+  <!-- central orb -->
+  <g filter="url(#ha-shadow)">
+    <circle cx="310" cy="272" r="112" fill="#0a1024" stroke="url(#ha-orb)" stroke-width="2.5"/>
+    <circle cx="310" cy="272" r="94" fill="url(#ha-orb)"/>
+    <circle cx="310" cy="272" r="94" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1"/>
+    <ellipse cx="284" cy="230" rx="48" ry="24" fill="#fff" opacity=".22" transform="rotate(-28 284 230)"/>
+  </g>
+  <text x="310" y="262" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif" font-weight="700" font-size="18" fill="#06101f" opacity=".8" letter-spacing="3">UNREAL</text>
+  <text x="310" y="316" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif" font-weight="700" font-size="66" fill="#06101f" letter-spacing="-3">5.9</text>
+  <circle cx="404" cy="200" r="9" fill="#22d3ee" stroke="#06101f" stroke-width="3"/>
+  <circle cx="210" cy="343" r="7" fill="#f055a5" stroke="#06101f" stroke-width="3"/>
+  <!-- Blueprint card -->
+  <g class="float-a" filter="url(#ha-shadow)">
+    <rect x="18" y="62" width="246" height="172" rx="18" fill="url(#ha-card)" stroke="#9db8ff" stroke-opacity=".24"/>
+    <rect x="18" y="62" width="246" height="38" rx="18" fill="#fff" fill-opacity=".05"/>
+    <circle cx="40" cy="81" r="5" fill="#22d3ee"/><circle cx="56" cy="81" r="5" fill="#8b5cf6"/><circle cx="72" cy="81" r="5" fill="#f055a5"/>
+    <text x="88" y="86" font-family="JetBrains Mono, monospace" font-size="11" fill="#b9c8e8">BP_Door.uasset</text>
+    <rect x="36" y="116" width="86" height="30" rx="8" fill="#2b1b4a" stroke="#b48cff" stroke-opacity=".55"/>
+    <circle cx="48" cy="131" r="5" fill="#f055a5"/><text x="58" y="135" font-family="Inter, sans-serif" font-size="10.5" fill="#e8ecff">On Interact</text>
+    <rect x="148" y="152" width="98" height="30" rx="8" fill="#0d2d45" stroke="#5ee7ff" stroke-opacity=".55"/>
+    <circle cx="160" cy="167" r="5" fill="#22d3ee"/><text x="170" y="171" font-family="Inter, sans-serif" font-size="10.5" fill="#e8ecff">Open Door</text>
+    <rect x="48" y="190" width="76" height="24" rx="7" fill="#152a35" stroke="#2dd4a0" stroke-opacity=".5"/>
+    <text x="60" y="206" font-family="Inter, sans-serif" font-size="9.5" fill="#c7f5e5">Play Sound</text>
+    <path d="M122 131 C142 131 128 167 148 167" fill="none" stroke="url(#ha-line)" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M197 182 C197 200 160 196 124 200" fill="none" stroke="#2dd4a0" stroke-opacity=".8" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="1 6"/>
+  </g>
+  <!-- Code card -->
+  <g class="float-b" filter="url(#ha-shadow)">
+    <rect x="363" y="106" width="224" height="178" rx="18" fill="url(#ha-card)" stroke="#9db8ff" stroke-opacity=".24"/>
+    <rect x="363" y="106" width="224" height="36" rx="18" fill="#fff" fill-opacity=".05"/>
+    <text x="382" y="129" font-family="JetBrains Mono, monospace" font-size="11" fill="#b9c8e8">Interactable.h</text>
+    <circle cx="566" cy="124" r="4" fill="#2dd4a0"/>
+    <text x="381" y="164" font-family="JetBrains Mono, monospace" font-size="10.4" fill="#c792ea">UCLASS<tspan fill="#ffcb6b">(Blueprintable)</tspan></text>
+    <text x="381" y="181" font-family="JetBrains Mono, monospace" font-size="10.4" fill="#82aaff">class <tspan fill="#ffcb6b">AInteractable</tspan> : <tspan fill="#ffcb6b">AActor</tspan></text>
+    <text x="381" y="198" font-family="JetBrains Mono, monospace" font-size="10.4" fill="#63718f">// 5.9 · C++ + Blueprint</text>
+    <text x="381" y="218" font-family="JetBrains Mono, monospace" font-size="10.4" fill="#ffcb6b">UFUNCTION<tspan fill="#d7e0f4">(BlueprintCallable)</tspan></text>
+    <text x="381" y="235" font-family="JetBrains Mono, monospace" font-size="10.4" fill="#82aaff">void <tspan fill="#a5e075">Interact</tspan><tspan fill="#d7e0f4">(APawn* By);</tspan></text>
+    <text x="381" y="260" font-family="JetBrains Mono, monospace" font-size="10.4" fill="#63718f">// UHT writes the glue code</text>
+  </g>
+  <!-- PIE / timeline card -->
+  <g class="float-c" filter="url(#ha-shadow)">
+    <rect x="118" y="410" width="366" height="92" rx="18" fill="url(#ha-card)" stroke="#9db8ff" stroke-opacity=".24"/>
+    <circle cx="150" cy="442" r="16" fill="#22d3ee" fill-opacity=".16" stroke="#22d3ee" stroke-opacity=".5"/>
+    <path d="M145 435 L158 442 L145 449 Z" fill="#5ee7ff"/>
+    <text x="178" y="439" font-family="Inter, sans-serif" font-weight="700" font-size="12.5" fill="#eef2ff">Play In Editor</text>
+    <text x="178" y="454" font-family="JetBrains Mono, monospace" font-size="10" fill="#8fa0c6">60 fps · Lumen · Nanite · 5.9</text>
+    <g transform="translate(178 468)">
+      <rect x="0" y="0" width="280" height="6" rx="3" fill="#243354"/>
+      <rect x="0" y="0" width="184" height="6" rx="3" fill="url(#ha-line)"/>
+      <circle cx="184" cy="3" r="5" fill="#fff" stroke="#8b5cf6" stroke-width="2.5"/>
+      <rect x="0" y="13" width="58" height="4" rx="2" fill="#34476e"/><rect x="66" y="13" width="94" height="4" rx="2" fill="#34476e"/><rect x="168" y="13" width="42" height="4" rx="2" fill="#34476e"/><rect x="218" y="13" width="62" height="4" rx="2" fill="#2d3f65"/>
+    </g>
+  </g>
+  <!-- floating pills -->
+  <g class="float-b">
+    <rect x="398" y="42" width="180" height="34" rx="17" fill="#0f1a37" stroke="#5ee7ff" stroke-opacity=".38"/>
+    <circle cx="418" cy="59" r="4" fill="#2dd4a0"/>
+    <text x="430" y="63" font-family="Inter, sans-serif" font-size="11.5" font-weight="650" fill="#dce6ff">UE 5.9.0 · Released</text>
+  </g>
+  <g class="float-a">
+    <rect x="20" y="330" width="138" height="32" rx="16" fill="#1a1236" stroke="#f055a5" stroke-opacity=".4"/>
+    <text x="38" y="351" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#ffbfe4">WebGPU · Wasm</text>
+  </g>
+  <g class="float-c">
+    <rect x="438" y="330" width="144" height="32" rx="16" fill="#0e2530" stroke="#2dd4a0" stroke-opacity=".4"/>
+    <text x="456" y="351" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#a7f3d8">Lumen · Nanite</text>
+  </g>
+</svg></div>
+  </div>
+</section>
+
+<div class="home-wrap">
+  <section class="home-section" id="browse">
+    <div class="home-section-head">
+      <div>
+        <span class="kicker accent-cyan"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" /></svg> Browse the manual</span>
+        <h2>Everything, organized the way you build.</h2>
+        <p>67 deep-dive guides arranged across 12 sections. Every page pairs concepts with Blueprint steps and Unreal C++.</p>
+      </div>
+      <a class="more" href="docs/start/overview/index.html">Start here <svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg></a>
+    </div>
+    <div class="section-cards"><a class="section-card accent-cyan" href="docs/start/overview/index.html">
+      <span class="sc-icon"><svg class="icon icon-lg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+  <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" />
+  <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" />
+  <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" /></svg></span>
+      <h3>Getting Started</h3>
+      <p>Install 5.9, learn the editor, build your first project, and pick a learning path.</p>
+      <span class="sc-foot"><span>Explore Start <svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg></span><span class="count">4 guides</span></span>
+    </a>
+<a class="section-card accent-fuchsia" href="docs/release/whats-new-5-9/index.html">
+      <span class="sc-icon"><svg class="icon icon-lg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" /></svg></span>
+      <h3>5.9 Release</h3>
+      <p>What is new in Unreal Engine 5.9, full release-note digests, migration, and known issues.</p>
+      <span class="sc-foot"><span>Explore 5.9 Release <svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg></span><span class="count">3 guides</span></span>
+    </a>
+<a class="section-card accent-violet" href="docs/editor/content-browser-assets/index.html">
+      <span class="sc-icon"><svg class="icon icon-lg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1" />
+  <rect width="7" height="5" x="14" y="3" rx="1" />
+  <rect width="7" height="9" x="14" y="12" rx="1" />
+  <rect width="7" height="5" x="3" y="16" rx="1" /></svg></span>
+      <h3>Unreal Editor</h3>
+      <p>Master the Content Browser, levels, Play In Editor, Python scripting, Unreal MCP, Canvas, and Lore.</p>
+      <span class="sc-foot"><span>Explore Editor <svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg></span><span class="count">7 guides</span></span>
+    </a>
+<a class="section-card accent-amber" href="docs/blueprints/overview/index.html">
+      <span class="sc-icon"><svg class="icon icon-lg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2" />
+  <path d="M7 11v4a2 2 0 0 0 2 2h4" />
+  <rect width="8" height="8" x="13" y="13" rx="2" /></svg></span>
+      <h3>Blueprints</h3>
+      <p>Visual scripting from first graph to interfaces, dispatchers, replication, and performance.</p>
+      <span class="sc-foot"><span>Explore Blueprints <svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg></span><span class="count">5 guides</span></span>
+    </a>
+<a class="section-card accent-blue" href="docs/cpp/getting-started/index.html">
+      <span class="sc-icon"><svg class="icon icon-lg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1" />
+  <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1" /></svg></span>
+      <h3>C++ Programming</h3>
+      <p>Unreal C++: reflection macros, object model, lifecycle, containers, delegates, recipes, and build tooling.</p>
+      <span class="sc-foot"><span>Explore C++ <svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg></span><span class="count">8 guides</span></span>
+    </a>
+<a class="section-card accent-emerald" href="docs/gameplay/framework/index.html">
+      <span class="sc-icon"><svg class="icon icon-lg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11" />
+  <line x1="8" x2="8" y1="9" y2="13" />
+  <line x1="15" x2="15.01" y1="12" y2="12" />
+  <line x1="18" x2="18.01" y1="10" y2="10" />
+  <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5" /></svg></span>
+      <h3>Gameplay Systems</h3>
+      <p>Gameplay Framework, Enhanced Input, GAS, saving, networking, physics, AI, StateTree, and Mass.</p>
+      <span class="sc-foot"><span>Explore Gameplay <svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg></span><span class="count">8 guides</span></span>
+    </a>
+<a class="section-card accent-pink" href="docs/rendering/overview/index.html">
+      <span class="sc-icon"><svg class="icon icon-lg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m14.31 8 5.74 9.94" />
+  <path d="M9.69 8h11.48" />
+  <path d="m7.38 12 5.74-9.94" />
+  <path d="M9.69 16 3.95 6.06" />
+  <path d="M14.31 16H2.83" />
+  <path d="m16.62 12-5.74 9.94" /></svg></span>
+      <h3>Rendering &amp; VFX</h3>
+      <p>Lumen, Nanite, Gaussian Splats, materials, lighting, post processing, Niagara, and WebGPU export.</p>
+      <span class="sc-foot"><span>Explore Rendering <svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg></span><span class="count">8 guides</span></span>
+    </a>
+<a class="section-card accent-orange" href="docs/animation/overview/index.html">
+      <span class="sc-icon"><svg class="icon icon-lg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.296 3.464 3.02 3.956" />
+  <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z" />
+  <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+  <path d="m6.18 5.276 3.1 3.899" /></svg></span>
+      <h3>Animation &amp; Film</h3>
+      <p>Animation Blueprints, Sequencer, Control Rig, MetaHuman, skeletal meshes, and AI-assisted motion.</p>
+      <span class="sc-foot"><span>Explore Animation <svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg></span><span class="count">5 guides</span></span>
+    </a>
+<a class="section-card accent-teal" href="docs/audio-ui/audio/index.html">
+      <span class="sc-icon"><svg class="icon icon-lg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10v3" />
+  <path d="M6 6v11" />
+  <path d="M10 3v18" />
+  <path d="M14 8v7" />
+  <path d="M18 5v13" />
+  <path d="M22 10v3" /></svg></span>
+      <h3>Audio &amp; UI</h3>
+      <p>MetaSounds, Audio Mixer, UMG, Slate, Common UI, ViewModel, and 5.9 in-world widgets.</p>
+      <span class="sc-foot"><span>Explore Audio &amp; UI <svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg></span><span class="count">4 guides</span></span>
+    </a>
+<a class="section-card accent-lime" href="docs/world/world-partition/index.html">
+      <span class="sc-icon"><svg class="icon icon-lg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.557 12.585 3.161 3.1a1 1 0 0 0 1.475-.082l1.835-2.248a1 1 0 0 1 1.49-.068l1.407 1.438a1 1 0 0 0 1.347.076l3.821-3.114" />
+  <path d="M9.895 2.553a1 1 0 0 0-1.777-.021l-.06.135-6 17A1 1 0 0 0 3.001 21h18a1 1 0 0 0 .941-1.336l-5-14a1 1 0 0 0-1.717-.296l-1.208 1.993a1 1 0 0 1-1.752-.067z" /></svg></span>
+      <h3>World Building</h3>
+      <p>World Partition, streaming, landscapes, foliage, PCG, instancing, and virtual production.</p>
+      <span class="sc-foot"><span>Explore World <svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg></span><span class="count">5 guides</span></span>
+    </a>
+<a class="section-card accent-red" href="docs/build/packaging/index.html">
+      <span class="sc-icon"><svg class="icon icon-lg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V12" />
+  <path d="m16 17 2 2 4-4" />
+  <path d="M21 11.127V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.32-.753" />
+  <path d="M3.29 7 12 12l8.71-5" />
+  <path d="m7.5 4.27 8.997 5.148" /></svg></span>
+      <h3>Build &amp; Ship</h3>
+      <p>Packaging, Web export, automation testing, Unreal Insights, profiling, and troubleshooting.</p>
+      <span class="sc-foot"><span>Explore Build &amp; Ship <svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg></span><span class="count">5 guides</span></span>
+    </a>
+<a class="section-card accent-indigo" href="docs/reference/api-guide/index.html">
+      <span class="sc-icon"><svg class="icon icon-lg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1" />
+  <path d="M7 3v18" />
+  <path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z" /></svg></span>
+      <h3>Reference</h3>
+      <p>API guide, shortcuts, console variables, glossary, sources, and coverage gaps.</p>
+      <span class="sc-foot"><span>Explore Reference <svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg></span><span class="count">5 guides</span></span>
+    </a></div>
+  </section>
+
+  <section class="home-section" id="release59">
+    <div class="home-section-head">
+      <div>
+        <span class="kicker accent-fuchsia"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" /></svg> Unreal Engine 5.9 · December 10, 2026</span>
+        <h2>More of your workflow, inside the editor.</h2>
+        <p>5.9 focuses on AI-assisted iteration, expanded Python automation, web export, and new animation and rendering tools.</p>
+      </div>
+      <a class="more" href="docs/release/whats-new-5-9/index.html">Full 5.9 breakdown <svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg></a>
+    </div>
+    <div class="release-feature">
+      <div class="rf-copy">
+        <span class="eyebrow">Headline release</span>
+        <h3>Unreal Assistant, Unreal MCP, and Unreal Canvas</h3>
+        <p>Connect your preferred coding agent to the editor, let it inspect scenes and profile performance, automate production with wider Python APIs, and generate concept art, images, and meshes inside the editor.</p>
+        <ul class="rf-list">
+          <li><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8" />
+  <rect width="16" height="12" x="4" y="8" rx="2" />
+  <path d="M2 14h2" />
+  <path d="M20 14h2" />
+  <path d="M15 13v2" />
+  <path d="M9 13v2" /></svg> <span><strong>Unreal Assistant</strong> connects Claude Code, Codex, Cursor, or OpenCode to the editor with deep links to edited assets.</span></li>
+          <li><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-5" />
+  <path d="M15 8V2" />
+  <path d="M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z" />
+  <path d="M9 8V2" /></svg> <span><strong>Unreal MCP</strong> launches automatically, survives restarts, and adds toolsets for rendering, profiling, debugging, gameplay testing, and level building.</span></li>
+          <li><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+  <path d="M2 12h20" /></svg> <span><strong>Web export</strong> ships WebAssembly + WebGPU builds — experimental, source build + C++ project, Chrome first.</span></li>
+          <li><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15" cy="9" r="7" />
+  <circle cx="9" cy="15" r="7" /></svg> <span><strong>Gaussian Splats</strong>, <strong>Retain Polygons</strong> quads, <strong>Lore</strong> version control, and the <strong>Unreal Animation Framework</strong> headline the rest.</span></li>
+        </ul>
+        <div class="hero-actions" style="margin-top:4px">
+          <a class="btn btn-primary" href="docs/release/whats-new-5-9/index.html">Read what’s new <svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg></a>
+          <a class="btn btn-ghost" href="docs/release/migration-5-8-to-5-9/index.html">Upgrade from 5.8</a>
+        </div>
+      </div>
+      <div class="rf-media tall"><img src="media/release-04.webp" alt="External AI agents connected to Unreal Editor in Unreal Engine 5.9" loading="lazy"></div>
+    </div>
+    <div class="feature-grid"><a class="feature-card accent-violet" href="docs/editor/unreal-assistant-mcp/index.html">
+    <div class="fc-top"><span class="fc-icon"><svg class="icon icon-lg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8" />
+  <rect width="16" height="12" x="4" y="8" rx="2" />
+  <path d="M2 14h2" />
+  <path d="M20 14h2" />
+  <path d="M15 13v2" />
+  <path d="M9 13v2" /></svg></span><span class="fc-tag">Experimental</span></div>
+    <h4>Unreal Assistant + MCP</h4><p>Bring Claude Code, Codex, Cursor, or OpenCode into the editor with MCP toolsets for building, profiling, rendering, and testing.</p>
+    <span class="fc-link">Read the guide <svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg></span>
+  </a>
+<a class="feature-card accent-cyan" href="docs/rendering/web-rendering/index.html">
+    <div class="fc-top"><span class="fc-icon"><svg class="icon icon-lg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+  <path d="M2 12h20" /></svg></span><span class="fc-tag">Experimental</span></div>
+    <h4>Web export with WebGPU</h4><p>Ship experiences to the browser via WebAssembly + WebGPU. Requires a source build and C++ project in 5.9.</p>
+    <span class="fc-link">Read the guide <svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg></span>
+  </a>
+<a class="feature-card accent-pink" href="docs/rendering/gaussian-splats/index.html">
+    <div class="fc-top"><span class="fc-icon"><svg class="icon icon-lg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15" cy="9" r="7" />
+  <circle cx="9" cy="15" r="7" /></svg></span><span class="fc-tag">Experimental</span></div>
+    <h4>Gaussian Splats</h4><p>Drag PLY or SPZ captures into the Content Browser, then place and light them beside meshes with dynamic LOD.</p>
+    <span class="fc-link">Read the guide <svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg></span>
+  </a>
+<a class="feature-card accent-amber" href="docs/editor/unreal-canvas/index.html">
+    <div class="fc-top"><span class="fc-icon"><svg class="icon icon-lg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 10 3 3" />
+  <path d="M6.5 21A3.5 3.5 0 1 0 3 17.5a2.62 2.62 0 0 1-.708 1.792A1 1 0 0 0 3 21z" />
+  <path d="M9.969 17.031 21.378 5.624a1 1 0 0 0-3.002-3.002L6.967 14.031" /></svg></span><span class="fc-tag">Experimental</span></div>
+    <h4>Unreal Canvas</h4><p>Generate concept art, images, and 3D meshes in-editor from prompts, references, or your own scenes.</p>
+    <span class="fc-link">Read the guide <svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg></span>
+  </a>
+<a class="feature-card accent-orange" href="docs/animation/overview/index.html">
+    <div class="fc-top"><span class="fc-icon"><svg class="icon icon-lg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v6" />
+  <path d="m16 21-.59-1.27A32.6 32.6 0 0 0 12 14a32.6 32.6 0 0 0-3.41 5.73L8 21" />
+  <path d="M5 6s3.5 2 7 2 7-2 7-2" />
+  <circle cx="12" cy="4" r="1" fill="currentColor" /></svg></span><span class="fc-tag">Experimental</span></div>
+    <h4>Unreal Animation Framework</h4><p>A new node-based animation runtime: rebuilt state trees, blend stacks, chooser, and a new Animation Tree Editor.</p>
+    <span class="fc-link">Read the guide <svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg></span>
+  </a>
+<a class="feature-card accent-emerald" href="docs/animation/sequencer/index.html">
+    <div class="fc-top"><span class="fc-icon"><svg class="icon icon-lg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72" />
+  <path d="m14 7 3 3" />
+  <path d="M5 6v4" />
+  <path d="M19 14v4" />
+  <path d="M10 2v2" />
+  <path d="M7 8H3" />
+  <path d="M21 16h-4" />
+  <path d="M11 3H9" /></svg></span><span class="fc-tag">Experimental</span></div>
+    <h4>GaiA in Sequencer</h4><p>Generate character motion from a prompt, spline, or key poses with NVIDIA Kimodo, then refine by hand.</p>
+    <span class="fc-link">Read the guide <svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg></span>
+  </a></div>
+  </section>
+
+  <section class="home-section" id="quick">
+    <div class="home-section-head">
+      <div>
+        <span class="kicker accent-emerald"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></svg> Jump back in</span>
+        <h2>Popular guides</h2>
+        <p>The pages developers reach for most often.</p>
+      </div>
+    </div>
+    <div class="quick-grid"><a class="quick-card accent-violet" href="docs/start/editor-tour/index.html">
+    <span class="q-icon"><svg class="icon icon-lg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1" />
+  <rect width="7" height="5" x="14" y="3" rx="1" />
+  <rect width="7" height="9" x="14" y="12" rx="1" />
+  <rect width="7" height="5" x="3" y="16" rx="1" /></svg></span>
+    <span><strong>Editor tour</strong><span>Panels, viewport, menus, and layouts</span></span>
+    <svg class="icon q-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg>
+  </a>
+<a class="quick-card accent-amber" href="docs/blueprints/language-fundamentals/index.html">
+    <span class="q-icon"><svg class="icon icon-lg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2" />
+  <path d="M7 11v4a2 2 0 0 0 2 2h4" />
+  <rect width="8" height="8" x="13" y="13" rx="2" /></svg></span>
+    <span><strong>Blueprint language</strong><span>Nodes, variables, functions, events, flow</span></span>
+    <svg class="icon q-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg>
+  </a>
+<a class="quick-card accent-blue" href="docs/cpp/getting-started/index.html">
+    <span class="q-icon"><svg class="icon icon-lg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1" />
+  <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1" /></svg></span>
+    <span><strong>C++ survival guide</strong><span>Reflection macros, object model, build rules</span></span>
+    <svg class="icon q-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg>
+  </a>
+<a class="quick-card accent-emerald" href="docs/gameplay/enhanced-input/index.html">
+    <span class="q-icon"><svg class="icon icon-lg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11" />
+  <line x1="8" x2="8" y1="9" y2="13" />
+  <line x1="15" x2="15.01" y1="12" y2="12" />
+  <line x1="18" x2="18.01" y1="10" y2="10" />
+  <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5" /></svg></span>
+    <span><strong>Enhanced Input</strong><span>Mapping contexts, modifiers, triggers, recipes</span></span>
+    <svg class="icon q-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg>
+  </a>
+<a class="quick-card accent-pink" href="docs/rendering/lumen/index.html">
+    <span class="q-icon"><svg class="icon icon-lg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m14.31 8 5.74 9.94" />
+  <path d="M9.69 8h11.48" />
+  <path d="m7.38 12 5.74-9.94" />
+  <path d="M9.69 16 3.95 6.06" />
+  <path d="M14.31 16H2.83" />
+  <path d="m16.62 12-5.74 9.94" /></svg></span>
+    <span><strong>Lumen &amp; Nanite</strong><span>The UE5 rendering core, tuned for 5.9</span></span>
+    <svg class="icon q-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg>
+  </a>
+<a class="quick-card accent-fuchsia" href="docs/release/whats-new-5-9/index.html">
+    <span class="q-icon"><svg class="icon icon-lg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" /></svg></span>
+    <span><strong>What’s new in 5.9</strong><span>Every headline feature and upgrade note</span></span>
+    <svg class="icon q-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg>
+  </a></div>
+  </section>
+
+  <section class="home-section" id="paths">
+    <div class="home-section-head">
+      <div>
+        <span class="kicker accent-orange"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15" />
+  <circle cx="18" cy="19" r="3" />
+  <circle cx="6" cy="5" r="3" /></svg> Learning paths</span>
+        <h2>Pick a route. Track your progress.</h2>
+        <p>Curated sequences with checkable steps. Your progress is saved in this browser.</p>
+      </div>
+      <a class="more" href="learn/index.html">Open learning paths <svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg></a>
+    </div>
+    <div class="path-grid"><a class="path-card accent-cyan" href="learn/index.html#newcomer">
+    <div class="path-top"><span class="path-icon"><svg class="icon icon-lg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" /></svg></span><span class="path-duration">2–3 weeks</span></div>
+    <h3>New to Unreal</h3><p>Go from installing 5.9 to a playable, packaged prototype. No prior Unreal experience assumed.</p>
+    <span class="path-meta"><span>8 steps</span><span>View path <svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg></span></span>
+  </a>
+<a class="path-card accent-blue" href="learn/index.html#cpp">
+    <div class="path-top"><span class="path-icon"><svg class="icon icon-lg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1" />
+  <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1" /></svg></span><span class="path-duration">3–4 weeks</span></div>
+    <h3>C++ Programmer</h3><p>For developers who know C++ and want Unreal’s reflection system, object model, and gameplay architecture.</p>
+    <span class="path-meta"><span>8 steps</span><span>View path <svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg></span></span>
+  </a>
+<a class="path-card accent-pink" href="learn/index.html#visual">
+    <div class="path-top"><span class="path-icon"><svg class="icon icon-lg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m14.31 8 5.74 9.94" />
+  <path d="M9.69 8h11.48" />
+  <path d="m7.38 12 5.74-9.94" />
+  <path d="M9.69 16 3.95 6.06" />
+  <path d="M14.31 16H2.83" />
+  <path d="m16.62 12-5.74 9.94" /></svg></span><span class="path-duration">2–3 weeks</span></div>
+    <h3>Rendering &amp; Environments</h3><p>Build a look: lighting, Lumen, Nanite, materials, Niagara, foliage, and post processing.</p>
+    <span class="path-meta"><span>8 steps</span><span>View path <svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg></span></span>
+  </a>
+<a class="path-card accent-orange" href="learn/index.html#techart">
+    <div class="path-top"><span class="path-icon"><svg class="icon icon-lg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.296 3.464 3.02 3.956" />
+  <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z" />
+  <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+  <path d="m6.18 5.276 3.1 3.899" /></svg></span><span class="path-duration">2–3 weeks</span></div>
+    <h3>Animation, Audio &amp; UI</h3><p>Bring characters to life, score the experience, and build interfaces with 5.9’s new UMG tooling.</p>
+    <span class="path-meta"><span>7 steps</span><span>View path <svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg></span></span>
+  </a></div>
+  </section>
+
+  <section class="home-section" id="api">
+    <div class="api-banner">
+      <div>
+        <span class="kicker accent-cyan" style="display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);margin-bottom:8px"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1" />
+  <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1" /></svg> C++ API Explorer</span>
+        <h3>64,000+ engine symbols. Zero guesswork.</h3>
+        <p>Search classes, structs, enums, and interfaces parsed from the UE 5.9 headers installed on this machine — with a curated tour of the classes you actually use first.</p>
+        <div class="hero-actions" style="margin-top:0">
+          <a class="btn btn-primary" href="api/index.html"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg> Open API Explorer</a>
+          <a class="btn btn-outline" href="docs/reference/api-guide/index.html"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg> How to read the API</a>
+        </div>
+        <div class="api-stats">
+          <div><b>64,355</b><span>indexed symbols</span></div>
+          <div><b>27</b><span>curated class tours</span></div>
+          <div><b>5.9.0</b><span>local header source</span></div>
+        </div>
+      </div>
+      <div class="code-window"><div class="cw-head"><span class="cw-dot"></span><span class="cw-dot"></span><span class="cw-dot"></span><span class="cw-name">Interactable.h</span></div><pre><span class="c-cm">// Interactable.h — expose one C++ function to Blueprints</span>
+<span class="c-kw">UCLASS</span>(Blueprintable)
+<span class="c-kw">class</span> <span class="c-ty">AInteractable</span> : <span class="c-kw">public</span> <span class="c-ty">AActor</span>
+{
+    GENERATED_BODY()
+<span class="c-kw">public</span>:
+    <span class="c-kw">UFUNCTION</span>(BlueprintCallable, Category=<span class="c-str">"Interaction"</span>)
+    <span class="c-kw">void</span> <span class="c-fn">Interact</span>(APawn* By);
+};</pre></div>
+    </div>
+  </section>
+
+  <section class="home-section" id="built">
+    <div class="home-section-head">
+      <div>
+        <span class="kicker accent-violet"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="m9 12 2 2 4-4" /></svg> How this manual is built</span>
+        <h2>Thorough, sourced, and honest about gaps.</h2>
+        <p>Research comes from Epic’s official 5.9 documentation and release notes, plus the locally installed Unreal Engine 5.9.0 build. If something could not be verified, we say so.</p>
+      </div>
+      <a class="more" href="docs/reference/sources-and-gaps/index.html">Read sources &amp; gaps <svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg></a>
+    </div>
+    <div class="transparency">
+      <div class="truth-card accent-cyan"><span class="t-icon"><svg class="icon icon-lg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 6 4 14" />
+  <path d="M12 6v14" />
+  <path d="M8 8v12" />
+  <path d="M4 4v16" /></svg></span><h4>Primary sources first</h4><p>Every guide links to the Epic documentation pages and release notes it was built from. 5.9-specific facts are checked against the official release notes and local build 61469031.</p></div>
+      <div class="truth-card accent-fuchsia"><span class="t-icon"><svg class="icon icon-lg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18h8" />
+  <path d="M3 22h18" />
+  <path d="M14 22a7 7 0 1 0 0-14h-1" />
+  <path d="M9 14h2" />
+  <path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z" />
+  <path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3" /></svg></span><h4>Local engine as ground truth</h4><p>The C++ API index is parsed from the 5.9 headers in your install, including plugin classes such as Enhanced Input, GAS, Niagara, and StateTree.</p></div>
+      <div class="truth-card accent-amber"><span class="t-icon"><svg class="icon icon-lg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" />
+  <path d="M12 17h.01" /></svg></span><h4>Explicit “can’t find information”</h4><p>Where official 5.9 documentation was unavailable or silent — for example some experimental features — pages mark the gap instead of guessing.</p></div>
+    </div>
+  </section>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="./index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.5v8.2C5 16.6 7.9 20 12 20s7-3.4 7-7.3V4.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M9.2 8.2v4.4c0 1.6.9 2.7 2.3 3.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".72"/><circle cx="18.4" cy="5.1" r="1.7" fill="currentColor"/></svg></span><span class="brand-text">Unreal 5.9 <small>Docs</small></span></a>
+      <p>A clean, colorful, searchable field manual for Unreal Engine 5.9 — editor, Blueprints, C++, rendering, animation, audio, UI, world building, and shipping.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Learn</h4>
+      <ul>
+        <li><a href="./docs/start/overview/index.html">Start here</a></li>
+        <li><a href="./learn/index.html">Learning paths</a></li>
+        <li><a href="./docs/release/whats-new-5-9/index.html">What’s new in 5.9</a></li>
+        <li><a href="./docs/blueprints/overview/index.html">Blueprints</a></li>
+        <li><a href="./docs/cpp/getting-started/index.html">C++ programming</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="./api/index.html">API Explorer</a></li>
+        <li><a href="./docs/editor/unreal-assistant-mcp/index.html">Unreal Assistant &amp; MCP</a></li>
+        <li><a href="./docs/rendering/lumen/index.html">Lumen &amp; Nanite</a></li>
+        <li><a href="./docs/gameplay/enhanced-input/index.html">Enhanced Input</a></li>
+        <li><a href="./docs/build/packaging/index.html">Packaging &amp; shipping</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Reference</h4>
+      <ul>
+        <li><a href="./docs/reference/shortcuts/index.html">Shortcuts</a></li>
+        <li><a href="./docs/reference/console-commands-cvars/index.html">Console commands</a></li>
+        <li><a href="./docs/reference/glossary/index.html">Glossary</a></li>
+        <li><a href="./docs/reference/sources-and-gaps/index.html">Sources &amp; gaps</a></li>
+        <li><a href="./search/index.html">Search</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>Unofficial community documentation for Unreal Engine 5.9. Unreal Engine is a trademark of Epic Games, Inc. Not affiliated with or endorsed by Epic Games.</p>
+    <p>Version 5.9.0 · Built December 2026</p>
+  </div>
+</footer>
+</div>
+<div class="palette-overlay" id="palette-overlay" role="dialog" aria-modal="true" aria-label="Search documentation">
+  <div class="palette" role="combobox" aria-expanded="true" aria-haspopup="listbox">
+    <div class="palette-input-row">
+      <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg>
+      <input class="palette-input" id="palette-input" type="text" placeholder="Search guides, headings, C++ classes…" autocomplete="off" spellcheck="false" aria-controls="palette-results" aria-label="Search query">
+      <kbd class="palette-esc">Esc</kbd>
+    </div>
+    <div class="palette-filters" role="tablist" aria-label="Filter results">
+      <button class="pf-btn active" data-palette-filter="all" role="tab" aria-selected="true">All</button>
+      <button class="pf-btn" data-palette-filter="docs" role="tab" aria-selected="false">Guides</button>
+      <button class="pf-btn" data-palette-filter="api" role="tab" aria-selected="false">API <span class="pf-count">64k</span></button>
+      <span class="palette-hint">↑↓ navigate · ↵ open · Ctrl K</span>
+    </div>
+    <div class="palette-results" id="palette-results" role="listbox"></div>
+    <div class="palette-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> select</span><span><kbd>↵</kbd> open</span><span><kbd>Esc</kbd> close</span>
+      <span class="spacer"></span>
+      <a href="./search/index.html" style="color:inherit">Open full search page →</a>
+    </div>
+  </div>
+</div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+  <button class="lb-close" type="button" id="lightbox-close" aria-label="Close image preview"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></svg></button>
+  <img alt="">
+</div>
+<script defer src="./assets/js/search-index.js"></script>
+<script defer src="./assets/js/site.js"></script>
+</body>
+</html>

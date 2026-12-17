@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UMG ViewModel &amp; In-World Widgets in 5.9 — Unreal 5.9 Docs</title>
+<meta name="description" content="Use UMG Viewmodel (MVVM) bindings, 5.9 in-world widget compositing with depth and velocity, and the Common UI input routing beta in Unreal Engine 5.9.">
+<meta name="theme-color" content="#060916">
+<meta property="og:title" content="UMG ViewModel &amp; In-World Widgets in 5.9 — Unreal 5.9 Docs">
+<meta property="og:description" content="Use UMG Viewmodel (MVVM) bindings, 5.9 in-world widget compositing with depth and velocity, and the Common UI input routing beta in Unreal Engine 5.9.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+<script>try{var t=localStorage.getItem('ue59-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="preload" href="../../../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/site.css">
+<script defer src="../../../assets/js/search-index.js"></script>
+</head>
+<body data-page="doc" data-root="../../../">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn nav-toggle" id="nav-toggle" aria-label="Open documentation navigation" aria-controls="sidebar" aria-expanded="false"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" /></svg></button>
+    <a class="brand" href="../../../index.html" aria-label="Unreal 5.9 Docs home">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.5v8.2C5 16.6 7.9 20 12 20s7-3.4 7-7.3V4.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M9.2 8.2v4.4c0 1.6.9 2.7 2.3 3.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".72"/><circle cx="18.4" cy="5.1" r="1.7" fill="currentColor"/></svg></span>
+      <span class="brand-text">Unreal 5.9 <small>Docs</small></span>
+    </a>
+    <span class="version-pill" title="Version 5.9.0, released December 10, 2026"><span class="dot"></span>v5.9.0 · Dec 10, 2026</span>
+    <nav class="top-links" aria-label="Primary">
+      <a class="top-link active" href="../../../index.html">Documentation</a>
+      <a class="top-link" href="../../../api/index.html">API Explorer</a>
+      <a class="top-link" href="../../../learn/index.html">Learning Paths</a>
+      <a class="top-link" href="../../../docs/release/whats-new-5-9/index.html">What's New</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-trigger" type="button" data-search-open aria-label="Search documentation and API">
+        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg><span>Search docs, API…</span><kbd>Ctrl K</kbd>
+      </button>
+      <button class="icon-btn theme-toggle" type="button" id="theme-toggle" aria-label="Toggle color theme" title="Toggle dark / light theme">
+        <svg class="icon icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" /></svg><svg class="icon icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page-shell" style="padding-top:0">
+<div class="app-layout">
+<aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+  <div class="sidebar-head">
+    <span class="sidebar-title">Documentation</span>
+    <button class="icon-btn sidebar-close" id="sidebar-close" aria-label="Close navigation"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></svg></button>
+  </div>
+  <div class="sidebar-search">
+    <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg>
+    <input class="sidebar-filter" id="sidebar-filter" type="search" placeholder="Filter 67 guides…" aria-label="Filter navigation" autocomplete="off">
+  </div>
+  <nav aria-label="Guides">
+    <details class="nav-section accent-cyan" data-nav-section="start" open>
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+  <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" />
+  <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" />
+  <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" /></svg></span>
+        <span class="nav-label">Getting Started</span>
+        <span class="nav-count">4</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/start/overview/index.html" data-slug="start/overview">Start Here: Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/start/install-setup/index.html" data-slug="start/install-setup">Install &amp; Set Up Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/start/editor-tour/index.html" data-slug="start/editor-tour">Unreal Editor Tour &amp; Viewport Controls<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/start/first-project/index.html" data-slug="start/first-project">Create Your First 5.9 Project<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-fuchsia" data-nav-section="release">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" /></svg></span>
+        <span class="nav-label">5.9 Release</span>
+        <span class="nav-count">3</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/release/whats-new-5-9/index.html" data-slug="release/whats-new-5-9">What's New in Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/release/release-notes/index.html" data-slug="release/release-notes">Unreal Engine 5.9 Release Notes Digest<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/release/migration-5-8-to-5-9/index.html" data-slug="release/migration-5-8-to-5-9">Migrating to 5.9: Upgrade Checklist &amp; Breaking Changes<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-violet" data-nav-section="editor">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1" />
+  <rect width="7" height="5" x="14" y="3" rx="1" />
+  <rect width="7" height="9" x="14" y="12" rx="1" />
+  <rect width="7" height="5" x="3" y="16" rx="1" /></svg></span>
+        <span class="nav-label">Unreal Editor</span>
+        <span class="nav-count">7</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/editor/content-browser-assets/index.html" data-slug="editor/content-browser-assets">Content Browser &amp; Asset Management<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/actors-levels-outliner/index.html" data-slug="editor/actors-levels-outliner">Actors, Levels &amp; the Outliner<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/play-in-editor/index.html" data-slug="editor/play-in-editor">Play In Editor, Simulation &amp; Debugging<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/python-scripting/index.html" data-slug="editor/python-scripting">Editor Automation with Python<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/unreal-assistant-mcp/index.html" data-slug="editor/unreal-assistant-mcp">Unreal Assistant &amp; Unreal MCP<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/unreal-canvas/index.html" data-slug="editor/unreal-canvas">Unreal Canvas<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/lore-version-control/index.html" data-slug="editor/lore-version-control">Lore Version Control &amp; Workflow<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-amber" data-nav-section="blueprints">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2" />
+  <path d="M7 11v4a2 2 0 0 0 2 2h4" />
+  <rect width="8" height="8" x="13" y="13" rx="2" /></svg></span>
+        <span class="nav-label">Blueprints</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/blueprints/overview/index.html" data-slug="blueprints/overview">Blueprints Overview &amp; Editor<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/language-fundamentals/index.html" data-slug="blueprints/language-fundamentals">Blueprint Language Fundamentals<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/advanced-patterns/index.html" data-slug="blueprints/advanced-patterns">Advanced Blueprint Patterns<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/hands-on-hud/index.html" data-slug="blueprints/hands-on-hud">Hands-On: Build a HUD with UMG &amp; Blueprints<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/hands-on-interaction/index.html" data-slug="blueprints/hands-on-interaction">Hands-On: A Reusable Interaction System<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-blue" data-nav-section="cpp">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1" />
+  <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1" /></svg></span>
+        <span class="nav-label">C++ Programming</span>
+        <span class="nav-count">8</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/cpp/getting-started/index.html" data-slug="cpp/getting-started">C++ Getting Started in UE 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/reflection-and-macros/index.html" data-slug="cpp/reflection-and-macros">Reflection: UCLASS, UPROPERTY, UFUNCTION &amp; UHT<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/architecture-and-lifecycle/index.html" data-slug="cpp/architecture-and-lifecycle">UObject, AActor, Components &amp; Lifecycle<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/strings-containers-memory/index.html" data-slug="cpp/strings-containers-memory">Strings, Containers &amp; Memory<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/delegates-interfaces/index.html" data-slug="cpp/delegates-interfaces">Delegates, Interfaces &amp; Subsystems<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/cookbook/index.html" data-slug="cpp/cookbook">C++ Cookbook: Recipes for Gameplay<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/build-debugging/index.html" data-slug="cpp/build-debugging">Build Rules, Modules &amp; Debugging<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/performance-style/index.html" data-slug="cpp/performance-style">C++ Style &amp; Performance<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-emerald" data-nav-section="gameplay">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11" />
+  <line x1="8" x2="8" y1="9" y2="13" />
+  <line x1="15" x2="15.01" y1="12" y2="12" />
+  <line x1="18" x2="18.01" y1="10" y2="10" />
+  <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5" /></svg></span>
+        <span class="nav-label">Gameplay Systems</span>
+        <span class="nav-count">8</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/gameplay/framework/index.html" data-slug="gameplay/framework">Gameplay Framework<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/enhanced-input/index.html" data-slug="gameplay/enhanced-input">Enhanced Input in 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/ability-system/index.html" data-slug="gameplay/ability-system">Gameplay Ability System (GAS)<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/save-load/index.html" data-slug="gameplay/save-load">Saving &amp; Loading<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/networking/index.html" data-slug="gameplay/networking">Multiplayer &amp; Networking<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/physics-collision/index.html" data-slug="gameplay/physics-collision">Physics &amp; Collision<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/ai-navigation/index.html" data-slug="gameplay/ai-navigation">AI, Behavior Trees &amp; Navigation<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/state-tree-mass/index.html" data-slug="gameplay/state-tree-mass">StateTree, Mass &amp; Mass Characters<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-pink" data-nav-section="rendering">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m14.31 8 5.74 9.94" />
+  <path d="M9.69 8h11.48" />
+  <path d="m7.38 12 5.74-9.94" />
+  <path d="M9.69 16 3.95 6.06" />
+  <path d="M14.31 16H2.83" />
+  <path d="m16.62 12-5.74 9.94" /></svg></span>
+        <span class="nav-label">Rendering &amp; VFX</span>
+        <span class="nav-count">8</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/rendering/overview/index.html" data-slug="rendering/overview">How Unreal Engine 5.9 Renders a Frame<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/lumen/index.html" data-slug="rendering/lumen">Lumen Global Illumination &amp; Reflections<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/nanite/index.html" data-slug="rendering/nanite">Nanite Virtualized Geometry<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/materials/index.html" data-slug="rendering/materials">Materials &amp; Substrate<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/lighting-postprocess/index.html" data-slug="rendering/lighting-postprocess">Lighting, Atmosphere &amp; Post Process<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/niagara/index.html" data-slug="rendering/niagara">Niagara Visual Effects<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/gaussian-splats/index.html" data-slug="rendering/gaussian-splats">Gaussian Splats in 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/web-rendering/index.html" data-slug="rendering/web-rendering">Web Export &amp; the WebGPU Renderer<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-orange" data-nav-section="animation">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.296 3.464 3.02 3.956" />
+  <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z" />
+  <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+  <path d="m6.18 5.276 3.1 3.899" /></svg></span>
+        <span class="nav-label">Animation &amp; Film</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/animation/overview/index.html" data-slug="animation/overview">Animation Pipeline Overview<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/animation-blueprints/index.html" data-slug="animation/animation-blueprints">Animation Blueprints &amp; State Machines<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/sequencer/index.html" data-slug="animation/sequencer">Sequencer &amp; Cinematics<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/control-rig-metahuman/index.html" data-slug="animation/control-rig-metahuman">Control Rig, MetaHuman &amp; GaiA<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/skeletal-mesh/index.html" data-slug="animation/skeletal-mesh">Skeletal Mesh Pipeline &amp; 5.9 Updates<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-teal" data-nav-section="audio-ui" open>
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10v3" />
+  <path d="M6 6v11" />
+  <path d="M10 3v18" />
+  <path d="M14 8v7" />
+  <path d="M18 5v13" />
+  <path d="M22 10v3" /></svg></span>
+        <span class="nav-label">Audio &amp; UI</span>
+        <span class="nav-count">4</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/audio-ui/audio/index.html" data-slug="audio-ui/audio">Audio Mixer, Cues &amp; Modulation<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/audio-ui/metasounds/index.html" data-slug="audio-ui/metasounds">MetaSounds<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/audio-ui/umg-slate/index.html" data-slug="audio-ui/umg-slate">UMG, Slate &amp; Common UI<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link active" href="../../../docs/audio-ui/viewmodel-commonui/index.html" data-slug="audio-ui/viewmodel-commonui">UMG ViewModel &amp; In-World Widgets in 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-lime" data-nav-section="world">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.557 12.585 3.161 3.1a1 1 0 0 0 1.475-.082l1.835-2.248a1 1 0 0 1 1.49-.068l1.407 1.438a1 1 0 0 0 1.347.076l3.821-3.114" />
+  <path d="M9.895 2.553a1 1 0 0 0-1.777-.021l-.06.135-6 17A1 1 0 0 0 3.001 21h18a1 1 0 0 0 .941-1.336l-5-14a1 1 0 0 0-1.717-.296l-1.208 1.993a1 1 0 0 1-1.752-.067z" /></svg></span>
+        <span class="nav-label">World Building</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/world/world-partition/index.html" data-slug="world/world-partition">World Partition, Streaming &amp; Data Layers<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/landscape-foliage/index.html" data-slug="world/landscape-foliage">Landscape &amp; Foliage<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/pcg/index.html" data-slug="world/pcg">Procedural Content Generation (PCG)<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/instancing-large-worlds/index.html" data-slug="world/instancing-large-worlds">Instancing &amp; Large Worlds<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/virtual-production/index.html" data-slug="world/virtual-production">Virtual Production &amp; Movie Render Graph<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-red" data-nav-section="build">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V12" />
+  <path d="m16 17 2 2 4-4" />
+  <path d="M21 11.127V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.32-.753" />
+  <path d="M3.29 7 12 12l8.71-5" />
+  <path d="m7.5 4.27 8.997 5.148" /></svg></span>
+        <span class="nav-label">Build &amp; Ship</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/build/packaging/index.html" data-slug="build/packaging">Packaging, Cooking &amp; Shipping<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/web-export/index.html" data-slug="build/web-export">Packaging for WebAssembly<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/automation-testing/index.html" data-slug="build/automation-testing">Automation &amp; Testing<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/profiling-insights/index.html" data-slug="build/profiling-insights">Profiling with Unreal Insights<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/debugging-troubleshooting/index.html" data-slug="build/debugging-troubleshooting">Debugging &amp; Common Errors<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-indigo" data-nav-section="reference">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1" />
+  <path d="M7 3v18" />
+  <path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z" /></svg></span>
+        <span class="nav-label">Reference</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/reference/api-guide/index.html" data-slug="reference/api-guide">C++ API Guide &amp; API Explorer<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/shortcuts/index.html" data-slug="reference/shortcuts">Keyboard Shortcuts for Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/console-commands-cvars/index.html" data-slug="reference/console-commands-cvars">Console Commands &amp; CVars for UE 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/glossary/index.html" data-slug="reference/glossary">Unreal Engine 5.9 Glossary<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/sources-and-gaps/index.html" data-slug="reference/sources-and-gaps">Sources, Methodology &amp; Coverage Gaps<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+  </nav>
+  <div class="sidebar-foot">
+    <strong>Unreal Engine 5.9.0</strong>
+    <p>Released December 10, 2026. Built from Epic’s 5.9 docs, release notes, and the locally installed engine.</p>
+    <a href="../../../docs/reference/sources-and-gaps/index.html">Sources &amp; coverage gaps <svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a>
+  </div>
+</aside>
+<div class="sidebar-scrim" id="sidebar-scrim"></div>
+<div class="docs-main">
+<div class="reading-progress"><span id="reading-progress-bar"></span></div>
+<div class="doc-layout">
+<article class="doc accent-teal" data-slug="audio-ui/viewmodel-commonui">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../../index.html">Docs</a><svg class="icon sep" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+    <a href="../../../docs/audio-ui/audio/index.html">Audio &amp; UI</a><svg class="icon sep" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+    <span class="current">UMG ViewModel &amp; In-World Widgets in 5.9</span>
+  </nav>
+  <header class="doc-header">
+    <div class="doc-eyebrow"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10v3" />
+  <path d="M6 6v11" />
+  <path d="M10 3v18" />
+  <path d="M14 8v7" />
+  <path d="M18 5v13" />
+  <path d="M22 10v3" /></svg> Audio &amp; UI · 5.9</div>
+    <h1>UMG ViewModel &amp; In-World Widgets in 5.9</h1>
+    <p class="lead">Use UMG Viewmodel (MVVM) bindings, 5.9 in-world widget compositing with depth and velocity, and the Common UI input routing beta in Unreal Engine 5.9.</p>
+    <div class="doc-meta">
+      <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" /></svg> 8 min read</span>
+      <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" /></svg> 1,812 words</span>
+      <span class="meta-pill">Intermediate</span>
+      <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
+  <path d="M16 2v3" />
+  <rect x="3" y="3" width="18" height="18" rx="2" />
+  <path d="M3 9h18" /></svg> Updated 2026-12-17</span>
+      <button class="read-state-btn" type="button" data-mark-read="audio-ui/viewmodel-commonui"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" /></svg> <span>Mark as read</span></button>
+    </div>
+  </header>
+  <div class="prose" id="doc-content">
+<p>Unreal's <strong>UMG Viewmodel</strong> plugin brings a Model-View-Viewmodel (MVVM) workflow to UI. A <strong>Viewmodel</strong> is a <code>UObject</code> that exposes the data your interface needs; widgets <strong>bind</strong> to it and receive updates only when values change, letting designers change layout without touching gameplay code. This page covers Viewmodels, bindings, conversion functions, 5.9 in-world widgets, and the Common UI input routing beta. For the editor and Slate basics, see <a href="../../../docs/audio-ui/umg-slate/index.html">UMG, Slate &amp; Common UI</a>.</p>
+<h2 id="how-mvvm-works"><a class="heading-anchor" href="#how-mvvm-works" aria-label="Link to How MVVM works">#</a>How MVVM works</h2>
+<p>Instead of binding a health bar's Percent to a character getter that polls every frame, a Viewmodel holds <code>CurrentHealth</code> and <code>MaxHealth</code>, marks them as field notifications, and broadcasts when they change. Bound widgets update only then — event-driven UI without hand-written plumbing. Viewmodels also act as the manifest of variables and derived functions the UI needs and the channel between UI and application. Enable <strong>Edit → Plugins → UMG Viewmodel</strong>; in C++, add <code>"ModelViewViewModel"</code> to your module dependencies.</p>
+<h2 id="create-a-viewmodel"><a class="heading-anchor" href="#create-a-viewmodel" aria-label="Link to Create a Viewmodel">#</a>Create a Viewmodel</h2>
+<div class="tabs" data-tabs="tabs-0"><div class="tab-list" role="tablist" aria-label="Choose a workflow"><button class="tab-btn" type="button" role="tab" id="tabs-0-tab-0" aria-controls="tabs-0-panel-0" aria-selected="true" data-tab-btn=""><svg class="icon tab-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"></rect>
+  <path d="M7 11v4a2 2 0 0 0 2 2h4"></path>
+  <rect width="8" height="8" x="13" y="13" rx="2"></rect></svg>Blueprint</button><button class="tab-btn" type="button" role="tab" id="tabs-0-tab-1" aria-controls="tabs-0-panel-1" aria-selected="false" data-tab-btn=""><svg class="icon tab-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"></path>
+  <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"></path></svg>C++</button></div><div class="tab-panel" role="tabpanel" id="tabs-0-panel-0" aria-labelledby="tabs-0-tab-0" data-tab-panel="">
+<ol class="steps-list">
+<li>Create a Blueprint class deriving from <strong>MVVMViewModelBase</strong> (listed as <strong>MVVM Base Viewmodel</strong>).</li>
+<li>Add variables such as <code>CurrentHealth</code> and <code>MaxHealth</code>.</li>
+<li>Click the <strong>bell icon</strong> beside each variable to mark it <strong>FieldNotify</strong>. Its set node becomes <strong>Set With Broadcast</strong>.</li>
+<li>Optionally add derived getter functions: a FieldNotify function must be pure, const, take no inputs, and return one value.</li>
+<li>To trigger other notifications from a variable, select the FieldNotify variable, open the dropdown beside <strong>Field Notify</strong>, and check the fields/functions it should trigger (for example <code>CurrentHealth</code> triggering <code>GetHealthPercent</code>).</li>
+<li>Add Setter functions so gameplay updates notify derived values correctly.</li>
+</ol>
+
+
+</div>
+<div class="tab-panel" role="tabpanel" id="tabs-0-panel-1" aria-labelledby="tabs-0-tab-1" data-tab-panel="" hidden="">
+<div class="code-block"><div class="cb-head"><span class="cb-lang">C++</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-cpp"><span class="hljs-comment">// VMCharacterHealth.h</span>
+<span class="hljs-meta">#<span class="hljs-keyword">pragma</span> once</span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"CoreMinimal.h"</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"MVVMViewModelBase.h"</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"VMCharacterHealth.generated.h"</span></span>
+
+<span class="hljs-built_in">UCLASS</span>(BlueprintType)
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">MYGAME_API</span> UVMCharacterHealth : <span class="hljs-keyword">public</span> UMVVMViewModelBase
+{
+    <span class="hljs-built_in">GENERATED_BODY</span>()
+<span class="hljs-keyword">private</span>:
+    <span class="hljs-built_in">UPROPERTY</span>(BlueprintReadWrite, FieldNotify, Setter, Getter, meta = (AllowPrivateAccess))
+    int32 CurrentHealth = <span class="hljs-number">100</span>;
+
+    <span class="hljs-built_in">UPROPERTY</span>(BlueprintReadWrite, FieldNotify, Setter, Getter, meta = (AllowPrivateAccess))
+    int32 MaxHealth = <span class="hljs-number">100</span>;
+
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">SetCurrentHealth</span><span class="hljs-params">(int32 NewHealth)</span></span>;
+    <span class="hljs-function">int32 <span class="hljs-title">GetCurrentHealth</span><span class="hljs-params">()</span> <span class="hljs-type">const</span> </span>{ <span class="hljs-keyword">return</span> CurrentHealth; }
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">SetMaxHealth</span><span class="hljs-params">(int32 NewMaxHealth)</span></span>;
+    <span class="hljs-function">int32 <span class="hljs-title">GetMaxHealth</span><span class="hljs-params">()</span> <span class="hljs-type">const</span> </span>{ <span class="hljs-keyword">return</span> MaxHealth; }
+
+    <span class="hljs-built_in">UFUNCTION</span>(BlueprintPure, FieldNotify)
+    <span class="hljs-function"><span class="hljs-type">float</span> <span class="hljs-title">GetHealthPercent</span><span class="hljs-params">()</span> <span class="hljs-type">const</span></span>;
+};</code></pre></div>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">C++</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-cpp"><span class="hljs-comment">// VMCharacterHealth.cpp</span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"VMCharacterHealth.h"</span></span>
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">UVMCharacterHealth::SetCurrentHealth</span><span class="hljs-params">(int32 NewHealth)</span>
+</span>{
+    <span class="hljs-keyword">if</span> (<span class="hljs-built_in">UE_MVVM_SET_PROPERTY_VALUE</span>(CurrentHealth, NewHealth))
+    {
+        <span class="hljs-built_in">UE_MVVM_BROADCAST_FIELD_VALUE_CHANGED</span>(GetHealthPercent);
+    }
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">UVMCharacterHealth::SetMaxHealth</span><span class="hljs-params">(int32 NewMaxHealth)</span>
+</span>{
+    <span class="hljs-keyword">if</span> (<span class="hljs-built_in">UE_MVVM_SET_PROPERTY_VALUE</span>(MaxHealth, NewMaxHealth))
+    {
+        <span class="hljs-built_in">UE_MVVM_BROADCAST_FIELD_VALUE_CHANGED</span>(GetHealthPercent);
+    }
+}
+
+<span class="hljs-function"><span class="hljs-type">float</span> <span class="hljs-title">UVMCharacterHealth::GetHealthPercent</span><span class="hljs-params">()</span> <span class="hljs-type">const</span>
+</span>{
+    <span class="hljs-keyword">return</span> MaxHealth != <span class="hljs-number">0</span> ? <span class="hljs-keyword">static_cast</span>&lt;<span class="hljs-type">float</span>&gt;(CurrentHealth) / <span class="hljs-keyword">static_cast</span>&lt;<span class="hljs-type">float</span>&gt;(MaxHealth) : <span class="hljs-number">0.0f</span>;
+}</code></pre></div>
+<p><code>FieldNotify</code> exposes a property to the notification system. <code>Setter</code>/<code>Getter</code> use <code>SetMember</code>/<code>GetMember</code> accessors (or a custom name via <code>Setter="Name"</code>). Keep properties protected/private, make custom getters <code>const</code>, and do not mark custom setters/getters as <code>UFUNCTION</code> — the property already supplies Blueprint nodes. C++ must call <code>UE_MVVM_SET_PROPERTY_VALUE</code> or <code>UE_MVVM_BROADCAST_FIELD_VALUE_CHANGED</code> explicitly.</p>
+
+</div></div>
+<p>Properties without <code>FieldNotify</code> can only use <strong>One Time</strong> bindings. Use a <code>UFUNCTION(BlueprintPure, FieldNotify)</code> function for derived values such as percentages or formatted text, and notify it when its inputs change.</p>
+<h2 id="add-a-viewmodel-to-a-widget"><a class="heading-anchor" href="#add-a-viewmodel-to-a-widget" aria-label="Link to Add a Viewmodel to a widget">#</a>Add a Viewmodel to a widget</h2>
+<p>In the Designer, open <strong>Window → Viewmodels</strong>, click <strong>+ Viewmodel</strong>, choose the class, and click <strong>Select</strong>. Choose a <strong>Creation Type</strong>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Creation Type</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Create Instance</strong></td>
+<td>Each widget instance creates its own Viewmodel; copies have independent state.</td>
+</tr>
+<tr>
+<td><strong>Manual</strong></td>
+<td>Starts null. Create an instance in code or on the <strong>Create Widget</strong> node and assign it — use this to share one Viewmodel across widgets.</td>
+</tr>
+<tr>
+<td><strong>Global Viewmodel Collection</strong></td>
+<td>Uses the MVVM Game Subsystem list. Add an instance via <strong>Get MVVM Game Subsystem → Get Viewmodel Collection → Add Viewmodel Instance</strong>. The <strong>Global Viewmodel Identifier</strong> must match the Context Name, which should be the Viewmodel class name (for example <code>VM_GraphicsOptions</code>).</td>
+</tr>
+<tr>
+<td><strong>Property Path</strong></td>
+<td>Resolves a member/function chain relative to the widget, such as <code>GetPlayerController.Vehicle.ViewModel</code>. Do not include <code>Self</code>; pure Blueprint functions can shorten paths.</td>
+</tr>
+</tbody></table></div>
+<p>Creation happens between <strong>PreConstruct</strong> and <strong>Construct</strong>, and bindings execute once in that window. You can assign a Viewmodel after <code>Initialize</code> in C++ or during <code>Initialize</code> in Blueprint; a new instance is created only if one is not already set. Populate global collections in the Game Instance. In C++, <code>UMVVMBlueprintLibrary::SetViewModelByClass(UserWidget, ViewModel)</code> assigns by class, and <code>UMVVMView::SetViewModel(ViewModelName, ViewModel)</code> assigns by name.</p>
+<p>After assignment, access the Viewmodel in Blueprint under <strong>Variables → Viewmodel</strong>. <strong>Arrays</strong> are not directly exposed: create FieldNotify functions to add, remove, and get elements, and notify on add/remove/move — <code>ListView</code>, <code>TreeView</code>, and <code>TileView</code> require it.</p>
+<h2 id="view-bindings-and-conversion-functions"><a class="heading-anchor" href="#view-bindings-and-conversion-functions" aria-label="Link to View Bindings and conversion functions">#</a>View Bindings and conversion functions</h2>
+<p>Create bindings by dragging a FieldNotify variable or function from the Viewmodels window onto a property's <strong>Bind</strong> dropdown, or by selecting a widget, clicking <strong>Bind</strong> beside a property (such as a Progress Bar's <strong>Percent</strong>), and choosing a Viewmodel member. For full control, use <strong>Window → View Binding</strong>, click <strong>+ Add Widget</strong>, and add one entry per bound property: target widget/property, Viewmodel member, <strong>Bind Direction</strong>, update type, an <strong>Enabled</strong> toggle (disabled bindings are not compiled or available at runtime), and optional conversion functions.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bind Direction</th>
+<th>Flow</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>One Time to Widget</strong></td>
+<td>Applies Viewmodel → widget once.</td>
+</tr>
+<tr>
+<td><strong>One Way to Widget</strong></td>
+<td>Viewmodel changes push to the widget; requires FieldNotify.</td>
+</tr>
+<tr>
+<td><strong>One Way to Viewmodel</strong></td>
+<td>Widget changes (user input) write back to the Viewmodel.</td>
+</tr>
+<tr>
+<td><strong>Two Way</strong></td>
+<td>Applies both directions.</td>
+</tr>
+</tbody></table></div>
+<p>Bindings run once between PreConstruct and Construct; when a Viewmodel value changes, every binding using that Viewmodel executes. Disable the legacy system with <strong>Project Settings → Editor → Widget Designer (Team) → Property Binding Rule = Prevent</strong>, and optionally disable Details-panel binding creation under <strong>Plugins → Model View Viewmodel → Allow Binding from Detail View</strong> so the View Binding window is the only authoring path.</p>
+<p><strong>Conversion functions</strong> translate Viewmodel data into another type, such as an integer percentage into text. They appear below Viewmodels in the Viewmodel property dropdown; selecting one reveals argument fields whose link buttons bind to Viewmodel values. A conversion function must be Blueprint-visible, not an event/network/deprecated/editor-only function, take one input, and return one value. Global functions must be static; functions on a <code>UserWidget</code> must be pure and const.</p>
+<h2 id="5-9-viewmodels-and-in-world-widgets"><a class="heading-anchor" href="#5-9-viewmodels-and-in-world-widgets" aria-label="Link to 5.9: Viewmodels and in-world widgets">#</a>5.9: Viewmodels and in-world widgets</h2>
+<p>The 5.9 release notes group these under <strong>UMG View Models and In-World Widgets (Experimental)</strong>. Expect experimental APIs to change.</p>
+<ul>
+<li><strong>Inherited viewmodels:</strong> Viewmodels declared on a parent widget class are available to child Widget Blueprints. A binding is written once in the parent and inherited rather than repeated down the hierarchy.</li>
+<li><strong>Shared Viewmodel context:</strong> Unrelated widgets can share a single Viewmodel context, complementing Manual assignment and the Global Viewmodel Collection.</li>
+<li><strong>BindWidget toggles:</strong> <code>BindWidget</code> and <code>BindWidgetOptional</code> can be toggled directly on Blueprint widget variables.</li>
+<li><strong>In-world widget compositing:</strong> Widget components output depth and velocity and separate world size, render resolution, and layout size, so a widget rendered in the scene composites with the frame instead of sitting flat on top of it.</li>
+</ul>
+<p>In-world widgets are <code>UWidgetComponent</code> instances. The 5.9 properties decouple three previously coupled sizes:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>DrawSize</strong></td>
+<td>Displayed quad size in world units (cm); physics and hit-testing use this size.</td>
+</tr>
+<tr>
+<td><strong>RenderTargetPixelsPerCentimeter</strong></td>
+<td>Default <code>1.0</code> (min <code>0.01</code>). Render target resolution = <code>DrawSize * RenderTargetPixelsPerCentimeter</code>. Above 1 sharpens small quads without enlarging them; below 1 reduces GPU/memory cost for distant or low-detail widgets.</td>
+</tr>
+<tr>
+<td><strong>SlateLayoutScale</strong></td>
+<td>Default <code>1.0</code> (min <code>0.01</code>). Slate lays out the widget in a logical canvas of <code>DrawSize * SlateLayoutScale</code>; world quad and render target are unaffected.</td>
+</tr>
+<tr>
+<td><strong>Output Depth And Velocity</strong></td>
+<td>For <strong>Transparent</strong> blend-mode widgets. Writes depth and velocity so TSR/TAA reproject the quad sharply while the camera moves.</td>
+</tr>
+</tbody></table></div>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">C++</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-cpp">UWidgetComponent* WidgetComp = <span class="hljs-comment">/* created or owned component */</span>;
+WidgetComp-&gt;<span class="hljs-built_in">SetDrawSize</span>(<span class="hljs-built_in">FVector2D</span>(<span class="hljs-number">200.0f</span>, <span class="hljs-number">60.0f</span>));       <span class="hljs-comment">// world-space quad size</span>
+WidgetComp-&gt;<span class="hljs-built_in">SetRenderTargetPixelsPerCentimeter</span>(<span class="hljs-number">4.0f</span>);    <span class="hljs-comment">// sharper render target</span>
+WidgetComp-&gt;<span class="hljs-built_in">SetSlateLayoutScale</span>(<span class="hljs-number">4.0f</span>);                   <span class="hljs-comment">// matching logical canvas</span>
+WidgetComp-&gt;<span class="hljs-built_in">SetOutputDepthAndVelocity</span>(<span class="hljs-literal">true</span>);             <span class="hljs-comment">// Transparent blend mode only</span></code></pre></div>
+<p>Raise <code>RenderTargetPixelsPerCentimeter</code> and <code>SlateLayoutScale</code> together so the widget has matching render resolution and layout room while the world quad stays at <code>DrawSize</code>. Depth/velocity output works best when the widget fills its quad: velocity is stamped over the whole quad, so large transparent margins can let the background ghost through. Disable <code>TickWhenOffscreen</code> for distant widgets where possible.</p>
+<div class="callout warning" role="note"><span class="callout-title">Common UI and in-world widgets do not mix</span>
+<p>Common UI relies on cursor focus, activation order, and paint order, and does not work with widgets placed through Widget Components. Use it for 2D viewport UI, not in-world widgets.</p>
+
+</div>
+<h2 id="common-ui-input-routing-in-5-9-beta"><a class="heading-anchor" href="#common-ui-input-routing-in-5-9-beta" aria-label="Link to Common UI input routing in 5.9 (Beta)">#</a>Common UI input routing in 5.9 (Beta)</h2>
+<p>The 5.9 release notes label <strong>Common UI and Input Routing</strong> Beta. The base model is unchanged: activatable widgets (<code>UCommonActivatableWidget</code>) route input to the topmost painted active tree, and a synthetic cursor drives gamepad focus. The new capabilities tie that routing to Enhanced Input and diagnostics:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>5.9 change</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Enhanced Input modes from activatable widgets</strong></td>
+<td>As activatable widgets activate and deactivate, they add/remove Enhanced Input input-mode tags via <code>InputModeTagsToAdd</code> / <code>InputModeTagsToRemove</code> (with Enhanced Input support enabled). Input routing follows UI state instead of being managed alongside it.</td>
+</tr>
+<tr>
+<td><strong>Editor keybind pass-through</strong></td>
+<td>Projects choose which editor keybindings pass through during play (<code>EditorPassthroughCommands</code>; <code>bPassthroughStopPlaySession</code> controls the legacy stop-play behavior).</td>
+</tr>
+<tr>
+<td><strong>Menu-mode input</strong></td>
+<td>The Player Controller can keep receiving input while the game is in menu mode. The action router suppresses legacy input delegates without driving <code>APlayerController::SetInputMode</code>, so Enhanced Input keeps evaluating.</td>
+</tr>
+<tr>
+<td><strong>Input type locks</strong></td>
+<td>Console commands manage device locks: <code>CommonInput.ListInputTypeLocks</code>, <code>CommonInput.AddInputTypeLock &lt;Reason&gt; &lt;MouseAndKeyboard&amp;#124;Gamepad&amp;#124;Touch&gt;</code>, and <code>CommonInput.RemoveInputTypeLock &lt;Reason&gt;</code>.</td>
+</tr>
+<tr>
+<td><strong>Focus diagnostics</strong></td>
+<td>Blueprints can read why a widget received focus. Editor diagnostics expose reasons such as <code>AutoRestore</code>, <code>DesiredFocusTarget</code>, <code>LeafmostWidgetFallback</code>, <code>GameViewportFallback</code>, and <code>SelfSetFocusAccepted</code>, plus cvars (<code>CommonUI.Debug.TraceConfigChanges</code>, <code>CommonUI.Debug.TraceConfigOnScreen</code>, <code>CommonUI.DumpActivatableTree</code>, <code>CommonUI.DumpInputConfig</code>).</td>
+</tr>
+<tr>
+<td><strong>Gamepad input thread</strong></td>
+<td>An optional dedicated gamepad input thread is available and <strong>off by default</strong>.</td>
+</tr>
+</tbody></table></div>
+<ol class="steps-list">
+<li>Add input-mode tags to menu activatable widgets so opening a menu removes gameplay modes and closing restores them.</li>
+<li>Configure <strong>Editor Passthrough Commands</strong> for editor shortcuts needed in PIE.</li>
+<li>Override <code>GetDesiredInputConfig</code> on activatable widgets for <code>Menu</code>/<code>Game</code>/<code>All</code> modes, mouse capture, and cursor behavior; avoid mixing with manual <code>SetInputMode</code> calls.</li>
+<li>Use <code>CommonInput.AddInputTypeLock</code> / <code>RemoveInputTypeLock</code> for debug or fixed-device sequences; inspect locks with <code>ListInputTypeLocks</code>.</li>
+<li>When focus goes astray, check the focus redirect reason and verify <code>GetDesiredFocusTarget</code> and activation order.</li>
+</ol>
+
+<p>Common UI does not support simultaneous mouse and gamepad-style keyboard navigation.</p>
+<h2 id="workflow-and-limitations"><a class="heading-anchor" href="#workflow-and-limitations" aria-label="Link to Workflow and limitations">#</a>Workflow and limitations</h2>
+<p>Keep Viewmodels small and focused (<code>VM_Health</code>, <code>VM_Ammo</code>, <code>VM_GraphicsOptions</code>), create global instances in the Game Instance, assign actor-owned Viewmodels manually, and author bindings in the View Binding window. Nested Viewmodels help testing: a character Viewmodel can contain health and attributes Viewmodels while widgets bind only to the subset they need.</p>
+<ul>
+<li><strong>C++ notifies are manual.</strong> Forgetting <code>UE_MVVM_SET_PROPERTY_VALUE</code> leaves widgets stale; custom setters/getters are not called from C++ and should not be <code>UFUNCTION</code>s.</li>
+<li><strong>Arrays require explicit add/remove/move notifications</strong> for list views.</li>
+<li><strong>Reassigning a binding can break it.</strong> If you bind through View Binding and later reassign the Viewmodel in Details, delete and recreate the binding.</li>
+<li><strong>Global identifier must match</strong> the Context Name (Viewmodel class name).</li>
+<li><strong>Experimental and beta surface.</strong> Viewmodels/in-world widgets are Experimental and Common UI input routing is Beta in 5.9; verify before shipping.</li>
+<li><strong>In-world cost.</strong> Each widget component owns a render target and may tick offscreen; budget resolution and disable offscreen ticking where possible.</li>
+</ul>
+<div class="callout experimental" role="note"><span class="callout-title">5.9 badges</span>
+<p>The 5.9 release notes mark viewmodels and in-world widgets <strong>Experimental</strong> and Common UI input routing <strong>Beta</strong>. Treat APIs, property names, and settings as subject to change.</p>
+
+</div>
+<h2 id="where-to-go-next"><a class="heading-anchor" href="#where-to-go-next" aria-label="Link to Where to go next">#</a>Where to go next</h2>
+<ul>
+<li><a href="../../../docs/audio-ui/umg-slate/index.html">UMG, Slate &amp; Common UI</a> — Widget Blueprints, panels, invalidation, Slate C++, and Common UI basics.</li>
+<li><a href="../../../docs/blueprints/hands-on-hud/index.html">Hands-On: Build a HUD with UMG &amp; Blueprints</a> — build and bind a HUD end to end.</li>
+<li><a href="../../../docs/gameplay/enhanced-input/index.html">Enhanced Input in 5.9</a> — input modes, mapping contexts, and input actions used by Common UI routing.</li>
+</ul>
+
+  </div>
+  <div class="doc-footer">
+    <div class="doc-tags"><span class="label">Tags</span><span class="tag-chip">umg</span><span class="tag-chip">mvvm</span><span class="tag-chip">viewmodel</span><span class="tag-chip">common-ui</span><span class="tag-chip">in-world-widgets</span><span class="tag-chip">enhanced-input</span><span class="tag-chip">5-9</span></div>
+    <div class="source-box"><h4><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg> Official sources for this guide</h4><ul><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/umg-viewmodel-for-unreal-engine?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> UMG Viewmodel for Unreal Engine — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-9-release-notes?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Unreal Engine 5.9 Release Notes — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-advanced-multiplatform-user-interfaces-with-common-ui-for-unreal-engine?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Overview of Advanced Multiplatform User Interfaces With Common UI for Unreal Engine — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/commonui-input-technical-guide-for-unreal-engine?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> CommonUI Input Technical Guide for Unreal Engine — Epic Developer Community</a></li></ul></div>
+    <nav class="prev-next" aria-label="Previous and next guide">
+    <a class="pn-card prev" href="../../../docs/audio-ui/umg-slate/index.html"><span class="pn-label"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" /></svg> Previous</span><strong>UMG, Slate &amp; Common UI</strong></a>
+    <a class="pn-card next" href="../../../docs/world/world-partition/index.html"><span class="pn-label">Next <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg></span><strong>World Partition, Streaming &amp; Data Layers</strong></a>
+  </nav>
+  </div>
+</article>
+<aside class="toc" aria-label="On this page">
+  <div class="toc-title"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01" />
+  <path d="M3 12h.01" />
+  <path d="M3 19h.01" />
+  <path d="M8 5h13" />
+  <path d="M8 12h13" />
+  <path d="M8 19h13" /></svg> On this page</div>
+  <ul class="toc-list"><li class="toc-h2"><a href="#how-mvvm-works" data-toc-link="how-mvvm-works">How MVVM works</a></li><li class="toc-h2"><a href="#create-a-viewmodel" data-toc-link="create-a-viewmodel">Create a Viewmodel</a></li><li class="toc-h2"><a href="#add-a-viewmodel-to-a-widget" data-toc-link="add-a-viewmodel-to-a-widget">Add a Viewmodel to a widget</a></li><li class="toc-h2"><a href="#view-bindings-and-conversion-functions" data-toc-link="view-bindings-and-conversion-functions">View Bindings and conversion functions</a></li><li class="toc-h2"><a href="#5-9-viewmodels-and-in-world-widgets" data-toc-link="5-9-viewmodels-and-in-world-widgets">5.9: Viewmodels and in-world widgets</a></li><li class="toc-h2"><a href="#common-ui-input-routing-in-5-9-beta" data-toc-link="common-ui-input-routing-in-5-9-beta">Common UI input routing in 5.9 (Beta)</a></li><li class="toc-h2"><a href="#workflow-and-limitations" data-toc-link="workflow-and-limitations">Workflow and limitations</a></li><li class="toc-h2"><a href="#where-to-go-next" data-toc-link="where-to-go-next">Where to go next</a></li></ul>
+  <div class="toc-progress">
+    <strong>Reading progress</strong>
+    <span id="toc-progress-label">0%</span>
+    <div class="bar"><i id="toc-progress-bar"></i></div>
+  </div>
+</aside>
+</div>
+</div>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.5v8.2C5 16.6 7.9 20 12 20s7-3.4 7-7.3V4.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M9.2 8.2v4.4c0 1.6.9 2.7 2.3 3.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".72"/><circle cx="18.4" cy="5.1" r="1.7" fill="currentColor"/></svg></span><span class="brand-text">Unreal 5.9 <small>Docs</small></span></a>
+      <p>A clean, colorful, searchable field manual for Unreal Engine 5.9 — editor, Blueprints, C++, rendering, animation, audio, UI, world building, and shipping.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Learn</h4>
+      <ul>
+        <li><a href="../../../docs/start/overview/index.html">Start here</a></li>
+        <li><a href="../../../learn/index.html">Learning paths</a></li>
+        <li><a href="../../../docs/release/whats-new-5-9/index.html">What’s new in 5.9</a></li>
+        <li><a href="../../../docs/blueprints/overview/index.html">Blueprints</a></li>
+        <li><a href="../../../docs/cpp/getting-started/index.html">C++ programming</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="../../../api/index.html">API Explorer</a></li>
+        <li><a href="../../../docs/editor/unreal-assistant-mcp/index.html">Unreal Assistant &amp; MCP</a></li>
+        <li><a href="../../../docs/rendering/lumen/index.html">Lumen &amp; Nanite</a></li>
+        <li><a href="../../../docs/gameplay/enhanced-input/index.html">Enhanced Input</a></li>
+        <li><a href="../../../docs/build/packaging/index.html">Packaging &amp; shipping</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Reference</h4>
+      <ul>
+        <li><a href="../../../docs/reference/shortcuts/index.html">Shortcuts</a></li>
+        <li><a href="../../../docs/reference/console-commands-cvars/index.html">Console commands</a></li>
+        <li><a href="../../../docs/reference/glossary/index.html">Glossary</a></li>
+        <li><a href="../../../docs/reference/sources-and-gaps/index.html">Sources &amp; gaps</a></li>
+        <li><a href="../../../search/index.html">Search</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>Unofficial community documentation for Unreal Engine 5.9. Unreal Engine is a trademark of Epic Games, Inc. Not affiliated with or endorsed by Epic Games.</p>
+    <p>Version 5.9.0 · Built December 2026</p>
+  </div>
+</footer>
+</div>
+<div class="palette-overlay" id="palette-overlay" role="dialog" aria-modal="true" aria-label="Search documentation">
+  <div class="palette" role="combobox" aria-expanded="true" aria-haspopup="listbox">
+    <div class="palette-input-row">
+      <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg>
+      <input class="palette-input" id="palette-input" type="text" placeholder="Search guides, headings, C++ classes…" autocomplete="off" spellcheck="false" aria-controls="palette-results" aria-label="Search query">
+      <kbd class="palette-esc">Esc</kbd>
+    </div>
+    <div class="palette-filters" role="tablist" aria-label="Filter results">
+      <button class="pf-btn active" data-palette-filter="all" role="tab" aria-selected="true">All</button>
+      <button class="pf-btn" data-palette-filter="docs" role="tab" aria-selected="false">Guides</button>
+      <button class="pf-btn" data-palette-filter="api" role="tab" aria-selected="false">API <span class="pf-count">64k</span></button>
+      <span class="palette-hint">↑↓ navigate · ↵ open · Ctrl K</span>
+    </div>
+    <div class="palette-results" id="palette-results" role="listbox"></div>
+    <div class="palette-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> select</span><span><kbd>↵</kbd> open</span><span><kbd>Esc</kbd> close</span>
+      <span class="spacer"></span>
+      <a href="../../../search/index.html" style="color:inherit">Open full search page →</a>
+    </div>
+  </div>
+</div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+  <button class="lb-close" type="button" id="lightbox-close" aria-label="Close image preview"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></svg></button>
+  <img alt="">
+</div>
+<script defer src="../../../assets/js/site.js"></script>
+</body>
+</html>

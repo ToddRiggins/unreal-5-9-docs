@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumen Global Illumination &amp; Reflections — Unreal 5.9 Docs</title>
+<meta name="description" content="How Lumen works in Unreal Engine 5.9: dynamic GI and reflections, software vs hardware ray tracing, Surface Cache, project and post-process settings, materials, performance, and limitations.">
+<meta name="theme-color" content="#060916">
+<meta property="og:title" content="Lumen Global Illumination &amp; Reflections — Unreal 5.9 Docs">
+<meta property="og:description" content="How Lumen works in Unreal Engine 5.9: dynamic GI and reflections, software vs hardware ray tracing, Surface Cache, project and post-process settings, materials, performance, and limitations.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+<script>try{var t=localStorage.getItem('ue59-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="preload" href="../../../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/site.css">
+<script defer src="../../../assets/js/search-index.js"></script>
+</head>
+<body data-page="doc" data-root="../../../">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn nav-toggle" id="nav-toggle" aria-label="Open documentation navigation" aria-controls="sidebar" aria-expanded="false"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" /></svg></button>
+    <a class="brand" href="../../../index.html" aria-label="Unreal 5.9 Docs home">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.5v8.2C5 16.6 7.9 20 12 20s7-3.4 7-7.3V4.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M9.2 8.2v4.4c0 1.6.9 2.7 2.3 3.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".72"/><circle cx="18.4" cy="5.1" r="1.7" fill="currentColor"/></svg></span>
+      <span class="brand-text">Unreal 5.9 <small>Docs</small></span>
+    </a>
+    <span class="version-pill" title="Version 5.9.0, released December 10, 2026"><span class="dot"></span>v5.9.0 · Dec 10, 2026</span>
+    <nav class="top-links" aria-label="Primary">
+      <a class="top-link active" href="../../../index.html">Documentation</a>
+      <a class="top-link" href="../../../api/index.html">API Explorer</a>
+      <a class="top-link" href="../../../learn/index.html">Learning Paths</a>
+      <a class="top-link" href="../../../docs/release/whats-new-5-9/index.html">What's New</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-trigger" type="button" data-search-open aria-label="Search documentation and API">
+        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg><span>Search docs, API…</span><kbd>Ctrl K</kbd>
+      </button>
+      <button class="icon-btn theme-toggle" type="button" id="theme-toggle" aria-label="Toggle color theme" title="Toggle dark / light theme">
+        <svg class="icon icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" /></svg><svg class="icon icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page-shell" style="padding-top:0">
+<div class="app-layout">
+<aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+  <div class="sidebar-head">
+    <span class="sidebar-title">Documentation</span>
+    <button class="icon-btn sidebar-close" id="sidebar-close" aria-label="Close navigation"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></svg></button>
+  </div>
+  <div class="sidebar-search">
+    <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg>
+    <input class="sidebar-filter" id="sidebar-filter" type="search" placeholder="Filter 67 guides…" aria-label="Filter navigation" autocomplete="off">
+  </div>
+  <nav aria-label="Guides">
+    <details class="nav-section accent-cyan" data-nav-section="start" open>
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+  <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" />
+  <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" />
+  <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" /></svg></span>
+        <span class="nav-label">Getting Started</span>
+        <span class="nav-count">4</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/start/overview/index.html" data-slug="start/overview">Start Here: Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/start/install-setup/index.html" data-slug="start/install-setup">Install &amp; Set Up Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/start/editor-tour/index.html" data-slug="start/editor-tour">Unreal Editor Tour &amp; Viewport Controls<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/start/first-project/index.html" data-slug="start/first-project">Create Your First 5.9 Project<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-fuchsia" data-nav-section="release">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" /></svg></span>
+        <span class="nav-label">5.9 Release</span>
+        <span class="nav-count">3</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/release/whats-new-5-9/index.html" data-slug="release/whats-new-5-9">What's New in Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/release/release-notes/index.html" data-slug="release/release-notes">Unreal Engine 5.9 Release Notes Digest<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/release/migration-5-8-to-5-9/index.html" data-slug="release/migration-5-8-to-5-9">Migrating to 5.9: Upgrade Checklist &amp; Breaking Changes<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-violet" data-nav-section="editor">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1" />
+  <rect width="7" height="5" x="14" y="3" rx="1" />
+  <rect width="7" height="9" x="14" y="12" rx="1" />
+  <rect width="7" height="5" x="3" y="16" rx="1" /></svg></span>
+        <span class="nav-label">Unreal Editor</span>
+        <span class="nav-count">7</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/editor/content-browser-assets/index.html" data-slug="editor/content-browser-assets">Content Browser &amp; Asset Management<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/actors-levels-outliner/index.html" data-slug="editor/actors-levels-outliner">Actors, Levels &amp; the Outliner<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/play-in-editor/index.html" data-slug="editor/play-in-editor">Play In Editor, Simulation &amp; Debugging<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/python-scripting/index.html" data-slug="editor/python-scripting">Editor Automation with Python<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/unreal-assistant-mcp/index.html" data-slug="editor/unreal-assistant-mcp">Unreal Assistant &amp; Unreal MCP<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/unreal-canvas/index.html" data-slug="editor/unreal-canvas">Unreal Canvas<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/lore-version-control/index.html" data-slug="editor/lore-version-control">Lore Version Control &amp; Workflow<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-amber" data-nav-section="blueprints">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2" />
+  <path d="M7 11v4a2 2 0 0 0 2 2h4" />
+  <rect width="8" height="8" x="13" y="13" rx="2" /></svg></span>
+        <span class="nav-label">Blueprints</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/blueprints/overview/index.html" data-slug="blueprints/overview">Blueprints Overview &amp; Editor<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/language-fundamentals/index.html" data-slug="blueprints/language-fundamentals">Blueprint Language Fundamentals<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/advanced-patterns/index.html" data-slug="blueprints/advanced-patterns">Advanced Blueprint Patterns<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/hands-on-hud/index.html" data-slug="blueprints/hands-on-hud">Hands-On: Build a HUD with UMG &amp; Blueprints<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/hands-on-interaction/index.html" data-slug="blueprints/hands-on-interaction">Hands-On: A Reusable Interaction System<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-blue" data-nav-section="cpp">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1" />
+  <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1" /></svg></span>
+        <span class="nav-label">C++ Programming</span>
+        <span class="nav-count">8</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/cpp/getting-started/index.html" data-slug="cpp/getting-started">C++ Getting Started in UE 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/reflection-and-macros/index.html" data-slug="cpp/reflection-and-macros">Reflection: UCLASS, UPROPERTY, UFUNCTION &amp; UHT<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/architecture-and-lifecycle/index.html" data-slug="cpp/architecture-and-lifecycle">UObject, AActor, Components &amp; Lifecycle<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/strings-containers-memory/index.html" data-slug="cpp/strings-containers-memory">Strings, Containers &amp; Memory<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/delegates-interfaces/index.html" data-slug="cpp/delegates-interfaces">Delegates, Interfaces &amp; Subsystems<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/cookbook/index.html" data-slug="cpp/cookbook">C++ Cookbook: Recipes for Gameplay<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/build-debugging/index.html" data-slug="cpp/build-debugging">Build Rules, Modules &amp; Debugging<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/performance-style/index.html" data-slug="cpp/performance-style">C++ Style &amp; Performance<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-emerald" data-nav-section="gameplay">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11" />
+  <line x1="8" x2="8" y1="9" y2="13" />
+  <line x1="15" x2="15.01" y1="12" y2="12" />
+  <line x1="18" x2="18.01" y1="10" y2="10" />
+  <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5" /></svg></span>
+        <span class="nav-label">Gameplay Systems</span>
+        <span class="nav-count">8</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/gameplay/framework/index.html" data-slug="gameplay/framework">Gameplay Framework<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/enhanced-input/index.html" data-slug="gameplay/enhanced-input">Enhanced Input in 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/ability-system/index.html" data-slug="gameplay/ability-system">Gameplay Ability System (GAS)<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/save-load/index.html" data-slug="gameplay/save-load">Saving &amp; Loading<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/networking/index.html" data-slug="gameplay/networking">Multiplayer &amp; Networking<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/physics-collision/index.html" data-slug="gameplay/physics-collision">Physics &amp; Collision<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/ai-navigation/index.html" data-slug="gameplay/ai-navigation">AI, Behavior Trees &amp; Navigation<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/state-tree-mass/index.html" data-slug="gameplay/state-tree-mass">StateTree, Mass &amp; Mass Characters<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-pink" data-nav-section="rendering" open>
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m14.31 8 5.74 9.94" />
+  <path d="M9.69 8h11.48" />
+  <path d="m7.38 12 5.74-9.94" />
+  <path d="M9.69 16 3.95 6.06" />
+  <path d="M14.31 16H2.83" />
+  <path d="m16.62 12-5.74 9.94" /></svg></span>
+        <span class="nav-label">Rendering &amp; VFX</span>
+        <span class="nav-count">8</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/rendering/overview/index.html" data-slug="rendering/overview">How Unreal Engine 5.9 Renders a Frame<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link active" href="../../../docs/rendering/lumen/index.html" data-slug="rendering/lumen">Lumen Global Illumination &amp; Reflections<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/nanite/index.html" data-slug="rendering/nanite">Nanite Virtualized Geometry<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/materials/index.html" data-slug="rendering/materials">Materials &amp; Substrate<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/lighting-postprocess/index.html" data-slug="rendering/lighting-postprocess">Lighting, Atmosphere &amp; Post Process<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/niagara/index.html" data-slug="rendering/niagara">Niagara Visual Effects<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/gaussian-splats/index.html" data-slug="rendering/gaussian-splats">Gaussian Splats in 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/web-rendering/index.html" data-slug="rendering/web-rendering">Web Export &amp; the WebGPU Renderer<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-orange" data-nav-section="animation">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.296 3.464 3.02 3.956" />
+  <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z" />
+  <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+  <path d="m6.18 5.276 3.1 3.899" /></svg></span>
+        <span class="nav-label">Animation &amp; Film</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/animation/overview/index.html" data-slug="animation/overview">Animation Pipeline Overview<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/animation-blueprints/index.html" data-slug="animation/animation-blueprints">Animation Blueprints &amp; State Machines<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/sequencer/index.html" data-slug="animation/sequencer">Sequencer &amp; Cinematics<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/control-rig-metahuman/index.html" data-slug="animation/control-rig-metahuman">Control Rig, MetaHuman &amp; GaiA<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/skeletal-mesh/index.html" data-slug="animation/skeletal-mesh">Skeletal Mesh Pipeline &amp; 5.9 Updates<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-teal" data-nav-section="audio-ui">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10v3" />
+  <path d="M6 6v11" />
+  <path d="M10 3v18" />
+  <path d="M14 8v7" />
+  <path d="M18 5v13" />
+  <path d="M22 10v3" /></svg></span>
+        <span class="nav-label">Audio &amp; UI</span>
+        <span class="nav-count">4</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/audio-ui/audio/index.html" data-slug="audio-ui/audio">Audio Mixer, Cues &amp; Modulation<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/audio-ui/metasounds/index.html" data-slug="audio-ui/metasounds">MetaSounds<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/audio-ui/umg-slate/index.html" data-slug="audio-ui/umg-slate">UMG, Slate &amp; Common UI<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/audio-ui/viewmodel-commonui/index.html" data-slug="audio-ui/viewmodel-commonui">UMG ViewModel &amp; In-World Widgets in 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-lime" data-nav-section="world">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.557 12.585 3.161 3.1a1 1 0 0 0 1.475-.082l1.835-2.248a1 1 0 0 1 1.49-.068l1.407 1.438a1 1 0 0 0 1.347.076l3.821-3.114" />
+  <path d="M9.895 2.553a1 1 0 0 0-1.777-.021l-.06.135-6 17A1 1 0 0 0 3.001 21h18a1 1 0 0 0 .941-1.336l-5-14a1 1 0 0 0-1.717-.296l-1.208 1.993a1 1 0 0 1-1.752-.067z" /></svg></span>
+        <span class="nav-label">World Building</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/world/world-partition/index.html" data-slug="world/world-partition">World Partition, Streaming &amp; Data Layers<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/landscape-foliage/index.html" data-slug="world/landscape-foliage">Landscape &amp; Foliage<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/pcg/index.html" data-slug="world/pcg">Procedural Content Generation (PCG)<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/instancing-large-worlds/index.html" data-slug="world/instancing-large-worlds">Instancing &amp; Large Worlds<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/virtual-production/index.html" data-slug="world/virtual-production">Virtual Production &amp; Movie Render Graph<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-red" data-nav-section="build">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V12" />
+  <path d="m16 17 2 2 4-4" />
+  <path d="M21 11.127V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.32-.753" />
+  <path d="M3.29 7 12 12l8.71-5" />
+  <path d="m7.5 4.27 8.997 5.148" /></svg></span>
+        <span class="nav-label">Build &amp; Ship</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/build/packaging/index.html" data-slug="build/packaging">Packaging, Cooking &amp; Shipping<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/web-export/index.html" data-slug="build/web-export">Packaging for WebAssembly<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/automation-testing/index.html" data-slug="build/automation-testing">Automation &amp; Testing<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/profiling-insights/index.html" data-slug="build/profiling-insights">Profiling with Unreal Insights<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/debugging-troubleshooting/index.html" data-slug="build/debugging-troubleshooting">Debugging &amp; Common Errors<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-indigo" data-nav-section="reference">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1" />
+  <path d="M7 3v18" />
+  <path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z" /></svg></span>
+        <span class="nav-label">Reference</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/reference/api-guide/index.html" data-slug="reference/api-guide">C++ API Guide &amp; API Explorer<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/shortcuts/index.html" data-slug="reference/shortcuts">Keyboard Shortcuts for Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/console-commands-cvars/index.html" data-slug="reference/console-commands-cvars">Console Commands &amp; CVars for UE 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/glossary/index.html" data-slug="reference/glossary">Unreal Engine 5.9 Glossary<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/sources-and-gaps/index.html" data-slug="reference/sources-and-gaps">Sources, Methodology &amp; Coverage Gaps<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+  </nav>
+  <div class="sidebar-foot">
+    <strong>Unreal Engine 5.9.0</strong>
+    <p>Released December 10, 2026. Built from Epic’s 5.9 docs, release notes, and the locally installed engine.</p>
+    <a href="../../../docs/reference/sources-and-gaps/index.html">Sources &amp; coverage gaps <svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a>
+  </div>
+</aside>
+<div class="sidebar-scrim" id="sidebar-scrim"></div>
+<div class="docs-main">
+<div class="reading-progress"><span id="reading-progress-bar"></span></div>
+<div class="doc-layout">
+<article class="doc accent-pink" data-slug="rendering/lumen">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../../index.html">Docs</a><svg class="icon sep" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+    <a href="../../../docs/rendering/overview/index.html">Rendering &amp; VFX</a><svg class="icon sep" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+    <span class="current">Lumen Global Illumination &amp; Reflections</span>
+  </nav>
+  <header class="doc-header">
+    <div class="doc-eyebrow"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m14.31 8 5.74 9.94" />
+  <path d="M9.69 8h11.48" />
+  <path d="m7.38 12 5.74-9.94" />
+  <path d="M9.69 16 3.95 6.06" />
+  <path d="M14.31 16H2.83" />
+  <path d="m16.62 12-5.74 9.94" /></svg> Rendering &amp; VFX</div>
+    <h1>Lumen Global Illumination &amp; Reflections</h1>
+    <p class="lead">How Lumen works in Unreal Engine 5.9: dynamic GI and reflections, software vs hardware ray tracing, Surface Cache, project and post-process settings, materials, performance, and limitations.</p>
+    <div class="doc-meta">
+      <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" /></svg> 8 min read</span>
+      <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" /></svg> 1,804 words</span>
+      <span class="meta-pill">Intermediate</span>
+      <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
+  <path d="M16 2v3" />
+  <rect x="3" y="3" width="18" height="18" rx="2" />
+  <path d="M3 9h18" /></svg> Updated 2026-12-17</span>
+      <button class="read-state-btn" type="button" data-mark-read="rendering/lumen"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" /></svg> <span>Mark as read</span></button>
+    </div>
+  </header>
+  <div class="prose" id="doc-content">
+<p>Lumen is Unreal Engine's fully dynamic global illumination and reflections system and the default GI and reflection path for new UE 5.9 projects. It renders diffuse interreflection with infinite bounces and indirect specular reflections across roughness values without baking: move the sun, open a door, change a light's color, or place an emissive object, and the scene relights itself over the next frames.</p>
+<p>Lumen replaces Distance Field Ambient Occlusion (DFAO) and Screen Space Reflections (SSR). When enabled, precomputed static lighting contributions are disabled and lightmaps are hidden. Existing projects converted from UE 4 do not enable Lumen automatically; their lighting path stays intact until you opt in under <strong>Project Settings &gt; Engine &gt; Rendering</strong>.</p>
+<h2 id="what-lumen-solves"><a class="heading-anchor" href="#what-lumen-solves" aria-label="Link to What Lumen solves">#</a>What Lumen solves</h2>
+<ul>
+<li><strong>Diffuse GI and color bleed</strong> — bounced light carries surface color to nearby surfaces; meshes block indirect light and produce indirect shadows.</li>
+<li><strong>Sky lighting</strong> — solved in Final Gather, including sky shadowing, so interiors are naturally darker than outdoors.</li>
+<li><strong>Emissive lighting</strong> — emissive materials propagate light through Final Gather at no extra cost, though tiny bright emitters cause noise.</li>
+<li><strong>Reflections</strong> — indirect specular from mirrors to rough surfaces, with diffuse GI and shadowed skylight visible in them.</li>
+<li><strong>Low-quality GI for lit translucency and volumetric fog.</strong></li>
+</ul>
+<h2 id="methods-how-lumen-renders"><a class="heading-anchor" href="#methods-how-lumen-renders" aria-label="Link to Methods: how Lumen renders">#</a>Methods: how Lumen renders</h2>
+<p>Lumen combines tracing strategies. Screen traces sample the current view's depth and scene color for cheap, accurate hits. When a ray misses on screen, Lumen falls back to one of two ray tracing modes:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>What it traces against</th>
+<th>Project setting</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Software Ray Tracing (SWRT)</strong></td>
+<td>Mesh Distance Fields — per-mesh Detail Tracing or lower-detail Global Distance Field</td>
+<td>Software Ray Tracing Mode</td>
+<td>Requires <strong>Generate Mesh Distance Fields</strong>; fast; works on supported GPUs</td>
+</tr>
+<tr>
+<td><strong>Hardware Ray Tracing (HWRT)</strong></td>
+<td>Ray tracing proxies / scene geometry</td>
+<td><strong>Use Hardware Ray Tracing when available</strong> plus <strong>Support Hardware Ray Tracing</strong></td>
+<td>Higher quality; significant scene update cost above 100,000 instances; falls back to SWRT</td>
+</tr>
+</tbody></table></div>
+<p>The <strong>Lumen Scene</strong> is a low-resolution scene representation backed by the <strong>Surface Cache</strong>, which stores surface lighting and materials for ray hits. Lumen shades the main view at full resolution while computing indirect lighting at lower resolution.</p>
+<h3 id="ray-lighting-mode"><a class="heading-anchor" href="#ray-lighting-mode" aria-label="Link to Ray Lighting Mode">#</a>Ray Lighting Mode</h3>
+<p>When HWRT is active, <strong>Ray Lighting Mode</strong> controls how reflection rays are lit:</p>
+<ul>
+<li><strong>Surface Cache</strong> — reuses cached surface lighting; cheapest and the default.</li>
+<li><strong>Hit Lighting for Reflections</strong> — evaluates material lighting at reflection ray hit points for higher quality at a higher GPU cost.</li>
+<li><strong>Hit Lighting</strong> — evaluates hit lighting for reflections and global illumination; highest quality and highest cost.</li>
+</ul>
+<h2 id="supported-geometry-and-lighting"><a class="heading-anchor" href="#supported-geometry-and-lighting" aria-label="Link to Supported geometry and lighting">#</a>Supported geometry and lighting</h2>
+<p>Lumen works with <strong>Nanite</strong> geometry at full detail. Non-Nanite and fallback meshes participate through distance fields or ray tracing proxies. For HWRT, <strong>Generate Ray Tracing Proxies</strong> builds dedicated proxies for Nanite meshes instead of using the fallback mesh, guaranteeing ray tracing LODs for streaming (enabled for new projects; restart required). The experimental <code>r.RayTracing.Nanite.Mode 1</code> path traces native Nanite geometry with more detail and less GPU memory than zero-error fallback meshes.</p>
+<p>Lighting support:</p>
+<ul>
+<li><strong>All light types</strong> are supported: Directional, Sky, Point, Spot, Rect.</li>
+<li><strong>Light Functions</strong> are supported on all light types.</li>
+<li><strong>Static lights are not supported</strong> — Static lights are stored entirely in lightmaps and their contribution is disabled when Lumen is enabled. Use Stationary or Movable lights for direct lighting.</li>
+<li><strong>Two-Sided Foliage</strong> is solved by gathering lighting from the backface and scattering it through the leaf, attenuated by the material's Subsurface Color.</li>
+<li><strong>Single Layer Water</strong> reflections are supported, with reflections forced to mirror.</li>
+<li><strong>Clear Coat</strong> materials are supported with limits (see below).</li>
+</ul>
+<h2 id="project-settings"><a class="heading-anchor" href="#project-settings" aria-label="Link to Project settings">#</a>Project settings</h2>
+<p>Find Lumen settings under <strong>Project Settings &gt; Engine &gt; Rendering</strong>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Where</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Dynamic Global Illumination Method</strong></td>
+<td>Global Illumination</td>
+<td><strong>Lumen</strong> enables Lumen GI; also sets Reflection Method to Lumen. Replaces DFAO.</td>
+</tr>
+<tr>
+<td><strong>Reflection Method</strong></td>
+<td>Reflections</td>
+<td><strong>Lumen</strong> enables Lumen Reflections. Replaces SSR.</td>
+</tr>
+<tr>
+<td><strong>Generate Mesh Distance Fields</strong></td>
+<td>Software Ray Tracing</td>
+<td>Enabled automatically if needed; required for SWRT and DFAO; restart required.</td>
+</tr>
+<tr>
+<td><strong>Use Hardware Ray Tracing when available</strong></td>
+<td>Lumen</td>
+<td>Uses HWRT when GPU, RHI, and OS support it; otherwise falls back to SWRT.</td>
+</tr>
+<tr>
+<td><strong>Ray Lighting Mode</strong></td>
+<td>Lumen</td>
+<td><strong>Surface Cache</strong> (default, cheapest), <strong>Hit Lighting for Reflections</strong>, or <strong>Hit Lighting</strong> (highest cost).</td>
+</tr>
+<tr>
+<td><strong>Software Ray Tracing Mode</strong></td>
+<td>Lumen</td>
+<td><strong>Detail Tracing</strong> (per-mesh distance fields, higher quality) or <strong>Global Tracing</strong> (fastest).</td>
+</tr>
+<tr>
+<td><strong>Screen Tracing Source</strong></td>
+<td>Lumen</td>
+<td>Scene Color (leaks less) or Anti-aliased Scene Color, with Translucency (less noise, includes translucency).</td>
+</tr>
+<tr>
+<td><strong>High Quality Translucency Reflections</strong></td>
+<td>Lumen</td>
+<td>Mirror reflections on the frontmost translucent layer; other layers use glossy Radiance Cache reflections.</td>
+</tr>
+<tr>
+<td><strong>Ray Traced Translucent Refractions</strong></td>
+<td>Lumen</td>
+<td>Traces refraction through translucency with HWRT and hit lighting; recompiles shaders and raises cost.</td>
+</tr>
+<tr>
+<td><strong>Support Hardware Ray Tracing</strong></td>
+<td>Hardware Ray Tracing</td>
+<td>Enables ray tracing on supported hardware.</td>
+</tr>
+<tr>
+<td><strong>Generate Ray Tracing Proxies</strong></td>
+<td>Hardware Ray Tracing</td>
+<td>Dedicated proxies for Nanite meshes; enabled for new projects; restart required.</td>
+</tr>
+<tr>
+<td><strong>Distance Field Voxel Density</strong></td>
+<td>Software Ray Tracing</td>
+<td>Distance field resolution; changes rebuild all distance fields, and large values consume memory fast.</td>
+</tr>
+</tbody></table></div>
+<p>Lumen GI and Reflections can be enabled independently. Lumen Reflections can run without Lumen GI with baked static lighting, but standalone Lumen Reflections require Lumen HWRT mode, which enables hit lighting for reflections automatically.</p>
+<h2 id="post-process-volume-controls"><a class="heading-anchor" href="#post-process-volume-controls" aria-label="Link to Post Process Volume controls">#</a>Post Process Volume controls</h2>
+<p>Post Process Volumes hold per-area overrides for Lumen, in the <strong>Global Illumination</strong> and <strong>Reflections</strong> categories. Each category has a <strong>Method</strong> override (<code>None</code>, <code>Lumen</code>, or <code>SSGI</code>/<code>Screen Space</code>), so a volume can switch a small interior to cheaper GI or disable reflections entirely.</p>
+<p>Key <strong>Lumen Global Illumination</strong> controls:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Ray Lighting Mode</strong></td>
+<td>Overrides the project's HWRT ray lighting mode inside the volume.</td>
+</tr>
+<tr>
+<td><strong>Lumen Scene Lighting Quality</strong></td>
+<td>Higher fidelity Lumen Scene lighting (visible in reflections) at higher GPU cost.</td>
+</tr>
+<tr>
+<td><strong>Lumen Scene Detail</strong></td>
+<td>Size of instances represented in Lumen Scene; larger values include smaller objects at higher cost.</td>
+</tr>
+<tr>
+<td><strong>Lumen Scene View Distance</strong></td>
+<td>Maximum view distance kept in Lumen Scene; larger values extend sky shadowing and GI range.</td>
+</tr>
+<tr>
+<td><strong>Final Gather Quality</strong></td>
+<td>Raises GI quality and reduces noise at higher GPU cost.</td>
+</tr>
+<tr>
+<td><strong>Screen Traces</strong></td>
+<td>Screen-space traces for GI; better quality but view-dependent lighting.</td>
+</tr>
+<tr>
+<td><strong>Max Trace Distance</strong></td>
+<td>Maximum trace distance; too small leaks light into large spaces like caves, large values cost more.</td>
+</tr>
+<tr>
+<td><strong>Lumen Surface Cache Resolution</strong></td>
+<td>Surface Cache resolution scale; lower values save GPU memory (defaults to 0.5 for Scene Captures).</td>
+</tr>
+<tr>
+<td><strong>Lumen Scene / Final Gather Lighting Update Speed</strong></td>
+<td>How much cached lighting Lumen may reuse; larger values propagate changes faster at higher GPU cost.</td>
+</tr>
+<tr>
+<td><strong>Diffuse Color Boost</strong></td>
+<td>Art knob: <code>pow(DiffuseColor, 1/DiffuseColorBoost)</code>. Above 1 is not physical; stay below 2 to avoid over-bright reflections.</td>
+</tr>
+<tr>
+<td><strong>Ambient Occlusion Intensity</strong></td>
+<td>Lumen's short-range AO strength, 0–1.</td>
+</tr>
+<tr>
+<td><strong>Skylight Leaking / Tint / Full Skylight Leaking Distance</strong></td>
+<td>Non-physical controls that leak sky light into interiors so rooms do not go black.</td>
+</tr>
+<tr>
+<td><strong>Reflection Quality</strong></td>
+<td>Raises reflection fidelity and reduces noise at higher GPU cost.</td>
+</tr>
+<tr>
+<td><strong>High Quality Translucency Reflections</strong></td>
+<td>Volume toggle; requires the project setting first.</td>
+</tr>
+<tr>
+<td><strong>Max Roughness To Trace</strong></td>
+<td>Maximum roughness traced with dedicated reflection rays; higher values improve quality and greatly raise cost.</td>
+</tr>
+<tr>
+<td><strong>Max Reflection Bounces</strong></td>
+<td>Recursive bounces; default 1 (single ray), up to 8 in post process. <code>r.Lumen.Reflections.MaxBounces</code> allows up to 64 and requires HWRT with hit lighting for reflections.</td>
+</tr>
+<tr>
+<td><strong>Max Refraction Bounces</strong></td>
+<td>Maximum refraction events; requires Ray Traced Translucent Refractions and raises cost above 0.</td>
+</tr>
+</tbody></table></div>
+<h2 id="material-considerations"><a class="heading-anchor" href="#material-considerations" aria-label="Link to Material considerations">#</a>Material considerations</h2>
+<ul>
+<li><strong>Two-sided foliage</strong> — use the Two Sided Foliage shading model; Lumen scatters backface lighting through the leaf using Subsurface Color.</li>
+<li><strong>Translucent reflections</strong> — glossy by default. For mirror reflections on the front layer of glass, enable <strong>High Quality Translucency Reflections</strong> in Project Settings and the Post Process Volume; rear layers stay glossy via the Radiance Cache. For refraction, enable <strong>Ray Traced Translucent Refractions</strong> and raise <strong>Max Refraction Bounces</strong>.</li>
+<li><strong>Water</strong> — Single Layer Water materials receive Lumen Reflections with reflections forced to mirror.</li>
+<li><strong>Clear Coat</strong> — only the top layer can have low roughness; the bottom layer is assumed rough, and one reflection ray per pixel prevents both layers from casting sharp reflections. This persists even when clear coat amount is 0.</li>
+<li><strong>Material Ambient Occlusion</strong> — supported for skeletal mesh self-occlusion. Disable <strong>Allow Static Lighting</strong> to free GBuffer space, then output Ambient Occlusion from the material; it does not appear in the Buffer Visualization AO view mode.</li>
+<li><strong>Material Bent Normal Maps</strong> — supported but significantly more expensive with little gain. Set <code>r.GBufferDiffuseSampleOcclusion=1</code> in <code>[SystemSettings]</code> in <code>DefaultEngine.ini</code>, restart, and use the Bent Normal custom output node.</li>
+</ul>
+<figure class="figure"><img src="../../../media/lumen-10.webp" alt="Mirror reflections using High Quality Translucency Reflections" loading="lazy" decoding="async"><figcaption>Mirror reflections using High Quality Translucency Reflections</figcaption></figure>
+<figure class="figure"><img src="../../../media/lumen-11.webp" alt="Water material using Single Layer Water with Lumen Reflections" loading="lazy" decoding="async"><figcaption>Water material using Single Layer Water with Lumen Reflections</figcaption></figure>
+<figure class="figure"><img src="../../../media/lumen-12.webp" alt="Comparison of two-sided foliage lit by Lumen" loading="lazy" decoding="async"><figcaption>Comparison example of two-sided foliage lit by Lumen</figcaption></figure>
+<h2 id="performance-tuning-and-limitations"><a class="heading-anchor" href="#performance-tuning-and-limitations" aria-label="Link to Performance tuning and limitations">#</a>Performance tuning and limitations</h2>
+<p>Lumen is built around temporal caches, so cost and latency trade off directly:</p>
+<ul>
+<li><strong>Global lighting changes take time.</strong> Switching off the sun can take multiple seconds to settle. Raise <strong>Lumen Scene Lighting Update Speed</strong> and <strong>Final Gather Lighting Update Speed</strong> to shorten the delay at higher GPU cost.</li>
+<li><strong>Screen traces</strong> improve quality but are view-dependent; disable them to diagnose light leaks or measure full ray-traced cost.</li>
+<li><strong>SWRT</strong> — Global Tracing is cheapest; Detail Tracing improves contact detail. Lower <strong>Lumen Scene Detail</strong> and <strong>Lumen Scene View Distance</strong> for large exteriors.</li>
+<li><strong>HWRT</strong> — expensive above 100,000 instances because of scene update costs. Surface Cache ray lighting is much cheaper than hit lighting.</li>
+<li><strong>Post Process Volume quality zones</strong> — lower Lumen Scene Lighting Quality, Reflection Quality, and Max Roughness To Trace far from the player; keep full quality near the camera.</li>
+<li><strong>Disable static lighting</strong> — set <strong>Allow Static Lighting</strong> off to save shader permutations and enable material AO. Existing levels keep lightmaps until <strong>Force No Precomputed Lighting</strong> in World Settings is applied, lighting is rebuilt, and the level saved.</li>
+<li><strong>Verified CVars:</strong> <code>r.Lumen.Reflections.MaxBounces</code>, <code>r.GBufferDiffuseSampleOcclusion</code>, and <code>r.Lumen.HardwareRayTracing</code> (the only SWRT/HWRT toggle in 5.9).</li>
+</ul>
+<div class="callout missing" role="note"><span class="callout-title">Can't find information</span>
+<p>Epic's Lumen Performance Guide is referenced by the Lumen page but was not retrieved, so its full per-pass console-variable table is not reproduced here.</p>
+
+</div>
+<h2 id="what-changed-in-5-9"><a class="heading-anchor" href="#what-changed-in-5-9" aria-label="Link to What changed in 5.9">#</a>What changed in 5.9</h2>
+<ul>
+<li><strong>Inline traces replace LumenMinimal</strong>, removing shader-binding table overhead (about one third of hit-lighting shader binding CPU overhead); ray tracing now requires inline support, already implied by DXR 1.1.</li>
+<li><strong><code>r.Lumen.HardwareRayTracing</code> is now the only CVar</strong> toggling SWRT/HWRT; per-subsystem HWRT debug CVars were removed.</li>
+<li><strong>Translucency depth</strong> is included during Lumen Reflection screen tracing.</li>
+<li><strong>LumenWorldCache</strong> is a new fully GPU-driven approach; the experimental GPU-driven Lumen Scene update (<code>r.LumenScene.GPUDrivenUpdate</code>) was removed because of readback delay issues.</li>
+<li><strong>Hit lighting is ~10% faster</strong> in Lumen Reflections via inlined light evaluation and a light atlas for light functions.</li>
+<li><strong>Unified light data</strong> — <code>FForwardLightData</code> replaces <code>FRTLightingData</code>, unifying ray-traced, deferred, and MegaLights lighting behavior and light grids.</li>
+<li>Radiance Cache and Lumen Scene Lighting GPU optimizations and fixes, including reflection energy clamp fixes with strong sky leaking or fog.</li>
+</ul>
+<div class="callout note" role="note"><span class="callout-title">5.9 upgrade check</span>
+<p>Migrate scripts and console profiles from individual Lumen subsystem HWRT CVars to <code>r.Lumen.HardwareRayTracing</code>, and remove references to <code>r.LumenScene.GPUDrivenUpdate</code>.</p>
+
+</div>
+<h2 id="next-steps"><a class="heading-anchor" href="#next-steps" aria-label="Link to Next steps">#</a>Next steps</h2>
+<ul>
+<li><a href="../../../docs/rendering/overview/index.html">How Unreal Engine 5.9 Renders a Frame</a> — where Lumen sits in the frame pipeline.</li>
+<li><a href="../../../docs/rendering/nanite/index.html">Nanite Virtualized Geometry</a> — how Nanite feeds Lumen and ray tracing proxies.</li>
+<li><a href="../../../docs/rendering/lighting-postprocess/index.html">Lighting, Atmosphere &amp; Post Process</a> — light mobility rules, MegaLights, sky lighting, and post-process grading.</li>
+</ul>
+
+  </div>
+  <div class="doc-footer">
+    <div class="doc-tags"><span class="label">Tags</span><span class="tag-chip">lumen</span><span class="tag-chip">global-illumination</span><span class="tag-chip">reflections</span><span class="tag-chip">ray-tracing</span><span class="tag-chip">lighting</span><span class="tag-chip">5.9</span></div>
+    <div class="source-box"><h4><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg> Official sources for this guide</h4><ul><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/lumen-global-illumination-and-reflections-in-unreal-engine?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Lumen Global Illumination and Reflections in Unreal Engine — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-9-release-notes?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Unreal Engine 5.9 Release Notes — Epic Developer Community</a></li></ul></div>
+    <nav class="prev-next" aria-label="Previous and next guide">
+    <a class="pn-card prev" href="../../../docs/rendering/overview/index.html"><span class="pn-label"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" /></svg> Previous</span><strong>How Unreal Engine 5.9 Renders a Frame</strong></a>
+    <a class="pn-card next" href="../../../docs/rendering/nanite/index.html"><span class="pn-label">Next <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg></span><strong>Nanite Virtualized Geometry</strong></a>
+  </nav>
+  </div>
+</article>
+<aside class="toc" aria-label="On this page">
+  <div class="toc-title"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01" />
+  <path d="M3 12h.01" />
+  <path d="M3 19h.01" />
+  <path d="M8 5h13" />
+  <path d="M8 12h13" />
+  <path d="M8 19h13" /></svg> On this page</div>
+  <ul class="toc-list"><li class="toc-h2"><a href="#what-lumen-solves" data-toc-link="what-lumen-solves">What Lumen solves</a></li><li class="toc-h2"><a href="#methods-how-lumen-renders" data-toc-link="methods-how-lumen-renders">Methods: how Lumen renders</a></li><li class="toc-h3"><a href="#ray-lighting-mode" data-toc-link="ray-lighting-mode">Ray Lighting Mode</a></li><li class="toc-h2"><a href="#supported-geometry-and-lighting" data-toc-link="supported-geometry-and-lighting">Supported geometry and lighting</a></li><li class="toc-h2"><a href="#project-settings" data-toc-link="project-settings">Project settings</a></li><li class="toc-h2"><a href="#post-process-volume-controls" data-toc-link="post-process-volume-controls">Post Process Volume controls</a></li><li class="toc-h2"><a href="#material-considerations" data-toc-link="material-considerations">Material considerations</a></li><li class="toc-h2"><a href="#performance-tuning-and-limitations" data-toc-link="performance-tuning-and-limitations">Performance tuning and limitations</a></li><li class="toc-h2"><a href="#what-changed-in-5-9" data-toc-link="what-changed-in-5-9">What changed in 5.9</a></li><li class="toc-h2"><a href="#next-steps" data-toc-link="next-steps">Next steps</a></li></ul>
+  <div class="toc-progress">
+    <strong>Reading progress</strong>
+    <span id="toc-progress-label">0%</span>
+    <div class="bar"><i id="toc-progress-bar"></i></div>
+  </div>
+</aside>
+</div>
+</div>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.5v8.2C5 16.6 7.9 20 12 20s7-3.4 7-7.3V4.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M9.2 8.2v4.4c0 1.6.9 2.7 2.3 3.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".72"/><circle cx="18.4" cy="5.1" r="1.7" fill="currentColor"/></svg></span><span class="brand-text">Unreal 5.9 <small>Docs</small></span></a>
+      <p>A clean, colorful, searchable field manual for Unreal Engine 5.9 — editor, Blueprints, C++, rendering, animation, audio, UI, world building, and shipping.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Learn</h4>
+      <ul>
+        <li><a href="../../../docs/start/overview/index.html">Start here</a></li>
+        <li><a href="../../../learn/index.html">Learning paths</a></li>
+        <li><a href="../../../docs/release/whats-new-5-9/index.html">What’s new in 5.9</a></li>
+        <li><a href="../../../docs/blueprints/overview/index.html">Blueprints</a></li>
+        <li><a href="../../../docs/cpp/getting-started/index.html">C++ programming</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="../../../api/index.html">API Explorer</a></li>
+        <li><a href="../../../docs/editor/unreal-assistant-mcp/index.html">Unreal Assistant &amp; MCP</a></li>
+        <li><a href="../../../docs/rendering/lumen/index.html">Lumen &amp; Nanite</a></li>
+        <li><a href="../../../docs/gameplay/enhanced-input/index.html">Enhanced Input</a></li>
+        <li><a href="../../../docs/build/packaging/index.html">Packaging &amp; shipping</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Reference</h4>
+      <ul>
+        <li><a href="../../../docs/reference/shortcuts/index.html">Shortcuts</a></li>
+        <li><a href="../../../docs/reference/console-commands-cvars/index.html">Console commands</a></li>
+        <li><a href="../../../docs/reference/glossary/index.html">Glossary</a></li>
+        <li><a href="../../../docs/reference/sources-and-gaps/index.html">Sources &amp; gaps</a></li>
+        <li><a href="../../../search/index.html">Search</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>Unofficial community documentation for Unreal Engine 5.9. Unreal Engine is a trademark of Epic Games, Inc. Not affiliated with or endorsed by Epic Games.</p>
+    <p>Version 5.9.0 · Built December 2026</p>
+  </div>
+</footer>
+</div>
+<div class="palette-overlay" id="palette-overlay" role="dialog" aria-modal="true" aria-label="Search documentation">
+  <div class="palette" role="combobox" aria-expanded="true" aria-haspopup="listbox">
+    <div class="palette-input-row">
+      <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg>
+      <input class="palette-input" id="palette-input" type="text" placeholder="Search guides, headings, C++ classes…" autocomplete="off" spellcheck="false" aria-controls="palette-results" aria-label="Search query">
+      <kbd class="palette-esc">Esc</kbd>
+    </div>
+    <div class="palette-filters" role="tablist" aria-label="Filter results">
+      <button class="pf-btn active" data-palette-filter="all" role="tab" aria-selected="true">All</button>
+      <button class="pf-btn" data-palette-filter="docs" role="tab" aria-selected="false">Guides</button>
+      <button class="pf-btn" data-palette-filter="api" role="tab" aria-selected="false">API <span class="pf-count">64k</span></button>
+      <span class="palette-hint">↑↓ navigate · ↵ open · Ctrl K</span>
+    </div>
+    <div class="palette-results" id="palette-results" role="listbox"></div>
+    <div class="palette-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> select</span><span><kbd>↵</kbd> open</span><span><kbd>Esc</kbd> close</span>
+      <span class="spacer"></span>
+      <a href="../../../search/index.html" style="color:inherit">Open full search page →</a>
+    </div>
+  </div>
+</div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+  <button class="lb-close" type="button" id="lightbox-close" aria-label="Close image preview"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></svg></button>
+  <img alt="">
+</div>
+<script defer src="../../../assets/js/site.js"></script>
+</body>
+</html>

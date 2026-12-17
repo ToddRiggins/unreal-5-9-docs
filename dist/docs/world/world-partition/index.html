@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World Partition, Streaming &amp; Data Layers — Unreal 5.9 Docs</title>
+<meta name="description" content="Build large UE 5.9 worlds with World Partition: runtime grids, streaming sources, HLODs, One File Per Actor, Data Layers, builder commandlets, and Level Streaming compared.">
+<meta name="theme-color" content="#060916">
+<meta property="og:title" content="World Partition, Streaming &amp; Data Layers — Unreal 5.9 Docs">
+<meta property="og:description" content="Build large UE 5.9 worlds with World Partition: runtime grids, streaming sources, HLODs, One File Per Actor, Data Layers, builder commandlets, and Level Streaming compared.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+<script>try{var t=localStorage.getItem('ue59-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="preload" href="../../../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/site.css">
+<script defer src="../../../assets/js/search-index.js"></script>
+</head>
+<body data-page="doc" data-root="../../../">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn nav-toggle" id="nav-toggle" aria-label="Open documentation navigation" aria-controls="sidebar" aria-expanded="false"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" /></svg></button>
+    <a class="brand" href="../../../index.html" aria-label="Unreal 5.9 Docs home">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.5v8.2C5 16.6 7.9 20 12 20s7-3.4 7-7.3V4.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M9.2 8.2v4.4c0 1.6.9 2.7 2.3 3.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".72"/><circle cx="18.4" cy="5.1" r="1.7" fill="currentColor"/></svg></span>
+      <span class="brand-text">Unreal 5.9 <small>Docs</small></span>
+    </a>
+    <span class="version-pill" title="Version 5.9.0, released December 10, 2026"><span class="dot"></span>v5.9.0 · Dec 10, 2026</span>
+    <nav class="top-links" aria-label="Primary">
+      <a class="top-link active" href="../../../index.html">Documentation</a>
+      <a class="top-link" href="../../../api/index.html">API Explorer</a>
+      <a class="top-link" href="../../../learn/index.html">Learning Paths</a>
+      <a class="top-link" href="../../../docs/release/whats-new-5-9/index.html">What's New</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-trigger" type="button" data-search-open aria-label="Search documentation and API">
+        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg><span>Search docs, API…</span><kbd>Ctrl K</kbd>
+      </button>
+      <button class="icon-btn theme-toggle" type="button" id="theme-toggle" aria-label="Toggle color theme" title="Toggle dark / light theme">
+        <svg class="icon icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" /></svg><svg class="icon icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page-shell" style="padding-top:0">
+<div class="app-layout">
+<aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+  <div class="sidebar-head">
+    <span class="sidebar-title">Documentation</span>
+    <button class="icon-btn sidebar-close" id="sidebar-close" aria-label="Close navigation"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></svg></button>
+  </div>
+  <div class="sidebar-search">
+    <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg>
+    <input class="sidebar-filter" id="sidebar-filter" type="search" placeholder="Filter 67 guides…" aria-label="Filter navigation" autocomplete="off">
+  </div>
+  <nav aria-label="Guides">
+    <details class="nav-section accent-cyan" data-nav-section="start" open>
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+  <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" />
+  <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" />
+  <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" /></svg></span>
+        <span class="nav-label">Getting Started</span>
+        <span class="nav-count">4</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/start/overview/index.html" data-slug="start/overview">Start Here: Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/start/install-setup/index.html" data-slug="start/install-setup">Install &amp; Set Up Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/start/editor-tour/index.html" data-slug="start/editor-tour">Unreal Editor Tour &amp; Viewport Controls<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/start/first-project/index.html" data-slug="start/first-project">Create Your First 5.9 Project<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-fuchsia" data-nav-section="release">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" /></svg></span>
+        <span class="nav-label">5.9 Release</span>
+        <span class="nav-count">3</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/release/whats-new-5-9/index.html" data-slug="release/whats-new-5-9">What's New in Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/release/release-notes/index.html" data-slug="release/release-notes">Unreal Engine 5.9 Release Notes Digest<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/release/migration-5-8-to-5-9/index.html" data-slug="release/migration-5-8-to-5-9">Migrating to 5.9: Upgrade Checklist &amp; Breaking Changes<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-violet" data-nav-section="editor">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1" />
+  <rect width="7" height="5" x="14" y="3" rx="1" />
+  <rect width="7" height="9" x="14" y="12" rx="1" />
+  <rect width="7" height="5" x="3" y="16" rx="1" /></svg></span>
+        <span class="nav-label">Unreal Editor</span>
+        <span class="nav-count">7</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/editor/content-browser-assets/index.html" data-slug="editor/content-browser-assets">Content Browser &amp; Asset Management<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/actors-levels-outliner/index.html" data-slug="editor/actors-levels-outliner">Actors, Levels &amp; the Outliner<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/play-in-editor/index.html" data-slug="editor/play-in-editor">Play In Editor, Simulation &amp; Debugging<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/python-scripting/index.html" data-slug="editor/python-scripting">Editor Automation with Python<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/unreal-assistant-mcp/index.html" data-slug="editor/unreal-assistant-mcp">Unreal Assistant &amp; Unreal MCP<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/unreal-canvas/index.html" data-slug="editor/unreal-canvas">Unreal Canvas<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/lore-version-control/index.html" data-slug="editor/lore-version-control">Lore Version Control &amp; Workflow<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-amber" data-nav-section="blueprints">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2" />
+  <path d="M7 11v4a2 2 0 0 0 2 2h4" />
+  <rect width="8" height="8" x="13" y="13" rx="2" /></svg></span>
+        <span class="nav-label">Blueprints</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/blueprints/overview/index.html" data-slug="blueprints/overview">Blueprints Overview &amp; Editor<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/language-fundamentals/index.html" data-slug="blueprints/language-fundamentals">Blueprint Language Fundamentals<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/advanced-patterns/index.html" data-slug="blueprints/advanced-patterns">Advanced Blueprint Patterns<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/hands-on-hud/index.html" data-slug="blueprints/hands-on-hud">Hands-On: Build a HUD with UMG &amp; Blueprints<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/hands-on-interaction/index.html" data-slug="blueprints/hands-on-interaction">Hands-On: A Reusable Interaction System<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-blue" data-nav-section="cpp">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1" />
+  <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1" /></svg></span>
+        <span class="nav-label">C++ Programming</span>
+        <span class="nav-count">8</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/cpp/getting-started/index.html" data-slug="cpp/getting-started">C++ Getting Started in UE 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/reflection-and-macros/index.html" data-slug="cpp/reflection-and-macros">Reflection: UCLASS, UPROPERTY, UFUNCTION &amp; UHT<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/architecture-and-lifecycle/index.html" data-slug="cpp/architecture-and-lifecycle">UObject, AActor, Components &amp; Lifecycle<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/strings-containers-memory/index.html" data-slug="cpp/strings-containers-memory">Strings, Containers &amp; Memory<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/delegates-interfaces/index.html" data-slug="cpp/delegates-interfaces">Delegates, Interfaces &amp; Subsystems<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/cookbook/index.html" data-slug="cpp/cookbook">C++ Cookbook: Recipes for Gameplay<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/build-debugging/index.html" data-slug="cpp/build-debugging">Build Rules, Modules &amp; Debugging<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/performance-style/index.html" data-slug="cpp/performance-style">C++ Style &amp; Performance<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-emerald" data-nav-section="gameplay">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11" />
+  <line x1="8" x2="8" y1="9" y2="13" />
+  <line x1="15" x2="15.01" y1="12" y2="12" />
+  <line x1="18" x2="18.01" y1="10" y2="10" />
+  <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5" /></svg></span>
+        <span class="nav-label">Gameplay Systems</span>
+        <span class="nav-count">8</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/gameplay/framework/index.html" data-slug="gameplay/framework">Gameplay Framework<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/enhanced-input/index.html" data-slug="gameplay/enhanced-input">Enhanced Input in 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/ability-system/index.html" data-slug="gameplay/ability-system">Gameplay Ability System (GAS)<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/save-load/index.html" data-slug="gameplay/save-load">Saving &amp; Loading<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/networking/index.html" data-slug="gameplay/networking">Multiplayer &amp; Networking<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/physics-collision/index.html" data-slug="gameplay/physics-collision">Physics &amp; Collision<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/ai-navigation/index.html" data-slug="gameplay/ai-navigation">AI, Behavior Trees &amp; Navigation<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/state-tree-mass/index.html" data-slug="gameplay/state-tree-mass">StateTree, Mass &amp; Mass Characters<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-pink" data-nav-section="rendering">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m14.31 8 5.74 9.94" />
+  <path d="M9.69 8h11.48" />
+  <path d="m7.38 12 5.74-9.94" />
+  <path d="M9.69 16 3.95 6.06" />
+  <path d="M14.31 16H2.83" />
+  <path d="m16.62 12-5.74 9.94" /></svg></span>
+        <span class="nav-label">Rendering &amp; VFX</span>
+        <span class="nav-count">8</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/rendering/overview/index.html" data-slug="rendering/overview">How Unreal Engine 5.9 Renders a Frame<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/lumen/index.html" data-slug="rendering/lumen">Lumen Global Illumination &amp; Reflections<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/nanite/index.html" data-slug="rendering/nanite">Nanite Virtualized Geometry<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/materials/index.html" data-slug="rendering/materials">Materials &amp; Substrate<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/lighting-postprocess/index.html" data-slug="rendering/lighting-postprocess">Lighting, Atmosphere &amp; Post Process<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/niagara/index.html" data-slug="rendering/niagara">Niagara Visual Effects<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/gaussian-splats/index.html" data-slug="rendering/gaussian-splats">Gaussian Splats in 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/web-rendering/index.html" data-slug="rendering/web-rendering">Web Export &amp; the WebGPU Renderer<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-orange" data-nav-section="animation">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.296 3.464 3.02 3.956" />
+  <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z" />
+  <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+  <path d="m6.18 5.276 3.1 3.899" /></svg></span>
+        <span class="nav-label">Animation &amp; Film</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/animation/overview/index.html" data-slug="animation/overview">Animation Pipeline Overview<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/animation-blueprints/index.html" data-slug="animation/animation-blueprints">Animation Blueprints &amp; State Machines<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/sequencer/index.html" data-slug="animation/sequencer">Sequencer &amp; Cinematics<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/control-rig-metahuman/index.html" data-slug="animation/control-rig-metahuman">Control Rig, MetaHuman &amp; GaiA<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/skeletal-mesh/index.html" data-slug="animation/skeletal-mesh">Skeletal Mesh Pipeline &amp; 5.9 Updates<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-teal" data-nav-section="audio-ui">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10v3" />
+  <path d="M6 6v11" />
+  <path d="M10 3v18" />
+  <path d="M14 8v7" />
+  <path d="M18 5v13" />
+  <path d="M22 10v3" /></svg></span>
+        <span class="nav-label">Audio &amp; UI</span>
+        <span class="nav-count">4</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/audio-ui/audio/index.html" data-slug="audio-ui/audio">Audio Mixer, Cues &amp; Modulation<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/audio-ui/metasounds/index.html" data-slug="audio-ui/metasounds">MetaSounds<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/audio-ui/umg-slate/index.html" data-slug="audio-ui/umg-slate">UMG, Slate &amp; Common UI<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/audio-ui/viewmodel-commonui/index.html" data-slug="audio-ui/viewmodel-commonui">UMG ViewModel &amp; In-World Widgets in 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-lime" data-nav-section="world" open>
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.557 12.585 3.161 3.1a1 1 0 0 0 1.475-.082l1.835-2.248a1 1 0 0 1 1.49-.068l1.407 1.438a1 1 0 0 0 1.347.076l3.821-3.114" />
+  <path d="M9.895 2.553a1 1 0 0 0-1.777-.021l-.06.135-6 17A1 1 0 0 0 3.001 21h18a1 1 0 0 0 .941-1.336l-5-14a1 1 0 0 0-1.717-.296l-1.208 1.993a1 1 0 0 1-1.752-.067z" /></svg></span>
+        <span class="nav-label">World Building</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link active" href="../../../docs/world/world-partition/index.html" data-slug="world/world-partition">World Partition, Streaming &amp; Data Layers<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/landscape-foliage/index.html" data-slug="world/landscape-foliage">Landscape &amp; Foliage<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/pcg/index.html" data-slug="world/pcg">Procedural Content Generation (PCG)<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/instancing-large-worlds/index.html" data-slug="world/instancing-large-worlds">Instancing &amp; Large Worlds<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/virtual-production/index.html" data-slug="world/virtual-production">Virtual Production &amp; Movie Render Graph<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-red" data-nav-section="build">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V12" />
+  <path d="m16 17 2 2 4-4" />
+  <path d="M21 11.127V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.32-.753" />
+  <path d="M3.29 7 12 12l8.71-5" />
+  <path d="m7.5 4.27 8.997 5.148" /></svg></span>
+        <span class="nav-label">Build &amp; Ship</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/build/packaging/index.html" data-slug="build/packaging">Packaging, Cooking &amp; Shipping<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/web-export/index.html" data-slug="build/web-export">Packaging for WebAssembly<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/automation-testing/index.html" data-slug="build/automation-testing">Automation &amp; Testing<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/profiling-insights/index.html" data-slug="build/profiling-insights">Profiling with Unreal Insights<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/debugging-troubleshooting/index.html" data-slug="build/debugging-troubleshooting">Debugging &amp; Common Errors<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-indigo" data-nav-section="reference">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1" />
+  <path d="M7 3v18" />
+  <path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z" /></svg></span>
+        <span class="nav-label">Reference</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/reference/api-guide/index.html" data-slug="reference/api-guide">C++ API Guide &amp; API Explorer<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/shortcuts/index.html" data-slug="reference/shortcuts">Keyboard Shortcuts for Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/console-commands-cvars/index.html" data-slug="reference/console-commands-cvars">Console Commands &amp; CVars for UE 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/glossary/index.html" data-slug="reference/glossary">Unreal Engine 5.9 Glossary<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/sources-and-gaps/index.html" data-slug="reference/sources-and-gaps">Sources, Methodology &amp; Coverage Gaps<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+  </nav>
+  <div class="sidebar-foot">
+    <strong>Unreal Engine 5.9.0</strong>
+    <p>Released December 10, 2026. Built from Epic’s 5.9 docs, release notes, and the locally installed engine.</p>
+    <a href="../../../docs/reference/sources-and-gaps/index.html">Sources &amp; coverage gaps <svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a>
+  </div>
+</aside>
+<div class="sidebar-scrim" id="sidebar-scrim"></div>
+<div class="docs-main">
+<div class="reading-progress"><span id="reading-progress-bar"></span></div>
+<div class="doc-layout">
+<article class="doc accent-lime" data-slug="world/world-partition">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../../index.html">Docs</a><svg class="icon sep" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+    <a href="../../../docs/world/world-partition/index.html">World Building</a><svg class="icon sep" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+    <span class="current">World Partition, Streaming &amp; Data Layers</span>
+  </nav>
+  <header class="doc-header">
+    <div class="doc-eyebrow"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.557 12.585 3.161 3.1a1 1 0 0 0 1.475-.082l1.835-2.248a1 1 0 0 1 1.49-.068l1.407 1.438a1 1 0 0 0 1.347.076l3.821-3.114" />
+  <path d="M9.895 2.553a1 1 0 0 0-1.777-.021l-.06.135-6 17A1 1 0 0 0 3.001 21h18a1 1 0 0 0 .941-1.336l-5-14a1 1 0 0 0-1.717-.296l-1.208 1.993a1 1 0 0 1-1.752-.067z" /></svg> World Building</div>
+    <h1>World Partition, Streaming &amp; Data Layers</h1>
+    <p class="lead">Build large UE 5.9 worlds with World Partition: runtime grids, streaming sources, HLODs, One File Per Actor, Data Layers, builder commandlets, and Level Streaming compared.</p>
+    <div class="doc-meta">
+      <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" /></svg> 9 min read</span>
+      <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" /></svg> 1,929 words</span>
+      <span class="meta-pill">Intermediate</span>
+      <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
+  <path d="M16 2v3" />
+  <rect x="3" y="3" width="18" height="18" rx="2" />
+  <path d="M3 9h18" /></svg> Updated 2026-12-17</span>
+      <button class="read-state-btn" type="button" data-mark-read="world/world-partition"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" /></svg> <span>Mark as read</span></button>
+    </div>
+  </header>
+  <div class="prose" id="doc-content">
+<p><strong>World Partition</strong> is Unreal Engine 5's automatic data-management and distance-based streaming system for large worlds. Instead of manually dividing a map into sublevels, it stores the world in a single persistent level, splits spatially loaded Actors into grid cells, and loads or unloads those cells as streaming sources move.</p>
+<p>It works with <strong>One File Per Actor (OFPA)</strong>, <strong>Data Layers</strong>, <strong>Level Instancing</strong>, and <strong>Hierarchical Levels of Detail (HLODs)</strong>, and is the default for the Open World template. Adding it to small levels where streaming is not needed can add cost, so enable it when the world is genuinely large or shared.</p>
+<h2 id="how-world-partition-stores-a-world"><a class="heading-anchor" href="#how-world-partition-stores-a-world" aria-label="Link to How World Partition stores a world">#</a>How World Partition stores a world</h2>
+<ul>
+<li>A <strong>persistent level</strong> holds all non-spatially loaded Actors (managers and backdrops).</li>
+<li><strong>Runtime partitions</strong> define the grid used to generate streamable cells.</li>
+<li><strong>Streamable cells</strong> hold spatially loaded Actors generated from that grid.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Cell state</th>
+<th>In memory</th>
+<th>Visible</th>
+<th>Ticks and collides</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Unloaded</strong></td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Loaded</strong></td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Activated</strong></td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+</tbody></table></div>
+<p>The Loaded state lets you stage content and pay loading costs before activation. Disabling <strong>Is Spatially Loaded</strong> makes an Actor load regardless of streaming sources whenever its Data Layer conditions are met; <strong>Data Layers</strong> filter cell streaming, so an Actor on an Unloaded Runtime Data Layer stays out of memory even in an activated cell. Actor Details also expose <strong>Runtime Grid</strong>, <strong>HLOD Layer</strong>, <strong>Include Actor in HLOD</strong>, <strong>Data Layer Assets</strong>, and <strong>Is Main World Only</strong>.</p>
+<h2 id="enabling-world-partition"><a class="heading-anchor" href="#enabling-world-partition" aria-label="Link to Enabling World Partition">#</a>Enabling World Partition</h2>
+<ul>
+<li><p><strong>Games templates</strong>: many enable World Partition, with streaming toggled by <strong>Enable Streaming</strong> in World Settings. Blank, First Person, Third Person, Top Down, and Vehicle Advanced ship with streaming disabled; exceeding <code>wp.Editor.WorldExtentToEnableStreaming</code> (400,000 cm) shows a <em>Streaming Disabled</em> warning that <strong>Hide Enable Streaming Warning</strong> hides.</p>
+</li>
+<li><p><strong>Open World level</strong>: <strong>File &gt; New Level &gt; Open World</strong> enables World Partition, OFPA, Data Layers, and HLODs, with a sample 2 km × 2 km landscape and outdoor lighting setup.</p>
+</li>
+<li><p><strong>Convert an existing level</strong> with <strong>Tools &gt; Convert Level...</strong> or <code>UnrealEditor.exe Project -run=WorldPartitionConvertCommandlet Map.umap -AllowCommandletRendering</code>.</p>
+</li>
+<li><p><strong>Project defaults</strong>: <strong>Edit &gt; Project Settings &gt; Engine &gt; World Partition</strong> sets <strong>New Maps Enable World Partition</strong>, <strong>New Maps Enable World Partition Streaming</strong>, <strong>New Maps Data Layers Logic Operator</strong>, and <strong>Runtime Hash Default Class</strong>.</p>
+</li>
+</ul>
+<figure class="figure"><img src="../../../media/world-partition-00.webp" alt="World Partition grid over a top-down world map with a streaming source radius overlay" loading="lazy" decoding="async"><figcaption>World Partition divides a persistent level into runtime grid cells and streams them around streaming sources.</figcaption></figure>
+<h2 id="runtime-grids-and-streaming-sources"><a class="heading-anchor" href="#runtime-grids-and-streaming-sources" aria-label="Link to Runtime grids and streaming sources">#</a>Runtime grids and streaming sources</h2>
+<p>New worlds use the <strong>World Partition Runtime Hash Set</strong> runtime hash class. Its main partition uses a <strong>Loose Hierarchical Grid</strong> with <strong>12,800 cm</strong> cells and a <strong>25,600 cm</strong> loading range in 2D; each grid level above level 0 doubles cell size. The legacy Runtime Spatial Hash remains available via the <strong>Runtime Hash Class</strong> dropdown. Start with one partition; multiple partitions can hurt performance.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Partition setting</th>
+<th>Meaning / default</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Cell Size / Loading Range</strong></td>
+<td>Smallest cell size (12,800 cm) and load radius around sources (25,600 cm)</td>
+</tr>
+<tr>
+<td><strong>Is 2D</strong></td>
+<td>Cells span full world height; enabled by default, disable for 3D placement</td>
+</tr>
+<tr>
+<td><strong>Origin / Bounds Method</strong></td>
+<td>Grid origin; <strong>Use Content</strong> (default), <strong>Use Cell Bounds</strong>, or <strong>Use Min Content Cell Bounds</strong></td>
+</tr>
+<tr>
+<td><strong>Block on Slow Streaming</strong></td>
+<td>Stalls loading when cells fall behind (off by default)</td>
+</tr>
+<tr>
+<td><strong>Client Only Visible / Priority</strong></td>
+<td>Client-only streaming; cell sort priority (higher loads first)</td>
+</tr>
+<tr>
+<td><strong>Debug - Show Grid Preview</strong></td>
+<td>Draws the partition grid in the viewport</td>
+</tr>
+</tbody></table></div>
+<p>When streaming is generated (PIE or cook), each Actor goes to the lowest grid level whose cell size fits its largest bound dimension, in the cell containing its bounds center (X/Y only in 2D). Because placement uses the center, an Actor can overhang its cell by up to half a cell — hence the <em>loose</em> grid. Actors that hard-reference each other bundle using combined bounds, so one far reference can push a group to a larger, longer-lived grid level; prefer soft references.</p>
+<p><strong>Streaming sources</strong> trigger cell loading around their position. Every <strong>Player Controller</strong> is a source when <strong>Enable Streaming Source</strong> is on (default), with settings for <strong>Should Activate</strong>, <strong>Should Block On Slow Streaming</strong>, <strong>Priority</strong>, <strong>Debug Color</strong>, and <strong>Shapes</strong> (otherwise a sphere with the partition's loading range). Sources follow the pawn by default; <code>wp.Runtime.PlayerController.ForceUsingCameraAsStreamingSource 1</code> uses the camera instead.</p>
+<p>The <strong>World Partition Streaming Source</strong> component adds sources anywhere (Target Grids, Include/Exclude, Shapes, Priority, Target State, and Blueprint calls to enable/disable streaming). Overlapping sources combine by highest priority and highest requested state.</p>
+<figure class="figure"><img src="../../../media/world-partition-02.png" alt="World Settings showing World Partition Setup with runtime hash class and runtime partitions" loading="lazy" decoding="async"><figcaption>World Settings &gt; World Partition Setup: Enable Streaming, Runtime Hash Class, Runtime Partitions, the Runtime Cells Transformer Stack, and the Default HLOD Layer.</figcaption></figure>
+<h2 id="editing-regions-ofpa-and-minimap"><a class="heading-anchor" href="#editing-regions-ofpa-and-minimap" aria-label="Link to Editing regions, OFPA, and minimap">#</a>Editing regions, OFPA, and minimap</h2>
+<p>Large worlds open mostly unloaded in the editor. <strong>Edit &gt; Editor Preferences &gt; Level Editor &gt; World Partition &gt; Enable Loading In Editor</strong> controls region loading, and the Outliner's pin column keeps Actors loaded.</p>
+<p>Open <strong>Window &gt; World Partition &gt; World Partition Editor</strong> to drag-select a region and <strong>Load Region from Selection</strong>. <strong>Location Volume</strong> Actors appear as named regions, and <strong>World Bookmarks</strong> capture/restore loaded regions.</p>
+<figure class="figure"><img src="../../../media/world-partition-03.webp" alt="World Partition Editor window with minimap beside a large level viewport" loading="lazy" decoding="async"><figcaption>The World Partition Editor shows the minimap, loaded regions, and streaming grid alongside the level viewport.</figcaption></figure>
+<p>With <strong>One File Per Actor</strong>, each Actor saves to its own package, so editing Actors does not require checking out the level file — the key to concurrent editing of one world.</p>
+<p>Build the window minimap with <strong>Build &gt; Build World Partition Editor Minimap</strong> or:</p>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">Text</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-plaintext">UnrealEditor.exe &lt;Project&gt; &lt;Map&gt; -run=WorldPartitionBuilderCommandlet -Builder=WorldPartitionMiniMapBuilder -AllowCommandletRendering</code></pre></div>
+<p>Save modified packages first: building the minimap unloads and reopens the map. If it does not appear, enable virtual texture support. The <strong>World Partition Subsystem</strong> exposes editor-side helpers (<code>Check For Errors</code>, <code>Repair Errors</code>, <code>Build Mini Map</code>, and development-only runtime-partition editing).</p>
+<h2 id="runtime-cell-transformers-and-hlods"><a class="heading-anchor" href="#runtime-cell-transformers-and-hlods" aria-label="Link to Runtime cell transformers and HLODs">#</a>Runtime cell transformers and HLODs</h2>
+<p>When streaming is generated for PIE or cook, the <strong>Runtime Cells Transformer Stack</strong> runs top to bottom on every runtime cell, rewriting contents before saving streaming levels to reduce loaded Actors and components. Built-ins include the <strong>World Partition Runtime Cell Transformer ISM</strong> (merges eligible static mesh Actors into ISM components using class allow/deny lists and a minimum instance count) and the <strong>FastGeo Runtime Cell Transformer</strong> (converts eligible Actors into lightweight FastGeo data with direct render proxies).</p>
+<p>Actors that reference other Actors and Blueprint actors containing logic are not transformed; keep gameplay logic in Blueprint classes, prefer soft references, and avoid Level Blueprint references (they mark Actors always loaded).</p>
+<p>Generate <strong>HLODs</strong> with <strong>Build &gt; Build HLODs</strong> or the HLOD builder commandlet. On Runtime Hash Set worlds, HLOD streaming settings live on each runtime partition's <strong>HLOD Partitions</strong>, not on the HLOD Layer asset. Show HLODs in unloaded regions with <strong>Show &gt; HLODs</strong>. Runtime Data Layers get their own HLODs that follow layer state.</p>
+<h2 id="data-layers"><a class="heading-anchor" href="#data-layers" aria-label="Link to Data Layers">#</a>Data Layers</h2>
+<p>Data Layers organize Actors for editing and runtime toggling. They require World Partition (convert the map first) and also work with streaming disabled, where each layer streams globally as a single level.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Data Layer Asset</strong></td>
+<td>Project-level asset; <strong>Editor</strong> or <strong>Runtime</strong> type; holds name, debug color, Load Filter, and Supports Actor Filters</td>
+</tr>
+<tr>
+<td><strong>Data Layer Instance</strong></td>
+<td>World-specific instance (<code>DataLayer_{GUID}</code>) storing Initial Runtime State and per-world settings; a <strong>Private Data Layer</strong> is an editor-only instance with no asset</td>
+</tr>
+<tr>
+<td><strong>External Data Layer</strong></td>
+<td>Root instance owned by a Game Feature Plugin that injects content at runtime (experimental; requires Game Features plugin and Enable World Partition External Data Layers)</td>
+</tr>
+<tr>
+<td><strong>WorldDataLayers</strong></td>
+<td>Actor storing instances; can keep each instance in its own external package</td>
+</tr>
+</tbody></table></div>
+<p><strong>Runtime Data Layers</strong> are Unloaded, Loaded, or Activated. The per-world <strong>Data Layers Logic Operator</strong> combines layers on one Actor: <strong>Or</strong> requires any active layer, <strong>And</strong> requires all. In a hierarchy, a child's state is the minimum of its own and its Runtime ancestors' states; Editor layers cannot be children of Runtime layers, Client/Server Only layers cannot be in hierarchies, and External layers must be roots. <strong>Load Filter</strong> is None (default, replicated), Client Only, or Server Only.</p>
+<ul>
+<li>Open <strong>Window &gt; World Partition &gt; Data Layers Outliner</strong>. Create an asset (<strong>Miscellaneous &gt; Data Layer</strong> in the Content Browser) and then <strong>Create New Data Layer With Asset</strong> in the Outliner, or drag the asset in.</li>
+<li>Assign selected Actors from the Outliner context menu or the <strong>Data Layers</strong> section of Details. To auto-assign Actors, set layers as <strong>Current</strong> in the <strong>Actor Editor Context</strong>, then use <strong>Data Layer &gt; Apply Actor Editor Context</strong>.</li>
+<li><strong>Partitioned Actors</strong> (Landscape, Foliage) only receive Data Layers from the Actor Editor Context active at creation; foliage can later be moved between layers with the Foliage Move tool.</li>
+</ul>
+<h3 id="runtime-control-in-blueprint-and-c"><a class="heading-anchor" href="#runtime-control-in-blueprint-and-c" aria-label="Link to Runtime control in Blueprint and C++">#</a>Runtime control in Blueprint and C++</h3>
+<p>In Blueprint, use <strong>Get Data Layer Manager</strong> and <strong>Set Data Layer Runtime State</strong> with Unloaded, Loaded, or Activated. In C++:</p>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">C++</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"WorldPartition/DataLayer/DataLayerManager.h"</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"WorldPartition/DataLayer/DataLayerAsset.h"</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"WorldPartition/DataLayer/DataLayerInstance.h"</span></span>
+
+<span class="hljs-built_in">UCLASS</span>()
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">MYGAME_API</span> ADataLayerActivator : <span class="hljs-keyword">public</span> AActor
+{
+    <span class="hljs-built_in">GENERATED_BODY</span>()
+
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-built_in">UPROPERTY</span>(EditInstanceOnly, Category = <span class="hljs-string">"Data Layers"</span>)
+    TObjectPtr&lt;UDataLayerAsset&gt; QuestLayer;
+
+    <span class="hljs-function"><span class="hljs-keyword">virtual</span> <span class="hljs-type">void</span> <span class="hljs-title">BeginPlay</span><span class="hljs-params">()</span> <span class="hljs-keyword">override</span>
+    </span>{
+        Super::<span class="hljs-built_in">BeginPlay</span>();
+
+        <span class="hljs-comment">// Only the server changes replicated layers; client calls are ignored and logged.</span>
+        <span class="hljs-keyword">if</span> (!<span class="hljs-built_in">HasAuthority</span>() || !QuestLayer)
+        {
+            <span class="hljs-keyword">return</span>;
+        }
+
+        <span class="hljs-keyword">if</span> (UDataLayerManager* Manager = UDataLayerManager::<span class="hljs-built_in">GetDataLayerManager</span>(<span class="hljs-keyword">this</span>))
+        {
+            Manager-&gt;<span class="hljs-built_in">SetDataLayerRuntimeState</span>(QuestLayer, EDataLayerRuntimeState::Activated);
+        }
+    }
+};</code></pre></div>
+<p>Layers with a Client Only or Server Only filter are local to their side and are not replicated. A Sequencer <strong>Data Layer track</strong> drives layers per section with <strong>Desired State</strong> and <strong>Preroll State</strong> (to preload content); <strong>Flush On Activated/Unload</strong> waits for streaming and layers return to their previous state when a section ends.</p>
+<h3 id="data-layer-performance-and-debugging"><a class="heading-anchor" href="#data-layer-performance-and-debugging" aria-label="Link to Data Layer performance and debugging">#</a>Data Layer performance and debugging</h3>
+<ul>
+<li>Loading many Actors through a Data Layer costs roughly a new level. Preload early, hide the transition behind a cinematic, or switch in a cheap region; in Sequencer prefer Preroll State and possessable Actors over spawnables.</li>
+<li>Each unique combination of Runtime Data Layers on Actors in a cell creates its own streaming level; reusing assets across many layers multiplies streaming levels and degrades performance.</li>
+<li>Tune with <strong>Streaming Priority</strong> (lower number = higher priority relative to cells) and <strong>Override Block On Slow Streaming</strong>. On shared maps, enable <strong>Use External Package Data Layer Instances</strong> on WorldDataLayers.</li>
+<li>Debug with <code>wp.Runtime.DumpDataLayers</code>, <code>wp.Runtime.DebugFilterByDataLayer</code>, <code>wp.Runtime.SetDataLayerRuntimeState [state] [layer]</code>, and <code>wp.Runtime.ToggleDrawDataLayers</code>. If an activated layer is inactive in <code>DumpDataLayers</code>, a parent layer may be blocking it.</li>
+</ul>
+<h2 id="world-partition-vs-level-streaming"><a class="heading-anchor" href="#world-partition-vs-level-streaming" aria-label="Link to World Partition vs Level Streaming">#</a>World Partition vs Level Streaming</h2>
+<p>Classic <strong>Level Streaming</strong> still loads and unloads map files via volumes or Blueprint/C++ calls; <strong>World Composition</strong> is the legacy grid streamer, and Epic recommends World Partition for UE5 projects.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Concern</th>
+<th>World Partition</th>
+<th>Level Streaming (sublevels)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Structure</td>
+<td>One persistent level; cells generated from a runtime grid</td>
+<td>Persistent level plus hand-authored streaming levels</td>
+</tr>
+<tr>
+<td>Trigger</td>
+<td>Distance from streaming sources within the loading range</td>
+<td>Volumes, Blueprint/C++ calls, or World Composition</td>
+</tr>
+<tr>
+<td>Collaboration</td>
+<td>One File Per Actor avoids level-file contention</td>
+<td>Sublevel <code>.umap</code> files remain shared units</td>
+</tr>
+<tr>
+<td>Runtime toggles</td>
+<td>Data Layers, Data Layer tracks, streaming source components</td>
+<td>Level visibility and streaming calls</td>
+</tr>
+<tr>
+<td>Best fit</td>
+<td>Large shared open worlds and live-service maps</td>
+<td>Small/mid maps, linear chunks, hand-tuned transitions</td>
+</tr>
+</tbody></table></div>
+<h2 id="cooking-builder-commandlets-and-debugging"><a class="heading-anchor" href="#cooking-builder-commandlets-and-debugging" aria-label="Link to Cooking, builder commandlets, and debugging">#</a>Cooking, builder commandlets, and debugging</h2>
+<p>Cooking generates World Partition streaming, including the transformer stack: <code>UnrealEditor.exe QAGame -run=cook -targetplatform=Windows -Unversioned -map=Playground</code>. The builder framework (<code>UWorldPartitionBuilderCommandlet</code> / <code>UWorldPartitionBuilder</code>) automates batch work without loading the whole world at once. Shipped builders cover HLODs, the minimap, navigation, foliage, landscape, static lighting, runtime virtual textures, and actor resaving.</p>
+<p>Debug with <code>wp.Runtime.ToggleDrawRuntimeHash2D</code>/<code>3D</code>, <code>wp.Runtime.OverrideRuntimeLoadingRange</code>, <code>wp.Runtime.MaxLoadingStreamingCells</code>, and <code>wp.Runtime.HLOD 0</code>.</p>
+<h2 id="5-9-notes-and-pitfalls"><a class="heading-anchor" href="#5-9-notes-and-pitfalls" aria-label="Link to 5.9 notes and pitfalls">#</a>5.9 notes and pitfalls</h2>
+<p>In 5.9, <strong>Unreal MCP</strong> adds a World Partition and Data Layers toolset, exposing editor-supported operations to connected agents. A fix prevents a <strong>server crash when a Data Layer track starts during level streaming</strong>, controllable with <code>MovieScene.DataLayer.SkipFlushDuringLevelStreamingUpdate</code>; the Data Layer track asset picker no longer lists External Data Layers from inactive Game Feature Plugins.</p>
+<p>Avoid these recurring mistakes:</p>
+<ul>
+<li><strong>Multiple runtime partitions</strong> without measuring, or <strong>hard references</strong> that bundle streaming and exclude Actors from transformers.</li>
+<li><strong>Too many Data Layer combinations</strong> — every unique combination in a cell creates a streaming level.</li>
+<li><strong>Relying on the Level Blueprint</strong> — referenced Actors become always loaded; remember Actor Editor Context for partitioned Actors.</li>
+</ul>
+<p>Next: <a href="../../../docs/world/landscape-foliage/index.html">Landscape &amp; Foliage</a>, <a href="../../../docs/world/pcg/index.html">Procedural Content Generation (PCG)</a>, and <a href="../../../docs/world/instancing-large-worlds/index.html">Instancing &amp; Large Worlds</a>.</p>
+
+  </div>
+  <div class="doc-footer">
+    <div class="doc-tags"><span class="label">Tags</span><span class="tag-chip">world-partition</span><span class="tag-chip">streaming</span><span class="tag-chip">data-layers</span><span class="tag-chip">open-world</span><span class="tag-chip">hlod</span><span class="tag-chip">one-file-per-actor</span></div>
+    <div class="source-box"><h4><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg> Official sources for this guide</h4><ul><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/world-partition-in-unreal-engine?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> World Partition in Unreal Engine — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/world-partition-data-layers-in-unreal-engine?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> World Partition - Data Layers in Unreal Engine — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/level-streaming-in-unreal-engine?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Level Streaming in Unreal Engine — Epic Developer Community</a></li></ul></div>
+    <nav class="prev-next" aria-label="Previous and next guide">
+    <a class="pn-card prev" href="../../../docs/audio-ui/viewmodel-commonui/index.html"><span class="pn-label"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" /></svg> Previous</span><strong>UMG ViewModel &amp; In-World Widgets in 5.9</strong></a>
+    <a class="pn-card next" href="../../../docs/world/landscape-foliage/index.html"><span class="pn-label">Next <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg></span><strong>Landscape &amp; Foliage</strong></a>
+  </nav>
+  </div>
+</article>
+<aside class="toc" aria-label="On this page">
+  <div class="toc-title"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01" />
+  <path d="M3 12h.01" />
+  <path d="M3 19h.01" />
+  <path d="M8 5h13" />
+  <path d="M8 12h13" />
+  <path d="M8 19h13" /></svg> On this page</div>
+  <ul class="toc-list"><li class="toc-h2"><a href="#how-world-partition-stores-a-world" data-toc-link="how-world-partition-stores-a-world">How World Partition stores a world</a></li><li class="toc-h2"><a href="#enabling-world-partition" data-toc-link="enabling-world-partition">Enabling World Partition</a></li><li class="toc-h2"><a href="#runtime-grids-and-streaming-sources" data-toc-link="runtime-grids-and-streaming-sources">Runtime grids and streaming sources</a></li><li class="toc-h2"><a href="#editing-regions-ofpa-and-minimap" data-toc-link="editing-regions-ofpa-and-minimap">Editing regions, OFPA, and minimap</a></li><li class="toc-h2"><a href="#runtime-cell-transformers-and-hlods" data-toc-link="runtime-cell-transformers-and-hlods">Runtime cell transformers and HLODs</a></li><li class="toc-h2"><a href="#data-layers" data-toc-link="data-layers">Data Layers</a></li><li class="toc-h3"><a href="#runtime-control-in-blueprint-and-c" data-toc-link="runtime-control-in-blueprint-and-c">Runtime control in Blueprint and C++</a></li><li class="toc-h3"><a href="#data-layer-performance-and-debugging" data-toc-link="data-layer-performance-and-debugging">Data Layer performance and debugging</a></li><li class="toc-h2"><a href="#world-partition-vs-level-streaming" data-toc-link="world-partition-vs-level-streaming">World Partition vs Level Streaming</a></li><li class="toc-h2"><a href="#cooking-builder-commandlets-and-debugging" data-toc-link="cooking-builder-commandlets-and-debugging">Cooking, builder commandlets, and debugging</a></li><li class="toc-h2"><a href="#5-9-notes-and-pitfalls" data-toc-link="5-9-notes-and-pitfalls">5.9 notes and pitfalls</a></li></ul>
+  <div class="toc-progress">
+    <strong>Reading progress</strong>
+    <span id="toc-progress-label">0%</span>
+    <div class="bar"><i id="toc-progress-bar"></i></div>
+  </div>
+</aside>
+</div>
+</div>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.5v8.2C5 16.6 7.9 20 12 20s7-3.4 7-7.3V4.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M9.2 8.2v4.4c0 1.6.9 2.7 2.3 3.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".72"/><circle cx="18.4" cy="5.1" r="1.7" fill="currentColor"/></svg></span><span class="brand-text">Unreal 5.9 <small>Docs</small></span></a>
+      <p>A clean, colorful, searchable field manual for Unreal Engine 5.9 — editor, Blueprints, C++, rendering, animation, audio, UI, world building, and shipping.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Learn</h4>
+      <ul>
+        <li><a href="../../../docs/start/overview/index.html">Start here</a></li>
+        <li><a href="../../../learn/index.html">Learning paths</a></li>
+        <li><a href="../../../docs/release/whats-new-5-9/index.html">What’s new in 5.9</a></li>
+        <li><a href="../../../docs/blueprints/overview/index.html">Blueprints</a></li>
+        <li><a href="../../../docs/cpp/getting-started/index.html">C++ programming</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="../../../api/index.html">API Explorer</a></li>
+        <li><a href="../../../docs/editor/unreal-assistant-mcp/index.html">Unreal Assistant &amp; MCP</a></li>
+        <li><a href="../../../docs/rendering/lumen/index.html">Lumen &amp; Nanite</a></li>
+        <li><a href="../../../docs/gameplay/enhanced-input/index.html">Enhanced Input</a></li>
+        <li><a href="../../../docs/build/packaging/index.html">Packaging &amp; shipping</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Reference</h4>
+      <ul>
+        <li><a href="../../../docs/reference/shortcuts/index.html">Shortcuts</a></li>
+        <li><a href="../../../docs/reference/console-commands-cvars/index.html">Console commands</a></li>
+        <li><a href="../../../docs/reference/glossary/index.html">Glossary</a></li>
+        <li><a href="../../../docs/reference/sources-and-gaps/index.html">Sources &amp; gaps</a></li>
+        <li><a href="../../../search/index.html">Search</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>Unofficial community documentation for Unreal Engine 5.9. Unreal Engine is a trademark of Epic Games, Inc. Not affiliated with or endorsed by Epic Games.</p>
+    <p>Version 5.9.0 · Built December 2026</p>
+  </div>
+</footer>
+</div>
+<div class="palette-overlay" id="palette-overlay" role="dialog" aria-modal="true" aria-label="Search documentation">
+  <div class="palette" role="combobox" aria-expanded="true" aria-haspopup="listbox">
+    <div class="palette-input-row">
+      <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg>
+      <input class="palette-input" id="palette-input" type="text" placeholder="Search guides, headings, C++ classes…" autocomplete="off" spellcheck="false" aria-controls="palette-results" aria-label="Search query">
+      <kbd class="palette-esc">Esc</kbd>
+    </div>
+    <div class="palette-filters" role="tablist" aria-label="Filter results">
+      <button class="pf-btn active" data-palette-filter="all" role="tab" aria-selected="true">All</button>
+      <button class="pf-btn" data-palette-filter="docs" role="tab" aria-selected="false">Guides</button>
+      <button class="pf-btn" data-palette-filter="api" role="tab" aria-selected="false">API <span class="pf-count">64k</span></button>
+      <span class="palette-hint">↑↓ navigate · ↵ open · Ctrl K</span>
+    </div>
+    <div class="palette-results" id="palette-results" role="listbox"></div>
+    <div class="palette-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> select</span><span><kbd>↵</kbd> open</span><span><kbd>Esc</kbd> close</span>
+      <span class="spacer"></span>
+      <a href="../../../search/index.html" style="color:inherit">Open full search page →</a>
+    </div>
+  </div>
+</div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+  <button class="lb-close" type="button" id="lightbox-close" aria-label="Close image preview"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></svg></button>
+  <img alt="">
+</div>
+<script defer src="../../../assets/js/site.js"></script>
+</body>
+</html>

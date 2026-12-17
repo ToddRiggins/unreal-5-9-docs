@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sequencer &amp; Cinematics — Unreal 5.9 Docs</title>
+<meta name="description" content="Create cutscenes in UE 5.9 with Sequencer: Level Sequences, tracks, keyframes, camera cuts, spawnables, shots, event tracks, scripting, Movie Render Graph, and GaiA.">
+<meta name="theme-color" content="#060916">
+<meta property="og:title" content="Sequencer &amp; Cinematics — Unreal 5.9 Docs">
+<meta property="og:description" content="Create cutscenes in UE 5.9 with Sequencer: Level Sequences, tracks, keyframes, camera cuts, spawnables, shots, event tracks, scripting, Movie Render Graph, and GaiA.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+<script>try{var t=localStorage.getItem('ue59-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="preload" href="../../../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/site.css">
+<script defer src="../../../assets/js/search-index.js"></script>
+</head>
+<body data-page="doc" data-root="../../../">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn nav-toggle" id="nav-toggle" aria-label="Open documentation navigation" aria-controls="sidebar" aria-expanded="false"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" /></svg></button>
+    <a class="brand" href="../../../index.html" aria-label="Unreal 5.9 Docs home">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.5v8.2C5 16.6 7.9 20 12 20s7-3.4 7-7.3V4.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M9.2 8.2v4.4c0 1.6.9 2.7 2.3 3.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".72"/><circle cx="18.4" cy="5.1" r="1.7" fill="currentColor"/></svg></span>
+      <span class="brand-text">Unreal 5.9 <small>Docs</small></span>
+    </a>
+    <span class="version-pill" title="Version 5.9.0, released December 10, 2026"><span class="dot"></span>v5.9.0 · Dec 10, 2026</span>
+    <nav class="top-links" aria-label="Primary">
+      <a class="top-link active" href="../../../index.html">Documentation</a>
+      <a class="top-link" href="../../../api/index.html">API Explorer</a>
+      <a class="top-link" href="../../../learn/index.html">Learning Paths</a>
+      <a class="top-link" href="../../../docs/release/whats-new-5-9/index.html">What's New</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-trigger" type="button" data-search-open aria-label="Search documentation and API">
+        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg><span>Search docs, API…</span><kbd>Ctrl K</kbd>
+      </button>
+      <button class="icon-btn theme-toggle" type="button" id="theme-toggle" aria-label="Toggle color theme" title="Toggle dark / light theme">
+        <svg class="icon icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" /></svg><svg class="icon icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page-shell" style="padding-top:0">
+<div class="app-layout">
+<aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+  <div class="sidebar-head">
+    <span class="sidebar-title">Documentation</span>
+    <button class="icon-btn sidebar-close" id="sidebar-close" aria-label="Close navigation"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></svg></button>
+  </div>
+  <div class="sidebar-search">
+    <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg>
+    <input class="sidebar-filter" id="sidebar-filter" type="search" placeholder="Filter 67 guides…" aria-label="Filter navigation" autocomplete="off">
+  </div>
+  <nav aria-label="Guides">
+    <details class="nav-section accent-cyan" data-nav-section="start" open>
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+  <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" />
+  <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" />
+  <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" /></svg></span>
+        <span class="nav-label">Getting Started</span>
+        <span class="nav-count">4</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/start/overview/index.html" data-slug="start/overview">Start Here: Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/start/install-setup/index.html" data-slug="start/install-setup">Install &amp; Set Up Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/start/editor-tour/index.html" data-slug="start/editor-tour">Unreal Editor Tour &amp; Viewport Controls<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/start/first-project/index.html" data-slug="start/first-project">Create Your First 5.9 Project<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-fuchsia" data-nav-section="release">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" /></svg></span>
+        <span class="nav-label">5.9 Release</span>
+        <span class="nav-count">3</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/release/whats-new-5-9/index.html" data-slug="release/whats-new-5-9">What's New in Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/release/release-notes/index.html" data-slug="release/release-notes">Unreal Engine 5.9 Release Notes Digest<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/release/migration-5-8-to-5-9/index.html" data-slug="release/migration-5-8-to-5-9">Migrating to 5.9: Upgrade Checklist &amp; Breaking Changes<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-violet" data-nav-section="editor">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1" />
+  <rect width="7" height="5" x="14" y="3" rx="1" />
+  <rect width="7" height="9" x="14" y="12" rx="1" />
+  <rect width="7" height="5" x="3" y="16" rx="1" /></svg></span>
+        <span class="nav-label">Unreal Editor</span>
+        <span class="nav-count">7</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/editor/content-browser-assets/index.html" data-slug="editor/content-browser-assets">Content Browser &amp; Asset Management<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/actors-levels-outliner/index.html" data-slug="editor/actors-levels-outliner">Actors, Levels &amp; the Outliner<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/play-in-editor/index.html" data-slug="editor/play-in-editor">Play In Editor, Simulation &amp; Debugging<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/python-scripting/index.html" data-slug="editor/python-scripting">Editor Automation with Python<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/unreal-assistant-mcp/index.html" data-slug="editor/unreal-assistant-mcp">Unreal Assistant &amp; Unreal MCP<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/unreal-canvas/index.html" data-slug="editor/unreal-canvas">Unreal Canvas<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/lore-version-control/index.html" data-slug="editor/lore-version-control">Lore Version Control &amp; Workflow<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-amber" data-nav-section="blueprints">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2" />
+  <path d="M7 11v4a2 2 0 0 0 2 2h4" />
+  <rect width="8" height="8" x="13" y="13" rx="2" /></svg></span>
+        <span class="nav-label">Blueprints</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/blueprints/overview/index.html" data-slug="blueprints/overview">Blueprints Overview &amp; Editor<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/language-fundamentals/index.html" data-slug="blueprints/language-fundamentals">Blueprint Language Fundamentals<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/advanced-patterns/index.html" data-slug="blueprints/advanced-patterns">Advanced Blueprint Patterns<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/hands-on-hud/index.html" data-slug="blueprints/hands-on-hud">Hands-On: Build a HUD with UMG &amp; Blueprints<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/hands-on-interaction/index.html" data-slug="blueprints/hands-on-interaction">Hands-On: A Reusable Interaction System<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-blue" data-nav-section="cpp">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1" />
+  <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1" /></svg></span>
+        <span class="nav-label">C++ Programming</span>
+        <span class="nav-count">8</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/cpp/getting-started/index.html" data-slug="cpp/getting-started">C++ Getting Started in UE 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/reflection-and-macros/index.html" data-slug="cpp/reflection-and-macros">Reflection: UCLASS, UPROPERTY, UFUNCTION &amp; UHT<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/architecture-and-lifecycle/index.html" data-slug="cpp/architecture-and-lifecycle">UObject, AActor, Components &amp; Lifecycle<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/strings-containers-memory/index.html" data-slug="cpp/strings-containers-memory">Strings, Containers &amp; Memory<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/delegates-interfaces/index.html" data-slug="cpp/delegates-interfaces">Delegates, Interfaces &amp; Subsystems<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/cookbook/index.html" data-slug="cpp/cookbook">C++ Cookbook: Recipes for Gameplay<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/build-debugging/index.html" data-slug="cpp/build-debugging">Build Rules, Modules &amp; Debugging<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/performance-style/index.html" data-slug="cpp/performance-style">C++ Style &amp; Performance<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-emerald" data-nav-section="gameplay">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11" />
+  <line x1="8" x2="8" y1="9" y2="13" />
+  <line x1="15" x2="15.01" y1="12" y2="12" />
+  <line x1="18" x2="18.01" y1="10" y2="10" />
+  <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5" /></svg></span>
+        <span class="nav-label">Gameplay Systems</span>
+        <span class="nav-count">8</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/gameplay/framework/index.html" data-slug="gameplay/framework">Gameplay Framework<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/enhanced-input/index.html" data-slug="gameplay/enhanced-input">Enhanced Input in 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/ability-system/index.html" data-slug="gameplay/ability-system">Gameplay Ability System (GAS)<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/save-load/index.html" data-slug="gameplay/save-load">Saving &amp; Loading<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/networking/index.html" data-slug="gameplay/networking">Multiplayer &amp; Networking<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/physics-collision/index.html" data-slug="gameplay/physics-collision">Physics &amp; Collision<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/ai-navigation/index.html" data-slug="gameplay/ai-navigation">AI, Behavior Trees &amp; Navigation<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/state-tree-mass/index.html" data-slug="gameplay/state-tree-mass">StateTree, Mass &amp; Mass Characters<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-pink" data-nav-section="rendering">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m14.31 8 5.74 9.94" />
+  <path d="M9.69 8h11.48" />
+  <path d="m7.38 12 5.74-9.94" />
+  <path d="M9.69 16 3.95 6.06" />
+  <path d="M14.31 16H2.83" />
+  <path d="m16.62 12-5.74 9.94" /></svg></span>
+        <span class="nav-label">Rendering &amp; VFX</span>
+        <span class="nav-count">8</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/rendering/overview/index.html" data-slug="rendering/overview">How Unreal Engine 5.9 Renders a Frame<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/lumen/index.html" data-slug="rendering/lumen">Lumen Global Illumination &amp; Reflections<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/nanite/index.html" data-slug="rendering/nanite">Nanite Virtualized Geometry<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/materials/index.html" data-slug="rendering/materials">Materials &amp; Substrate<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/lighting-postprocess/index.html" data-slug="rendering/lighting-postprocess">Lighting, Atmosphere &amp; Post Process<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/niagara/index.html" data-slug="rendering/niagara">Niagara Visual Effects<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/gaussian-splats/index.html" data-slug="rendering/gaussian-splats">Gaussian Splats in 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/web-rendering/index.html" data-slug="rendering/web-rendering">Web Export &amp; the WebGPU Renderer<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-orange" data-nav-section="animation" open>
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.296 3.464 3.02 3.956" />
+  <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z" />
+  <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+  <path d="m6.18 5.276 3.1 3.899" /></svg></span>
+        <span class="nav-label">Animation &amp; Film</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/animation/overview/index.html" data-slug="animation/overview">Animation Pipeline Overview<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/animation-blueprints/index.html" data-slug="animation/animation-blueprints">Animation Blueprints &amp; State Machines<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link active" href="../../../docs/animation/sequencer/index.html" data-slug="animation/sequencer">Sequencer &amp; Cinematics<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/control-rig-metahuman/index.html" data-slug="animation/control-rig-metahuman">Control Rig, MetaHuman &amp; GaiA<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/skeletal-mesh/index.html" data-slug="animation/skeletal-mesh">Skeletal Mesh Pipeline &amp; 5.9 Updates<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-teal" data-nav-section="audio-ui">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10v3" />
+  <path d="M6 6v11" />
+  <path d="M10 3v18" />
+  <path d="M14 8v7" />
+  <path d="M18 5v13" />
+  <path d="M22 10v3" /></svg></span>
+        <span class="nav-label">Audio &amp; UI</span>
+        <span class="nav-count">4</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/audio-ui/audio/index.html" data-slug="audio-ui/audio">Audio Mixer, Cues &amp; Modulation<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/audio-ui/metasounds/index.html" data-slug="audio-ui/metasounds">MetaSounds<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/audio-ui/umg-slate/index.html" data-slug="audio-ui/umg-slate">UMG, Slate &amp; Common UI<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/audio-ui/viewmodel-commonui/index.html" data-slug="audio-ui/viewmodel-commonui">UMG ViewModel &amp; In-World Widgets in 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-lime" data-nav-section="world">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.557 12.585 3.161 3.1a1 1 0 0 0 1.475-.082l1.835-2.248a1 1 0 0 1 1.49-.068l1.407 1.438a1 1 0 0 0 1.347.076l3.821-3.114" />
+  <path d="M9.895 2.553a1 1 0 0 0-1.777-.021l-.06.135-6 17A1 1 0 0 0 3.001 21h18a1 1 0 0 0 .941-1.336l-5-14a1 1 0 0 0-1.717-.296l-1.208 1.993a1 1 0 0 1-1.752-.067z" /></svg></span>
+        <span class="nav-label">World Building</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/world/world-partition/index.html" data-slug="world/world-partition">World Partition, Streaming &amp; Data Layers<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/landscape-foliage/index.html" data-slug="world/landscape-foliage">Landscape &amp; Foliage<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/pcg/index.html" data-slug="world/pcg">Procedural Content Generation (PCG)<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/instancing-large-worlds/index.html" data-slug="world/instancing-large-worlds">Instancing &amp; Large Worlds<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/virtual-production/index.html" data-slug="world/virtual-production">Virtual Production &amp; Movie Render Graph<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-red" data-nav-section="build">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V12" />
+  <path d="m16 17 2 2 4-4" />
+  <path d="M21 11.127V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.32-.753" />
+  <path d="M3.29 7 12 12l8.71-5" />
+  <path d="m7.5 4.27 8.997 5.148" /></svg></span>
+        <span class="nav-label">Build &amp; Ship</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/build/packaging/index.html" data-slug="build/packaging">Packaging, Cooking &amp; Shipping<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/web-export/index.html" data-slug="build/web-export">Packaging for WebAssembly<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/automation-testing/index.html" data-slug="build/automation-testing">Automation &amp; Testing<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/profiling-insights/index.html" data-slug="build/profiling-insights">Profiling with Unreal Insights<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/debugging-troubleshooting/index.html" data-slug="build/debugging-troubleshooting">Debugging &amp; Common Errors<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-indigo" data-nav-section="reference">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1" />
+  <path d="M7 3v18" />
+  <path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z" /></svg></span>
+        <span class="nav-label">Reference</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/reference/api-guide/index.html" data-slug="reference/api-guide">C++ API Guide &amp; API Explorer<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/shortcuts/index.html" data-slug="reference/shortcuts">Keyboard Shortcuts for Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/console-commands-cvars/index.html" data-slug="reference/console-commands-cvars">Console Commands &amp; CVars for UE 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/glossary/index.html" data-slug="reference/glossary">Unreal Engine 5.9 Glossary<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/sources-and-gaps/index.html" data-slug="reference/sources-and-gaps">Sources, Methodology &amp; Coverage Gaps<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+  </nav>
+  <div class="sidebar-foot">
+    <strong>Unreal Engine 5.9.0</strong>
+    <p>Released December 10, 2026. Built from Epic’s 5.9 docs, release notes, and the locally installed engine.</p>
+    <a href="../../../docs/reference/sources-and-gaps/index.html">Sources &amp; coverage gaps <svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a>
+  </div>
+</aside>
+<div class="sidebar-scrim" id="sidebar-scrim"></div>
+<div class="docs-main">
+<div class="reading-progress"><span id="reading-progress-bar"></span></div>
+<div class="doc-layout">
+<article class="doc accent-orange" data-slug="animation/sequencer">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../../index.html">Docs</a><svg class="icon sep" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+    <a href="../../../docs/animation/overview/index.html">Animation &amp; Film</a><svg class="icon sep" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+    <span class="current">Sequencer &amp; Cinematics</span>
+  </nav>
+  <header class="doc-header">
+    <div class="doc-eyebrow"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.296 3.464 3.02 3.956" />
+  <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z" />
+  <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+  <path d="m6.18 5.276 3.1 3.899" /></svg> Animation &amp; Film</div>
+    <h1>Sequencer &amp; Cinematics</h1>
+    <p class="lead">Create cutscenes in UE 5.9 with Sequencer: Level Sequences, tracks, keyframes, camera cuts, spawnables, shots, event tracks, scripting, Movie Render Graph, and GaiA.</p>
+    <div class="doc-meta">
+      <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" /></svg> 8 min read</span>
+      <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" /></svg> 1,690 words</span>
+      <span class="meta-pill">Intermediate</span>
+      <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
+  <path d="M16 2v3" />
+  <rect x="3" y="3" width="18" height="18" rx="2" />
+  <path d="M3 9h18" /></svg> Updated 2026-12-17</span>
+      <button class="read-state-btn" type="button" data-mark-read="animation/sequencer"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" /></svg> <span>Mark as read</span></button>
+    </div>
+  </header>
+  <div class="prose" id="doc-content">
+<p><strong>Sequencer</strong> is Unreal Engine's non-linear editor for in-engine cinematics, cutscenes, and animated sequences. It combines multi-track keyframing, camera management, character animation, audio, and scripted events so you can block, time, and render scenes without leaving the editor. Its data lives in <strong>Level Sequence</strong> assets, bound to a level through a <strong>Level Sequence Actor</strong>.</p>
+<h2 id="level-sequence-assets-and-actors"><a class="heading-anchor" href="#level-sequence-assets-and-actors" aria-label="Link to Level Sequence assets and actors">#</a>Level Sequence assets and actors</h2>
+<p>Create a sequence from the Level Editor's <strong>Cinematics</strong> menu with <strong>Add Level Sequence</strong> (or <strong>Add Level Sequence with Shots</strong>), or from the Content Browser with <strong>Add/Import → Animation → Level Sequence</strong>. Place a <strong>Level Sequence Actor</strong> to bind an asset to a level. Opening a sequence from the Content Browser requires a level that already references it; otherwise its contents are unbound.</p>
+<p>Key <strong>Level Sequence Actor</strong> properties:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Property group</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Level Sequence</strong></td>
+<td>The bound asset</td>
+</tr>
+<tr>
+<td><strong>Auto Play / Loop / Play Rate</strong></td>
+<td>Start on creation, loop indefinitely or for a count, and set speed</td>
+</tr>
+<tr>
+<td><strong>Start Offset / Random Start Time</strong></td>
+<td>Delay or randomize start within the range</td>
+</tr>
+<tr>
+<td><strong>Restore State / Pause at End</strong></td>
+<td>Restore actors before playback, or hold final positions</td>
+</tr>
+<tr>
+<td><strong>Cinematic toggles</strong></td>
+<td><strong>Disable Movement Input</strong>, <strong>Disable Look At Input</strong>, <strong>Hide Player</strong>, <strong>Hide Hud</strong>, <strong>Disable Camera Cuts</strong></td>
+</tr>
+</tbody></table></div>
+<p>Open the Sequencer editor by double-clicking the asset, clicking the actor's <strong>Open Level Sequence</strong> button, or choosing <strong>Window → Cinematics → Sequencer</strong>.</p>
+<h2 id="tracks-keyframing-and-curves"><a class="heading-anchor" href="#tracks-keyframing-and-curves" aria-label="Link to Tracks, keyframing, and curves">#</a>Tracks, keyframing, and curves</h2>
+<p>Add an actor with <strong>+ Add → Actor to Sequencer</strong>, then add tracks: <strong>Transform</strong>, <strong>Camera Cut</strong>, <strong>Skeletal Animation</strong>, <strong>Control Rig</strong>, <strong>Audio</strong>, <strong>Event</strong>, <strong>Material Parameter</strong> (including Material Parameter Collection), <strong>Fade</strong>, <strong>Level Visibility</strong>, <strong>Geometry Cache</strong>, and <strong>Shots / Subsequence</strong>.</p>
+<ol>
+<li>At the starting frame, click <strong>Add keyframe</strong> next to a property (for example Transform → Location).</li>
+<li>Move the playhead and enable <strong>Auto-Key</strong> (the magnet turns blue). Changing the actor now writes keys automatically.</li>
+<li>Trim or slide sections in the timeline; double-click the Sequencer slider to zoom out.</li>
+<li>Open the <strong>Curve Editor</strong> to edit key values, timing, and tangents. Section properties include <strong>Start Frame Offset</strong>, <strong>Time Scale</strong>, and <strong>Can Loop</strong>.</li>
+</ol>
+<p>Sequences default to <strong>30 fps</strong>. Set display rate and playback range before animating so keys land on intended frames.</p>
+<h2 id="camera-cuts"><a class="heading-anchor" href="#camera-cuts" aria-label="Link to Camera cuts">#</a>Camera cuts</h2>
+<p>The <strong>Camera Cut Track</strong> controls which Cine Camera Actor is active during playback.</p>
+<ul>
+<li><strong>Create Camera</strong> in the toolbar creates a spawnable Cine Camera Actor, adds its track and a Camera Cut track, and locks the viewport to the camera.</li>
+<li>You can also add <strong>+ Add Track → Camera Cut Track</strong>, or add an existing Camera Actor, which creates a Camera Cut track bound to it.</li>
+<li>To cut, move the playhead, click <strong>Add Camera (+)</strong> on the Camera Cut track, and pick an existing binding or level camera. Each cut becomes a section.</li>
+<li>Camera Cut sections meet edge to edge by default — no gaps or overlaps. Drag section edges to retime.</li>
+<li>Right-click the track and enable <strong>Can Blend</strong> to overlap sections and blend camera transforms and properties such as depth of field and focal length. <strong>Lock Previous Camera</strong> prevents outgoing camera changes during a gameplay blend. Thumbnails can be refreshed or resized from the right-click menu.</li>
+</ul>
+<p>For longer multi-camera sequences, Epic recommends <strong>Shots</strong> so each shot owns one camera and one Camera Cut.</p>
+<h2 id="bindings-spawnables-and-hierarchy"><a class="heading-anchor" href="#bindings-spawnables-and-hierarchy" aria-label="Link to Bindings, spawnables, and hierarchy">#</a>Bindings, spawnables, and hierarchy</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Binding</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Possessable</strong></td>
+<td>Actor or component existing in the level; the sequence owns its animatable properties</td>
+</tr>
+<tr>
+<td><strong>Spawnable</strong></td>
+<td>Actor that exists only while the sequence plays, such as a shot camera or prop</td>
+</tr>
+</tbody></table></div>
+<p>Convert actors with <code>convert_to_spawnable(binding)</code> in Python or the binding context menu. When a root sequence, shot, and sub-sequence reference the same actor, <strong>Hierarchical Bias</strong> arbitrates: the root defaults to <code>0</code>, sub-sequences to <code>100</code>, and bias compounds per layer (<code>100 + 100 = 200</code>). The highest cumulative bias wins; equal bias evaluates and blends sources. Shots and sub-sequences also support <strong>Origin Overrides</strong> and <strong>Time Warp</strong> (a fixed Play Rate Curve or an animated Time Warp Curve).</p>
+<h2 id="event-tracks-and-the-director-blueprint"><a class="heading-anchor" href="#event-tracks-and-the-director-blueprint" aria-label="Link to Event Tracks and the Director Blueprint">#</a>Event Tracks and the Director Blueprint</h2>
+<p><strong>Event Tracks</strong> run Blueprint logic on specific frames. Add one with <strong>Add Track (+) → Event Track</strong>:</p>
+<ul>
+<li><strong>Trigger</strong> — evaluates once, on its keyframe.</li>
+<li><strong>Repeater</strong> — evaluates every frame for its section's duration.</li>
+</ul>
+<p>Each keyframe or section binds to an <strong>Event Endpoint</strong> in the Level Sequence's <strong>Director Blueprint</strong> (double-click the keyframe to open it). Endpoints accept parameters whose values are supplied per keyframe under <strong>Payload</strong>. Event Tracks added beneath an actor binding pass that bound object to the endpoint; <strong>Pass Bound Object To</strong> selects the parameter. Event properties include <strong>Call In Editor</strong>, <strong>Fire Event when Forwards / Backwards</strong>, and <strong>Event Position</strong> (<em>At Start Of Evaluation</em>, <em>End Of Evaluation</em>, <em>After Spawn</em>).</p>
+<p>To call into the Level Blueprint, implement a Blueprint Interface on the Director Blueprint and Level Blueprint, call the interface function from the event, and bind the keyframe target so the interface falls back to the Level Blueprint.</p>
+<h2 id="shots-sub-sequences-and-takes"><a class="heading-anchor" href="#shots-sub-sequences-and-takes" aria-label="Link to Shots, sub-sequences, and takes">#</a>Shots, sub-sequences, and takes</h2>
+<p>A <strong>Shot</strong> is a Level Sequence asset nested in a parent sequence through the <strong>Shots Track</strong>. <strong>Cinematics → Add Level Sequence with Shots</strong> can generate a root sequence, a number of shot assets, and optional sub-sequences with settings for naming, prefix/suffix, base path, duration, and FBX import mappings.</p>
+<ul>
+<li>Add shots to an existing sequence with <strong>Tracks (+) → Shots Track → (+) Shot → Insert Shot</strong>, or drag sequences onto the track.</li>
+<li>Shots appear as sections with thumbnails. Double-click one to open it within the root sequence's context, where trimmed and playable ranges are shown.</li>
+<li><strong>Takes</strong> are alternate shot versions: right-click a shot → <strong>New Take</strong>; the active take is starred.</li>
+<li><strong>Evaluate Sub Sequences In Isolation</strong> in the Playback menu disables surrounding context for the current shot.</li>
+</ul>
+<h2 id="blueprint-and-python-scripting"><a class="heading-anchor" href="#blueprint-and-python-scripting" aria-label="Link to Blueprint and Python scripting">#</a>Blueprint and Python scripting</h2>
+<p>Play a sequence at runtime with <code>ULevelSequencePlayer</code>:</p>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">C++</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"LevelSequence.h"</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"LevelSequenceActor.h"</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"LevelSequencePlayer.h"</span></span>
+
+ALevelSequenceActor* OutActor = <span class="hljs-literal">nullptr</span>;
+ULevelSequencePlayer* Player = ULevelSequencePlayer::<span class="hljs-built_in">CreateLevelSequencePlayer</span>(
+    <span class="hljs-built_in">GetWorld</span>(), IntroSequence, <span class="hljs-built_in">FMovieSceneSequencePlaybackSettings</span>(), OutActor);
+
+<span class="hljs-keyword">if</span> (Player)
+{
+    Player-&gt;<span class="hljs-built_in">Play</span>(); <span class="hljs-comment">// also Pause(), Stop(), PlayReverse(), SetPlayRate(float)</span>
+}</code></pre></div>
+<p>Python automation uses the Sequencer Scripting plugin and <code>LevelSequenceEditorBlueprintLibrary</code>:</p>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">Python</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> unreal
+
+level_sequence = unreal.<span class="hljs-title function_ invoke__">load_asset</span>(<span class="hljs-string">"/Game/Sequences/LS_Intro"</span>)
+unreal.<span class="hljs-property">LevelSequenceEditorBlueprintLibrary</span>.<span class="hljs-title function_ invoke__">open_level_sequence</span>(level_sequence)
+
+asset_tools = unreal.<span class="hljs-property">AssetToolsHelpers</span>.<span class="hljs-title function_ invoke__">get_asset_tools</span>()
+seq = asset_tools.<span class="hljs-title function_ invoke__">create_asset</span>(<span class="hljs-string">"LS_New"</span>, <span class="hljs-string">"/Game/Sequences"</span>,
+                               unreal.<span class="hljs-property">LevelSequence</span>, unreal.<span class="hljs-title function_ invoke__">LevelSequenceFactoryNew</span>())
+
+seq.<span class="hljs-title function_ invoke__">set_display_rate</span>(unreal.<span class="hljs-title function_ invoke__">FrameRate</span>(numerator=<span class="hljs-number">60</span>, denominator=<span class="hljs-number">1</span>))
+seq.<span class="hljs-title function_ invoke__">set_playback_start</span>(<span class="hljs-number">20</span>)
+seq.<span class="hljs-title function_ invoke__">set_playback_end</span>(<span class="hljs-number">200</span>)
+
+ls_system = unreal.<span class="hljs-title function_ invoke__">get_editor_subsystem</span>(unreal.<span class="hljs-property">LevelSequenceEditorSubsystem</span>)
+actor_system = unreal.<span class="hljs-title function_ invoke__">get_editor_subsystem</span>(unreal.<span class="hljs-property">EditorActorSubsystem</span>)
+<span class="hljs-keyword">for</span> binding <span class="hljs-keyword">in</span> ls_system.<span class="hljs-title function_ invoke__">add_actors</span>(actor_system.<span class="hljs-title function_ invoke__">get_selected_level_actors</span>()):
+    anim_track = binding.<span class="hljs-title function_ invoke__">add_track</span>(unreal.<span class="hljs-property">MovieSceneSkeletalAnimationTrack</span>)
+    section = anim_track.<span class="hljs-title function_ invoke__">add_section</span>()
+    section.<span class="hljs-title function_ invoke__">set_range</span>(seq.<span class="hljs-title function_ invoke__">get_playback_start</span>(), seq.<span class="hljs-title function_ invoke__">get_playback_end</span>())
+    section.<span class="hljs-property">params</span>.<span class="hljs-property">animation</span> = unreal.<span class="hljs-title function_ invoke__">load_asset</span>(<span class="hljs-string">"/Game/Characters/Anims/Walk"</span>)
+
+unreal.<span class="hljs-property">LevelSequenceEditorBlueprintLibrary</span>.<span class="hljs-title function_ invoke__">refresh_current_level_sequence</span>()</code></pre></div>
+<p>Other verified calls include <code>create_camera(spawnable=True)</code>, <code>convert_to_spawnable</code>, <code>convert_to_possessable</code>, <code>copy_bindings</code> / <code>paste_bindings</code>, <code>copy_tracks</code> / <code>paste_tracks</code>, and <code>set_track_filter_enabled("Skeletal Mesh", True)</code>. Example scripts live in <code>Engine/Plugins/MovieScene/SequencerScripting/Content/Python</code>.</p>
+<h2 id="rendering-quick-render-mrq-and-movie-render-graph"><a class="heading-anchor" href="#rendering-quick-render-mrq-and-movie-render-graph" aria-label="Link to Rendering: Quick Render, MRQ, and Movie Render Graph">#</a>Rendering: Quick Render, MRQ, and Movie Render Graph</h2>
+<p>Three interfaces share the Movie Render Pipeline:</p>
+<ol>
+<li><strong>Quick Render</strong> — Sequencer's clapperboard button exposes Movie Scene Capture (legacy) and, with the plugin enabled, Movie Render Queue. 5.9 adds a built-in <strong>Basic</strong> configuration for quick iteration.</li>
+<li><strong>Movie Render Queue (MRQ)</strong> — enable the Movie Render Queue plugin, then open <strong>Window → Cinematics → Movie Render Queue</strong>. Add sequences with <strong>+ Render</strong>, configure <strong>Settings</strong>, and choose <strong>Render (Local)</strong> or <strong>Render (Remote)</strong>. Job lists save as Queue Preset assets.</li>
+<li><strong>Movie Render Graph (MRG)</strong> — from Movie Render Queue choose <strong>Movie Render Graph (Beta)</strong> in the Settings column and create a graph asset. MRQ presets and MRG graphs interoperate.</li>
+</ol>
+<p>MRG uses nodes: Global Output Settings, Sampling Method (temporal samples), Renderer (spatial samples, anti-aliasing, tone curve, post-process materials), output file types (PNG, JPG, EXR, multilayer EXR, movies), Deferred / Path Traced / Panoramic renderers, Collections and Modifiers for per-layer visibility, Burn-In, UI Renderer, and Subgraphs. Properties can be promoted to variables so one graph serves many shots, and the graph evaluates from Output backwards.</p>
+<p><strong>5.9 additions to Movie Render Graph:</strong></p>
+<ul>
+<li><strong>Photoshop PSD</strong> single and multilayer output via the new <strong>Movie Render Graph PSD Support</strong> plugin (<code>MovieRenderGraphPSD</code>); Windows only initially.</li>
+<li><strong>180-degree panoramic renders</strong> in addition to 360-degree.</li>
+<li><strong>APV MP4</strong> and <strong>APV TMV</strong> output nodes with Quality and QP settings; APV MP4 files end in <code>.apv.mp4</code>.</li>
+<li><strong>Per-render memory statistics</strong>, Unreal Assistant and MCP support for graph setup and starting render jobs, and a large graph-evaluation speedup for graphs with many variables.</li>
+<li><strong>nDisplay ICVFX prerendering</strong> and Render Layer support in MRG for LED-volume workflows.</li>
+</ul>
+<h2 id="gaia-experimental-animation-generation-in-sequencer"><a class="heading-anchor" href="#gaia-experimental-animation-generation-in-sequencer" aria-label="Link to GaiA: experimental animation generation in Sequencer">#</a>GaiA: experimental animation generation in Sequencer</h2>
+<p>Unreal Engine 5.9 introduces <strong>GaiA</strong>, an experimental plugin that brings AI-assisted animation generation into Sequencer, with <strong>NVIDIA Kimodo</strong> as the first pose generator. You give high-level guidance — a spline for a character to follow, a text description of the style, or key poses at specific frames — and Kimodo generates the animation in Sequencer for hand refinement. You can also plug in custom generators.</p>
+<p>The installed generator is the experimental <strong>Kimodo</strong> plugin at <code>Engine/Plugins/Experimental/Animation/Kimodo</code>, depending on <code>AnimGenOffline</code> and Python ML Packages. The 5.9 API reference documents <code>UKimodoPoseGenerator</code> (a <code>UAnimGenOfflinePoseGenerator</code>), per-user <code>UKimodoSettings</code>, and <code>UKimodoScriptingSubsystem</code>. Scripting is organized around <code>UAnimGenOfflineScriptingSubsystem</code>: add a character, set generator properties and movement source, set a text prompt or per-frame prompts, then call <code>GenerateAnimationsAsync</code>. Generator properties include quality mode and level, variations (1–8), random seed, diffusion steps, foot-contact threshold, target pose/effector channels, and prompt transition frames (0–30).</p>
+<div class="callout missing" role="note"><span class="callout-title">Can't find information</span>
+<p>The 5.9 release notes and API reference do not document the exact Sequencer UI steps, menu labels, model download locations, or hardware requirements for GaiA. The release notes name the "GaiA plugin" while the installed modules and API classes are named Kimodo and AnimGenOffline; community forum users report difficulty finding "GaiA" in the plugin browser. Look for Kimodo/AnimGenOffline in the plugins list and check the Kimodo settings in the editor.</p>
+
+</div>
+<h2 id="workflow-tips-and-pitfalls"><a class="heading-anchor" href="#workflow-tips-and-pitfalls" aria-label="Link to Workflow tips and pitfalls">#</a>Workflow tips and pitfalls</h2>
+<ul>
+<li><strong>Use Shots for multi-camera work</strong> so each shot owns one camera and Camera Cut; hierarchical bias resolves duplicate actor references.</li>
+<li><strong>Turn Auto-Key off</strong> after blocking to avoid accidental keys; set rate and range before keying.</li>
+<li><strong>Prefer bindings over duplication:</strong> possessables for gameplay actors, spawnables for sequence-only props and cameras. MRG Collections identify spawnables by actor tag or <code>Is Spawnable</code> condition.</li>
+<li><strong>Bind every Event Track keyframe</strong> to an endpoint; unbound keys do nothing.</li>
+<li><strong>Use hard cuts unless blending is needed</strong>; enable <strong>Can Blend</strong> only where transitions are required.</li>
+<li><strong>Treat GaiA as experimental:</strong> review generated motion for foot sliding and contact, and do not depend on it in shipping builds yet.</li>
+</ul>
+<h2 id="where-to-go-next"><a class="heading-anchor" href="#where-to-go-next" aria-label="Link to Where to go next">#</a>Where to go next</h2>
+<ul>
+<li><a href="../../../docs/animation/overview/index.html">Animation Pipeline Overview</a> — Sequencer's place in the full animation pipeline.</li>
+<li><a href="../../../docs/animation/animation-blueprints/index.html">Animation Blueprints &amp; State Machines</a> — runtime logic under the cinematic.</li>
+<li><a href="../../../docs/animation/control-rig-metahuman/index.html">Control Rig, MetaHuman &amp; GaiA</a> — rigging, retargeting, MetaHuman animation, and GaiA details.</li>
+<li><a href="../../../docs/world/virtual-production/index.html">Virtual Production &amp; Movie Render Graph</a> — production rendering and MRG in depth.</li>
+<li><a href="../../../docs/editor/python-scripting/index.html">Editor Automation with Python</a> — general scripting setup for the examples above.</li>
+</ul>
+
+  </div>
+  <div class="doc-footer">
+    <div class="doc-tags"><span class="label">Tags</span><span class="tag-chip">sequencer</span><span class="tag-chip">cinematics</span><span class="tag-chip">level-sequence</span><span class="tag-chip">camera-cuts</span><span class="tag-chip">movie-render-queue</span><span class="tag-chip">movie-render-graph</span><span class="tag-chip">gaia</span><span class="tag-chip">python</span></div>
+    <div class="source-box"><h4><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg> Official sources for this guide</h4><ul><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-sequencer-movie-tool-overview?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Sequencer Overview — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/cinematic-camera-cut-track-in-unreal-engine?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Camera Cut Track — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/creating-camera-cuts-using-sequencer-in-unreal-engine?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Creating Camera Cuts Using Sequencer — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/sequencer-track-list-in-unreal-engine?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Sequencer Tracks — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/cinematic-event-track-in-unreal-engine?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Event Track — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/python-scripting-in-sequencer-in-unreal-engine?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Python Scripting in Sequencer — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/movie-render-pipeline-in-unreal-engine?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Movie Render Pipeline — Epic Developer Community</a></li></ul></div>
+    <nav class="prev-next" aria-label="Previous and next guide">
+    <a class="pn-card prev" href="../../../docs/animation/animation-blueprints/index.html"><span class="pn-label"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" /></svg> Previous</span><strong>Animation Blueprints &amp; State Machines</strong></a>
+    <a class="pn-card next" href="../../../docs/animation/control-rig-metahuman/index.html"><span class="pn-label">Next <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg></span><strong>Control Rig, MetaHuman &amp; GaiA</strong></a>
+  </nav>
+  </div>
+</article>
+<aside class="toc" aria-label="On this page">
+  <div class="toc-title"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01" />
+  <path d="M3 12h.01" />
+  <path d="M3 19h.01" />
+  <path d="M8 5h13" />
+  <path d="M8 12h13" />
+  <path d="M8 19h13" /></svg> On this page</div>
+  <ul class="toc-list"><li class="toc-h2"><a href="#level-sequence-assets-and-actors" data-toc-link="level-sequence-assets-and-actors">Level Sequence assets and actors</a></li><li class="toc-h2"><a href="#tracks-keyframing-and-curves" data-toc-link="tracks-keyframing-and-curves">Tracks, keyframing, and curves</a></li><li class="toc-h2"><a href="#camera-cuts" data-toc-link="camera-cuts">Camera cuts</a></li><li class="toc-h2"><a href="#bindings-spawnables-and-hierarchy" data-toc-link="bindings-spawnables-and-hierarchy">Bindings, spawnables, and hierarchy</a></li><li class="toc-h2"><a href="#event-tracks-and-the-director-blueprint" data-toc-link="event-tracks-and-the-director-blueprint">Event Tracks and the Director Blueprint</a></li><li class="toc-h2"><a href="#shots-sub-sequences-and-takes" data-toc-link="shots-sub-sequences-and-takes">Shots, sub-sequences, and takes</a></li><li class="toc-h2"><a href="#blueprint-and-python-scripting" data-toc-link="blueprint-and-python-scripting">Blueprint and Python scripting</a></li><li class="toc-h2"><a href="#rendering-quick-render-mrq-and-movie-render-graph" data-toc-link="rendering-quick-render-mrq-and-movie-render-graph">Rendering: Quick Render, MRQ, and Movie Render Graph</a></li><li class="toc-h2"><a href="#gaia-experimental-animation-generation-in-sequencer" data-toc-link="gaia-experimental-animation-generation-in-sequencer">GaiA: experimental animation generation in Sequencer</a></li><li class="toc-h2"><a href="#workflow-tips-and-pitfalls" data-toc-link="workflow-tips-and-pitfalls">Workflow tips and pitfalls</a></li><li class="toc-h2"><a href="#where-to-go-next" data-toc-link="where-to-go-next">Where to go next</a></li></ul>
+  <div class="toc-progress">
+    <strong>Reading progress</strong>
+    <span id="toc-progress-label">0%</span>
+    <div class="bar"><i id="toc-progress-bar"></i></div>
+  </div>
+</aside>
+</div>
+</div>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.5v8.2C5 16.6 7.9 20 12 20s7-3.4 7-7.3V4.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M9.2 8.2v4.4c0 1.6.9 2.7 2.3 3.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".72"/><circle cx="18.4" cy="5.1" r="1.7" fill="currentColor"/></svg></span><span class="brand-text">Unreal 5.9 <small>Docs</small></span></a>
+      <p>A clean, colorful, searchable field manual for Unreal Engine 5.9 — editor, Blueprints, C++, rendering, animation, audio, UI, world building, and shipping.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Learn</h4>
+      <ul>
+        <li><a href="../../../docs/start/overview/index.html">Start here</a></li>
+        <li><a href="../../../learn/index.html">Learning paths</a></li>
+        <li><a href="../../../docs/release/whats-new-5-9/index.html">What’s new in 5.9</a></li>
+        <li><a href="../../../docs/blueprints/overview/index.html">Blueprints</a></li>
+        <li><a href="../../../docs/cpp/getting-started/index.html">C++ programming</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="../../../api/index.html">API Explorer</a></li>
+        <li><a href="../../../docs/editor/unreal-assistant-mcp/index.html">Unreal Assistant &amp; MCP</a></li>
+        <li><a href="../../../docs/rendering/lumen/index.html">Lumen &amp; Nanite</a></li>
+        <li><a href="../../../docs/gameplay/enhanced-input/index.html">Enhanced Input</a></li>
+        <li><a href="../../../docs/build/packaging/index.html">Packaging &amp; shipping</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Reference</h4>
+      <ul>
+        <li><a href="../../../docs/reference/shortcuts/index.html">Shortcuts</a></li>
+        <li><a href="../../../docs/reference/console-commands-cvars/index.html">Console commands</a></li>
+        <li><a href="../../../docs/reference/glossary/index.html">Glossary</a></li>
+        <li><a href="../../../docs/reference/sources-and-gaps/index.html">Sources &amp; gaps</a></li>
+        <li><a href="../../../search/index.html">Search</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>Unofficial community documentation for Unreal Engine 5.9. Unreal Engine is a trademark of Epic Games, Inc. Not affiliated with or endorsed by Epic Games.</p>
+    <p>Version 5.9.0 · Built December 2026</p>
+  </div>
+</footer>
+</div>
+<div class="palette-overlay" id="palette-overlay" role="dialog" aria-modal="true" aria-label="Search documentation">
+  <div class="palette" role="combobox" aria-expanded="true" aria-haspopup="listbox">
+    <div class="palette-input-row">
+      <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg>
+      <input class="palette-input" id="palette-input" type="text" placeholder="Search guides, headings, C++ classes…" autocomplete="off" spellcheck="false" aria-controls="palette-results" aria-label="Search query">
+      <kbd class="palette-esc">Esc</kbd>
+    </div>
+    <div class="palette-filters" role="tablist" aria-label="Filter results">
+      <button class="pf-btn active" data-palette-filter="all" role="tab" aria-selected="true">All</button>
+      <button class="pf-btn" data-palette-filter="docs" role="tab" aria-selected="false">Guides</button>
+      <button class="pf-btn" data-palette-filter="api" role="tab" aria-selected="false">API <span class="pf-count">64k</span></button>
+      <span class="palette-hint">↑↓ navigate · ↵ open · Ctrl K</span>
+    </div>
+    <div class="palette-results" id="palette-results" role="listbox"></div>
+    <div class="palette-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> select</span><span><kbd>↵</kbd> open</span><span><kbd>Esc</kbd> close</span>
+      <span class="spacer"></span>
+      <a href="../../../search/index.html" style="color:inherit">Open full search page →</a>
+    </div>
+  </div>
+</div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+  <button class="lb-close" type="button" id="lightbox-close" aria-label="Close image preview"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></svg></button>
+  <img alt="">
+</div>
+<script defer src="../../../assets/js/site.js"></script>
+</body>
+</html>

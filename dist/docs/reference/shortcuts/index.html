@@ -1,0 +1,1050 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyboard Shortcuts for Unreal Engine 5.9 — Unreal 5.9 Docs</title>
+<meta name="description" content="Verified Unreal Editor 5.9 shortcuts for viewport navigation, transforms, PIE, Blueprint graphs, node alignment, and view modes — plus how to remap and export them.">
+<meta name="theme-color" content="#060916">
+<meta property="og:title" content="Keyboard Shortcuts for Unreal Engine 5.9 — Unreal 5.9 Docs">
+<meta property="og:description" content="Verified Unreal Editor 5.9 shortcuts for viewport navigation, transforms, PIE, Blueprint graphs, node alignment, and view modes — plus how to remap and export them.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+<script>try{var t=localStorage.getItem('ue59-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="preload" href="../../../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/site.css">
+<script defer src="../../../assets/js/search-index.js"></script>
+</head>
+<body data-page="doc" data-root="../../../">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn nav-toggle" id="nav-toggle" aria-label="Open documentation navigation" aria-controls="sidebar" aria-expanded="false"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" /></svg></button>
+    <a class="brand" href="../../../index.html" aria-label="Unreal 5.9 Docs home">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.5v8.2C5 16.6 7.9 20 12 20s7-3.4 7-7.3V4.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M9.2 8.2v4.4c0 1.6.9 2.7 2.3 3.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".72"/><circle cx="18.4" cy="5.1" r="1.7" fill="currentColor"/></svg></span>
+      <span class="brand-text">Unreal 5.9 <small>Docs</small></span>
+    </a>
+    <span class="version-pill" title="Version 5.9.0, released December 10, 2026"><span class="dot"></span>v5.9.0 · Dec 10, 2026</span>
+    <nav class="top-links" aria-label="Primary">
+      <a class="top-link active" href="../../../index.html">Documentation</a>
+      <a class="top-link" href="../../../api/index.html">API Explorer</a>
+      <a class="top-link" href="../../../learn/index.html">Learning Paths</a>
+      <a class="top-link" href="../../../docs/release/whats-new-5-9/index.html">What's New</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-trigger" type="button" data-search-open aria-label="Search documentation and API">
+        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg><span>Search docs, API…</span><kbd>Ctrl K</kbd>
+      </button>
+      <button class="icon-btn theme-toggle" type="button" id="theme-toggle" aria-label="Toggle color theme" title="Toggle dark / light theme">
+        <svg class="icon icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" /></svg><svg class="icon icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page-shell" style="padding-top:0">
+<div class="app-layout">
+<aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+  <div class="sidebar-head">
+    <span class="sidebar-title">Documentation</span>
+    <button class="icon-btn sidebar-close" id="sidebar-close" aria-label="Close navigation"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></svg></button>
+  </div>
+  <div class="sidebar-search">
+    <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg>
+    <input class="sidebar-filter" id="sidebar-filter" type="search" placeholder="Filter 67 guides…" aria-label="Filter navigation" autocomplete="off">
+  </div>
+  <nav aria-label="Guides">
+    <details class="nav-section accent-cyan" data-nav-section="start" open>
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+  <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" />
+  <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" />
+  <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" /></svg></span>
+        <span class="nav-label">Getting Started</span>
+        <span class="nav-count">4</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/start/overview/index.html" data-slug="start/overview">Start Here: Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/start/install-setup/index.html" data-slug="start/install-setup">Install &amp; Set Up Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/start/editor-tour/index.html" data-slug="start/editor-tour">Unreal Editor Tour &amp; Viewport Controls<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/start/first-project/index.html" data-slug="start/first-project">Create Your First 5.9 Project<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-fuchsia" data-nav-section="release">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" /></svg></span>
+        <span class="nav-label">5.9 Release</span>
+        <span class="nav-count">3</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/release/whats-new-5-9/index.html" data-slug="release/whats-new-5-9">What's New in Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/release/release-notes/index.html" data-slug="release/release-notes">Unreal Engine 5.9 Release Notes Digest<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/release/migration-5-8-to-5-9/index.html" data-slug="release/migration-5-8-to-5-9">Migrating to 5.9: Upgrade Checklist &amp; Breaking Changes<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-violet" data-nav-section="editor">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1" />
+  <rect width="7" height="5" x="14" y="3" rx="1" />
+  <rect width="7" height="9" x="14" y="12" rx="1" />
+  <rect width="7" height="5" x="3" y="16" rx="1" /></svg></span>
+        <span class="nav-label">Unreal Editor</span>
+        <span class="nav-count">7</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/editor/content-browser-assets/index.html" data-slug="editor/content-browser-assets">Content Browser &amp; Asset Management<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/actors-levels-outliner/index.html" data-slug="editor/actors-levels-outliner">Actors, Levels &amp; the Outliner<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/play-in-editor/index.html" data-slug="editor/play-in-editor">Play In Editor, Simulation &amp; Debugging<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/python-scripting/index.html" data-slug="editor/python-scripting">Editor Automation with Python<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/unreal-assistant-mcp/index.html" data-slug="editor/unreal-assistant-mcp">Unreal Assistant &amp; Unreal MCP<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/unreal-canvas/index.html" data-slug="editor/unreal-canvas">Unreal Canvas<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/lore-version-control/index.html" data-slug="editor/lore-version-control">Lore Version Control &amp; Workflow<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-amber" data-nav-section="blueprints">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2" />
+  <path d="M7 11v4a2 2 0 0 0 2 2h4" />
+  <rect width="8" height="8" x="13" y="13" rx="2" /></svg></span>
+        <span class="nav-label">Blueprints</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/blueprints/overview/index.html" data-slug="blueprints/overview">Blueprints Overview &amp; Editor<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/language-fundamentals/index.html" data-slug="blueprints/language-fundamentals">Blueprint Language Fundamentals<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/advanced-patterns/index.html" data-slug="blueprints/advanced-patterns">Advanced Blueprint Patterns<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/hands-on-hud/index.html" data-slug="blueprints/hands-on-hud">Hands-On: Build a HUD with UMG &amp; Blueprints<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/hands-on-interaction/index.html" data-slug="blueprints/hands-on-interaction">Hands-On: A Reusable Interaction System<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-blue" data-nav-section="cpp">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1" />
+  <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1" /></svg></span>
+        <span class="nav-label">C++ Programming</span>
+        <span class="nav-count">8</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/cpp/getting-started/index.html" data-slug="cpp/getting-started">C++ Getting Started in UE 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/reflection-and-macros/index.html" data-slug="cpp/reflection-and-macros">Reflection: UCLASS, UPROPERTY, UFUNCTION &amp; UHT<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/architecture-and-lifecycle/index.html" data-slug="cpp/architecture-and-lifecycle">UObject, AActor, Components &amp; Lifecycle<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/strings-containers-memory/index.html" data-slug="cpp/strings-containers-memory">Strings, Containers &amp; Memory<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/delegates-interfaces/index.html" data-slug="cpp/delegates-interfaces">Delegates, Interfaces &amp; Subsystems<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/cookbook/index.html" data-slug="cpp/cookbook">C++ Cookbook: Recipes for Gameplay<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/build-debugging/index.html" data-slug="cpp/build-debugging">Build Rules, Modules &amp; Debugging<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/performance-style/index.html" data-slug="cpp/performance-style">C++ Style &amp; Performance<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-emerald" data-nav-section="gameplay">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11" />
+  <line x1="8" x2="8" y1="9" y2="13" />
+  <line x1="15" x2="15.01" y1="12" y2="12" />
+  <line x1="18" x2="18.01" y1="10" y2="10" />
+  <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5" /></svg></span>
+        <span class="nav-label">Gameplay Systems</span>
+        <span class="nav-count">8</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/gameplay/framework/index.html" data-slug="gameplay/framework">Gameplay Framework<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/enhanced-input/index.html" data-slug="gameplay/enhanced-input">Enhanced Input in 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/ability-system/index.html" data-slug="gameplay/ability-system">Gameplay Ability System (GAS)<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/save-load/index.html" data-slug="gameplay/save-load">Saving &amp; Loading<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/networking/index.html" data-slug="gameplay/networking">Multiplayer &amp; Networking<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/physics-collision/index.html" data-slug="gameplay/physics-collision">Physics &amp; Collision<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/ai-navigation/index.html" data-slug="gameplay/ai-navigation">AI, Behavior Trees &amp; Navigation<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/state-tree-mass/index.html" data-slug="gameplay/state-tree-mass">StateTree, Mass &amp; Mass Characters<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-pink" data-nav-section="rendering">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m14.31 8 5.74 9.94" />
+  <path d="M9.69 8h11.48" />
+  <path d="m7.38 12 5.74-9.94" />
+  <path d="M9.69 16 3.95 6.06" />
+  <path d="M14.31 16H2.83" />
+  <path d="m16.62 12-5.74 9.94" /></svg></span>
+        <span class="nav-label">Rendering &amp; VFX</span>
+        <span class="nav-count">8</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/rendering/overview/index.html" data-slug="rendering/overview">How Unreal Engine 5.9 Renders a Frame<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/lumen/index.html" data-slug="rendering/lumen">Lumen Global Illumination &amp; Reflections<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/nanite/index.html" data-slug="rendering/nanite">Nanite Virtualized Geometry<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/materials/index.html" data-slug="rendering/materials">Materials &amp; Substrate<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/lighting-postprocess/index.html" data-slug="rendering/lighting-postprocess">Lighting, Atmosphere &amp; Post Process<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/niagara/index.html" data-slug="rendering/niagara">Niagara Visual Effects<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/gaussian-splats/index.html" data-slug="rendering/gaussian-splats">Gaussian Splats in 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/web-rendering/index.html" data-slug="rendering/web-rendering">Web Export &amp; the WebGPU Renderer<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-orange" data-nav-section="animation">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.296 3.464 3.02 3.956" />
+  <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z" />
+  <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+  <path d="m6.18 5.276 3.1 3.899" /></svg></span>
+        <span class="nav-label">Animation &amp; Film</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/animation/overview/index.html" data-slug="animation/overview">Animation Pipeline Overview<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/animation-blueprints/index.html" data-slug="animation/animation-blueprints">Animation Blueprints &amp; State Machines<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/sequencer/index.html" data-slug="animation/sequencer">Sequencer &amp; Cinematics<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/control-rig-metahuman/index.html" data-slug="animation/control-rig-metahuman">Control Rig, MetaHuman &amp; GaiA<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/skeletal-mesh/index.html" data-slug="animation/skeletal-mesh">Skeletal Mesh Pipeline &amp; 5.9 Updates<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-teal" data-nav-section="audio-ui">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10v3" />
+  <path d="M6 6v11" />
+  <path d="M10 3v18" />
+  <path d="M14 8v7" />
+  <path d="M18 5v13" />
+  <path d="M22 10v3" /></svg></span>
+        <span class="nav-label">Audio &amp; UI</span>
+        <span class="nav-count">4</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/audio-ui/audio/index.html" data-slug="audio-ui/audio">Audio Mixer, Cues &amp; Modulation<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/audio-ui/metasounds/index.html" data-slug="audio-ui/metasounds">MetaSounds<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/audio-ui/umg-slate/index.html" data-slug="audio-ui/umg-slate">UMG, Slate &amp; Common UI<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/audio-ui/viewmodel-commonui/index.html" data-slug="audio-ui/viewmodel-commonui">UMG ViewModel &amp; In-World Widgets in 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-lime" data-nav-section="world">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.557 12.585 3.161 3.1a1 1 0 0 0 1.475-.082l1.835-2.248a1 1 0 0 1 1.49-.068l1.407 1.438a1 1 0 0 0 1.347.076l3.821-3.114" />
+  <path d="M9.895 2.553a1 1 0 0 0-1.777-.021l-.06.135-6 17A1 1 0 0 0 3.001 21h18a1 1 0 0 0 .941-1.336l-5-14a1 1 0 0 0-1.717-.296l-1.208 1.993a1 1 0 0 1-1.752-.067z" /></svg></span>
+        <span class="nav-label">World Building</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/world/world-partition/index.html" data-slug="world/world-partition">World Partition, Streaming &amp; Data Layers<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/landscape-foliage/index.html" data-slug="world/landscape-foliage">Landscape &amp; Foliage<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/pcg/index.html" data-slug="world/pcg">Procedural Content Generation (PCG)<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/instancing-large-worlds/index.html" data-slug="world/instancing-large-worlds">Instancing &amp; Large Worlds<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/virtual-production/index.html" data-slug="world/virtual-production">Virtual Production &amp; Movie Render Graph<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-red" data-nav-section="build">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V12" />
+  <path d="m16 17 2 2 4-4" />
+  <path d="M21 11.127V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.32-.753" />
+  <path d="M3.29 7 12 12l8.71-5" />
+  <path d="m7.5 4.27 8.997 5.148" /></svg></span>
+        <span class="nav-label">Build &amp; Ship</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/build/packaging/index.html" data-slug="build/packaging">Packaging, Cooking &amp; Shipping<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/web-export/index.html" data-slug="build/web-export">Packaging for WebAssembly<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/automation-testing/index.html" data-slug="build/automation-testing">Automation &amp; Testing<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/profiling-insights/index.html" data-slug="build/profiling-insights">Profiling with Unreal Insights<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/debugging-troubleshooting/index.html" data-slug="build/debugging-troubleshooting">Debugging &amp; Common Errors<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-indigo" data-nav-section="reference" open>
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1" />
+  <path d="M7 3v18" />
+  <path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z" /></svg></span>
+        <span class="nav-label">Reference</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/reference/api-guide/index.html" data-slug="reference/api-guide">C++ API Guide &amp; API Explorer<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link active" href="../../../docs/reference/shortcuts/index.html" data-slug="reference/shortcuts">Keyboard Shortcuts for Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/console-commands-cvars/index.html" data-slug="reference/console-commands-cvars">Console Commands &amp; CVars for UE 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/glossary/index.html" data-slug="reference/glossary">Unreal Engine 5.9 Glossary<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/sources-and-gaps/index.html" data-slug="reference/sources-and-gaps">Sources, Methodology &amp; Coverage Gaps<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+  </nav>
+  <div class="sidebar-foot">
+    <strong>Unreal Engine 5.9.0</strong>
+    <p>Released December 10, 2026. Built from Epic’s 5.9 docs, release notes, and the locally installed engine.</p>
+    <a href="../../../docs/reference/sources-and-gaps/index.html">Sources &amp; coverage gaps <svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a>
+  </div>
+</aside>
+<div class="sidebar-scrim" id="sidebar-scrim"></div>
+<div class="docs-main">
+<div class="reading-progress"><span id="reading-progress-bar"></span></div>
+<div class="doc-layout">
+<article class="doc accent-indigo" data-slug="reference/shortcuts">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../../index.html">Docs</a><svg class="icon sep" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+    <a href="../../../docs/reference/api-guide/index.html">Reference</a><svg class="icon sep" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+    <span class="current">Keyboard Shortcuts for Unreal Engine 5.9</span>
+  </nav>
+  <header class="doc-header">
+    <div class="doc-eyebrow"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1" />
+  <path d="M7 3v18" />
+  <path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z" /></svg> Reference</div>
+    <h1>Keyboard Shortcuts for Unreal Engine 5.9</h1>
+    <p class="lead">Verified Unreal Editor 5.9 shortcuts for viewport navigation, transforms, PIE, Blueprint graphs, node alignment, and view modes — plus how to remap and export them.</p>
+    <div class="doc-meta">
+      <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" /></svg> 7 min read</span>
+      <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" /></svg> 1,441 words</span>
+      <span class="meta-pill">Beginner</span>
+      <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
+  <path d="M16 2v3" />
+  <rect x="3" y="3" width="18" height="18" rx="2" />
+  <path d="M3 9h18" /></svg> Updated 2026-12-17</span>
+      <button class="read-state-btn" type="button" data-mark-read="reference/shortcuts"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" /></svg> <span>Mark as read</span></button>
+    </div>
+  </header>
+  <div class="prose" id="doc-content">
+<p>The tables below collect the default shortcuts from Epic’s 5.9 <strong>Viewport Controls</strong>, <strong>Blueprint Editor Cheat Sheet</strong>, <strong>Playing and Simulating</strong>, and <strong>Viewport Toolbar</strong> pages. Shortcuts can be rebound per user, so if a key does nothing in your editor, check <strong>Edit → Editor Preferences → General → Keyboard Shortcuts</strong> or press <strong>Ctrl+Alt+K</strong>.</p>
+<div class="callout tip" role="note"><span class="callout-title">Ctrl+K on this site</span>
+<p>In this documentation site, <strong>Ctrl+K</strong> opens the site search palette. Unreal Editor's own shortcuts are unchanged — use <strong>Ctrl+K</strong> only after returning focus to the editor window.</p>
+
+</div>
+<h2 id="viewport-navigation-perspective"><a class="heading-anchor" href="#viewport-navigation-perspective" aria-label="Link to Viewport navigation (perspective)">#</a>Viewport navigation (perspective)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Hold LMB + drag</strong></td>
+<td>Move forward/back and rotate left/right (legacy/game-style navigation)</td>
+</tr>
+<tr>
+<td><strong>Hold RMB + drag</strong></td>
+<td>Rotate the camera to look around</td>
+</tr>
+<tr>
+<td><strong>Hold LMB + hold RMB + drag</strong> (or <strong>MMB + drag</strong>)</td>
+<td>Move up, down, left, and right without rotating</td>
+</tr>
+<tr>
+<td><strong>Hold RMB + W / A / S / D</strong></td>
+<td>Move forward / left / backward / right</td>
+</tr>
+<tr>
+<td><strong>Hold RMB + E / Q</strong></td>
+<td>Move up / down in global space</td>
+</tr>
+<tr>
+<td><strong>Hold RMB + R / F</strong></td>
+<td>Move up / down in local space</td>
+</tr>
+<tr>
+<td><strong>Hold RMB + scroll</strong></td>
+<td>Increase / decrease camera speed</td>
+</tr>
+<tr>
+<td><strong>Hold RMB + Z / C</strong></td>
+<td>Raise / lower camera field of view</td>
+</tr>
+<tr>
+<td><strong>Scroll MMB up/down</strong></td>
+<td>Move the camera forward or backward in increments</td>
+</tr>
+<tr>
+<td><strong>F</strong></td>
+<td>Focus the camera on selected actor(s)</td>
+</tr>
+</tbody></table></div>
+<p>In <strong>orthographic</strong> views: <strong>RMB drag</strong> pans, <strong>LMB drag</strong> creates a marquee selection, <strong>LMB + RMB drag</strong> moves forward/back, and <strong>scroll</strong> zooms in increments.</p>
+<h2 id="orbiting-selecting-and-display"><a class="heading-anchor" href="#orbiting-selecting-and-display" aria-label="Link to Orbiting, selecting, and display">#</a>Orbiting, selecting, and display</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Alt + LMB + drag</strong></td>
+<td>Orbit around the pivot / point of interest</td>
+</tr>
+<tr>
+<td><strong>Alt + RMB + drag</strong></td>
+<td>Dolly (zoom) toward and away from the pivot</td>
+</tr>
+<tr>
+<td><strong>Alt + MMB + drag</strong></td>
+<td>Track left, right, up, and down</td>
+</tr>
+<tr>
+<td><strong>LMB click</strong></td>
+<td>Select the actor under the cursor</td>
+</tr>
+<tr>
+<td><strong>Ctrl or Shift + LMB click</strong></td>
+<td>Add an actor to the current selection</td>
+</tr>
+<tr>
+<td><strong>LMB drag (orthographic)</strong></td>
+<td>Marquee select (replaces selection)</td>
+</tr>
+<tr>
+<td><strong>G</strong></td>
+<td>Toggle <strong>Game View</strong> (hide editor icons, gizmos, and volume outlines)</td>
+</tr>
+<tr>
+<td><strong>Ctrl + R</strong></td>
+<td>Toggle real-time rendering in the active viewport</td>
+</tr>
+<tr>
+<td><strong>F11</strong></td>
+<td>Toggle immersive mode (full-screen viewport)</td>
+</tr>
+<tr>
+<td><strong>Ctrl + 0…9</strong></td>
+<td>Save the current view as a camera bookmark</td>
+</tr>
+<tr>
+<td><strong>0…9</strong></td>
+<td>Jump to a saved camera bookmark</td>
+</tr>
+<tr>
+<td><strong>P</strong></td>
+<td>Show or hide the navigation mesh (NavMesh)</td>
+</tr>
+<tr>
+<td><strong>T</strong></td>
+<td>Toggle translucent selection</td>
+</tr>
+</tbody></table></div>
+<h2 id="view-modes-and-orthographic-views"><a class="heading-anchor" href="#view-modes-and-orthographic-views" aria-label="Link to View modes and orthographic views">#</a>View modes and orthographic views</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Alt + G</strong></td>
+<td>Perspective view</td>
+</tr>
+<tr>
+<td><strong>Alt + H / Alt + J / Alt + K</strong></td>
+<td>Front / Top / Left orthographic view</td>
+</tr>
+<tr>
+<td><strong>Alt + Shift + H / J / K</strong></td>
+<td>Back / Bottom / Right orthographic view</td>
+</tr>
+<tr>
+<td><strong>Alt + 2</strong></td>
+<td>Wireframe</td>
+</tr>
+<tr>
+<td><strong>Alt + 3</strong></td>
+<td>Unlit</td>
+</tr>
+<tr>
+<td><strong>Alt + 4</strong></td>
+<td>Lit</td>
+</tr>
+<tr>
+<td><strong>Alt + 5</strong></td>
+<td>Detail Lighting</td>
+</tr>
+<tr>
+<td><strong>Alt + 6</strong></td>
+<td>Lighting Only</td>
+</tr>
+<tr>
+<td><strong>Alt + 7</strong></td>
+<td>Light Complexity</td>
+</tr>
+<tr>
+<td><strong>Alt + 8</strong></td>
+<td>Shader Complexity</td>
+</tr>
+<tr>
+<td><strong>Alt + 0</strong></td>
+<td>Lightmap Density</td>
+</tr>
+</tbody></table></div>
+<h2 id="transform-tools-and-actor-editing"><a class="heading-anchor" href="#transform-tools-and-actor-editing" aria-label="Link to Transform tools and actor editing">#</a>Transform tools and actor editing</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Q</strong></td>
+<td>Select tool (hide gizmo)</td>
+</tr>
+<tr>
+<td><strong>W</strong></td>
+<td>Translate / Move tool</td>
+</tr>
+<tr>
+<td><strong>E</strong></td>
+<td>Rotate tool</td>
+</tr>
+<tr>
+<td><strong>R</strong></td>
+<td>Scale tool</td>
+</tr>
+<tr>
+<td><strong>Spacebar</strong></td>
+<td>Cycle through Move, Rotate, and Scale tools</td>
+</tr>
+<tr>
+<td><strong>LMB drag a gizmo handle</strong></td>
+<td>Transform along the chosen axis or plane</td>
+</tr>
+<tr>
+<td><strong>Alt + LMB + drag a gizmo</strong></td>
+<td>Duplicate the selected actor while transforming</td>
+</tr>
+<tr>
+<td><strong>Ctrl + W</strong></td>
+<td>Duplicate the selected actor at the same coordinates</td>
+</tr>
+<tr>
+<td><strong>Alt + MMB + drag on a translation handle</strong></td>
+<td>Temporarily move the actor’s pivot</td>
+</tr>
+<tr>
+<td><strong>Z</strong> (tap or hold)</td>
+<td>Toggle / hold surface snapping while translating</td>
+</tr>
+<tr>
+<td><strong>X</strong> (tap or hold)</td>
+<td>Toggle / hold translation, rotation, or scale snapping</td>
+</tr>
+<tr>
+<td><strong>V</strong> (hold while translating)</td>
+<td>Vertex snapping to geometry under the cursor</td>
+</tr>
+<tr>
+<td><strong>End</strong></td>
+<td>Drop the actor to the floor below</td>
+</tr>
+<tr>
+<td><strong>Alt + End / Shift + End</strong></td>
+<td>Drop pivot to floor / drop bounds to floor</td>
+</tr>
+<tr>
+<td><strong>Ctrl + End</strong></td>
+<td>Snap the selection origin to the nearest grid point</td>
+</tr>
+<tr>
+<td><strong>H / Ctrl + H</strong></td>
+<td>Hide selected actors / show all hidden actors</td>
+</tr>
+<tr>
+<td><strong>Shift + E</strong></td>
+<td>Select all actors sharing the same Static Mesh</td>
+</tr>
+<tr>
+<td><strong>Ctrl + G / Shift + G</strong></td>
+<td>Group selected actors / ungroup</td>
+</tr>
+<tr>
+<td><strong>Ctrl + Shift + G</strong></td>
+<td>Toggle Allow Group Selection</td>
+</tr>
+<tr>
+<td><strong>Ctrl + C / Ctrl + X / Ctrl + V</strong></td>
+<td>Copy / cut / paste actors</td>
+</tr>
+<tr>
+<td><strong>Ctrl + D</strong></td>
+<td>Duplicate selected actors</td>
+</tr>
+<tr>
+<td><strong>Delete</strong></td>
+<td>Delete selected actors</td>
+</tr>
+<tr>
+<td><strong>F2</strong></td>
+<td>Rename selected Outliner item</td>
+</tr>
+<tr>
+<td><strong>Ctrl + A</strong></td>
+<td>Select all actors in the level (hidden actors excluded)</td>
+</tr>
+<tr>
+<td><strong>Esc</strong></td>
+<td>Deselect actors — or stop a PIE/Simulate session</td>
+</tr>
+</tbody></table></div>
+<h2 id="level-editor-panels-and-assets"><a class="heading-anchor" href="#level-editor-panels-and-assets" aria-label="Link to Level Editor, panels, and assets">#</a>Level Editor, panels, and assets</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Ctrl + N / Ctrl + O</strong></td>
+<td>New level / open level</td>
+</tr>
+<tr>
+<td><strong>Ctrl + S / Ctrl + Shift + S</strong></td>
+<td>Save current asset or level / Save All</td>
+</tr>
+<tr>
+<td><strong>Ctrl + Alt + S</strong></td>
+<td>Save current level as a new file</td>
+</tr>
+<tr>
+<td><strong>Ctrl + Z / Ctrl + Y</strong></td>
+<td>Undo / redo (<strong>Ctrl+Shift+Z</strong> also redoes since 5.8)</td>
+</tr>
+<tr>
+<td><strong>Ctrl + Space</strong></td>
+<td>Open the <strong>Content Drawer</strong></td>
+</tr>
+<tr>
+<td><strong>Ctrl + P</strong></td>
+<td>Open the <strong>Global Asset Picker</strong></td>
+</tr>
+<tr>
+<td><strong>Ctrl + B</strong></td>
+<td>Find the selected actor’s asset in the Content Browser</td>
+</tr>
+<tr>
+<td><strong>Alt + Shift + R</strong></td>
+<td>Open the <strong>Reference Viewer</strong> for the selected asset</td>
+</tr>
+<tr>
+<td><strong>Ctrl + Tab / Ctrl + Shift + Tab</strong></td>
+<td>Next / previous editor tab</td>
+</tr>
+<tr>
+<td><strong>Ctrl + Alt + K</strong></td>
+<td>Open the <strong>Keyboard Shortcuts</strong> window (5.8+)</td>
+</tr>
+<tr>
+<td><strong>F1</strong></td>
+<td>Open documentation for the current tab</td>
+</tr>
+</tbody></table></div>
+<h2 id="play-in-editor-pie-and-simulate"><a class="heading-anchor" href="#play-in-editor-pie-and-simulate" aria-label="Link to Play In Editor (PIE) and Simulate">#</a>Play In Editor (PIE) and Simulate</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Alt + P</strong></td>
+<td>Play In Editor</td>
+</tr>
+<tr>
+<td><strong>Alt + S</strong></td>
+<td>Simulate In Editor</td>
+</tr>
+<tr>
+<td><strong>Alt + Shift + P</strong></td>
+<td>Play from the current camera position</td>
+</tr>
+<tr>
+<td><strong>Shift + F1</strong></td>
+<td>Release the mouse cursor to the editor during PIE</td>
+</tr>
+<tr>
+<td><strong>F8</strong> (local 5.9 source; some 5.9 docs list <strong>F10</strong>)</td>
+<td>Eject from the Pawn; press again to re-possess. Verify in Editor Preferences → Keyboard Shortcuts if it differs</td>
+</tr>
+<tr>
+<td><strong>Pause</strong> (PIE toolbar)</td>
+<td>Pause the session; Frame Skip advances one frame</td>
+</tr>
+<tr>
+<td><strong>K</strong></td>
+<td><strong>Keep Simulation Changes</strong> on the selected actor</td>
+</tr>
+<tr>
+<td><strong>Esc</strong></td>
+<td>Stop the PIE or Simulate session</td>
+</tr>
+<tr>
+<td><strong>~</strong> (tilde)</td>
+<td>Open/expand/close the PIE console</td>
+</tr>
+</tbody></table></div>
+<h2 id="blueprint-editor-navigation-and-editing"><a class="heading-anchor" href="#blueprint-editor-navigation-and-editing" aria-label="Link to Blueprint Editor — navigation and editing">#</a>Blueprint Editor — navigation and editing</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Shortcut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Compile Blueprint</td>
+<td><strong>F7</strong></td>
+</tr>
+<tr>
+<td>Save Blueprint</td>
+<td><strong>Ctrl + S</strong></td>
+</tr>
+<tr>
+<td>Undo / Redo</td>
+<td><strong>Ctrl + Z / Ctrl + Y</strong></td>
+</tr>
+<tr>
+<td>Find in this Blueprint</td>
+<td><strong>Ctrl + F</strong></td>
+</tr>
+<tr>
+<td>Find in any Blueprint</td>
+<td><strong>Ctrl + Shift + F</strong></td>
+</tr>
+<tr>
+<td>Find in Content Browser</td>
+<td><strong>Ctrl + B</strong></td>
+</tr>
+<tr>
+<td>Zoom to fit selection</td>
+<td><strong>Home</strong></td>
+</tr>
+<tr>
+<td>Zoom in / out</td>
+<td><strong>Mouse wheel</strong></td>
+</tr>
+<tr>
+<td>Zoom in beyond 1:1</td>
+<td><strong>Ctrl + mouse wheel</strong></td>
+</tr>
+<tr>
+<td>Pan graph</td>
+<td><strong>RMB drag</strong></td>
+</tr>
+<tr>
+<td>Go to parent graph</td>
+<td><strong>Page Up</strong></td>
+</tr>
+<tr>
+<td>Enter child graph</td>
+<td><strong>Page Down</strong></td>
+</tr>
+<tr>
+<td>Cut / Copy / Paste nodes</td>
+<td><strong>Ctrl + X / Ctrl + C / Ctrl + V</strong></td>
+</tr>
+<tr>
+<td>Duplicate selection</td>
+<td><strong>Ctrl + D</strong></td>
+</tr>
+<tr>
+<td>Delete selected nodes</td>
+<td><strong>Delete</strong></td>
+</tr>
+<tr>
+<td>Rename node or edit comment</td>
+<td><strong>F2</strong> (or click the title)</td>
+</tr>
+<tr>
+<td>Toggle breakpoint on node</td>
+<td><strong>F9</strong></td>
+</tr>
+<tr>
+<td>Clear all breakpoints</td>
+<td><strong>Ctrl + Shift + F9</strong></td>
+</tr>
+<tr>
+<td>Add comment around selection</td>
+<td><strong>C</strong></td>
+</tr>
+<tr>
+<td>Nudge selected nodes</td>
+<td><strong>Arrow keys</strong></td>
+</tr>
+<tr>
+<td>Straighten selected node connections</td>
+<td><strong>Q</strong></td>
+</tr>
+<tr>
+<td>Align Top / Bottom / Left / Right</td>
+<td><strong>Shift + W / S / A / D</strong></td>
+</tr>
+<tr>
+<td>Align Middle / Center</td>
+<td><strong>Alt + Shift + W / S</strong></td>
+</tr>
+</tbody></table></div>
+<h2 id="blueprint-editor-selection-pins-and-variables"><a class="heading-anchor" href="#blueprint-editor-selection-pins-and-variables" aria-label="Link to Blueprint Editor — selection, pins, and variables">#</a>Blueprint Editor — selection, pins, and variables</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Shortcut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Add to selection</td>
+<td><strong>Shift + click</strong> node</td>
+</tr>
+<tr>
+<td>Toggle node in selection</td>
+<td><strong>Ctrl + click</strong> node</td>
+</tr>
+<tr>
+<td>Marquee select (replace)</td>
+<td><strong>LMB drag</strong></td>
+</tr>
+<tr>
+<td>Marquee select (add)</td>
+<td><strong>Shift + LMB drag</strong></td>
+</tr>
+<tr>
+<td>Marquee select (remove)</td>
+<td><strong>Ctrl + LMB drag</strong></td>
+</tr>
+<tr>
+<td>Node-specific context menu</td>
+<td><strong>Right-click</strong> node</td>
+</tr>
+<tr>
+<td>Open associated node/graph</td>
+<td><strong>Double-click</strong> node</td>
+</tr>
+<tr>
+<td>Break all connections on a pin</td>
+<td><strong>Alt + LMB click</strong> pin</td>
+</tr>
+<tr>
+<td>Move all connections from a pin</td>
+<td><strong>Ctrl + LMB drag</strong> pin</td>
+</tr>
+<tr>
+<td>Connect pins</td>
+<td><strong>LMB drag</strong> from one pin to another</td>
+</tr>
+<tr>
+<td>Create <strong>Get</strong> variable node</td>
+<td><strong>Ctrl + LMB drag</strong> variable into graph</td>
+</tr>
+<tr>
+<td>Create <strong>Set</strong> variable node</td>
+<td><strong>Alt + LMB drag</strong> variable into graph</td>
+</tr>
+</tbody></table></div>
+<h2 id="blueprint-creation-shortcuts-press-key-lmb"><a class="heading-anchor" href="#blueprint-creation-shortcuts-press-key-lmb" aria-label="Link to Blueprint creation shortcuts (press key + LMB)">#</a>Blueprint creation shortcuts (press key + LMB)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Shortcut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Branch</td>
+<td><strong>B + LMB</strong></td>
+</tr>
+<tr>
+<td>Comment box</td>
+<td><strong>C + LMB</strong></td>
+</tr>
+<tr>
+<td>Delay</td>
+<td><strong>D + LMB</strong></td>
+</tr>
+<tr>
+<td>Sequence</td>
+<td><strong>S + LMB</strong></td>
+</tr>
+<tr>
+<td>Gate</td>
+<td><strong>G + LMB</strong></td>
+</tr>
+<tr>
+<td>For-Each Loop</td>
+<td><strong>F + LMB</strong></td>
+</tr>
+<tr>
+<td>MultiGate</td>
+<td><strong>M + LMB</strong></td>
+</tr>
+<tr>
+<td>Do N Times</td>
+<td><strong>N + LMB</strong></td>
+</tr>
+<tr>
+<td>Do Once</td>
+<td><strong>O + LMB</strong></td>
+</tr>
+<tr>
+<td>Event BeginPlay</td>
+<td><strong>P + LMB</strong></td>
+</tr>
+</tbody></table></div>
+<h2 id="remapping-and-sharing-shortcuts"><a class="heading-anchor" href="#remapping-and-sharing-shortcuts" aria-label="Link to Remapping and sharing shortcuts">#</a>Remapping and sharing shortcuts</h2>
+<ol>
+<li>Open <strong>Edit → Editor Preferences → General → Keyboard Shortcuts</strong> (or <strong>Ctrl+Alt+K</strong>).</li>
+<li>Find a command by name or category. Each command accepts up to <strong>two</strong> bindings.</li>
+<li>Click its binding field and press the new key combination. The change saves when you click outside the field.</li>
+<li>If the combination is already bound, Unreal warns you. Click <strong>Override</strong> to steal the binding, or click elsewhere to cancel.</li>
+<li>Remove a binding with the <strong>Delete (X)</strong> button.</li>
+<li>Use <strong>Export</strong> / <strong>Import</strong> at the top of the Keyboard Shortcuts editor to move your keymap as an <code>.ini</code> file between machines.</li>
+</ol>
+<div class="callout note" role="note"><span class="callout-title">Editor Preferences vs Project Settings</span>
+<p>Keyboard shortcuts are stored in editor preferences and apply to your user profile, not the project. For shared project behavior, document your bindings and export the keymap for teammates.</p>
+
+</div>
+<h2 id="next-steps"><a class="heading-anchor" href="#next-steps" aria-label="Link to Next steps">#</a>Next steps</h2>
+<ul>
+<li><a href="../../../docs/reference/api-guide/index.html">How to read the C++ API</a> and the <a href="../../../docs/reference/api-guide/index.html">API Explorer</a> for class references.</li>
+<li><a href="../../../docs/reference/console-commands-cvars/index.html">Console Commands &amp; CVars</a> for runtime debugging.</li>
+<li><a href="../../../docs/editor/play-in-editor/index.html">Play In Editor, Simulation &amp; Debugging</a> for the workflows behind the PIE shortcuts.</li>
+<li><a href="../../../docs/blueprints/overview/index.html">Blueprint Editor overview</a> for graph concepts.</li>
+</ul>
+
+  </div>
+  <div class="doc-footer">
+    <div class="doc-tags"><span class="label">Tags</span><span class="tag-chip">shortcuts</span><span class="tag-chip">hotkeys</span><span class="tag-chip">viewport</span><span class="tag-chip">blueprints</span><span class="tag-chip">editor</span></div>
+    <div class="source-box"><h4><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg> Official sources for this guide</h4><ul><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/viewport-controls-in-unreal-engine?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Viewport Controls — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/blueprint-editor-cheat-sheet-in-unreal-engine?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Blueprint Editor Cheat Sheet — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/playing-and-simulating-in-unreal-engine?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Playing and Simulating in Unreal Engine — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/customizing-keyboard-shortcuts-in-unreal-engine?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Customizing Keyboard Shortcuts — Epic Developer Community</a></li></ul></div>
+    <nav class="prev-next" aria-label="Previous and next guide">
+    <a class="pn-card prev" href="../../../docs/reference/api-guide/index.html"><span class="pn-label"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" /></svg> Previous</span><strong>C++ API Guide &amp; API Explorer</strong></a>
+    <a class="pn-card next" href="../../../docs/reference/console-commands-cvars/index.html"><span class="pn-label">Next <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg></span><strong>Console Commands &amp; CVars for UE 5.9</strong></a>
+  </nav>
+  </div>
+</article>
+<aside class="toc" aria-label="On this page">
+  <div class="toc-title"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01" />
+  <path d="M3 12h.01" />
+  <path d="M3 19h.01" />
+  <path d="M8 5h13" />
+  <path d="M8 12h13" />
+  <path d="M8 19h13" /></svg> On this page</div>
+  <ul class="toc-list"><li class="toc-h2"><a href="#viewport-navigation-perspective" data-toc-link="viewport-navigation-perspective">Viewport navigation (perspective)</a></li><li class="toc-h2"><a href="#orbiting-selecting-and-display" data-toc-link="orbiting-selecting-and-display">Orbiting, selecting, and display</a></li><li class="toc-h2"><a href="#view-modes-and-orthographic-views" data-toc-link="view-modes-and-orthographic-views">View modes and orthographic views</a></li><li class="toc-h2"><a href="#transform-tools-and-actor-editing" data-toc-link="transform-tools-and-actor-editing">Transform tools and actor editing</a></li><li class="toc-h2"><a href="#level-editor-panels-and-assets" data-toc-link="level-editor-panels-and-assets">Level Editor, panels, and assets</a></li><li class="toc-h2"><a href="#play-in-editor-pie-and-simulate" data-toc-link="play-in-editor-pie-and-simulate">Play In Editor (PIE) and Simulate</a></li><li class="toc-h2"><a href="#blueprint-editor-navigation-and-editing" data-toc-link="blueprint-editor-navigation-and-editing">Blueprint Editor — navigation and editing</a></li><li class="toc-h2"><a href="#blueprint-editor-selection-pins-and-variables" data-toc-link="blueprint-editor-selection-pins-and-variables">Blueprint Editor — selection, pins, and variables</a></li><li class="toc-h2"><a href="#blueprint-creation-shortcuts-press-key-lmb" data-toc-link="blueprint-creation-shortcuts-press-key-lmb">Blueprint creation shortcuts (press key + LMB)</a></li><li class="toc-h2"><a href="#remapping-and-sharing-shortcuts" data-toc-link="remapping-and-sharing-shortcuts">Remapping and sharing shortcuts</a></li><li class="toc-h2"><a href="#next-steps" data-toc-link="next-steps">Next steps</a></li></ul>
+  <div class="toc-progress">
+    <strong>Reading progress</strong>
+    <span id="toc-progress-label">0%</span>
+    <div class="bar"><i id="toc-progress-bar"></i></div>
+  </div>
+</aside>
+</div>
+</div>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.5v8.2C5 16.6 7.9 20 12 20s7-3.4 7-7.3V4.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M9.2 8.2v4.4c0 1.6.9 2.7 2.3 3.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".72"/><circle cx="18.4" cy="5.1" r="1.7" fill="currentColor"/></svg></span><span class="brand-text">Unreal 5.9 <small>Docs</small></span></a>
+      <p>A clean, colorful, searchable field manual for Unreal Engine 5.9 — editor, Blueprints, C++, rendering, animation, audio, UI, world building, and shipping.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Learn</h4>
+      <ul>
+        <li><a href="../../../docs/start/overview/index.html">Start here</a></li>
+        <li><a href="../../../learn/index.html">Learning paths</a></li>
+        <li><a href="../../../docs/release/whats-new-5-9/index.html">What’s new in 5.9</a></li>
+        <li><a href="../../../docs/blueprints/overview/index.html">Blueprints</a></li>
+        <li><a href="../../../docs/cpp/getting-started/index.html">C++ programming</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="../../../api/index.html">API Explorer</a></li>
+        <li><a href="../../../docs/editor/unreal-assistant-mcp/index.html">Unreal Assistant &amp; MCP</a></li>
+        <li><a href="../../../docs/rendering/lumen/index.html">Lumen &amp; Nanite</a></li>
+        <li><a href="../../../docs/gameplay/enhanced-input/index.html">Enhanced Input</a></li>
+        <li><a href="../../../docs/build/packaging/index.html">Packaging &amp; shipping</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Reference</h4>
+      <ul>
+        <li><a href="../../../docs/reference/shortcuts/index.html">Shortcuts</a></li>
+        <li><a href="../../../docs/reference/console-commands-cvars/index.html">Console commands</a></li>
+        <li><a href="../../../docs/reference/glossary/index.html">Glossary</a></li>
+        <li><a href="../../../docs/reference/sources-and-gaps/index.html">Sources &amp; gaps</a></li>
+        <li><a href="../../../search/index.html">Search</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>Unofficial community documentation for Unreal Engine 5.9. Unreal Engine is a trademark of Epic Games, Inc. Not affiliated with or endorsed by Epic Games.</p>
+    <p>Version 5.9.0 · Built December 2026</p>
+  </div>
+</footer>
+</div>
+<div class="palette-overlay" id="palette-overlay" role="dialog" aria-modal="true" aria-label="Search documentation">
+  <div class="palette" role="combobox" aria-expanded="true" aria-haspopup="listbox">
+    <div class="palette-input-row">
+      <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg>
+      <input class="palette-input" id="palette-input" type="text" placeholder="Search guides, headings, C++ classes…" autocomplete="off" spellcheck="false" aria-controls="palette-results" aria-label="Search query">
+      <kbd class="palette-esc">Esc</kbd>
+    </div>
+    <div class="palette-filters" role="tablist" aria-label="Filter results">
+      <button class="pf-btn active" data-palette-filter="all" role="tab" aria-selected="true">All</button>
+      <button class="pf-btn" data-palette-filter="docs" role="tab" aria-selected="false">Guides</button>
+      <button class="pf-btn" data-palette-filter="api" role="tab" aria-selected="false">API <span class="pf-count">64k</span></button>
+      <span class="palette-hint">↑↓ navigate · ↵ open · Ctrl K</span>
+    </div>
+    <div class="palette-results" id="palette-results" role="listbox"></div>
+    <div class="palette-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> select</span><span><kbd>↵</kbd> open</span><span><kbd>Esc</kbd> close</span>
+      <span class="spacer"></span>
+      <a href="../../../search/index.html" style="color:inherit">Open full search page →</a>
+    </div>
+  </div>
+</div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+  <button class="lb-close" type="button" id="lightbox-close" aria-label="Close image preview"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></svg></button>
+  <img alt="">
+</div>
+<script defer src="../../../assets/js/site.js"></script>
+</body>
+</html>

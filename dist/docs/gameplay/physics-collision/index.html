@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics &amp; Collision — Unreal 5.9 Docs</title>
+<meta name="description" content="Unreal Engine 5.9 collision and physics: channels, profiles, responses, traces, sweeps, overlaps, hit events, rigid bodies, physics materials, constraints, and collision debugging.">
+<meta name="theme-color" content="#060916">
+<meta property="og:title" content="Physics &amp; Collision — Unreal 5.9 Docs">
+<meta property="og:description" content="Unreal Engine 5.9 collision and physics: channels, profiles, responses, traces, sweeps, overlaps, hit events, rigid bodies, physics materials, constraints, and collision debugging.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+<script>try{var t=localStorage.getItem('ue59-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="preload" href="../../../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/site.css">
+<script defer src="../../../assets/js/search-index.js"></script>
+</head>
+<body data-page="doc" data-root="../../../">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn nav-toggle" id="nav-toggle" aria-label="Open documentation navigation" aria-controls="sidebar" aria-expanded="false"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" /></svg></button>
+    <a class="brand" href="../../../index.html" aria-label="Unreal 5.9 Docs home">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.5v8.2C5 16.6 7.9 20 12 20s7-3.4 7-7.3V4.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M9.2 8.2v4.4c0 1.6.9 2.7 2.3 3.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".72"/><circle cx="18.4" cy="5.1" r="1.7" fill="currentColor"/></svg></span>
+      <span class="brand-text">Unreal 5.9 <small>Docs</small></span>
+    </a>
+    <span class="version-pill" title="Version 5.9.0, released December 10, 2026"><span class="dot"></span>v5.9.0 · Dec 10, 2026</span>
+    <nav class="top-links" aria-label="Primary">
+      <a class="top-link active" href="../../../index.html">Documentation</a>
+      <a class="top-link" href="../../../api/index.html">API Explorer</a>
+      <a class="top-link" href="../../../learn/index.html">Learning Paths</a>
+      <a class="top-link" href="../../../docs/release/whats-new-5-9/index.html">What's New</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-trigger" type="button" data-search-open aria-label="Search documentation and API">
+        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg><span>Search docs, API…</span><kbd>Ctrl K</kbd>
+      </button>
+      <button class="icon-btn theme-toggle" type="button" id="theme-toggle" aria-label="Toggle color theme" title="Toggle dark / light theme">
+        <svg class="icon icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" /></svg><svg class="icon icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page-shell" style="padding-top:0">
+<div class="app-layout">
+<aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+  <div class="sidebar-head">
+    <span class="sidebar-title">Documentation</span>
+    <button class="icon-btn sidebar-close" id="sidebar-close" aria-label="Close navigation"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></svg></button>
+  </div>
+  <div class="sidebar-search">
+    <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg>
+    <input class="sidebar-filter" id="sidebar-filter" type="search" placeholder="Filter 67 guides…" aria-label="Filter navigation" autocomplete="off">
+  </div>
+  <nav aria-label="Guides">
+    <details class="nav-section accent-cyan" data-nav-section="start" open>
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+  <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" />
+  <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" />
+  <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" /></svg></span>
+        <span class="nav-label">Getting Started</span>
+        <span class="nav-count">4</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/start/overview/index.html" data-slug="start/overview">Start Here: Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/start/install-setup/index.html" data-slug="start/install-setup">Install &amp; Set Up Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/start/editor-tour/index.html" data-slug="start/editor-tour">Unreal Editor Tour &amp; Viewport Controls<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/start/first-project/index.html" data-slug="start/first-project">Create Your First 5.9 Project<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-fuchsia" data-nav-section="release">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" /></svg></span>
+        <span class="nav-label">5.9 Release</span>
+        <span class="nav-count">3</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/release/whats-new-5-9/index.html" data-slug="release/whats-new-5-9">What's New in Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/release/release-notes/index.html" data-slug="release/release-notes">Unreal Engine 5.9 Release Notes Digest<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/release/migration-5-8-to-5-9/index.html" data-slug="release/migration-5-8-to-5-9">Migrating to 5.9: Upgrade Checklist &amp; Breaking Changes<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-violet" data-nav-section="editor">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1" />
+  <rect width="7" height="5" x="14" y="3" rx="1" />
+  <rect width="7" height="9" x="14" y="12" rx="1" />
+  <rect width="7" height="5" x="3" y="16" rx="1" /></svg></span>
+        <span class="nav-label">Unreal Editor</span>
+        <span class="nav-count">7</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/editor/content-browser-assets/index.html" data-slug="editor/content-browser-assets">Content Browser &amp; Asset Management<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/actors-levels-outliner/index.html" data-slug="editor/actors-levels-outliner">Actors, Levels &amp; the Outliner<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/play-in-editor/index.html" data-slug="editor/play-in-editor">Play In Editor, Simulation &amp; Debugging<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/python-scripting/index.html" data-slug="editor/python-scripting">Editor Automation with Python<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/unreal-assistant-mcp/index.html" data-slug="editor/unreal-assistant-mcp">Unreal Assistant &amp; Unreal MCP<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/unreal-canvas/index.html" data-slug="editor/unreal-canvas">Unreal Canvas<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/lore-version-control/index.html" data-slug="editor/lore-version-control">Lore Version Control &amp; Workflow<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-amber" data-nav-section="blueprints">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2" />
+  <path d="M7 11v4a2 2 0 0 0 2 2h4" />
+  <rect width="8" height="8" x="13" y="13" rx="2" /></svg></span>
+        <span class="nav-label">Blueprints</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/blueprints/overview/index.html" data-slug="blueprints/overview">Blueprints Overview &amp; Editor<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/language-fundamentals/index.html" data-slug="blueprints/language-fundamentals">Blueprint Language Fundamentals<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/advanced-patterns/index.html" data-slug="blueprints/advanced-patterns">Advanced Blueprint Patterns<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/hands-on-hud/index.html" data-slug="blueprints/hands-on-hud">Hands-On: Build a HUD with UMG &amp; Blueprints<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/hands-on-interaction/index.html" data-slug="blueprints/hands-on-interaction">Hands-On: A Reusable Interaction System<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-blue" data-nav-section="cpp">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1" />
+  <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1" /></svg></span>
+        <span class="nav-label">C++ Programming</span>
+        <span class="nav-count">8</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/cpp/getting-started/index.html" data-slug="cpp/getting-started">C++ Getting Started in UE 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/reflection-and-macros/index.html" data-slug="cpp/reflection-and-macros">Reflection: UCLASS, UPROPERTY, UFUNCTION &amp; UHT<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/architecture-and-lifecycle/index.html" data-slug="cpp/architecture-and-lifecycle">UObject, AActor, Components &amp; Lifecycle<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/strings-containers-memory/index.html" data-slug="cpp/strings-containers-memory">Strings, Containers &amp; Memory<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/delegates-interfaces/index.html" data-slug="cpp/delegates-interfaces">Delegates, Interfaces &amp; Subsystems<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/cookbook/index.html" data-slug="cpp/cookbook">C++ Cookbook: Recipes for Gameplay<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/build-debugging/index.html" data-slug="cpp/build-debugging">Build Rules, Modules &amp; Debugging<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/performance-style/index.html" data-slug="cpp/performance-style">C++ Style &amp; Performance<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-emerald" data-nav-section="gameplay" open>
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11" />
+  <line x1="8" x2="8" y1="9" y2="13" />
+  <line x1="15" x2="15.01" y1="12" y2="12" />
+  <line x1="18" x2="18.01" y1="10" y2="10" />
+  <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5" /></svg></span>
+        <span class="nav-label">Gameplay Systems</span>
+        <span class="nav-count">8</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/gameplay/framework/index.html" data-slug="gameplay/framework">Gameplay Framework<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/enhanced-input/index.html" data-slug="gameplay/enhanced-input">Enhanced Input in 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/ability-system/index.html" data-slug="gameplay/ability-system">Gameplay Ability System (GAS)<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/save-load/index.html" data-slug="gameplay/save-load">Saving &amp; Loading<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/networking/index.html" data-slug="gameplay/networking">Multiplayer &amp; Networking<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link active" href="../../../docs/gameplay/physics-collision/index.html" data-slug="gameplay/physics-collision">Physics &amp; Collision<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/ai-navigation/index.html" data-slug="gameplay/ai-navigation">AI, Behavior Trees &amp; Navigation<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/state-tree-mass/index.html" data-slug="gameplay/state-tree-mass">StateTree, Mass &amp; Mass Characters<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-pink" data-nav-section="rendering">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m14.31 8 5.74 9.94" />
+  <path d="M9.69 8h11.48" />
+  <path d="m7.38 12 5.74-9.94" />
+  <path d="M9.69 16 3.95 6.06" />
+  <path d="M14.31 16H2.83" />
+  <path d="m16.62 12-5.74 9.94" /></svg></span>
+        <span class="nav-label">Rendering &amp; VFX</span>
+        <span class="nav-count">8</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/rendering/overview/index.html" data-slug="rendering/overview">How Unreal Engine 5.9 Renders a Frame<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/lumen/index.html" data-slug="rendering/lumen">Lumen Global Illumination &amp; Reflections<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/nanite/index.html" data-slug="rendering/nanite">Nanite Virtualized Geometry<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/materials/index.html" data-slug="rendering/materials">Materials &amp; Substrate<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/lighting-postprocess/index.html" data-slug="rendering/lighting-postprocess">Lighting, Atmosphere &amp; Post Process<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/niagara/index.html" data-slug="rendering/niagara">Niagara Visual Effects<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/gaussian-splats/index.html" data-slug="rendering/gaussian-splats">Gaussian Splats in 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/web-rendering/index.html" data-slug="rendering/web-rendering">Web Export &amp; the WebGPU Renderer<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-orange" data-nav-section="animation">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.296 3.464 3.02 3.956" />
+  <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z" />
+  <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+  <path d="m6.18 5.276 3.1 3.899" /></svg></span>
+        <span class="nav-label">Animation &amp; Film</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/animation/overview/index.html" data-slug="animation/overview">Animation Pipeline Overview<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/animation-blueprints/index.html" data-slug="animation/animation-blueprints">Animation Blueprints &amp; State Machines<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/sequencer/index.html" data-slug="animation/sequencer">Sequencer &amp; Cinematics<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/control-rig-metahuman/index.html" data-slug="animation/control-rig-metahuman">Control Rig, MetaHuman &amp; GaiA<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/skeletal-mesh/index.html" data-slug="animation/skeletal-mesh">Skeletal Mesh Pipeline &amp; 5.9 Updates<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-teal" data-nav-section="audio-ui">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10v3" />
+  <path d="M6 6v11" />
+  <path d="M10 3v18" />
+  <path d="M14 8v7" />
+  <path d="M18 5v13" />
+  <path d="M22 10v3" /></svg></span>
+        <span class="nav-label">Audio &amp; UI</span>
+        <span class="nav-count">4</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/audio-ui/audio/index.html" data-slug="audio-ui/audio">Audio Mixer, Cues &amp; Modulation<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/audio-ui/metasounds/index.html" data-slug="audio-ui/metasounds">MetaSounds<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/audio-ui/umg-slate/index.html" data-slug="audio-ui/umg-slate">UMG, Slate &amp; Common UI<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/audio-ui/viewmodel-commonui/index.html" data-slug="audio-ui/viewmodel-commonui">UMG ViewModel &amp; In-World Widgets in 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-lime" data-nav-section="world">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.557 12.585 3.161 3.1a1 1 0 0 0 1.475-.082l1.835-2.248a1 1 0 0 1 1.49-.068l1.407 1.438a1 1 0 0 0 1.347.076l3.821-3.114" />
+  <path d="M9.895 2.553a1 1 0 0 0-1.777-.021l-.06.135-6 17A1 1 0 0 0 3.001 21h18a1 1 0 0 0 .941-1.336l-5-14a1 1 0 0 0-1.717-.296l-1.208 1.993a1 1 0 0 1-1.752-.067z" /></svg></span>
+        <span class="nav-label">World Building</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/world/world-partition/index.html" data-slug="world/world-partition">World Partition, Streaming &amp; Data Layers<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/landscape-foliage/index.html" data-slug="world/landscape-foliage">Landscape &amp; Foliage<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/pcg/index.html" data-slug="world/pcg">Procedural Content Generation (PCG)<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/instancing-large-worlds/index.html" data-slug="world/instancing-large-worlds">Instancing &amp; Large Worlds<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/virtual-production/index.html" data-slug="world/virtual-production">Virtual Production &amp; Movie Render Graph<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-red" data-nav-section="build">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V12" />
+  <path d="m16 17 2 2 4-4" />
+  <path d="M21 11.127V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.32-.753" />
+  <path d="M3.29 7 12 12l8.71-5" />
+  <path d="m7.5 4.27 8.997 5.148" /></svg></span>
+        <span class="nav-label">Build &amp; Ship</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/build/packaging/index.html" data-slug="build/packaging">Packaging, Cooking &amp; Shipping<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/web-export/index.html" data-slug="build/web-export">Packaging for WebAssembly<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/automation-testing/index.html" data-slug="build/automation-testing">Automation &amp; Testing<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/profiling-insights/index.html" data-slug="build/profiling-insights">Profiling with Unreal Insights<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/debugging-troubleshooting/index.html" data-slug="build/debugging-troubleshooting">Debugging &amp; Common Errors<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-indigo" data-nav-section="reference">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1" />
+  <path d="M7 3v18" />
+  <path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z" /></svg></span>
+        <span class="nav-label">Reference</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/reference/api-guide/index.html" data-slug="reference/api-guide">C++ API Guide &amp; API Explorer<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/shortcuts/index.html" data-slug="reference/shortcuts">Keyboard Shortcuts for Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/console-commands-cvars/index.html" data-slug="reference/console-commands-cvars">Console Commands &amp; CVars for UE 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/glossary/index.html" data-slug="reference/glossary">Unreal Engine 5.9 Glossary<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/sources-and-gaps/index.html" data-slug="reference/sources-and-gaps">Sources, Methodology &amp; Coverage Gaps<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+  </nav>
+  <div class="sidebar-foot">
+    <strong>Unreal Engine 5.9.0</strong>
+    <p>Released December 10, 2026. Built from Epic’s 5.9 docs, release notes, and the locally installed engine.</p>
+    <a href="../../../docs/reference/sources-and-gaps/index.html">Sources &amp; coverage gaps <svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a>
+  </div>
+</aside>
+<div class="sidebar-scrim" id="sidebar-scrim"></div>
+<div class="docs-main">
+<div class="reading-progress"><span id="reading-progress-bar"></span></div>
+<div class="doc-layout">
+<article class="doc accent-emerald" data-slug="gameplay/physics-collision">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../../index.html">Docs</a><svg class="icon sep" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+    <a href="../../../docs/gameplay/framework/index.html">Gameplay Systems</a><svg class="icon sep" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+    <span class="current">Physics &amp; Collision</span>
+  </nav>
+  <header class="doc-header">
+    <div class="doc-eyebrow"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11" />
+  <line x1="8" x2="8" y1="9" y2="13" />
+  <line x1="15" x2="15.01" y1="12" y2="12" />
+  <line x1="18" x2="18.01" y1="10" y2="10" />
+  <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5" /></svg> Gameplay Systems</div>
+    <h1>Physics &amp; Collision</h1>
+    <p class="lead">Unreal Engine 5.9 collision and physics: channels, profiles, responses, traces, sweeps, overlaps, hit events, rigid bodies, physics materials, constraints, and collision debugging.</p>
+    <div class="doc-meta">
+      <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" /></svg> 8 min read</span>
+      <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" /></svg> 1,760 words</span>
+      <span class="meta-pill">Intermediate</span>
+      <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
+  <path d="M16 2v3" />
+  <rect x="3" y="3" width="18" height="18" rx="2" />
+  <path d="M3 9h18" /></svg> Updated 2026-12-17</span>
+      <button class="read-state-btn" type="button" data-mark-read="gameplay/physics-collision"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" /></svg> <span>Mark as read</span></button>
+    </div>
+  </header>
+  <div class="prose" id="doc-content">
+<p>Collision in Unreal Engine is built on layers: every primitive component has an <strong>object type</strong>, a set of <strong>responses</strong> to every collision channel, a <strong>collision enabled</strong> mode, and a representation in the physics scene. Two things then become possible: <strong>queries</strong> (traces, sweeps, overlaps) asking the world what is at a point, and <strong>simulation</strong> (rigid bodies, constraints, forces) where Chaos moves objects and reports contacts.</p>
+<p>Most collision bugs come from one of two things: a trace using the wrong channel/object type, or an event not firing because the component is not set up to generate it. This page gives you the vocabulary, the settings, and working C++ and Blueprint recipes for both.</p>
+<h2 id="primitives-and-collision-representations"><a class="heading-anchor" href="#primitives-and-collision-representations" aria-label="Link to Primitives and collision representations">#</a>Primitives and collision representations</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Shape</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>UBoxComponent</code></td>
+<td>OBB</td>
+<td>Doors, platforms, trigger boxes</td>
+</tr>
+<tr>
+<td><code>USphereComponent</code></td>
+<td>Sphere</td>
+<td>Pickups, projectiles, spherical triggers</td>
+</tr>
+<tr>
+<td><code>UCapsuleComponent</code></td>
+<td>Capsule</td>
+<td>Character root collision</td>
+</tr>
+<tr>
+<td><code>UStaticMeshComponent</code> / <code>USkeletalMeshComponent</code></td>
+<td>Simple + complex</td>
+<td>World geometry, props, animated bodies</td>
+</tr>
+<tr>
+<td><code>UStaticMeshComponent</code> (simulating)</td>
+<td>Simple only</td>
+<td>Physics props — simulation uses simple shapes</td>
+</tr>
+</tbody></table></div>
+<p><strong>Simple collision</strong> is the low-poly shape authored on the mesh (boxes, spheres, capsules, convex hulls). <strong>Complex collision</strong> is the render triangle mesh itself. Queries use simple collision by default; setting <code>bTraceComplex = true</code> (or <code>bTraceComplex</code> on a Blueprint trace node) makes a trace hit per-triangle complex collision, which is more accurate and much more expensive. Physics simulation always uses simple collision. Per-poly collision is suitable for static world geometry, not for moving props; use <strong>Use Complex as Simple Collision</strong> only when you knowingly accept the cost.</p>
+<h2 id="channels-object-types-responses-profiles"><a class="heading-anchor" href="#channels-object-types-responses-profiles" aria-label="Link to Channels, object types, responses, profiles">#</a>Channels, object types, responses, profiles</h2>
+<ul>
+<li><strong>Object type</strong> answers "what is this?" — one of <code>ECC_WorldStatic</code>, <code>ECC_WorldDynamic</code>, <code>ECC_Pawn</code>, <code>ECC_PhysicsBody</code>, <code>ECC_Vehicle</code>, <code>ECC_Destructible</code>, <code>ECC_Visibility</code>, <code>ECC_Camera</code>, or a custom <strong>Object Channel</strong> defined in <strong>Project Settings &gt; Collision</strong>.</li>
+<li><strong>Collision responses</strong> answer "how do I react to channel X?" — <code>Block</code> (<code>ECR_Block</code>), <code>Overlap</code> (<code>ECR_Overlap</code>), or <code>Ignore</code> (<code>ECR_Ignore</code>). The matrix is symmetric in effect: the stricter of the two responses wins (<code>Block &gt; Overlap &gt; Ignore</code>). A blocking trace needs the other component to treat your channel as Block.</li>
+<li><strong>Trace channels</strong> are the channels a trace queries: <code>Visibility</code>, <code>Camera</code>, and custom <strong>Trace Channels</strong> (<code>ECC_GameTraceChannel1</code> through <code>ECC_GameTraceChannel18</code>). Object types and trace channels share the same enum space but are configured as different kinds in Project Settings.</li>
+<li><strong>Profiles</strong> are named presets bundling object type, enabled mode, and responses (e.g. <code>NoCollision</code>, <code>BlockAll</code>, <code>BlockAllDynamic</code>, <code>OverlapAll</code>, <code>OverlapAllDynamic</code>, <code>PhysicsActor</code>, <code>Pawn</code>, <code>Trigger</code>). Assign with <code>SetCollisionProfileName</code>.</li>
+</ul>
+<p><strong>Collision Enabled</strong> (<code>ECollisionEnabled::Type</code>) decides <em>which</em> systems see the component:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Queries (traces/overlaps)</th>
+<th>Physics simulation</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>NoCollision</code></td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>QueryOnly</code></td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>PhysicsOnly</code></td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>QueryAndPhysics</code></td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+</tbody></table></div>
+<p>Changing a profile can silently change the enabled mode. A trigger volume is <code>QueryOnly</code> with <code>Overlap</code> responses; a simulated prop is <code>QueryAndPhysics</code> (usually <code>PhysicsActor</code> or <code>BlockAllDynamic</code>).</p>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">C++</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-cpp"><span class="hljs-comment">// C++ setup in a constructor or BeginPlay</span>
+SphereComponent-&gt;<span class="hljs-built_in">SetCollisionProfileName</span>(<span class="hljs-built_in">TEXT</span>(<span class="hljs-string">"BlockAllDynamic"</span>));
+BoxComponent-&gt;<span class="hljs-built_in">SetCollisionEnabled</span>(ECollisionEnabled::QueryOnly);
+BoxComponent-&gt;<span class="hljs-built_in">SetCollisionObjectType</span>(ECC_WorldDynamic);
+BoxComponent-&gt;<span class="hljs-built_in">SetCollisionResponseToChannel</span>(ECC_Pawn, ECR_Overlap);
+BoxComponent-&gt;<span class="hljs-built_in">SetCollisionResponseToChannel</span>(ECC_Visibility, ECR_Ignore);
+BoxComponent-&gt;<span class="hljs-built_in">SetGenerateOverlapEvents</span>(<span class="hljs-literal">true</span>);</code></pre></div>
+<h2 id="traces-sweeps-and-overlaps"><a class="heading-anchor" href="#traces-sweeps-and-overlaps" aria-label="Link to Traces, sweeps, and overlaps">#</a>Traces, sweeps, and overlaps</h2>
+<p>Two query families exist:</p>
+<ul>
+<li><strong>By Channel</strong> (<code>ECC_Visibility</code>, <code>ECC_Camera</code>, <code>ECC_GameTraceChannel1...</code>) — asks "is there a blocker along this trace channel?" Use this for visibility, weapons, interaction rays.</li>
+<li><strong>By Object Type</strong> (<code>FCollisionObjectQueryParams</code> with <code>ECC_Pawn</code>, <code>ECC_WorldDynamic</code>, etc.) — asks "find things whose object type is in this list." Use this for gameplay queries such as "find nearby enemies" or "what interactables are in this cone?".</li>
+</ul>
+<p>The <code>UWorld</code> query functions (all verified in 5.9 <code>World.h</code>):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>LineTraceSingleByChannel(OutHit, Start, End, Channel, Params)</code></td>
+<td>One hit along a ray</td>
+</tr>
+<tr>
+<td><code>LineTraceMultiByChannel(OutHits, Start, End, Channel, Params)</code></td>
+<td>Every hit along a ray</td>
+</tr>
+<tr>
+<td><code>SweepSingleByChannel(OutHit, Start, End, Rot, Channel, Shape, Params)</code></td>
+<td>One hit while moving a shape (sphere/box/capsule)</td>
+</tr>
+<tr>
+<td><code>SweepMultiByChannel(OutHits, ...)</code></td>
+<td>Every hit along a shape sweep</td>
+</tr>
+<tr>
+<td><code>OverlapMultiByObjectType(OutOverlaps, Pos, Rot, ObjectQueryParams, Shape, Params)</code></td>
+<td>All overlapping components matching object types</td>
+</tr>
+<tr>
+<td><code>OverlapMultiByChannel(OutOverlaps, Pos, Rot, Channel, Shape, Params)</code></td>
+<td>All overlaps matching a channel's responses</td>
+</tr>
+<tr>
+<td><code>LineTraceSingleByProfile</code> / <code>SweepSingleByProfile</code></td>
+<td>Query using a named collision profile</td>
+</tr>
+</tbody></table></div>
+<p><code>FCollisionQueryParams</code> carries the query context: trace tag, <code>bTraceComplex</code>, <code>bReturnPhysicalMaterial</code>, and ignored actors (<code>AddIgnoredActor(this)</code>, <code>AddIgnoredActors(...)</code>). <code>FCollisionShape::MakeSphere(Radius)</code>, <code>MakeBox(HalfExtent)</code>, and <code>MakeCapsule(Radius, HalfHeight)</code> build shapes for sweeps/overlaps.</p>
+<div class="tabs" data-tabs="tabs-0"><div class="tab-list" role="tablist" aria-label="Choose a workflow"><button class="tab-btn" type="button" role="tab" id="tabs-0-tab-0" aria-controls="tabs-0-panel-0" aria-selected="true" data-tab-btn=""><svg class="icon tab-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"></path>
+  <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"></path></svg>C++</button><button class="tab-btn" type="button" role="tab" id="tabs-0-tab-1" aria-controls="tabs-0-panel-1" aria-selected="false" data-tab-btn=""><svg class="icon tab-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"></rect>
+  <path d="M7 11v4a2 2 0 0 0 2 2h4"></path>
+  <rect width="8" height="8" x="13" y="13" rx="2"></rect></svg>Blueprint</button></div><div class="tab-panel" role="tabpanel" id="tabs-0-panel-0" aria-labelledby="tabs-0-tab-0" data-tab-panel="">
+<div class="code-block"><div class="cb-head"><span class="cb-lang">C++</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"Engine/World.h"</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"CollisionQueryParams.h"</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"CollisionShape.h"</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"DrawDebugHelpers.h"</span></span>
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">AMyWeapon::TraceShot</span><span class="hljs-params">(<span class="hljs-type">const</span> FVector&amp; Start, <span class="hljs-type">const</span> FVector&amp; End, AActor* IgnoredActor)</span>
+</span>{
+    FHitResult Hit;
+    <span class="hljs-function">FCollisionQueryParams <span class="hljs-title">Params</span><span class="hljs-params">(FName(TEXT(<span class="hljs-string">"WeaponTrace"</span>)), <span class="hljs-comment">/*bTraceComplex*/</span> <span class="hljs-literal">false</span>, IgnoredActor)</span></span>;
+
+    <span class="hljs-type">const</span> <span class="hljs-type">bool</span> bHit = <span class="hljs-built_in">GetWorld</span>()-&gt;<span class="hljs-built_in">LineTraceSingleByChannel</span>(
+        Hit, Start, End, ECC_GameTraceChannel1 <span class="hljs-comment">/*Weapon*/</span>, Params);
+
+    <span class="hljs-built_in">DrawDebugLine</span>(<span class="hljs-built_in">GetWorld</span>(), Start, End, bHit ? FColor::Red : FColor::Green, <span class="hljs-literal">false</span>, <span class="hljs-number">1.f</span>, <span class="hljs-number">0</span>, <span class="hljs-number">1.f</span>);
+
+    <span class="hljs-keyword">if</span> (bHit)
+    {
+        <span class="hljs-built_in">UE_LOG</span>(LogTemp, Log, <span class="hljs-built_in">TEXT</span>(<span class="hljs-string">"Hit %s at %s"</span>), *<span class="hljs-built_in">GetNameSafe</span>(Hit.<span class="hljs-built_in">GetActor</span>()), *Hit.ImpactPoint.<span class="hljs-built_in">ToString</span>());
+    }
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">AMyActor::SweepForBlockers</span><span class="hljs-params">(<span class="hljs-type">const</span> FVector&amp; Start, <span class="hljs-type">const</span> FVector&amp; End)</span>
+</span>{
+    FHitResult Hit;
+    <span class="hljs-function">FCollisionQueryParams <span class="hljs-title">Params</span><span class="hljs-params">(FName(TEXT(<span class="hljs-string">"Sweep"</span>)), <span class="hljs-literal">false</span>, <span class="hljs-keyword">this</span>)</span></span>;
+    <span class="hljs-type">const</span> <span class="hljs-type">bool</span> bHit = <span class="hljs-built_in">GetWorld</span>()-&gt;<span class="hljs-built_in">SweepSingleByChannel</span>(
+        Hit, Start, End, FQuat::Identity, ECC_Pawn, FCollisionShape::<span class="hljs-built_in">MakeSphere</span>(<span class="hljs-number">24.f</span>), Params);
+    <span class="hljs-comment">// ...</span>
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">AMyActor::FindNearbyTargets</span><span class="hljs-params">(<span class="hljs-type">const</span> FVector&amp; Origin)</span>
+</span>{
+    TArray&lt;FOverlapResult&gt; Overlaps;
+    FCollisionObjectQueryParams ObjectParams;
+    ObjectParams.<span class="hljs-built_in">AddObjectTypesToQuery</span>(ECC_Pawn);
+    ObjectParams.<span class="hljs-built_in">AddObjectTypesToQuery</span>(ECC_WorldDynamic);
+
+    <span class="hljs-function">FCollisionQueryParams <span class="hljs-title">Params</span><span class="hljs-params">(FName(TEXT(<span class="hljs-string">"AoEOverlap"</span>)), <span class="hljs-literal">false</span>, <span class="hljs-keyword">this</span>)</span></span>;
+    <span class="hljs-built_in">GetWorld</span>()-&gt;<span class="hljs-built_in">OverlapMultiByObjectType</span>(
+        Overlaps, Origin, FQuat::Identity, ObjectParams, FCollisionShape::<span class="hljs-built_in">MakeSphere</span>(<span class="hljs-number">500.f</span>), Params);
+
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">const</span> FOverlapResult&amp; Overlap : Overlaps)
+    {
+        <span class="hljs-keyword">if</span> (AActor* Actor = Overlap.<span class="hljs-built_in">GetActor</span>())
+        {
+            <span class="hljs-built_in">UE_LOG</span>(LogTemp, Log, <span class="hljs-built_in">TEXT</span>(<span class="hljs-string">"In range: %s"</span>), *Actor-&gt;<span class="hljs-built_in">GetName</span>());
+        }
+    }
+}</code></pre></div>
+
+</div>
+<div class="tab-panel" role="tabpanel" id="tabs-0-panel-1" aria-labelledby="tabs-0-tab-1" data-tab-panel="" hidden="">
+<ol>
+<li>On the <strong>Event Graph</strong>, drag off a world context and search for the trace node you need: <strong>Line Trace By Channel</strong>, <strong>Line Trace Multi By Channel</strong>, <strong>Sphere Trace By Channel</strong>, <strong>Box Trace By Channel</strong>, <strong>Capsule Trace By Channel</strong>, or the <strong>... Trace For Objects</strong> variants.</li>
+<li>Set <strong>Start</strong> and <strong>End</strong> (or spawn location + direction multiplied by distance), choose the <strong>Trace Channel</strong> (or object types for the <em>For Objects</em> variants), and enable <strong>Trace Complex</strong> only if you need per-poly hits.</li>
+<li>Add <strong>self</strong> to <strong>Actors to Ignore</strong> for the common "ignore myself" case.</li>
+<li>Set <strong>Draw Debug Type</strong> to <code>For Duration</code> / <code>Persistent</code> while tuning, then set it back to <code>None</code> for shipping.</li>
+<li>For overlaps, use <strong>Sphere Overlap Actors</strong>, <strong>Box Overlap Actors</strong>, <strong>Capsule Overlap Components</strong>, or <strong>Component Overlap Actors/Components</strong>; these take filter classes and object-type arrays.</li>
+<li>Use the out <code>Out Hit</code> pins: <code>Hit Actor</code>, <code>Hit Component</code>, <code>Impact Point</code>, <code>Impact Normal</code>, <code>Bone Name</code>, <code>Phys Material</code>.</li>
+</ol>
+
+</div></div>
+<p>For quick visual debugging in C++, <code>DrawDebugLine</code>, <code>DrawDebugSphere</code>, <code>DrawDebugBox</code>, and <code>DrawDebugString</code> live in <code>DrawDebugHelpers.h</code>; the Blueprint-exposed equivalents are <code>UKismetSystemLibrary::DrawDebugLine/Sphere/Box/String</code>. Remember that <code>DrawDebug*</code> is development-only (compiled out or stripped in shipping) and can be costly per frame.</p>
+<h2 id="contact-events-hit-and-overlap"><a class="heading-anchor" href="#contact-events-hit-and-overlap" aria-label="Link to Contact events: hit and overlap">#</a>Contact events: hit and overlap</h2>
+<p>Two different event models exist and they are often confused:</p>
+<ul>
+<li><strong>Overlap events</strong> (<code>OnComponentBeginOverlap</code> / <code>OnComponentEndOverlap</code>) fire when two components' responses resolve to <strong>Overlap</strong> and both generate overlap events (<code>SetGenerateOverlapEvents(true)</code>, default on for most primitives). Overlap events require at least one of the two components to have a moving/updated transform or <code>UpdateOverlaps</code> called.</li>
+<li><strong>Hit events</strong> (<code>OnComponentHit</code>) fire on physical <strong>blocking</strong> contacts, and only when simulation generates hit events (<code>SetNotifyRigidBodyCollision(true)</code>, shown as <strong>Simulation Generates Hit Events</strong> on a simulating body).</li>
+</ul>
+<p>The delegate signatures are fixed; a handler with the wrong signature fails to bind with <code>AddDynamic</code>:</p>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">C++</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-cpp"><span class="hljs-comment">// Hit: five parameters</span>
+<span class="hljs-built_in">UFUNCTION</span>()
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">OnBodyHit</span><span class="hljs-params">(UPrimitiveComponent* HitComponent, AActor* OtherActor,
+               UPrimitiveComponent* OtherComp, FVector NormalImpulse, <span class="hljs-type">const</span> FHitResult&amp; Hit)</span></span>;
+
+<span class="hljs-comment">// Begin overlap: six parameters</span>
+<span class="hljs-built_in">UFUNCTION</span>()
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">OnBeginOverlap</span><span class="hljs-params">(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
+                    UPrimitiveComponent* OtherComp, int32 OtherBodyIndex,
+                    <span class="hljs-type">bool</span> bFromSweep, <span class="hljs-type">const</span> FHitResult&amp; SweepResult)</span></span>;
+
+<span class="hljs-comment">// End overlap: four parameters</span>
+<span class="hljs-built_in">UFUNCTION</span>()
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">OnEndOverlap</span><span class="hljs-params">(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
+                  UPrimitiveComponent* OtherComp, int32 OtherBodyIndex)</span></span>;</code></pre></div>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">C++</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-cpp"><span class="hljs-comment">// Bind in BeginPlay (or in the constructor for always-on, server-only logic)</span>
+MyMesh-&gt;<span class="hljs-built_in">SetNotifyRigidBodyCollision</span>(<span class="hljs-literal">true</span>);
+MyMesh-&gt;OnComponentHit.<span class="hljs-built_in">AddDynamic</span>(<span class="hljs-keyword">this</span>, &amp;AMyProjectile::OnBodyHit);
+TriggerBox-&gt;OnComponentBeginOverlap.<span class="hljs-built_in">AddDynamic</span>(<span class="hljs-keyword">this</span>, &amp;AMyTrigger::OnBeginOverlap);</code></pre></div>
+<p>In Blueprint, select the component, click <strong>+</strong> next to <strong>On Component Hit</strong> / <strong>On Component Begin Overlap</strong> / <strong>On Component End Overlap</strong> in the Details panel (or right-click the component in the Components panel &gt; Add Event). For "Simulation Generates Hit Events", enable <strong>Simulation Generates Hit Events</strong> on the component's Physics settings.</p>
+<p>In multiplayer, bind gameplay-relevant hit/overlap handlers on the server (<code>GetLocalRole() == ROLE_Authority</code> or <code>HasAuthority()</code>) and replicate the consequences, as the official multiplayer projectile example does. Cosmetic-only effects can run on clients.</p>
+<h2 id="rigid-bodies-and-physics"><a class="heading-anchor" href="#rigid-bodies-and-physics" aria-label="Link to Rigid bodies and physics">#</a>Rigid bodies and physics</h2>
+<p>To make a component simulate:</p>
+<ol>
+<li>Set <strong>Mobility</strong> to <code>Movable</code> (static components cannot simulate).</li>
+<li>Set collision so physics is enabled (<code>BlockAllDynamic</code>, <code>PhysicsActor</code>, or <code>QueryAndPhysics</code>) and the object type is appropriate (simulated bodies normally use <code>ECC_PhysicsBody</code> or <code>ECC_WorldDynamic</code>).</li>
+<li>Call <code>SetSimulatePhysics(true)</code> (or check <strong>Simulate Physics</strong> in the Details panel) — typically after <code>SetStaticMesh</code> / in <code>BeginPlay</code> / construction.</li>
+</ol>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">C++</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-cpp">PropMesh-&gt;<span class="hljs-built_in">SetMobility</span>(EComponentMobility::Movable);
+PropMesh-&gt;<span class="hljs-built_in">SetCollisionProfileName</span>(<span class="hljs-built_in">TEXT</span>(<span class="hljs-string">"PhysicsActor"</span>));
+PropMesh-&gt;<span class="hljs-built_in">SetSimulatePhysics</span>(<span class="hljs-literal">true</span>);
+
+<span class="hljs-comment">// Mass: derived from shape+density by default; override if needed.</span>
+PropMesh-&gt;<span class="hljs-built_in">SetMassOverrideInKg</span>(NAME_None, <span class="hljs-number">25.f</span>, <span class="hljs-literal">true</span>);
+<span class="hljs-built_in">UE_LOG</span>(LogTemp, Log, <span class="hljs-built_in">TEXT</span>(<span class="hljs-string">"Mass = %.2f kg"</span>), PropMesh-&gt;<span class="hljs-built_in">GetMass</span>());
+
+PropMesh-&gt;<span class="hljs-built_in">SetLinearDamping</span>(<span class="hljs-number">0.2f</span>);
+PropMesh-&gt;<span class="hljs-built_in">SetAngularDamping</span>(<span class="hljs-number">0.5f</span>);
+PropMesh-&gt;<span class="hljs-built_in">SetEnableGravity</span>(<span class="hljs-literal">true</span>);
+
+<span class="hljs-comment">// Impulses and forces (bVelChange = true makes the impulse a direct velocity delta)</span>
+PropMesh-&gt;<span class="hljs-built_in">AddImpulse</span>(<span class="hljs-built_in">FVector</span>(<span class="hljs-number">0.f</span>, <span class="hljs-number">0.f</span>, <span class="hljs-number">500.f</span>), NAME_None, <span class="hljs-literal">true</span>);
+PropMesh-&gt;<span class="hljs-built_in">AddForce</span>(<span class="hljs-built_in">FVector</span>(<span class="hljs-number">1000.f</span>, <span class="hljs-number">0.f</span>, <span class="hljs-number">0.f</span>));
+PropMesh-&gt;<span class="hljs-built_in">AddTorqueInRadians</span>(<span class="hljs-built_in">FVector</span>(<span class="hljs-number">0.f</span>, <span class="hljs-number">0.f</span>, <span class="hljs-number">50.f</span>));
+PropMesh-&gt;<span class="hljs-built_in">SetPhysicsLinearVelocity</span>(<span class="hljs-built_in">FVector</span>(<span class="hljs-number">300.f</span>, <span class="hljs-number">0.f</span>, <span class="hljs-number">0.f</span>));</code></pre></div>
+<ul>
+<li><strong>Mass</strong> comes from the shape volume multiplied by density; <code>SetMassOverrideInKg</code> overrides it. <code>UPhysicalMaterial</code> drives <code>Friction</code>, <code>StaticFriction</code>, <code>Restitution</code>, <code>Density</code>, and <code>RaiseMassToPower</code>, with friction/restitution combine modes. Assign one per component with <code>SetPhysMaterialOverride</code>, or per material slot.</li>
+<li><strong>Constraints</strong> use <code>UPhysicsConstraintComponent</code> (hinges, ball-and-socket, linear limits, angular limits, drives, break force). Place it on an actor and set its Constrained Components or actor references; it is the standard way to build doors, ragdoll-like joints, and ragdoll chains.</li>
+<li><strong>Continuous Collision Detection (CCD):</strong> <code>SetUseCCD(true)</code> prevents fast, small objects (bullets, thrown items) from tunneling through thin walls at the cost of extra simulation work. Use it selectively on fast movers.</li>
+<li><strong>Simulation quality knobs</strong> live in <strong>Project Settings &gt; Physics</strong> (substepping, solver iterations); enable substepping if fast objects still behave inconsistently. UE 5.9 uses Chaos as its physics engine; release notes specifically mention a 5.9 fix removing ghost collisions on internal triangle-mesh edges (<code>p.Chaos.MeshContactGenerator.GuaranteeEdgeContactClassification</code>).</li>
+</ul>
+<h2 id="common-collision-bugs"><a class="heading-anchor" href="#common-collision-bugs" aria-label="Link to Common collision bugs">#</a>Common collision bugs</h2>
+<ul>
+<li><strong>Trace hits nothing:</strong> the target's object type or collision enabled mode excludes queries (<code>NoCollision</code>, <code>PhysicsOnly</code>), the trace channel is ignored by the target's response matrix, the target is not Blocking that channel, or the trace starts inside/ends short of the target. Check with <code>DrawDebugLine</code> and the target's Collision settings.</li>
+<li><strong>Trace hits your own actor:</strong> pass <code>AddIgnoredActor(this)</code> (or the trace tag constructor argument) and ignore the weapon/pawn components.</li>
+<li><strong>Overlap events never fire:</strong> collision response is <code>Block</code> instead of <code>Overlap</code>, either component has <strong>Generate Overlap Events</strong> off, or neither component is moving/updating overlaps. Also confirm the profile is not <code>NoCollision</code>/<code>PhysicsOnly</code>.</li>
+<li><strong>Hit events never fire:</strong> the component is not simulating, <strong>Simulation Generates Hit Events</strong> (<code>SetNotifyRigidBodyCollision</code>) is off, or the other body only overlaps.</li>
+<li><strong>Physics object falls through the floor:</strong> floor is QueryOnly or ignores <code>ECC_PhysicsBody</code>, prop is spawned inside geometry, or it moves too fast for the simulation step (enable CCD/substepping).</li>
+<li><strong><code>SetSimulatePhysics(true)</code> does nothing:</strong> component mobility is Static, or collision is <code>NoCollision</code>/<code>QueryOnly</code>.</li>
+<li><strong>Collision changes at runtime don't take effect:</strong> after changing collision responses call <code>UpdateOverlaps()</code> (or use the <code>bUpdateOverlaps</code> parameter of <code>SetCollisionProfileName</code>), and ensure the transform changed so contacts refresh.</li>
+<li><strong>Scaled collision:</strong> non-uniform scale on collision meshes can produce warnings or unexpected shapes; prefer authoring collision at the intended size.</li>
+<li><strong>Overlap handlers firing multiple times per frame:</strong> begin overlap fires once per component pair, but a character capsule touching several bones/components can trigger several events; filter by <code>OtherActor</code> or a cooldown.</li>
+</ul>
+<h2 id="where-to-go-next"><a class="heading-anchor" href="#where-to-go-next" aria-label="Link to Where to go next">#</a>Where to go next</h2>
+<ul>
+<li><a href="../../../docs/gameplay/framework/index.html">Gameplay Framework</a> for how Pawn/Character root components and movement interact with collision.</li>
+<li><a href="../../../docs/gameplay/networking/index.html">Multiplayer &amp; Networking</a> for running hit/overlap gameplay only on the server.</li>
+<li><a href="../../../docs/gameplay/ai-navigation/index.html">AI, Behavior Trees &amp; Navigation</a> for navigation queries and navigation collision (NavMesh) built from the same world geometry.</li>
+<li><a href="../../../docs/rendering/overview/index.html">Rendering &amp; VFX</a> for how collision and visibility channels affect camera traces and rendering.</li>
+</ul>
+
+  </div>
+  <div class="doc-footer">
+    <div class="doc-tags"><span class="label">Tags</span><span class="tag-chip">collision</span><span class="tag-chip">physics</span><span class="tag-chip">traces</span><span class="tag-chip">overlaps</span><span class="tag-chip">chaos</span><span class="tag-chip">cpp</span><span class="tag-chip">blueprint</span></div>
+    <div class="source-box"><h4><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg> Official sources for this guide</h4><ul><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-9-release-notes?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Unreal Engine 5.9 Release Notes — Epic Developer Community</a></li></ul></div>
+    <nav class="prev-next" aria-label="Previous and next guide">
+    <a class="pn-card prev" href="../../../docs/gameplay/networking/index.html"><span class="pn-label"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" /></svg> Previous</span><strong>Multiplayer &amp; Networking</strong></a>
+    <a class="pn-card next" href="../../../docs/gameplay/ai-navigation/index.html"><span class="pn-label">Next <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg></span><strong>AI, Behavior Trees &amp; Navigation</strong></a>
+  </nav>
+  </div>
+</article>
+<aside class="toc" aria-label="On this page">
+  <div class="toc-title"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01" />
+  <path d="M3 12h.01" />
+  <path d="M3 19h.01" />
+  <path d="M8 5h13" />
+  <path d="M8 12h13" />
+  <path d="M8 19h13" /></svg> On this page</div>
+  <ul class="toc-list"><li class="toc-h2"><a href="#primitives-and-collision-representations" data-toc-link="primitives-and-collision-representations">Primitives and collision representations</a></li><li class="toc-h2"><a href="#channels-object-types-responses-profiles" data-toc-link="channels-object-types-responses-profiles">Channels, object types, responses, profiles</a></li><li class="toc-h2"><a href="#traces-sweeps-and-overlaps" data-toc-link="traces-sweeps-and-overlaps">Traces, sweeps, and overlaps</a></li><li class="toc-h2"><a href="#contact-events-hit-and-overlap" data-toc-link="contact-events-hit-and-overlap">Contact events: hit and overlap</a></li><li class="toc-h2"><a href="#rigid-bodies-and-physics" data-toc-link="rigid-bodies-and-physics">Rigid bodies and physics</a></li><li class="toc-h2"><a href="#common-collision-bugs" data-toc-link="common-collision-bugs">Common collision bugs</a></li><li class="toc-h2"><a href="#where-to-go-next" data-toc-link="where-to-go-next">Where to go next</a></li></ul>
+  <div class="toc-progress">
+    <strong>Reading progress</strong>
+    <span id="toc-progress-label">0%</span>
+    <div class="bar"><i id="toc-progress-bar"></i></div>
+  </div>
+</aside>
+</div>
+</div>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.5v8.2C5 16.6 7.9 20 12 20s7-3.4 7-7.3V4.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M9.2 8.2v4.4c0 1.6.9 2.7 2.3 3.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".72"/><circle cx="18.4" cy="5.1" r="1.7" fill="currentColor"/></svg></span><span class="brand-text">Unreal 5.9 <small>Docs</small></span></a>
+      <p>A clean, colorful, searchable field manual for Unreal Engine 5.9 — editor, Blueprints, C++, rendering, animation, audio, UI, world building, and shipping.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Learn</h4>
+      <ul>
+        <li><a href="../../../docs/start/overview/index.html">Start here</a></li>
+        <li><a href="../../../learn/index.html">Learning paths</a></li>
+        <li><a href="../../../docs/release/whats-new-5-9/index.html">What’s new in 5.9</a></li>
+        <li><a href="../../../docs/blueprints/overview/index.html">Blueprints</a></li>
+        <li><a href="../../../docs/cpp/getting-started/index.html">C++ programming</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="../../../api/index.html">API Explorer</a></li>
+        <li><a href="../../../docs/editor/unreal-assistant-mcp/index.html">Unreal Assistant &amp; MCP</a></li>
+        <li><a href="../../../docs/rendering/lumen/index.html">Lumen &amp; Nanite</a></li>
+        <li><a href="../../../docs/gameplay/enhanced-input/index.html">Enhanced Input</a></li>
+        <li><a href="../../../docs/build/packaging/index.html">Packaging &amp; shipping</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Reference</h4>
+      <ul>
+        <li><a href="../../../docs/reference/shortcuts/index.html">Shortcuts</a></li>
+        <li><a href="../../../docs/reference/console-commands-cvars/index.html">Console commands</a></li>
+        <li><a href="../../../docs/reference/glossary/index.html">Glossary</a></li>
+        <li><a href="../../../docs/reference/sources-and-gaps/index.html">Sources &amp; gaps</a></li>
+        <li><a href="../../../search/index.html">Search</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>Unofficial community documentation for Unreal Engine 5.9. Unreal Engine is a trademark of Epic Games, Inc. Not affiliated with or endorsed by Epic Games.</p>
+    <p>Version 5.9.0 · Built December 2026</p>
+  </div>
+</footer>
+</div>
+<div class="palette-overlay" id="palette-overlay" role="dialog" aria-modal="true" aria-label="Search documentation">
+  <div class="palette" role="combobox" aria-expanded="true" aria-haspopup="listbox">
+    <div class="palette-input-row">
+      <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg>
+      <input class="palette-input" id="palette-input" type="text" placeholder="Search guides, headings, C++ classes…" autocomplete="off" spellcheck="false" aria-controls="palette-results" aria-label="Search query">
+      <kbd class="palette-esc">Esc</kbd>
+    </div>
+    <div class="palette-filters" role="tablist" aria-label="Filter results">
+      <button class="pf-btn active" data-palette-filter="all" role="tab" aria-selected="true">All</button>
+      <button class="pf-btn" data-palette-filter="docs" role="tab" aria-selected="false">Guides</button>
+      <button class="pf-btn" data-palette-filter="api" role="tab" aria-selected="false">API <span class="pf-count">64k</span></button>
+      <span class="palette-hint">↑↓ navigate · ↵ open · Ctrl K</span>
+    </div>
+    <div class="palette-results" id="palette-results" role="listbox"></div>
+    <div class="palette-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> select</span><span><kbd>↵</kbd> open</span><span><kbd>Esc</kbd> close</span>
+      <span class="spacer"></span>
+      <a href="../../../search/index.html" style="color:inherit">Open full search page →</a>
+    </div>
+  </div>
+</div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+  <button class="lb-close" type="button" id="lightbox-close" aria-label="Close image preview"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></svg></button>
+  <img alt="">
+</div>
+<script defer src="../../../assets/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+# Interfaces in Unreal Engine
+Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/interfaces-in-unreal-engine?application_version=5.9
+
+
+## Declare an Interface in C++
+
+### C++ Class Wizard
+
+### C++ Interface Declaration Example
+
+## Interface Specifiers
+
+## Implement an Interface in C++
+
+## Declare Interface Functions
+
+### C++ Only Interface Functions
+
+### Blueprint Callable Interface Functions
+
+## Interface Function Types
+
+## Determine Whether a Class Implements an Interface
+
+## Cast to Other Unreal Types
+
+## Safely Store Object and Interface Pointers
+
+## Blueprint Implementable Interfaces
+
+---
+
+When a class inherits from an Unreal Interface class, the interface ensures that the new class implements a common set of functions. This is useful when certain functionality might be shared by large, complex classes that are otherwise dissimilar.For example, suppose your game has a system where a player character entering a trigger volume can activate traps, alert enemies, or award points to the player depending on the circumstances. You might implement this with a ReactToTrigger function on traps, enemies, or point awards. Even though all of these activating objects implement the ReactToTrigger function, they might otherwise be quite dissimilar. For example:Traps derive from AActor.Enemies derive from APawn or ACharacter.Point-awards derive from UDataAsset.These classes need shared functionality, but have no common parent other than the base UObject. In this case, an Unreal Interface can enforce all of these objects to implement the necessary functions. Declare an Interface in C++ Declaring an interface in C++ is similar to declaring an ordinary Unreal Engine class. However, there are some primary differences:Interface classes use the UINTERFACE macro instead of the UCLASS macro.Interface classes inherit from UInterface instead of UObject.The UINTERFACE class is not the actual interface, but rather an empty class that provides visibility to the reflection system. C++ Class Wizard To create a new Unreal Interface class from the Unreal Editor, follow the steps in the C++ Class Wizard documentation with the following information:Class: Unreal Interface C++ Interface Declaration Example The following is an example of a C++ interface declaration named ReactToTriggerInterface: C++ ReactToTriggerInterface.h #pragma once
+
+#include "CoreMinimal.h"
+#include "UObject/Interface.h"
+#include "ReactToTriggerInterface.generated.h"
+
+/*
+This class does not need to be modified.
+Empty class for reflection system visibility.
+Uses the UINTERFACE macro.
+As you can see in this example, the actual interface has the same name as the empty class, but the U-prefix is replaced by I. The U-prefixed class needs no constructor or any other functions. The I-prefixed class contains all interface functions and is the class that is inherited from by classes intended to implement the interface.The Blueprintable specifier is required if you want a Blueprint to implement this interface. Interface Specifiers Use interface specifiers to expose your class to the Unreal Reflection System. The following table contains relevant interface specifiers: Interface Specifier Description BlueprintableExposes this interface so it can be implemented by a Blueprint. Interfaces can’t be exposed to Blueprint if they contain anything other than BlueprintImplementableEvent and BlueprintNativeEvent functions. Use NotBlueprintable or meta=(CannotImplementInterfaceInBlueprint) to specify that an interface is not safe to implement in a Blueprint.BlueprintTypeExposes this class as a type that can be used for variables in Blueprints.DependsOn=(ClassName1, ClassName2, ...)The build system compiles all classes listed with this specifier before it compiles this class. ClassName must specify a class in the same (or a previous) package. You can specify multiple dependency classes using a single DependsOn line delimited by commas, or can be specified using a separate DependsOn line for each class.MinimalAPICauses only the class’s type information to be exported for use by other modules. The class can be cast to, but the functions of the class cannot be called, with the exception of inline methods. This improves compile times by avoiding exporting everything for classes that do not need all of their functions accessible in other modules. Implement an Interface in C++ To use your interface in a new class:Include your interface header file.Inherit from your I-prefixed interface class.The following is an example of the trap mentioned in the introduction to this page: C++ Trap.h #include "CoreMinimal.h"
+#include "GameFramework/Actor.h"
+#include "ReactToTriggerInterface.h"
+#include "Trap.generated.h"
+
+UCLASS(Blueprintable, Category="MyGame")
+class ATrap : public AActor, public IReactToTriggerInterface
+{
+ GENERATED_BODY()
+
+ Declare Interface Functions There are several methods you can use to declare functions in your interfaces, each of which is implementable or callable in different contexts. All of them must be declared in the I-prefixed class for your interface, and they must be public in order to be visible to external classes. C++ Only Interface Functions You can declare a virtual C++ function in your interface’s header file, with no UFUNCTION specifiers. These functions must be virtual so you can override them in classes that implement your interface. Interface Class The following is an example of what this would look like in the ReactToTriggerInterface class: C++ ReactToTriggerInterface.h #pragma once
+
+#include "ReactToTriggerInterface.generated.h"
+
+/*
+Empty class for reflection system visibility.
+Uses the UINTERFACE macro.
+Inherits from UInterface.
+*/
+UINTERFACE(MinimalAPI, Blueprintable)
+You can provide a default implementation either within the header itself or within the interface’s .cpp file. C++ ReactToTriggerInterface.cpp #include "ReactToTriggerInterface.h"
+
+bool IReactToTriggerInterface::ReactToTrigger()
+{
+ return false;
+}#include "ReactToTriggerInterface.h"
+
+bool IReactToTriggerInterface::ReactToTrigger()
+{
+ return false;
+} Derived Class When you implement your interface in a derived class, you can create and implement an override specific to that class. The following is an example of what this would look like if the ATrap actor implemented the IReactToTriggerInterface: C++ Trap.h #include "CoreMinimal.h"
+#include "GameFramework/Actor.h"
+#include "ReactToTriggerInterface.h"
+#include "Trap.generated.h"
+
+UCLASS(Blueprintable, Category="MyGame")
+class ATrap : public AActor, public IReactToTriggerInterface
+{
+ GENERATED_BODY()
+
+ C++ Trap.cpp #include "Trap.h"
+
+bool ATrap::ReactToTrigger()
+{
+ return false;
+}#include "Trap.h"
+
+bool ATrap::ReactToTrigger()
+{
+ return false;
+}C++ interface functions declared in this way are not visible to Blueprint and cannot be used in Blueprintable interfaces. Blueprint Callable Interface Functions To make a Blueprint callable interface function, you must do the following:Specify a UFUNCTION macro in the function’s declaration with the BlueprintCallable specifier.Use either the BlueprintImplementableEvent or BlueprintNativeEvent specifiers.Blueprint callable interface functions cannot be virtual.Functions with the BlueprintCallable specifier can be called in C++ or Blueprint using a reference to an object that implements your interface.If your Blueprint callable function does not return a value, Unreal Engine treats your function as an event in Blueprint. Blueprint Implementable Event Functions with the BlueprintImplementableEvent specifier can not be overridden in C++, but can be overridden in any Blueprint class that implements or inherits your interface. The following is an example of a C++ interface declaration for a BlueprintImplementableEvent: C++ ReactToTriggerInterface.h #pragma once
+
+#include "ReactToTriggerInterface.generated.h"
+
+/*
+Empty class for reflection system visibility.
+Uses the UINTERFACE macro.
+Inherits from UInterface.
+*/
+UINTERFACE(MinimalAPI, Blueprintable)
+ Blueprint Native Event Functions with the BlueprintNativeEvent specifier can be implemented in C++ or Blueprint. The following is an example of a C++ interface declaration for a BlueprintNativeEvent: C++ ReactToTriggerInterface.h #pragma once
+
+#include "ReactToTriggerInterface.generated.h"
+
+/*
+Empty class for reflection system visibility.
+Uses the UINTERFACE macro.
+Inherits from UInterface.
+*/
+UINTERFACE(MinimalAPI, Blueprintable)
+ Override a Blueprint Native Event in C++ To implement a BlueprintNativeEvent in C++, create an additional function with the same name as the BlueprintNativeEvent with an additional _Implementation suffix appended to the name. The following is an example of what this looks like from the ATrap example: C++ Trap.h #include "CoreMinimal.h"
+#include "GameFramework/Actor.h"
+#include "ReactToTriggerInterface.h"
+#include "Trap.generated.h"
+
+UCLASS(Blueprintable, Category="MyGame")
+class ATrap : public AActor, public IReactToTriggerInterface
+{
+ GENERATED_BODY()
+
+ C++ Trap.cpp #include "Trap.h"
+
+bool ATrap::ReactToTrigger()
+{
+ return false;
+}
+
+// Blueprint Native Event override implementation
+bool ATrap::ReactToTrigger_Implementation() 
+{
+ Override a Blueprint Native Event in Blueprint The BlueprintNativeEvent specifier also allows implementations to be overridden in Blueprint. To implement a BlueprintNativeEvent in Blueprint, see the Implement Blueprint Interfaces documentation for more information. Call a Blueprint Event from C++ To safely call a BlueprintImplementableEvent or BlueprintNativeEvent on a Blueprintable interface from C++, you must use the special static Execute_ function wrapper. The following example call works for interfaces whether they are implemented in C++ or Blueprint: C++ // OriginalObject is an object that implements the IReactToTriggerInterface
+bool bReacted = IReactToTriggerInterface::Execute_ReactToTrigger(OriginalObject);// OriginalObject is an object that implements the IReactToTriggerInterface
+bool bReacted = IReactToTriggerInterface::Execute_ReactToTrigger(OriginalObject); Interface Function Types There are three different types of interface functions:BaseImplementationExecuteThe following table explains what each type is used for: Type Definition Location Purpose Use this to… Base functionBase interface class. (MyInterface.h)Function definition you can implement in child classes.Only use if interface and implementations are only defined in C++.Implementation wrapperC++ Class that implements interface. (MyInterfaceActor.h, MyInterfaceActor.cpp)Implement interface functionality in C++.Call only C++ implementation, but not any Blueprint overrides.Execute wrapperCreated automatically by Unreal Engine’s reflection system. (MyInterface.generated.h, MyInterface.gen.cpp)Facilitates communication between implementations defined in C++ and Blueprint.Call function implementations including C++ and Blueprint overrides.Consider the following example:MyFunction is a BlueprintNativeEvent interface function defined in MyInterface.h.MyInterfaceActor implements MyInterface.MyFunction_Implementation is defined in MyInterfaceActor.cpp.A variety of C++ and Blueprint spawned actors that inherit from MyInterfaceActor.To safely call MyFunction for all Blueprint and C++ objects that inherit from MyInterfaceActor, you can do the following: C++ TArray<AActor*> OutActors;
+UGameplayStatics::GetAllActorsOfClass(GetWorld(), AMyInterfaceActor::StaticClass(), OutActors);
+
+// OutActors contains all BP and C++ actors that are or inherit from AMyInterfaceActor
+for (AActor* CurrentActor : OutActors)
+{
+ // Each CurrentActor calls its own MyFunction implementation
+ UE_LOG(LogTemp, Log, TEXT("%s : %s"), *CurrentActor->GetName(), *IMyInterface::Execute_MyFunction(Cast<AMyInterfaceActor>(CurrentActor)));
+}TArray<AActor*> OutActors;
+UGameplayStatics::GetAllActorsOfClass(GetWorld(), AMyInterfaceActor::StaticClass(), OutActors);
+
+// OutActors contains all BP and C++ actors that are or inherit from AMyInterfaceActor
+for (AActor* CurrentActor : OutActors)
+{
+ // Each CurrentActor calls its own MyFunction implementation
+ UE_LOG(LogTemp, Log, TEXT("%s : %s"), *CurrentActor->GetName(), *IMyInterface::Execute_MyFunction(Cast<AMyInterfaceActor>(CurrentActor)));
+} Determine Whether a Class Implements an Interface For compatibility with both C++ and Blueprint classes that implement your interface, use any of the following functions to determine whether a class implements an interface: C++ bool bIsImplemented;
+
+/* bIsImplemented is true if OriginalObject implements UReactToTriggerInterface */
+bIsImplemented = OriginalObject->GetClass()->ImplementsInterface(UReactToTriggerInterface::StaticClass());
+
+/* bIsImplemented is true if OriginalObject implements UReactToTriggerInterface */
+bIsImplemented = OriginalObject->Implements<UReactToTriggerInterface>();
+
+/* ReactingObject is non-null if OriginalObject implements UReactToTriggerInterface in C++ */
+IReactToTriggerInterface* ReactingObject = Cast<IReactToTriggerInterface>(OriginalObject);bool bIsImplemented;
+
+/* bIsImplemented is true if OriginalObject implements UReactToTriggerInterface */
+bIsImplemented = OriginalObject->GetClass()->ImplementsInterface(UReactToTriggerInterface::StaticClass());
+
+/* bIsImplemented is true if OriginalObject implements UReactToTriggerInterface */
+bIsImplemented = OriginalObject->Implements<UReactToTriggerInterface>();
+
+/* ReactingObject is non-null if OriginalObject implements UReactToTriggerInterface in C++ */
+IReactToTriggerInterface* ReactingObject = Cast<IReactToTriggerInterface>(OriginalObject);The templated Cast<> method only works if the interface is implemented in a C++ class. Interfaces implemented in a Blueprint do not exist in the C++ version of the object, so Cast<> returns null. TScriptInterface<> can also be used in C++ code to safely copy an interface pointer and the UObject that implements it. Cast to Other Unreal Types Unreal Engine’s casting system supports casting from one interface to another, or from an interface to an Unreal Engine type where appropriate. The following examples are some methods that you can use to cast interfaces: C++ /* ReactingObject is non-null if the interface is implemented */
+IReactToTriggerInterface* ReactingObject = Cast<IReactToTriggerInterface>(OriginalObject);
+
+/* DifferentInterface is non-null if ReactingObject is non-null and it implements ISomeOtherInterface */
+ISomeOtherInterface* DifferentInterface = Cast<ISomeOtherInterface>(ReactingObject);
+
+/* ReactingActor is non-null if ReactingObject is non-null and OriginalObject is an AActor or AActor-derived class */
+AActor* ReactingActor = Cast<AActor>(ReactingObject);/* ReactingObject is non-null if the interface is implemented */
+IReactToTriggerInterface* ReactingObject = Cast<IReactToTriggerInterface>(OriginalObject);
+
+/* DifferentInterface is non-null if ReactingObject is non-null and it implements ISomeOtherInterface */
+ISomeOtherInterface* DifferentInterface = Cast<ISomeOtherInterface>(ReactingObject);
+
+/* ReactingActor is non-null if ReactingObject is non-null and OriginalObject is an AActor or AActor-derived class */
+AActor* ReactingActor = Cast<AActor>(ReactingObject); Safely Store Object and Interface Pointers To store a reference to an object that implements a specific interface, you can use TScriptInterface. If you have an object that implements an interface, you can initialize TScriptInterface as follows: C++ UMyObject* MyObjectPtr;
+TScriptInterface<IMyInterface> MyScriptInterface;
+
+if (MyObjectPtr->Implements<UMyInterface>())
+{
+ MyScriptInterface = TScriptInterface<IMyInterface>(MyObjectPtr);
+}
+
+// MyScriptInterface holds a reference to MyObjectPtr and MyInterfacePtrUMyObject* MyObjectPtr;
+TScriptInterface<IMyInterface> MyScriptInterface;
+
+if (MyObjectPtr->Implements<UMyInterface>())
+{
+ MyScriptInterface = TScriptInterface<IMyInterface>(MyObjectPtr);
+}
+
+// MyScriptInterface holds a reference to MyObjectPtr and MyInterfacePtrTo retrieve a pointer to the original object, use GetObject: C++ UMyObject* MyRetrievedObjectPtr = MyScriptInterface.GetObject();UMyObject* MyRetrievedObjectPtr = MyScriptInterface.GetObject();To retrieve a pointer to the interface that the original object implements, use GetInterface: C++ IMyInterface* MyRetrievedInterfacePtr = MyScriptInterface.GetInterface();IMyInterface* MyRetrievedInterfacePtr = MyScriptInterface.GetInterface();For more information about TScriptInterface, see TScriptInterface and the linked FScriptInterface API pages. Blueprint Implementable Interfaces If you want a Blueprint to implement this interface, you must use the Blueprintable metadata specifier. Every interface function (other than static functions) must be a BlueprintNativeEvent or a BlueprintImplementableEvent. When a Blueprint implements an interface declared in C++, it works like a Blueprint interface asset. This means that an instance of that Blueprint class will not actually contain the C++ version of the interface, so it cannot be used with Cast<>. From C++, only the Execute_ static wrapper functions will work properly.

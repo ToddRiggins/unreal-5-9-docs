@@ -1,0 +1,13 @@
+# Nanite in Unreal Engine
+Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-in-unreal-engine?application_version=5.9
+
+
+### Getting Started
+
+### Additional Topics
+
+### Developer's Blog
+
+---
+
+Nanite is Unreal Engine's virtualized geometry system which uses an internal mesh format and rendering technology to render pixel scale detail and high object counts. It intelligently does work on only the detail that can be perceived and no more. Nanite's data format is also highly compressed, and supports fine-grained Nanite's use for geometry detail in the City Sample example project. Getting Started Nanite Virtualized Geometry OverviewLearn about Nanite's virtualized geometry system and how it achieves pixel scale detail and high object counts.Nanite Technical DetailsDive into the technical details of using Nanite's virtualized geometry system. Additional Topics Working with Nanite-Enabled ContentSome examples and use cases of how to work with Nanite content in your projects.Hybrid Non-Nanite and Nanite Content WorkflowsWorkflows for projects using both Nanite and Non-Nanite content.Nanite FoliageAn overview of Nanite Foliage and its rendering pipeline.Nanite AssembliesAn overview of Nanite Assemblies and how you can create them to use with Nanite Foliage.Using Nanite with LandscapesAn overview of how to use Nanite virtualized geometry with the Landscape system. Developer's Blog Developer-created information and tutorials in the Epic Developer Community (EDC). Nanite Assemblies in USD Part 1 - Scene StructurePart 2 - Houdini Tutorials

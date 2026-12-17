@@ -1,0 +1,857 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enhanced Input in 5.9 — Unreal 5.9 Docs</title>
+<meta name="description" content="Build contextual player controls with Input Actions, Mapping Contexts, modifiers, triggers, remapping, C++ SetupPlayerInputComponent bindings, and Blueprint events in UE 5.9.">
+<meta name="theme-color" content="#060916">
+<meta property="og:title" content="Enhanced Input in 5.9 — Unreal 5.9 Docs">
+<meta property="og:description" content="Build contextual player controls with Input Actions, Mapping Contexts, modifiers, triggers, remapping, C++ SetupPlayerInputComponent bindings, and Blueprint events in UE 5.9.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+<script>try{var t=localStorage.getItem('ue59-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="preload" href="../../../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/site.css">
+<script defer src="../../../assets/js/search-index.js"></script>
+</head>
+<body data-page="doc" data-root="../../../">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn nav-toggle" id="nav-toggle" aria-label="Open documentation navigation" aria-controls="sidebar" aria-expanded="false"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" /></svg></button>
+    <a class="brand" href="../../../index.html" aria-label="Unreal 5.9 Docs home">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.5v8.2C5 16.6 7.9 20 12 20s7-3.4 7-7.3V4.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M9.2 8.2v4.4c0 1.6.9 2.7 2.3 3.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".72"/><circle cx="18.4" cy="5.1" r="1.7" fill="currentColor"/></svg></span>
+      <span class="brand-text">Unreal 5.9 <small>Docs</small></span>
+    </a>
+    <span class="version-pill" title="Version 5.9.0, released December 10, 2026"><span class="dot"></span>v5.9.0 · Dec 10, 2026</span>
+    <nav class="top-links" aria-label="Primary">
+      <a class="top-link active" href="../../../index.html">Documentation</a>
+      <a class="top-link" href="../../../api/index.html">API Explorer</a>
+      <a class="top-link" href="../../../learn/index.html">Learning Paths</a>
+      <a class="top-link" href="../../../docs/release/whats-new-5-9/index.html">What's New</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-trigger" type="button" data-search-open aria-label="Search documentation and API">
+        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg><span>Search docs, API…</span><kbd>Ctrl K</kbd>
+      </button>
+      <button class="icon-btn theme-toggle" type="button" id="theme-toggle" aria-label="Toggle color theme" title="Toggle dark / light theme">
+        <svg class="icon icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" /></svg><svg class="icon icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page-shell" style="padding-top:0">
+<div class="app-layout">
+<aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+  <div class="sidebar-head">
+    <span class="sidebar-title">Documentation</span>
+    <button class="icon-btn sidebar-close" id="sidebar-close" aria-label="Close navigation"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></svg></button>
+  </div>
+  <div class="sidebar-search">
+    <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg>
+    <input class="sidebar-filter" id="sidebar-filter" type="search" placeholder="Filter 67 guides…" aria-label="Filter navigation" autocomplete="off">
+  </div>
+  <nav aria-label="Guides">
+    <details class="nav-section accent-cyan" data-nav-section="start" open>
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+  <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" />
+  <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" />
+  <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" /></svg></span>
+        <span class="nav-label">Getting Started</span>
+        <span class="nav-count">4</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/start/overview/index.html" data-slug="start/overview">Start Here: Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/start/install-setup/index.html" data-slug="start/install-setup">Install &amp; Set Up Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/start/editor-tour/index.html" data-slug="start/editor-tour">Unreal Editor Tour &amp; Viewport Controls<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/start/first-project/index.html" data-slug="start/first-project">Create Your First 5.9 Project<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-fuchsia" data-nav-section="release">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" /></svg></span>
+        <span class="nav-label">5.9 Release</span>
+        <span class="nav-count">3</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/release/whats-new-5-9/index.html" data-slug="release/whats-new-5-9">What's New in Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/release/release-notes/index.html" data-slug="release/release-notes">Unreal Engine 5.9 Release Notes Digest<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/release/migration-5-8-to-5-9/index.html" data-slug="release/migration-5-8-to-5-9">Migrating to 5.9: Upgrade Checklist &amp; Breaking Changes<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-violet" data-nav-section="editor">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1" />
+  <rect width="7" height="5" x="14" y="3" rx="1" />
+  <rect width="7" height="9" x="14" y="12" rx="1" />
+  <rect width="7" height="5" x="3" y="16" rx="1" /></svg></span>
+        <span class="nav-label">Unreal Editor</span>
+        <span class="nav-count">7</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/editor/content-browser-assets/index.html" data-slug="editor/content-browser-assets">Content Browser &amp; Asset Management<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/actors-levels-outliner/index.html" data-slug="editor/actors-levels-outliner">Actors, Levels &amp; the Outliner<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/play-in-editor/index.html" data-slug="editor/play-in-editor">Play In Editor, Simulation &amp; Debugging<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/python-scripting/index.html" data-slug="editor/python-scripting">Editor Automation with Python<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/unreal-assistant-mcp/index.html" data-slug="editor/unreal-assistant-mcp">Unreal Assistant &amp; Unreal MCP<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/unreal-canvas/index.html" data-slug="editor/unreal-canvas">Unreal Canvas<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/lore-version-control/index.html" data-slug="editor/lore-version-control">Lore Version Control &amp; Workflow<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-amber" data-nav-section="blueprints">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2" />
+  <path d="M7 11v4a2 2 0 0 0 2 2h4" />
+  <rect width="8" height="8" x="13" y="13" rx="2" /></svg></span>
+        <span class="nav-label">Blueprints</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/blueprints/overview/index.html" data-slug="blueprints/overview">Blueprints Overview &amp; Editor<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/language-fundamentals/index.html" data-slug="blueprints/language-fundamentals">Blueprint Language Fundamentals<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/advanced-patterns/index.html" data-slug="blueprints/advanced-patterns">Advanced Blueprint Patterns<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/hands-on-hud/index.html" data-slug="blueprints/hands-on-hud">Hands-On: Build a HUD with UMG &amp; Blueprints<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/hands-on-interaction/index.html" data-slug="blueprints/hands-on-interaction">Hands-On: A Reusable Interaction System<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-blue" data-nav-section="cpp">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1" />
+  <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1" /></svg></span>
+        <span class="nav-label">C++ Programming</span>
+        <span class="nav-count">8</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/cpp/getting-started/index.html" data-slug="cpp/getting-started">C++ Getting Started in UE 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/reflection-and-macros/index.html" data-slug="cpp/reflection-and-macros">Reflection: UCLASS, UPROPERTY, UFUNCTION &amp; UHT<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/architecture-and-lifecycle/index.html" data-slug="cpp/architecture-and-lifecycle">UObject, AActor, Components &amp; Lifecycle<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/strings-containers-memory/index.html" data-slug="cpp/strings-containers-memory">Strings, Containers &amp; Memory<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/delegates-interfaces/index.html" data-slug="cpp/delegates-interfaces">Delegates, Interfaces &amp; Subsystems<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/cookbook/index.html" data-slug="cpp/cookbook">C++ Cookbook: Recipes for Gameplay<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/build-debugging/index.html" data-slug="cpp/build-debugging">Build Rules, Modules &amp; Debugging<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/performance-style/index.html" data-slug="cpp/performance-style">C++ Style &amp; Performance<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-emerald" data-nav-section="gameplay" open>
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11" />
+  <line x1="8" x2="8" y1="9" y2="13" />
+  <line x1="15" x2="15.01" y1="12" y2="12" />
+  <line x1="18" x2="18.01" y1="10" y2="10" />
+  <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5" /></svg></span>
+        <span class="nav-label">Gameplay Systems</span>
+        <span class="nav-count">8</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/gameplay/framework/index.html" data-slug="gameplay/framework">Gameplay Framework<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link active" href="../../../docs/gameplay/enhanced-input/index.html" data-slug="gameplay/enhanced-input">Enhanced Input in 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/ability-system/index.html" data-slug="gameplay/ability-system">Gameplay Ability System (GAS)<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/save-load/index.html" data-slug="gameplay/save-load">Saving &amp; Loading<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/networking/index.html" data-slug="gameplay/networking">Multiplayer &amp; Networking<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/physics-collision/index.html" data-slug="gameplay/physics-collision">Physics &amp; Collision<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/ai-navigation/index.html" data-slug="gameplay/ai-navigation">AI, Behavior Trees &amp; Navigation<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/state-tree-mass/index.html" data-slug="gameplay/state-tree-mass">StateTree, Mass &amp; Mass Characters<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-pink" data-nav-section="rendering">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m14.31 8 5.74 9.94" />
+  <path d="M9.69 8h11.48" />
+  <path d="m7.38 12 5.74-9.94" />
+  <path d="M9.69 16 3.95 6.06" />
+  <path d="M14.31 16H2.83" />
+  <path d="m16.62 12-5.74 9.94" /></svg></span>
+        <span class="nav-label">Rendering &amp; VFX</span>
+        <span class="nav-count">8</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/rendering/overview/index.html" data-slug="rendering/overview">How Unreal Engine 5.9 Renders a Frame<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/lumen/index.html" data-slug="rendering/lumen">Lumen Global Illumination &amp; Reflections<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/nanite/index.html" data-slug="rendering/nanite">Nanite Virtualized Geometry<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/materials/index.html" data-slug="rendering/materials">Materials &amp; Substrate<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/lighting-postprocess/index.html" data-slug="rendering/lighting-postprocess">Lighting, Atmosphere &amp; Post Process<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/niagara/index.html" data-slug="rendering/niagara">Niagara Visual Effects<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/gaussian-splats/index.html" data-slug="rendering/gaussian-splats">Gaussian Splats in 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/web-rendering/index.html" data-slug="rendering/web-rendering">Web Export &amp; the WebGPU Renderer<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-orange" data-nav-section="animation">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.296 3.464 3.02 3.956" />
+  <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z" />
+  <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+  <path d="m6.18 5.276 3.1 3.899" /></svg></span>
+        <span class="nav-label">Animation &amp; Film</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/animation/overview/index.html" data-slug="animation/overview">Animation Pipeline Overview<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/animation-blueprints/index.html" data-slug="animation/animation-blueprints">Animation Blueprints &amp; State Machines<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/sequencer/index.html" data-slug="animation/sequencer">Sequencer &amp; Cinematics<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/control-rig-metahuman/index.html" data-slug="animation/control-rig-metahuman">Control Rig, MetaHuman &amp; GaiA<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/skeletal-mesh/index.html" data-slug="animation/skeletal-mesh">Skeletal Mesh Pipeline &amp; 5.9 Updates<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-teal" data-nav-section="audio-ui">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10v3" />
+  <path d="M6 6v11" />
+  <path d="M10 3v18" />
+  <path d="M14 8v7" />
+  <path d="M18 5v13" />
+  <path d="M22 10v3" /></svg></span>
+        <span class="nav-label">Audio &amp; UI</span>
+        <span class="nav-count">4</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/audio-ui/audio/index.html" data-slug="audio-ui/audio">Audio Mixer, Cues &amp; Modulation<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/audio-ui/metasounds/index.html" data-slug="audio-ui/metasounds">MetaSounds<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/audio-ui/umg-slate/index.html" data-slug="audio-ui/umg-slate">UMG, Slate &amp; Common UI<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/audio-ui/viewmodel-commonui/index.html" data-slug="audio-ui/viewmodel-commonui">UMG ViewModel &amp; In-World Widgets in 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-lime" data-nav-section="world">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.557 12.585 3.161 3.1a1 1 0 0 0 1.475-.082l1.835-2.248a1 1 0 0 1 1.49-.068l1.407 1.438a1 1 0 0 0 1.347.076l3.821-3.114" />
+  <path d="M9.895 2.553a1 1 0 0 0-1.777-.021l-.06.135-6 17A1 1 0 0 0 3.001 21h18a1 1 0 0 0 .941-1.336l-5-14a1 1 0 0 0-1.717-.296l-1.208 1.993a1 1 0 0 1-1.752-.067z" /></svg></span>
+        <span class="nav-label">World Building</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/world/world-partition/index.html" data-slug="world/world-partition">World Partition, Streaming &amp; Data Layers<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/landscape-foliage/index.html" data-slug="world/landscape-foliage">Landscape &amp; Foliage<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/pcg/index.html" data-slug="world/pcg">Procedural Content Generation (PCG)<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/instancing-large-worlds/index.html" data-slug="world/instancing-large-worlds">Instancing &amp; Large Worlds<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/virtual-production/index.html" data-slug="world/virtual-production">Virtual Production &amp; Movie Render Graph<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-red" data-nav-section="build">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V12" />
+  <path d="m16 17 2 2 4-4" />
+  <path d="M21 11.127V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.32-.753" />
+  <path d="M3.29 7 12 12l8.71-5" />
+  <path d="m7.5 4.27 8.997 5.148" /></svg></span>
+        <span class="nav-label">Build &amp; Ship</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/build/packaging/index.html" data-slug="build/packaging">Packaging, Cooking &amp; Shipping<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/web-export/index.html" data-slug="build/web-export">Packaging for WebAssembly<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/automation-testing/index.html" data-slug="build/automation-testing">Automation &amp; Testing<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/profiling-insights/index.html" data-slug="build/profiling-insights">Profiling with Unreal Insights<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/debugging-troubleshooting/index.html" data-slug="build/debugging-troubleshooting">Debugging &amp; Common Errors<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-indigo" data-nav-section="reference">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1" />
+  <path d="M7 3v18" />
+  <path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z" /></svg></span>
+        <span class="nav-label">Reference</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/reference/api-guide/index.html" data-slug="reference/api-guide">C++ API Guide &amp; API Explorer<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/shortcuts/index.html" data-slug="reference/shortcuts">Keyboard Shortcuts for Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/console-commands-cvars/index.html" data-slug="reference/console-commands-cvars">Console Commands &amp; CVars for UE 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/glossary/index.html" data-slug="reference/glossary">Unreal Engine 5.9 Glossary<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/sources-and-gaps/index.html" data-slug="reference/sources-and-gaps">Sources, Methodology &amp; Coverage Gaps<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+  </nav>
+  <div class="sidebar-foot">
+    <strong>Unreal Engine 5.9.0</strong>
+    <p>Released December 10, 2026. Built from Epic’s 5.9 docs, release notes, and the locally installed engine.</p>
+    <a href="../../../docs/reference/sources-and-gaps/index.html">Sources &amp; coverage gaps <svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a>
+  </div>
+</aside>
+<div class="sidebar-scrim" id="sidebar-scrim"></div>
+<div class="docs-main">
+<div class="reading-progress"><span id="reading-progress-bar"></span></div>
+<div class="doc-layout">
+<article class="doc accent-emerald" data-slug="gameplay/enhanced-input">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../../index.html">Docs</a><svg class="icon sep" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+    <a href="../../../docs/gameplay/framework/index.html">Gameplay Systems</a><svg class="icon sep" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+    <span class="current">Enhanced Input in 5.9</span>
+  </nav>
+  <header class="doc-header">
+    <div class="doc-eyebrow"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11" />
+  <line x1="8" x2="8" y1="9" y2="13" />
+  <line x1="15" x2="15.01" y1="12" y2="12" />
+  <line x1="18" x2="18.01" y1="10" y2="10" />
+  <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5" /></svg> Gameplay Systems</div>
+    <h1>Enhanced Input in 5.9</h1>
+    <p class="lead">Build contextual player controls with Input Actions, Mapping Contexts, modifiers, triggers, remapping, C++ SetupPlayerInputComponent bindings, and Blueprint events in UE 5.9.</p>
+    <div class="doc-meta">
+      <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" /></svg> 9 min read</span>
+      <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" /></svg> 1,882 words</span>
+      <span class="meta-pill">Intermediate</span>
+      <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
+  <path d="M16 2v3" />
+  <rect x="3" y="3" width="18" height="18" rx="2" />
+  <path d="M3 9h18" /></svg> Updated 2026-12-17</span>
+      <button class="read-state-btn" type="button" data-mark-read="gameplay/enhanced-input"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" /></svg> <span>Mark as read</span></button>
+    </div>
+  </header>
+  <div class="prose" id="doc-content">
+<p><strong>Enhanced Input</strong> is Unreal Engine's asset-based input system, enabled by default in 5.9 projects. Instead of binding keys directly to functions, you define <em>what the player can do</em> as data assets (Input Actions), group them into swappable contexts (Input Mapping Contexts), and layer modifiers and triggers on each key. That is what makes contextual controls, chorded actions, dead zones, and runtime remapping manageable.</p>
+<h2 id="core-assets"><a class="heading-anchor" href="#core-assets" aria-label="Link to Core assets">#</a>Core assets</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Asset</th>
+<th>Role</th>
+<th>Created from</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Input Action</strong> (<code>UInputAction</code>)</td>
+<td>A single player intent such as <code>IA_Jump</code> or <code>IA_Move</code>. Declares the value type and optional action-level modifiers/triggers.</td>
+<td>Content Browser <strong>Add (+) &gt; Input &gt; Input Action</strong></td>
+</tr>
+<tr>
+<td><strong>Input Mapping Context</strong> (<code>UInputMappingContext</code>)</td>
+<td>Maps keys/buttons/axes to Input Actions and attaches per-key modifiers and triggers. Added to a local player with a priority.</td>
+<td><strong>Add (+) &gt; Input &gt; Input Mapping Context</strong></td>
+</tr>
+<tr>
+<td><strong>Input Modifier</strong> (<code>UInputModifier</code>)</td>
+<td>Pre-processes a raw value before triggers evaluate it (negate, swizzle, dead zone, scalar, smoothing).</td>
+<td>Inline in a mapping, or a C++/Blueprint subclass</td>
+</tr>
+<tr>
+<td><strong>Input Trigger</strong> (<code>UInputTrigger</code>)</td>
+<td>Decides <em>whether and when</em> a modified value activates the Action (down, pressed, released, hold, tap, pulse, chorded).</td>
+<td>Inline in a mapping, or a C++/Blueprint subclass</td>
+</tr>
+</tbody></table></div>
+<figure class="figure"><img src="../../../media/enhanced-input/00.png" alt="Input assets are created from the Content Browser's Input category" loading="lazy" decoding="async"><figcaption>The Content Browser's Input category creates Input Actions, Mapping Contexts, and Player Mappable Input Configs.</figcaption></figure>
+<figure class="figure"><img src="../../../media/enhanced-input/01.png" alt="An Input Action's Value Type and properties" loading="lazy" decoding="async"><figcaption>An Input Action's Details panel: Value Type, Consume Input, Trigger When Paused, Triggers, and Modifiers.</figcaption></figure>
+<h3 id="value-types-and-action-properties"><a class="heading-anchor" href="#value-types-and-action-properties" aria-label="Link to Value types and action properties">#</a>Value types and action properties</h3>
+<p>The <strong>Value Type</strong> chooses what the bound handler receives:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Value Type</th>
+<th>C++ value</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Boolean</code> (Digital)</td>
+<td><code>bool</code></td>
+<td>Jump, fire, interact — on/off actions</td>
+</tr>
+<tr>
+<td><code>Axis1D</code></td>
+<td><code>float</code></td>
+<td>Trigger pressure, a single throttle axis</td>
+</tr>
+<tr>
+<td><code>Axis2D</code></td>
+<td><code>FVector2D</code></td>
+<td>Thumbstick / WASD movement, look</td>
+</tr>
+<tr>
+<td><code>Axis3D</code></td>
+<td><code>FVector</code></td>
+<td>Motion-controller data, 3D gestures</td>
+</tr>
+</tbody></table></div>
+<p>Useful properties on the Input Action asset (verified in 5.9 headers):</p>
+<ul>
+<li><strong>Consume Input</strong> (<code>bConsumeInput</code>, default <code>true</code>): when triggered, stops lower-priority bindings from also seeing the input.</li>
+<li><strong>Trigger When Paused</strong> (<code>bTriggerWhenPaused</code>, default <code>false</code>): lets the action fire while the game is paused (menus, map screens).</li>
+<li><strong>Accumulation Behavior</strong>: how multiple simultaneously held keys mapped to the same action combine (default takes the highest absolute value).</li>
+<li><strong>Triggers / Modifiers</strong> arrays: action-wide processing applied after per-mapping modifiers.</li>
+</ul>
+<h3 id="trigger-events"><a class="heading-anchor" href="#trigger-events" aria-label="Link to Trigger events">#</a>Trigger events</h3>
+<p>Bind to a specific <code>ETriggerEvent</code>, not just "the action fired":</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Meaning</th>
+<th>Typical triggers</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Started</code></td>
+<td>Trigger evaluation began this frame (often the first press). Fires before <code>Triggered</code> on the same frame.</td>
+<td>Pressed, Down</td>
+</tr>
+<tr>
+<td><code>Ongoing</code></td>
+<td>Evaluation is in progress but not yet satisfied.</td>
+<td>Hold, Pulse</td>
+</tr>
+<tr>
+<td><code>Triggered</code></td>
+<td>All trigger requirements are satisfied; fires every frame while held unless a one-shot trigger stops it.</td>
+<td>Down, Hold, Pulse</td>
+</tr>
+<tr>
+<td><code>Completed</code></td>
+<td>Evaluation transitioned from <code>Triggered</code> back to <code>None</code> (for example, releasing a held key).</td>
+<td>Released, Hold and Release</td>
+</tr>
+<tr>
+<td><code>Canceled</code></td>
+<td>Evaluation started but never triggered (for example, released before a Hold threshold).</td>
+<td>Hold (released early)</td>
+</tr>
+</tbody></table></div>
+<p>Use <code>Started</code> for one-shot presses and <code>Triggered</code> for continuous movement or aiming. For both press and release logic on one key, bind two handlers to <code>Started</code> and <code>Completed</code>.</p>
+<h2 id="adding-a-mapping-context-and-binding-actions"><a class="heading-anchor" href="#adding-a-mapping-context-and-binding-actions" aria-label="Link to Adding a mapping context and binding actions">#</a>Adding a mapping context and binding actions</h2>
+<p>A mapping context does nothing until it is added to the local player's <strong>Enhanced Input Local Player Subsystem</strong> (<code>UEnhancedInputLocalPlayerSubsystem</code>). Add it when the player pawn is ready, and remove it when that mode ends (exiting a vehicle, closing a menu).</p>
+<figure class="figure"><img src="../../../media/enhanced-input/06.png" alt="An Input Mapping Context listing actions, keys, modifiers, and triggers" loading="lazy" decoding="async"><figcaption>An Input Mapping Context in the Details panel: each Input Action expands to keys and per-key triggers and modifiers.</figcaption></figure>
+<div class="tabs" data-tabs="tabs-0"><div class="tab-list" role="tablist" aria-label="Choose a workflow"><button class="tab-btn" type="button" role="tab" id="tabs-0-tab-0" aria-controls="tabs-0-panel-0" aria-selected="true" data-tab-btn=""><svg class="icon tab-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"></path>
+  <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"></path></svg>C++</button><button class="tab-btn" type="button" role="tab" id="tabs-0-tab-1" aria-controls="tabs-0-panel-1" aria-selected="false" data-tab-btn=""><svg class="icon tab-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"></rect>
+  <path d="M7 11v4a2 2 0 0 0 2 2h4"></path>
+  <rect width="8" height="8" x="13" y="13" rx="2"></rect></svg>Blueprint</button></div><div class="tab-panel" role="tabpanel" id="tabs-0-panel-0" aria-labelledby="tabs-0-tab-0" data-tab-panel="">
+<p>Add <code>"EnhancedInput"</code> to your module's <code>Build.cs</code>:</p>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">C#</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-csharp">PublicDependencyModuleNames.AddRange(<span class="hljs-keyword">new</span> <span class="hljs-built_in">string</span>[]
+{
+    <span class="hljs-string">"Core"</span>, <span class="hljs-string">"CoreUObject"</span>, <span class="hljs-string">"Engine"</span>, <span class="hljs-string">"InputCore"</span>, <span class="hljs-string">"EnhancedInput"</span>
+});</code></pre></div>
+<p>Header — expose the assets as editable properties so designers can assign them:</p>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">C++</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">pragma</span> once</span>
+
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"CoreMinimal.h"</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"GameFramework/Character.h"</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"MyCharacter.generated.h"</span></span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">UInputAction</span>;
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">UInputMappingContext</span>;
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">FInputActionValue</span>;
+
+<span class="hljs-built_in">UCLASS</span>()
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">MYGAME_API</span> AMyCharacter : <span class="hljs-keyword">public</span> ACharacter
+{
+    <span class="hljs-built_in">GENERATED_BODY</span>()
+
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-built_in">AMyCharacter</span>();
+
+<span class="hljs-keyword">protected</span>:
+    <span class="hljs-function"><span class="hljs-keyword">virtual</span> <span class="hljs-type">void</span> <span class="hljs-title">BeginPlay</span><span class="hljs-params">()</span> <span class="hljs-keyword">override</span></span>;
+    <span class="hljs-function"><span class="hljs-keyword">virtual</span> <span class="hljs-type">void</span> <span class="hljs-title">SetupPlayerInputComponent</span><span class="hljs-params">(UInputComponent* PlayerInputComponent)</span> <span class="hljs-keyword">override</span></span>;
+
+    <span class="hljs-built_in">UPROPERTY</span>(EditAnywhere, Category = <span class="hljs-string">"Input"</span>)
+    TObjectPtr&lt;UInputMappingContext&gt; DefaultMappingContext;
+
+    <span class="hljs-built_in">UPROPERTY</span>(EditAnywhere, Category = <span class="hljs-string">"Input"</span>)
+    TObjectPtr&lt;UInputAction&gt; MoveAction;
+
+    <span class="hljs-built_in">UPROPERTY</span>(EditAnywhere, Category = <span class="hljs-string">"Input"</span>)
+    TObjectPtr&lt;UInputAction&gt; JumpAction;
+
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">OnMove</span><span class="hljs-params">(<span class="hljs-type">const</span> FInputActionValue&amp; Value)</span></span>;
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">OnJumpStarted</span><span class="hljs-params">(<span class="hljs-type">const</span> FInputActionValue&amp; Value)</span></span>;
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">OnJumpCompleted</span><span class="hljs-params">(<span class="hljs-type">const</span> FInputActionValue&amp; Value)</span></span>;
+};</code></pre></div>
+<p>Source — add the context and bind handlers:</p>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">C++</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"MyCharacter.h"</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"EnhancedInputComponent.h"</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"EnhancedInputSubsystems.h"</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"InputActionValue.h"</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"GameFramework/Controller.h"</span></span>
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">AMyCharacter::BeginPlay</span><span class="hljs-params">()</span>
+</span>{
+    Super::<span class="hljs-built_in">BeginPlay</span>();
+
+    <span class="hljs-keyword">if</span> (APlayerController* PC = <span class="hljs-built_in">Cast</span>&lt;APlayerController&gt;(Controller))
+    {
+        <span class="hljs-keyword">if</span> (UEnhancedInputLocalPlayerSubsystem* Subsystem =
+                ULocalPlayer::<span class="hljs-built_in">GetSubsystem</span>&lt;UEnhancedInputLocalPlayerSubsystem&gt;(PC-&gt;<span class="hljs-built_in">GetLocalPlayer</span>()))
+        {
+            Subsystem-&gt;<span class="hljs-built_in">AddMappingContext</span>(DefaultMappingContext, <span class="hljs-number">0</span> <span class="hljs-comment">/*Priority*/</span>);
+        }
+    }
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">AMyCharacter::SetupPlayerInputComponent</span><span class="hljs-params">(UInputComponent* PlayerInputComponent)</span>
+</span>{
+    Super::<span class="hljs-built_in">SetupPlayerInputComponent</span>(PlayerInputComponent);
+
+    <span class="hljs-keyword">if</span> (UEnhancedInputComponent* Input = <span class="hljs-built_in">Cast</span>&lt;UEnhancedInputComponent&gt;(PlayerInputComponent))
+    {
+        Input-&gt;<span class="hljs-built_in">BindAction</span>(MoveAction, ETriggerEvent::Triggered, <span class="hljs-keyword">this</span>, &amp;AMyCharacter::OnMove);
+        Input-&gt;<span class="hljs-built_in">BindAction</span>(JumpAction, ETriggerEvent::Started, <span class="hljs-keyword">this</span>, &amp;AMyCharacter::OnJumpStarted);
+        Input-&gt;<span class="hljs-built_in">BindAction</span>(JumpAction, ETriggerEvent::Completed, <span class="hljs-keyword">this</span>, &amp;AMyCharacter::OnJumpCompleted);
+    }
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">AMyCharacter::OnMove</span><span class="hljs-params">(<span class="hljs-type">const</span> FInputActionValue&amp; Value)</span>
+</span>{
+    <span class="hljs-type">const</span> FVector2D Axis = Value.<span class="hljs-built_in">Get</span>&lt;FVector2D&gt;();
+    <span class="hljs-keyword">if</span> (Controller)
+    {
+        <span class="hljs-function"><span class="hljs-type">const</span> FRotator <span class="hljs-title">YawRotation</span><span class="hljs-params">(<span class="hljs-number">0.f</span>, Controller-&gt;GetControlRotation().Yaw, <span class="hljs-number">0.f</span>)</span></span>;
+        <span class="hljs-type">const</span> FVector Forward = <span class="hljs-built_in">FRotationMatrix</span>(YawRotation).<span class="hljs-built_in">GetUnitAxis</span>(EAxis::X);
+        <span class="hljs-type">const</span> FVector Right   = <span class="hljs-built_in">FRotationMatrix</span>(YawRotation).<span class="hljs-built_in">GetUnitAxis</span>(EAxis::Y);
+        <span class="hljs-built_in">AddMovementInput</span>(Forward, Axis.Y);
+        <span class="hljs-built_in">AddMovementInput</span>(Right, Axis.X);
+    }
+}</code></pre></div>
+<p><code>BindAction</code> accepts handlers with no parameters, <code>(const FInputActionValue&amp;)</code>, <code>(const FInputActionInstance&amp;)</code>, or a dynamic four-parameter form; use <code>FInputActionInstance</code> for the trigger event and timers. Remove a context with <code>Subsystem-&gt;RemoveMappingContext(VehicleContext)</code>.</p>
+
+</div>
+<div class="tab-panel" role="tabpanel" id="tabs-0-panel-1" aria-labelledby="tabs-0-tab-1" data-tab-panel="" hidden="">
+<ol>
+<li>Create <code>IA_Move</code> (<code>Axis2D</code>), <code>IA_Jump</code> (<code>Digital (bool)</code>), and <code>IMC_Default</code> in the Content Browser.</li>
+<li>Open <code>IMC_Default</code>, add a mapping for each action, and pick keys (for example, <code>W/A/S/D</code> for Move and <code>Space Bar</code> for Jump).</li>
+<li>Open your Character Blueprint. On <strong>Event BeginPlay</strong>, get the Player Controller, call <strong>Cast To PlayerController</strong>, then <strong>Get Enhanced Input Local Player Subsystem</strong> and <strong>Add Mapping Context</strong> with <code>IMC_Default</code> and Priority <code>0</code>.</li>
+<li>In the Event Graph, right-click and search for your action name (it appears as <code>EnhancedInputAction IA_Jump</code>) or choose <strong>Enhanced Action Events</strong> and pick the action.</li>
+<li>Connect the exec pins you need: <code>Started</code>, <code>Ongoing</code>, <code>Triggered</code>, <code>Completed</code>, or <code>Canceled</code>.</li>
+</ol>
+<figure class="figure"><img src="../../../media/enhanced-input/07.png" alt="Blueprint graph adding a mapping context" loading="lazy" decoding="async"><figcaption>Adding IMC_Default to the local player's Enhanced Input subsystem in BeginPlay.</figcaption></figure>
+<figure class="figure"><img src="../../../media/enhanced-input/04.png" alt="An Enhanced Input Action node in Blueprint" loading="lazy" decoding="async"><figcaption>An EnhancedInputAction node wired to a Print String; each trigger event has its own exec pin.</figcaption></figure>
+
+</div></div>
+<p>If a pawn can exist before possession (respawned or swapped), add the context in <code>PawnClientRestart()</code> or <code>NotifyControllerChanged()</code> instead of <code>BeginPlay</code>.</p>
+<h2 id="input-modifiers"><a class="heading-anchor" href="#input-modifiers" aria-label="Link to Input Modifiers">#</a>Input Modifiers</h2>
+<p>Modifiers transform the raw value before any trigger sees it, in order:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Modifier</th>
+<th>What it does</th>
+<th>Key properties</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Negate</strong></td>
+<td>Flips the sign of chosen axes</td>
+<td><code>bX</code>, <code>bY</code>, <code>bZ</code> (all default true)</td>
+</tr>
+<tr>
+<td><strong>Swizzle Input Axis Values</strong></td>
+<td>Reorders axes, e.g. moves a 1D key onto the Y axis</td>
+<td><code>Order</code>: <code>YXZ</code> (default), <code>ZXY</code>, etc.</td>
+</tr>
+<tr>
+<td><strong>Dead Zone</strong></td>
+<td>Zeroes small values and remaps the rest to 0–1</td>
+<td><code>LowerThreshold</code> (0.2), <code>UpperThreshold</code> (1.0), <code>Type</code> (Radial/Axial)</td>
+</tr>
+<tr>
+<td><strong>Scalar</strong></td>
+<td>Multiplies by a per-axis vector</td>
+<td><code>Scalar</code> (default <code>1,1,1</code>)</td>
+</tr>
+<tr>
+<td><strong>Scale By Delta Time</strong></td>
+<td>Makes a per-frame value frame-rate independent</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Smooth / Smooth Delta</strong></td>
+<td>Temporally smooths noisy input</td>
+<td>smoothing speed</td>
+</tr>
+<tr>
+<td><strong>To World Space</strong></td>
+<td>Converts local-space input to world-space vectors</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>FOV Scaling</strong></td>
+<td>Compensates mouse sensitivity for field of view</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Response Curve</strong></td>
+<td>Exponential or user-defined curve remap</td>
+<td>curve parameters</td>
+</tr>
+</tbody></table></div>
+<p>The classic WASD example maps four 1D keys onto one 2D axis:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Desired result</th>
+<th>Modifiers</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>W</code></td>
+<td>+Y</td>
+<td>Swizzle Input Axis Values (<code>YXZ</code>)</td>
+</tr>
+<tr>
+<td><code>S</code></td>
+<td>-Y</td>
+<td>Negate + Swizzle (<code>YXZ</code>)</td>
+</tr>
+<tr>
+<td><code>A</code></td>
+<td>-X</td>
+<td>Negate</td>
+</tr>
+<tr>
+<td><code>D</code></td>
+<td>+X</td>
+<td>none</td>
+</tr>
+</tbody></table></div>
+<figure class="figure"><img src="../../../media/enhanced-input/13.jpg" alt="WASD modifiers" loading="lazy" decoding="async"><figcaption>W, A, S, and D mapped to one Axis2D action: Swizzle moves keys onto Y, Negate flips A and S.</figcaption></figure>
+<figure class="figure"><img src="../../../media/enhanced-input/17.png" alt="Modifier dropdown in the Details panel" loading="lazy" decoding="async"><figcaption>The Modifiers list on an Input Action mapping; the dropdown lists Negate, Dead Zone, Scalar, Smooth, Swizzle, and more.</figcaption></figure>
+<p>For a custom modifier, subclass <code>UInputModifier</code> and override <code>ModifyRaw_Implementation(const UEnhancedPlayerInput*, FInputActionValue CurrentValue, float DeltaTime)</code> — or make a Blueprint child of <strong>Input Modifier</strong> and override <strong>Modify Raw</strong>.</p>
+<h2 id="input-triggers"><a class="heading-anchor" href="#input-triggers" aria-label="Link to Input Triggers">#</a>Input Triggers</h2>
+<p>Triggers decide whether input activates the action. Each reports <code>None</code>, <code>Ongoing</code>, or <code>Triggered</code>, and each has a type: <strong>Explicit</strong> (action triggers if any explicit trigger fires), <strong>Implicit</strong> (all implicit triggers must be satisfied), or <strong>Blocker</strong> (overrides everything and forces failure). With no explicit or implicit triggers, the action fires whenever the value is non-zero.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Trigger</th>
+<th>Fires when</th>
+<th>Notable settings</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Down</strong></td>
+<td>Every frame the key is held</td>
+<td><code>ActuationThreshold</code> (0.5)</td>
+</tr>
+<tr>
+<td><strong>Pressed</strong></td>
+<td>Once on the frame the key is first actuated</td>
+<td><code>ActuationThreshold</code></td>
+</tr>
+<tr>
+<td><strong>Released</strong></td>
+<td>Once on the frame the key is released</td>
+<td><code>ActuationThreshold</code></td>
+</tr>
+<tr>
+<td><strong>Hold</strong></td>
+<td>Actuation has lasted <code>HoldTimeThreshold</code> seconds</td>
+<td><code>HoldTimeThreshold</code> (1.0), <code>bIsOneShot</code></td>
+</tr>
+<tr>
+<td><strong>Hold and Release</strong></td>
+<td>Released after being held at least <code>HoldTimeThreshold</code></td>
+<td><code>HoldTimeThreshold</code> (0.5)</td>
+</tr>
+<tr>
+<td><strong>Tap</strong></td>
+<td>Actuated then released within <code>TapReleaseTimeThreshold</code></td>
+<td><code>TapReleaseTimeThreshold</code> (0.2)</td>
+</tr>
+<tr>
+<td><strong>Pulse</strong></td>
+<td>Fires repeatedly every <code>Interval</code> seconds while held</td>
+<td><code>Interval</code> (1.0), trigger limit</td>
+</tr>
+<tr>
+<td><strong>Chorded Action</strong></td>
+<td>Another Input Action is also active</td>
+<td><code>ChordAction</code> reference</td>
+</tr>
+</tbody></table></div>
+<p><code>Repeated Tap</code> handles double-tap inputs; <code>UInputTriggerCombo</code> was deprecated in 5.8. For custom timing, subclass <code>UInputTriggerTimedBase</code> and override <code>UpdateState_Implementation</code>.</p>
+<h2 id="priority-consumption-and-the-input-stack"><a class="heading-anchor" href="#priority-consumption-and-the-input-stack" aria-label="Link to Priority, consumption, and the input stack">#</a>Priority, consumption, and the input stack</h2>
+<ul>
+<li><strong>Mapping context priority:</strong> when active contexts map the same key, the highest-priority context wins for that key. Give UI or vehicle contexts a higher priority than gameplay and remove them when leaving the mode.</li>
+<li><strong>Consume Input</strong> (<code>bConsumeInput</code>, default on): a triggered action stops lower-priority bindings on the same key from firing. Turn it off when two systems should both react.</li>
+<li><strong>Component priority stack:</strong> Actors with <strong>Accepts Input</strong> enabled are tested first (most recently enabled first), then Controllers, then Level Script actors, then Pawns. Once an <code>InputComponent</code> consumes input, it is not offered further down.</li>
+<li><strong>World actors:</strong> to let a door or chest receive input, enable input on it with the Player Controller (<strong>Enable Input</strong> in Blueprint, <code>EnableInput(PlayerController)</code> in C++) and disable it when the player leaves.</li>
+</ul>
+<h2 id="runtime-remapping-and-player-mappable-keys"><a class="heading-anchor" href="#runtime-remapping-and-player-mappable-keys" aria-label="Link to Runtime remapping and player-mappable keys">#</a>Runtime remapping and player-mappable keys</h2>
+<p>Mark an Input Action as player-mappable and give it <strong>Player Mappable Key Settings</strong> (mapping name, display name, supported key classes). Rebinding lives on <code>UEnhancedInputUserSettings</code> (a <code>USaveGame</code> subclass) from the subsystem's <code>GetUserSettings()</code>:</p>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">C++</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-cpp"><span class="hljs-keyword">if</span> (UEnhancedInputLocalPlayerSubsystem* Subsystem =
+        ULocalPlayer::<span class="hljs-built_in">GetSubsystem</span>&lt;UEnhancedInputLocalPlayerSubsystem&gt;(PC-&gt;<span class="hljs-built_in">GetLocalPlayer</span>()))
+{
+    <span class="hljs-keyword">if</span> (UEnhancedInputUserSettings* Settings = Subsystem-&gt;<span class="hljs-built_in">GetUserSettings</span>())
+    {
+        FMapPlayerKeyArgs Args;
+        Args.MappingName = <span class="hljs-built_in">TEXT</span>(<span class="hljs-string">"Jump"</span>);
+        Args.Slot = EPlayerMappableKeySlot::First;
+        Args.NewKey = EKeys::SpaceBar;
+
+        FGameplayTagContainer FailureReason;
+        Settings-&gt;<span class="hljs-built_in">MapPlayerKey</span>(Args, FailureReason);
+        Settings-&gt;<span class="hljs-built_in">SaveSettings</span>(); <span class="hljs-comment">// ApplySettings() to re-apply immediately</span>
+    }
+}</code></pre></div>
+<p>Also on <code>UEnhancedInputUserSettings</code>: <code>UnMapPlayerKey</code>, <code>ResetAllPlayerKeysInRow</code>, <code>SetKeyProfile</code>, <code>RegisterInputMappingContexts</code>, and <code>ApplySettings</code>. <code>UPlayerMappableInputConfig</code> still exists but is marked deprecated since 5.3 in favor of <code>UEnhancedInputUserSettings</code>; use user settings for new projects.</p>
+<p><strong>Platform settings</strong> redirect one Mapping Context to another per platform: create a child of <code>UEnhancedInputPlatformData</code> with a <strong>Mapping Context Redirects</strong> map and add it under <strong>Project Settings &gt; Enhanced Input &gt; Platform Settings &gt; Input Data</strong>.</p>
+<h2 id="debugging-and-injecting-input"><a class="heading-anchor" href="#debugging-and-injecting-input" aria-label="Link to Debugging and injecting input">#</a>Debugging and injecting input</h2>
+<ul>
+<li><code>showdebug enhancedinput</code> shows active mapping contexts, every mapped action, and live values.</li>
+<li><code>showdebug devices</code> lists connected input devices and IDs.</li>
+<li>Console injection: <code>Input.+key Gamepad_Left2D X=0.7 Y=0.5</code> starts simulated input; <code>Input.-key Gamepad_Left2D</code> releases it.</li>
+<li>From C++ or Blueprint, call <code>UEnhancedPlayerInput::InjectInputForAction(Action, FInputActionValue(1.0f))</code> (<strong>Inject Input for Action</strong> / <strong>Inject Input Vector for Action</strong> in Blueprint).</li>
+</ul>
+<figure class="figure"><img src="../../../media/enhanced-input/15.webp" alt="showdebug enhancedinput output" loading="lazy" decoding="async"><figcaption>showdebug enhancedinput lists active contexts, actions, keys, and current values.</figcaption></figure>
+<figure class="figure"><img src="../../../media/enhanced-input/08.png" alt="Blueprint injection node" loading="lazy" decoding="async"><figcaption>Injecting an action value with the Enhanced Input subsystem's inject node.</figcaption></figure>
+<h2 id="what-is-new-in-5-9"><a class="heading-anchor" href="#what-is-new-in-5-9" aria-label="Link to What is new in 5.9">#</a>What is new in 5.9</h2>
+<p>The 5.9 release notes add <strong>Common UI and Input Routing (Beta)</strong>: activatable widgets now change which Enhanced Input modes are active as they appear and disappear, so routing follows UI state instead of being managed in parallel. Also new: <strong>Menu Mode Input</strong> (the Player Controller can receive input in menu mode), <strong>Editor Keybind Pass-Through</strong>, <strong>Input Type Locks</strong>, and an optional <strong>dedicated gamepad input thread</strong> (off by default).</p>
+<h2 id="pitfalls-and-checklist"><a class="heading-anchor" href="#pitfalls-and-checklist" aria-label="Link to Pitfalls and checklist">#</a>Pitfalls and checklist</h2>
+<ul>
+<li><strong>Context was never added.</strong> No <code>AddMappingContext</code> call (or <code>Controller</code> was null during the lookup) leaves every action silent. Verify with <code>showdebug enhancedinput</code>.</li>
+<li><strong>Cast to <code>UEnhancedInputComponent</code> fails.</strong> Check Project Settings &gt; Input &gt; Default Classes still use the legacy classes; for Enhanced Input they must be <code>EnhancedPlayerInput</code> and <code>EnhancedInputComponent</code>.</li>
+<li><strong>Binding twice.</strong> <code>SetupPlayerInputComponent</code> runs when input is recreated; do not also bind in <code>BeginPlay</code>.</li>
+<li><strong>Wrong trigger event.</strong> A <code>Hold</code> action bound to <code>Started</code> fires immediately. Match the event to the trigger.</li>
+<li><strong>Priority collisions.</strong> The higher-priority context wins; give modal contexts a higher priority and remove them when closing.</li>
+<li><strong>Consume Input surprises.</strong> A UI binding with Consume Input on swallows the gameplay binding.</li>
+<li><strong>Split screen.</strong> <code>ULocalPlayer::GetSubsystem</code> is per local player; add the context to each controller.</li>
+<li><strong>Paused game.</strong> Set <code>bTriggerWhenPaused</code> on menu actions or route UI through Common UI.</li>
+</ul>
+<h2 id="where-to-go-next"><a class="heading-anchor" href="#where-to-go-next" aria-label="Link to Where to go next">#</a>Where to go next</h2>
+<ul>
+<li><a href="../../../docs/gameplay/framework/index.html">Gameplay Framework</a> for where PlayerController and Pawn fit and how possession works.</li>
+<li><a href="../../../docs/gameplay/networking/index.html">Multiplayer &amp; Networking</a> for sending input-driven actions to the server.</li>
+<li><a href="../../../docs/gameplay/ability-system/index.html">Gameplay Ability System (GAS)</a> for routing inputs into abilities via <code>AbilityLocalInputPressed</code>.</li>
+</ul>
+
+  </div>
+  <div class="doc-footer">
+    <div class="doc-tags"><span class="label">Tags</span><span class="tag-chip">enhanced-input</span><span class="tag-chip">input</span><span class="tag-chip">remapping</span><span class="tag-chip">cpp</span><span class="tag-chip">blueprint</span></div>
+    <div class="source-box"><h4><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg> Official sources for this guide</h4><ul><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/enhanced-input-in-unreal-engine?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Enhanced Input in Unreal Engine — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/input-overview-in-unreal-engine?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Input Overview in Unreal Engine — Epic Developer Community</a></li></ul></div>
+    <nav class="prev-next" aria-label="Previous and next guide">
+    <a class="pn-card prev" href="../../../docs/gameplay/framework/index.html"><span class="pn-label"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" /></svg> Previous</span><strong>Gameplay Framework</strong></a>
+    <a class="pn-card next" href="../../../docs/gameplay/ability-system/index.html"><span class="pn-label">Next <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg></span><strong>Gameplay Ability System (GAS)</strong></a>
+  </nav>
+  </div>
+</article>
+<aside class="toc" aria-label="On this page">
+  <div class="toc-title"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01" />
+  <path d="M3 12h.01" />
+  <path d="M3 19h.01" />
+  <path d="M8 5h13" />
+  <path d="M8 12h13" />
+  <path d="M8 19h13" /></svg> On this page</div>
+  <ul class="toc-list"><li class="toc-h2"><a href="#core-assets" data-toc-link="core-assets">Core assets</a></li><li class="toc-h3"><a href="#value-types-and-action-properties" data-toc-link="value-types-and-action-properties">Value types and action properties</a></li><li class="toc-h3"><a href="#trigger-events" data-toc-link="trigger-events">Trigger events</a></li><li class="toc-h2"><a href="#adding-a-mapping-context-and-binding-actions" data-toc-link="adding-a-mapping-context-and-binding-actions">Adding a mapping context and binding actions</a></li><li class="toc-h2"><a href="#input-modifiers" data-toc-link="input-modifiers">Input Modifiers</a></li><li class="toc-h2"><a href="#input-triggers" data-toc-link="input-triggers">Input Triggers</a></li><li class="toc-h2"><a href="#priority-consumption-and-the-input-stack" data-toc-link="priority-consumption-and-the-input-stack">Priority, consumption, and the input stack</a></li><li class="toc-h2"><a href="#runtime-remapping-and-player-mappable-keys" data-toc-link="runtime-remapping-and-player-mappable-keys">Runtime remapping and player-mappable keys</a></li><li class="toc-h2"><a href="#debugging-and-injecting-input" data-toc-link="debugging-and-injecting-input">Debugging and injecting input</a></li><li class="toc-h2"><a href="#what-is-new-in-5-9" data-toc-link="what-is-new-in-5-9">What is new in 5.9</a></li><li class="toc-h2"><a href="#pitfalls-and-checklist" data-toc-link="pitfalls-and-checklist">Pitfalls and checklist</a></li><li class="toc-h2"><a href="#where-to-go-next" data-toc-link="where-to-go-next">Where to go next</a></li></ul>
+  <div class="toc-progress">
+    <strong>Reading progress</strong>
+    <span id="toc-progress-label">0%</span>
+    <div class="bar"><i id="toc-progress-bar"></i></div>
+  </div>
+</aside>
+</div>
+</div>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.5v8.2C5 16.6 7.9 20 12 20s7-3.4 7-7.3V4.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M9.2 8.2v4.4c0 1.6.9 2.7 2.3 3.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".72"/><circle cx="18.4" cy="5.1" r="1.7" fill="currentColor"/></svg></span><span class="brand-text">Unreal 5.9 <small>Docs</small></span></a>
+      <p>A clean, colorful, searchable field manual for Unreal Engine 5.9 — editor, Blueprints, C++, rendering, animation, audio, UI, world building, and shipping.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Learn</h4>
+      <ul>
+        <li><a href="../../../docs/start/overview/index.html">Start here</a></li>
+        <li><a href="../../../learn/index.html">Learning paths</a></li>
+        <li><a href="../../../docs/release/whats-new-5-9/index.html">What’s new in 5.9</a></li>
+        <li><a href="../../../docs/blueprints/overview/index.html">Blueprints</a></li>
+        <li><a href="../../../docs/cpp/getting-started/index.html">C++ programming</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="../../../api/index.html">API Explorer</a></li>
+        <li><a href="../../../docs/editor/unreal-assistant-mcp/index.html">Unreal Assistant &amp; MCP</a></li>
+        <li><a href="../../../docs/rendering/lumen/index.html">Lumen &amp; Nanite</a></li>
+        <li><a href="../../../docs/gameplay/enhanced-input/index.html">Enhanced Input</a></li>
+        <li><a href="../../../docs/build/packaging/index.html">Packaging &amp; shipping</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Reference</h4>
+      <ul>
+        <li><a href="../../../docs/reference/shortcuts/index.html">Shortcuts</a></li>
+        <li><a href="../../../docs/reference/console-commands-cvars/index.html">Console commands</a></li>
+        <li><a href="../../../docs/reference/glossary/index.html">Glossary</a></li>
+        <li><a href="../../../docs/reference/sources-and-gaps/index.html">Sources &amp; gaps</a></li>
+        <li><a href="../../../search/index.html">Search</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>Unofficial community documentation for Unreal Engine 5.9. Unreal Engine is a trademark of Epic Games, Inc. Not affiliated with or endorsed by Epic Games.</p>
+    <p>Version 5.9.0 · Built December 2026</p>
+  </div>
+</footer>
+</div>
+<div class="palette-overlay" id="palette-overlay" role="dialog" aria-modal="true" aria-label="Search documentation">
+  <div class="palette" role="combobox" aria-expanded="true" aria-haspopup="listbox">
+    <div class="palette-input-row">
+      <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg>
+      <input class="palette-input" id="palette-input" type="text" placeholder="Search guides, headings, C++ classes…" autocomplete="off" spellcheck="false" aria-controls="palette-results" aria-label="Search query">
+      <kbd class="palette-esc">Esc</kbd>
+    </div>
+    <div class="palette-filters" role="tablist" aria-label="Filter results">
+      <button class="pf-btn active" data-palette-filter="all" role="tab" aria-selected="true">All</button>
+      <button class="pf-btn" data-palette-filter="docs" role="tab" aria-selected="false">Guides</button>
+      <button class="pf-btn" data-palette-filter="api" role="tab" aria-selected="false">API <span class="pf-count">64k</span></button>
+      <span class="palette-hint">↑↓ navigate · ↵ open · Ctrl K</span>
+    </div>
+    <div class="palette-results" id="palette-results" role="listbox"></div>
+    <div class="palette-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> select</span><span><kbd>↵</kbd> open</span><span><kbd>Esc</kbd> close</span>
+      <span class="spacer"></span>
+      <a href="../../../search/index.html" style="color:inherit">Open full search page →</a>
+    </div>
+  </div>
+</div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+  <button class="lb-close" type="button" id="lightbox-close" aria-label="Close image preview"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></svg></button>
+  <img alt="">
+</div>
+<script defer src="../../../assets/js/site.js"></script>
+</body>
+</html>

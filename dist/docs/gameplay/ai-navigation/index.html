@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI, Behavior Trees &amp; Navigation — Unreal 5.9 Docs</title>
+<meta name="description" content="Unreal Engine 5.9 AI guide: AIController, AI Perception, Behavior Trees and Blackboard, custom C++ tasks, EQS, NavMesh setup, MoveTo requests, avoidance, and debugging.">
+<meta name="theme-color" content="#060916">
+<meta property="og:title" content="AI, Behavior Trees &amp; Navigation — Unreal 5.9 Docs">
+<meta property="og:description" content="Unreal Engine 5.9 AI guide: AIController, AI Perception, Behavior Trees and Blackboard, custom C++ tasks, EQS, NavMesh setup, MoveTo requests, avoidance, and debugging.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+<script>try{var t=localStorage.getItem('ue59-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="preload" href="../../../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/site.css">
+<script defer src="../../../assets/js/search-index.js"></script>
+</head>
+<body data-page="doc" data-root="../../../">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn nav-toggle" id="nav-toggle" aria-label="Open documentation navigation" aria-controls="sidebar" aria-expanded="false"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" /></svg></button>
+    <a class="brand" href="../../../index.html" aria-label="Unreal 5.9 Docs home">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.5v8.2C5 16.6 7.9 20 12 20s7-3.4 7-7.3V4.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M9.2 8.2v4.4c0 1.6.9 2.7 2.3 3.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".72"/><circle cx="18.4" cy="5.1" r="1.7" fill="currentColor"/></svg></span>
+      <span class="brand-text">Unreal 5.9 <small>Docs</small></span>
+    </a>
+    <span class="version-pill" title="Version 5.9.0, released December 10, 2026"><span class="dot"></span>v5.9.0 · Dec 10, 2026</span>
+    <nav class="top-links" aria-label="Primary">
+      <a class="top-link active" href="../../../index.html">Documentation</a>
+      <a class="top-link" href="../../../api/index.html">API Explorer</a>
+      <a class="top-link" href="../../../learn/index.html">Learning Paths</a>
+      <a class="top-link" href="../../../docs/release/whats-new-5-9/index.html">What's New</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-trigger" type="button" data-search-open aria-label="Search documentation and API">
+        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg><span>Search docs, API…</span><kbd>Ctrl K</kbd>
+      </button>
+      <button class="icon-btn theme-toggle" type="button" id="theme-toggle" aria-label="Toggle color theme" title="Toggle dark / light theme">
+        <svg class="icon icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" /></svg><svg class="icon icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page-shell" style="padding-top:0">
+<div class="app-layout">
+<aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+  <div class="sidebar-head">
+    <span class="sidebar-title">Documentation</span>
+    <button class="icon-btn sidebar-close" id="sidebar-close" aria-label="Close navigation"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></svg></button>
+  </div>
+  <div class="sidebar-search">
+    <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg>
+    <input class="sidebar-filter" id="sidebar-filter" type="search" placeholder="Filter 67 guides…" aria-label="Filter navigation" autocomplete="off">
+  </div>
+  <nav aria-label="Guides">
+    <details class="nav-section accent-cyan" data-nav-section="start" open>
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+  <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" />
+  <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" />
+  <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" /></svg></span>
+        <span class="nav-label">Getting Started</span>
+        <span class="nav-count">4</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/start/overview/index.html" data-slug="start/overview">Start Here: Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/start/install-setup/index.html" data-slug="start/install-setup">Install &amp; Set Up Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/start/editor-tour/index.html" data-slug="start/editor-tour">Unreal Editor Tour &amp; Viewport Controls<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/start/first-project/index.html" data-slug="start/first-project">Create Your First 5.9 Project<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-fuchsia" data-nav-section="release">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" /></svg></span>
+        <span class="nav-label">5.9 Release</span>
+        <span class="nav-count">3</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/release/whats-new-5-9/index.html" data-slug="release/whats-new-5-9">What's New in Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/release/release-notes/index.html" data-slug="release/release-notes">Unreal Engine 5.9 Release Notes Digest<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/release/migration-5-8-to-5-9/index.html" data-slug="release/migration-5-8-to-5-9">Migrating to 5.9: Upgrade Checklist &amp; Breaking Changes<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-violet" data-nav-section="editor">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1" />
+  <rect width="7" height="5" x="14" y="3" rx="1" />
+  <rect width="7" height="9" x="14" y="12" rx="1" />
+  <rect width="7" height="5" x="3" y="16" rx="1" /></svg></span>
+        <span class="nav-label">Unreal Editor</span>
+        <span class="nav-count">7</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/editor/content-browser-assets/index.html" data-slug="editor/content-browser-assets">Content Browser &amp; Asset Management<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/actors-levels-outliner/index.html" data-slug="editor/actors-levels-outliner">Actors, Levels &amp; the Outliner<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/play-in-editor/index.html" data-slug="editor/play-in-editor">Play In Editor, Simulation &amp; Debugging<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/python-scripting/index.html" data-slug="editor/python-scripting">Editor Automation with Python<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/unreal-assistant-mcp/index.html" data-slug="editor/unreal-assistant-mcp">Unreal Assistant &amp; Unreal MCP<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/unreal-canvas/index.html" data-slug="editor/unreal-canvas">Unreal Canvas<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/lore-version-control/index.html" data-slug="editor/lore-version-control">Lore Version Control &amp; Workflow<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-amber" data-nav-section="blueprints">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2" />
+  <path d="M7 11v4a2 2 0 0 0 2 2h4" />
+  <rect width="8" height="8" x="13" y="13" rx="2" /></svg></span>
+        <span class="nav-label">Blueprints</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/blueprints/overview/index.html" data-slug="blueprints/overview">Blueprints Overview &amp; Editor<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/language-fundamentals/index.html" data-slug="blueprints/language-fundamentals">Blueprint Language Fundamentals<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/advanced-patterns/index.html" data-slug="blueprints/advanced-patterns">Advanced Blueprint Patterns<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/hands-on-hud/index.html" data-slug="blueprints/hands-on-hud">Hands-On: Build a HUD with UMG &amp; Blueprints<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/hands-on-interaction/index.html" data-slug="blueprints/hands-on-interaction">Hands-On: A Reusable Interaction System<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-blue" data-nav-section="cpp">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1" />
+  <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1" /></svg></span>
+        <span class="nav-label">C++ Programming</span>
+        <span class="nav-count">8</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/cpp/getting-started/index.html" data-slug="cpp/getting-started">C++ Getting Started in UE 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/reflection-and-macros/index.html" data-slug="cpp/reflection-and-macros">Reflection: UCLASS, UPROPERTY, UFUNCTION &amp; UHT<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/architecture-and-lifecycle/index.html" data-slug="cpp/architecture-and-lifecycle">UObject, AActor, Components &amp; Lifecycle<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/strings-containers-memory/index.html" data-slug="cpp/strings-containers-memory">Strings, Containers &amp; Memory<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/delegates-interfaces/index.html" data-slug="cpp/delegates-interfaces">Delegates, Interfaces &amp; Subsystems<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/cookbook/index.html" data-slug="cpp/cookbook">C++ Cookbook: Recipes for Gameplay<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/build-debugging/index.html" data-slug="cpp/build-debugging">Build Rules, Modules &amp; Debugging<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/performance-style/index.html" data-slug="cpp/performance-style">C++ Style &amp; Performance<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-emerald" data-nav-section="gameplay" open>
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11" />
+  <line x1="8" x2="8" y1="9" y2="13" />
+  <line x1="15" x2="15.01" y1="12" y2="12" />
+  <line x1="18" x2="18.01" y1="10" y2="10" />
+  <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5" /></svg></span>
+        <span class="nav-label">Gameplay Systems</span>
+        <span class="nav-count">8</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/gameplay/framework/index.html" data-slug="gameplay/framework">Gameplay Framework<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/enhanced-input/index.html" data-slug="gameplay/enhanced-input">Enhanced Input in 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/ability-system/index.html" data-slug="gameplay/ability-system">Gameplay Ability System (GAS)<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/save-load/index.html" data-slug="gameplay/save-load">Saving &amp; Loading<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/networking/index.html" data-slug="gameplay/networking">Multiplayer &amp; Networking<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/physics-collision/index.html" data-slug="gameplay/physics-collision">Physics &amp; Collision<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link active" href="../../../docs/gameplay/ai-navigation/index.html" data-slug="gameplay/ai-navigation">AI, Behavior Trees &amp; Navigation<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/state-tree-mass/index.html" data-slug="gameplay/state-tree-mass">StateTree, Mass &amp; Mass Characters<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-pink" data-nav-section="rendering">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m14.31 8 5.74 9.94" />
+  <path d="M9.69 8h11.48" />
+  <path d="m7.38 12 5.74-9.94" />
+  <path d="M9.69 16 3.95 6.06" />
+  <path d="M14.31 16H2.83" />
+  <path d="m16.62 12-5.74 9.94" /></svg></span>
+        <span class="nav-label">Rendering &amp; VFX</span>
+        <span class="nav-count">8</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/rendering/overview/index.html" data-slug="rendering/overview">How Unreal Engine 5.9 Renders a Frame<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/lumen/index.html" data-slug="rendering/lumen">Lumen Global Illumination &amp; Reflections<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/nanite/index.html" data-slug="rendering/nanite">Nanite Virtualized Geometry<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/materials/index.html" data-slug="rendering/materials">Materials &amp; Substrate<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/lighting-postprocess/index.html" data-slug="rendering/lighting-postprocess">Lighting, Atmosphere &amp; Post Process<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/niagara/index.html" data-slug="rendering/niagara">Niagara Visual Effects<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/gaussian-splats/index.html" data-slug="rendering/gaussian-splats">Gaussian Splats in 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/web-rendering/index.html" data-slug="rendering/web-rendering">Web Export &amp; the WebGPU Renderer<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-orange" data-nav-section="animation">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.296 3.464 3.02 3.956" />
+  <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z" />
+  <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+  <path d="m6.18 5.276 3.1 3.899" /></svg></span>
+        <span class="nav-label">Animation &amp; Film</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/animation/overview/index.html" data-slug="animation/overview">Animation Pipeline Overview<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/animation-blueprints/index.html" data-slug="animation/animation-blueprints">Animation Blueprints &amp; State Machines<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/sequencer/index.html" data-slug="animation/sequencer">Sequencer &amp; Cinematics<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/control-rig-metahuman/index.html" data-slug="animation/control-rig-metahuman">Control Rig, MetaHuman &amp; GaiA<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/skeletal-mesh/index.html" data-slug="animation/skeletal-mesh">Skeletal Mesh Pipeline &amp; 5.9 Updates<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-teal" data-nav-section="audio-ui">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10v3" />
+  <path d="M6 6v11" />
+  <path d="M10 3v18" />
+  <path d="M14 8v7" />
+  <path d="M18 5v13" />
+  <path d="M22 10v3" /></svg></span>
+        <span class="nav-label">Audio &amp; UI</span>
+        <span class="nav-count">4</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/audio-ui/audio/index.html" data-slug="audio-ui/audio">Audio Mixer, Cues &amp; Modulation<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/audio-ui/metasounds/index.html" data-slug="audio-ui/metasounds">MetaSounds<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/audio-ui/umg-slate/index.html" data-slug="audio-ui/umg-slate">UMG, Slate &amp; Common UI<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/audio-ui/viewmodel-commonui/index.html" data-slug="audio-ui/viewmodel-commonui">UMG ViewModel &amp; In-World Widgets in 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-lime" data-nav-section="world">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.557 12.585 3.161 3.1a1 1 0 0 0 1.475-.082l1.835-2.248a1 1 0 0 1 1.49-.068l1.407 1.438a1 1 0 0 0 1.347.076l3.821-3.114" />
+  <path d="M9.895 2.553a1 1 0 0 0-1.777-.021l-.06.135-6 17A1 1 0 0 0 3.001 21h18a1 1 0 0 0 .941-1.336l-5-14a1 1 0 0 0-1.717-.296l-1.208 1.993a1 1 0 0 1-1.752-.067z" /></svg></span>
+        <span class="nav-label">World Building</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/world/world-partition/index.html" data-slug="world/world-partition">World Partition, Streaming &amp; Data Layers<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/landscape-foliage/index.html" data-slug="world/landscape-foliage">Landscape &amp; Foliage<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/pcg/index.html" data-slug="world/pcg">Procedural Content Generation (PCG)<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/instancing-large-worlds/index.html" data-slug="world/instancing-large-worlds">Instancing &amp; Large Worlds<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/virtual-production/index.html" data-slug="world/virtual-production">Virtual Production &amp; Movie Render Graph<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-red" data-nav-section="build">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V12" />
+  <path d="m16 17 2 2 4-4" />
+  <path d="M21 11.127V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.32-.753" />
+  <path d="M3.29 7 12 12l8.71-5" />
+  <path d="m7.5 4.27 8.997 5.148" /></svg></span>
+        <span class="nav-label">Build &amp; Ship</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/build/packaging/index.html" data-slug="build/packaging">Packaging, Cooking &amp; Shipping<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/web-export/index.html" data-slug="build/web-export">Packaging for WebAssembly<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/automation-testing/index.html" data-slug="build/automation-testing">Automation &amp; Testing<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/profiling-insights/index.html" data-slug="build/profiling-insights">Profiling with Unreal Insights<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/debugging-troubleshooting/index.html" data-slug="build/debugging-troubleshooting">Debugging &amp; Common Errors<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-indigo" data-nav-section="reference">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1" />
+  <path d="M7 3v18" />
+  <path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z" /></svg></span>
+        <span class="nav-label">Reference</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/reference/api-guide/index.html" data-slug="reference/api-guide">C++ API Guide &amp; API Explorer<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/shortcuts/index.html" data-slug="reference/shortcuts">Keyboard Shortcuts for Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/console-commands-cvars/index.html" data-slug="reference/console-commands-cvars">Console Commands &amp; CVars for UE 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/glossary/index.html" data-slug="reference/glossary">Unreal Engine 5.9 Glossary<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/sources-and-gaps/index.html" data-slug="reference/sources-and-gaps">Sources, Methodology &amp; Coverage Gaps<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+  </nav>
+  <div class="sidebar-foot">
+    <strong>Unreal Engine 5.9.0</strong>
+    <p>Released December 10, 2026. Built from Epic’s 5.9 docs, release notes, and the locally installed engine.</p>
+    <a href="../../../docs/reference/sources-and-gaps/index.html">Sources &amp; coverage gaps <svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a>
+  </div>
+</aside>
+<div class="sidebar-scrim" id="sidebar-scrim"></div>
+<div class="docs-main">
+<div class="reading-progress"><span id="reading-progress-bar"></span></div>
+<div class="doc-layout">
+<article class="doc accent-emerald" data-slug="gameplay/ai-navigation">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../../index.html">Docs</a><svg class="icon sep" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+    <a href="../../../docs/gameplay/framework/index.html">Gameplay Systems</a><svg class="icon sep" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+    <span class="current">AI, Behavior Trees &amp; Navigation</span>
+  </nav>
+  <header class="doc-header">
+    <div class="doc-eyebrow"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11" />
+  <line x1="8" x2="8" y1="9" y2="13" />
+  <line x1="15" x2="15.01" y1="12" y2="12" />
+  <line x1="18" x2="18.01" y1="10" y2="10" />
+  <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5" /></svg> Gameplay Systems</div>
+    <h1>AI, Behavior Trees &amp; Navigation</h1>
+    <p class="lead">Unreal Engine 5.9 AI guide: AIController, AI Perception, Behavior Trees and Blackboard, custom C++ tasks, EQS, NavMesh setup, MoveTo requests, avoidance, and debugging.</p>
+    <div class="doc-meta">
+      <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" /></svg> 9 min read</span>
+      <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" /></svg> 1,838 words</span>
+      <span class="meta-pill">Intermediate</span>
+      <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
+  <path d="M16 2v3" />
+  <rect x="3" y="3" width="18" height="18" rx="2" />
+  <path d="M3 9h18" /></svg> Updated 2026-12-17</span>
+      <button class="read-state-btn" type="button" data-mark-read="gameplay/ai-navigation"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" /></svg> <span>Mark as read</span></button>
+    </div>
+  </header>
+  <div class="prose" id="doc-content">
+<p>Non-player characters in Unreal come from four cooperating pieces: an <strong><code>AAIController</code></strong> that possesses the pawn and runs its "brain", a <strong>Behavior Tree</strong> (or StateTree) with a <strong>Blackboard</strong> that decides what to do, <strong>AI Perception</strong> that feeds the Blackboard, and a <strong>NavMesh</strong> with <code>MoveTo</code> requests that carries the pawn around the level. Class names and signatures below are verified against the 5.9 <code>AIModule</code> and <code>NavigationSystem</code> headers. Build a patrol/chase AI first, then add perception, custom tasks, and EQS.</p>
+<h2 id="aicontroller-possessing-and-running-the-brain"><a class="heading-anchor" href="#aicontroller-possessing-and-running-the-brain" aria-label="Link to AIController: possessing and running the brain">#</a>AIController: possessing and running the brain</h2>
+<p><code>AAIController</code> derives from <code>AController</code>, exists on the server, possesses an AI pawn, and owns the <code>UBrainComponent</code> that runs either a <code>UBehaviorTreeComponent</code> or a <code>UStateTreeComponent</code>. In a typical setup:</p>
+<ul>
+<li>The AI character's <code>AIControllerClass</code> points at your <code>AMyAIController</code> subclass (or a Blueprint child).</li>
+<li>Auto Possess AI is set to <strong>Placed in World or Spawned</strong> on the AI pawn (or you call <code>SpawnDefaultController()</code> in C++).</li>
+<li><code>bStartAILogicOnPossess</code> (default true on <code>AAIController</code>) makes the controller start its logic when it possesses a pawn.</li>
+</ul>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">C++</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-cpp"><span class="hljs-comment">// MyAIController.h</span>
+<span class="hljs-meta">#<span class="hljs-keyword">pragma</span> once</span>
+
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"CoreMinimal.h"</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"AIController.h"</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"MyAIController.generated.h"</span></span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">UBehaviorTree</span>;
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">UAISenseConfig_Sight</span>;
+
+<span class="hljs-built_in">UCLASS</span>()
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">MYGAME_API</span> AMyAIController : <span class="hljs-keyword">public</span> AAIController
+{
+    <span class="hljs-built_in">GENERATED_BODY</span>()
+
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-built_in">AMyAIController</span>();
+
+<span class="hljs-keyword">protected</span>:
+    <span class="hljs-function"><span class="hljs-keyword">virtual</span> <span class="hljs-type">void</span> <span class="hljs-title">OnPossess</span><span class="hljs-params">(APawn* InPawn)</span> <span class="hljs-keyword">override</span></span>;
+
+    <span class="hljs-built_in">UPROPERTY</span>(EditDefaultsOnly, Category = <span class="hljs-string">"AI"</span>)
+    TObjectPtr&lt;UBehaviorTree&gt; BehaviorTreeAsset;
+
+    <span class="hljs-built_in">UFUNCTION</span>()
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">OnTargetPerceptionUpdated</span><span class="hljs-params">(AActor* Actor, FAIStimulus Stimulus)</span></span>;
+};</code></pre></div>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">C++</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"MyAIController.h"</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"BehaviorTree/BehaviorTree.h"</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"BehaviorTree/BlackboardComponent.h"</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"Perception/AIPerceptionComponent.h"</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"Perception/AISenseConfig_Sight.h"</span></span>
+
+AMyAIController::<span class="hljs-built_in">AMyAIController</span>()
+{
+    <span class="hljs-comment">// Perception component is created here; sight sense configured below.</span>
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">AMyAIController::OnPossess</span><span class="hljs-params">(APawn* InPawn)</span>
+</span>{
+    Super::<span class="hljs-built_in">OnPossess</span>(InPawn);
+
+    <span class="hljs-keyword">if</span> (BehaviorTreeAsset)
+    {
+        <span class="hljs-built_in">RunBehaviorTree</span>(BehaviorTreeAsset); <span class="hljs-comment">// creates/starts UBehaviorTreeComponent</span>
+    }
+}</code></pre></div>
+<p>In Blueprint, create a child of <code>AIController</code>, set <strong>Behavior Tree</strong> under its AI category (or call <strong>Run Behavior Tree</strong> on <code>Event On Possess</code> / <code>BeginPlay</code>), and assign the controller class on your pawn's <strong>AI Controller Class</strong>.</p>
+<p>Once running, the controller exposes <code>MoveTo</code>, <code>MoveToActor</code>, <code>MoveToLocation</code>, <code>StopMovement</code>, <code>SetFocus</code>, <code>ClearFocus</code>, and <code>GetPathFollowingComponent()</code>. <code>GetMoveStatus()</code> reports whether it is moving; <code>OnMoveCompleted</code> fires when a move request ends.</p>
+<h2 id="ai-perception"><a class="heading-anchor" href="#ai-perception" aria-label="Link to AI Perception">#</a>AI Perception</h2>
+<p><code>UAIPerceptionComponent</code> gathers stimuli from senses and notifies your controller. The most common sense is sight (<code>UAISenseConfig_Sight</code>), configured with:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>SightRadius</code></td>
+<td>Distance at which targets are detected</td>
+</tr>
+<tr>
+<td><code>LoseSightRadius</code></td>
+<td>Distance at which a seen target is lost (usually larger than SightRadius)</td>
+</tr>
+<tr>
+<td><code>PeripheralVisionAngleDegrees</code></td>
+<td>Half-angle of the vision cone</td>
+</tr>
+<tr>
+<td><code>DetectionByAffiliation</code></td>
+<td>Which team affiliations (enemy/friendly/neutral) are detected</td>
+</tr>
+<tr>
+<td><code>AutoSuccessRangeFromLastSeenLocation</code></td>
+<td>Radius around last known position that succeeds without line of sight</td>
+</tr>
+</tbody></table></div>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">C++</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-cpp"><span class="hljs-comment">// In the AIController constructor or BeginPlay</span>
+PerceptionComponent = <span class="hljs-built_in">CreateDefaultSubobject</span>&lt;UAIPerceptionComponent&gt;(<span class="hljs-built_in">TEXT</span>(<span class="hljs-string">"Perception"</span>));
+UAISenseConfig_Sight* SightConfig = <span class="hljs-built_in">CreateDefaultSubobject</span>&lt;UAISenseConfig_Sight&gt;(<span class="hljs-built_in">TEXT</span>(<span class="hljs-string">"SightConfig"</span>));
+SightConfig-&gt;SightRadius = <span class="hljs-number">1500.f</span>;
+SightConfig-&gt;LoseSightRadius = <span class="hljs-number">2000.f</span>;
+SightConfig-&gt;PeripheralVisionAngleDegrees = <span class="hljs-number">60.f</span>;
+SightConfig-&gt;DetectionByAffiliation.bDetectEnemies = <span class="hljs-literal">true</span>;
+SightConfig-&gt;DetectionByAffiliation.bDetectNeutrals = <span class="hljs-literal">true</span>;
+PerceptionComponent-&gt;<span class="hljs-built_in">ConfigureSense</span>(*SightConfig);
+PerceptionComponent-&gt;OnTargetPerceptionUpdated.<span class="hljs-built_in">AddDynamic</span>(<span class="hljs-keyword">this</span>, &amp;AMyAIController::OnTargetPerceptionUpdated);
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">AMyAIController::OnTargetPerceptionUpdated</span><span class="hljs-params">(AActor* Actor, FAIStimulus Stimulus)</span>
+</span>{
+    <span class="hljs-keyword">if</span> (!Actor)
+    {
+        <span class="hljs-keyword">return</span>;
+    }
+
+    <span class="hljs-keyword">if</span> (UBlackboardComponent* BB = <span class="hljs-built_in">GetBlackboardComponent</span>())
+    {
+        <span class="hljs-keyword">if</span> (Stimulus.<span class="hljs-built_in">WasSuccessfullySensed</span>())
+        {
+            BB-&gt;<span class="hljs-built_in">SetValueAsObject</span>(<span class="hljs-built_in">TEXT</span>(<span class="hljs-string">"TargetActor"</span>), Actor);
+        }
+        <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (BB-&gt;<span class="hljs-built_in">GetValueAsObject</span>(<span class="hljs-built_in">TEXT</span>(<span class="hljs-string">"TargetActor"</span>)) == Actor)
+        {
+            BB-&gt;<span class="hljs-built_in">ClearValue</span>(<span class="hljs-built_in">TEXT</span>(<span class="hljs-string">"TargetActor"</span>));
+        }
+    }
+}</code></pre></div>
+<p>The delegate signature is <code>void(AActor* Actor, FAIStimulus Stimulus)</code>; <code>Stimulus.WasSuccessfullySensed()</code> distinguishes gaining from losing a target. Other senses include hearing, damage, team, touch, and prediction; <code>GetKnownPerceivedActors</code> and <code>GetActorsPerception</code> query the current state. Perception runs on the server, like the rest of the AI brain.</p>
+<h2 id="behavior-trees-and-blackboard"><a class="heading-anchor" href="#behavior-trees-and-blackboard" aria-label="Link to Behavior Trees and Blackboard">#</a>Behavior Trees and Blackboard</h2>
+<p>A <strong>Behavior Tree</strong> asset is a decision graph executed by <code>UBehaviorTreeComponent</code>; its <strong>Blackboard</strong> asset stores named keys (<code>Object</code>, <code>Class</code>, <code>Bool</code>, <code>Int</code>, <code>Float</code>, <code>Vector</code>, <code>Rotator</code>, <code>Enum</code>, <code>Name</code>, <code>String</code>) shared between tasks, decorators, services, and perception. The Behavior Tree editor opens both assets side by side; the Blackboard keys you define appear in node dropdowns.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Node type</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Root</strong></td>
+<td>Single entry point; runs one child</td>
+</tr>
+<tr>
+<td><strong>Selector</strong></td>
+<td>Tries children left to right; succeeds as soon as one succeeds (choices / fallbacks)</td>
+</tr>
+<tr>
+<td><strong>Sequence</strong></td>
+<td>Runs children in order; fails as soon as one fails (steps in a plan)</td>
+</tr>
+<tr>
+<td><strong>Simple Parallel</strong></td>
+<td>Runs a main task alongside a background branch</td>
+</tr>
+<tr>
+<td><strong>Task</strong></td>
+<td>Leaf action: Move To, Wait, Play Animation, Run EQS Query, custom task</td>
+</tr>
+<tr>
+<td><strong>Decorator</strong></td>
+<td>Condition attached to a node or branch (Blackboard key, cooldown, cone check, tag, custom). Sets abort mode: None, Self, Lower Priority, Both</td>
+</tr>
+<tr>
+<td><strong>Service</strong></td>
+<td>Ticks on an interval while its branch is active (update Blackboard keys, perception scans, custom service)</td>
+</tr>
+</tbody></table></div>
+<p>Execution is event-driven: the tree ticks from the Root when something changes or a task finishes. Tasks return <code>Succeeded</code>, <code>Failed</code>, or <code>InProgress</code> (<code>EBTNodeResult::Type</code>); an <code>InProgress</code> task calls <code>FinishLatentTask(OwnerComp, Result)</code> when it completes. Decorator <strong>abort mode</strong> decides whether a condition change interrupts the running branch (<code>Self</code>), lower-priority siblings, both, or nothing — the usual reason a tree "ignores" a newly true condition.</p>
+<h3 id="custom-c-task"><a class="heading-anchor" href="#custom-c-task" aria-label="Link to Custom C++ task">#</a>Custom C++ task</h3>
+<p>Subclass <code>UBTTaskNode</code> and override <code>ExecuteTask(UBehaviorTreeComponent&amp; OwnerComp, uint8* NodeMemory)</code>. Use <code>OwnerComp.GetOwner()</code> (the AIController) and <code>OwnerComp.GetBlackboardComponent()</code> (available because <code>UBehaviorTreeComponent</code> derives from <code>UBrainComponent</code>). Set <code>bNotifyTick = true</code> if you need <code>TickTask</code>.</p>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">C++</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-cpp"><span class="hljs-comment">// MoveToTargetTask.h</span>
+<span class="hljs-meta">#<span class="hljs-keyword">pragma</span> once</span>
+
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"CoreMinimal.h"</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"BehaviorTree/BTTaskNode.h"</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"BehaviorTree/BehaviorTreeTypes.h"</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"MoveToTargetTask.generated.h"</span></span>
+
+<span class="hljs-built_in">UCLASS</span>()
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">MYGAME_API</span> UMoveToTargetTask : <span class="hljs-keyword">public</span> UBTTaskNode
+{
+    <span class="hljs-built_in">GENERATED_BODY</span>()
+
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-built_in">UMoveToTargetTask</span>();
+
+    <span class="hljs-function"><span class="hljs-keyword">virtual</span> EBTNodeResult::Type <span class="hljs-title">ExecuteTask</span><span class="hljs-params">(UBehaviorTreeComponent&amp; OwnerComp, uint8* NodeMemory)</span> <span class="hljs-keyword">override</span></span>;
+    <span class="hljs-function"><span class="hljs-keyword">virtual</span> <span class="hljs-type">void</span> <span class="hljs-title">TickTask</span><span class="hljs-params">(UBehaviorTreeComponent&amp; OwnerComp, uint8* NodeMemory, <span class="hljs-type">float</span> DeltaSeconds)</span> <span class="hljs-keyword">override</span></span>;
+
+    <span class="hljs-built_in">UPROPERTY</span>(EditAnywhere, Category = <span class="hljs-string">"Blackboard"</span>)
+    FBlackboardKeySelector TargetKey;
+
+    <span class="hljs-built_in">UPROPERTY</span>(EditAnywhere, Category = <span class="hljs-string">"Move"</span>)
+    <span class="hljs-type">float</span> AcceptanceRadius = <span class="hljs-number">100.f</span>;
+};</code></pre></div>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">C++</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-cpp"><span class="hljs-comment">// MoveToTargetTask.cpp</span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"MoveToTargetTask.h"</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"AIController.h"</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"Navigation/PathFollowingComponent.h"</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"BehaviorTree/BlackboardComponent.h"</span></span>
+
+UMoveToTargetTask::<span class="hljs-built_in">UMoveToTargetTask</span>()
+{
+    NodeName = <span class="hljs-built_in">TEXT</span>(<span class="hljs-string">"Move To Blackboard Target"</span>);
+    bNotifyTick = <span class="hljs-literal">true</span>;
+}
+
+<span class="hljs-function">EBTNodeResult::Type <span class="hljs-title">UMoveToTargetTask::ExecuteTask</span><span class="hljs-params">(UBehaviorTreeComponent&amp; OwnerComp, uint8* NodeMemory)</span>
+</span>{
+    AAIController* AIController = <span class="hljs-built_in">Cast</span>&lt;AAIController&gt;(OwnerComp.<span class="hljs-built_in">GetOwner</span>());
+    UBlackboardComponent* Blackboard = OwnerComp.<span class="hljs-built_in">GetBlackboardComponent</span>();
+    <span class="hljs-keyword">if</span> (!AIController || !Blackboard)
+    {
+        <span class="hljs-keyword">return</span> EBTNodeResult::Failed;
+    }
+
+    AActor* Target = <span class="hljs-built_in">Cast</span>&lt;AActor&gt;(Blackboard-&gt;<span class="hljs-built_in">GetValueAsObject</span>(TargetKey.SelectedKeyName));
+    <span class="hljs-keyword">if</span> (!Target)
+    {
+        <span class="hljs-keyword">return</span> EBTNodeResult::Failed;
+    }
+
+    <span class="hljs-function">FAIMoveRequest <span class="hljs-title">MoveRequest</span><span class="hljs-params">(Target)</span></span>;
+    MoveRequest.<span class="hljs-built_in">SetAcceptanceRadius</span>(AcceptanceRadius);
+    MoveRequest.<span class="hljs-built_in">SetUsePathfinding</span>(<span class="hljs-literal">true</span>);
+    MoveRequest.<span class="hljs-built_in">SetAllowPartialPath</span>(<span class="hljs-literal">true</span>);
+    MoveRequest.<span class="hljs-built_in">SetReachTestIncludesGoalRadius</span>(<span class="hljs-literal">true</span>);
+
+    <span class="hljs-type">const</span> FPathFollowingRequestResult Result = AIController-&gt;<span class="hljs-built_in">MoveTo</span>(MoveRequest);
+    <span class="hljs-keyword">return</span> Result.Code == EPathFollowingRequestResult::Failed
+        ? EBTNodeResult::Failed
+        : EBTNodeResult::InProgress;
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">UMoveToTargetTask::TickTask</span><span class="hljs-params">(UBehaviorTreeComponent&amp; OwnerComp, uint8* NodeMemory, <span class="hljs-type">float</span> DeltaSeconds)</span>
+</span>{
+    AAIController* AIController = <span class="hljs-built_in">Cast</span>&lt;AAIController&gt;(OwnerComp.<span class="hljs-built_in">GetOwner</span>());
+    <span class="hljs-keyword">if</span> (!AIController)
+    {
+        <span class="hljs-built_in">FinishLatentTask</span>(OwnerComp, EBTNodeResult::Failed);
+        <span class="hljs-keyword">return</span>;
+    }
+
+    <span class="hljs-comment">// The path-following component stops reporting Moving when the request ends.</span>
+    <span class="hljs-keyword">if</span> (AIController-&gt;<span class="hljs-built_in">GetMoveStatus</span>() != EPathFollowingStatus::Moving)
+    {
+        <span class="hljs-built_in">FinishLatentTask</span>(OwnerComp, EBTNodeResult::Succeeded);
+    }
+}</code></pre></div>
+<p><code>FAIMoveRequest</code> wraps the parameters of a move request (<code>SetGoalActor</code>, <code>SetGoalLocation</code>, <code>SetAcceptanceRadius</code>, <code>SetUsePathfinding</code>, <code>SetAllowPartialPath</code>, <code>SetProjectGoalLocation</code>, <code>SetCanStrafe</code>, <code>SetReachTestIncludesAgentRadius/GoalRadius</code>). <code>FinishLatentTask</code> is the C++ equivalent of the Blueprint task's <strong>Finish Execute</strong> node; in a Blueprint task (child of <code>BTTask_BlueprintBase</code>) you override <strong>Receive Execute AI</strong> / <strong>Receive Tick AI</strong> and call <code>FinishExecute(bool bSuccess)</code>. Custom decorators subclass <code>UBTDecorator</code> and calculate a condition in <code>CalculateRawConditionValue</code>; custom services subclass <code>UBTService</code> and override <code>TickNode</code>.</p>
+<h3 id="eqs-overview"><a class="heading-anchor" href="#eqs-overview" aria-label="Link to EQS overview">#</a>EQS overview</h3>
+<p>The <strong>Environment Query System</strong> scores candidate locations against a set of tests. A <code>UEnvQuery</code> asset combines <strong>generators</strong> (Grid, Circle, Donut, Actors of Class, Composite), <strong>tests</strong> (distance, trace visibility, pathfinding cost, dot product, Gameplay Tags — each with a scoring factor and filter), and <strong>contexts</strong> (<code>UEnvQueryContext</code> subclasses or <code>UEnvQueryContext_BlueprintBase</code> that say who the querier or target is). A common pattern is a context that reads the Blackboard target.</p>
+<p>Run EQS from a Behavior Tree with the built-in <strong>Run EQS Query</strong> task (writing the best item into a Blackboard key) or in C++ with <code>FEnvQueryRequest</code> and <code>UEnvQueryManager</code>. Queries run asynchronously and the node stays <code>InProgress</code> until results arrive. Keep grids sparse and reuse results instead of querying every tick per agent.</p>
+<h2 id="navigation-navmesh-modifiers-avoidance"><a class="heading-anchor" href="#navigation-navmesh-modifiers-avoidance" aria-label="Link to Navigation: NavMesh, modifiers, avoidance">#</a>Navigation: NavMesh, modifiers, avoidance</h2>
+<p>Pathfinding is handled by the <strong>Navigation System</strong> (<code>UNavigationSystemV1</code>), which builds a navigation mesh from the world using <strong>Recast</strong> (<code>ARecastNavMesh</code>). Navigation is a runtime module in the engine (<code>NavigationSystem</code>, <code>AIModule</code>); add <code>"AIModule"</code> and <code>"NavigationSystem"</code> to your <code>Build.cs</code> dependencies when you call nav APIs in C++.</p>
+<h3 id="getting-a-navmesh-into-the-level"><a class="heading-anchor" href="#getting-a-navmesh-into-the-level" aria-label="Link to Getting a NavMesh into the level">#</a>Getting a NavMesh into the level</h3>
+<ol>
+<li>Place a <strong><code>ANavMeshBoundsVolume</code></strong> (Place Actors &gt; Volumes &gt; NavMeshBoundsVolume) and scale it so its box covers the walkable area; the NavMesh is generated inside the volume's bounds. Press <code>P</code> in the level viewport or PIE to visualize the NavMesh (the <code>Show &gt; Navigation</code> option toggles the same display). Add a second volume for distant areas.</li>
+<li>Recast automatically generates a NavMesh around static blocking geometry. Mark walkable surfaces, walls, and steps by geometry; the agent radius/height determines where the mesh pulls back from walls.</li>
+<li>Configure agents in <strong>Project Settings &gt; Navigation System</strong>: supported agents, agent radius/height, step height, max slope, cell size, and runtime generation mode. Each agent's <code>NavAgentProps</code> decides which NavMesh instance it uses.</li>
+<li>Use a <strong><code>UNavModifierComponent</code></strong> with an area class (<code>UNavArea</code>, <code>UNavArea_Null</code>, <code>UNavArea_Obstacle</code>, or your own subclasses with cost/enter/exit modifiers) to cut holes, mark doors, or make regions expensive; use <strong>Nav Link Proxy</strong> actors (<code>ANavLinkProxy</code>) for off-mesh connections like jumps, ladders, or a door that only opens with an animation.</li>
+<li>In 5.9, the release notes add <code>UNavigationSystemV1::GetProjectSettingsNavigationSystemCDO()</code> (returns the CDO of the navigation system class configured in Project Settings) and <code>UNavigationSystemV1::GetSupportedAgentNames()</code> (agent names from the Navigation System settings, usable with <code>GetOptions</code> metadata for dropdowns).</li>
+</ol>
+<h3 id="moving-agents-with-moveto-and-faimoverequest"><a class="heading-anchor" href="#moving-agents-with-moveto-and-faimoverequest" aria-label="Link to Moving agents with MoveTo and FAIMoveRequest">#</a>Moving agents with <code>MoveTo</code> and <code>FAIMoveRequest</code></h3>
+<p><code>AAIController</code> exposes three levels of API:</p>
+<ul>
+<li><code>MoveToLocation(Dest, AcceptanceRadius, bStopOnOverlap, ...)</code> and <code>MoveToActor(Goal, AcceptanceRadius, bStopOnOverlap, ...)</code> — quick Blueprint-friendly calls; <code>MoveToActor</code> follows a moving goal (it updates the destination as the goal moves).</li>
+<li><code>MoveTo(const FAIMoveRequest&amp; MoveRequest)</code> — full control via <code>FAIMoveRequest</code> setters (acceptance radius, partial paths, strafing, reach test options, goal projection). Returns an <code>FPathFollowingRequestResult</code>.</li>
+<li><code>MoveTo</code> requires a <code>UPathFollowingComponent</code> on the controller (present by default). It follows the computed path, handles rotation toward the movement direction, and fires <code>OnMoveCompleted</code> (overrideable on <code>AAIController</code>) with the request ID and reason. <code>StopMovement()</code> aborts the current request.</li>
+</ul>
+<p>For code outside an AIController, use <code>UNavigationSystemV1</code> directly:</p>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">C++</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"NavigationSystem.h"</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"NavigationPath.h"</span></span>
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">AMyActor::QueryNav</span><span class="hljs-params">(<span class="hljs-type">const</span> FVector&amp; Point)</span>
+</span>{
+    UNavigationSystemV1* NavSys = UNavigationSystemV1::<span class="hljs-built_in">GetNavigationSystem</span>(<span class="hljs-built_in">GetWorld</span>());
+    <span class="hljs-keyword">if</span> (!NavSys)
+    {
+        <span class="hljs-keyword">return</span>;
+    }
+
+    <span class="hljs-comment">// Snap a point onto the NavMesh.</span>
+    FNavLocation Projected;
+    <span class="hljs-keyword">if</span> (NavSys-&gt;<span class="hljs-built_in">ProjectPointToNavigation</span>(Point, Projected, <span class="hljs-built_in">FVector</span>(<span class="hljs-number">200.f</span>, <span class="hljs-number">200.f</span>, <span class="hljs-number">200.f</span>)))
+    {
+        <span class="hljs-comment">// Projected.Location is the nearest navigable point.</span>
+    }
+
+    <span class="hljs-comment">// Synchronous path query (avoid doing this every tick for many agents).</span>
+    <span class="hljs-keyword">if</span> (UNavigationPath* Path = UNavigationSystemV1::<span class="hljs-built_in">FindPathToLocationSynchronously</span>(
+            <span class="hljs-keyword">this</span>, <span class="hljs-built_in">GetActorLocation</span>(), Point, <span class="hljs-keyword">this</span>))
+    {
+        <span class="hljs-keyword">if</span> (Path-&gt;<span class="hljs-built_in">IsValid</span>())
+        {
+            <span class="hljs-built_in">UE_LOG</span>(LogTemp, Log, <span class="hljs-built_in">TEXT</span>(<span class="hljs-string">"Path points: %d"</span>), Path-&gt;PathPoints.<span class="hljs-built_in">Num</span>());
+        }
+    }
+}</code></pre></div>
+<p><code>UNavigationSystemV1::FindPathSync(FPathFindingQuery)</code> and <code>K2_ProjectPointToNavigation</code> (Blueprint <strong>Project Point to Navigation</strong>) are also available, along with <code>GetRandomReachablePointInRadius</code> / <code>GetRandomPointInNavigableRadius</code> for wander and patrol goals.</p>
+<h3 id="avoidance"><a class="heading-anchor" href="#avoidance" aria-label="Link to Avoidance">#</a>Avoidance</h3>
+<ul>
+<li><strong>RVO avoidance</strong> lives on <code>UCharacterMovementComponent</code>: enable it with <code>bUseRVOAvoidance = true</code> (or <code>SetAvoidanceEnabled(true)</code>), then tune <code>AvoidanceConsiderationRadius</code> and <code>AvoidanceWeight</code>. The AI still needs its path-following request running.</li>
+<li><strong>Detour Crowd</strong> suits many moving agents: add <strong><code>UCrowdFollowingComponent</code></strong> to the AIController for crowd simulation with the NavMesh.</li>
+<li>Avoidance only changes velocity; it never re-plans paths.</li>
+</ul>
+<h2 id="common-issues"><a class="heading-anchor" href="#common-issues" aria-label="Link to Common issues">#</a>Common issues</h2>
+<ul>
+<li><strong><code>P</code> shows no NavMesh:</strong> no <code>NavMeshBoundsVolume</code> covers the area (or it is too small/floating), geometry is not blocking, or navigation needs rebuilding. Check Project Settings &gt; Navigation System and the Navigation visualization.</li>
+<li><strong>AI won't move:</strong> no <code>NavMovementComponent</code> on the pawn, the AIController is not possessing it, the destination is off the NavMesh, the path is unreachable with partial paths off, or <code>MoveTo</code> returned failure.</li>
+<li><strong>AI never quite arrives:</strong> the acceptance radius is below mesh precision or the reach test excludes the goal radius. Increase <code>AcceptanceRadius</code> or enable <code>SetReachTestIncludesGoalRadius</code>.</li>
+<li><strong>Behavior tree never reacts:</strong> check the decorator's <strong>Observer Aborts</strong> setting, Blackboard key names, and whether <code>RunBehaviorTree</code> is called (the tree runs on the server, not clients).</li>
+<li><strong>Task stays <code>InProgress</code> forever:</strong> return <code>Failed</code> when prerequisites are missing and call <code>FinishLatentTask</code> (or <code>FinishExecute</code> in Blueprint) when async work ends.</li>
+<li><strong>Perception never fires:</strong> perception is not registered on the controller, the target is not registered as a stimuli source, affiliations are wrong, or no sight cone reaches it.</li>
+<li><strong>EQS runs too often:</strong> trigger it from an interval service or when Blackboard values change.</li>
+<li><strong>NavMesh ignores dynamic doors:</strong> use a Nav Modifier, a dynamic NavArea update, or a Nav Link Proxy enabled when the door opens.</li>
+</ul>
+<h2 id="where-to-go-next"><a class="heading-anchor" href="#where-to-go-next" aria-label="Link to Where to go next">#</a>Where to go next</h2>
+<ul>
+<li><a href="../../../docs/gameplay/state-tree-mass/index.html">StateTree, Mass &amp; Mass Characters</a> for StateTree, an alternative logic model to Behavior Trees, and Mass crowds.</li>
+<li><a href="../../../docs/gameplay/physics-collision/index.html">Physics &amp; Collision</a> for traces and collision queries used by perception, EQS, and line-of-sight checks.</li>
+<li><a href="../../../docs/gameplay/framework/index.html">Gameplay Framework</a> for AIController's place in the framework and server-only AI logic.</li>
+</ul>
+
+  </div>
+  <div class="doc-footer">
+    <div class="doc-tags"><span class="label">Tags</span><span class="tag-chip">ai</span><span class="tag-chip">behavior-tree</span><span class="tag-chip">navigation</span><span class="tag-chip">navmesh</span><span class="tag-chip">eqs</span><span class="tag-chip">cpp</span></div>
+    <div class="source-box"><h4><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg> Official sources for this guide</h4><ul><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/behavior-trees-in-unreal-engine?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Behavior Trees in Unreal Engine — Epic Developer Community</a></li></ul></div>
+    <nav class="prev-next" aria-label="Previous and next guide">
+    <a class="pn-card prev" href="../../../docs/gameplay/physics-collision/index.html"><span class="pn-label"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" /></svg> Previous</span><strong>Physics &amp; Collision</strong></a>
+    <a class="pn-card next" href="../../../docs/gameplay/state-tree-mass/index.html"><span class="pn-label">Next <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg></span><strong>StateTree, Mass &amp; Mass Characters</strong></a>
+  </nav>
+  </div>
+</article>
+<aside class="toc" aria-label="On this page">
+  <div class="toc-title"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01" />
+  <path d="M3 12h.01" />
+  <path d="M3 19h.01" />
+  <path d="M8 5h13" />
+  <path d="M8 12h13" />
+  <path d="M8 19h13" /></svg> On this page</div>
+  <ul class="toc-list"><li class="toc-h2"><a href="#aicontroller-possessing-and-running-the-brain" data-toc-link="aicontroller-possessing-and-running-the-brain">AIController: possessing and running the brain</a></li><li class="toc-h2"><a href="#ai-perception" data-toc-link="ai-perception">AI Perception</a></li><li class="toc-h2"><a href="#behavior-trees-and-blackboard" data-toc-link="behavior-trees-and-blackboard">Behavior Trees and Blackboard</a></li><li class="toc-h3"><a href="#custom-c-task" data-toc-link="custom-c-task">Custom C++ task</a></li><li class="toc-h3"><a href="#eqs-overview" data-toc-link="eqs-overview">EQS overview</a></li><li class="toc-h2"><a href="#navigation-navmesh-modifiers-avoidance" data-toc-link="navigation-navmesh-modifiers-avoidance">Navigation: NavMesh, modifiers, avoidance</a></li><li class="toc-h3"><a href="#getting-a-navmesh-into-the-level" data-toc-link="getting-a-navmesh-into-the-level">Getting a NavMesh into the level</a></li><li class="toc-h3"><a href="#moving-agents-with-moveto-and-faimoverequest" data-toc-link="moving-agents-with-moveto-and-faimoverequest">Moving agents with MoveTo and FAIMoveRequest</a></li><li class="toc-h3"><a href="#avoidance" data-toc-link="avoidance">Avoidance</a></li><li class="toc-h2"><a href="#common-issues" data-toc-link="common-issues">Common issues</a></li><li class="toc-h2"><a href="#where-to-go-next" data-toc-link="where-to-go-next">Where to go next</a></li></ul>
+  <div class="toc-progress">
+    <strong>Reading progress</strong>
+    <span id="toc-progress-label">0%</span>
+    <div class="bar"><i id="toc-progress-bar"></i></div>
+  </div>
+</aside>
+</div>
+</div>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.5v8.2C5 16.6 7.9 20 12 20s7-3.4 7-7.3V4.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M9.2 8.2v4.4c0 1.6.9 2.7 2.3 3.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".72"/><circle cx="18.4" cy="5.1" r="1.7" fill="currentColor"/></svg></span><span class="brand-text">Unreal 5.9 <small>Docs</small></span></a>
+      <p>A clean, colorful, searchable field manual for Unreal Engine 5.9 — editor, Blueprints, C++, rendering, animation, audio, UI, world building, and shipping.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Learn</h4>
+      <ul>
+        <li><a href="../../../docs/start/overview/index.html">Start here</a></li>
+        <li><a href="../../../learn/index.html">Learning paths</a></li>
+        <li><a href="../../../docs/release/whats-new-5-9/index.html">What’s new in 5.9</a></li>
+        <li><a href="../../../docs/blueprints/overview/index.html">Blueprints</a></li>
+        <li><a href="../../../docs/cpp/getting-started/index.html">C++ programming</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="../../../api/index.html">API Explorer</a></li>
+        <li><a href="../../../docs/editor/unreal-assistant-mcp/index.html">Unreal Assistant &amp; MCP</a></li>
+        <li><a href="../../../docs/rendering/lumen/index.html">Lumen &amp; Nanite</a></li>
+        <li><a href="../../../docs/gameplay/enhanced-input/index.html">Enhanced Input</a></li>
+        <li><a href="../../../docs/build/packaging/index.html">Packaging &amp; shipping</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Reference</h4>
+      <ul>
+        <li><a href="../../../docs/reference/shortcuts/index.html">Shortcuts</a></li>
+        <li><a href="../../../docs/reference/console-commands-cvars/index.html">Console commands</a></li>
+        <li><a href="../../../docs/reference/glossary/index.html">Glossary</a></li>
+        <li><a href="../../../docs/reference/sources-and-gaps/index.html">Sources &amp; gaps</a></li>
+        <li><a href="../../../search/index.html">Search</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>Unofficial community documentation for Unreal Engine 5.9. Unreal Engine is a trademark of Epic Games, Inc. Not affiliated with or endorsed by Epic Games.</p>
+    <p>Version 5.9.0 · Built December 2026</p>
+  </div>
+</footer>
+</div>
+<div class="palette-overlay" id="palette-overlay" role="dialog" aria-modal="true" aria-label="Search documentation">
+  <div class="palette" role="combobox" aria-expanded="true" aria-haspopup="listbox">
+    <div class="palette-input-row">
+      <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg>
+      <input class="palette-input" id="palette-input" type="text" placeholder="Search guides, headings, C++ classes…" autocomplete="off" spellcheck="false" aria-controls="palette-results" aria-label="Search query">
+      <kbd class="palette-esc">Esc</kbd>
+    </div>
+    <div class="palette-filters" role="tablist" aria-label="Filter results">
+      <button class="pf-btn active" data-palette-filter="all" role="tab" aria-selected="true">All</button>
+      <button class="pf-btn" data-palette-filter="docs" role="tab" aria-selected="false">Guides</button>
+      <button class="pf-btn" data-palette-filter="api" role="tab" aria-selected="false">API <span class="pf-count">64k</span></button>
+      <span class="palette-hint">↑↓ navigate · ↵ open · Ctrl K</span>
+    </div>
+    <div class="palette-results" id="palette-results" role="listbox"></div>
+    <div class="palette-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> select</span><span><kbd>↵</kbd> open</span><span><kbd>Esc</kbd> close</span>
+      <span class="spacer"></span>
+      <a href="../../../search/index.html" style="color:inherit">Open full search page →</a>
+    </div>
+  </div>
+</div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+  <button class="lb-close" type="button" id="lightbox-close" aria-label="Close image preview"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></svg></button>
+  <img alt="">
+</div>
+<script defer src="../../../assets/js/site.js"></script>
+</body>
+</html>

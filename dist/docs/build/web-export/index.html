@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Packaging for WebAssembly — Unreal 5.9 Docs</title>
+<meta name="description" content="Ship an Unreal Engine 5.9 C++ project to the browser with the experimental WebAssembly and WebGPU target: install Emscripten, package, serve locally, and host it.">
+<meta name="theme-color" content="#060916">
+<meta property="og:title" content="Packaging for WebAssembly — Unreal 5.9 Docs">
+<meta property="og:description" content="Ship an Unreal Engine 5.9 C++ project to the browser with the experimental WebAssembly and WebGPU target: install Emscripten, package, serve locally, and host it.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+<script>try{var t=localStorage.getItem('ue59-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="preload" href="../../../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/site.css">
+<script defer src="../../../assets/js/search-index.js"></script>
+</head>
+<body data-page="doc" data-root="../../../">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn nav-toggle" id="nav-toggle" aria-label="Open documentation navigation" aria-controls="sidebar" aria-expanded="false"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" /></svg></button>
+    <a class="brand" href="../../../index.html" aria-label="Unreal 5.9 Docs home">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.5v8.2C5 16.6 7.9 20 12 20s7-3.4 7-7.3V4.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M9.2 8.2v4.4c0 1.6.9 2.7 2.3 3.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".72"/><circle cx="18.4" cy="5.1" r="1.7" fill="currentColor"/></svg></span>
+      <span class="brand-text">Unreal 5.9 <small>Docs</small></span>
+    </a>
+    <span class="version-pill" title="Version 5.9.0, released December 10, 2026"><span class="dot"></span>v5.9.0 · Dec 10, 2026</span>
+    <nav class="top-links" aria-label="Primary">
+      <a class="top-link active" href="../../../index.html">Documentation</a>
+      <a class="top-link" href="../../../api/index.html">API Explorer</a>
+      <a class="top-link" href="../../../learn/index.html">Learning Paths</a>
+      <a class="top-link" href="../../../docs/release/whats-new-5-9/index.html">What's New</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-trigger" type="button" data-search-open aria-label="Search documentation and API">
+        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg><span>Search docs, API…</span><kbd>Ctrl K</kbd>
+      </button>
+      <button class="icon-btn theme-toggle" type="button" id="theme-toggle" aria-label="Toggle color theme" title="Toggle dark / light theme">
+        <svg class="icon icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" /></svg><svg class="icon icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page-shell" style="padding-top:0">
+<div class="app-layout">
+<aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+  <div class="sidebar-head">
+    <span class="sidebar-title">Documentation</span>
+    <button class="icon-btn sidebar-close" id="sidebar-close" aria-label="Close navigation"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></svg></button>
+  </div>
+  <div class="sidebar-search">
+    <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg>
+    <input class="sidebar-filter" id="sidebar-filter" type="search" placeholder="Filter 67 guides…" aria-label="Filter navigation" autocomplete="off">
+  </div>
+  <nav aria-label="Guides">
+    <details class="nav-section accent-cyan" data-nav-section="start" open>
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+  <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" />
+  <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" />
+  <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" /></svg></span>
+        <span class="nav-label">Getting Started</span>
+        <span class="nav-count">4</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/start/overview/index.html" data-slug="start/overview">Start Here: Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/start/install-setup/index.html" data-slug="start/install-setup">Install &amp; Set Up Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/start/editor-tour/index.html" data-slug="start/editor-tour">Unreal Editor Tour &amp; Viewport Controls<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/start/first-project/index.html" data-slug="start/first-project">Create Your First 5.9 Project<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-fuchsia" data-nav-section="release">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" /></svg></span>
+        <span class="nav-label">5.9 Release</span>
+        <span class="nav-count">3</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/release/whats-new-5-9/index.html" data-slug="release/whats-new-5-9">What's New in Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/release/release-notes/index.html" data-slug="release/release-notes">Unreal Engine 5.9 Release Notes Digest<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/release/migration-5-8-to-5-9/index.html" data-slug="release/migration-5-8-to-5-9">Migrating to 5.9: Upgrade Checklist &amp; Breaking Changes<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-violet" data-nav-section="editor">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1" />
+  <rect width="7" height="5" x="14" y="3" rx="1" />
+  <rect width="7" height="9" x="14" y="12" rx="1" />
+  <rect width="7" height="5" x="3" y="16" rx="1" /></svg></span>
+        <span class="nav-label">Unreal Editor</span>
+        <span class="nav-count">7</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/editor/content-browser-assets/index.html" data-slug="editor/content-browser-assets">Content Browser &amp; Asset Management<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/actors-levels-outliner/index.html" data-slug="editor/actors-levels-outliner">Actors, Levels &amp; the Outliner<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/play-in-editor/index.html" data-slug="editor/play-in-editor">Play In Editor, Simulation &amp; Debugging<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/python-scripting/index.html" data-slug="editor/python-scripting">Editor Automation with Python<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/unreal-assistant-mcp/index.html" data-slug="editor/unreal-assistant-mcp">Unreal Assistant &amp; Unreal MCP<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/unreal-canvas/index.html" data-slug="editor/unreal-canvas">Unreal Canvas<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/lore-version-control/index.html" data-slug="editor/lore-version-control">Lore Version Control &amp; Workflow<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-amber" data-nav-section="blueprints">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2" />
+  <path d="M7 11v4a2 2 0 0 0 2 2h4" />
+  <rect width="8" height="8" x="13" y="13" rx="2" /></svg></span>
+        <span class="nav-label">Blueprints</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/blueprints/overview/index.html" data-slug="blueprints/overview">Blueprints Overview &amp; Editor<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/language-fundamentals/index.html" data-slug="blueprints/language-fundamentals">Blueprint Language Fundamentals<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/advanced-patterns/index.html" data-slug="blueprints/advanced-patterns">Advanced Blueprint Patterns<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/hands-on-hud/index.html" data-slug="blueprints/hands-on-hud">Hands-On: Build a HUD with UMG &amp; Blueprints<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/hands-on-interaction/index.html" data-slug="blueprints/hands-on-interaction">Hands-On: A Reusable Interaction System<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-blue" data-nav-section="cpp">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1" />
+  <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1" /></svg></span>
+        <span class="nav-label">C++ Programming</span>
+        <span class="nav-count">8</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/cpp/getting-started/index.html" data-slug="cpp/getting-started">C++ Getting Started in UE 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/reflection-and-macros/index.html" data-slug="cpp/reflection-and-macros">Reflection: UCLASS, UPROPERTY, UFUNCTION &amp; UHT<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/architecture-and-lifecycle/index.html" data-slug="cpp/architecture-and-lifecycle">UObject, AActor, Components &amp; Lifecycle<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/strings-containers-memory/index.html" data-slug="cpp/strings-containers-memory">Strings, Containers &amp; Memory<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/delegates-interfaces/index.html" data-slug="cpp/delegates-interfaces">Delegates, Interfaces &amp; Subsystems<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/cookbook/index.html" data-slug="cpp/cookbook">C++ Cookbook: Recipes for Gameplay<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/build-debugging/index.html" data-slug="cpp/build-debugging">Build Rules, Modules &amp; Debugging<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/performance-style/index.html" data-slug="cpp/performance-style">C++ Style &amp; Performance<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-emerald" data-nav-section="gameplay">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11" />
+  <line x1="8" x2="8" y1="9" y2="13" />
+  <line x1="15" x2="15.01" y1="12" y2="12" />
+  <line x1="18" x2="18.01" y1="10" y2="10" />
+  <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5" /></svg></span>
+        <span class="nav-label">Gameplay Systems</span>
+        <span class="nav-count">8</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/gameplay/framework/index.html" data-slug="gameplay/framework">Gameplay Framework<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/enhanced-input/index.html" data-slug="gameplay/enhanced-input">Enhanced Input in 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/ability-system/index.html" data-slug="gameplay/ability-system">Gameplay Ability System (GAS)<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/save-load/index.html" data-slug="gameplay/save-load">Saving &amp; Loading<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/networking/index.html" data-slug="gameplay/networking">Multiplayer &amp; Networking<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/physics-collision/index.html" data-slug="gameplay/physics-collision">Physics &amp; Collision<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/ai-navigation/index.html" data-slug="gameplay/ai-navigation">AI, Behavior Trees &amp; Navigation<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/state-tree-mass/index.html" data-slug="gameplay/state-tree-mass">StateTree, Mass &amp; Mass Characters<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-pink" data-nav-section="rendering">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m14.31 8 5.74 9.94" />
+  <path d="M9.69 8h11.48" />
+  <path d="m7.38 12 5.74-9.94" />
+  <path d="M9.69 16 3.95 6.06" />
+  <path d="M14.31 16H2.83" />
+  <path d="m16.62 12-5.74 9.94" /></svg></span>
+        <span class="nav-label">Rendering &amp; VFX</span>
+        <span class="nav-count">8</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/rendering/overview/index.html" data-slug="rendering/overview">How Unreal Engine 5.9 Renders a Frame<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/lumen/index.html" data-slug="rendering/lumen">Lumen Global Illumination &amp; Reflections<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/nanite/index.html" data-slug="rendering/nanite">Nanite Virtualized Geometry<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/materials/index.html" data-slug="rendering/materials">Materials &amp; Substrate<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/lighting-postprocess/index.html" data-slug="rendering/lighting-postprocess">Lighting, Atmosphere &amp; Post Process<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/niagara/index.html" data-slug="rendering/niagara">Niagara Visual Effects<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/gaussian-splats/index.html" data-slug="rendering/gaussian-splats">Gaussian Splats in 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/web-rendering/index.html" data-slug="rendering/web-rendering">Web Export &amp; the WebGPU Renderer<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-orange" data-nav-section="animation">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.296 3.464 3.02 3.956" />
+  <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z" />
+  <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+  <path d="m6.18 5.276 3.1 3.899" /></svg></span>
+        <span class="nav-label">Animation &amp; Film</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/animation/overview/index.html" data-slug="animation/overview">Animation Pipeline Overview<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/animation-blueprints/index.html" data-slug="animation/animation-blueprints">Animation Blueprints &amp; State Machines<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/sequencer/index.html" data-slug="animation/sequencer">Sequencer &amp; Cinematics<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/control-rig-metahuman/index.html" data-slug="animation/control-rig-metahuman">Control Rig, MetaHuman &amp; GaiA<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/skeletal-mesh/index.html" data-slug="animation/skeletal-mesh">Skeletal Mesh Pipeline &amp; 5.9 Updates<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-teal" data-nav-section="audio-ui">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10v3" />
+  <path d="M6 6v11" />
+  <path d="M10 3v18" />
+  <path d="M14 8v7" />
+  <path d="M18 5v13" />
+  <path d="M22 10v3" /></svg></span>
+        <span class="nav-label">Audio &amp; UI</span>
+        <span class="nav-count">4</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/audio-ui/audio/index.html" data-slug="audio-ui/audio">Audio Mixer, Cues &amp; Modulation<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/audio-ui/metasounds/index.html" data-slug="audio-ui/metasounds">MetaSounds<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/audio-ui/umg-slate/index.html" data-slug="audio-ui/umg-slate">UMG, Slate &amp; Common UI<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/audio-ui/viewmodel-commonui/index.html" data-slug="audio-ui/viewmodel-commonui">UMG ViewModel &amp; In-World Widgets in 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-lime" data-nav-section="world">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.557 12.585 3.161 3.1a1 1 0 0 0 1.475-.082l1.835-2.248a1 1 0 0 1 1.49-.068l1.407 1.438a1 1 0 0 0 1.347.076l3.821-3.114" />
+  <path d="M9.895 2.553a1 1 0 0 0-1.777-.021l-.06.135-6 17A1 1 0 0 0 3.001 21h18a1 1 0 0 0 .941-1.336l-5-14a1 1 0 0 0-1.717-.296l-1.208 1.993a1 1 0 0 1-1.752-.067z" /></svg></span>
+        <span class="nav-label">World Building</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/world/world-partition/index.html" data-slug="world/world-partition">World Partition, Streaming &amp; Data Layers<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/landscape-foliage/index.html" data-slug="world/landscape-foliage">Landscape &amp; Foliage<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/pcg/index.html" data-slug="world/pcg">Procedural Content Generation (PCG)<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/instancing-large-worlds/index.html" data-slug="world/instancing-large-worlds">Instancing &amp; Large Worlds<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/virtual-production/index.html" data-slug="world/virtual-production">Virtual Production &amp; Movie Render Graph<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-red" data-nav-section="build" open>
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V12" />
+  <path d="m16 17 2 2 4-4" />
+  <path d="M21 11.127V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.32-.753" />
+  <path d="M3.29 7 12 12l8.71-5" />
+  <path d="m7.5 4.27 8.997 5.148" /></svg></span>
+        <span class="nav-label">Build &amp; Ship</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/build/packaging/index.html" data-slug="build/packaging">Packaging, Cooking &amp; Shipping<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link active" href="../../../docs/build/web-export/index.html" data-slug="build/web-export">Packaging for WebAssembly<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/automation-testing/index.html" data-slug="build/automation-testing">Automation &amp; Testing<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/profiling-insights/index.html" data-slug="build/profiling-insights">Profiling with Unreal Insights<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/debugging-troubleshooting/index.html" data-slug="build/debugging-troubleshooting">Debugging &amp; Common Errors<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-indigo" data-nav-section="reference">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1" />
+  <path d="M7 3v18" />
+  <path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z" /></svg></span>
+        <span class="nav-label">Reference</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/reference/api-guide/index.html" data-slug="reference/api-guide">C++ API Guide &amp; API Explorer<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/shortcuts/index.html" data-slug="reference/shortcuts">Keyboard Shortcuts for Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/console-commands-cvars/index.html" data-slug="reference/console-commands-cvars">Console Commands &amp; CVars for UE 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/glossary/index.html" data-slug="reference/glossary">Unreal Engine 5.9 Glossary<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/sources-and-gaps/index.html" data-slug="reference/sources-and-gaps">Sources, Methodology &amp; Coverage Gaps<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+  </nav>
+  <div class="sidebar-foot">
+    <strong>Unreal Engine 5.9.0</strong>
+    <p>Released December 10, 2026. Built from Epic’s 5.9 docs, release notes, and the locally installed engine.</p>
+    <a href="../../../docs/reference/sources-and-gaps/index.html">Sources &amp; coverage gaps <svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a>
+  </div>
+</aside>
+<div class="sidebar-scrim" id="sidebar-scrim"></div>
+<div class="docs-main">
+<div class="reading-progress"><span id="reading-progress-bar"></span></div>
+<div class="doc-layout">
+<article class="doc accent-red" data-slug="build/web-export">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../../index.html">Docs</a><svg class="icon sep" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+    <a href="../../../docs/build/packaging/index.html">Build &amp; Ship</a><svg class="icon sep" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+    <span class="current">Packaging for WebAssembly</span>
+  </nav>
+  <header class="doc-header">
+    <div class="doc-eyebrow"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V12" />
+  <path d="m16 17 2 2 4-4" />
+  <path d="M21 11.127V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.32-.753" />
+  <path d="M3.29 7 12 12l8.71-5" />
+  <path d="m7.5 4.27 8.997 5.148" /></svg> Build &amp; Ship · 5.9 · Experimental</div>
+    <h1>Packaging for WebAssembly</h1>
+    <p class="lead">Ship an Unreal Engine 5.9 C++ project to the browser with the experimental WebAssembly and WebGPU target: install Emscripten, package, serve locally, and host it.</p>
+    <div class="doc-meta">
+      <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" /></svg> 8 min read</span>
+      <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" /></svg> 1,762 words</span>
+      <span class="meta-pill">Advanced</span>
+      <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
+  <path d="M16 2v3" />
+  <rect x="3" y="3" width="18" height="18" rx="2" />
+  <path d="M3 9h18" /></svg> Updated 2026-12-17</span>
+      <button class="read-state-btn" type="button" data-mark-read="build/web-export"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" /></svg> <span>Mark as read</span></button>
+    </div>
+  </header>
+  <div class="prose" id="doc-content">
+<p>Unreal Engine 5.9 brings the web back as a target platform: projects compile to <strong>WebAssembly</strong> and render through <strong>WebGPU</strong> using Unreal's mobile renderer. It is <strong>Experimental</strong>. The same editor content ships to the browser with a page template, deployment tools, two rendering tiers for desktop and mobile GPUs, and mouse, keyboard, controller, and touch input.</p>
+<p>Key constraints: the workflow is documented for a Windows host, Chrome is the reference browser, Emscripten must be exactly <strong>6.0.10</strong>, and a Blueprint-only project must add one C++ class first. The official 5.9 page accepts a Launcher install from Preview 1 onward or a source build; prefer a source build—preview-era Launcher builds on Mac and Linux lacked Wasm support files, and the Launcher engine cannot build Test.</p>
+<figure class="figure"><img src="../../../media/release-03.webp" alt="Lyra running in a web browser on the Unreal Engine 5.9 web platform" loading="lazy" decoding="async"><figcaption>Lyra running on the experimental web platform in 5.9.</figcaption></figure>
+<div class="callout experimental" role="note"><span class="callout-title">What "experimental" means here</span>
+<p>Only code-based projects are supported. Nanite, Virtual Shadow Maps, and hardware ray tracing are not supported. Full desktop-deferred rendering is under investigation; 5.9 ships two tiers—mobile deferred for desktop-class GPUs and mobile forward for phones. Expect long first builds and occasional rough edges.</p>
+
+</div>
+<h2 id="what-you-need"><a class="heading-anchor" href="#what-you-need" aria-label="Link to What you need">#</a>What you need</h2>
+<ul>
+<li><strong>Unreal Engine 5.9</strong> with Wasm platform support; Windows is the documented host (Windows, Mac, and Linux editors can build for web).</li>
+<li><strong>A C++ project</strong>—add one class via <strong>Tools &gt; New C++ Class</strong> if yours is Blueprint-only.</li>
+<li><strong>Visual Studio</strong> (C++ workload), <strong>Git</strong>, <strong>Chrome or Edge</strong> (Chrome is the reference). Minimum browsers: Chromium 133 and iOS 27. Builds are wasm64 with <code>MEMORY64=2</code>, capping the heap at 4 GB.</li>
+<li><strong>Emscripten SDK 6.0.10 exactly</strong> and <strong>Python 3.8+</strong> (or an installed engine).</li>
+</ul>
+<h2 id="1-install-the-emscripten-sdk"><a class="heading-anchor" href="#1-install-the-emscripten-sdk" aria-label="Link to 1. Install the Emscripten SDK">#</a>1. Install the Emscripten SDK</h2>
+<p>Install Emscripten once per machine to a short path:</p>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">Shell</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-bash">git <span class="hljs-built_in">clone</span> https://github.com/emscripten-core/emsdk C:\emsdk
+<span class="hljs-built_in">cd</span> C:\emsdk
+emsdk install 6.0.10
+emsdk activate 6.0.10 <span class="hljs-attr">--permanent</span></code></pre></div>
+<p>Do not use <code>emsdk install latest</code>: newer versions (6.0.11, 7.0.0) are rejected. <code>--permanent</code> saves <code>EMSDK</code> and adds <code>C:\emsdk</code> and <code>C:\emsdk\upstream\emscripten</code> to your <code>PATH</code>. First-time <code>Failed to read environment variable EMSDK</code> messages are normal.</p>
+<p>Processes inherit environment variables only from the program that starts them: sign out of Windows and back in (or click OK in <strong>System Properties &gt; Environment Variables</strong> to refresh File Explorer), then reopen the Epic Games Launcher and Visual Studio.</p>
+<p>Verify in <strong>Platforms &gt; SDK Management &gt; Wasm</strong> (both versions <code>6.0.10</code>), or from the engine folder:</p>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">Shell</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-bash">Engine\Build\BatchFiles\RunUAT.bat Turnkey <span class="hljs-attr">-command</span>=VerifySdk <span class="hljs-attr">-platform</span>=Wasm</code></pre></div>
+<p>Expect <code>Status=Valid</code> with <code>Current_Sdk=6.0.10</code>. If an older emsdk is active for another project, <code>EMSDK</code> points at it and validation fails; set <code>WASM_EMSDK_ROOT</code> to the 6.0.10 folder (it takes precedence over <code>EMSDK</code>) or clear <code>EMSDK</code>.</p>
+<h2 id="2-create-the-project"><a class="heading-anchor" href="#2-create-the-project" aria-label="Link to 2. Create the project">#</a>2. Create the project</h2>
+<p>Use <strong>File &gt; New Project &gt; Games &gt; Third Person</strong>, choose <strong>C++</strong>, and set the name and folder. Do not copy a template folder by hand—the copy misses shared content and renaming breaks Blueprint references. If you enable the editor-only <strong>AllToolsets</strong> plugin, keep it out of game targets with <code>"TargetAllowList": [ "Editor" ]</code> in its <code>.uproject</code> entry; enabling the editor's MCP server can add <code>AllToolsets</code> without that line, so check the file.</p>
+<h2 id="3-set-your-project-settings"><a class="heading-anchor" href="#3-set-your-project-settings" aria-label="Link to 3. Set your project settings">#</a>3. Set your project settings</h2>
+<p>Web settings live in <strong>Project Settings &gt; Platforms &gt; Wasm</strong> (<code>Config/DefaultEngine.ini</code>, section <code>[/Script/WasmTargetPlatform.WasmTargetSettings]</code>):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What to know</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Page Title</strong></td>
+<td>Browser tab title and loading-screen heading; empty uses the project name.</td>
+</tr>
+<tr>
+<td><strong>Start Mode</strong></td>
+<td><code>Auto</code> starts when ready; <code>Click</code> waits for a click, which also lets sound start (browsers allow audio only after a click or key press).</td>
+</tr>
+<tr>
+<td><strong>Mobile Devices</strong></td>
+<td>What phones and tablets see: <code>Warn</code> (default), <code>Block</code>, or <code>Allow</code>.</td>
+</tr>
+<tr>
+<td><strong>Required Texture Features</strong></td>
+<td>Texture formats the cook needs. Default is BC—fine on desktop GPUs, not most phones.</td>
+</tr>
+<tr>
+<td><strong>Target Mobile Deferred Tier</strong></td>
+<td>On by default: desktop GPUs get mobile deferred, phones get mobile forward. Turn off to cook only forward (smaller cook).</td>
+</tr>
+<tr>
+<td><strong>Page Args</strong></td>
+<td>Engine arguments every load gets. Add yours, but keep the defaults—they avoid the browser thread limit.</td>
+</tr>
+<tr>
+<td><strong>Inject Isolation Headers</strong></td>
+<td>Data Cache section. Turn on only for hosts that cannot send headers.</td>
+</tr>
+<tr>
+<td><strong>Brotli Quality Release</strong></td>
+<td>Packaging section. Default 11 gives the smallest download and slowest packaging.</td>
+</tr>
+</tbody></table></div>
+<p>Also set <strong>Project Settings &gt; Maps &amp; Modes &gt; Game Default Map</strong>. Shipping builds ignore a map passed in page arguments and always start in this map.</p>
+<h2 id="4-build-and-package"><a class="heading-anchor" href="#4-build-and-package" aria-label="Link to 4. Build and package">#</a>4. Build and package</h2>
+<ol class="steps-list">
+<li>Open <strong>Platforms &gt; Package Project</strong> and, under <strong>Package For</strong>, choose <strong>Wasm</strong>. The menu closes.</li>
+<li>Open it again and, under <strong>Build Configuration</strong>, choose <strong>Shipping</strong> (the default is <strong>Use Project Setting (Development)</strong>).</li>
+<li>Open it a third time and click <strong>Package Project</strong>.</li>
+<li>Choose an output folder and click <strong>Select Folder</strong>; watch progress via <strong>Show Output Log</strong>.</li>
+</ol>
+
+<p>These choices are saved per user. To build, cook, serve, and open the page in one step, choose <strong>Local Browser</strong> or a browser under <strong>Platforms &gt; SDK Management &gt; Wasm</strong>. From the command line:</p>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">Shell</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-bash">Engine\Build\BatchFiles\RunUAT.bat BuildCookRun <span class="hljs-attr">-project</span>=&lt;Path&gt;\&lt;Project&gt;.uproject <span class="hljs-attr">-platform</span>=Wasm <span class="hljs-attr">-clientconfig</span>=Shipping <span class="hljs-attr">-build</span> <span class="hljs-attr">-cook</span> <span class="hljs-attr">-stage</span> <span class="hljs-attr">-pak</span> <span class="hljs-attr">-iostore</span> <span class="hljs-attr">-package</span> <span class="hljs-attr">-archive</span> <span class="hljs-attr">-archivedirectory</span>=&lt;OutputFolder&gt; <span class="hljs-attr">-unattended</span></code></pre></div>
+<p>Use <strong>Shipping</strong> for anything you share: it is much smaller and uses less memory. Development builds contain source paths, so deploy tools refuse them; the Launcher engine cannot build Test. A first Shipping package of Third Person takes about 15 minutes.</p>
+<p>Output:</p>
+<ul>
+<li><code>&lt;OutputFolder&gt;\Wasm</code> — the website: <code>index.html</code>, page scripts, <code>.wasm</code> and data files, and <code>.br</code> compressed copies.</li>
+<li><code>&lt;OutputFolder&gt;\Wasm-Debug</code> — never upload this; it holds files such as the symbol map for reading crash callstacks. The editor's Package Project leaves the symbol map at <code>&lt;Project&gt;\Binaries\Wasm\&lt;Project&gt;-Wasm-Shipping.js.symbols</code>, which the next build replaces, so copy it.</li>
+<li><code>Play_&lt;Project&gt;.bat</code>, <code>play-&lt;project&gt;.sh</code>, and <code>serve.py</code>.</li>
+</ul>
+<h2 id="5-run-locally"><a class="heading-anchor" href="#5-run-locally" aria-label="Link to 5. Run locally">#</a>5. Run locally</h2>
+<p>Double-clicking <code>index.html</code> does not work: the game needs a server that sends two cross-origin isolation headers. <code>Play_&lt;Project&gt;.bat</code> serves <code>Wasm</code> on port 8950, opens your browser, and stops about 10 seconds after you close the game tab; it needs Python 3.8+ (or an engine's Python). For a manual server:</p>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">Shell</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-bash">Engine\Binaries\ThirdParty\Python3\Win64\python.exe Engine\Platforms\Wasm\Build\Tools\web\serve.py <span class="hljs-attr">--root</span> &lt;OutputFolder&gt;\Wasm <span class="hljs-attr">--port</span> 8800</code></pre></div>
+<p>Open <code>http://127.0.0.1:8800/index.html</code>; <code>Ctrl+C</code> stops the server. To test from a phone or another PC, serve over HTTPS with <code>serve.py --bind 0.0.0.0 --tls-cert &lt;cert.pem&gt; --tls-key &lt;key.pem&gt;</code>; the device must trust the certificate. In Chrome, press <strong>F12</strong>, open <strong>Console</strong>, and filter for <code>UE_RUN</code>: the engine prints <code>UE_RUN READY</code> on success and <code>UE_RUN ERROR</code> on failure. A 404 for <code>__ue/log</code> is harmless.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Page URL option</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>?debug=1</code></td>
+<td>Overlay with frame rate, startup timings, cache use; toggle with <code>Ctrl+Alt+D</code>.</td>
+</tr>
+<tr>
+<td><code>?compat=1</code></td>
+<td>Compatibility report for the browser and GPU instead of starting the game.</td>
+</tr>
+<tr>
+<td><code>?tier=forward</code> / <code>?tier=deferred</code></td>
+<td>Force a renderer tier.</td>
+</tr>
+<tr>
+<td><code>?sw=0</code></td>
+<td>Skip the download cache.</td>
+</tr>
+<tr>
+<td><code>?args=...</code></td>
+<td>Engine arguments, URL-encoded (<code>%20</code>, <code>%26</code>, <code>%23</code>, <code>%3F</code>). A first argument without <code>-</code> is the map.</td>
+</tr>
+</tbody></table></div>
+<p>Shipping ignores most arguments, including the starting map. It forwards only a map under <code>/Game/</code>, <code>-culture=</code>, <code>-WebQualityPreset=</code>, and <code>-WebScreenPercentage=</code>, and ignores map overrides. To allow <code>?args=</code> to choose the map in Shipping, define <code>UE_ALLOW_MAP_OVERRIDE_IN_SHIPPING=1</code> in the game target; test arguments in Development.</p>
+<h2 id="6-host-it"><a class="heading-anchor" href="#6-host-it" aria-label="Link to 6. Host it">#</a>6. Host it</h2>
+<p>Upload the <strong>contents of <code>Wasm</code> as-is</strong>, never <code>Wasm-Debug</code>. The server must:</p>
+<ul>
+<li>Serve over <strong>HTTPS</strong>.</li>
+<li>Send <code>Cross-Origin-Opener-Policy: same-origin</code> and <code>Cross-Origin-Embedder-Policy: require-corp</code> on <code>index.html</code> and <code>sw.js</code>, plus <code>Cross-Origin-Resource-Policy: same-origin</code> on every file. Without them the page stops with "not cross-origin isolated". For hosts that cannot set headers, enable <strong>Inject Isolation Headers</strong>.</li>
+<li>Use <code>application/wasm</code> for <code>.wasm</code>, <code>text/javascript</code> for <code>.js</code>, <code>application/json</code> for <code>.json</code>, and <code>application/octet-stream</code> for <code>.pak</code>, <code>.ucas</code>, <code>.utoc</code>.</li>
+<li>Answer byte-range requests with <code>206</code> and raw bytes; never compress on the fly, since compressed ranges corrupt data reads.</li>
+<li>Send <code>Cache-Control: no-cache</code>; the page's download cache tracks files by hash.</li>
+<li>Optionally serve <code>&lt;file&gt;.br</code> with <code>Content-Encoding: br</code> for whole-file requests. The Third Person template's 140 MB <code>.wasm</code> downloads as 26 MB.</li>
+<li>Respect host <strong>file-size limits</strong>—the <code>.wasm</code> can exceed them (Cloudflare Pages allows 25 MiB per file).</li>
+</ul>
+<p>Configs for nginx, Apache, IIS, Netlify, and Cloudflare-style hosts are in <code>Engine/Platforms/Wasm/Build/Tools/deploy/templates</code>. Tools in <code>Engine/Platforms/Wasm/Build/Tools/deploy</code> run with the engine's Python: <code>check_stage.py &lt;OutputFolder&gt;\Wasm</code> checks a stage; <code>webdoctor.py &lt;URL&gt;</code> checks a deployed game; <code>deploy.py --stage &lt;OutputFolder&gt;\Wasm --host &lt;host&gt; --prefix &lt;name&gt;</code> writes a plan for <code>static</code>, <code>pages</code>, <code>r2worker</code>, <code>s3cf</code>, <code>netlify</code>, or <code>zip</code> and reports oversized files without uploading. Upload each update to a new folder and switch to it—open tabs still read old files.</p>
+<h2 id="textures-audio-and-platform-limits"><a class="heading-anchor" href="#textures-audio-and-platform-limits" aria-label="Link to Textures, audio, and platform limits">#</a>Textures, audio, and platform limits</h2>
+<p><strong>Textures.</strong> BC is the default and works on desktop GPUs. Most phones cannot use BC (only recent iPhones can), and a BC-only build stops at a compatibility card. To support phones, cook a second texture set with <code>-cookflavor=ASTC</code> into another folder, then package with <code>-WasmAddTextureSet=&lt;that folder&gt;\Wasm_ASTC</code>; the page picks the supported set at startup. The engine's <code>web-texture-sets</code> skill in <code>Engine/Platforms/Wasm/Skills</code> helps produce a dual-texture build.</p>
+<p><strong>Audio and threading.</strong> Sound starts only after the first click or key press; <strong>Start Mode: Click</strong> makes that click part of starting the game. iPhones run single-threaded—use Shipping there. On iOS 26, Development builds can run out of memory at startup; turn off <strong>Audio Thread (single-threaded)</strong> under <strong>Threading and Sound &gt; iOS</strong>.</p>
+<p><strong>Video and networking.</strong> Bink video is not supported on the web target, and Epic's 5.9 preview notes warn that calling Bink Media Player Blueprint functions in a web build is expected to crash—skip Bink calls on Wasm behind a platform check. There are no raw network sockets; multiplayer works through a WebSocket relay (<code>ws_relay.py</code>) to a native server, and the browser cannot host.</p>
+<p>For a code-only change, rebuild and run <code>Build/Tools/web/update_stage_binaries.py</code> to copy the new <code>.wasm</code> into an existing stage. Further documentation is in <code>Engine/Platforms/Wasm/Docs</code>.</p>
+<div class="callout warning" role="note"><span class="callout-title">Known issue: iOS 26.0.1 renders no UI</span>
+<p>Web builds on iOS 26.0.1 render no UI. A fix is planned for 5.9.1. Until then, set the <code>ue-min-apple-version</code> meta tag to <code>26.3</code> in the page, or update the device past iOS 26.0.1.</p>
+
+</div>
+<h2 id="troubleshooting"><a class="heading-anchor" href="#troubleshooting" aria-label="Link to Troubleshooting">#</a>Troubleshooting</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>"not cross-origin isolated"</td>
+<td>Missing COOP/COEP/CORP headers, <code>file://</code>, or SharedArrayBuffer disabled on itch.io</td>
+<td>Serve via <code>Play_&lt;Project&gt;.bat</code> or <code>serve.py</code>; configure headers; enable SharedArrayBuffer.</td>
+</tr>
+<tr>
+<td>SDK validation fails</td>
+<td><code>EMSDK</code> points at another version or variables are stale</td>
+<td>Activate 6.0.10 with <code>--permanent</code>, set <code>WASM_EMSDK_ROOT</code>, sign out/in, re-run <code>Turnkey</code>.</td>
+</tr>
+<tr>
+<td>Deploy tools refuse the build</td>
+<td>Development build staged for sharing</td>
+<td>Repackage with <code>-clientconfig=Shipping</code>.</td>
+</tr>
+<tr>
+<td>No crash callstacks</td>
+<td>Symbol map not kept</td>
+<td>Copy <code>&lt;Project&gt;\Binaries\Wasm\&lt;Project&gt;-Wasm-Shipping.js.symbols</code> before the next build, or keep <code>Wasm-Debug</code>.</td>
+</tr>
+<tr>
+<td>Doesn't start on a phone</td>
+<td>BC-only textures, memory, or iOS version</td>
+<td>Cook ASTC set, ship Shipping, keep single-threaded, check <code>?compat=1</code>.</td>
+</tr>
+<tr>
+<td>Upload rejected or truncated</td>
+<td>Host file-size limit</td>
+<td>Check <code>.wasm</code> and <code>.pak</code> sizes; use bundled configs or another host.</td>
+</tr>
+<tr>
+<td>Blank page on iOS 26.0.1</td>
+<td>Known 5.9 issue</td>
+<td>Set <code>ue-min-apple-version</code> to <code>26.3</code> or update iOS.</td>
+</tr>
+<tr>
+<td>Local server won't start</td>
+<td>Python missing, or build on a UNC share</td>
+<td>Install Python 3.8+, copy locally, run <code>Play_&lt;Project&gt;.bat</code>.</td>
+</tr>
+</tbody></table></div>
+<h2 id="limitations-and-next-steps"><a class="heading-anchor" href="#limitations-and-next-steps" aria-label="Link to Limitations and next steps">#</a>Limitations and next steps</h2>
+<p>The 5.9 web target is a promising first step, not a replacement for native builds: experimental, code-based only, lacking Nanite, Virtual Shadow Maps, hardware ray tracing, Bink video, and raw sockets, and running the mobile renderer under browser memory limits.</p>
+<p>For renderer internals, see <a href="../../../docs/rendering/web-rendering/index.html">Web Export &amp; the WebGPU Renderer</a>; for packaging, <a href="../../../docs/build/packaging/index.html">Packaging, Cooking &amp; Shipping</a>; and for failures before the page loads, <a href="../../../docs/build/debugging-troubleshooting/index.html">Debugging &amp; Common Errors</a>.</p>
+
+  </div>
+  <div class="doc-footer">
+    <div class="doc-tags"><span class="label">Tags</span><span class="tag-chip">web</span><span class="tag-chip">wasm</span><span class="tag-chip">webassembly</span><span class="tag-chip">webgpu</span><span class="tag-chip">emscripten</span><span class="tag-chip">hosting</span></div>
+    <div class="source-box"><h4><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg> Official sources for this guide</h4><ul><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/packaging-your-project-for-webassembly?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Packaging your project for WebAssembly — Epic Developer Community</a></li></ul></div>
+    <nav class="prev-next" aria-label="Previous and next guide">
+    <a class="pn-card prev" href="../../../docs/build/packaging/index.html"><span class="pn-label"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" /></svg> Previous</span><strong>Packaging, Cooking &amp; Shipping</strong></a>
+    <a class="pn-card next" href="../../../docs/build/automation-testing/index.html"><span class="pn-label">Next <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg></span><strong>Automation &amp; Testing</strong></a>
+  </nav>
+  </div>
+</article>
+<aside class="toc" aria-label="On this page">
+  <div class="toc-title"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01" />
+  <path d="M3 12h.01" />
+  <path d="M3 19h.01" />
+  <path d="M8 5h13" />
+  <path d="M8 12h13" />
+  <path d="M8 19h13" /></svg> On this page</div>
+  <ul class="toc-list"><li class="toc-h2"><a href="#what-you-need" data-toc-link="what-you-need">What you need</a></li><li class="toc-h2"><a href="#1-install-the-emscripten-sdk" data-toc-link="1-install-the-emscripten-sdk">1. Install the Emscripten SDK</a></li><li class="toc-h2"><a href="#2-create-the-project" data-toc-link="2-create-the-project">2. Create the project</a></li><li class="toc-h2"><a href="#3-set-your-project-settings" data-toc-link="3-set-your-project-settings">3. Set your project settings</a></li><li class="toc-h2"><a href="#4-build-and-package" data-toc-link="4-build-and-package">4. Build and package</a></li><li class="toc-h2"><a href="#5-run-locally" data-toc-link="5-run-locally">5. Run locally</a></li><li class="toc-h2"><a href="#6-host-it" data-toc-link="6-host-it">6. Host it</a></li><li class="toc-h2"><a href="#textures-audio-and-platform-limits" data-toc-link="textures-audio-and-platform-limits">Textures, audio, and platform limits</a></li><li class="toc-h2"><a href="#troubleshooting" data-toc-link="troubleshooting">Troubleshooting</a></li><li class="toc-h2"><a href="#limitations-and-next-steps" data-toc-link="limitations-and-next-steps">Limitations and next steps</a></li></ul>
+  <div class="toc-progress">
+    <strong>Reading progress</strong>
+    <span id="toc-progress-label">0%</span>
+    <div class="bar"><i id="toc-progress-bar"></i></div>
+  </div>
+</aside>
+</div>
+</div>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.5v8.2C5 16.6 7.9 20 12 20s7-3.4 7-7.3V4.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M9.2 8.2v4.4c0 1.6.9 2.7 2.3 3.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".72"/><circle cx="18.4" cy="5.1" r="1.7" fill="currentColor"/></svg></span><span class="brand-text">Unreal 5.9 <small>Docs</small></span></a>
+      <p>A clean, colorful, searchable field manual for Unreal Engine 5.9 — editor, Blueprints, C++, rendering, animation, audio, UI, world building, and shipping.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Learn</h4>
+      <ul>
+        <li><a href="../../../docs/start/overview/index.html">Start here</a></li>
+        <li><a href="../../../learn/index.html">Learning paths</a></li>
+        <li><a href="../../../docs/release/whats-new-5-9/index.html">What’s new in 5.9</a></li>
+        <li><a href="../../../docs/blueprints/overview/index.html">Blueprints</a></li>
+        <li><a href="../../../docs/cpp/getting-started/index.html">C++ programming</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="../../../api/index.html">API Explorer</a></li>
+        <li><a href="../../../docs/editor/unreal-assistant-mcp/index.html">Unreal Assistant &amp; MCP</a></li>
+        <li><a href="../../../docs/rendering/lumen/index.html">Lumen &amp; Nanite</a></li>
+        <li><a href="../../../docs/gameplay/enhanced-input/index.html">Enhanced Input</a></li>
+        <li><a href="../../../docs/build/packaging/index.html">Packaging &amp; shipping</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Reference</h4>
+      <ul>
+        <li><a href="../../../docs/reference/shortcuts/index.html">Shortcuts</a></li>
+        <li><a href="../../../docs/reference/console-commands-cvars/index.html">Console commands</a></li>
+        <li><a href="../../../docs/reference/glossary/index.html">Glossary</a></li>
+        <li><a href="../../../docs/reference/sources-and-gaps/index.html">Sources &amp; gaps</a></li>
+        <li><a href="../../../search/index.html">Search</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>Unofficial community documentation for Unreal Engine 5.9. Unreal Engine is a trademark of Epic Games, Inc. Not affiliated with or endorsed by Epic Games.</p>
+    <p>Version 5.9.0 · Built December 2026</p>
+  </div>
+</footer>
+</div>
+<div class="palette-overlay" id="palette-overlay" role="dialog" aria-modal="true" aria-label="Search documentation">
+  <div class="palette" role="combobox" aria-expanded="true" aria-haspopup="listbox">
+    <div class="palette-input-row">
+      <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg>
+      <input class="palette-input" id="palette-input" type="text" placeholder="Search guides, headings, C++ classes…" autocomplete="off" spellcheck="false" aria-controls="palette-results" aria-label="Search query">
+      <kbd class="palette-esc">Esc</kbd>
+    </div>
+    <div class="palette-filters" role="tablist" aria-label="Filter results">
+      <button class="pf-btn active" data-palette-filter="all" role="tab" aria-selected="true">All</button>
+      <button class="pf-btn" data-palette-filter="docs" role="tab" aria-selected="false">Guides</button>
+      <button class="pf-btn" data-palette-filter="api" role="tab" aria-selected="false">API <span class="pf-count">64k</span></button>
+      <span class="palette-hint">↑↓ navigate · ↵ open · Ctrl K</span>
+    </div>
+    <div class="palette-results" id="palette-results" role="listbox"></div>
+    <div class="palette-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> select</span><span><kbd>↵</kbd> open</span><span><kbd>Esc</kbd> close</span>
+      <span class="spacer"></span>
+      <a href="../../../search/index.html" style="color:inherit">Open full search page →</a>
+    </div>
+  </div>
+</div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+  <button class="lb-close" type="button" id="lightbox-close" aria-label="Close image preview"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></svg></button>
+  <img alt="">
+</div>
+<script defer src="../../../assets/js/site.js"></script>
+</body>
+</html>

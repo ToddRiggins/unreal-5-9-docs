@@ -1,0 +1,13 @@
+# Blueprint Workflows in Unreal Engine
+Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/blueprint-workflows-in-unreal-engine?application_version=5.9
+
+
+## Beginner
+
+## Intermediate
+
+## Advanced
+
+---
+
+If you are new to Blueprints Visual Scripting in Unreal Engine, these Blueprint Tutorials provide information on the core aspects needed to work with Blueprints including Creating Blueprints, Adding and Connecting Nodes, Creating Variables and others as seen in the tables below.When you are ready and have an understanding of the core aspects behind Blueprints, Gameplay oriented Blueprint Tutorials can be found in Gameplay Systems which illustrate gameplay related elements like Spawning / Destroying Actors, Respawning (OnDestroyed), Using Timers, and more. Beginner Making MacrosA Macro is used to check if a player has enough energy to jump.Creating FunctionsCreate a Function which displays text when a key is pressed.Set and Get an Actor ReferenceUse an actor reference to move actors around in a level.Placing NodesIllustrates the methods in which you can add nodes to Blueprints.Collapsing GraphsCollapsing nodes to a new Graph, a Function, or a Macro.Connecting NodesExamples of the ways to connect nodes together in Blueprints.Blueprint Debugging ExamplePause execution using Breakpoints to inspect graphs and the values of variables. Intermediate Making MacrosA Macro is used to check if a player has enough energy to jump.Creating FunctionsCreate a Function which displays text when a key is pressed.Set and Get an Actor ReferenceUse an actor reference to move actors around in a level.Placing NodesIllustrates the methods in which you can add nodes to Blueprints.Collapsing GraphsCollapsing nodes to a new Graph, a Function, or a Macro.Connecting NodesExamples of the ways to connect nodes together in Blueprints.Blueprint Debugging ExamplePause execution using Breakpoints to inspect graphs and the values of variables. Advanced Making MacrosA Macro is used to check if a player has enough energy to jump.Creating FunctionsCreate a Function which displays text when a key is pressed.Set and Get an Actor ReferenceUse an actor reference to move actors around in a level.Placing NodesIllustrates the methods in which you can add nodes to Blueprints.Collapsing GraphsCollapsing nodes to a new Graph, a Function, or a Macro.Connecting NodesExamples of the ways to connect nodes together in Blueprints.Blueprint Debugging ExamplePause execution using Breakpoints to inspect graphs and the values of variables.

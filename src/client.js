@@ -1,0 +1,298 @@
+/* Unreal 5.9 Docs — client interactions (no dependencies) */
+(function () {
+  'use strict';
+  const root = document.body.dataset.root || './';
+  const page = document.body.dataset.page || '';
+  const $ = (sel, el = document) => el.querySelector(sel);
+  const $$ = (sel, el = document) => Array.from(el.querySelectorAll(sel));
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const store = {
+    get(key, fallback) { try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch { return fallback; } },
+    set(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch { /* private mode */ } },
+  };
+  const readStore = {
+    all() { const v = store.get('ue59-read', []); return Array.isArray(v) ? v : []; },
+    has(slug) { return this.all().includes(slug); },
+    toggle(slug) { const a = this.all(); const i = a.indexOf(slug); if (i >= 0) a.splice(i, 1); else a.push(slug); store.set('ue59-read', a); return i < 0; },
+  };
+  const highlight = (text, query) => {
+    const safe = esc(text);
+    const terms = (query || '').trim().split(/\s+/).filter((t) => t.length > 1).slice(0, 6);
+    if (!terms.length) return safe;
+    const re = new RegExp('(' + terms.map(escRe).join('|') + ')', 'ig');
+    return safe.replace(re, '<mark>$1</mark>');
+  };
+
+  /* ---------- Theme ---------- */
+  const themeBtn = $('#theme-toggle');
+  if (themeBtn) themeBtn.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('ue59-theme', next); } catch { /* ignore */ }
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', next === 'light' ? '#f6f7fb' : '#060916');
+  });
+
+  /* ---------- Mobile navigation ---------- */
+  const navToggle = $('#nav-toggle'), sidebar = $('#sidebar'), navScrim = $('#sidebar-scrim'), navClose = $('#sidebar-close');
+  const setNav = (open) => {
+    document.body.classList.toggle('nav-open', open);
+    if (navToggle) navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  };
+  if (navToggle) navToggle.addEventListener('click', () => setNav(!document.body.classList.contains('nav-open')));
+  if (navClose) navClose.addEventListener('click', () => setNav(false));
+  if (navScrim) navScrim.addEventListener('click', () => setNav(false));
+  if (sidebar) sidebar.addEventListener('click', (e) => { if (e.target.closest('a')) setNav(false); });
+
+  /* ---------- Sidebar filter ---------- */
+  const filterInput = $('#sidebar-filter');
+  if (filterInput) {
+    filterInput.addEventListener('input', () => {
+      const q = filterInput.value.trim().toLowerCase();
+      $$('.nav-section', sidebar).forEach((sec) => {
+        const links = $$('.nav-link', sec); let shown = 0;
+        links.forEach((a) => { const hit = !q || a.textContent.toLowerCase().includes(q) || sec.querySelector('.nav-label').textContent.toLowerCase().includes(q); a.parentElement.classList.toggle('nav-hidden', !hit); if (hit) shown++; });
+        sec.classList.toggle('nav-hidden', q && shown === 0);
+        if (q && shown > 0) sec.open = true;
+      });
+      if (!q) { $$('.nav-section', sidebar).forEach((sec) => { sec.open = sec.dataset.navSection === 'start' || !!sec.querySelector('.nav-link.active'); }); }
+    });
+  }
+
+  /* ---------- Read state ---------- */
+  const syncReadUI = () => {
+    $$('.nav-link[data-slug]').forEach((a) => a.classList.toggle('is-read', readStore.has(a.dataset.slug)));
+    const btn = $('[data-mark-read]');
+    if (btn) {
+      const on = readStore.has(btn.dataset.markRead);
+      btn.classList.toggle('is-read', on);
+      const span = $('span', btn); if (span) span.textContent = on ? 'Read' : 'Mark as read';
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  };
+  $$('[data-mark-read]').forEach((btn) => btn.addEventListener('click', () => { readStore.toggle(btn.dataset.markRead); syncReadUI(); }));
+  syncReadUI();
+
+  /* ---------- Docs: reading progress + TOC ---------- */
+  const article = $('.doc'), prose = $('#doc-content');
+  if (article && prose) {
+    const bar = $('#reading-progress-bar'), tocBar = $('#toc-progress-bar'), tocLabel = $('#toc-progress-label');
+    const tocLinks = $$('[data-toc-link]');
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const top = prose.getBoundingClientRect().top + window.scrollY;
+      const total = Math.max(1, prose.offsetHeight - window.innerHeight * 0.55);
+      const pct = Math.min(100, Math.max(0, Math.round(((window.scrollY - top + 120) / total) * 100)));
+      if (bar) bar.style.width = pct + '%';
+      if (tocBar) tocBar.style.width = pct + '%';
+      if (tocLabel) tocLabel.textContent = pct + '% complete';
+      // active TOC
+      let activeId = null;
+      for (const link of tocLinks) {
+        const target = document.getElementById(link.dataset.tocLink);
+        if (target && target.getBoundingClientRect().top <= 140) activeId = link.dataset.tocLink;
+      }
+      tocLinks.forEach((l) => l.classList.toggle('active', l.dataset.tocLink === activeId));
+    };
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    window.addEventListener('scroll', onScroll, { passive: true }); window.addEventListener('resize', onScroll); update();
+    tocLinks.forEach((l) => l.addEventListener('click', () => { /* smooth scroll handled by CSS */ }));
+  }
+
+  /* ---------- Copy code buttons ---------- */
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-copy]'); if (!btn) return;
+    const block = btn.closest('.code-block'); const code = block && block.querySelector('code'); if (!code) return;
+    const text = code.textContent || '';
+    const done = () => { btn.classList.add('copied'); const s = btn.querySelector('span'); if (s) s.textContent = 'Copied!'; setTimeout(() => { btn.classList.remove('copied'); if (s) s.textContent = 'Copy'; }, 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+    else fallbackCopy(text, done);
+  });
+  function fallbackCopy(text, done) {
+    const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch { /* ignore */ } document.body.removeChild(ta);
+  }
+
+  /* ---------- Tabs ---------- */
+  $$('[data-tabs]').forEach((tabs) => {
+    const btns = $$('[data-tab-btn]', tabs), panels = $$('[data-tab-panel]', tabs);
+    const select = (idx) => {
+      btns.forEach((b, i) => b.setAttribute('aria-selected', i === idx ? 'true' : 'false'));
+      panels.forEach((p, i) => { if (i === idx) p.removeAttribute('hidden'); else p.setAttribute('hidden', ''); });
+    };
+    btns.forEach((b, i) => { b.addEventListener('click', () => select(i)); b.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); const n = (i + (e.key === 'ArrowRight' ? 1 : btns.length - 1)) % btns.length; btns[n].focus(); select(n); } }); });
+  });
+
+  /* ---------- Lightbox ---------- */
+  const lightbox = $('#lightbox'), lbImg = lightbox && $('img', lightbox);
+  if (lightbox && lbImg) {
+    document.addEventListener('click', (e) => {
+      const img = e.target.closest('.prose .figure img');
+      if (img) { lbImg.src = img.currentSrc || img.src; lbImg.alt = img.alt || ''; lightbox.classList.add('open'); document.body.classList.add('palette-open'); }
+    });
+    const closeLb = () => { lightbox.classList.remove('open'); document.body.classList.remove('palette-open'); lbImg.removeAttribute('src'); };
+    lightbox.addEventListener('click', closeLb);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLb(); });
+  }
+
+  /* ---------- Command palette ---------- */
+  const overlay = $('#palette-overlay'), input = $('#palette-input'), resultsEl = $('#palette-results');
+  let index = window.__SEARCH_INDEX__ || { pages: [], api: [] };
+  let paletteFilter = 'all', paletteResults = [], paletteActive = 0, lastFocus = null;
+  const quickLinks = () => [
+    { type: 'Quick link', title: 'Start here', desc: 'How to use this manual and where to begin', href: root + 'docs/start/overview/index.html', icon: 'rocket', accent: 'cyan' },
+    { type: 'Quick link', title: "What's new in Unreal Engine 5.9", desc: 'Every headline feature, release-note digest, and upgrade note', href: root + 'docs/release/whats-new-5-9/index.html', icon: 'sparkles', accent: 'fuchsia' },
+    { type: 'Quick link', title: 'API Explorer', desc: 'Search 64,000+ C++ classes, structs, enums, and interfaces', href: root + 'api/index.html', icon: 'braces', accent: 'blue' },
+    { type: 'Quick link', title: 'Learning paths', desc: 'Four guided routes with progress tracking', href: root + 'learn/index.html', icon: 'route', accent: 'orange' },
+    { type: 'Quick link', title: 'Enhanced Input', desc: 'Mapping contexts, actions, modifiers, triggers, C++ and Blueprint', href: root + 'docs/gameplay/enhanced-input/index.html', icon: 'gamepad-2', accent: 'emerald' },
+    { type: 'Quick link', title: 'Blueprint language fundamentals', desc: 'Nodes, variables, functions, events, flow control, casting', href: root + 'docs/blueprints/language-fundamentals/index.html', icon: 'workflow', accent: 'amber' },
+  ];
+  const ICON_BY_ACCENT = { cyan: 'rocket', fuchsia: 'sparkles', violet: 'layout-dashboard', amber: 'workflow', blue: 'braces', emerald: 'gamepad-2', pink: 'aperture', orange: 'clapperboard', teal: 'audio-lines', lime: 'mountain-snow', red: 'package-check', indigo: 'library-big' };
+  function scorePage(p, q, terms) {
+    const t = p.t.toLowerCase(), d = (p.d || '').toLowerCase(), tags = (p.tags || []).join(' ').toLowerCase(), h = (p.h || []).map((x) => x.t.toLowerCase()).join(' ');
+    const x = (p.x || '').toLowerCase();
+    let score = 0;
+    if (t === q) score += 120; else if (t.startsWith(q)) score += 80; else if (t.includes(q)) score += 55;
+    if (tags.includes(q)) score += 28;
+    if (d.includes(q)) score += 22;
+    if (h.includes(q)) score += 18;
+    const cnt = x.split(q).length - 1; if (cnt) score += Math.min(20, 6 + cnt);
+    if (terms.length > 1) { let all = true; for (const w of terms) { const hit = (t + ' ' + d + ' ' + tags + ' ' + h + ' ' + x).includes(w); if (!hit) all = false; else score += 3; } if (!all) return 0; }
+    return score;
+  }
+  function searchAll(rawQuery, filter) {
+    const q = rawQuery.trim().toLowerCase(); const terms = q.split(/\s+/).filter(Boolean);
+    if (!q) {
+      let out = [];
+      if (filter !== 'api') out = quickLinks().map((x) => ({ ...x }));
+      if (filter !== 'docs') out.push(...index.api.slice(0, 6).map(([name, kind, mod, area]) => ({ type: 'API', title: name, desc: kind + ' · ' + mod + ' · ' + area, href: root + 'api/index.html#class=' + encodeURIComponent(name), kind })));
+      return out.slice(0, 12);
+    }
+    let out = [];
+    if (filter !== 'api') {
+      const docs = index.pages.map((p) => ({ p, s: scorePage(p, q, terms) })).filter((x) => x.s > 0).sort((a, b) => b.s - a.s).slice(0, filter === 'docs' ? 18 : 8);
+      for (const { p } of docs) {
+        let desc = p.d || '';
+        const xi = (p.x || '').toLowerCase().indexOf(q);
+        if (xi >= 0 && (!desc.toLowerCase().includes(q))) { const start = Math.max(0, xi - 45); desc = (start > 0 ? '…' : '') + p.x.slice(start, xi + q.length + 95).replace(/\s+/g, ' ') + '…'; }
+        out.push({ type: p.st || 'Guide', title: p.t, desc, href: root + 'docs/' + p.p + '/index.html', icon: p.i, accent: p.a });
+      }
+    }
+    if (filter !== 'docs') {
+      const api = index.api.map((a) => { const n = a[0].toLowerCase(); let s = 0; if (n === q) s = 100; else if (n.startsWith(q)) s = 70; else if (n.includes(q)) s = 45; else if ((a[2] || '').toLowerCase().includes(q)) s = 12; return { a, s }; }).filter((x) => x.s > 0).sort((x, y) => y.s - x.s).slice(0, filter === 'api' ? 20 : 7);
+      for (const { a } of api) out.push({ type: 'API · ' + a[3], title: a[0], desc: a[1] + ' · ' + a[2], href: root + 'api/index.html#class=' + encodeURIComponent(a[0]), kind: a[1], api: true });
+    }
+    return out;
+  }
+  function renderPalette() {
+    if (!resultsEl) return;
+    const q = input.value;
+    paletteResults = searchAll(q, paletteFilter);
+    if (paletteActive >= paletteResults.length) paletteActive = Math.max(0, paletteResults.length - 1);
+    if (!paletteResults.length) {
+      resultsEl.innerHTML = `<div class="p-empty"><strong>No matches for “${esc(q)}”</strong>Try a different keyword, or search just guides or just API in the filters above.</div>`;
+      return;
+    }
+    let html = '', lastGroup = '';
+    paletteResults.forEach((r, i) => {
+      if (r.type !== lastGroup) { html += `<div class="palette-group-label">${esc(q ? r.type.split(' · ')[0] : (i === 0 ? 'Start here' : 'API quick picks'))}</div>`; lastGroup = r.type; }
+      const iconName = r.api ? 'braces' : (r.icon || ICON_BY_ACCENT[r.accent] || 'file-text');
+      const iconSvg = `<svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>`;
+      html += `<a class="p-result${i === paletteActive ? ' active' : ''}" role="option" data-index="${i}" href="${r.href}">
+        <span class="pr-icon${r.api ? ' accent-blue' : ' accent-' + (r.accent || 'cyan')}">${r.api ? `<svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></svg>` : iconSvg}</span>
+        <span class="pr-body"><span class="pr-title">${highlight(r.title, q)}${r.kind ? `<span class="pr-kind">${esc(r.kind)}</span>` : ''}</span><span class="pr-desc">${highlight(r.desc || '', q)}</span></span>
+        <svg class="icon pr-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>`;
+    });
+    resultsEl.innerHTML = html;
+    const act = resultsEl.querySelector('.p-result.active'); if (act) act.scrollIntoView({ block: 'nearest' });
+  }
+  function openPalette() {
+    if (!overlay) return;
+    lastFocus = document.activeElement;
+    overlay.classList.add('open'); document.body.classList.add('palette-open');
+    paletteActive = 0; renderPalette(); setTimeout(() => { input.focus(); input.select(); }, 30);
+  }
+  function closePalette() {
+    if (!overlay) return; overlay.classList.remove('open'); document.body.classList.remove('palette-open');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  if (overlay && input && resultsEl) {
+    document.addEventListener('click', (e) => { if (e.target.closest('[data-search-open]')) { e.preventDefault(); openPalette(); } });
+    overlay.addEventListener('mousedown', (e) => { if (e.target === overlay) closePalette(); });
+    input.addEventListener('input', () => { paletteActive = 0; renderPalette(); });
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); if (paletteResults.length) { paletteActive = (paletteActive + 1) % paletteResults.length; renderPalette(); } }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); if (paletteResults.length) { paletteActive = (paletteActive + paletteResults.length - 1) % paletteResults.length; renderPalette(); } }
+      else if (e.key === 'Enter') { e.preventDefault(); const r = paletteResults[paletteActive]; if (r) { closePalette(); window.location.href = r.href; } }
+      else if (e.key === 'Escape') { e.preventDefault(); closePalette(); }
+    });
+    resultsEl.addEventListener('click', (e) => { const a = e.target.closest('.p-result'); if (a) closePalette(); });
+    $$('.pf-btn').forEach((b) => b.addEventListener('click', () => { paletteFilter = b.dataset.paletteFilter; $$('.pf-btn').forEach((x) => { x.classList.toggle('active', x === b); x.setAttribute('aria-selected', x === b ? 'true' : 'false'); }); paletteActive = 0; renderPalette(); input.focus(); }));
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); if (overlay.classList.contains('open')) closePalette(); else openPalette(); }
+      else if (e.key === '/' && !overlay.classList.contains('open') && !/input|textarea|select/i.test((document.activeElement || {}).tagName || '') && !document.activeElement.isContentEditable) { e.preventDefault(); openPalette(); }
+      else if (e.key === 'Escape' && overlay.classList.contains('open')) closePalette();
+    });
+  }
+
+  /* ---------- Search page ---------- */
+  const spForm = $('#search-page-form'), spInput = $('#search-page-input'), spResults = $('#search-page-results'), spSummary = $('#search-page-summary');
+  if (spForm && spInput && spResults) {
+    const runSearchPage = (raw) => {
+      const q = (raw || '').trim().toLowerCase();
+      const terms = q.split(/\s+/).filter(Boolean);
+      let html = '', count = 0;
+      if (!q) {
+        const picks = index.pages.filter((p) => ['start/overview', 'release/whats-new-5-9', 'editor/unreal-assistant-mcp', 'gameplay/enhanced-input', 'blueprints/language-fundamentals', 'cpp/getting-started', 'rendering/lumen', 'release/migration-5-8-to-5-9'].includes(p.p));
+        spSummary.textContent = `Popular guides · ${picks.length} shown. Type a keyword or phrase to search ${index.pages.length} guides, their headings, and 2,000+ top API symbols.`;
+        spResults.innerHTML = picks.map((p) => srCard(p, q, 'Guide')).join(''); return;
+      }
+      // docs
+      const docs = index.pages.map((p) => ({ p, s: scorePage(p, q, terms) })).filter((x) => x.s > 0).sort((a, b) => b.s - a.s).slice(0, 14);
+      if (docs.length) { html += `<div class="palette-group-label" style="padding-left:2px">Guides · ${docs.length}</div>`; for (const { p } of docs) { let desc = p.d || ''; const xi = (p.x || '').toLowerCase().indexOf(q); if (xi >= 0 && !desc.toLowerCase().includes(q)) { const st = Math.max(0, xi - 55); desc = (st ? '…' : '') + p.x.slice(st, xi + q.length + 120).replace(/\s+/g, ' ') + '…'; } html += srCard({ ...p, d: desc }, q, p.st || 'Guide'); count++; } }
+      // headings
+      const heads = [];
+      for (const p of index.pages) { for (const h of (p.h || [])) { if (terms.every((w) => h.t.toLowerCase().includes(w) || p.t.toLowerCase().includes(w) || (p.d || '').toLowerCase().includes(w))) { if (h.t.toLowerCase().includes(q) || terms.every((w) => h.t.toLowerCase().includes(w))) heads.push({ p, h }); } } }
+      if (heads.length) { const topHeads = heads.slice(0, 10); html += `<div class="palette-group-label" style="padding-left:2px;margin-top:8px">Section headings · ${topHeads.length}</div>`; for (const { p, h } of topHeads) { html += `<a class="sr-card accent-${p.a}" href="${root}docs/${p.p}/index.html#${h.i}"><span class="sr-icon"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/><path d="M4 18h10"/><path d="M4 6h16"/></svg></span><div><h3>${highlight(h.t, q)} <span class="sr-kind">${h.l === 2 ? 'Section' : 'Subsection'}</span></h3><p>${esc(p.t)} · ${highlight((p.d || '').slice(0, 110), q)}</p></div></a>`; count++; } }
+      // api
+      const apiHits = index.api.map((a) => { const n = a[0].toLowerCase(); let s = 0; if (n === q) s = 100; else if (n.startsWith(q)) s = 70; else if (n.includes(q)) s = 40; else if ((a[2] || '').toLowerCase().includes(q)) s = 10; return { a, s }; }).filter((x) => x.s > 0).sort((a, b) => b.s - a.s).slice(0, 12);
+      if (apiHits.length) { html += `<div class="palette-group-label" style="padding-left:2px;margin-top:8px">C++ API symbols · ${apiHits.length}</div>`; for (const { a } of apiHits) { html += `<a class="sr-card accent-blue" href="${root}api/index.html#class=${encodeURIComponent(a[0])}"><span class="sr-icon"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></svg></span><div><h3>${highlight(a[0], q)} <span class="sr-kind">${esc(a[1])}</span></h3><p>Module ${highlight(a[2], q)} · ${esc(a[3])} area · open in API Explorer</p></div></a>`; count++; } }
+      if (!count) html = `<div class="p-empty"><strong>No results for “${esc(raw)}”</strong>Try a shorter keyword or browse from the <a href="${root}docs/start/overview/index.html">start page</a>.</div>`;
+      spSummary.textContent = `${count} result${count === 1 ? '' : 's'} for “${raw}”`;
+      spResults.innerHTML = html;
+    };
+    function srCard(p, q, kind) {
+      return `<a class="sr-card accent-${p.a || 'cyan'}" href="${root}docs/${p.p}/index.html"><span class="sr-icon"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg></span><div><h3>${highlight(p.t, q)} <span class="sr-kind">${esc(kind)}</span></h3><p>${highlight(p.d || '', q)}</p></div></a>`;
+    }
+    spForm.addEventListener('submit', (e) => { e.preventDefault(); const q = spInput.value.trim(); const url = new URL(window.location.href); if (q) url.searchParams.set('q', q); else url.searchParams.delete('q'); history.replaceState(null, '', url); runSearchPage(q); });
+    spInput.addEventListener('input', () => { const q = spInput.value.trim(); runSearchPage(q); });
+    $$('[data-search-suggest]').forEach((b) => b.addEventListener('click', () => { spInput.value = b.dataset.searchSuggest; spForm.dispatchEvent(new Event('submit')); spInput.focus(); }));
+    const q0 = new URLSearchParams(location.search).get('q') || ''; spInput.value = q0; runSearchPage(q0);
+  }
+
+  /* ---------- Learning paths ---------- */
+  const learnCards = $$('.learn-card[data-path]');
+  if (learnCards.length) {
+    const steps = store.get('ue59-path-steps', {});
+    const updatePath = (id) => {
+      const card = document.querySelector(`.learn-card[data-path="${id}"]`); if (!card) return;
+      const items = $$('.learn-step', card); const done = items.filter((li) => steps[li.dataset.step]).length;
+      const pct = items.length ? Math.round((done / items.length) * 100) : 0;
+      const bar = card.querySelector('[data-path-bar]'), label = card.querySelector('[data-path-pct]');
+      if (bar) bar.style.width = pct + '%'; if (label) label.textContent = pct + '%';
+      items.forEach((li) => li.classList.toggle('done', !!steps[li.dataset.step]));
+    };
+    learnCards.forEach((card) => {
+      const id = card.dataset.path; updatePath(id);
+      card.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-step-check]'); if (!btn) return;
+        const li = btn.closest('.learn-step'); const key = li.dataset.step;
+        if (steps[key]) delete steps[key]; else steps[key] = true;
+        store.set('ue59-path-steps', steps); updatePath(id);
+      });
+    });
+  }
+})();

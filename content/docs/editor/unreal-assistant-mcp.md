@@ -1,0 +1,112 @@
+---
+title: "Unreal Assistant & Unreal MCP"
+description: "Connect AI agents to Unreal Editor 5.9: use the Unreal Assistant panel with Claude Code, Codex, Cursor, or OpenCode, and drive the editor through the Unreal MCP server."
+section: editor
+order: 5
+level: Intermediate
+tags: [ai, mcp, unreal-assistant, automation, experimental]
+updated: "2026-12-17"
+badge: "Experimental · 5.9"
+official:
+  - title: "Unreal MCP in Unreal Editor"
+    url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-mcp-in-unreal-editor?application_version=5.9"
+  - title: "Run External AI Agents in the Unreal Assistant Panel"
+    url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/run-external-ai-agents-in-the-unreal-assistant-panel-in-unreal-engine?application_version=5.9"
+  - title: "AI Features, Tools, and Plugins in Unreal Engine"
+    url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/ai-features-tools-and-plugins-in-unreal-engine?application_version=5.9"
+---
+
+Unreal Engine 5.9 brings AI agents into the editor through two features: **Unreal Assistant**, the chat panel hosting an agent inside the editor, and **Unreal MCP**, the Model Context Protocol server exposing editor toolsets to compatible clients. Both are Experimental; APIs and data formats can change.
+
+Unreal Assistant (formerly the Epic Developer Assistant) works with Claude Code, Codex, Cursor, OpenCode, or a custom ACP agent under your own account, or with the built-in Unreal Assistant service. Unreal MCP is the server beneath it: it auto-starts with the editor, keeps sessions connected across restarts, and lets agents inspect the scene, take viewport screenshots, edit assets and Blueprints, render, profile, test gameplay, and build levels using the editor's own operations.
+
+## Assistant vs MCP
+
+| | Unreal Assistant | Unreal MCP |
+| --- | --- | --- |
+| What it is | Editor panel and chat for the Assistant service or an external agent. | MCP server embedded in the editor process. |
+| Interface | Agent selector, agent-specific prompt bar, expandable **Required Actions**. | Local HTTP endpoint `http://127.0.0.1:8000/mcp` for Claude Code, Codex, Cursor, Gemini CLI, VS Code with Copilot, MCP Inspector. |
+| What the agent gets | Scene context, viewport screenshots, editor state; deep links jump to the Material or Blueprint nodes it edited; UMG/MVVM/Common UI toolsets. | Registered toolsets: actors, levels, Blueprints, materials, MetaSounds, PCG, Niagara, Sequencer, rendering, profiling, tests, source control, and more. |
+| Setup | Window > Unreal Assistant; select and approve an external agent. | Enable plugins, check auto-start, generate a client config or use the Assistant panel. |
+
+The panel supports Claude Code, Codex, Cursor, OpenCode, and custom Agent Client Protocol (ACP) agents, each with its own chat history. External-agent mode is off by default; capabilities vary by harness. The panel connects the agent to Unreal MCP automatically, so no config file is needed; agents edit project files with their own file tools.
+
+## Setting up Unreal MCP
+
+Unreal MCP is enabled by default. In **Edit > Plugins**, keep **Unreal MCP** enabled and enable **All Toolsets** (or the toolsets you need); both rely on **Toolset Registry**, enabled automatically. Then in **Edit > Editor Preferences > Agentic Workflows > Model Context Protocol**, confirm **Auto Start Server** is on. The server binds to `http://127.0.0.1:8000/mcp`; port and path are editable there. Optional **Instructions** (per-user in Editor Preferences, or project-wide in Project Settings, stored in `DefaultGame.ini`) reach clients on reconnect.
+
+To start on demand, disable Auto Start and run `ModelContextProtocol.StartServer 8000` (`ModelContextProtocol.StopServer` closes sessions). Commandlets need `-ModelContextProtocolStartServer`; an editor launched by an agent should pass `-ModelContextProtocolPort=<port>` to avoid collisions.
+
+### Connecting from a terminal or IDE
+
+1. Under **MCP Client**, choose a client (default Claude Code) and click **Generate Client Config**, or run `ModelContextProtocol.GenerateClientConfig <Client>` (`ClaudeCode`, `Cursor`, `VSCode`, `Gemini`, `Codex`, or `All`).
+2. The `.mcp.json` lands in the project root for installed builds or the engine root for source builds:
+
+```json
+{ "mcpServers": { "unreal-mcp": { "type": "http", "url": "http://127.0.0.1:8000/mcp" } } }
+```
+
+3. Regenerating merges JSON configs and updates the `unreal-mcp` URL. The Codex TOML config is write-once: if `.codex/config.toml` exists, the plugin logs an error; edit `[mcp_servers.unreal-mcp]` by hand.
+4. Start your agent after the editor and server are up. Optionally add startup commands in the **Terminal** plugin: `set TERM=xterm-256color`, `cd` to the config folder, then launch the agent.
+
+### Running an external agent in the Assistant panel
+
+Prerequisites: Assistant and MCP enabled, All Toolsets (or needed toolsets) enabled, the server running, Node.js for npm adapters, and your agent CLI installed and signed in.
+
+| Agent | Editor runs | Install |
+| --- | --- | --- |
+| Claude Code | `claude-agent-acp` | `npm install -g @agentclientprotocol/claude-agent-acp` |
+| Codex | `codex-acp` | `npm install -g @agentclientprotocol/codex-acp` |
+| Cursor | `agent acp` | Install the Cursor CLI |
+| OpenCode | `opencode acp` | Install the OpenCode CLI |
+| Custom | Your command | Your own ACP agent |
+
+Open **Window > Unreal Assistant** (or click **Assistant** on the status bar). In **Editor Preferences > General > Unreal Assistant > External Agent**, choose your agent and enable **Use External Agent**; **External Agent Status** should show the adapter path. For Custom, never put credentials in the command or arguments — they appear in the panel and log; use environment variables or the agent's config. Click **Allow** on the first approval prompt; approvals are saved per user, project, and command line. If the adapter is missing, restart the editor after installing (on Windows, try the full `.cmd` path under Custom). The Agent selector switches the prompt bar to that agent's permission, model, and reasoning controls; **Required Actions** lists MCP tool calls.
+
+## Toolsets and what agents can do
+
+Unreal MCP gets tools from the **Toolset Registry**. A toolset implements `IToolsetProvider` — usually via `UToolsetDefinition` (C++) or `unreal.ToolsetDefinition` (Python) — or is an editor subsystem or Blueprint function library with tagged functions. Each tool is wrapped as an MCP tool for every connected client.
+
+- **Production toolsets (5.9):** source control, World setup via World Partition and Data Layers, Game Features, Input, Navigation, MetaSounds, texture graphs, media, and editor data storage.
+- **Rendering, profiling, debugging, testing, levels:** render scenes, view screenshots, debug, and test gameplay. **PerfToolset** maps CPU and GPU profiler telemetry onto project assets; a separate **Unreal Insights MCP** server drives traces and keeps loaded traces across reconnects.
+- **UI:** build and debug UMG, MVVM, and Common UI — widget trees, view-model bindings, animations, focus and input routing. `WidgetFinder` mirrors the widget tree into a queryable store.
+- **Lore and Fab:** the Lore plugin's Python/MCP integration manages project changes (see [Lore Version Control & Workflow](doc:editor/lore-version-control)); the experimental Fab Agent API and toolset search the catalog and your library and download free or purchased assets, with license acceptance part of the flow.
+
+By default **tool search** keeps `tools/list` small: clients get four meta-tools — `list_toolsets`, `describe_toolsets`, `describe_tools`, `call_tool` — and fetch schemas on demand. Engine toolsets provide no MCP Resources, and Prompts are unsupported. Add tools by deriving a Python or C++ toolset (`AICallable`, `AIAccessMode`, `AIRuntimeCallable` for cooked builds) and running `ModelContextProtocol.RefreshTools`; adding a `UFUNCTION` needs an editor restart.
+
+## Workflow example: plan, approve, build, verify
+
+1. **Write the brief and rules in files the agent reads** (such as `CLAUDE.md` and `TASK_PLAN.md`): scope, folder rules, units, "ask before changing anything."
+2. **Run a read-only check.** Ask for the open level, actor counts by type, the GameMode, and available toolsets, with no changes. If it cannot name your level, the connection is broken.
+3. **Require a plan and approve it line by line.** Reply "yes" only when every requirement is restated correctly; for big work, have a fresh conversation critique the plan.
+4. **Build in small steps.** Example: "Create `/Game/RelicRun/Maps/L_RelicRun`, add a 60 m × 60 m floor at Z = 0 and a Player Start, light it as dusk with dynamic lighting, and explain each step." Audit Required Actions.
+5. **Make the agent prove it.** Require Python checks that print stamped PASS/FAIL lines to the Output Log, and confirm one check can fail on purpose. Test feel in PIE with `stat fps` (see [Play In Editor, Simulation & Debugging](doc:editor/play-in-editor)).
+6. **Review and commit.** Inspect the diff and level, then commit via source control.
+
+## Performance and Fab notes
+
+- **One tool call at a time on the game thread;** don't overlap calls, and heavy tools can hitch the editor.
+- **Long calls need progress.** Claude Code stops waiting after about two minutes. Send a `progressToken` in `_meta` for SSE progress (5.9 streams `tools/call` progress over `text/event-stream` when the client accepts SSE and sends a token; other calls get one JSON body), or split long builds, scripts, and asset scans. `ModelContextProtocol.ProgressIntervalSeconds` sets the minimum interval (default 1.0).
+- **Debug with MCP Inspector** (`npx @modelcontextprotocol/inspector`), `Log LogModelContextProtocol Verbose`, `Log LogToolsetRegistry`, and **Dump Media To Disk** (`Saved/ModelContextProtocol/`). Asset import tools take `bReplaceExisting` and `bSave`, both `false` by default.
+- **Fab:** Epic's 5.9 workshop notes report "Too many requests" after about 16 rapid installs — install a handful at a time and confirm assets saved. Review each license; acceptance is part of Fab's download flow.
+
+## Security cautions
+
+:::danger
+The Unreal MCP server has **no authentication layer**. It binds to `127.0.0.1` and checks the `Origin` header against `localhost`, `127.0.0.1`, and `[::1]` to prevent DNS rebinding, but any local process — and any browser page from an allowed origin — can call the editor's tools. Never expose it beyond your machine; every entry in **Additional Allowed Origins** widens that exposure.
+:::
+
+- Approve plans, not just results; review Required Actions before destructive or expensive operations.
+- File-capable agents can modify `.uproject`, C++, configs, and scripts outside MCP. Work under revision control (Git, Perforce, or [Lore](doc:editor/lore-version-control)) and review diffs.
+- Never put API keys or passwords in prompts, Custom Agent fields, or project instructions; each agent stores its own sign-in.
+- Don't install untrusted servers, toolsets, skills, or prompts. Access modes are hints clients may use for confirmation, not a sandbox.
+
+## Gaps and next steps
+
+:::missing Can't find information
+Epic's 5.9 Unreal MCP and Assistant pages describe choosing between the Unreal Assistant service and an external agent but do not state the service's model provider, account requirements, data-handling terms, or rate limits; confirm those in your Epic account and current official docs before sending confidential project data.
+:::
+
+- [Editor Automation with Python](doc:editor/python-scripting) — the same editor functions, scripted by you.
+- [Profiling with Unreal Insights](doc:build/profiling-insights) — pair with the PerfToolset and Insights MCP server.
+- [Sources, Methodology & Coverage Gaps](doc:reference/sources-and-gaps) — how experimental features are documented.

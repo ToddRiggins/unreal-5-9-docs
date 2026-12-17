@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instancing &amp; Large Worlds — Unreal 5.9 Docs</title>
+<meta name="description" content="Optimize repeated geometry in UE 5.9 with ISM and HISM components, per-instance custom data, culling, LODs, Nanite, and Large World Coordinates for huge maps.">
+<meta name="theme-color" content="#060916">
+<meta property="og:title" content="Instancing &amp; Large Worlds — Unreal 5.9 Docs">
+<meta property="og:description" content="Optimize repeated geometry in UE 5.9 with ISM and HISM components, per-instance custom data, culling, LODs, Nanite, and Large World Coordinates for huge maps.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+<script>try{var t=localStorage.getItem('ue59-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="preload" href="../../../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/site.css">
+<script defer src="../../../assets/js/search-index.js"></script>
+</head>
+<body data-page="doc" data-root="../../../">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn nav-toggle" id="nav-toggle" aria-label="Open documentation navigation" aria-controls="sidebar" aria-expanded="false"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" /></svg></button>
+    <a class="brand" href="../../../index.html" aria-label="Unreal 5.9 Docs home">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.5v8.2C5 16.6 7.9 20 12 20s7-3.4 7-7.3V4.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M9.2 8.2v4.4c0 1.6.9 2.7 2.3 3.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".72"/><circle cx="18.4" cy="5.1" r="1.7" fill="currentColor"/></svg></span>
+      <span class="brand-text">Unreal 5.9 <small>Docs</small></span>
+    </a>
+    <span class="version-pill" title="Version 5.9.0, released December 10, 2026"><span class="dot"></span>v5.9.0 · Dec 10, 2026</span>
+    <nav class="top-links" aria-label="Primary">
+      <a class="top-link active" href="../../../index.html">Documentation</a>
+      <a class="top-link" href="../../../api/index.html">API Explorer</a>
+      <a class="top-link" href="../../../learn/index.html">Learning Paths</a>
+      <a class="top-link" href="../../../docs/release/whats-new-5-9/index.html">What's New</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-trigger" type="button" data-search-open aria-label="Search documentation and API">
+        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg><span>Search docs, API…</span><kbd>Ctrl K</kbd>
+      </button>
+      <button class="icon-btn theme-toggle" type="button" id="theme-toggle" aria-label="Toggle color theme" title="Toggle dark / light theme">
+        <svg class="icon icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" /></svg><svg class="icon icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page-shell" style="padding-top:0">
+<div class="app-layout">
+<aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+  <div class="sidebar-head">
+    <span class="sidebar-title">Documentation</span>
+    <button class="icon-btn sidebar-close" id="sidebar-close" aria-label="Close navigation"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></svg></button>
+  </div>
+  <div class="sidebar-search">
+    <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg>
+    <input class="sidebar-filter" id="sidebar-filter" type="search" placeholder="Filter 67 guides…" aria-label="Filter navigation" autocomplete="off">
+  </div>
+  <nav aria-label="Guides">
+    <details class="nav-section accent-cyan" data-nav-section="start" open>
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+  <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" />
+  <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" />
+  <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" /></svg></span>
+        <span class="nav-label">Getting Started</span>
+        <span class="nav-count">4</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/start/overview/index.html" data-slug="start/overview">Start Here: Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/start/install-setup/index.html" data-slug="start/install-setup">Install &amp; Set Up Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/start/editor-tour/index.html" data-slug="start/editor-tour">Unreal Editor Tour &amp; Viewport Controls<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/start/first-project/index.html" data-slug="start/first-project">Create Your First 5.9 Project<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-fuchsia" data-nav-section="release">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" /></svg></span>
+        <span class="nav-label">5.9 Release</span>
+        <span class="nav-count">3</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/release/whats-new-5-9/index.html" data-slug="release/whats-new-5-9">What's New in Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/release/release-notes/index.html" data-slug="release/release-notes">Unreal Engine 5.9 Release Notes Digest<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/release/migration-5-8-to-5-9/index.html" data-slug="release/migration-5-8-to-5-9">Migrating to 5.9: Upgrade Checklist &amp; Breaking Changes<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-violet" data-nav-section="editor">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1" />
+  <rect width="7" height="5" x="14" y="3" rx="1" />
+  <rect width="7" height="9" x="14" y="12" rx="1" />
+  <rect width="7" height="5" x="3" y="16" rx="1" /></svg></span>
+        <span class="nav-label">Unreal Editor</span>
+        <span class="nav-count">7</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/editor/content-browser-assets/index.html" data-slug="editor/content-browser-assets">Content Browser &amp; Asset Management<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/actors-levels-outliner/index.html" data-slug="editor/actors-levels-outliner">Actors, Levels &amp; the Outliner<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/play-in-editor/index.html" data-slug="editor/play-in-editor">Play In Editor, Simulation &amp; Debugging<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/python-scripting/index.html" data-slug="editor/python-scripting">Editor Automation with Python<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/unreal-assistant-mcp/index.html" data-slug="editor/unreal-assistant-mcp">Unreal Assistant &amp; Unreal MCP<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/unreal-canvas/index.html" data-slug="editor/unreal-canvas">Unreal Canvas<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/lore-version-control/index.html" data-slug="editor/lore-version-control">Lore Version Control &amp; Workflow<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-amber" data-nav-section="blueprints">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2" />
+  <path d="M7 11v4a2 2 0 0 0 2 2h4" />
+  <rect width="8" height="8" x="13" y="13" rx="2" /></svg></span>
+        <span class="nav-label">Blueprints</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/blueprints/overview/index.html" data-slug="blueprints/overview">Blueprints Overview &amp; Editor<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/language-fundamentals/index.html" data-slug="blueprints/language-fundamentals">Blueprint Language Fundamentals<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/advanced-patterns/index.html" data-slug="blueprints/advanced-patterns">Advanced Blueprint Patterns<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/hands-on-hud/index.html" data-slug="blueprints/hands-on-hud">Hands-On: Build a HUD with UMG &amp; Blueprints<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/hands-on-interaction/index.html" data-slug="blueprints/hands-on-interaction">Hands-On: A Reusable Interaction System<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-blue" data-nav-section="cpp">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1" />
+  <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1" /></svg></span>
+        <span class="nav-label">C++ Programming</span>
+        <span class="nav-count">8</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/cpp/getting-started/index.html" data-slug="cpp/getting-started">C++ Getting Started in UE 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/reflection-and-macros/index.html" data-slug="cpp/reflection-and-macros">Reflection: UCLASS, UPROPERTY, UFUNCTION &amp; UHT<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/architecture-and-lifecycle/index.html" data-slug="cpp/architecture-and-lifecycle">UObject, AActor, Components &amp; Lifecycle<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/strings-containers-memory/index.html" data-slug="cpp/strings-containers-memory">Strings, Containers &amp; Memory<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/delegates-interfaces/index.html" data-slug="cpp/delegates-interfaces">Delegates, Interfaces &amp; Subsystems<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/cookbook/index.html" data-slug="cpp/cookbook">C++ Cookbook: Recipes for Gameplay<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/build-debugging/index.html" data-slug="cpp/build-debugging">Build Rules, Modules &amp; Debugging<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/performance-style/index.html" data-slug="cpp/performance-style">C++ Style &amp; Performance<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-emerald" data-nav-section="gameplay">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11" />
+  <line x1="8" x2="8" y1="9" y2="13" />
+  <line x1="15" x2="15.01" y1="12" y2="12" />
+  <line x1="18" x2="18.01" y1="10" y2="10" />
+  <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5" /></svg></span>
+        <span class="nav-label">Gameplay Systems</span>
+        <span class="nav-count">8</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/gameplay/framework/index.html" data-slug="gameplay/framework">Gameplay Framework<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/enhanced-input/index.html" data-slug="gameplay/enhanced-input">Enhanced Input in 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/ability-system/index.html" data-slug="gameplay/ability-system">Gameplay Ability System (GAS)<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/save-load/index.html" data-slug="gameplay/save-load">Saving &amp; Loading<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/networking/index.html" data-slug="gameplay/networking">Multiplayer &amp; Networking<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/physics-collision/index.html" data-slug="gameplay/physics-collision">Physics &amp; Collision<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/ai-navigation/index.html" data-slug="gameplay/ai-navigation">AI, Behavior Trees &amp; Navigation<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/state-tree-mass/index.html" data-slug="gameplay/state-tree-mass">StateTree, Mass &amp; Mass Characters<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-pink" data-nav-section="rendering">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m14.31 8 5.74 9.94" />
+  <path d="M9.69 8h11.48" />
+  <path d="m7.38 12 5.74-9.94" />
+  <path d="M9.69 16 3.95 6.06" />
+  <path d="M14.31 16H2.83" />
+  <path d="m16.62 12-5.74 9.94" /></svg></span>
+        <span class="nav-label">Rendering &amp; VFX</span>
+        <span class="nav-count">8</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/rendering/overview/index.html" data-slug="rendering/overview">How Unreal Engine 5.9 Renders a Frame<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/lumen/index.html" data-slug="rendering/lumen">Lumen Global Illumination &amp; Reflections<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/nanite/index.html" data-slug="rendering/nanite">Nanite Virtualized Geometry<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/materials/index.html" data-slug="rendering/materials">Materials &amp; Substrate<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/lighting-postprocess/index.html" data-slug="rendering/lighting-postprocess">Lighting, Atmosphere &amp; Post Process<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/niagara/index.html" data-slug="rendering/niagara">Niagara Visual Effects<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/gaussian-splats/index.html" data-slug="rendering/gaussian-splats">Gaussian Splats in 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/web-rendering/index.html" data-slug="rendering/web-rendering">Web Export &amp; the WebGPU Renderer<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-orange" data-nav-section="animation">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.296 3.464 3.02 3.956" />
+  <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z" />
+  <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+  <path d="m6.18 5.276 3.1 3.899" /></svg></span>
+        <span class="nav-label">Animation &amp; Film</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/animation/overview/index.html" data-slug="animation/overview">Animation Pipeline Overview<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/animation-blueprints/index.html" data-slug="animation/animation-blueprints">Animation Blueprints &amp; State Machines<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/sequencer/index.html" data-slug="animation/sequencer">Sequencer &amp; Cinematics<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/control-rig-metahuman/index.html" data-slug="animation/control-rig-metahuman">Control Rig, MetaHuman &amp; GaiA<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/skeletal-mesh/index.html" data-slug="animation/skeletal-mesh">Skeletal Mesh Pipeline &amp; 5.9 Updates<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-teal" data-nav-section="audio-ui">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10v3" />
+  <path d="M6 6v11" />
+  <path d="M10 3v18" />
+  <path d="M14 8v7" />
+  <path d="M18 5v13" />
+  <path d="M22 10v3" /></svg></span>
+        <span class="nav-label">Audio &amp; UI</span>
+        <span class="nav-count">4</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/audio-ui/audio/index.html" data-slug="audio-ui/audio">Audio Mixer, Cues &amp; Modulation<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/audio-ui/metasounds/index.html" data-slug="audio-ui/metasounds">MetaSounds<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/audio-ui/umg-slate/index.html" data-slug="audio-ui/umg-slate">UMG, Slate &amp; Common UI<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/audio-ui/viewmodel-commonui/index.html" data-slug="audio-ui/viewmodel-commonui">UMG ViewModel &amp; In-World Widgets in 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-lime" data-nav-section="world" open>
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.557 12.585 3.161 3.1a1 1 0 0 0 1.475-.082l1.835-2.248a1 1 0 0 1 1.49-.068l1.407 1.438a1 1 0 0 0 1.347.076l3.821-3.114" />
+  <path d="M9.895 2.553a1 1 0 0 0-1.777-.021l-.06.135-6 17A1 1 0 0 0 3.001 21h18a1 1 0 0 0 .941-1.336l-5-14a1 1 0 0 0-1.717-.296l-1.208 1.993a1 1 0 0 1-1.752-.067z" /></svg></span>
+        <span class="nav-label">World Building</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/world/world-partition/index.html" data-slug="world/world-partition">World Partition, Streaming &amp; Data Layers<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/landscape-foliage/index.html" data-slug="world/landscape-foliage">Landscape &amp; Foliage<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/pcg/index.html" data-slug="world/pcg">Procedural Content Generation (PCG)<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link active" href="../../../docs/world/instancing-large-worlds/index.html" data-slug="world/instancing-large-worlds">Instancing &amp; Large Worlds<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/virtual-production/index.html" data-slug="world/virtual-production">Virtual Production &amp; Movie Render Graph<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-red" data-nav-section="build">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V12" />
+  <path d="m16 17 2 2 4-4" />
+  <path d="M21 11.127V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.32-.753" />
+  <path d="M3.29 7 12 12l8.71-5" />
+  <path d="m7.5 4.27 8.997 5.148" /></svg></span>
+        <span class="nav-label">Build &amp; Ship</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/build/packaging/index.html" data-slug="build/packaging">Packaging, Cooking &amp; Shipping<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/web-export/index.html" data-slug="build/web-export">Packaging for WebAssembly<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/automation-testing/index.html" data-slug="build/automation-testing">Automation &amp; Testing<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/profiling-insights/index.html" data-slug="build/profiling-insights">Profiling with Unreal Insights<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/debugging-troubleshooting/index.html" data-slug="build/debugging-troubleshooting">Debugging &amp; Common Errors<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-indigo" data-nav-section="reference">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1" />
+  <path d="M7 3v18" />
+  <path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z" /></svg></span>
+        <span class="nav-label">Reference</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/reference/api-guide/index.html" data-slug="reference/api-guide">C++ API Guide &amp; API Explorer<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/shortcuts/index.html" data-slug="reference/shortcuts">Keyboard Shortcuts for Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/console-commands-cvars/index.html" data-slug="reference/console-commands-cvars">Console Commands &amp; CVars for UE 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/glossary/index.html" data-slug="reference/glossary">Unreal Engine 5.9 Glossary<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/sources-and-gaps/index.html" data-slug="reference/sources-and-gaps">Sources, Methodology &amp; Coverage Gaps<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+  </nav>
+  <div class="sidebar-foot">
+    <strong>Unreal Engine 5.9.0</strong>
+    <p>Released December 10, 2026. Built from Epic’s 5.9 docs, release notes, and the locally installed engine.</p>
+    <a href="../../../docs/reference/sources-and-gaps/index.html">Sources &amp; coverage gaps <svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a>
+  </div>
+</aside>
+<div class="sidebar-scrim" id="sidebar-scrim"></div>
+<div class="docs-main">
+<div class="reading-progress"><span id="reading-progress-bar"></span></div>
+<div class="doc-layout">
+<article class="doc accent-lime" data-slug="world/instancing-large-worlds">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../../index.html">Docs</a><svg class="icon sep" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+    <a href="../../../docs/world/world-partition/index.html">World Building</a><svg class="icon sep" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+    <span class="current">Instancing &amp; Large Worlds</span>
+  </nav>
+  <header class="doc-header">
+    <div class="doc-eyebrow"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.557 12.585 3.161 3.1a1 1 0 0 0 1.475-.082l1.835-2.248a1 1 0 0 1 1.49-.068l1.407 1.438a1 1 0 0 0 1.347.076l3.821-3.114" />
+  <path d="M9.895 2.553a1 1 0 0 0-1.777-.021l-.06.135-6 17A1 1 0 0 0 3.001 21h18a1 1 0 0 0 .941-1.336l-5-14a1 1 0 0 0-1.717-.296l-1.208 1.993a1 1 0 0 1-1.752-.067z" /></svg> World Building</div>
+    <h1>Instancing &amp; Large Worlds</h1>
+    <p class="lead">Optimize repeated geometry in UE 5.9 with ISM and HISM components, per-instance custom data, culling, LODs, Nanite, and Large World Coordinates for huge maps.</p>
+    <div class="doc-meta">
+      <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" /></svg> 9 min read</span>
+      <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" /></svg> 1,844 words</span>
+      <span class="meta-pill">Intermediate</span>
+      <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
+  <path d="M16 2v3" />
+  <rect x="3" y="3" width="18" height="18" rx="2" />
+  <path d="M3 9h18" /></svg> Updated 2026-12-17</span>
+      <button class="read-state-btn" type="button" data-mark-read="world/instancing-large-worlds"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" /></svg> <span>Mark as read</span></button>
+    </div>
+  </header>
+  <div class="prose" id="doc-content">
+<p>Large worlds repeat geometry thousands of times: walls, props, rocks, trees, and roadside objects. Every separate Static Mesh Actor adds transform updates, draw calls, and UObject memory, so UE5 provides <strong>instanced static mesh components</strong> to render many copies of one mesh through one component. Large worlds also push coordinates far from the origin; <strong>Large World Coordinates (LWC)</strong> make core types such as <code>FVector</code> double precision, and C++ and shaders must respect the float/double split.</p>
+<h2 id="ism-vs-hism"><a class="heading-anchor" href="#ism-vs-hism" aria-label="Link to ISM vs HISM">#</a>ISM vs HISM</h2>
+<p>An <strong>Instanced Static Mesh (ISM)</strong> component holds instances of one Static Mesh asset. Instances share the component's material, collision, shadows, and other component-level properties; each stores its own transform and optional custom data. An ISM collapses draw calls and memory — a GPU primitive costs roughly ten times more than an instance (672 versus 64 bytes for 200 non-Nanite books).</p>
+<p>A <strong>Hierarchical Instanced Static Mesh (HISM)</strong> adds a static cluster hierarchy to accelerate culling and LOD selection for large sets of instances. Traditionally HISM applied LODs per instance while ISM applied LODs to the component's bounds; ISM components can now use per-instance LODs too. Choose by behavior:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Consideration</th>
+<th>ISM (<code>UInstancedStaticMeshComponent</code>)</th>
+<th>HISM (<code>UHierarchicalInstancedStaticMeshComponent</code>)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Culling / LOD</td>
+<td>No static hierarchy; culls and LODs per instance on the GPU, which can be costly on low-end platforms</td>
+<td>Static hierarchy accelerates culling and LOD for thousands of static instances</td>
+</tr>
+<tr>
+<td>Best count</td>
+<td>Small/medium sets, dynamic instances, Nanite content</td>
+<td>Thousands of static instances that never move</td>
+</tr>
+<tr>
+<td>Moving instances</td>
+<td>Safe to update transforms</td>
+<td>Non-static or moving instances can cause errors</td>
+</tr>
+<tr>
+<td>LOD behavior</td>
+<td>Per-instance LOD support</td>
+<td>LODs change in groups; best where individual LOD matters little (few triangles)</td>
+</tr>
+<tr>
+<td>Nanite</td>
+<td><strong>Always choose ISM for Nanite-only projects</strong> since Nanite has its own culling and LOD</td>
+<td>Use HISM when Nanite meshes coexist with non-Nanite fallback meshes</td>
+</tr>
+</tbody></table></div>
+<p>Related systems: <strong>Dynamic Instancing</strong>, <strong>Nanite</strong>, <strong>PCG</strong>, and <strong>Niagara</strong>.</p>
+<h2 id="creating-isms-in-the-editor"><a class="heading-anchor" href="#creating-isms-in-the-editor" aria-label="Link to Creating ISMs in the editor">#</a>Creating ISMs in the editor</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Workflow</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Actor &gt; Merge Actors &gt; Merge Actors Settings &gt; Batch</strong></td>
+<td>Groups selected Static Mesh Actors into ISM components, one per unique mesh asset</td>
+</tr>
+<tr>
+<td><strong>Foliage Mode</strong> (Static Mesh Foliage)</td>
+<td>Paints instances batched into HISM clusters</td>
+</tr>
+<tr>
+<td><strong>Level &gt; Create Packed Level Actor</strong></td>
+<td>Builds a Blueprint prefab whose meshes group into a HISM</td>
+</tr>
+<tr>
+<td><strong>Modeling Mode &gt; Harvest Instances</strong></td>
+<td>Batches selected Static Mesh Actors into an ISM or HISM</td>
+</tr>
+<tr>
+<td><strong>Modeling Mode &gt; Pattern Tool</strong></td>
+<td>Tiles meshes along lines, grids, or circles with jitter; can output an ISM</td>
+</tr>
+<tr>
+<td><strong>ISM Editor</strong> (Modeling Mode &gt; XForm)</td>
+<td>Selects, transforms, adds, replaces, and removes ISM instances; replacing with a new mesh adds a second component</td>
+</tr>
+<tr>
+<td><strong>Blueprint Actor</strong></td>
+<td>Add an Instanced or Hierarchical Instanced component, assign the mesh, and add instances in Details or at runtime</td>
+</tr>
+<tr>
+<td><strong>World Partition Runtime Cell Transformer ISM</strong></td>
+<td>Merges eligible static mesh Actors per cell when streaming is generated</td>
+</tr>
+</tbody></table></div>
+<p>When you batch multiple unique static meshes in one Actor, Unreal creates one ISM component per unique mesh.</p>
+<h2 id="driving-ism-components-from-code"><a class="heading-anchor" href="#driving-ism-components-from-code" aria-label="Link to Driving ISM components from code">#</a>Driving ISM components from code</h2>
+<div class="tabs" data-tabs="tabs-0"><div class="tab-list" role="tablist" aria-label="Choose a workflow"><button class="tab-btn" type="button" role="tab" id="tabs-0-tab-0" aria-controls="tabs-0-panel-0" aria-selected="true" data-tab-btn=""><svg class="icon tab-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"></path>
+  <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"></path></svg>C++</button><button class="tab-btn" type="button" role="tab" id="tabs-0-tab-1" aria-controls="tabs-0-panel-1" aria-selected="false" data-tab-btn=""><svg class="icon tab-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"></rect>
+  <path d="M7 11v4a2 2 0 0 0 2 2h4"></path>
+  <rect width="8" height="8" x="13" y="13" rx="2"></rect></svg>Blueprint</button></div><div class="tab-panel" role="tabpanel" id="tabs-0-panel-0" aria-labelledby="tabs-0-tab-0" data-tab-panel="">
+<p><code>UInstancedStaticMeshComponent</code> is in the Engine module (<code>#include "Components/InstancedStaticMeshComponent.h"</code>). Key Blueprint-callable API in 5.9:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>int32 AddInstance(const FTransform&amp; InstanceTransform, bool bWorldSpace = false)</code></td>
+<td>Adds one instance, returns its index</td>
+</tr>
+<tr>
+<td><code>TArray&lt;int32&gt; AddInstances(const TArray&lt;FTransform&gt;&amp; InstanceTransforms, bool bShouldReturnIndices, bool bWorldSpace = false, bool bUpdateNavigation = true)</code></td>
+<td>Batch add; set <code>bWorldSpace</code> to place in world space</td>
+</tr>
+<tr>
+<td><code>bool UpdateInstanceTransform(int32 InstanceIndex, const FTransform&amp; NewInstanceTransform, bool bWorldSpace = false, bool bMarkRenderStateDirty = false, bool bTeleport = false)</code></td>
+<td>Moves one instance</td>
+</tr>
+<tr>
+<td><code>bool BatchUpdateInstancesTransforms(int32 StartInstanceIndex, const TArray&lt;FTransform&gt;&amp; NewTransforms, bool bWorldSpace = false, bool bMarkRenderStateDirty = false, bool bTeleport = false)</code></td>
+<td>Updates a contiguous range; <code>BatchUpdateInstancesTransform</code> repeats one transform across a range</td>
+</tr>
+<tr>
+<td><code>bool RemoveInstance(int32 InstanceIndex)</code> / <code>bool RemoveInstances(const TArray&lt;int32&gt;&amp; InstancesToRemove)</code></td>
+<td>Removes instances; indices shift, so track your mapping or use the ID API</td>
+</tr>
+<tr>
+<td><code>void ClearInstances()</code> / <code>int32 GetInstanceCount() const</code> / <code>bool IsValidInstance(int32) const</code></td>
+<td>Clear, count, validate</td>
+</tr>
+<tr>
+<td><code>void SetNumCustomDataFloats(int32 InNumCustomDataFloats)</code> / <code>bool SetCustomDataValue(int32 InstanceIndex, int32 CustomDataIndex, float CustomDataValue, bool bMarkRenderStateDirty = false)</code></td>
+<td>Set floats per instance, then write one custom float</td>
+</tr>
+<tr>
+<td><code>void SetCullDistances(int32 StartCullDistance, int32 EndCullDistance)</code></td>
+<td>Per-component cull/fade distances; <code>PreAllocateInstancesMemory</code> reserves memory before batch adds</td>
+</tr>
+</tbody></table></div>
+<p>For runtime instances that live across removals, the ID-based API (<code>AddInstanceById</code>, <code>AddInstancesById</code>, <code>SetCustomDataValueById</code>, <code>UpdateInstanceTransformById</code>, <code>RemoveInstancesById</code>) returns <code>FPrimitiveInstanceId</code> handles that stay valid as the backing array changes.</p>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">C++</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-cpp"><span class="hljs-comment">// MyPropScatterComponent.h</span>
+<span class="hljs-meta">#<span class="hljs-keyword">pragma</span> once</span>
+
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"CoreMinimal.h"</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"Components/InstancedStaticMeshComponent.h"</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"MyPropScatterComponent.generated.h"</span></span>
+
+<span class="hljs-built_in">UCLASS</span>(ClassGroup = (Custom), meta = (BlueprintSpawnableComponent))
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">MYGAME_API</span> UMyPropScatterComponent : <span class="hljs-keyword">public</span> UInstancedStaticMeshComponent
+{
+    <span class="hljs-built_in">GENERATED_BODY</span>()
+
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-built_in">UMyPropScatterComponent</span>();
+
+    <span class="hljs-built_in">UFUNCTION</span>(BlueprintCallable, Category = <span class="hljs-string">"Scatter"</span>)
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">ScatterAlongLine</span><span class="hljs-params">(<span class="hljs-type">const</span> FVector&amp; Start, <span class="hljs-type">const</span> FVector&amp; End, int32 Count, int32 Seed)</span></span>;
+};</code></pre></div>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">C++</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-cpp"><span class="hljs-comment">// MyPropScatterComponent.cpp</span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"MyPropScatterComponent.h"</span></span>
+
+UMyPropScatterComponent::<span class="hljs-built_in">UMyPropScatterComponent</span>()
+{
+    <span class="hljs-built_in">SetNumCustomDataFloats</span>(<span class="hljs-number">2</span>); <span class="hljs-comment">// color variation and wind phase</span>
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">UMyPropScatterComponent::ScatterAlongLine</span><span class="hljs-params">(<span class="hljs-type">const</span> FVector&amp; Start, <span class="hljs-type">const</span> FVector&amp; End, int32 Count, int32 Seed)</span>
+</span>{
+    <span class="hljs-keyword">if</span> (!<span class="hljs-built_in">GetStaticMesh</span>() || Count &lt;= <span class="hljs-number">0</span>)
+    {
+        <span class="hljs-keyword">return</span>;
+    }
+
+    <span class="hljs-type">const</span> FVector Step = (End - Start) / FMath::<span class="hljs-built_in">Max</span>(<span class="hljs-number">1</span>, Count - <span class="hljs-number">1</span>);
+    <span class="hljs-function">FRandomStream <span class="hljs-title">Random</span><span class="hljs-params">(Seed)</span></span>;
+
+    TArray&lt;FTransform&gt; Transforms;
+    Transforms.<span class="hljs-built_in">Reserve</span>(Count);
+    <span class="hljs-keyword">for</span> (int32 Index = <span class="hljs-number">0</span>; Index &lt; Count; ++Index)
+    {
+        <span class="hljs-type">const</span> <span class="hljs-type">float</span> S = Random.<span class="hljs-built_in">FRandRange</span>(<span class="hljs-number">0.8f</span>, <span class="hljs-number">1.2f</span>);
+        <span class="hljs-function"><span class="hljs-type">const</span> FRotator <span class="hljs-title">Rotation</span><span class="hljs-params">(<span class="hljs-number">0.0</span>, Random.FRandRange(<span class="hljs-number">0.0f</span>, <span class="hljs-number">360.0f</span>), <span class="hljs-number">0.0</span>)</span></span>;
+        Transforms.<span class="hljs-built_in">Add</span>(<span class="hljs-built_in">FTransform</span>(Rotation, Start + Step * Index, <span class="hljs-built_in">FVector</span>(S, S, S)));
+    }
+
+    <span class="hljs-built_in">ClearInstances</span>();
+    <span class="hljs-built_in">SetNumCustomDataFloats</span>(<span class="hljs-number">2</span>);
+    <span class="hljs-built_in">AddInstances</span>(Transforms, <span class="hljs-comment">/*bShouldReturnIndices*/</span> <span class="hljs-literal">false</span>, <span class="hljs-comment">/*bWorldSpace*/</span> <span class="hljs-literal">true</span>);
+
+    <span class="hljs-keyword">for</span> (int32 Index = <span class="hljs-number">0</span>; Index &lt; Transforms.<span class="hljs-built_in">Num</span>(); ++Index)
+    {
+        <span class="hljs-built_in">SetCustomDataValue</span>(Index, <span class="hljs-number">0</span>, Random.<span class="hljs-built_in">FRandRange</span>(<span class="hljs-number">0.0f</span>, <span class="hljs-number">1.0f</span>), <span class="hljs-literal">false</span>);
+        <span class="hljs-built_in">SetCustomDataValue</span>(Index, <span class="hljs-number">1</span>, Random.<span class="hljs-built_in">FRandRange</span>(<span class="hljs-number">0.0f</span>, <span class="hljs-number">1.0f</span>), <span class="hljs-literal">true</span>); <span class="hljs-comment">// mark dirty once</span>
+    }
+}</code></pre></div>
+<p>Prefer <code>AddInstances</code> and <code>BatchUpdateInstancesTransforms</code> over loops of single-instance calls for large sets, and avoid structural changes inside <code>Tick</code>.</p>
+
+</div>
+<div class="tab-panel" role="tabpanel" id="tabs-0-panel-1" aria-labelledby="tabs-0-tab-1" data-tab-panel="" hidden="">
+<p>Add an <strong>Instanced Static Mesh</strong> or <strong>Hierarchical Instanced Static Mesh</strong> component to a Blueprint Actor, assign the <strong>Static Mesh</strong>, then:</p>
+<ol>
+<li>Call <strong>Add Instance</strong> (enable <strong>World Space</strong> for world transforms) or <strong>Add Instances</strong>, keeping returned indices if you need to update or remove instances later.</li>
+<li>Call <strong>Set Num Custom Data Floats</strong> before <strong>Set Custom Data Value</strong>.</li>
+<li>Use <strong>Update Instance Transform</strong> / <strong>Batch Update Instances Transforms</strong> for movement and <strong>Remove Instance</strong> / <strong>Clear Instances</strong> to delete.</li>
+<li>Use <strong>Get Instance Count</strong>, <strong>Is Valid Instance</strong>, and <strong>Set Cull Distances</strong> for bookkeeping and fading.</li>
+</ol>
+
+</div></div>
+<h2 id="custom-data-and-materials"><a class="heading-anchor" href="#custom-data-and-materials" aria-label="Link to Custom data and materials">#</a>Custom data and materials</h2>
+<p>Two data channels reach materials without creating a Dynamic Material Instance per mesh:</p>
+<ul>
+<li><strong>Custom Primitive Data</strong> stores extra floats on the primitive, shared by the whole ISM component.</li>
+<li><strong>Per Instance Custom Data</strong> stores floats per instance. Set <code>NumCustomDataFloats</code>, write values with <code>SetCustomDataValue</code>, and read them in the material with the <strong>PerInstanceCustomData</strong> expression (<code>UMaterialExpressionPerInstanceCustomData</code>) at the matching data index.</li>
+</ul>
+<p>Use custom data for tint, wind phase, or deterministic replacements for <code>Material Per Instance Random</code> (Epic's docs point to a deterministic replacement tutorial for nDisplay). Keeping the material shared preserves batching; per-instance material instances defeat much of the benefit. Pack variation into channels — the per-instance float budget is small.</p>
+<h2 id="culling-lods-lighting-and-nanite"><a class="heading-anchor" href="#culling-lods-lighting-and-nanite" aria-label="Link to Culling, LODs, lighting, and Nanite">#</a>Culling, LODs, lighting, and Nanite</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Behavior and guidance</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Distance culling</strong></td>
+<td><code>SetCullDistances(Start, End)</code>. Foliage exposes End/Start Cull Distance plus the <strong>PerInstanceFadeAmount</strong> node; Nanite meshes ignore cull distance and fading</td>
+</tr>
+<tr>
+<td><strong>Culling / LODs</strong></td>
+<td>ISM culls and LODs on the GPU and supports per-instance LODs; HISM's static hierarchy accelerates culling and changes LOD per cluster. <code>SetLODDistanceScale</code> biases switching; Nanite owns its LOD and culling</td>
+</tr>
+<tr>
+<td><strong>Lighting</strong></td>
+<td>Dynamic lighting (Lumen, Nanite) avoids static-lightmap constraints. With Lightmass, instances need a valid unique <strong>Light Map Coordinate Index</strong> and lightmap resolution small enough that a cluster's shadow maps tile within 4096 × 4096, or instances can render black</td>
+</tr>
+<tr>
+<td><strong>Shadows / collision</strong></td>
+<td>Component-level and shared by all instances; test physics cost on dense sets</td>
+</tr>
+<tr>
+<td><strong>Nanite</strong></td>
+<td>ISM and HISM can reference Nanite meshes; choose ISM for Nanite-only projects and HISM when mixing Nanite with fallback meshes</td>
+</tr>
+</tbody></table></div>
+<p>Foliage Mode's Static Mesh Foliage renders as HISM clusters, following HISM cluster LOD and culling plus material-driven fading.</p>
+<h2 id="foliage-vs-ism-vs-hism-vs-pcg"><a class="heading-anchor" href="#foliage-vs-ism-vs-hism-vs-pcg" aria-label="Link to Foliage vs ISM vs HISM vs PCG">#</a>Foliage vs ISM vs HISM vs PCG</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Best for</th>
+<th>How it batches</th>
+<th>Watch out for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Foliage Mode</strong></td>
+<td>Hand-painted vegetation and rocks</td>
+<td>HISM clusters; own 256 m instanced foliage grid in World Partition</td>
+<td>Nanite ignores cull/fade; cluster LOD; Actor Foliage is not instanced</td>
+</tr>
+<tr>
+<td><strong>ISM component</strong></td>
+<td>Props, architecture, runtime-added or moving instances, Nanite meshes</td>
+<td>One component per mesh; per-instance transforms and custom data</td>
+<td>No static hierarchy; GPU cull/LOD cost; component-level material/collision</td>
+</tr>
+<tr>
+<td><strong>HISM component</strong></td>
+<td>Thousands of static instances with complex LODs or fallback meshes</td>
+<td>Static cluster hierarchy over ISM</td>
+<td>Moving instances cause errors; group LOD changes</td>
+</tr>
+<tr>
+<td><strong>PCG Graph</strong></td>
+<td>Rule-based scatter, slope/density filters, spline roads, runtime generation</td>
+<td>Static Mesh Spawner outputs instanced meshes; Spawn Actor for gameplay Actors</td>
+<td>Partition and budget generation; runtime needs sources and radii</td>
+</tr>
+<tr>
+<td><strong>Packed Level Actor / Merge Actors</strong></td>
+<td>Reusable prefabs, or baking a single mesh asset</td>
+<td>Packed Level Actor auto-groups into HISM; Merge Mesh produces one asset</td>
+<td>Merged meshes lose per-instance editability</td>
+</tr>
+<tr>
+<td><strong>WP Runtime Cell Transformer ISM</strong></td>
+<td>Automatic per-cell batching</td>
+<td>Merges static mesh Actors into ISMs during streaming generation</td>
+<td>Blueprint-logic and referenced Actors are not transformed</td>
+</tr>
+</tbody></table></div>
+<h2 id="large-world-coordinates-lwc"><a class="heading-anchor" href="#large-world-coordinates-lwc" aria-label="Link to Large World Coordinates (LWC)">#</a>Large World Coordinates (LWC)</h2>
+<p>UE5's default math types are double-precision variants with explicit single-precision counterparts:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Default (double)</th>
+<th>Float variant</th>
+<th>Double variant</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>FVector</code></td>
+<td><code>FVector3f</code></td>
+<td><code>FVector3d</code></td>
+</tr>
+<tr>
+<td><code>FVector2D</code></td>
+<td><code>FVector2f</code></td>
+<td><code>FVector2d</code></td>
+</tr>
+<tr>
+<td><code>FVector4</code></td>
+<td><code>FVector4f</code></td>
+<td><code>FVector4d</code></td>
+</tr>
+<tr>
+<td><code>FRotator</code></td>
+<td><code>FRotator3f</code></td>
+<td><code>FRotator3d</code></td>
+</tr>
+<tr>
+<td><code>FTransform</code></td>
+<td><code>FTransform3f</code></td>
+<td><code>FTransform3d</code></td>
+</tr>
+<tr>
+<td><code>FBox</code></td>
+<td><code>FBox3f</code></td>
+<td><code>FBox3d</code></td>
+</tr>
+<tr>
+<td><code>FMatrix</code></td>
+<td><code>FMatrix44f</code></td>
+<td><code>FMatrix44d</code></td>
+</tr>
+<tr>
+<td><code>FQuat</code></td>
+<td><code>FQuat4f</code></td>
+<td><code>FQuat4d</code></td>
+</tr>
+<tr>
+<td><code>FPlane</code></td>
+<td><code>FPlane4f</code></td>
+<td><code>FPlane4d</code></td>
+</tr>
+</tbody></table></div>
+<p>Use the default alias types (<code>FVector</code>, not <code>FVector3d</code>) and fall back to explicit width variants only when required. Conversions between variants must be explicit:</p>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">C++</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-cpp">FVector WorldLocation = <span class="hljs-built_in">GetActorLocation</span>();        <span class="hljs-comment">// double components in UE5</span>
+<span class="hljs-function">FVector3f <span class="hljs-title">RenderCopy</span><span class="hljs-params">(WorldLocation)</span></span>;              <span class="hljs-comment">// explicit narrowing</span>
+<span class="hljs-type">float</span> Narrow = (<span class="hljs-type">float</span>)WorldLocation.X;            <span class="hljs-comment">// avoid: precision loss far from origin</span>
+FVector::FReal Delta = WorldLocation.X - OtherActor-&gt;<span class="hljs-built_in">GetActorLocation</span>().X; <span class="hljs-comment">// tracks double/float</span></code></pre></div>
+<ul>
+<li><strong>World size</strong>: UE5's default <code>WORLD_MAX</code> is about 88 million kilometers, with world-bounds checks enabled (the legacy ~21 km limit requires changing <code>UE_USE_UE4_WORLD_MAX</code> and recompiling). Blueprint Float pins are precision-aware; C++ <code>float</code> and <code>double</code> are distinct, and a Blueprint-accessible <code>float</code> parameter narrows values, so audit exposed world-coordinate functions.</li>
+<li><strong>Shaders have no doubles</strong>: use float variants instead of <code>FVector</code>/<code>FMatrix</code> for <code>SHADER_PARAMETER</code>. On the GPU, LWC uses the <strong>DoubleFloat</strong> library (<code>FDFVector3</code>, <code>FDFMatrix</code>, <code>DFMultiply</code>, <code>DFTransformToTranslatedWorld</code>) or older <code>FLWC*</code> tile-offset types. Prefer translated world space (<code>PrimaryView.LocalToTranslatedWorld</code>); material nodes reading world position can set <strong>World Position Origin Type</strong> to Camera Relative World Position.</li>
+<li><strong>Niagara</strong> stores particle positions as a <code>Position</code> type with tile information; custom HLSL and modules assuming <code>float3</code> world positions may need conversion helpers.</li>
+<li><strong>Serialization/casting</strong>: handle the LWC archive version when bulk-serializing variant structs, and enable <code>UnsafeTypeCastWarningLevel = WarningLevel.Warning</code> in <code>Build.cs</code> to surface narrowing casts.</li>
+</ul>
+<p><strong>LWC and World Partition cell sizing.</strong> LWC keeps distant coordinates accurate, but streaming still depends on World Partition sizing. The default Runtime Hash Set main partition uses <strong>12,800 cm</strong> cells and a <strong>25,600 cm</strong> loading range on a Loose Hierarchical Grid that doubles cell size per level. Actors land on the lowest grid level whose cell fits their largest bound dimension, so landmarks occupy large, long-lived cells while props stay cheap. Tune cell size and loading range for very large worlds (<a href="../../../docs/world/world-partition/index.html">World Partition, Streaming &amp; Data Layers</a>), keep world positions in <code>FVector</code>, and use <code>FVector3f</code> only for GPU-facing or local-space data.</p>
+<div class="callout warning" role="note"><span class="callout-title">Common instancing traps</span>
+<p>Changing a material on an ISM changes every instance — split components or use custom data. Never move thousands of HISM instances, and never store world coordinates in <code>float</code> or <code>FVector3f</code> variables: precision loss appears only far from the origin.</p>
+
+</div>
+<h2 id="performance-checklist"><a class="heading-anchor" href="#performance-checklist" aria-label="Link to Performance checklist">#</a>Performance checklist</h2>
+<ul>
+<li>Use HISM for thousands of static instances and ISM for Nanite-only, small, or dynamic sets; batch adds/transforms and preallocate; keep materials shared and use custom data; track indices or <code>FPrimitiveInstanceId</code>; let the WP Runtime Cell Transformer ISM and PCG's Static Mesh Spawner produce instanced output; audit LWC conversions.</li>
+</ul>
+<p>Related: <a href="../../../docs/world/pcg/index.html">Procedural Content Generation (PCG)</a>, <a href="../../../docs/world/landscape-foliage/index.html">Landscape &amp; Foliage</a>, <a href="../../../docs/rendering/nanite/index.html">Nanite Virtualized Geometry</a>, and <a href="../../../docs/world/world-partition/index.html">World Partition, Streaming &amp; Data Layers</a>.</p>
+
+  </div>
+  <div class="doc-footer">
+    <div class="doc-tags"><span class="label">Tags</span><span class="tag-chip">instancing</span><span class="tag-chip">ism</span><span class="tag-chip">hism</span><span class="tag-chip">large-world-coordinates</span><span class="tag-chip">performance</span><span class="tag-chip">nanite</span><span class="tag-chip">world-partition</span></div>
+    <div class="source-box"><h4><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg> Official sources for this guide</h4><ul><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/instanced-static-mesh-component-in-unreal-engine?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Instanced Static Mesh Component in Unreal Engine — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/large-world-coordinates-in-unreal-engine-5?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Large World Coordinates in Unreal Engine 5 — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/large-world-coordinates-project-conversion-guidelines-in-unreal-engine-5?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Large World Coordinates Project Conversion Guidelines in Unreal Engine 5 — Epic Developer Community</a></li></ul></div>
+    <nav class="prev-next" aria-label="Previous and next guide">
+    <a class="pn-card prev" href="../../../docs/world/pcg/index.html"><span class="pn-label"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" /></svg> Previous</span><strong>Procedural Content Generation (PCG)</strong></a>
+    <a class="pn-card next" href="../../../docs/world/virtual-production/index.html"><span class="pn-label">Next <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg></span><strong>Virtual Production &amp; Movie Render Graph</strong></a>
+  </nav>
+  </div>
+</article>
+<aside class="toc" aria-label="On this page">
+  <div class="toc-title"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01" />
+  <path d="M3 12h.01" />
+  <path d="M3 19h.01" />
+  <path d="M8 5h13" />
+  <path d="M8 12h13" />
+  <path d="M8 19h13" /></svg> On this page</div>
+  <ul class="toc-list"><li class="toc-h2"><a href="#ism-vs-hism" data-toc-link="ism-vs-hism">ISM vs HISM</a></li><li class="toc-h2"><a href="#creating-isms-in-the-editor" data-toc-link="creating-isms-in-the-editor">Creating ISMs in the editor</a></li><li class="toc-h2"><a href="#driving-ism-components-from-code" data-toc-link="driving-ism-components-from-code">Driving ISM components from code</a></li><li class="toc-h2"><a href="#custom-data-and-materials" data-toc-link="custom-data-and-materials">Custom data and materials</a></li><li class="toc-h2"><a href="#culling-lods-lighting-and-nanite" data-toc-link="culling-lods-lighting-and-nanite">Culling, LODs, lighting, and Nanite</a></li><li class="toc-h2"><a href="#foliage-vs-ism-vs-hism-vs-pcg" data-toc-link="foliage-vs-ism-vs-hism-vs-pcg">Foliage vs ISM vs HISM vs PCG</a></li><li class="toc-h2"><a href="#large-world-coordinates-lwc" data-toc-link="large-world-coordinates-lwc">Large World Coordinates (LWC)</a></li><li class="toc-h2"><a href="#performance-checklist" data-toc-link="performance-checklist">Performance checklist</a></li></ul>
+  <div class="toc-progress">
+    <strong>Reading progress</strong>
+    <span id="toc-progress-label">0%</span>
+    <div class="bar"><i id="toc-progress-bar"></i></div>
+  </div>
+</aside>
+</div>
+</div>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.5v8.2C5 16.6 7.9 20 12 20s7-3.4 7-7.3V4.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M9.2 8.2v4.4c0 1.6.9 2.7 2.3 3.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".72"/><circle cx="18.4" cy="5.1" r="1.7" fill="currentColor"/></svg></span><span class="brand-text">Unreal 5.9 <small>Docs</small></span></a>
+      <p>A clean, colorful, searchable field manual for Unreal Engine 5.9 — editor, Blueprints, C++, rendering, animation, audio, UI, world building, and shipping.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Learn</h4>
+      <ul>
+        <li><a href="../../../docs/start/overview/index.html">Start here</a></li>
+        <li><a href="../../../learn/index.html">Learning paths</a></li>
+        <li><a href="../../../docs/release/whats-new-5-9/index.html">What’s new in 5.9</a></li>
+        <li><a href="../../../docs/blueprints/overview/index.html">Blueprints</a></li>
+        <li><a href="../../../docs/cpp/getting-started/index.html">C++ programming</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="../../../api/index.html">API Explorer</a></li>
+        <li><a href="../../../docs/editor/unreal-assistant-mcp/index.html">Unreal Assistant &amp; MCP</a></li>
+        <li><a href="../../../docs/rendering/lumen/index.html">Lumen &amp; Nanite</a></li>
+        <li><a href="../../../docs/gameplay/enhanced-input/index.html">Enhanced Input</a></li>
+        <li><a href="../../../docs/build/packaging/index.html">Packaging &amp; shipping</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Reference</h4>
+      <ul>
+        <li><a href="../../../docs/reference/shortcuts/index.html">Shortcuts</a></li>
+        <li><a href="../../../docs/reference/console-commands-cvars/index.html">Console commands</a></li>
+        <li><a href="../../../docs/reference/glossary/index.html">Glossary</a></li>
+        <li><a href="../../../docs/reference/sources-and-gaps/index.html">Sources &amp; gaps</a></li>
+        <li><a href="../../../search/index.html">Search</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>Unofficial community documentation for Unreal Engine 5.9. Unreal Engine is a trademark of Epic Games, Inc. Not affiliated with or endorsed by Epic Games.</p>
+    <p>Version 5.9.0 · Built December 2026</p>
+  </div>
+</footer>
+</div>
+<div class="palette-overlay" id="palette-overlay" role="dialog" aria-modal="true" aria-label="Search documentation">
+  <div class="palette" role="combobox" aria-expanded="true" aria-haspopup="listbox">
+    <div class="palette-input-row">
+      <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg>
+      <input class="palette-input" id="palette-input" type="text" placeholder="Search guides, headings, C++ classes…" autocomplete="off" spellcheck="false" aria-controls="palette-results" aria-label="Search query">
+      <kbd class="palette-esc">Esc</kbd>
+    </div>
+    <div class="palette-filters" role="tablist" aria-label="Filter results">
+      <button class="pf-btn active" data-palette-filter="all" role="tab" aria-selected="true">All</button>
+      <button class="pf-btn" data-palette-filter="docs" role="tab" aria-selected="false">Guides</button>
+      <button class="pf-btn" data-palette-filter="api" role="tab" aria-selected="false">API <span class="pf-count">64k</span></button>
+      <span class="palette-hint">↑↓ navigate · ↵ open · Ctrl K</span>
+    </div>
+    <div class="palette-results" id="palette-results" role="listbox"></div>
+    <div class="palette-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> select</span><span><kbd>↵</kbd> open</span><span><kbd>Esc</kbd> close</span>
+      <span class="spacer"></span>
+      <a href="../../../search/index.html" style="color:inherit">Open full search page →</a>
+    </div>
+  </div>
+</div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+  <button class="lb-close" type="button" id="lightbox-close" aria-label="Close image preview"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></svg></button>
+  <img alt="">
+</div>
+<script defer src="../../../assets/js/site.js"></script>
+</body>
+</html>

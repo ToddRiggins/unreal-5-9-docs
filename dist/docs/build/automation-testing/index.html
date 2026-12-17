@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automation &amp; Testing — Unreal 5.9 Docs</title>
+<meta name="description" content="Test Unreal Engine 5.9 projects at every level: C++ automation tests, BDD specs, Functional Test actors, Session Frontend runs, headless CI commandlets, and Gauntlet.">
+<meta name="theme-color" content="#060916">
+<meta property="og:title" content="Automation &amp; Testing — Unreal 5.9 Docs">
+<meta property="og:description" content="Test Unreal Engine 5.9 projects at every level: C++ automation tests, BDD specs, Functional Test actors, Session Frontend runs, headless CI commandlets, and Gauntlet.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+<script>try{var t=localStorage.getItem('ue59-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="preload" href="../../../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/site.css">
+<script defer src="../../../assets/js/search-index.js"></script>
+</head>
+<body data-page="doc" data-root="../../../">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn nav-toggle" id="nav-toggle" aria-label="Open documentation navigation" aria-controls="sidebar" aria-expanded="false"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" /></svg></button>
+    <a class="brand" href="../../../index.html" aria-label="Unreal 5.9 Docs home">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.5v8.2C5 16.6 7.9 20 12 20s7-3.4 7-7.3V4.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M9.2 8.2v4.4c0 1.6.9 2.7 2.3 3.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".72"/><circle cx="18.4" cy="5.1" r="1.7" fill="currentColor"/></svg></span>
+      <span class="brand-text">Unreal 5.9 <small>Docs</small></span>
+    </a>
+    <span class="version-pill" title="Version 5.9.0, released December 10, 2026"><span class="dot"></span>v5.9.0 · Dec 10, 2026</span>
+    <nav class="top-links" aria-label="Primary">
+      <a class="top-link active" href="../../../index.html">Documentation</a>
+      <a class="top-link" href="../../../api/index.html">API Explorer</a>
+      <a class="top-link" href="../../../learn/index.html">Learning Paths</a>
+      <a class="top-link" href="../../../docs/release/whats-new-5-9/index.html">What's New</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-trigger" type="button" data-search-open aria-label="Search documentation and API">
+        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg><span>Search docs, API…</span><kbd>Ctrl K</kbd>
+      </button>
+      <button class="icon-btn theme-toggle" type="button" id="theme-toggle" aria-label="Toggle color theme" title="Toggle dark / light theme">
+        <svg class="icon icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" /></svg><svg class="icon icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page-shell" style="padding-top:0">
+<div class="app-layout">
+<aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+  <div class="sidebar-head">
+    <span class="sidebar-title">Documentation</span>
+    <button class="icon-btn sidebar-close" id="sidebar-close" aria-label="Close navigation"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></svg></button>
+  </div>
+  <div class="sidebar-search">
+    <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg>
+    <input class="sidebar-filter" id="sidebar-filter" type="search" placeholder="Filter 67 guides…" aria-label="Filter navigation" autocomplete="off">
+  </div>
+  <nav aria-label="Guides">
+    <details class="nav-section accent-cyan" data-nav-section="start" open>
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+  <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" />
+  <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" />
+  <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" /></svg></span>
+        <span class="nav-label">Getting Started</span>
+        <span class="nav-count">4</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/start/overview/index.html" data-slug="start/overview">Start Here: Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/start/install-setup/index.html" data-slug="start/install-setup">Install &amp; Set Up Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/start/editor-tour/index.html" data-slug="start/editor-tour">Unreal Editor Tour &amp; Viewport Controls<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/start/first-project/index.html" data-slug="start/first-project">Create Your First 5.9 Project<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-fuchsia" data-nav-section="release">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" /></svg></span>
+        <span class="nav-label">5.9 Release</span>
+        <span class="nav-count">3</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/release/whats-new-5-9/index.html" data-slug="release/whats-new-5-9">What's New in Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/release/release-notes/index.html" data-slug="release/release-notes">Unreal Engine 5.9 Release Notes Digest<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/release/migration-5-8-to-5-9/index.html" data-slug="release/migration-5-8-to-5-9">Migrating to 5.9: Upgrade Checklist &amp; Breaking Changes<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-violet" data-nav-section="editor">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1" />
+  <rect width="7" height="5" x="14" y="3" rx="1" />
+  <rect width="7" height="9" x="14" y="12" rx="1" />
+  <rect width="7" height="5" x="3" y="16" rx="1" /></svg></span>
+        <span class="nav-label">Unreal Editor</span>
+        <span class="nav-count">7</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/editor/content-browser-assets/index.html" data-slug="editor/content-browser-assets">Content Browser &amp; Asset Management<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/actors-levels-outliner/index.html" data-slug="editor/actors-levels-outliner">Actors, Levels &amp; the Outliner<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/play-in-editor/index.html" data-slug="editor/play-in-editor">Play In Editor, Simulation &amp; Debugging<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/python-scripting/index.html" data-slug="editor/python-scripting">Editor Automation with Python<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/unreal-assistant-mcp/index.html" data-slug="editor/unreal-assistant-mcp">Unreal Assistant &amp; Unreal MCP<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/unreal-canvas/index.html" data-slug="editor/unreal-canvas">Unreal Canvas<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/lore-version-control/index.html" data-slug="editor/lore-version-control">Lore Version Control &amp; Workflow<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-amber" data-nav-section="blueprints">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2" />
+  <path d="M7 11v4a2 2 0 0 0 2 2h4" />
+  <rect width="8" height="8" x="13" y="13" rx="2" /></svg></span>
+        <span class="nav-label">Blueprints</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/blueprints/overview/index.html" data-slug="blueprints/overview">Blueprints Overview &amp; Editor<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/language-fundamentals/index.html" data-slug="blueprints/language-fundamentals">Blueprint Language Fundamentals<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/advanced-patterns/index.html" data-slug="blueprints/advanced-patterns">Advanced Blueprint Patterns<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/hands-on-hud/index.html" data-slug="blueprints/hands-on-hud">Hands-On: Build a HUD with UMG &amp; Blueprints<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/hands-on-interaction/index.html" data-slug="blueprints/hands-on-interaction">Hands-On: A Reusable Interaction System<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-blue" data-nav-section="cpp">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1" />
+  <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1" /></svg></span>
+        <span class="nav-label">C++ Programming</span>
+        <span class="nav-count">8</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/cpp/getting-started/index.html" data-slug="cpp/getting-started">C++ Getting Started in UE 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/reflection-and-macros/index.html" data-slug="cpp/reflection-and-macros">Reflection: UCLASS, UPROPERTY, UFUNCTION &amp; UHT<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/architecture-and-lifecycle/index.html" data-slug="cpp/architecture-and-lifecycle">UObject, AActor, Components &amp; Lifecycle<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/strings-containers-memory/index.html" data-slug="cpp/strings-containers-memory">Strings, Containers &amp; Memory<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/delegates-interfaces/index.html" data-slug="cpp/delegates-interfaces">Delegates, Interfaces &amp; Subsystems<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/cookbook/index.html" data-slug="cpp/cookbook">C++ Cookbook: Recipes for Gameplay<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/build-debugging/index.html" data-slug="cpp/build-debugging">Build Rules, Modules &amp; Debugging<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/performance-style/index.html" data-slug="cpp/performance-style">C++ Style &amp; Performance<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-emerald" data-nav-section="gameplay">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11" />
+  <line x1="8" x2="8" y1="9" y2="13" />
+  <line x1="15" x2="15.01" y1="12" y2="12" />
+  <line x1="18" x2="18.01" y1="10" y2="10" />
+  <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5" /></svg></span>
+        <span class="nav-label">Gameplay Systems</span>
+        <span class="nav-count">8</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/gameplay/framework/index.html" data-slug="gameplay/framework">Gameplay Framework<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/enhanced-input/index.html" data-slug="gameplay/enhanced-input">Enhanced Input in 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/ability-system/index.html" data-slug="gameplay/ability-system">Gameplay Ability System (GAS)<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/save-load/index.html" data-slug="gameplay/save-load">Saving &amp; Loading<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/networking/index.html" data-slug="gameplay/networking">Multiplayer &amp; Networking<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/physics-collision/index.html" data-slug="gameplay/physics-collision">Physics &amp; Collision<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/ai-navigation/index.html" data-slug="gameplay/ai-navigation">AI, Behavior Trees &amp; Navigation<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/state-tree-mass/index.html" data-slug="gameplay/state-tree-mass">StateTree, Mass &amp; Mass Characters<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-pink" data-nav-section="rendering">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m14.31 8 5.74 9.94" />
+  <path d="M9.69 8h11.48" />
+  <path d="m7.38 12 5.74-9.94" />
+  <path d="M9.69 16 3.95 6.06" />
+  <path d="M14.31 16H2.83" />
+  <path d="m16.62 12-5.74 9.94" /></svg></span>
+        <span class="nav-label">Rendering &amp; VFX</span>
+        <span class="nav-count">8</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/rendering/overview/index.html" data-slug="rendering/overview">How Unreal Engine 5.9 Renders a Frame<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/lumen/index.html" data-slug="rendering/lumen">Lumen Global Illumination &amp; Reflections<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/nanite/index.html" data-slug="rendering/nanite">Nanite Virtualized Geometry<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/materials/index.html" data-slug="rendering/materials">Materials &amp; Substrate<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/lighting-postprocess/index.html" data-slug="rendering/lighting-postprocess">Lighting, Atmosphere &amp; Post Process<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/niagara/index.html" data-slug="rendering/niagara">Niagara Visual Effects<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/gaussian-splats/index.html" data-slug="rendering/gaussian-splats">Gaussian Splats in 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/web-rendering/index.html" data-slug="rendering/web-rendering">Web Export &amp; the WebGPU Renderer<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-orange" data-nav-section="animation">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.296 3.464 3.02 3.956" />
+  <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z" />
+  <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+  <path d="m6.18 5.276 3.1 3.899" /></svg></span>
+        <span class="nav-label">Animation &amp; Film</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/animation/overview/index.html" data-slug="animation/overview">Animation Pipeline Overview<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/animation-blueprints/index.html" data-slug="animation/animation-blueprints">Animation Blueprints &amp; State Machines<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/sequencer/index.html" data-slug="animation/sequencer">Sequencer &amp; Cinematics<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/control-rig-metahuman/index.html" data-slug="animation/control-rig-metahuman">Control Rig, MetaHuman &amp; GaiA<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/skeletal-mesh/index.html" data-slug="animation/skeletal-mesh">Skeletal Mesh Pipeline &amp; 5.9 Updates<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-teal" data-nav-section="audio-ui">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10v3" />
+  <path d="M6 6v11" />
+  <path d="M10 3v18" />
+  <path d="M14 8v7" />
+  <path d="M18 5v13" />
+  <path d="M22 10v3" /></svg></span>
+        <span class="nav-label">Audio &amp; UI</span>
+        <span class="nav-count">4</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/audio-ui/audio/index.html" data-slug="audio-ui/audio">Audio Mixer, Cues &amp; Modulation<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/audio-ui/metasounds/index.html" data-slug="audio-ui/metasounds">MetaSounds<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/audio-ui/umg-slate/index.html" data-slug="audio-ui/umg-slate">UMG, Slate &amp; Common UI<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/audio-ui/viewmodel-commonui/index.html" data-slug="audio-ui/viewmodel-commonui">UMG ViewModel &amp; In-World Widgets in 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-lime" data-nav-section="world">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.557 12.585 3.161 3.1a1 1 0 0 0 1.475-.082l1.835-2.248a1 1 0 0 1 1.49-.068l1.407 1.438a1 1 0 0 0 1.347.076l3.821-3.114" />
+  <path d="M9.895 2.553a1 1 0 0 0-1.777-.021l-.06.135-6 17A1 1 0 0 0 3.001 21h18a1 1 0 0 0 .941-1.336l-5-14a1 1 0 0 0-1.717-.296l-1.208 1.993a1 1 0 0 1-1.752-.067z" /></svg></span>
+        <span class="nav-label">World Building</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/world/world-partition/index.html" data-slug="world/world-partition">World Partition, Streaming &amp; Data Layers<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/landscape-foliage/index.html" data-slug="world/landscape-foliage">Landscape &amp; Foliage<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/pcg/index.html" data-slug="world/pcg">Procedural Content Generation (PCG)<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/instancing-large-worlds/index.html" data-slug="world/instancing-large-worlds">Instancing &amp; Large Worlds<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/virtual-production/index.html" data-slug="world/virtual-production">Virtual Production &amp; Movie Render Graph<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-red" data-nav-section="build" open>
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V12" />
+  <path d="m16 17 2 2 4-4" />
+  <path d="M21 11.127V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.32-.753" />
+  <path d="M3.29 7 12 12l8.71-5" />
+  <path d="m7.5 4.27 8.997 5.148" /></svg></span>
+        <span class="nav-label">Build &amp; Ship</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/build/packaging/index.html" data-slug="build/packaging">Packaging, Cooking &amp; Shipping<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/web-export/index.html" data-slug="build/web-export">Packaging for WebAssembly<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link active" href="../../../docs/build/automation-testing/index.html" data-slug="build/automation-testing">Automation &amp; Testing<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/profiling-insights/index.html" data-slug="build/profiling-insights">Profiling with Unreal Insights<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/debugging-troubleshooting/index.html" data-slug="build/debugging-troubleshooting">Debugging &amp; Common Errors<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-indigo" data-nav-section="reference">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1" />
+  <path d="M7 3v18" />
+  <path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z" /></svg></span>
+        <span class="nav-label">Reference</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/reference/api-guide/index.html" data-slug="reference/api-guide">C++ API Guide &amp; API Explorer<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/shortcuts/index.html" data-slug="reference/shortcuts">Keyboard Shortcuts for Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/console-commands-cvars/index.html" data-slug="reference/console-commands-cvars">Console Commands &amp; CVars for UE 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/glossary/index.html" data-slug="reference/glossary">Unreal Engine 5.9 Glossary<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/sources-and-gaps/index.html" data-slug="reference/sources-and-gaps">Sources, Methodology &amp; Coverage Gaps<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+  </nav>
+  <div class="sidebar-foot">
+    <strong>Unreal Engine 5.9.0</strong>
+    <p>Released December 10, 2026. Built from Epic’s 5.9 docs, release notes, and the locally installed engine.</p>
+    <a href="../../../docs/reference/sources-and-gaps/index.html">Sources &amp; coverage gaps <svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a>
+  </div>
+</aside>
+<div class="sidebar-scrim" id="sidebar-scrim"></div>
+<div class="docs-main">
+<div class="reading-progress"><span id="reading-progress-bar"></span></div>
+<div class="doc-layout">
+<article class="doc accent-red" data-slug="build/automation-testing">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../../index.html">Docs</a><svg class="icon sep" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+    <a href="../../../docs/build/packaging/index.html">Build &amp; Ship</a><svg class="icon sep" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+    <span class="current">Automation &amp; Testing</span>
+  </nav>
+  <header class="doc-header">
+    <div class="doc-eyebrow"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V12" />
+  <path d="m16 17 2 2 4-4" />
+  <path d="M21 11.127V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.32-.753" />
+  <path d="M3.29 7 12 12l8.71-5" />
+  <path d="m7.5 4.27 8.997 5.148" /></svg> Build &amp; Ship</div>
+    <h1>Automation &amp; Testing</h1>
+    <p class="lead">Test Unreal Engine 5.9 projects at every level: C++ automation tests, BDD specs, Functional Test actors, Session Frontend runs, headless CI commandlets, and Gauntlet.</p>
+    <div class="doc-meta">
+      <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" /></svg> 8 min read</span>
+      <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" /></svg> 1,810 words</span>
+      <span class="meta-pill">Intermediate</span>
+      <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
+  <path d="M16 2v3" />
+  <rect x="3" y="3" width="18" height="18" rx="2" />
+  <path d="M3 9h18" /></svg> Updated 2026-12-17</span>
+      <button class="read-state-btn" type="button" data-mark-read="build/automation-testing"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" /></svg> <span>Mark as read</span></button>
+    </div>
+  </header>
+  <div class="prose" id="doc-content">
+<p>Unreal Engine ships a layered testing stack. Low-level C++ <strong>automation tests</strong> verify pure logic and engine APIs without opening a map. <strong>Functional tests</strong> place actors in a level and assert on gameplay over time. <strong>Gauntlet</strong> runs complete sessions—a packaged game, optionally with clients and a server—while checking logs and crashes. Choosing the right level keeps your suite fast and trustworthy.</p>
+<p>The automation framework is built into C++ and runs outside the <code>UObject</code> reflection system, so it is invisible to Blueprints and relies on engine systems. It excels at unit and feature testing of your code and is not ideal for pure unit testing of isolated algorithms. Tests run from the Session Frontend, the command line, and CI, and mostly work for Blueprint-heavy as well as C++ projects.</p>
+<h2 id="a-testing-pyramid-for-ue-projects"><a class="heading-anchor" href="#a-testing-pyramid-for-ue-projects" aria-label="Link to A testing pyramid for UE projects">#</a>A testing pyramid for UE projects</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Tool</th>
+<th>Catches</th>
+<th>Speed</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Unit</strong></td>
+<td><code>IMPLEMENT_SIMPLE_AUTOMATION_TEST</code></td>
+<td>Wrong math, inventory rules, parsing</td>
+<td>Instant</td>
+</tr>
+<tr>
+<td><strong>Feature / integration</strong></td>
+<td>Automation tests with <code>EditorContext</code>/<code>ClientContext</code>, CQTest fixtures, latent commands</td>
+<td>Subsystems, assets, PIE behavior, async loads</td>
+<td>Seconds</td>
+</tr>
+<tr>
+<td><strong>Content stress</strong></td>
+<td><code>IMPLEMENT_COMPLEX_AUTOMATION_TEST</code></td>
+<td>Every map loads, every Blueprint compiles, every data asset validates</td>
+<td>Minutes</td>
+</tr>
+<tr>
+<td><strong>Gameplay / level</strong></td>
+<td>Functional Testing Framework (<code>AFunctionalTest</code> in a test map)</td>
+<td>Doors open, pickups count, AI reaches a point</td>
+<td>Per-test seconds</td>
+</tr>
+<tr>
+<td><strong>End-to-end session</strong></td>
+<td>Gauntlet (<code>RunUAT RunUnreal</code>)</td>
+<td>Packaged game boots, multiplayer works, no crashes on device</td>
+<td>Minutes</td>
+</tr>
+<tr>
+<td><strong>Visual</strong></td>
+<td>Screenshot Comparison tool</td>
+<td>Rendering regressions between builds</td>
+<td>Seconds per shot</td>
+</tr>
+</tbody></table></div>
+<p>The framework's own test categories are <strong>Unit</strong> (API level), <strong>Feature</strong> (PIE, stats, resolution changes), <strong>Smoke</strong> (a promise the test finishes within one second, selected by default in the UI), <strong>Content Stress</strong> (loading all maps, compiling all Blueprints), and <strong>Screenshot Comparison</strong>. Mark only genuinely fast tests as smoke tests.</p>
+<p>Built on the framework are <strong>Automation Spec</strong> (BDD-style), <strong>Automation Driver</strong> (simulated input), <strong>Functional Testing</strong>, <strong>Screenshot Comparison</strong>, <strong>FBX Test Builder</strong>, <strong>Editor Testing with Blueprint</strong>, <strong>Editor Testing with Python</strong>, and <strong>CQTest</strong> (fixtures and concise async syntax). Enable test plugins under <strong>Edit &gt; Plugins</strong> with the <strong>Testing</strong> filter. Tests can live in plugins, which keeps test content out of the main module and lets you choose whether packaged builds include them.</p>
+<h2 id="running-tests"><a class="heading-anchor" href="#running-tests" aria-label="Link to Running tests">#</a>Running tests</h2>
+<h3 id="in-the-editor"><a class="heading-anchor" href="#in-the-editor" aria-label="Link to In the editor">#</a>In the editor</h3>
+<ol>
+<li>Enable the testing plugins you need (for example <strong>Functional Testing Editor</strong>) and restart the editor.</li>
+<li>Open <strong>Window &gt; Test Automation</strong> (also under <strong>Tools &gt; Test Automation</strong> or <strong>Tools &gt; Session Frontend &gt; Automation</strong>).</li>
+<li>Select the local editor session—or a connected client/server instance—on the left. Tick tests or sections under the <strong>Test</strong> column.</li>
+<li>Click <strong>Start Tests</strong>. Results appear in the <strong>Test</strong> panel; selecting a row shows events in <strong>Results</strong>, and screenshot comparisons appear in <strong>Screen Comparison</strong>.</li>
+<li>Filter errors, warnings, developer content, or excluded tests on the toolbar, group results by machine/platform/OS, and export completed runs to CSV.</li>
+</ol>
+<p>The Session Frontend can connect to extra Editor and Client instances for network testing. <strong>Unreal Frontend</strong> (<code>Engine\Binaries\Win64\UnrealFrontend.exe</code>) offers the same interface standalone.</p>
+<h3 id="from-the-command-line"><a class="heading-anchor" href="#from-the-command-line" aria-label="Link to From the command line">#</a>From the command line</h3>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">Shell</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-bash">UnrealEditor-Cmd.exe <span class="hljs-string">"C:\Projects\MyGame\MyGame.uproject"</span> ^
+  <span class="hljs-attr">-ExecCmds</span>=<span class="hljs-string">"Automation RunTest MyGame.Inventory;Quit"</span> ^
+  <span class="hljs-attr">-unattended</span> <span class="hljs-attr">-nopause</span> ^
+  <span class="hljs-attr">-ReportExportPath</span>=<span class="hljs-string">"C:\Builds\TestResults"</span></code></pre></div>
+<ul>
+<li><code>Automation RunTest MyGame.Inventory</code> runs that test and every test under the dotted section (<code>RunTests</code> is accepted too).</li>
+<li>Join specific tests with <code>+</code>: <code>Automation RunTest MyGame.Inventory.Add+MyGame.Inventory.Remove</code>.</li>
+<li>Run a group with <code>Group:&lt;Name&gt;</code>: <code>Automation RunTest Group:CI_Smoke</code>.</li>
+<li><code>-ReportExportPath="&lt;path&gt;"</code> writes JSON results and related HTML. Add <code>-ResumeRunTest</code> to resume an interrupted run from the first not-run test; in-progress tests are marked failed.</li>
+<li>Other commands: <code>List</code>, <code>RunAll</code>, <code>RunFilter &lt;filter name&gt;</code>, <code>SetFilter</code>, <code>SetMinimumPriority</code>, <code>StartRemoteSession</code>, <code>Quit</code>.</li>
+</ul>
+<p>Configure test groups and exclusions in <code>DefaultEngine.ini</code>; excluded tests show as Skipped with their reason:</p>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">INI</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-ini"><span class="hljs-section">[/Script/AutomationController.AutomationControllerSettings]</span>
++<span class="hljs-attr">Groups</span>=(Name=<span class="hljs-string">"CI_Smoke"</span>, Filters=((Contains=<span class="hljs-string">"MyGame."</span>)))
++<span class="hljs-attr">Groups</span>=(Name=<span class="hljs-string">"AllInventory"</span>, Filters=((Contains=<span class="hljs-string">"MyGame.Inventory."</span>)))
++<span class="hljs-attr">ExcludeTest</span>=(Test=<span class="hljs-string">"MyGame.Network.KnownFlaky"</span>, Reason=<span class="hljs-string">"Tracked in JIRA-123"</span>, Warn=<span class="hljs-literal">False</span>)</code></pre></div>
+<p>You can also exclude by RHI: <code>+ExcludeTest=(Test="...", Reason="...", RHIs=("Vulkan","DirectX 11"), Warn=False)</code>.</p>
+<h2 id="writing-automation-tests-in-c"><a class="heading-anchor" href="#writing-automation-tests-in-c" aria-label="Link to Writing automation tests in C++">#</a>Writing automation tests in C++</h2>
+<p>Tests live in <code>Private/Tests/</code> in the relevant module, named <code>&lt;Class&gt;Test.cpp</code>. Both test macros take the class name, a dotted <code>PrettyName</code> that becomes the UI tree path, and <code>EAutomationTestFlags</code>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Flag family</th>
+<th>Values</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Context (pick one or more)</td>
+<td><code>EditorContext</code>, <code>ClientContext</code>, <code>ServerContext</code>, <code>CommandletContext</code>, <code>ProgramContext</code></td>
+<td>Where the test can run.</td>
+</tr>
+<tr>
+<td>Filter (pick one)</td>
+<td><code>SmokeFilter</code>, <code>EngineFilter</code>, <code>ProductFilter</code>, <code>PerfFilter</code>, <code>StressFilter</code>, <code>NegativeFilter</code></td>
+<td>Which bucket runs it; smoke tests must finish within one second.</td>
+</tr>
+<tr>
+<td>Priority (optional)</td>
+<td><code>CriticalPriority</code>, <code>HighPriority</code>, <code>MediumPriority</code>, <code>LowPriority</code></td>
+<td>CI triage ordering; <code>SetMinimumPriority</code> filters on it.</td>
+</tr>
+<tr>
+<td>Feature (optional)</td>
+<td><code>NonNullRHI</code>, <code>RequiresUser</code></td>
+<td>Runtime requirements.</td>
+</tr>
+<tr>
+<td>One-off</td>
+<td><code>Disabled</code></td>
+<td>Disables without deleting code; never returned by a filter.</td>
+</tr>
+</tbody></table></div>
+<p>The macros statically enforce sensible combinations, so a missing context or filter fails to compile.</p>
+<h3 id="simple-tests"><a class="heading-anchor" href="#simple-tests" aria-label="Link to Simple tests">#</a>Simple tests</h3>
+<p>A simple test runs one atomic check, returns <code>true</code> for pass and <code>false</code> for fail, and reports details with <code>TestEqual</code>, <code>TestTrue</code>, <code>TestFalse</code>, and related helpers:</p>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">C++</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-cpp"><span class="hljs-comment">// Source/MyGame/Private/Tests/InventoryComponentTest.cpp</span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"Misc/AutomationTest.h"</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"UObject/Package.h"</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"Inventory/MyInventoryComponent.h"</span></span>
+
+<span class="hljs-built_in">IMPLEMENT_SIMPLE_AUTOMATION_TEST</span>(
+    FMyInventoryStackTest,
+    <span class="hljs-string">"MyGame.Inventory.AddStacksDuplicates"</span>,
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
+
+<span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">FMyInventoryStackTest::RunTest</span><span class="hljs-params">(<span class="hljs-type">const</span> FString&amp; Parameters)</span>
+</span>{
+    UMyInventoryComponent* Inventory = <span class="hljs-built_in">NewObject</span>&lt;UMyInventoryComponent&gt;(<span class="hljs-built_in">GetTransientPackage</span>());
+
+    Inventory-&gt;<span class="hljs-built_in">AddItem</span>(<span class="hljs-built_in">FName</span>(<span class="hljs-string">"Sword"</span>), <span class="hljs-number">3</span>);
+    <span class="hljs-built_in">TestEqual</span>(<span class="hljs-built_in">TEXT</span>(<span class="hljs-string">"Stack count after add"</span>), Inventory-&gt;<span class="hljs-built_in">GetItemCount</span>(<span class="hljs-built_in">FName</span>(<span class="hljs-string">"Sword"</span>)), <span class="hljs-number">3</span>);
+    <span class="hljs-built_in">TestTrue</span>(<span class="hljs-built_in">TEXT</span>(<span class="hljs-string">"Inventory reports item"</span>), Inventory-&gt;<span class="hljs-built_in">HasItem</span>(<span class="hljs-built_in">FName</span>(<span class="hljs-string">"Sword"</span>)));
+
+    Inventory-&gt;<span class="hljs-built_in">RemoveItem</span>(<span class="hljs-built_in">FName</span>(<span class="hljs-string">"Sword"</span>), <span class="hljs-number">1</span>);
+    <span class="hljs-built_in">TestEqual</span>(<span class="hljs-built_in">TEXT</span>(<span class="hljs-string">"Stack count after remove"</span>), Inventory-&gt;<span class="hljs-built_in">GetItemCount</span>(<span class="hljs-built_in">FName</span>(<span class="hljs-string">"Sword"</span>)), <span class="hljs-number">2</span>);
+    <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+}</code></pre></div>
+<p><code>GetTransientPackage()</code> is the usual outer for throwaway <code>UObject</code>s—it keeps them out of saved content.</p>
+<h3 id="complex-parameterized-tests"><a class="heading-anchor" href="#complex-parameterized-tests" aria-label="Link to Complex (parameterized) tests">#</a>Complex (parameterized) tests</h3>
+<p>Complex tests run one body over many inputs—maps, Blueprints, data assets. Override <code>GetTests</code> to fill parallel arrays of UI names and command strings passed to <code>RunTest</code> as <code>Parameters</code>:</p>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">C++</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-cpp"><span class="hljs-built_in">IMPLEMENT_COMPLEX_AUTOMATION_TEST</span>(
+    FMyDataAssetValidationTest,
+    <span class="hljs-string">"MyGame.Content.ValidateDataAssets"</span>,
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">FMyDataAssetValidationTest::GetTests</span><span class="hljs-params">(
+    TArray&lt;FString&gt;&amp; OutBeautifiedNames,
+    TArray&lt;FString&gt;&amp; OutTestCommands)</span> <span class="hljs-type">const</span>
+</span>{
+    <span class="hljs-comment">// Query the Asset Registry and add each asset's name and object path.</span>
+}
+
+<span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">FMyDataAssetValidationTest::RunTest</span><span class="hljs-params">(<span class="hljs-type">const</span> FString&amp; Parameters)</span>
+</span>{
+    UMyItemData* Data = <span class="hljs-built_in">LoadObject</span>&lt;UMyItemData&gt;(<span class="hljs-literal">nullptr</span>, *Parameters);
+    <span class="hljs-built_in">TestNotNull</span>(<span class="hljs-built_in">TEXT</span>(<span class="hljs-string">"Data asset loads"</span>), Data);
+    <span class="hljs-keyword">if</span> (!Data) { <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>; }
+    <span class="hljs-built_in">TestFalse</span>(<span class="hljs-built_in">TEXT</span>(<span class="hljs-string">"DisplayName is set"</span>), Data-&gt;DisplayName.<span class="hljs-built_in">IsEmpty</span>());
+    <span class="hljs-built_in">TestTrue</span>(<span class="hljs-built_in">TEXT</span>(<span class="hljs-string">"MaxStack is positive"</span>), Data-&gt;MaxStack &gt; <span class="hljs-number">0</span>);
+    <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+}</code></pre></div>
+<p>This is the pattern for "load every map" or "compile every Blueprint": one report row per asset, failures isolated.</p>
+<h3 id="bdd-specs"><a class="heading-anchor" href="#bdd-specs" aria-label="Link to BDD specs">#</a>BDD specs</h3>
+<p><code>BEGIN_DEFINE_SPEC</code> / <code>END_DEFINE_SPEC</code> with <code>Describe</code>, <code>It</code>, <code>BeforeEach</code>, and <code>AfterEach</code> reads like a specification:</p>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">C++</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-cpp"><span class="hljs-built_in">BEGIN_DEFINE_SPEC</span>(FMyInventorySpec, <span class="hljs-string">"MyGame.Inventory.Spec"</span>,
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
+    UMyInventoryComponent* Inventory = <span class="hljs-literal">nullptr</span>;
+<span class="hljs-built_in">END_DEFINE_SPEC</span>(FMyInventorySpec)
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">FMyInventorySpec::Define</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-built_in">BeforeEach</span>([<span class="hljs-keyword">this</span>]()
+    {
+        Inventory = <span class="hljs-built_in">NewObject</span>&lt;UMyInventoryComponent&gt;(<span class="hljs-built_in">GetTransientPackage</span>());
+    });
+
+    <span class="hljs-built_in">Describe</span>(<span class="hljs-built_in">TEXT</span>(<span class="hljs-string">"Adding items"</span>), [<span class="hljs-keyword">this</span>]()
+    {
+        <span class="hljs-built_in">It</span>(<span class="hljs-built_in">TEXT</span>(<span class="hljs-string">"stacks duplicates"</span>), [<span class="hljs-keyword">this</span>]()
+        {
+            Inventory-&gt;<span class="hljs-built_in">AddItem</span>(<span class="hljs-built_in">FName</span>(<span class="hljs-string">"Sword"</span>), <span class="hljs-number">2</span>);
+            <span class="hljs-built_in">TestEqual</span>(<span class="hljs-built_in">TEXT</span>(<span class="hljs-string">"Count"</span>), Inventory-&gt;<span class="hljs-built_in">GetItemCount</span>(<span class="hljs-built_in">FName</span>(<span class="hljs-string">"Sword"</span>)), <span class="hljs-number">2</span>);
+        });
+    });
+
+    <span class="hljs-built_in">AfterEach</span>([<span class="hljs-keyword">this</span>]() { Inventory = <span class="hljs-literal">nullptr</span>; });
+}</code></pre></div>
+<h3 id="multi-frame-tests-with-latent-commands"><a class="heading-anchor" href="#multi-frame-tests-with-latent-commands" aria-label="Link to Multi-frame tests with latent commands">#</a>Multi-frame tests with latent commands</h3>
+<p>When work spans frames—loading a map in game, waiting for a subsystem—define a latent command with <code>DEFINE_LATENT_AUTOMATION_COMMAND</code> (or <code>_ONE_PARAMETER</code>/<code>_TWO_PARAMETER</code>), return <code>false</code> from <code>Update()</code> while waiting and <code>true</code> when done, and queue it with <code>ADD_LATENT_AUTOMATION_COMMAND(FMyCommand(...))</code>. A command that asserts should hold an <code>FAutomationTestBase*</code> so it can call <code>TestEqual</code> after the wait; <code>RunTest</code> returns <code>true</code> immediately after enqueuing.</p>
+<h2 id="functional-testing-framework"><a class="heading-anchor" href="#functional-testing-framework" aria-label="Link to Functional Testing Framework">#</a>Functional Testing Framework</h2>
+<p>Functional tests verify gameplay in a real level. Place a <strong>Functional Test Actor</strong> in a test map; it runs through a lifecycle and ends with <code>FinishTest</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>PrepareTest</code></td>
+<td>Start multi-frame setup such as streaming a sublevel, building navigation, or connecting.</td>
+</tr>
+<tr>
+<td><code>IsReady</code></td>
+<td>Called each tick until it returns <code>true</code>; return <code>false</code> while setup is incomplete.</td>
+</tr>
+<tr>
+<td><code>OnTestStart</code> / <code>StartTest</code></td>
+<td>Run the gameplay checks and call <code>FinishTest</code>.</td>
+</tr>
+<tr>
+<td><code>OnTestFinished</code></td>
+<td>Cleanup, so the shared level stays usable.</td>
+</tr>
+</tbody></table></div>
+<p>Properties include <code>TimeLimit</code> (0 = unlimited), <code>PreparationTimeLimit</code>, <code>TimesUpResult</code>, <code>TimesUpMessage</code>, <code>Author</code>, <code>Description</code>, <code>TestTags</code>, <strong>Observation Point</strong> (teleports the player there at start), and <code>bIsEnabled</code>. Helpers include <code>LogMessage</code> (logs to <code>LogFunctionalTest</code>), <code>RegisterAutoDestroyActor</code>, <code>AddError</code>, <code>StartStep</code>/<code>FinishStep</code>, and assertions such as <code>AssertTrue</code>, <code>AssertEqual_Float</code>, <code>AssertEqual_Vector</code>, and <code>AssertValue_Float</code>—all Blueprint-callable.</p>
+<p>Build tests either in the <strong>Level Blueprint</strong> (wire <code>OnTestStart</code> to checks and <code>FinishTest</code>; good for simple one-offs) or as a <strong>child class</strong> of <code>AFunctionalTest</code> in Blueprint or C++ (recommended for complex setup or reuse across levels). A C++ subclass overrides <code>PrepareTest</code> and <code>StartTest</code>:</p>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">C++</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-cpp"><span class="hljs-comment">// MyDoorTest.h</span>
+<span class="hljs-meta">#<span class="hljs-keyword">pragma</span> once</span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"CoreMinimal.h"</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"FunctionalTest.h"</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"MyDoorTest.generated.h"</span></span>
+
+<span class="hljs-built_in">UCLASS</span>()
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">MYGAME_API</span> AMyDoorTest : <span class="hljs-keyword">public</span> AFunctionalTest
+{
+    <span class="hljs-built_in">GENERATED_BODY</span>()
+<span class="hljs-keyword">protected</span>:
+    <span class="hljs-function"><span class="hljs-keyword">virtual</span> <span class="hljs-type">void</span> <span class="hljs-title">PrepareTest</span><span class="hljs-params">()</span> <span class="hljs-keyword">override</span></span>;
+    <span class="hljs-function"><span class="hljs-keyword">virtual</span> <span class="hljs-type">void</span> <span class="hljs-title">StartTest</span><span class="hljs-params">()</span> <span class="hljs-keyword">override</span></span>;
+};
+
+<span class="hljs-comment">// MyDoorTest.cpp</span>
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">AMyDoorTest::PrepareTest</span><span class="hljs-params">()</span>
+</span>{
+    Super::<span class="hljs-built_in">PrepareTest</span>();
+    TimeLimit = <span class="hljs-number">10.0f</span>;
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">AMyDoorTest::StartTest</span><span class="hljs-params">()</span>
+</span>{
+    Super::<span class="hljs-built_in">StartTest</span>();
+    <span class="hljs-built_in">StartStep</span>(<span class="hljs-built_in">TEXT</span>(<span class="hljs-string">"Open the door"</span>));
+    <span class="hljs-built_in">AssertTrue</span>(<span class="hljs-built_in">IsValid</span>(DoorActor), <span class="hljs-built_in">TEXT</span>(<span class="hljs-string">"Door actor is assigned"</span>));
+    DoorActor-&gt;<span class="hljs-built_in">Open</span>();
+    <span class="hljs-built_in">AssertTrue</span>(DoorActor-&gt;<span class="hljs-built_in">IsOpen</span>(), <span class="hljs-built_in">TEXT</span>(<span class="hljs-string">"Door opens"</span>));
+    <span class="hljs-built_in">FinishStep</span>();
+    <span class="hljs-built_in">FinishTest</span>(EFunctionalTestResult::Succeeded, <span class="hljs-built_in">TEXT</span>(<span class="hljs-string">"Door opened"</span>));
+}</code></pre></div>
+<p>For results too complex to hand-author—a physics trajectory, golden state—enable <strong>Functional Test Editor</strong> and use <strong>Ground Truth Data</strong> (<code>UGroundTruthData</code>): run once, verify visually, save as expected, and compare future runs; <code>ResetGroundTruth</code> resets it. Functional tests appear in the Session Frontend under their map's path. For Blueprints, <code>UFunctionalTestingManager::RunAllFunctionalTests</code> runs the level's functional tests. One limitation: functional tests run in a single project instance, so they cannot coordinate a check across a client and a server—use Gauntlet for multi-instance scenarios.</p>
+<h2 id="editor-and-blueprint-checks"><a class="heading-anchor" href="#editor-and-blueprint-checks" aria-label="Link to Editor and Blueprint checks">#</a>Editor and Blueprint checks</h2>
+<p>Not every check needs a test class. <strong>Editor Testing with Blueprint</strong> (utility Blueprint tests) and <strong>Editor Testing with Python</strong> cover editor workflows; 5.9's expanded Python APIs across audio, MetaSounds, modeling, physics, Niagara, materials, PCG, networking, and UI make scripted editor checks practical. For everyday PIE checks, keep a manual smoke script: start in the Game Default Map, exercise the critical path, watch the Output Log for errors and warnings, and test saves and level travel.</p>
+<h2 id="automation-in-ci-and-gauntlet"><a class="heading-anchor" href="#automation-in-ci-and-gauntlet" aria-label="Link to Automation in CI and Gauntlet">#</a>Automation in CI and Gauntlet</h2>
+<ul>
+<li><strong>Per-commit:</strong> <code>-ExecCmds="Automation RunFilter Smoke;Quit"</code> (or your <code>CI_Smoke</code> group) with <code>-unattended -nopause -ReportExportPath=...</code>. Use <code>-nullrhi</code> only for tests that do not render; <code>NonNullRHI</code> and screenshot tests need a GPU.</li>
+<li><strong>Nightly:</strong> run <code>ProductFilter</code> or a full project prefix, archive reports and logs, and use <code>-ResumeRunTest</code> on long runs.</li>
+<li><strong>Packaged smoke:</strong> launch the packaged executable with a test exit condition and fail on crashes, asserts, or fatal errors.</li>
+</ul>
+<p><strong>Gauntlet</strong> handles session-level tests: it launches configured roles (for example several clients and a server), deploys to devices, monitors logs, and detects crashes without requiring game-side automation code. Built-in tests include <code>UE.BootTest</code> / <code>UE.EditorBootTest</code> (start and exit after initialization), <code>UE.EditorAutomation</code> / <code>UE.TargetAutomation</code> (run automation tests in editor or packaged client), and <code>UE.Networking</code>, <code>UE.ErrorTest</code>, and <code>UE.PLMTest</code>.</p>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">Shell</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-bash">RunUAT.bat RunUnreal <span class="hljs-attr">-test</span>=UE.EditorAutomation <span class="hljs-attr">-runtest</span>=MyGame.Inventory <span class="hljs-attr">-project</span>=<span class="hljs-string">"C:\Projects\MyGame\MyGame.uproject"</span> <span class="hljs-attr">-build</span>=editor
+RunUAT.bat RunUnreal <span class="hljs-attr">-test</span>=UE.TargetAutomation <span class="hljs-attr">-runtest</span>=MyGame.Inventory <span class="hljs-attr">-project</span>=<span class="hljs-string">"C:\Projects\MyGame\MyGame.uproject"</span> <span class="hljs-attr">-build</span>=<span class="hljs-string">"C:\Builds\MyGame\Windows"</span></code></pre></div>
+<p>Add <code>-ResumeOnCriticalFailure</code> to resume after a mid-run crash (up to three times). Gauntlet does not create builds; supply a cooked/packaged build or an editor build. For custom runtime tests, subclass <code>UGauntletTestController</code> in C++ (<code>OnInit</code>, <code>OnTick</code>, <code>OnStateChange</code>, <code>OnPostMapChange</code>, <code>EndTest(ExitCode)</code>) and attach its name to a role's <code>Controllers</code> list.</p>
+<h2 id="organizing-tests-flaky-tests-and-limits"><a class="heading-anchor" href="#organizing-tests-flaky-tests-and-limits" aria-label="Link to Organizing tests, flaky tests, and limits">#</a>Organizing tests, flaky tests, and limits</h2>
+<ul>
+<li><strong>Dotted names</strong> (<code>MyGame.Inventory.AddStacksDuplicates</code>) group cleanly and let <code>RunTest MyGame.Inventory</code> select a subtree. Keep test content in plugins or test maps so Shipping builds exclude it.</li>
+<li><strong>Isolate state.</strong> Do not assume the state of the game or editor; tests can run out of order or in parallel across machines. Leave files on disk as found, and assume a previous run left things broken—generate and delete temporary files inside the test.</li>
+<li><strong>Treat log noise as a signal.</strong> Unexpected warnings and errors can fail a test. Register expected ones with <code>AddExpectedMessage</code> / <code>AddExpectedError</code>, and use <code>PushContext</code> to label phases so failures are readable.</li>
+<li><strong>Quarantine flaky tests.</strong> Flakiness usually means a race, leaked state, timing assumption, or first-frame shader compilation. Add the test to <code>ExcludeTest</code> with a tracked reason while fixing it; excluded tests show as Skipped, keeping the gap visible.</li>
+<li><strong>Know the limits.</strong> The framework is not a pure unit-test framework; functional tests need maps and actors and cannot span client/server instances; screenshot comparisons need a GPU; Shipping builds compile tests out; Gauntlet needs a prebuilt/cooked build.</li>
+</ul>
+<p>Use all three layers: fast automation tests for logic, functional tests for gameplay in maps, and a small Gauntlet suite proving the packaged build boots and plays. Pair this page with <a href="../../../docs/build/packaging/index.html">Packaging, Cooking &amp; Shipping</a>; when a test fails only in CI, read <a href="../../../docs/build/debugging-troubleshooting/index.html">Debugging &amp; Common Errors</a>, and profile results with <a href="../../../docs/build/profiling-insights/index.html">Profiling with Unreal Insights</a>.</p>
+
+  </div>
+  <div class="doc-footer">
+    <div class="doc-tags"><span class="label">Tags</span><span class="tag-chip">testing</span><span class="tag-chip">automation</span><span class="tag-chip">functional-testing</span><span class="tag-chip">gauntlet</span><span class="tag-chip">ci</span><span class="tag-chip">cpp</span></div>
+    <div class="source-box"><h4><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg> Official sources for this guide</h4><ul><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/automation-test-framework-in-unreal-engine?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Automation Test Framework in Unreal Engine — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/write-cplusplus-tests-in-unreal-engine?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Write C++ Tests in Unreal Engine — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/run-automation-tests-in-unreal-engine?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Run Automation Tests in Unreal Engine — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/functional-testing-in-unreal-engine?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Functional Testing in Unreal Engine — Epic Developer Community</a></li></ul></div>
+    <nav class="prev-next" aria-label="Previous and next guide">
+    <a class="pn-card prev" href="../../../docs/build/web-export/index.html"><span class="pn-label"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" /></svg> Previous</span><strong>Packaging for WebAssembly</strong></a>
+    <a class="pn-card next" href="../../../docs/build/profiling-insights/index.html"><span class="pn-label">Next <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg></span><strong>Profiling with Unreal Insights</strong></a>
+  </nav>
+  </div>
+</article>
+<aside class="toc" aria-label="On this page">
+  <div class="toc-title"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01" />
+  <path d="M3 12h.01" />
+  <path d="M3 19h.01" />
+  <path d="M8 5h13" />
+  <path d="M8 12h13" />
+  <path d="M8 19h13" /></svg> On this page</div>
+  <ul class="toc-list"><li class="toc-h2"><a href="#a-testing-pyramid-for-ue-projects" data-toc-link="a-testing-pyramid-for-ue-projects">A testing pyramid for UE projects</a></li><li class="toc-h2"><a href="#running-tests" data-toc-link="running-tests">Running tests</a></li><li class="toc-h3"><a href="#in-the-editor" data-toc-link="in-the-editor">In the editor</a></li><li class="toc-h3"><a href="#from-the-command-line" data-toc-link="from-the-command-line">From the command line</a></li><li class="toc-h2"><a href="#writing-automation-tests-in-c" data-toc-link="writing-automation-tests-in-c">Writing automation tests in C++</a></li><li class="toc-h3"><a href="#simple-tests" data-toc-link="simple-tests">Simple tests</a></li><li class="toc-h3"><a href="#complex-parameterized-tests" data-toc-link="complex-parameterized-tests">Complex (parameterized) tests</a></li><li class="toc-h3"><a href="#bdd-specs" data-toc-link="bdd-specs">BDD specs</a></li><li class="toc-h3"><a href="#multi-frame-tests-with-latent-commands" data-toc-link="multi-frame-tests-with-latent-commands">Multi-frame tests with latent commands</a></li><li class="toc-h2"><a href="#functional-testing-framework" data-toc-link="functional-testing-framework">Functional Testing Framework</a></li><li class="toc-h2"><a href="#editor-and-blueprint-checks" data-toc-link="editor-and-blueprint-checks">Editor and Blueprint checks</a></li><li class="toc-h2"><a href="#automation-in-ci-and-gauntlet" data-toc-link="automation-in-ci-and-gauntlet">Automation in CI and Gauntlet</a></li><li class="toc-h2"><a href="#organizing-tests-flaky-tests-and-limits" data-toc-link="organizing-tests-flaky-tests-and-limits">Organizing tests, flaky tests, and limits</a></li></ul>
+  <div class="toc-progress">
+    <strong>Reading progress</strong>
+    <span id="toc-progress-label">0%</span>
+    <div class="bar"><i id="toc-progress-bar"></i></div>
+  </div>
+</aside>
+</div>
+</div>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.5v8.2C5 16.6 7.9 20 12 20s7-3.4 7-7.3V4.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M9.2 8.2v4.4c0 1.6.9 2.7 2.3 3.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".72"/><circle cx="18.4" cy="5.1" r="1.7" fill="currentColor"/></svg></span><span class="brand-text">Unreal 5.9 <small>Docs</small></span></a>
+      <p>A clean, colorful, searchable field manual for Unreal Engine 5.9 — editor, Blueprints, C++, rendering, animation, audio, UI, world building, and shipping.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Learn</h4>
+      <ul>
+        <li><a href="../../../docs/start/overview/index.html">Start here</a></li>
+        <li><a href="../../../learn/index.html">Learning paths</a></li>
+        <li><a href="../../../docs/release/whats-new-5-9/index.html">What’s new in 5.9</a></li>
+        <li><a href="../../../docs/blueprints/overview/index.html">Blueprints</a></li>
+        <li><a href="../../../docs/cpp/getting-started/index.html">C++ programming</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="../../../api/index.html">API Explorer</a></li>
+        <li><a href="../../../docs/editor/unreal-assistant-mcp/index.html">Unreal Assistant &amp; MCP</a></li>
+        <li><a href="../../../docs/rendering/lumen/index.html">Lumen &amp; Nanite</a></li>
+        <li><a href="../../../docs/gameplay/enhanced-input/index.html">Enhanced Input</a></li>
+        <li><a href="../../../docs/build/packaging/index.html">Packaging &amp; shipping</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Reference</h4>
+      <ul>
+        <li><a href="../../../docs/reference/shortcuts/index.html">Shortcuts</a></li>
+        <li><a href="../../../docs/reference/console-commands-cvars/index.html">Console commands</a></li>
+        <li><a href="../../../docs/reference/glossary/index.html">Glossary</a></li>
+        <li><a href="../../../docs/reference/sources-and-gaps/index.html">Sources &amp; gaps</a></li>
+        <li><a href="../../../search/index.html">Search</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>Unofficial community documentation for Unreal Engine 5.9. Unreal Engine is a trademark of Epic Games, Inc. Not affiliated with or endorsed by Epic Games.</p>
+    <p>Version 5.9.0 · Built December 2026</p>
+  </div>
+</footer>
+</div>
+<div class="palette-overlay" id="palette-overlay" role="dialog" aria-modal="true" aria-label="Search documentation">
+  <div class="palette" role="combobox" aria-expanded="true" aria-haspopup="listbox">
+    <div class="palette-input-row">
+      <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg>
+      <input class="palette-input" id="palette-input" type="text" placeholder="Search guides, headings, C++ classes…" autocomplete="off" spellcheck="false" aria-controls="palette-results" aria-label="Search query">
+      <kbd class="palette-esc">Esc</kbd>
+    </div>
+    <div class="palette-filters" role="tablist" aria-label="Filter results">
+      <button class="pf-btn active" data-palette-filter="all" role="tab" aria-selected="true">All</button>
+      <button class="pf-btn" data-palette-filter="docs" role="tab" aria-selected="false">Guides</button>
+      <button class="pf-btn" data-palette-filter="api" role="tab" aria-selected="false">API <span class="pf-count">64k</span></button>
+      <span class="palette-hint">↑↓ navigate · ↵ open · Ctrl K</span>
+    </div>
+    <div class="palette-results" id="palette-results" role="listbox"></div>
+    <div class="palette-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> select</span><span><kbd>↵</kbd> open</span><span><kbd>Esc</kbd> close</span>
+      <span class="spacer"></span>
+      <a href="../../../search/index.html" style="color:inherit">Open full search page →</a>
+    </div>
+  </div>
+</div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+  <button class="lb-close" type="button" id="lightbox-close" aria-label="Close image preview"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></svg></button>
+  <img alt="">
+</div>
+<script defer src="../../../assets/js/site.js"></script>
+</body>
+</html>
