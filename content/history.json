@@ -1,6 +1,33 @@
 [
   {
     "date": "2026-12-17",
+    "title": "Beginner editor basics, all Blueprint types, and Blueprint-to-C++ migration",
+    "summary": "Filled in beginner-to-advanced gaps: a plain-English panel glossary in the editor tour, a clearer Asset/Actor/Component and component-hierarchy breakdown, the complete list of Blueprint asset types with a C++ vs. Blueprint comparison and the standard hybrid architecture (plus a new diagram, 66 site-wide), and a step-by-step guide to migrating Blueprint logic to C++.",
+    "changes": [
+      {
+        "text": "Editor Tour: added a \"What Every Core Panel Means\" quick reference covering the Level Viewport, Content Drawer/Content Browser, Outliner, Details, World Settings, Toolbar, Place Actors / Quick Add, and Output Log / Message Log",
+        "slug": "start/editor-tour"
+      },
+      {
+        "text": "Actors, Levels & the Outliner: added Asset vs. Actor vs. Component with everyday examples, the UActorComponent / USceneComponent / UPrimitiveComponent hierarchy, and Root Component",
+        "slug": "editor/actors-levels-outliner"
+      },
+      {
+        "text": "Blueprints Overview: expanded the Blueprint types table (Data-Only, Interface, Function Library, Macro Library, Editor Utility, and specialized Animation, Widget, and Control Rig Blueprints), replaced the comparison with a C++ layer vs. Blueprint layer table, and added the 3-step hybrid architecture with a child-Blueprint diagram",
+        "slug": "blueprints/overview"
+      },
+      {
+        "text": "Reflection & Macros: added \"Migrating Logic from Blueprint to C++\" with when to migrate, a 5-step reparenting workflow with the name-collision tip, and a paired C++/Blueprint pickup counter example",
+        "slug": "cpp/reflection-and-macros"
+      },
+      {
+        "text": "Advanced Blueprint Patterns: linked to the new migration guide",
+        "slug": "blueprints/advanced-patterns"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-17",
     "title": "Node-graph diagrams for UE's other visual editors: 11 new graphs (65 site-wide)",
     "summary": "Extended the diagram renderer beyond Blueprints to the Material Editor, MetaSounds, PCG, StateTree, Behavior Trees, and Niagara, with editor-specific pin types (audio, trigger, material channels, PCG points, surfaces, and splines) and stack layouts. 11 new zoomable SVG graphs across 6 guides bring the site to 65 diagrams. Fixes caught along the way are listed below.",
     "changes": [

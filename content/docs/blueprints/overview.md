@@ -31,13 +31,14 @@ The trade-off: Blueprints run through a virtual machine rather than native compi
 | **Level Blueprint** | Per-level global event graph. Every level gets one automatically; you cannot create new ones from the editor. | Level-wide scripting, streaming control, Sequencer hooks. |
 | **Widget Blueprint** | UMG user-interface asset with a Designer layout and a graph. | HUDs, menus, prompts, inventory screens. |
 | **Animation Blueprint** | Animation graph with state machines and an Event Graph evaluated on the animation thread. | Character animation logic. |
-| **Data-Only Blueprint** | A Blueprint with only inherited properties, variables, and components — no new graphs. Opens in a compact editor. | Tuning variants of a parent class; becomes a full Blueprint if you add logic. |
-| **Blueprint Interface** | A list of function signatures with no implementation, variables, components, or graphs. | "Can interact", "can take damage", shared messaging across unrelated classes. |
-| **Blueprint Function Library** | Stateless, static functions callable from any Blueprint. | Reusable helpers such as math, formatting, or spatial queries. |
-| **Blueprint Macro Library** | Reusable macro graphs expanded inline where used; supports multiple execution outputs. | Small reusable flow-control blocks; changes apply when referencing Blueprints recompile. |
-| **Blueprint Utility (Editor Utility)** | Editor-only Blueprint for automating or extending the editor UI. | Batch asset edits, custom editor buttons. |
+| **Data-Only Blueprint** | A Blueprint Class with no new graphs or logic of its own: only inherited properties, components, and default values. Opens in a compact editor. | Variants of one parent class that differ only in settings, such as `BP_FastZombie` and `BP_TankZombie` from `BP_Zombie`; becomes a full Blueprint if you add logic. |
+| **Blueprint Interface** | A contract of function signatures (names, inputs, and outputs) with no implementation, variables, or components. | Letting unrelated Blueprints call each other ("Interact", "Take Damage") without casting to a specific class. |
+| **Blueprint Function Library** | A collection of static, stateless functions callable from any Blueprint without creating an object instance. | Reusable helpers such as custom math, string formatting, or save-game utilities. |
+| **Blueprint Macro Library** | Reusable node graphs (macros) that are copied and expanded inline wherever they are called during compilation; supports latent nodes such as **Delay**, multiple execution inputs/outputs, and wildcard pins. | Small reusable flow-control blocks shared across Blueprints; changes apply when referencing Blueprints recompile. |
+| **Editor Utility Blueprint (Blutility)** | An editor-only Blueprint that runs tools inside the Unreal Editor and is not included in a packaged game. | Automating level-design tasks, batch-renaming assets, custom editor buttons and windows. |
+| **Specialized Domain Blueprints** | Subclasses of the Blueprint Class tailored to one engine system, each with its own editor and graph types: **Animation Blueprints** (state machines and pose blending), **Widget Blueprints** (UMG user interfaces), and **Control Rig Blueprints** (procedural character rigging and animation control). | Animation logic, HUDs and menus, rigs for characters and props. |
 
-If you are unsure between a **Blueprint Class** and a **Macro Library**, ask whether there will be multiple instances with their own state. If yes, make a Blueprint Class; stateless helpers belong in a library.
+Animation, Widget, and Control Rig Blueprints are covered in [Animation Blueprints](doc:animation/animation-blueprints), [UMG & Slate](doc:audio-ui/umg-slate), and [Control Rig, MetaHuman & GaiA](doc:animation/control-rig-metahuman). If you are unsure between a **Blueprint Class** and a **Macro Library**, ask whether there will be multiple instances with their own state. If yes, make a Blueprint Class; stateless helpers belong in a library.
 
 ## Touring the Blueprint Editor
 
@@ -165,14 +166,60 @@ Pan with right-click drag, zoom with the mouse wheel, and double-click a functio
 
 ![BP_JumpPad editable variables visible in the My Blueprint panel](media/blueprint-13.png "Variables with open eye icons are editable and public; Velocity and Color Target can be tweaked per instance.")
 
-| Concern | Blueprints | C++ |
+Blueprints and C++ are not competing languages. They are two layers of the same object-oriented class hierarchy, connected by Unreal's reflection system: a Blueprint class can inherit from a C++ class, and C++ can call into Blueprint through exposed functions and events.
+
+| Feature | C++ layer | Blueprint layer |
 | --- | --- | --- |
-| Iteration speed | Fast; compile is quick, hot-reloads are instant | Slower rebuilds and editor restarts |
-| Designer accessibility | High; self-documenting assets | Lower; requires code access |
-| Runtime performance | VM overhead; fine for event-driven logic, costly in large per-frame loops | Native speed and inlining |
-| Large systems and refactoring | Harder to search, diff, and enforce patterns | Strong typing, tooling, code review |
-| Engine extension | Limited to exposed APIs | Full engine and plugin API |
-| Source control | Binary assets; needs careful locking and merges | Text diffs and merges |
+| **Execution** | Compiles to native CPU machine code | Compiles to bytecode run by Unreal's Blueprint Virtual Machine |
+| **Performance** | Native speed; the choice for heavy math, large arrays and loops, and multi-threaded work | Extra overhead per node and function call; negligible for event-driven gameplay, costly in large per-frame loops or on Tick |
+| **Engine access** | Full access to engine systems, physics, rendering, networking, and third-party libraries | Limited to the classes, functions, and properties exposed through reflection |
+| **Iteration & assets** | Slower compiles and editor restarts; avoid hard-coding asset paths | Fast compiles; ideal for referencing meshes, sounds, VFX, timelines, and tuning values |
+| **Designer accessibility** | Lower; requires code access and a compiler toolchain | High; graphs and Class Defaults are approachable for designers and artists |
+| **Large systems & refactoring** | Strong typing, IDE tooling, and code review | Harder to search and enforce patterns across many large graphs |
+| **Version control** | Plain-text `.h` / `.cpp` files with text diffs and merges | Binary `.uasset` files that cannot be text-merged easily; use locking |
+
+### The standard C++ / Blueprint hybrid architecture
+
+Production projects usually combine the two in one direction: Blueprints inherit from C++, not the other way around.
+
+:::steps
+1. **Build the base class in C++.** Write core systems, data structures, heavy calculations, and multiplayer replication in C++, for example `AMyCharacter` or `UInventoryComponent`.
+2. **Expose hooks through reflection macros.** Use `UPROPERTY(EditAnywhere, BlueprintReadWrite)` for tuning values, `UFUNCTION(BlueprintCallable)` for functions Blueprints can call, and `UFUNCTION(BlueprintImplementableEvent)` so C++ can trigger visual or audio reactions implemented in Blueprint.
+3. **Extend it with a child Blueprint.** Create a Blueprint subclass such as `BP_MyCharacter` that inherits from your C++ class, then assign meshes and animations, hook up particles and sounds, and tune gameplay feel visually.
+:::
+
+The diagram below shows step 3 from inside the child Blueprint: it reacts to a `BlueprintImplementableEvent` hook, reads an exposed `UPROPERTY`, and calls a `BlueprintCallable` C++ function.
+
+```blueprint
+{
+  "id": "child-of-cpp",
+  "graph": "Event Graph",
+  "gapX": 64,
+  "rowGap": 70,
+  "title": "BP_MyCharacter, a Blueprint child of the C++ class AMyCharacter: Event BeginPlay calls the BlueprintCallable C++ function Initialize Loadout, then sets the character movement's Max Walk Speed from the exposed Move Speed tuning value; the BlueprintImplementableEvent On Health Depleted fires from C++ and plays a death sound and spawns a death effect",
+  "caption": "Inside a child Blueprint of a C++ base class. Event BeginPlay calls Initialize Loadout, a function the C++ parent marks UFUNCTION(BlueprintCallable), then applies Move Speed, a tuning value exposed with UPROPERTY(EditAnywhere, BlueprintReadWrite), to the character movement's Max Walk Speed. When the C++ parent calls the UFUNCTION(BlueprintImplementableEvent) On Health Depleted, the child Blueprint runs the visual and audio reaction. The names are illustrative.",
+  "nodes": [
+    {"id":"bp","type":"event","title":"Event BeginPlay","col":0,"row":0,"outputs":["exec"]},
+    {"id":"init","type":"function","title":"Initialize Loadout","subtitle":"Target is MyCharacter","col":1,"row":0,"inputs":["exec","object:Target=self"],"outputs":["exec"]},
+    {"id":"ev","type":"event","title":"Event On Health Depleted","subtitle":"BlueprintImplementableEvent","col":0,"row":1,"outputs":["exec"]},
+    {"id":"snd","type":"function","title":"Play Sound 2D","subtitle":"Target is Gameplay Statics","col":1,"row":1,"inputs":["exec","object:Sound=S_Death","float:Volume Multiplier=1.0"],"outputs":["exec"]},
+    {"id":"fx","type":"function","title":"Spawn Emitter at Location","subtitle":"Target is Gameplay Statics","col":3,"row":1,"inputs":["exec","object:Emitter Template=P_Death","vector:Location","rotator:Rotation","vector:Scale=X 1.0 Y 1.0 Z 1.0","bool:Auto Destroy=true"],"outputs":["exec","object:Return Value"]},
+    {"id":"cm","type":"variable","title":"Character Movement","col":1,"row":0,"dy":0,"outputs":["object"]},
+    {"id":"spd","type":"variable","title":"Move Speed","col":1,"row":0,"dy":40,"outputs":["float"]},
+    {"id":"smw","type":"set","col":2,"row":0,"inputs":["exec","object:Target","float:Max Walk Speed"],"outputs":["exec","float"]}
+  ],
+  "links": [
+    "bp -> init",
+    "init -> smw",
+    "cm.out -> smw.target",
+    "spd.out -> smw.maxwalkspeed",
+    "ev -> snd",
+    "snd -> fx"
+  ]
+}
+```
+
+To move logic the other way, from an existing Blueprint into C++, see [Migrating Logic from Blueprint to C++](doc:cpp/reflection-and-macros#migrating-logic-from-blueprint-to-c). Interfaces that keep C++ and Blueprint systems decoupled are covered in [Delegates, Interfaces & Subsystems](doc:cpp/delegates-interfaces) and [Hands-On: A Reusable Interaction System](doc:blueprints/hands-on-interaction).
 
 ```blueprint
 {

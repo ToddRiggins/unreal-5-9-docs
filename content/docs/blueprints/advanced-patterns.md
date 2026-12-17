@@ -395,4 +395,6 @@ Guidelines:
 - Server-authoritative replication with `RepNotify` and authority checks.
 - Zero unnecessary Tick; cast and lookup caching; UMG invalidation; measured with `stat` and Unreal Insights.
 
+To move proven Blueprint logic into a C++ parent class, follow [Migrating Logic from Blueprint to C++](doc:cpp/reflection-and-macros#migrating-logic-from-blueprint-to-c).
+
 Continue with [Hands-On: A Reusable Interaction System](doc:blueprints/hands-on-interaction) to apply interfaces, dispatchers, and timelines, or read [Delegates, Interfaces & Subsystems](doc:cpp/delegates-interfaces) for the native equivalents.

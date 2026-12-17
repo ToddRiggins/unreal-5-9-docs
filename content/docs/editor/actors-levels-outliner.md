@@ -34,6 +34,36 @@ A level is the world the player sees and touches; Actors are the individual thin
 
 A `StaticMeshActor` in a level is an Actor; the Static Mesh it renders is the Asset. Actors own scene components (with transforms, nested under a parent) and non-scene actor components (logic only). In C++, Actors derive from `AActor`, components from `UActorComponent` or `USceneComponent`, and all trace back to `UObject`. See [UObject, AActor, Components & Lifecycle](doc:cpp/architecture-and-lifecycle).
 
+### Asset vs. Actor vs. Component
+
+Think of a board game: the pieces in the box are **assets**, a piece placed on the board is an **actor**, and the parts glued onto that piece are **components**.
+
+| Concept | Plain meaning | Everyday game example |
+| --- | --- | --- |
+| **Asset** | A file of project content in the Content Browser. It is the "recipe" or raw material, not something in the world yet. | A crate's Static Mesh, a wood Material, a door-creak Sound Wave, the `BP_Door` Blueprint |
+| **Actor** | An object placed (or spawned) in a level. Many Actors can share the same asset, and each one has its own position and settings. | The crate sitting in the warehouse, this particular door at the end of the corridor, a light, the player character |
+| **Component** | A building block owned by an Actor. Components give the Actor its look, sound, collision, movement, or logic. | The crate Actor's Static Mesh Component, a torch's Point Light Component and fire particles, the character's camera |
+
+Editing an asset changes every Actor that uses it; editing one placed Actor changes only that instance. Dragging `BP_Door` from the Content Browser into the level creates an Actor instance of that Blueprint class.
+
+### The component hierarchy
+
+Components build on each other. Each level of the hierarchy adds one capability:
+
+| Class | What it adds | Has a transform? | Examples |
+| --- | --- | --- | --- |
+| **`UActorComponent`** | Logic or data attached to an Actor, with no position of its own. | No | A custom Health or Inventory component, movement components such as `UCharacterMovementComponent` or `UProjectileMovementComponent` |
+| **`USceneComponent`** | A **transform** (Location, Rotation, Scale) and **parent-child attachment**, so it can sit somewhere relative to the Actor and follow its parent. | Yes | `USpringArmComponent`, `UCameraComponent`, `UAudioComponent`, light components |
+| **`UPrimitiveComponent`** | Geometry that can be **rendered** and/or **collided with** (a subclass of `USceneComponent`). | Yes | `UStaticMeshComponent`, `USkeletalMeshComponent`, shape components such as `UBoxComponent`, `USphereComponent`, and `UCapsuleComponent` |
+
+So every Primitive Component is a Scene Component, and every Scene Component is an Actor Component. A logic-only component such as Health never appears in the 3D view; a camera or light has a position but no visible shape of its own; a mesh or collision shape has both a position and geometry.
+
+### Root Component
+
+Every Actor that exists in space has one **Root Component**, a Scene Component at the top of its component tree. The root's transform *is* the Actor's transform: moving the Actor moves the root, and every attached child component moves with it. Actors with no Root Component have no position in the world.
+
+In a typical character, the **Capsule** collision component is the root, with the Skeletal Mesh attached to it and a Spring Arm attached to it carrying the Camera. In a simple prop, the Static Mesh Component itself is usually the root. When you build a Blueprint, the **Components** panel shows this tree, and you can drag components onto each other to change parents.
+
 ## Placing Actors
 
 1. **Place Actors panel** — **Window > Place Actors**, then drag from the panel into the viewport. It has a search bar, category tabs (**Recently Placed** keeps the last 20 types, project-specific; **Basic**, **Lights**, **Shapes**, **Cinematic**, **Visual Effects**, **Geometry**, **Volumes**, **All Classes**), and an asset view.

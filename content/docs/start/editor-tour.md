@@ -36,6 +36,23 @@ This tour covers the default Level Editor layout and the controls you will use e
 | **Details** | Properties of the selected actor, component, or asset | Edit transforms, meshes, materials, physics, collision, and component settings |
 | **Bottom Toolbar** | Status and utility tools | Content Drawer, Output Log and command prompt, Tracing, Stall Log, Derived Data, Live Coding Compiler |
 
+### What Every Core Panel Means
+
+If you are opening the editor for the first time, these are the panels you will touch every day, in plain English:
+
+| Panel | In plain English | Where to find it |
+| --- | --- | --- |
+| **Level Viewport** | The 3D window into your level. You fly the camera around, click objects to select them, and move, rotate, or scale them here. | Center of the editor |
+| **Content Drawer / Content Browser** | Your project's asset library: meshes, materials, textures, sounds, Blueprints, and levels, organized in folders like files on disk. The Content Drawer is the slide-up version; the Content Browser is the docked version. | **Content Drawer** on the Bottom Toolbar or **Ctrl+Space**; **Window → Content Browser** |
+| **Outliner** | A list of every object (Actor) currently placed in the level, like a layer list. Select, rename, group into folders, hide, or attach objects here. | Upper right |
+| **Details panel** | The settings of whatever is selected: position, mesh, material, collision, lights, and so on. Select something first, then edit it here. | Right side, below the Outliner |
+| **World Settings** | Settings for the whole level rather than one object, such as the **Game Mode Override**, gravity, and **Kill Z** (the height below which falling objects are destroyed). | **Window → World Settings** |
+| **Toolbar (Modes, Play, Platforms)** | The main toolbar along the top. The **Mode** dropdown switches between Select, Landscape, Foliage, and other tools; **Play** runs your game inside the editor (Play In Editor); platform and packaging tools build the game for a target platform. | Top of the editor |
+| **Place Actors / Quick Add (+)** | Ways to add things to the level. The **Place Actors** panel lists common objects (lights, shapes, volumes) to drag in; the **+** (Quick Add) button on the Main Toolbar offers quick creation and placement commands. | **Window → Place Actors**; **+** on the Main Toolbar |
+| **Output Log / Message Log** | The Output Log prints engine messages, warnings, and errors and accepts console commands. The Message Log collects results from operations such as map checks and Blueprint compiles. | **Window → Output Log**; **Window → Message Log** |
+
+A simple way to remember the layout: the **Content Browser** holds what you *can* use, the **Viewport** and **Outliner** show what you *have placed*, and **Details** shows the settings of what you *selected*.
+
 You can rearrange, close, or dock almost every panel by dragging its tab. The **Window** menu re-opens closed panels, and **Window → Load Layout / Save Layout** manages named layouts. If a panel disappears, re-open it from the Window menu instead of restarting the editor.
 
 ### Menu Bar

@@ -321,12 +321,12 @@
     <p class="lead">What Blueprints are, the Blueprint asset types, a tour of the Blueprint Editor, the build-compile-test workflow, and when to choose C++ instead.</p>
     <div class="doc-meta">
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
-  <path d="M12 6v6l4 2" /></svg> 8 min read</span>
+  <path d="M12 6v6l4 2" /></svg> 10 min read</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 1,657 words</span>
+  <path d="M16 17H8" /></svg> 2,164 words</span>
       <span class="meta-pill">Beginner</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
@@ -371,31 +371,36 @@
 </tr>
 <tr>
 <td><strong>Data-Only Blueprint</strong></td>
-<td>A Blueprint with only inherited properties, variables, and components — no new graphs. Opens in a compact editor.</td>
-<td>Tuning variants of a parent class; becomes a full Blueprint if you add logic.</td>
+<td>A Blueprint Class with no new graphs or logic of its own: only inherited properties, components, and default values. Opens in a compact editor.</td>
+<td>Variants of one parent class that differ only in settings, such as <code>BP_FastZombie</code> and <code>BP_TankZombie</code> from <code>BP_Zombie</code>; becomes a full Blueprint if you add logic.</td>
 </tr>
 <tr>
 <td><strong>Blueprint Interface</strong></td>
-<td>A list of function signatures with no implementation, variables, components, or graphs.</td>
-<td>"Can interact", "can take damage", shared messaging across unrelated classes.</td>
+<td>A contract of function signatures (names, inputs, and outputs) with no implementation, variables, or components.</td>
+<td>Letting unrelated Blueprints call each other ("Interact", "Take Damage") without casting to a specific class.</td>
 </tr>
 <tr>
 <td><strong>Blueprint Function Library</strong></td>
-<td>Stateless, static functions callable from any Blueprint.</td>
-<td>Reusable helpers such as math, formatting, or spatial queries.</td>
+<td>A collection of static, stateless functions callable from any Blueprint without creating an object instance.</td>
+<td>Reusable helpers such as custom math, string formatting, or save-game utilities.</td>
 </tr>
 <tr>
 <td><strong>Blueprint Macro Library</strong></td>
-<td>Reusable macro graphs expanded inline where used; supports multiple execution outputs.</td>
-<td>Small reusable flow-control blocks; changes apply when referencing Blueprints recompile.</td>
+<td>Reusable node graphs (macros) that are copied and expanded inline wherever they are called during compilation; supports latent nodes such as <strong>Delay</strong>, multiple execution inputs/outputs, and wildcard pins.</td>
+<td>Small reusable flow-control blocks shared across Blueprints; changes apply when referencing Blueprints recompile.</td>
 </tr>
 <tr>
-<td><strong>Blueprint Utility (Editor Utility)</strong></td>
-<td>Editor-only Blueprint for automating or extending the editor UI.</td>
-<td>Batch asset edits, custom editor buttons.</td>
+<td><strong>Editor Utility Blueprint (Blutility)</strong></td>
+<td>An editor-only Blueprint that runs tools inside the Unreal Editor and is not included in a packaged game.</td>
+<td>Automating level-design tasks, batch-renaming assets, custom editor buttons and windows.</td>
+</tr>
+<tr>
+<td><strong>Specialized Domain Blueprints</strong></td>
+<td>Subclasses of the Blueprint Class tailored to one engine system, each with its own editor and graph types: <strong>Animation Blueprints</strong> (state machines and pose blending), <strong>Widget Blueprints</strong> (UMG user interfaces), and <strong>Control Rig Blueprints</strong> (procedural character rigging and animation control).</td>
+<td>Animation logic, HUDs and menus, rigs for characters and props.</td>
 </tr>
 </tbody></table></div>
-<p>If you are unsure between a <strong>Blueprint Class</strong> and a <strong>Macro Library</strong>, ask whether there will be multiple instances with their own state. If yes, make a Blueprint Class; stateless helpers belong in a library.</p>
+<p>Animation, Widget, and Control Rig Blueprints are covered in <a href="../../../docs/animation/animation-blueprints/index.html">Animation Blueprints</a>, <a href="../../../docs/audio-ui/umg-slate/index.html">UMG &amp; Slate</a>, and <a href="../../../docs/animation/control-rig-metahuman/index.html">Control Rig, MetaHuman &amp; GaiA</a>. If you are unsure between a <strong>Blueprint Class</strong> and a <strong>Macro Library</strong>, ask whether there will be multiple instances with their own state. If yes, make a Blueprint Class; stateless helpers belong in a library.</p>
 <h2 id="touring-the-blueprint-editor"><a class="heading-anchor" href="#touring-the-blueprint-editor" aria-label="Link to Touring the Blueprint Editor">#</a>Touring the Blueprint Editor</h2>
 <p>Double-click any Blueprint asset in the Content Browser to open the Blueprint Editor: graph and viewport in the middle, authoring panels on the left, properties and messages on the right.</p>
 <figure class="figure"><img src="../../../media/blueprint-02.webp" alt="Blueprint Editor layout for BP_JumpPad showing the Components panel, My Blueprint panel, Construction Script graph, and the Compile toolbar" loading="lazy" decoding="async"><figcaption>Blueprint Editor: Components (top left), My Blueprint (bottom left), the graph tabs, and the toolbar with Compile and Class Defaults.</figcaption></figure>
@@ -492,45 +497,62 @@
 </ul>
 <h2 id="blueprint-or-c"><a class="heading-anchor" href="#blueprint-or-c" aria-label="Link to Blueprint or C++?">#</a>Blueprint or C++?</h2>
 <figure class="figure"><img src="../../../media/blueprint-13.png" alt="BP_JumpPad editable variables visible in the My Blueprint panel" loading="lazy" decoding="async"><figcaption>Variables with open eye icons are editable and public; Velocity and Color Target can be tweaked per instance.</figcaption></figure>
+<p>Blueprints and C++ are not competing languages. They are two layers of the same object-oriented class hierarchy, connected by Unreal's reflection system: a Blueprint class can inherit from a C++ class, and C++ can call into Blueprint through exposed functions and events.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Concern</th>
-<th>Blueprints</th>
-<th>C++</th>
+<th>Feature</th>
+<th>C++ layer</th>
+<th>Blueprint layer</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Iteration speed</td>
-<td>Fast; compile is quick, hot-reloads are instant</td>
-<td>Slower rebuilds and editor restarts</td>
+<td><strong>Execution</strong></td>
+<td>Compiles to native CPU machine code</td>
+<td>Compiles to bytecode run by Unreal's Blueprint Virtual Machine</td>
 </tr>
 <tr>
-<td>Designer accessibility</td>
-<td>High; self-documenting assets</td>
-<td>Lower; requires code access</td>
+<td><strong>Performance</strong></td>
+<td>Native speed; the choice for heavy math, large arrays and loops, and multi-threaded work</td>
+<td>Extra overhead per node and function call; negligible for event-driven gameplay, costly in large per-frame loops or on Tick</td>
 </tr>
 <tr>
-<td>Runtime performance</td>
-<td>VM overhead; fine for event-driven logic, costly in large per-frame loops</td>
-<td>Native speed and inlining</td>
+<td><strong>Engine access</strong></td>
+<td>Full access to engine systems, physics, rendering, networking, and third-party libraries</td>
+<td>Limited to the classes, functions, and properties exposed through reflection</td>
 </tr>
 <tr>
-<td>Large systems and refactoring</td>
-<td>Harder to search, diff, and enforce patterns</td>
-<td>Strong typing, tooling, code review</td>
+<td><strong>Iteration &amp; assets</strong></td>
+<td>Slower compiles and editor restarts; avoid hard-coding asset paths</td>
+<td>Fast compiles; ideal for referencing meshes, sounds, VFX, timelines, and tuning values</td>
 </tr>
 <tr>
-<td>Engine extension</td>
-<td>Limited to exposed APIs</td>
-<td>Full engine and plugin API</td>
+<td><strong>Designer accessibility</strong></td>
+<td>Lower; requires code access and a compiler toolchain</td>
+<td>High; graphs and Class Defaults are approachable for designers and artists</td>
 </tr>
 <tr>
-<td>Source control</td>
-<td>Binary assets; needs careful locking and merges</td>
-<td>Text diffs and merges</td>
+<td><strong>Large systems &amp; refactoring</strong></td>
+<td>Strong typing, IDE tooling, and code review</td>
+<td>Harder to search and enforce patterns across many large graphs</td>
+</tr>
+<tr>
+<td><strong>Version control</strong></td>
+<td>Plain-text <code>.h</code> / <code>.cpp</code> files with text diffs and merges</td>
+<td>Binary <code>.uasset</code> files that cannot be text-merged easily; use locking</td>
 </tr>
 </tbody></table></div>
+<h3 id="the-standard-c-blueprint-hybrid-architecture"><a class="heading-anchor" href="#the-standard-c-blueprint-hybrid-architecture" aria-label="Link to The standard C++ / Blueprint hybrid architecture">#</a>The standard C++ / Blueprint hybrid architecture</h3>
+<p>Production projects usually combine the two in one direction: Blueprints inherit from C++, not the other way around.</p>
+<ol class="steps-list">
+<li><strong>Build the base class in C++.</strong> Write core systems, data structures, heavy calculations, and multiplayer replication in C++, for example <code>AMyCharacter</code> or <code>UInventoryComponent</code>.</li>
+<li><strong>Expose hooks through reflection macros.</strong> Use <code>UPROPERTY(EditAnywhere, BlueprintReadWrite)</code> for tuning values, <code>UFUNCTION(BlueprintCallable)</code> for functions Blueprints can call, and <code>UFUNCTION(BlueprintImplementableEvent)</code> so C++ can trigger visual or audio reactions implemented in Blueprint.</li>
+<li><strong>Extend it with a child Blueprint.</strong> Create a Blueprint subclass such as <code>BP_MyCharacter</code> that inherits from your C++ class, then assign meshes and animations, hook up particles and sounds, and tune gameplay feel visually.</li>
+</ol>
+
+<p>The diagram below shows step 3 from inside the child Blueprint: it reacts to a <code>BlueprintImplementableEvent</code> hook, reads an exposed <code>UPROPERTY</code>, and calls a <code>BlueprintCallable</code> C++ function.</p>
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/blueprints-overview-child-of-cpp.svg" alt="BP_MyCharacter, a Blueprint child of the C++ class AMyCharacter: Event BeginPlay calls the BlueprintCallable C++ function Initialize Loadout, then sets the character movement's Max Walk Speed from the exposed Move Speed tuning value; the BlueprintImplementableEvent On Health Depleted fires from C++ and plays a death sound and spawns a death effect" width="1246" height="624" loading="lazy" decoding="async"><figcaption>Inside a child Blueprint of a C++ base class. Event BeginPlay calls Initialize Loadout, a function the C++ parent marks UFUNCTION(BlueprintCallable), then applies Move Speed, a tuning value exposed with UPROPERTY(EditAnywhere, BlueprintReadWrite), to the character movement's Max Walk Speed. When the C++ parent calls the UFUNCTION(BlueprintImplementableEvent) On Health Depleted, the child Blueprint runs the visual and audio reaction. The names are illustrative.</figcaption></figure>
+<p>To move logic the other way, from an existing Blueprint into C++, see <a href="../../../docs/cpp/reflection-and-macros/index.html#migrating-logic-from-blueprint-to-c">Migrating Logic from Blueprint to C++</a>. Interfaces that keep C++ and Blueprint systems decoupled are covered in <a href="../../../docs/cpp/delegates-interfaces/index.html">Delegates, Interfaces &amp; Subsystems</a> and <a href="../../../docs/blueprints/hands-on-interaction/index.html">Hands-On: A Reusable Interaction System</a>.</p>
 <figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/blueprints-overview-cpp-exposure.svg" alt="C++ functions surfaced in Blueprint: a BlueprintImplementableEvent event, a BlueprintCallable Apply Damage node, and a BlueprintPure Get Health Percent node feeding a Branch" width="1199" height="460" loading="lazy" decoding="async"><figcaption>How C++ shows up in a graph: a UFUNCTION(BlueprintImplementableEvent) becomes a red event you implement, UFUNCTION(BlueprintCallable) becomes a blue node with exec pins, and UFUNCTION(BlueprintPure) becomes a green node with no exec pins. Here, a hypothetical C++ Health Component exposes Apply Damage and Get Health Percent.</figcaption></figure>
 <figure class="figure"><img src="../../../media/blueprint-14.webp" alt="BP_JumpPad variables overridden on a placed instance in the level editor" loading="lazy" decoding="async"><figcaption>Per-instance overrides in the Level Editor: the placed Jump Pad's Velocity is changed to 0, 0, 800 without editing the Blueprint asset.</figcaption></figure>
 <p>The productive pattern is a <strong>C++ base with Blueprint children</strong>: programmers mark functions <code>UFUNCTION(BlueprintCallable)</code>, expose tuning values with <code>UPROPERTY(EditAnywhere, BlueprintReadWrite)</code>, and provide <code>BlueprintImplementableEvent</code> hooks; designers create Blueprint subclasses for concrete actors, effects, and UI. See <a href="../../../docs/cpp/getting-started/index.html">C++ Getting Started</a> and <a href="../../../docs/cpp/reflection-and-macros/index.html">Reflection: UCLASS, UPROPERTY, UFUNCTION &amp; UHT</a>.</p>
@@ -571,7 +593,7 @@
   <path d="M8 5h13" />
   <path d="M8 12h13" />
   <path d="M8 19h13" /></svg> On this page</div>
-  <ul class="toc-list"><li class="toc-h2"><a href="#blueprint-types-at-a-glance" data-toc-link="blueprint-types-at-a-glance">Blueprint types at a glance</a></li><li class="toc-h2"><a href="#touring-the-blueprint-editor" data-toc-link="touring-the-blueprint-editor">Touring the Blueprint Editor</a></li><li class="toc-h3"><a href="#components-and-viewport" data-toc-link="components-and-viewport">Components and Viewport</a></li><li class="toc-h3"><a href="#my-blueprint-details-and-compiler-results" data-toc-link="my-blueprint-details-and-compiler-results">My Blueprint, Details, and Compiler Results</a></li><li class="toc-h3"><a href="#graphs-event-graph-and-construction-script" data-toc-link="graphs-event-graph-and-construction-script">Graphs: Event Graph and Construction Script</a></li><li class="toc-h3"><a href="#toolbar-and-shortcuts" data-toc-link="toolbar-and-shortcuts">Toolbar and shortcuts</a></li><li class="toc-h2"><a href="#workflow-from-blank-asset-to-working-actor" data-toc-link="workflow-from-blank-asset-to-working-actor">Workflow: from blank asset to working actor</a></li><li class="toc-h2"><a href="#compile-save-and-debug-basics" data-toc-link="compile-save-and-debug-basics">Compile, save, and debug basics</a></li><li class="toc-h2"><a href="#blueprint-or-c" data-toc-link="blueprint-or-c">Blueprint or C++?</a></li><li class="toc-h2"><a href="#a-note-on-unreal-engine-6" data-toc-link="a-note-on-unreal-engine-6">A note on Unreal Engine 6</a></li><li class="toc-h2"><a href="#next-steps" data-toc-link="next-steps">Next steps</a></li></ul>
+  <ul class="toc-list"><li class="toc-h2"><a href="#blueprint-types-at-a-glance" data-toc-link="blueprint-types-at-a-glance">Blueprint types at a glance</a></li><li class="toc-h2"><a href="#touring-the-blueprint-editor" data-toc-link="touring-the-blueprint-editor">Touring the Blueprint Editor</a></li><li class="toc-h3"><a href="#components-and-viewport" data-toc-link="components-and-viewport">Components and Viewport</a></li><li class="toc-h3"><a href="#my-blueprint-details-and-compiler-results" data-toc-link="my-blueprint-details-and-compiler-results">My Blueprint, Details, and Compiler Results</a></li><li class="toc-h3"><a href="#graphs-event-graph-and-construction-script" data-toc-link="graphs-event-graph-and-construction-script">Graphs: Event Graph and Construction Script</a></li><li class="toc-h3"><a href="#toolbar-and-shortcuts" data-toc-link="toolbar-and-shortcuts">Toolbar and shortcuts</a></li><li class="toc-h2"><a href="#workflow-from-blank-asset-to-working-actor" data-toc-link="workflow-from-blank-asset-to-working-actor">Workflow: from blank asset to working actor</a></li><li class="toc-h2"><a href="#compile-save-and-debug-basics" data-toc-link="compile-save-and-debug-basics">Compile, save, and debug basics</a></li><li class="toc-h2"><a href="#blueprint-or-c" data-toc-link="blueprint-or-c">Blueprint or C++?</a></li><li class="toc-h3"><a href="#the-standard-c-blueprint-hybrid-architecture" data-toc-link="the-standard-c-blueprint-hybrid-architecture">The standard C++ / Blueprint hybrid architecture</a></li><li class="toc-h2"><a href="#a-note-on-unreal-engine-6" data-toc-link="a-note-on-unreal-engine-6">A note on Unreal Engine 6</a></li><li class="toc-h2"><a href="#next-steps" data-toc-link="next-steps">Next steps</a></li></ul>
   <div class="toc-progress">
     <strong>Reading progress</strong>
     <span id="toc-progress-label">0%</span>

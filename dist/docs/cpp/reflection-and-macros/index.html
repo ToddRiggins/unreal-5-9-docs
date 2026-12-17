@@ -320,12 +320,12 @@
     <p class="lead">Learn how Unreal Header Tool turns UCLASS, UPROPERTY, UFUNCTION, USTRUCT, and UENUM declarations into editor, Blueprint, replication, and runtime reflection features.</p>
     <div class="doc-meta">
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
-  <path d="M12 6v6l4 2" /></svg> 8 min read</span>
+  <path d="M12 6v6l4 2" /></svg> 11 min read</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 1,637 words</span>
+  <path d="M16 17H8" /></svg> 2,263 words</span>
       <span class="meta-pill">Intermediate</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
@@ -669,6 +669,76 @@ UHealthComponent::<span class="hljs-built_in">UHealthComponent</span>()
 </tr>
 </tbody></table></div>
 <p><code>Cast&lt;T&gt;()</code> follows reflected inheritance. <code>Cast&lt;IInterface&gt;</code> only works for C++ interface implementations; Blueprint-only implementers return null, so use <code>Execute_</code> wrappers for those.</p>
+<h2 id="migrating-logic-from-blueprint-to-c"><a class="heading-anchor" href="#migrating-logic-from-blueprint-to-c" aria-label="Link to Migrating Logic from Blueprint to C++">#</a>Migrating Logic from Blueprint to C++</h2>
+<p>As a prototype grows, some Blueprint logic becomes easier to maintain, faster, or safer in C++. Migration does not mean rewriting the whole asset: the usual result is a C++ parent class that holds the core logic, with the original Blueprint kept as its child for meshes, effects, sounds, and designer-tuned defaults.</p>
+<h3 id="when-to-migrate"><a class="heading-anchor" href="#when-to-migrate" aria-label="Link to When to migrate">#</a>When to migrate</h3>
+<ul>
+<li><strong>Hot per-frame logic:</strong> large loops or heavy math running on <strong>Event Tick</strong> or called many times per frame.</li>
+<li><strong>Large data work:</strong> sorting, filtering, or searching big arrays, or complex algorithms that are hard to read as graphs.</li>
+<li><strong>Complex replication:</strong> multiplayer rules, RPCs, and replicated state that need precise ordering and authority checks.</li>
+<li><strong>Merge-conflict pain:</strong> several people editing the same binary Blueprint, which cannot be text-merged, or logic that needs code review and search.</li>
+<li><strong>Reuse from C++:</strong> systems that other C++ code must call directly.</li>
+</ul>
+<p>Leave event-driven glue, UI, asset references, and tuning in Blueprint.</p>
+<h3 id="step-by-step-migration"><a class="heading-anchor" href="#step-by-step-migration" aria-label="Link to Step-by-step migration">#</a>Step-by-step migration</h3>
+<ol class="steps-list">
+<li><strong>Create a C++ parent class matching the Blueprint's current parent.</strong> If the Blueprint derives from <code>Actor</code>, create a C++ class derived from <code>AActor</code>; match <code>ACharacter</code>, <code>APawn</code>, <code>UActorComponent</code>, and so on. Use <strong>Tools → New C++ Class</strong> in the editor.</li>
+<li><strong>Port the variables and functions to C++.</strong> Declare each migrated variable as a <code>UPROPERTY</code> (for example <code>UPROPERTY(EditAnywhere, BlueprintReadWrite)</code> for values designers tune) and each function as a <code>UFUNCTION</code> (<code>BlueprintCallable</code> for functions Blueprints call). Keep visual and audio reactions in Blueprint by declaring <code>UFUNCTION(BlueprintImplementableEvent)</code> hooks that C++ calls at the right moment.</li>
+<li><strong>Compile the C++ class</strong> (build from your IDE, or use Live Coding for supported changes) so the new class appears in the editor.</li>
+<li><strong>Reparent the existing Blueprint.</strong> Open it, click <strong>Class Settings</strong>, and under <strong>Class Options</strong> set <strong>Parent Class</strong> to the new C++ class. Compile the Blueprint. <strong>Name-collision tip:</strong> a Blueprint variable or function with the same name as a C++ member cannot coexist cleanly and may shadow or conflict with it. Rename or delete the old Blueprint copies before reparenting, or right after if the compiler reports a conflict, so the child uses the C++ members.</li>
+<li><strong>Delete the migrated Blueprint nodes</strong> and rewire the remaining graph to the inherited C++ functions and variables. Keep the child Blueprint's meshes, VFX, sounds, and designer-tuned defaults, implement the <code>BlueprintImplementableEvent</code> hooks for effects, then verify behavior in PIE.</li>
+</ol>
+
+<h3 id="example-a-pickup-counter"><a class="heading-anchor" href="#example-a-pickup-counter" aria-label="Link to Example: a pickup counter">#</a>Example: a pickup counter</h3>
+<p>Before migration, <code>BP_PickupCounter</code> (parent <code>Actor</code>) keeps a <code>PickupCount</code> variable and, on overlap, adds one and plays a sound. After migration, the counting logic lives in C++ and the sound stays in the child Blueprint.</p>
+<div class="tabs" data-tabs="tabs-1"><div class="tab-list" role="tablist" aria-label="Choose a workflow"><button class="tab-btn" type="button" role="tab" id="tabs-1-tab-0" aria-controls="tabs-1-panel-0" aria-selected="true" data-tab-btn=""><svg class="icon tab-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"></path>
+  <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"></path></svg>C++</button><button class="tab-btn" type="button" role="tab" id="tabs-1-tab-1" aria-controls="tabs-1-panel-1" aria-selected="false" data-tab-btn=""><svg class="icon tab-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"></rect>
+  <path d="M7 11v4a2 2 0 0 0 2 2h4"></path>
+  <rect width="8" height="8" x="13" y="13" rx="2"></rect></svg>Blueprint</button></div><div class="tab-panel" role="tabpanel" id="tabs-1-panel-0" aria-labelledby="tabs-1-tab-0" data-tab-panel="">
+<div class="code-block"><div class="cb-head"><span class="cb-lang">C++</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-cpp"><span class="hljs-comment">// PickupCounterBase.h</span>
+<span class="hljs-meta">#<span class="hljs-keyword">pragma</span> once</span>
+
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"CoreMinimal.h"</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"GameFramework/Actor.h"</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"PickupCounterBase.generated.h"</span></span>
+
+<span class="hljs-built_in">UCLASS</span>()
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">APickupCounterBase</span> : <span class="hljs-keyword">public</span> AActor
+{
+    <span class="hljs-built_in">GENERATED_BODY</span>()
+
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-built_in">UPROPERTY</span>(EditAnywhere, BlueprintReadWrite, Category = <span class="hljs-string">"Pickup"</span>)
+    int32 PickupCount = <span class="hljs-number">0</span>;
+
+    <span class="hljs-built_in">UFUNCTION</span>(BlueprintCallable, Category = <span class="hljs-string">"Pickup"</span>)
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">AddPickup</span><span class="hljs-params">(int32 Amount = <span class="hljs-number">1</span>)</span></span>;
+
+    <span class="hljs-comment">// Implemented in the child Blueprint: play the sound, spawn the effect.</span>
+    <span class="hljs-built_in">UFUNCTION</span>(BlueprintImplementableEvent, Category = <span class="hljs-string">"Pickup"</span>)
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">OnPickupAdded</span><span class="hljs-params">(int32 NewCount)</span></span>;
+};</code></pre></div>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">C++</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-cpp"><span class="hljs-comment">// PickupCounterBase.cpp</span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"PickupCounterBase.h"</span></span>
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">APickupCounterBase::AddPickup</span><span class="hljs-params">(int32 Amount)</span>
+</span>{
+    PickupCount += Amount;
+    <span class="hljs-built_in">OnPickupAdded</span>(PickupCount);
+}</code></pre></div>
+
+</div>
+<div class="tab-panel" role="tabpanel" id="tabs-1-panel-1" aria-labelledby="tabs-1-tab-1" data-tab-panel="" hidden="">
+<p>After reparenting <code>BP_PickupCounter</code> to <code>PickupCounterBase</code>:</p>
+<ol>
+<li>The overlap event calls <strong>Add Pickup</strong> (the inherited <code>BlueprintCallable</code> function) instead of the old Blueprint math nodes.</li>
+<li><strong>Event On Pickup Added</strong> (the <code>BlueprintImplementableEvent</code>) plays the pickup sound and spawns the effect, using the <code>New Count</code> value if needed.</li>
+<li><code>Pickup Count</code> appears as an inherited variable, so Class Defaults and placed instances can still tune its starting value.</li>
+</ol>
+
+</div></div>
+<p>If the old Blueprint <code>PickupCount</code> variable still exists, delete it so it does not collide with the inherited C++ property. Keeping the same names is fine once the Blueprint copies are gone, and it means existing references to those names keep working.</p>
+<p>For interfaces shared between C++ and Blueprints, see <a href="../../../docs/cpp/delegates-interfaces/index.html">Delegates, Interfaces &amp; Subsystems</a> and <a href="../../../docs/blueprints/hands-on-interaction/index.html">Hands-On: A Reusable Interaction System</a>. For the reflection macros used above, see <a href="#ufunction-specifiers">UFUNCTION specifiers</a> and <a href="#uproperty-specifiers">UPROPERTY specifiers</a>.</p>
 <h2 id="debugging-uht-errors"><a class="heading-anchor" href="#debugging-uht-errors" aria-label="Link to Debugging UHT errors">#</a>Debugging UHT errors</h2>
 <p>UHT runs before the C++ compiler. Fix UHT errors first; compiler errors often disappear with them.</p>
 <div class="table-wrap"><table>
@@ -749,7 +819,7 @@ UHealthComponent::<span class="hljs-built_in">UHealthComponent</span>()
   <path d="M8 5h13" />
   <path d="M8 12h13" />
   <path d="M8 19h13" /></svg> On this page</div>
-  <ul class="toc-list"><li class="toc-h2"><a href="#how-uht-processes-a-header" data-toc-link="how-uht-processes-a-header">How UHT processes a header</a></li><li class="toc-h2"><a href="#uclass-specifiers" data-toc-link="uclass-specifiers">UCLASS specifiers</a></li><li class="toc-h2"><a href="#uproperty-specifiers" data-toc-link="uproperty-specifiers">UPROPERTY specifiers</a></li><li class="toc-h2"><a href="#ufunction-specifiers" data-toc-link="ufunction-specifiers">UFUNCTION specifiers</a></li><li class="toc-h2"><a href="#a-complete-reflected-component" data-toc-link="a-complete-reflected-component">A complete reflected component</a></li><li class="toc-h2"><a href="#ustruct-uenum-and-uinterface" data-toc-link="ustruct-uenum-and-uinterface">USTRUCT, UENUM, and UINTERFACE</a></li><li class="toc-h2"><a href="#reflection-at-runtime" data-toc-link="reflection-at-runtime">Reflection at runtime</a></li><li class="toc-h2"><a href="#debugging-uht-errors" data-toc-link="debugging-uht-errors">Debugging UHT errors</a></li><li class="toc-h2"><a href="#pitfalls-to-remember" data-toc-link="pitfalls-to-remember">Pitfalls to remember</a></li></ul>
+  <ul class="toc-list"><li class="toc-h2"><a href="#how-uht-processes-a-header" data-toc-link="how-uht-processes-a-header">How UHT processes a header</a></li><li class="toc-h2"><a href="#uclass-specifiers" data-toc-link="uclass-specifiers">UCLASS specifiers</a></li><li class="toc-h2"><a href="#uproperty-specifiers" data-toc-link="uproperty-specifiers">UPROPERTY specifiers</a></li><li class="toc-h2"><a href="#ufunction-specifiers" data-toc-link="ufunction-specifiers">UFUNCTION specifiers</a></li><li class="toc-h2"><a href="#a-complete-reflected-component" data-toc-link="a-complete-reflected-component">A complete reflected component</a></li><li class="toc-h2"><a href="#ustruct-uenum-and-uinterface" data-toc-link="ustruct-uenum-and-uinterface">USTRUCT, UENUM, and UINTERFACE</a></li><li class="toc-h2"><a href="#reflection-at-runtime" data-toc-link="reflection-at-runtime">Reflection at runtime</a></li><li class="toc-h2"><a href="#migrating-logic-from-blueprint-to-c" data-toc-link="migrating-logic-from-blueprint-to-c">Migrating Logic from Blueprint to C++</a></li><li class="toc-h3"><a href="#when-to-migrate" data-toc-link="when-to-migrate">When to migrate</a></li><li class="toc-h3"><a href="#step-by-step-migration" data-toc-link="step-by-step-migration">Step-by-step migration</a></li><li class="toc-h3"><a href="#example-a-pickup-counter" data-toc-link="example-a-pickup-counter">Example: a pickup counter</a></li><li class="toc-h2"><a href="#debugging-uht-errors" data-toc-link="debugging-uht-errors">Debugging UHT errors</a></li><li class="toc-h2"><a href="#pitfalls-to-remember" data-toc-link="pitfalls-to-remember">Pitfalls to remember</a></li></ul>
   <div class="toc-progress">
     <strong>Reading progress</strong>
     <span id="toc-progress-label">0%</span>

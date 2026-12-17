@@ -292,6 +292,86 @@ void AMySpawner::InspectClass()
 
 `Cast<T>()` follows reflected inheritance. `Cast<IInterface>` only works for C++ interface implementations; Blueprint-only implementers return null, so use `Execute_` wrappers for those.
 
+## Migrating Logic from Blueprint to C++
+
+As a prototype grows, some Blueprint logic becomes easier to maintain, faster, or safer in C++. Migration does not mean rewriting the whole asset: the usual result is a C++ parent class that holds the core logic, with the original Blueprint kept as its child for meshes, effects, sounds, and designer-tuned defaults.
+
+### When to migrate
+
+- **Hot per-frame logic:** large loops or heavy math running on **Event Tick** or called many times per frame.
+- **Large data work:** sorting, filtering, or searching big arrays, or complex algorithms that are hard to read as graphs.
+- **Complex replication:** multiplayer rules, RPCs, and replicated state that need precise ordering and authority checks.
+- **Merge-conflict pain:** several people editing the same binary Blueprint, which cannot be text-merged, or logic that needs code review and search.
+- **Reuse from C++:** systems that other C++ code must call directly.
+
+Leave event-driven glue, UI, asset references, and tuning in Blueprint.
+
+### Step-by-step migration
+
+:::steps
+1. **Create a C++ parent class matching the Blueprint's current parent.** If the Blueprint derives from `Actor`, create a C++ class derived from `AActor`; match `ACharacter`, `APawn`, `UActorComponent`, and so on. Use **Tools → New C++ Class** in the editor.
+2. **Port the variables and functions to C++.** Declare each migrated variable as a `UPROPERTY` (for example `UPROPERTY(EditAnywhere, BlueprintReadWrite)` for values designers tune) and each function as a `UFUNCTION` (`BlueprintCallable` for functions Blueprints call). Keep visual and audio reactions in Blueprint by declaring `UFUNCTION(BlueprintImplementableEvent)` hooks that C++ calls at the right moment.
+3. **Compile the C++ class** (build from your IDE, or use Live Coding for supported changes) so the new class appears in the editor.
+4. **Reparent the existing Blueprint.** Open it, click **Class Settings**, and under **Class Options** set **Parent Class** to the new C++ class. Compile the Blueprint. **Name-collision tip:** a Blueprint variable or function with the same name as a C++ member cannot coexist cleanly and may shadow or conflict with it. Rename or delete the old Blueprint copies before reparenting, or right after if the compiler reports a conflict, so the child uses the C++ members.
+5. **Delete the migrated Blueprint nodes** and rewire the remaining graph to the inherited C++ functions and variables. Keep the child Blueprint's meshes, VFX, sounds, and designer-tuned defaults, implement the `BlueprintImplementableEvent` hooks for effects, then verify behavior in PIE.
+:::
+
+### Example: a pickup counter
+
+Before migration, `BP_PickupCounter` (parent `Actor`) keeps a `PickupCount` variable and, on overlap, adds one and plays a sound. After migration, the counting logic lives in C++ and the sound stays in the child Blueprint.
+
+:::tabs
+:::tab C++
+```cpp
+// PickupCounterBase.h
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/Actor.h"
+#include "PickupCounterBase.generated.h"
+
+UCLASS()
+class APickupCounterBase : public AActor
+{
+    GENERATED_BODY()
+
+public:
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Pickup")
+    int32 PickupCount = 0;
+
+    UFUNCTION(BlueprintCallable, Category = "Pickup")
+    void AddPickup(int32 Amount = 1);
+
+    // Implemented in the child Blueprint: play the sound, spawn the effect.
+    UFUNCTION(BlueprintImplementableEvent, Category = "Pickup")
+    void OnPickupAdded(int32 NewCount);
+};
+```
+
+```cpp
+// PickupCounterBase.cpp
+#include "PickupCounterBase.h"
+
+void APickupCounterBase::AddPickup(int32 Amount)
+{
+    PickupCount += Amount;
+    OnPickupAdded(PickupCount);
+}
+```
+:::
+:::tab Blueprint
+After reparenting `BP_PickupCounter` to `PickupCounterBase`:
+
+1. The overlap event calls **Add Pickup** (the inherited `BlueprintCallable` function) instead of the old Blueprint math nodes.
+2. **Event On Pickup Added** (the `BlueprintImplementableEvent`) plays the pickup sound and spawns the effect, using the `New Count` value if needed.
+3. `Pickup Count` appears as an inherited variable, so Class Defaults and placed instances can still tune its starting value.
+:::
+:::
+
+If the old Blueprint `PickupCount` variable still exists, delete it so it does not collide with the inherited C++ property. Keeping the same names is fine once the Blueprint copies are gone, and it means existing references to those names keep working.
+
+For interfaces shared between C++ and Blueprints, see [Delegates, Interfaces & Subsystems](doc:cpp/delegates-interfaces) and [Hands-On: A Reusable Interaction System](doc:blueprints/hands-on-interaction). For the reflection macros used above, see [UFUNCTION specifiers](#ufunction-specifiers) and [UPROPERTY specifiers](#uproperty-specifiers).
+
 ## Debugging UHT errors
 
 UHT runs before the C++ compiler. Fix UHT errors first; compiler errors often disappear with them.

@@ -322,12 +322,12 @@
     <p class="lead">A guided tour of the Unreal Editor 5.9 interface — menus, toolbars, viewport, Content Drawer, Outliner, Details, modes — plus verified navigation and transform controls.</p>
     <div class="doc-meta">
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
-  <path d="M12 6v6l4 2" /></svg> 8 min read</span>
+  <path d="M12 6v6l4 2" /></svg> 10 min read</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 1,790 words</span>
+  <path d="M16 17H8" /></svg> 2,161 words</span>
       <span class="meta-pill">Beginner</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
@@ -391,6 +391,58 @@
 <td>Content Drawer, Output Log and command prompt, Tracing, Stall Log, Derived Data, Live Coding Compiler</td>
 </tr>
 </tbody></table></div>
+<h3 id="what-every-core-panel-means"><a class="heading-anchor" href="#what-every-core-panel-means" aria-label="Link to What Every Core Panel Means">#</a>What Every Core Panel Means</h3>
+<p>If you are opening the editor for the first time, these are the panels you will touch every day, in plain English:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Panel</th>
+<th>In plain English</th>
+<th>Where to find it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Level Viewport</strong></td>
+<td>The 3D window into your level. You fly the camera around, click objects to select them, and move, rotate, or scale them here.</td>
+<td>Center of the editor</td>
+</tr>
+<tr>
+<td><strong>Content Drawer / Content Browser</strong></td>
+<td>Your project's asset library: meshes, materials, textures, sounds, Blueprints, and levels, organized in folders like files on disk. The Content Drawer is the slide-up version; the Content Browser is the docked version.</td>
+<td><strong>Content Drawer</strong> on the Bottom Toolbar or <strong>Ctrl+Space</strong>; <strong>Window → Content Browser</strong></td>
+</tr>
+<tr>
+<td><strong>Outliner</strong></td>
+<td>A list of every object (Actor) currently placed in the level, like a layer list. Select, rename, group into folders, hide, or attach objects here.</td>
+<td>Upper right</td>
+</tr>
+<tr>
+<td><strong>Details panel</strong></td>
+<td>The settings of whatever is selected: position, mesh, material, collision, lights, and so on. Select something first, then edit it here.</td>
+<td>Right side, below the Outliner</td>
+</tr>
+<tr>
+<td><strong>World Settings</strong></td>
+<td>Settings for the whole level rather than one object, such as the <strong>Game Mode Override</strong>, gravity, and <strong>Kill Z</strong> (the height below which falling objects are destroyed).</td>
+<td><strong>Window → World Settings</strong></td>
+</tr>
+<tr>
+<td><strong>Toolbar (Modes, Play, Platforms)</strong></td>
+<td>The main toolbar along the top. The <strong>Mode</strong> dropdown switches between Select, Landscape, Foliage, and other tools; <strong>Play</strong> runs your game inside the editor (Play In Editor); platform and packaging tools build the game for a target platform.</td>
+<td>Top of the editor</td>
+</tr>
+<tr>
+<td><strong>Place Actors / Quick Add (+)</strong></td>
+<td>Ways to add things to the level. The <strong>Place Actors</strong> panel lists common objects (lights, shapes, volumes) to drag in; the <strong>+</strong> (Quick Add) button on the Main Toolbar offers quick creation and placement commands.</td>
+<td><strong>Window → Place Actors</strong>; <strong>+</strong> on the Main Toolbar</td>
+</tr>
+<tr>
+<td><strong>Output Log / Message Log</strong></td>
+<td>The Output Log prints engine messages, warnings, and errors and accepts console commands. The Message Log collects results from operations such as map checks and Blueprint compiles.</td>
+<td><strong>Window → Output Log</strong>; <strong>Window → Message Log</strong></td>
+</tr>
+</tbody></table></div>
+<p>A simple way to remember the layout: the <strong>Content Browser</strong> holds what you <em>can</em> use, the <strong>Viewport</strong> and <strong>Outliner</strong> show what you <em>have placed</em>, and <strong>Details</strong> shows the settings of what you <em>selected</em>.</p>
 <p>You can rearrange, close, or dock almost every panel by dragging its tab. The <strong>Window</strong> menu re-opens closed panels, and <strong>Window → Load Layout / Save Layout</strong> manages named layouts. If a panel disappears, re-open it from the Window menu instead of restarting the editor.</p>
 <h3 id="menu-bar"><a class="heading-anchor" href="#menu-bar" aria-label="Link to Menu Bar">#</a>Menu Bar</h3>
 <p>The <strong>File</strong> menu handles levels, projects, importing, packaging, and editor exit. <strong>Edit</strong> holds Undo/Redo, Editor Preferences, Project Settings, and search. <strong>Window</strong> controls panels and layouts. <strong>Tools</strong> opens specialized editors (Modeling, Fracture, Foliage, and so on). <strong>Build</strong> contains lighting/geometry build commands. <strong>Select</strong>, <strong>Actor</strong>, and <strong>Help</strong> round out the bar.</p>
@@ -691,7 +743,7 @@
   <path d="M8 5h13" />
   <path d="M8 12h13" />
   <path d="M8 19h13" /></svg> On this page</div>
-  <ul class="toc-list"><li class="toc-h2"><a href="#the-default-layout" data-toc-link="the-default-layout">The default layout</a></li><li class="toc-h3"><a href="#menu-bar" data-toc-link="menu-bar">Menu Bar</a></li><li class="toc-h3"><a href="#main-toolbar-and-level-editor-modes" data-toc-link="main-toolbar-and-level-editor-modes">Main Toolbar and Level Editor Modes</a></li><li class="toc-h3"><a href="#bottom-toolbar" data-toc-link="bottom-toolbar">Bottom Toolbar</a></li><li class="toc-h2"><a href="#the-level-viewport" data-toc-link="the-level-viewport">The Level Viewport</a></li><li class="toc-h3"><a href="#looking-around" data-toc-link="looking-around">Looking around</a></li><li class="toc-h3"><a href="#transform-tools-and-gizmos" data-toc-link="transform-tools-and-gizmos">Transform tools and gizmos</a></li><li class="toc-h3"><a href="#snapping" data-toc-link="snapping">Snapping</a></li><li class="toc-h3"><a href="#view-modes-show-flags-and-performance" data-toc-link="view-modes-show-flags-and-performance">View modes, Show flags, and performance</a></li><li class="toc-h3"><a href="#camera-bookmarks-and-viewport-layouts" data-toc-link="camera-bookmarks-and-viewport-layouts">Camera bookmarks and viewport layouts</a></li><li class="toc-h2"><a href="#content-drawer-and-content-browser" data-toc-link="content-drawer-and-content-browser">Content Drawer and Content Browser</a></li><li class="toc-h2"><a href="#outliner" data-toc-link="outliner">Outliner</a></li><li class="toc-h2"><a href="#details-panel" data-toc-link="details-panel">Details panel</a></li><li class="toc-h2"><a href="#preferences-and-layouts-worth-setting-early" data-toc-link="preferences-and-layouts-worth-setting-early">Preferences and layouts worth setting early</a></li><li class="toc-h2"><a href="#practice-a-five-minute-orientation" data-toc-link="practice-a-five-minute-orientation">Practice: a five-minute orientation</a></li><li class="toc-h2"><a href="#next-steps" data-toc-link="next-steps">Next steps</a></li></ul>
+  <ul class="toc-list"><li class="toc-h2"><a href="#the-default-layout" data-toc-link="the-default-layout">The default layout</a></li><li class="toc-h3"><a href="#what-every-core-panel-means" data-toc-link="what-every-core-panel-means">What Every Core Panel Means</a></li><li class="toc-h3"><a href="#menu-bar" data-toc-link="menu-bar">Menu Bar</a></li><li class="toc-h3"><a href="#main-toolbar-and-level-editor-modes" data-toc-link="main-toolbar-and-level-editor-modes">Main Toolbar and Level Editor Modes</a></li><li class="toc-h3"><a href="#bottom-toolbar" data-toc-link="bottom-toolbar">Bottom Toolbar</a></li><li class="toc-h2"><a href="#the-level-viewport" data-toc-link="the-level-viewport">The Level Viewport</a></li><li class="toc-h3"><a href="#looking-around" data-toc-link="looking-around">Looking around</a></li><li class="toc-h3"><a href="#transform-tools-and-gizmos" data-toc-link="transform-tools-and-gizmos">Transform tools and gizmos</a></li><li class="toc-h3"><a href="#snapping" data-toc-link="snapping">Snapping</a></li><li class="toc-h3"><a href="#view-modes-show-flags-and-performance" data-toc-link="view-modes-show-flags-and-performance">View modes, Show flags, and performance</a></li><li class="toc-h3"><a href="#camera-bookmarks-and-viewport-layouts" data-toc-link="camera-bookmarks-and-viewport-layouts">Camera bookmarks and viewport layouts</a></li><li class="toc-h2"><a href="#content-drawer-and-content-browser" data-toc-link="content-drawer-and-content-browser">Content Drawer and Content Browser</a></li><li class="toc-h2"><a href="#outliner" data-toc-link="outliner">Outliner</a></li><li class="toc-h2"><a href="#details-panel" data-toc-link="details-panel">Details panel</a></li><li class="toc-h2"><a href="#preferences-and-layouts-worth-setting-early" data-toc-link="preferences-and-layouts-worth-setting-early">Preferences and layouts worth setting early</a></li><li class="toc-h2"><a href="#practice-a-five-minute-orientation" data-toc-link="practice-a-five-minute-orientation">Practice: a five-minute orientation</a></li><li class="toc-h2"><a href="#next-steps" data-toc-link="next-steps">Next steps</a></li></ul>
   <div class="toc-progress">
     <strong>Reading progress</strong>
     <span id="toc-progress-label">0%</span>

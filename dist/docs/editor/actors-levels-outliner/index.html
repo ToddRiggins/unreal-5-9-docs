@@ -322,12 +322,12 @@
     <p class="lead">Understand Actors, Assets, Components, and Levels; place and transform Actors with gizmos and snapping; organize scenes in the Outliner; and learn the Actor lifecycle.</p>
     <div class="doc-meta">
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
-  <path d="M12 6v6l4 2" /></svg> 6 min read</span>
+  <path d="M12 6v6l4 2" /></svg> 8 min read</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 1,245 words</span>
+  <path d="M16 17H8" /></svg> 1,712 words</span>
       <span class="meta-pill">Beginner</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
@@ -376,6 +376,67 @@
 </tr>
 </tbody></table></div>
 <p>A <code>StaticMeshActor</code> in a level is an Actor; the Static Mesh it renders is the Asset. Actors own scene components (with transforms, nested under a parent) and non-scene actor components (logic only). In C++, Actors derive from <code>AActor</code>, components from <code>UActorComponent</code> or <code>USceneComponent</code>, and all trace back to <code>UObject</code>. See <a href="../../../docs/cpp/architecture-and-lifecycle/index.html">UObject, AActor, Components &amp; Lifecycle</a>.</p>
+<h3 id="asset-vs-actor-vs-component"><a class="heading-anchor" href="#asset-vs-actor-vs-component" aria-label="Link to Asset vs. Actor vs. Component">#</a>Asset vs. Actor vs. Component</h3>
+<p>Think of a board game: the pieces in the box are <strong>assets</strong>, a piece placed on the board is an <strong>actor</strong>, and the parts glued onto that piece are <strong>components</strong>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Plain meaning</th>
+<th>Everyday game example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Asset</strong></td>
+<td>A file of project content in the Content Browser. It is the "recipe" or raw material, not something in the world yet.</td>
+<td>A crate's Static Mesh, a wood Material, a door-creak Sound Wave, the <code>BP_Door</code> Blueprint</td>
+</tr>
+<tr>
+<td><strong>Actor</strong></td>
+<td>An object placed (or spawned) in a level. Many Actors can share the same asset, and each one has its own position and settings.</td>
+<td>The crate sitting in the warehouse, this particular door at the end of the corridor, a light, the player character</td>
+</tr>
+<tr>
+<td><strong>Component</strong></td>
+<td>A building block owned by an Actor. Components give the Actor its look, sound, collision, movement, or logic.</td>
+<td>The crate Actor's Static Mesh Component, a torch's Point Light Component and fire particles, the character's camera</td>
+</tr>
+</tbody></table></div>
+<p>Editing an asset changes every Actor that uses it; editing one placed Actor changes only that instance. Dragging <code>BP_Door</code> from the Content Browser into the level creates an Actor instance of that Blueprint class.</p>
+<h3 id="the-component-hierarchy"><a class="heading-anchor" href="#the-component-hierarchy" aria-label="Link to The component hierarchy">#</a>The component hierarchy</h3>
+<p>Components build on each other. Each level of the hierarchy adds one capability:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Class</th>
+<th>What it adds</th>
+<th>Has a transform?</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong><code>UActorComponent</code></strong></td>
+<td>Logic or data attached to an Actor, with no position of its own.</td>
+<td>No</td>
+<td>A custom Health or Inventory component, movement components such as <code>UCharacterMovementComponent</code> or <code>UProjectileMovementComponent</code></td>
+</tr>
+<tr>
+<td><strong><code>USceneComponent</code></strong></td>
+<td>A <strong>transform</strong> (Location, Rotation, Scale) and <strong>parent-child attachment</strong>, so it can sit somewhere relative to the Actor and follow its parent.</td>
+<td>Yes</td>
+<td><code>USpringArmComponent</code>, <code>UCameraComponent</code>, <code>UAudioComponent</code>, light components</td>
+</tr>
+<tr>
+<td><strong><code>UPrimitiveComponent</code></strong></td>
+<td>Geometry that can be <strong>rendered</strong> and/or <strong>collided with</strong> (a subclass of <code>USceneComponent</code>).</td>
+<td>Yes</td>
+<td><code>UStaticMeshComponent</code>, <code>USkeletalMeshComponent</code>, shape components such as <code>UBoxComponent</code>, <code>USphereComponent</code>, and <code>UCapsuleComponent</code></td>
+</tr>
+</tbody></table></div>
+<p>So every Primitive Component is a Scene Component, and every Scene Component is an Actor Component. A logic-only component such as Health never appears in the 3D view; a camera or light has a position but no visible shape of its own; a mesh or collision shape has both a position and geometry.</p>
+<h3 id="root-component"><a class="heading-anchor" href="#root-component" aria-label="Link to Root Component">#</a>Root Component</h3>
+<p>Every Actor that exists in space has one <strong>Root Component</strong>, a Scene Component at the top of its component tree. The root's transform <em>is</em> the Actor's transform: moving the Actor moves the root, and every attached child component moves with it. Actors with no Root Component have no position in the world.</p>
+<p>In a typical character, the <strong>Capsule</strong> collision component is the root, with the Skeletal Mesh attached to it and a Spring Arm attached to it carrying the Camera. In a simple prop, the Static Mesh Component itself is usually the root. When you build a Blueprint, the <strong>Components</strong> panel shows this tree, and you can drag components onto each other to change parents.</p>
 <h2 id="placing-actors"><a class="heading-anchor" href="#placing-actors" aria-label="Link to Placing Actors">#</a>Placing Actors</h2>
 <ol>
 <li><strong>Place Actors panel</strong> — <strong>Window &gt; Place Actors</strong>, then drag from the panel into the viewport. It has a search bar, category tabs (<strong>Recently Placed</strong> keeps the last 20 types, project-specific; <strong>Basic</strong>, <strong>Lights</strong>, <strong>Shapes</strong>, <strong>Cinematic</strong>, <strong>Visual Effects</strong>, <strong>Geometry</strong>, <strong>Volumes</strong>, <strong>All Classes</strong>), and an asset view.</li>
@@ -529,7 +590,7 @@
   <path d="M8 5h13" />
   <path d="M8 12h13" />
   <path d="M8 19h13" /></svg> On this page</div>
-  <ul class="toc-list"><li class="toc-h2"><a href="#actors-assets-and-components" data-toc-link="actors-assets-and-components">Actors, Assets, and Components</a></li><li class="toc-h2"><a href="#placing-actors" data-toc-link="placing-actors">Placing Actors</a></li><li class="toc-h2"><a href="#transforming-actors" data-toc-link="transforming-actors">Transforming Actors</a></li><li class="toc-h3"><a href="#coordinate-spaces" data-toc-link="coordinate-spaces">Coordinate spaces</a></li><li class="toc-h2"><a href="#the-outliner" data-toc-link="the-outliner">The Outliner</a></li><li class="toc-h2"><a href="#levels" data-toc-link="levels">Levels</a></li><li class="toc-h2"><a href="#actor-lifecycle-at-a-glance" data-toc-link="actor-lifecycle-at-a-glance">Actor lifecycle at a glance</a></li><li class="toc-h2"><a href="#pitfalls-and-next-steps" data-toc-link="pitfalls-and-next-steps">Pitfalls and next steps</a></li></ul>
+  <ul class="toc-list"><li class="toc-h2"><a href="#actors-assets-and-components" data-toc-link="actors-assets-and-components">Actors, Assets, and Components</a></li><li class="toc-h3"><a href="#asset-vs-actor-vs-component" data-toc-link="asset-vs-actor-vs-component">Asset vs. Actor vs. Component</a></li><li class="toc-h3"><a href="#the-component-hierarchy" data-toc-link="the-component-hierarchy">The component hierarchy</a></li><li class="toc-h3"><a href="#root-component" data-toc-link="root-component">Root Component</a></li><li class="toc-h2"><a href="#placing-actors" data-toc-link="placing-actors">Placing Actors</a></li><li class="toc-h2"><a href="#transforming-actors" data-toc-link="transforming-actors">Transforming Actors</a></li><li class="toc-h3"><a href="#coordinate-spaces" data-toc-link="coordinate-spaces">Coordinate spaces</a></li><li class="toc-h2"><a href="#the-outliner" data-toc-link="the-outliner">The Outliner</a></li><li class="toc-h2"><a href="#levels" data-toc-link="levels">Levels</a></li><li class="toc-h2"><a href="#actor-lifecycle-at-a-glance" data-toc-link="actor-lifecycle-at-a-glance">Actor lifecycle at a glance</a></li><li class="toc-h2"><a href="#pitfalls-and-next-steps" data-toc-link="pitfalls-and-next-steps">Pitfalls and next steps</a></li></ul>
   <div class="toc-progress">
     <strong>Reading progress</strong>
     <span id="toc-progress-label">0%</span>
