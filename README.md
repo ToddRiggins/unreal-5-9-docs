@@ -1,6 +1,6 @@
 # Unreal 5.9 Docs — The Community Field Manual
 
-**Live site:** <https://toddrriggins.github.io/unreal-5-9-docs/>
+**Live site:** <https://toddriggins.github.io/unreal-5-9-docs/>
 
 A clean, colorful, searchable documentation site for **Unreal Engine 5.9.0** (released December 10, 2026). It covers the Unreal Editor, Blueprints, Unreal C++, gameplay systems, rendering and VFX, animation and film, audio and UI, world building, packaging, profiling, and everything new in 5.9.
 
@@ -20,7 +20,7 @@ npm start          # serve an existing dist/ build at http://localhost:4173 (POR
 npm run validate   # check all 67 pages, local links, media, containers, and root index.html
 ```
 
-On GitHub Pages the site is served at **https://toddrriggins.github.io/unreal-5-9-docs/**; locally you can double-click the root `index.html` or run `npm run dev`.
+On GitHub Pages the site is served at **https://toddriggins.github.io/unreal-5-9-docs/**; locally you can double-click the root `index.html` or run `npm run dev`.
 
 `dist/` is a fully static site ready for any static host (Netlify, GitHub Pages, Cloudflare Pages, S3, Nginx, or a local server). The root `index.html` is regenerated on every build and points its assets and links into `dist/`.
 
