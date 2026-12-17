@@ -328,7 +328,7 @@
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 1,969 words</span>
+  <path d="M16 17H8" /></svg> 2,031 words</span>
       <span class="meta-pill">Intermediate</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
@@ -458,6 +458,7 @@ FPlatformCrashContext::<span class="hljs-built_in">SetGameData</span>(<span clas
 <li><strong>Compile errors:</strong> errors appear in the compiler results and Message Log; click one to jump to the node. Usual causes: missing parent class or module, broken asset reference after moving/renaming, a C++ signature change, or an unconnected execution pin.</li>
 <li><strong>Game state:</strong> print intermediate values, break on branches, and validate objects before access; watch for infinite <code>While</code> loops or recursive events.</li>
 </ul>
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/build-debugging-troubleshooting-guards.svg" alt="Top: Use Door checks Target Door with Is Valid; the valid path calls Toggle Door, and the invalid path prints a red on-screen warning. Bottom: Debug Aim draws a 500-unit red debug line forward from the actor for five seconds" width="1228" height="876" loading="lazy" decoding="async"><figcaption>Two diagnostic habits. Top: guard every object reference with the Is Valid macro, and print a loud message on Is Not Valid instead of failing silently with an Accessed None error. Bottom: Draw Debug Line shows exactly where a trace or aim vector points (Start = Actor Location, End = Start + Forward × 500). Debug draws are stripped from Shipping builds.</figcaption></figure>
 <p>In PIE, <strong>Play</strong> runs the game, <strong>Simulate</strong> runs the world without the default pawn, and <strong>Eject</strong> detaches the camera while the world keeps running. The PIE console offers the same <code>stat</code>, <code>showflag</code>, and <code>r.</code> commands as standalone play.</p>
 <h2 id="common-errors-and-fixes"><a class="heading-anchor" href="#common-errors-and-fixes" aria-label="Link to Common errors and fixes">#</a>Common errors and fixes</h2>
 <div class="table-wrap"><table>

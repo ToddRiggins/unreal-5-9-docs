@@ -323,12 +323,12 @@
     <p class="lead">Implement save and load systems in Unreal Engine 5.9: USaveGame classes, sync and async slot APIs, JSON saves, versioning, save locations, and multiplayer security.</p>
     <div class="doc-meta">
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
-  <path d="M12 6v6l4 2" /></svg> 7 min read</span>
+  <path d="M12 6v6l4 2" /></svg> 8 min read</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 1,528 words</span>
+  <path d="M16 17H8" /></svg> 1,638 words</span>
       <span class="meta-pill">Intermediate</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
@@ -521,6 +521,8 @@
 </ol>
 
 </div></div>
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/gameplay-save-load-save.svg" alt="Save Progress: Create Save Game Object of class BP_MySaveGame, set its Player Health from Health, then Save Game to Slot Slot1, user index 0" width="1216" height="320" loading="lazy" decoding="async"><figcaption>Saving: Create Save Game Object returns a typed BP_MySaveGame (no cast needed). Copy live state into its variables with SET nodes that use the save object as Target (Player Health here; add one SET per field), then Save Game to Slot writes it synchronously and returns success. Use Async Save Game to Slot for large saves and autosaves.</figcaption></figure>
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/gameplay-save-load-load.svg" alt="Top: a main-menu widget's Event Construct calls Does Save Game Exist for Slot1 and enables the Continue button from the result. Bottom: Load Progress calls Load Game from Slot, casts to BP_MySaveGame, and copies Player Health back into Health" width="1380" height="580" loading="lazy" decoding="async"><figcaption>Top (main menu widget): Does Save Game Exist is the cheap check that decides whether Continue is clickable. Bottom: Load Game from Slot returns a plain SaveGame reference (None if the slot is missing), so cast it to BP_MySaveGame, then read its variables — Player Health here — back into the game.</figcaption></figure>
 <h2 id="where-saves-live"><a class="heading-anchor" href="#where-saves-live" aria-label="Link to Where saves live">#</a>Where saves live</h2>
 <p>On development and desktop platforms, slot saves are binary files named after the slot with the <code>.sav</code> extension, under:</p>
 <div class="code-block"><div class="cb-head"><span class="cb-lang">Text</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-plaintext">&lt;Project&gt;/Saved/SaveGames/&lt;SlotName&gt;.sav</code></pre></div>

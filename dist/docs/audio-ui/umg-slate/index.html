@@ -329,7 +329,7 @@
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 1,938 words</span>
+  <path d="M16 17H8" /></svg> 2,041 words</span>
       <span class="meta-pill">Intermediate</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
@@ -515,6 +515,8 @@
 
 <figure class="figure"><img src="../../../media/umg-33.png" alt="HUD health and energy layout" loading="lazy" decoding="async"><figcaption>The finished HUD layout: a Horizontal Box holding health and energy labels and Progress Bars</figcaption></figure>
 <figure class="figure"><img src="../../../media/umg-42.png" alt="Binding the Health Progress Bar Percent" loading="lazy" decoding="async"><figcaption>Binding the Health Progress Bar Percent to the character's Health through My Character</figcaption></figure>
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/audio-ui-umg-slate-create-hud.svg" alt="BP_FirstPersonCharacter's Event BeginPlay creates the HUD widget with Create Widget (owning player from Get Player Controller), stores it in HUD Reference, and calls Add to Viewport" width="1198" height="372" loading="lazy" decoding="async"><figcaption>Step 2 in BP_FirstPersonCharacter: Create Widget makes a HUD instance owned by the local player, and SET HUD Reference keeps it so you can reach it later (for example, to remove it). Add to Viewport then draws it. BP_Rifle does the same with HUD_AmmoCount when the rifle is picked up.</figcaption></figure>
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/audio-ui-umg-slate-on-clicked.svg" alt="In a pause-menu Widget Blueprint, the On Clicked (Resume Button) event removes the widget from its parent, restores Game Only input on the owning player, and hides the mouse cursor" width="1202" height="430" loading="lazy" decoding="async"><figcaption>Button events: select the Button in the Designer, make sure Is Variable is checked, and click + next to On Clicked to create the bound event. Here Resume removes the menu, hands input back to the game, and hides the cursor. If the menu paused the game, also call Set Game Paused (false).</figcaption></figure>
 <p>Construct once, promote references, then bind values. For an event-driven alternative to per-frame bindings, see <a href="../../../docs/audio-ui/viewmodel-commonui/index.html">UMG ViewModel &amp; In-World Widgets in 5.9</a>.</p>
 <h2 id="umg-in-c"><a class="heading-anchor" href="#umg-in-c" aria-label="Link to UMG in C++">#</a>UMG in C++</h2>
 <p>Subclass <code>UUserWidget</code> when gameplay code needs to drive a Widget Blueprint. <code>BindWidget</code> requires a child with the same name and matching type in the Widget Blueprint's hierarchy; <code>BindWidgetOptional</code> makes it optional.</p>

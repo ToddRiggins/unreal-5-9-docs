@@ -320,12 +320,12 @@
     <p class="lead">Use native and dynamic delegates, implement UINTERFACE contracts for C++ and Blueprint, structure systems as subsystems, and load soft references safely in UE 5.9.</p>
     <div class="doc-meta">
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
-  <path d="M12 6v6l4 2" /></svg> 7 min read</span>
+  <path d="M12 6v6l4 2" /></svg> 8 min read</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 1,582 words</span>
+  <path d="M16 17H8" /></svg> 1,734 words</span>
       <span class="meta-pill">Intermediate</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
@@ -492,6 +492,7 @@ FOnItemPicked OnItemPicked;
 <p>A <code>BlueprintAssignable</code> dynamic multicast delegate appears in the My Blueprint panel and Details panel as an event dispatcher (the Blueprint name for the C++ <code>FOnHealthChanged</code> is <strong>On Health Changed</strong>). Drag <strong>Assign On Health Changed</strong> in the Event Graph to create an event node, or call <strong>Call On Health Changed</strong> from another Blueprint to broadcast it. Blueprint event dispatch graphs are evaluated synchronously at the broadcast call.</p>
 
 </div></div>
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/cpp-delegates-interfaces-bind-dispatcher.svg" alt="BP_HealthBar binds a custom event to the Health Orb's BlueprintAssignable On Health Changed dispatcher on BeginPlay and unbinds it on EndPlay; the handler receives New Health and New Max Health and divides them for a progress bar" width="1118" height="1018" loading="lazy" decoding="async"><figcaption>The BlueprintAssignable FOnHealthChanged shows up as the On Health Changed dispatcher. Bind Event to On Health Changed links the red delegate pin of a custom event whose parameters (New Health, New Max Health) match the delegate. Unbind it in Event End Play, as the C++ RemoveDynamic does. Each Broadcast from ApplyDamage then runs the handler right away.</figcaption></figure>
 <h2 id="interfaces"><a class="heading-anchor" href="#interfaces" aria-label="Link to Interfaces">#</a>Interfaces</h2>
 <p>A <code>UINTERFACE</code> is a reflected contract. It uses two classes: an empty <code>U</code>-prefixed class that exposes the interface to reflection, and an <code>I</code>-prefixed class that declares the functions. Classes implement it by inheriting from the <code>I</code> class.</p>
 <div class="code-block"><div class="cb-head"><span class="cb-lang">C++</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-cpp"><span class="hljs-comment">// Interactable.h</span>
@@ -554,9 +555,10 @@ FOnItemPicked OnItemPicked;
 
 </div>
 <div class="tab-panel" role="tabpanel" id="tabs-1-panel-1" aria-labelledby="tabs-1-tab-1" data-tab-panel="" hidden="">
-<p>Open a Blueprint class, go to <strong>Class Settings → Interfaces → Add</strong>, and pick <strong>Interactable</strong>. The <strong>React To Trigger</strong> event appears in the Event Graph; implement it and return a bool. Blueprint classes can also implement Blueprint interfaces created in the Blueprint editor. From Blueprint, call interface functions with the interface message node or a Cast to the interface; in C++, always use <code>Execute_</code> for Blueprint-implementable interfaces.</p>
+<p>Open a Blueprint class, go to <strong>Class Settings → Interfaces → Add</strong>, and pick <strong>Interactable</strong>. Because <strong>React To Trigger</strong> returns a bool, it appears under <strong>My Blueprint → Interfaces</strong> as a function rather than an event: double-click it to open its graph and set the value on its Return Node. (Interface functions with no return value appear as events in the Event Graph instead.) Blueprint classes can also implement Blueprint interfaces created in the Blueprint editor. From Blueprint, call interface functions with the interface message node or a Cast to the interface; in C++, always use <code>Execute_</code> for Blueprint-implementable interfaces.</p>
 
 </div></div>
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/cpp-delegates-interfaces-interface-call.svg" alt="Top: a trigger volume checks Does Implement Interface (Interactable) on the overlapping actor and calls the React To Trigger interface message. Bottom: a Blueprint trap implements React To Trigger as a function graph that prints and returns true" width="1170" height="708" loading="lazy" decoding="async"><figcaption>Top (caller): Does Implement Interface finds both C++ and Blueprint implementers, like Implements&lt;UInteractable&gt;(). The React To Trigger message node then calls it safely, like Execute_ReactToTrigger. Bottom (implementer): React To Trigger returns a bool, so it opens as a function graph with a Return Node, not as an event. Parent: React To Trigger would run the C++ _Implementation of a native parent class.</figcaption></figure>
 <h2 id="subsystems"><a class="heading-anchor" href="#subsystems" aria-label="Link to Subsystems">#</a>Subsystems</h2>
 <p>Subsystems are automatically created <code>UObject</code>s that share the lifetime of an engine construct. They replace ad-hoc singletons and GameMode actors used only as data holders. Override <code>Initialize</code> and <code>Deinitialize</code> for setup and cleanup, <code>ShouldCreateSubsystem</code> to conditionally skip creation, and call <code>Collection.InitializeDependency&lt;T&gt;()</code> in <code>Initialize</code> when one subsystem must exist before another.</p>
 <div class="table-wrap"><table>

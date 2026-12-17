@@ -96,6 +96,55 @@ Include `Kismet/GameplayStatics.h` and `Components/AudioComponent.h`. These call
 :::
 :::
 
+```blueprint
+{
+  "id": "one-shot",
+  "graph": "Event Graph",
+  "gapX": 56,
+  "rowGap": 60,
+  "title": "The IA_Fire Enhanced Input Started event plays a spatialized one-shot with Play Sound at Location at the actor's location and rotation",
+  "caption": "Play Sound at Location is fire-and-forget. No component comes back, so you can't stop it or set parameters on it later. Use Spawn Sound at Location or Spawn Sound Attached when you need that handle.",
+  "nodes": [
+    {"id":"ia","type":"event","title":"EnhancedInputAction IA_Fire","icon":"input","col":0,"row":0,"outputs":["exec:Triggered","exec:Started","exec:Completed"]},
+    {"id":"loc","type":"pure","title":"Get Actor Location","subtitle":"Target is Actor","col":0,"row":0,"dy":30,"inputs":["object:Target=self"],"outputs":["vector:Return Value"]},
+    {"id":"rot","type":"pure","title":"Get Actor Rotation","subtitle":"Target is Actor","col":0,"row":0,"dy":10,"inputs":["object:Target=self"],"outputs":["rotator:Return Value"]},
+    {"id":"ps","type":"function","title":"Play Sound at Location","subtitle":"Target is Gameplay Statics","col":1,"row":0,"inputs":["exec","object:Sound=SFX_RifleFire","vector:Location","rotator:Rotation","float:Volume Multiplier=0.8","float:Pitch Multiplier=1.0"],"outputs":["exec"]}
+  ],
+  "links": ["ia.started -> ps","loc.returnvalue -> ps.location","rot.returnvalue -> ps.rotation"],
+  "comments": [
+    {"title":"Spatialized one-shot","nodes":["ia","loc","rot","ps"],"color":"#3d86c6"}
+  ]
+}
+```
+
+```blueprint
+{
+  "id": "metasound-param",
+  "graph": "Event Graph",
+  "gapX": 50,
+  "rowGap": 70,
+  "title": "Top: Event BeginPlay spawns a looping wind MetaSound with Spawn Sound 2D and stores the returned Audio Component. Bottom: Event Tick checks the component with Is Valid and sets the MetaSound PawnSpeed float parameter from the length of the character's velocity",
+  "caption": "Spawn Sound 2D returns an Audio Component, so store it to keep driving the MetaSound. On Tick, the Is Valid guard skips frames after the sound ends. Set Float Parameter then pushes PawnSpeed into the Graph Input with that exact name; a misspelled name does nothing. Use Execute Trigger Parameter the same way for Trigger inputs.",
+  "nodes": [
+    {"id":"bp","type":"event","title":"Event BeginPlay","col":0,"row":0,"outputs":["exec"]},
+    {"id":"ss","type":"function","title":"Spawn Sound 2D","subtitle":"Target is Gameplay Statics","col":1,"row":0,"inputs":["exec","object:Sound=MS_WindLoop","float:Volume Multiplier=1.0","float:Pitch Multiplier=1.0","bool:Auto Destroy=false"],"outputs":["exec","object:Return Value"]},
+    {"id":"set","type":"set","col":2,"row":0,"inputs":["exec","object:Wind Component"],"outputs":["exec","object"]},
+    {"id":"tick","type":"event","title":"Event Tick","col":0,"row":1,"outputs":["exec","float:Delta Seconds"]},
+    {"id":"wc","type":"variable","title":"Wind Component","col":0,"row":1,"dy":30,"outputs":["object"]},
+    {"id":"iv","type":"macro","title":"Is Valid","col":1,"row":1,"inputs":["exec","object:Input Object"],"outputs":["exec:Is Valid","exec:Is Not Valid"]},
+    {"id":"vel","type":"pure","title":"Get Velocity","subtitle":"Target is Actor","col":1,"row":1,"dy":30,"inputs":["object:Target=self"],"outputs":["vector:Return Value"]},
+    {"id":"sfp","type":"function","title":"Set Float Parameter","subtitle":"Target is Audio Parameter Controller Interface","col":3,"row":1,"inputs":["exec","object:Target","name:In Name=PawnSpeed","float:In Float"],"outputs":["exec"]},
+    {"id":"wc2","type":"variable","title":"Wind Component","col":2,"row":1,"dy":0,"align":"right","outputs":["object"]},
+    {"id":"len","type":"pure","title":"Vector Length","col":2,"row":1,"dy":30,"inputs":["vector:A"],"outputs":["float:Return Value"]}
+  ],
+  "links": ["bp -> ss","ss -> set","ss.returnvalue -> set.windcomponent","tick -> iv","wc.out -> iv.inputobject","iv.isvalid -> sfp","wc2.out -> sfp.target","vel.returnvalue -> len.a","len.returnvalue -> sfp.infloat"],
+  "comments": [
+    {"title":"BeginPlay · keep the Audio Component","nodes":["bp","ss","set"],"color":"#3d86c6"},
+    {"title":"Tick · drive the MetaSound Graph Input","nodes":["tick","wc","iv","vel","len","sfp","wc2"],"color":"#3fa35f"}
+  ]
+}
+```
+
 Audio components inherit `IAudioParameterControllerInterface`: `SetFloatParameter`, `SetBoolParameter`, `SetIntParameter`, `SetObjectParameter`, array variants, and `SetTriggerParameter`. Names must match MetaSound Graph Inputs; unknown names do nothing.
 
 ## Audio Modulation

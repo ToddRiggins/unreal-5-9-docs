@@ -119,6 +119,51 @@ Epic's UMG quick start builds `HUD` (health and energy bars) and `HUD_AmmoCount`
 
 ![Binding the Health Progress Bar Percent](media/umg-42.png "Binding the Health Progress Bar Percent to the character's Health through My Character")
 
+```blueprint
+{
+  "id": "create-hud",
+  "graph": "Event Graph",
+  "gapX": 56,
+  "rowGap": 60,
+  "title": "BP_FirstPersonCharacter's Event BeginPlay creates the HUD widget with Create Widget (owning player from Get Player Controller), stores it in HUD Reference, and calls Add to Viewport",
+  "caption": "Step 2 in BP_FirstPersonCharacter: Create Widget makes a HUD instance owned by the local player, and SET HUD Reference keeps it so you can reach it later (for example, to remove it). Add to Viewport then draws it. BP_Rifle does the same with HUD_AmmoCount when the rifle is picked up.",
+  "nodes": [
+    {"id":"bp","type":"event","title":"Event BeginPlay","col":0,"row":0,"outputs":["exec"]},
+    {"id":"gpc","type":"pure","title":"Get Player Controller","subtitle":"Target is Gameplay Statics","col":0,"row":0,"dy":40,"inputs":["int:Player Index=0"],"outputs":["object:Return Value"]},
+    {"id":"cw","type":"function","title":"Create HUD Widget","subtitle":"Create Widget","col":1,"row":0,"inputs":["exec","class:Class=HUD","object:Owning Player"],"outputs":["exec","object:Return Value"]},
+    {"id":"set","type":"set","col":2,"row":0,"inputs":["exec","object:HUD Reference"],"outputs":["exec","object"]},
+    {"id":"atv","type":"function","title":"Add to Viewport","subtitle":"Target is User Widget","col":3,"row":0,"inputs":["exec","object:Target","int:ZOrder=0"],"outputs":["exec"]}
+  ],
+  "links": ["bp -> cw","gpc.returnvalue -> cw.owningplayer","cw -> set","cw.returnvalue -> set.hudreference","set -> atv","set.out -> atv.target"],
+  "comments": [
+    {"title":"BP_FirstPersonCharacter · create and show the HUD","nodes":["bp","gpc","cw","set","atv"],"color":"#3d86c6"}
+  ]
+}
+```
+
+```blueprint
+{
+  "id": "on-clicked",
+  "graph": "Event Graph",
+  "gapX": 40,
+  "rowGap": 60,
+  "title": "In a pause-menu Widget Blueprint, the On Clicked (Resume Button) event removes the widget from its parent, restores Game Only input on the owning player, and hides the mouse cursor",
+  "caption": "Button events: select the Button in the Designer, make sure Is Variable is checked, and click + next to On Clicked to create the bound event. Here Resume removes the menu, hands input back to the game, and hides the cursor. If the menu paused the game, also call Set Game Paused (false).",
+  "nodes": [
+    {"id":"oc","type":"event","title":"On Clicked (Resume Button)","col":0,"row":0,"outputs":["exec"]},
+    {"id":"rfp","type":"function","title":"Remove from Parent","subtitle":"Target is Widget","col":1,"row":0,"inputs":["exec","object:Target=self"],"outputs":["exec"]},
+    {"id":"gop","type":"pure","title":"Get Owning Player","subtitle":"Target is User Widget","col":1,"row":0,"dy":60,"inputs":["object:Target=self"],"outputs":["object:Return Value"]},
+    {"id":"sim","type":"function","title":"Set Input Mode Game Only","subtitle":"Target is Widget Blueprint Library","col":2,"row":0,"inputs":["exec","object:Player Controller","bool:Flush Input=false"],"outputs":["exec"]},
+    {"id":"gop2","type":"pure","title":"Get Owning Player","subtitle":"Target is User Widget","col":2,"row":0,"dy":30,"inputs":["object:Target=self"],"outputs":["object:Return Value"]},
+    {"id":"smc","type":"function","title":"Set Show Mouse Cursor","subtitle":"Target is Player Controller","col":3,"row":0,"inputs":["exec","object:Target","bool:Show Mouse Cursor=false"],"outputs":["exec"]}
+  ],
+  "links": ["oc -> rfp","rfp -> sim","gop.returnvalue -> sim.playercontroller","sim -> smc","gop2.returnvalue -> smc.target"],
+  "comments": [
+    {"title":"WBP_PauseMenu · Resume button","nodes":["oc","rfp","gop","sim","smc","gop2"],"color":"#3fa35f"}
+  ]
+}
+```
+
 Construct once, promote references, then bind values. For an event-driven alternative to per-frame bindings, see [UMG ViewModel & In-World Widgets in 5.9](doc:audio-ui/viewmodel-commonui).
 
 ## UMG in C++

@@ -320,12 +320,12 @@
     <p class="lead">Learn how Unreal Header Tool turns UCLASS, UPROPERTY, UFUNCTION, USTRUCT, and UENUM declarations into editor, Blueprint, replication, and runtime reflection features.</p>
     <div class="doc-meta">
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
-  <path d="M12 6v6l4 2" /></svg> 7 min read</span>
+  <path d="M12 6v6l4 2" /></svg> 8 min read</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 1,552 words</span>
+  <path d="M16 17H8" /></svg> 1,637 words</span>
       <span class="meta-pill">Intermediate</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
@@ -495,6 +495,7 @@
     <span class="hljs-built_in">UE_LOG</span>(LogTemp, Log, <span class="hljs-built_in">TEXT</span>(<span class="hljs-string">"Health depleted"</span>));
 }</code></pre></div>
 <p>Call <code>OnHealthDepleted()</code> from C++; UHT generates the thunk that runs a Blueprint override when present. <code>BlueprintImplementableEvent</code> is declared the same way without <code>_Implementation</code>; defining it in C++ is a compile or link error.</p>
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/cpp-reflection-and-macros-exposure.svg" alt="How UHealthComponent's reflected members appear in Blueprint: BlueprintCallable Apply Heal as a blue exec node, BlueprintPure Get Health Percent as a green node without exec pins, BlueprintNativeEvent On Health Depleted as an overridable event with a Parent call, and BlueprintReadWrite Health and Max Health as Get and Set nodes" width="1144" height="674" loading="lazy" decoding="async"><figcaption>Top (an Actor that owns the component): BlueprintCallable Apply Heal becomes a blue exec node, and BlueprintPure Get Health Percent becomes a green node with no exec pins. Bottom (a Blueprint child of Health Component): the BlueprintNativeEvent On Health Depleted is overridden as an event, and Parent: On Health Depleted runs the C++ _Implementation. BlueprintReadWrite Health and Max Health give Get and SET nodes. A BlueprintImplementableEvent looks the same as an event node, but it has no C++ body for a Parent call to run.</figcaption></figure>
 <div class="callout warning" role="note"><span class="callout-title">Renaming reflected members</span>
 <p>Blueprint assets and serialized data reference properties and functions by name. Renaming a reflected member without a Core Redirect breaks existing Blueprint children and saved assets.</p>
 

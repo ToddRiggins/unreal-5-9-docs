@@ -122,6 +122,36 @@ Live Coding (built on Live++) rebuilds and patches binaries while the editor run
 - **Compile errors:** errors appear in the compiler results and Message Log; click one to jump to the node. Usual causes: missing parent class or module, broken asset reference after moving/renaming, a C++ signature change, or an unconnected execution pin.
 - **Game state:** print intermediate values, break on branches, and validate objects before access; watch for infinite `While` loops or recursive events.
 
+```blueprint
+{
+  "id": "guards",
+  "graph": "Event Graph",
+  "gapX": 44,
+  "rowGap": 70,
+  "title": "Top: Use Door checks Target Door with Is Valid; the valid path calls Toggle Door, and the invalid path prints a red on-screen warning. Bottom: Debug Aim draws a 500-unit red debug line forward from the actor for five seconds",
+  "caption": "Two diagnostic habits. Top: guard every object reference with the Is Valid macro, and print a loud message on Is Not Valid instead of failing silently with an Accessed None error. Bottom: Draw Debug Line shows exactly where a trace or aim vector points (Start = Actor Location, End = Start + Forward × 500). Debug draws are stripped from Shipping builds.",
+  "nodes": [
+    {"id":"ev","type":"event","title":"Use Door","subtitle":"Custom Event","col":0,"row":0,"outputs":["exec"]},
+    {"id":"td","type":"variable","title":"Target Door","col":0,"row":0,"dy":30,"outputs":["object"]},
+    {"id":"iv","type":"macro","title":"Is Valid","col":1,"row":0,"inputs":["exec","object:Input Object"],"outputs":["exec:Is Valid","exec:Is Not Valid"]},
+    {"id":"td2","type":"variable","title":"Target Door","col":1,"row":0,"dy":20,"outputs":["object"]},
+    {"id":"tog","type":"function","title":"Toggle Door","subtitle":"Target is BP Door","col":2,"row":0,"inputs":["exec","object:Target"],"outputs":["exec"]},
+    {"id":"ps","type":"function","title":"Print String","subtitle":"Target is Kismet System Library","col":2,"row":0,"dy":20,"inputs":["exec","string:In String=Target Door is None","color:Text Color=R 1.0 G 0.0 B 0.0","float:Duration=5.0"],"outputs":["exec"]},
+    {"id":"ev2","type":"event","title":"Debug Aim","subtitle":"Custom Event","col":0,"row":1,"outputs":["exec"]},
+    {"id":"loc","type":"pure","title":"Get Actor Location","subtitle":"Target is Actor","col":0,"row":1,"dy":30,"inputs":["object:Target=self"],"outputs":["vector:Return Value"]},
+    {"id":"fwd","type":"pure","title":"Get Actor Forward Vector","subtitle":"Target is Actor","col":0,"row":1,"dy":16,"inputs":["object:Target=self"],"outputs":["vector:Return Value"]},
+    {"id":"mul","type":"math","title":"×","col":1,"row":1,"dy":250,"inputs":["vector","float=500.0"],"outputs":["vector"]},
+    {"id":"add","type":"math","title":"+","col":2,"row":1,"dy":230,"inputs":["vector","vector"],"outputs":["vector"]},
+    {"id":"ddl","type":"function","title":"Draw Debug Line","subtitle":"Target is Kismet System Library","col":3,"row":1,"inputs":["exec","vector:Line Start","vector:Line End","color:Line Color=Red","float:Duration=5.0","float:Thickness=2.0"],"outputs":["exec"]}
+  ],
+  "links": ["ev -> iv","td.out -> iv.inputobject","iv.isvalid -> tog","td2.out -> tog.target","iv.isnotvalid -> ps","ev2 -> ddl","loc.returnvalue -> ddl.linestart","fwd.returnvalue -> mul.in","mul.out -> add.in2","loc.returnvalue -> add.in","add.out -> ddl.lineend"],
+  "comments": [
+    {"title":"Guard references with Is Valid","nodes":["ev","td","iv","tog","ps","td2"],"color":"#3d86c6"},
+    {"title":"Visualize vectors with Draw Debug Line","nodes":["ev2","loc","fwd","mul","add","ddl"],"color":"#d19a2a"}
+  ]
+}
+```
+
 In PIE, **Play** runs the game, **Simulate** runs the world without the default pawn, and **Eject** detaches the camera while the world keeps running. The PIE console offers the same `stat`, `showflag`, and `r.` commands as standalone play.
 
 ## Common errors and fixes

@@ -195,6 +195,31 @@ A Blueprint subclass can swap the mesh, change **Heal Amount**, add components, 
 :::
 :::
 
+```blueprint
+{
+  "id": "bp-child",
+  "graph": "Event Graph",
+  "gapX": 56,
+  "rowGap": 60,
+  "title": "BP_HealingPickup, a Blueprint child of the C++ AHealingPickup, uses its inherited members: Event BeginPlay branches on a Blueprint-only Is Mega Pickup variable, doubles the inherited Heal Amount with a SET node, and scales the inherited Mesh component",
+  "caption": "Inside BP_HealingPickup: the inherited BlueprintReadWrite Heal Amount gets both Get and SET nodes. Mesh is BlueprintReadOnly, so you get only a Get node, but you can still call functions on it. Is Mega Pickup is a variable added in the Blueprint. The C++ overlap binding and Destroy logic still run unchanged.",
+  "nodes": [
+    {"id":"bp","type":"event","title":"Event BeginPlay","col":0,"row":0,"outputs":["exec"]},
+    {"id":"mega","type":"variable","title":"Is Mega Pickup","col":0,"row":0,"dy":60,"outputs":["bool"]},
+    {"id":"br","type":"flow","title":"Branch","col":1,"row":0,"inputs":["exec","bool:Condition"],"outputs":["exec:True","exec:False"]},
+    {"id":"ha","type":"variable","title":"Heal Amount","col":1,"row":0,"dy":50,"outputs":["float"]},
+    {"id":"mul","type":"math","title":"×","col":2,"row":0,"dy":70,"inputs":["float","float=2.0"],"outputs":["float"]},
+    {"id":"set","type":"set","col":3,"row":0,"inputs":["exec","float:Heal Amount"],"outputs":["exec","float"]},
+    {"id":"mesh","type":"variable","title":"Mesh","col":3,"row":0,"dy":40,"outputs":["object"]},
+    {"id":"sc","type":"function","title":"Set Relative Scale 3D","subtitle":"Target is Scene Component","col":4,"row":0,"inputs":["exec","object:Target","vector:New Scale 3D=X 1.5  Y 1.5  Z 1.5"],"outputs":["exec"]}
+  ],
+  "links": ["bp -> br","mega.out -> br.condition","br.true -> set","ha.out -> mul.in","mul.out -> set.healamount","set -> sc","mesh.out -> sc.target"],
+  "comments": [
+    {"title":"BP_HealingPickup · inherits Mesh, Heal Amount, and overlap logic from C++","nodes":["bp","mega","br","ha","mul","set","mesh","sc"],"color":"#3d86c6"}
+  ]
+}
+```
+
 ## Naming prefixes and header rules
 
 | Prefix | Applies to | Example |

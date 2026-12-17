@@ -323,12 +323,12 @@
     <p class="lead">How Unreal Engine 5.9's Gameplay Framework classes fit together: GameMode, GameState, PlayerController, Pawn, PlayerState, HUD, and GameInstance, plus spawn order and overrides.</p>
     <div class="doc-meta">
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
-  <path d="M12 6v6l4 2" /></svg> 6 min read</span>
+  <path d="M12 6v6l4 2" /></svg> 7 min read</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 1,343 words</span>
+  <path d="M16 17H8" /></svg> 1,407 words</span>
       <span class="meta-pill">Intermediate</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
@@ -430,6 +430,7 @@
     │   ├── AIController (server only) ──possesses──&gt; AI Pawn
     │   └── PlayerState (one per player, all clients)
     └── GameInstanceSubsystem: none — these hang off GameInstance, not World</code></pre></div>
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/gameplay-framework-access.svg" alt="Reaching framework classes from any Blueprint: Get Game State, Get Player Controller and Get Game Instance feed Cast To nodes; Get Game Mode is cast inside Switch Has Authority because it only exists on the server" width="1290" height="690" loading="lazy" decoding="async"><figcaption>Reaching the framework from any actor: Get Game State, Get Player Controller (Player Index 0 = first local player) and Get Game Instance work on every machine, each followed by a Cast To your class. Get Game Mode returns None on clients because the GameMode only exists on the server, so guard server logic (here a custom Award Points event) with Switch Has Authority.</figcaption></figure>
 <h2 id="how-a-level-starts"><a class="heading-anchor" href="#how-a-level-starts" aria-label="Link to How a level starts">#</a>How a level starts</h2>
 <p>The sequence below is what happens when a map loads in standalone or on a listen/dedicated server. Clients skip the GameMode steps and receive the resulting actors through replication.</p>
 <ol class="steps-list">

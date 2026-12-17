@@ -11,6 +11,7 @@
 //   "gapX": 70, "gapY": 28, "rowGap": 44,
 //   "nodes": [ { "id": "ev", "type": "event", "title": "Event BeginPlay", "subtitle": "…",
 //                "col": 0, "row": 0, "dy": 0, "latent": false, "icon": "envelope",
+//                "breakpoint": false, "active": false,   // red breakpoint dot / yellow paused-execution outline
 //                "inputs": ["exec", "object:Target=self", "float:Amount=25.0"],
 //                "outputs": ["exec", "float:Return Value"] } ],
 //   "links": [ "ev -> call", "get.out -> call.amount", "idle => run : Speed > 10" ],
@@ -432,6 +433,8 @@ function renderNode(n, connected) {
   }
   o.push('<rect x="' + (x + 0.5) + '" y="' + (y + 0.5) + '" width="' + (w - 1) + '" height="' + (h - 1) + '" rx="7.5" fill="none" stroke="#000" stroke-opacity=".85" stroke-width="1.2"/>');
   o.push('<rect x="' + (x + 1.5) + '" y="' + (y + 1.5) + '" width="' + (w - 3) + '" height="' + (h - 3) + '" rx="6.5" fill="none" stroke="#fff" stroke-opacity=".07"/>');
+  if (n.active) o.push('<rect x="' + (x - 2.5) + '" y="' + (y - 2.5) + '" width="' + (w + 5) + '" height="' + (h + 5) + '" rx="10" fill="none" stroke="#f5c518" stroke-width="2.4"/>');
+  if (n.breakpoint) o.push('<circle cx="' + (x + 3) + '" cy="' + (y + 3) + '" r="7.5" fill="#d61f1f" stroke="#ffffff" stroke-width="1.6"/>');
   for (const p of n.inputs) {
     const pos = pinPos(n, p); const con = isConn(p);
     o.push(pinGlyph(p, pos.cx, pos.y, con));

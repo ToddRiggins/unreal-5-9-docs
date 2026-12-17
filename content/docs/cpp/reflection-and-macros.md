@@ -101,6 +101,34 @@ void UHealthComponent::OnHealthDepleted_Implementation()
 
 Call `OnHealthDepleted()` from C++; UHT generates the thunk that runs a Blueprint override when present. `BlueprintImplementableEvent` is declared the same way without `_Implementation`; defining it in C++ is a compile or link error.
 
+```blueprint
+{
+  "id": "exposure",
+  "graph": "Event Graph",
+  "gapX": 56,
+  "rowGap": 84,
+  "title": "How UHealthComponent's reflected members appear in Blueprint: BlueprintCallable Apply Heal as a blue exec node, BlueprintPure Get Health Percent as a green node without exec pins, BlueprintNativeEvent On Health Depleted as an overridable event with a Parent call, and BlueprintReadWrite Health and Max Health as Get and Set nodes",
+  "caption": "Top (an Actor that owns the component): BlueprintCallable Apply Heal becomes a blue exec node, and BlueprintPure Get Health Percent becomes a green node with no exec pins. Bottom (a Blueprint child of Health Component): the BlueprintNativeEvent On Health Depleted is overridden as an event, and Parent: On Health Depleted runs the C++ _Implementation. BlueprintReadWrite Health and Max Health give Get and SET nodes. A BlueprintImplementableEvent looks the same as an event node, but it has no C++ body for a Parent call to run.",
+  "nodes": [
+    {"id":"bp","type":"event","title":"Event BeginPlay","col":0,"row":0,"outputs":["exec"]},
+    {"id":"hc","type":"variable","title":"Health Component","col":0,"row":0,"dy":70,"outputs":["object"]},
+    {"id":"heal","type":"function","title":"Apply Heal","subtitle":"Target is Health Component","col":1,"row":0,"inputs":["exec","object:Target","float:Amount=25.0"],"outputs":["exec"]},
+    {"id":"pct","type":"pure","title":"Get Health Percent","subtitle":"Target is Health Component","col":1,"row":0,"dy":40,"inputs":["object:Target"],"outputs":["float:Return Value"]},
+    {"id":"conv","type":"math","title":"To String","col":2,"row":0,"dy":80,"inputs":["float"],"outputs":["string"]},
+    {"id":"ps","type":"function","title":"Print String","subtitle":"Target is Kismet System Library","col":3,"row":0,"inputs":["exec","string:In String"],"outputs":["exec"]},
+    {"id":"ev","type":"event","title":"Event On Health Depleted","subtitle":"BlueprintNativeEvent override","col":0,"row":1,"outputs":["exec"]},
+    {"id":"par","type":"function","title":"Parent: On Health Depleted","col":1,"row":1,"inputs":["exec"],"outputs":["exec"]},
+    {"id":"mh","type":"variable","title":"Max Health","col":1,"row":1,"dy":30,"outputs":["float"]},
+    {"id":"set","type":"set","col":2,"row":1,"inputs":["exec","float:Health"],"outputs":["exec","float"]}
+  ],
+  "links": ["bp -> heal","hc.out -> heal.target","hc.out -> pct.target","heal -> ps","pct.returnvalue -> conv.in","conv.out -> ps.instring","ev -> par","par -> set","mh.out -> set.health"],
+  "comments": [
+    {"title":"BlueprintCallable · BlueprintPure","nodes":["bp","hc","heal","pct","conv","ps"],"color":"#3d86c6"},
+    {"title":"BlueprintNativeEvent · BlueprintReadWrite","nodes":["ev","par","mh","set"],"color":"#d19a2a"}
+  ]
+}
+```
+
 :::warning Renaming reflected members
 Blueprint assets and serialized data reference properties and functions by name. Renaming a reflected member without a Core Redirect breaks existing Blueprint children and saved assets.
 :::

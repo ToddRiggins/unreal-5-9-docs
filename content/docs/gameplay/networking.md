@@ -148,6 +148,36 @@ void AMyCharacter::ServerFire_Implementation(const FVector& AimDirection)
 :::
 :::
 
+```blueprint
+{
+  "id": "rpc-flow",
+  "graph": "Event Graph",
+  "gapX": 52,
+  "rowGap": 80,
+  "title": "RPC flow in BP_FirstPersonCharacter: IA_Fire on the owning client calls the Run on Server event Server Fire; the server spawns BP_Projectile and calls the Multicast event, which plays the fire sound on every machine",
+  "caption": "Client → server → everyone: the owning client's input calls Server Fire (Custom Event, Replicates = Run on Server, Reliable). On the server it spawns the replicated BP_Projectile (Spawn Transform split into Location / Rotation) and calls Multicast Play Muzzle Flash (Multicast, Unreliable), which runs on the server and every client for cosmetics only.",
+  "nodes": [
+    {"id":"ia","type":"event","title":"EnhancedInputAction IA_Fire","icon":"input","col":0,"row":0,"outputs":["exec:Triggered","exec:Started","exec:Ongoing","exec:Canceled","exec:Completed"]},
+    {"id":"afv","type":"pure","title":"Get Actor Forward Vector","subtitle":"Target is Actor","col":1,"row":0,"dy":90,"inputs":["object:Target=self"],"outputs":["vector:Return Value"]},
+    {"id":"call","type":"function","title":"Server Fire","col":2,"row":0,"inputs":["exec","object:Target=self","vector:Aim Direction"],"outputs":["exec"]},
+    {"id":"srv","type":"event","title":"Server Fire","subtitle":"Replicated To Server (if owning client)","col":0,"row":1,"outputs":["exec","vector:Aim Direction"]},
+    {"id":"loc","type":"pure","title":"Get Actor Location","subtitle":"Target is Actor","col":1,"row":1,"dy":70,"inputs":["object:Target=self"],"outputs":["vector:Return Value"]},
+    {"id":"rfx","type":"pure","title":"Rotation From X Vector","col":1,"row":1,"dy":10,"inputs":["vector:In Vec"],"outputs":["rotator:Return Value"]},
+    {"id":"spawn","type":"function","title":"SpawnActor BP Projectile","col":2,"row":1,"inputs":["exec","class:Class=BP_Projectile","vector:Spawn Transform Location","rotator:Spawn Transform Rotation","vector:Spawn Transform Scale=X 1.0 Y 1.0 Z 1.0","enum:Collision Handling Override=Default"],"outputs":["exec","actor:Return Value"]},
+    {"id":"mcc","type":"function","title":"Multicast Play Muzzle Flash","col":3,"row":1,"inputs":["exec","object:Target=self"],"outputs":["exec"]},
+    {"id":"mce","type":"event","title":"Multicast Play Muzzle Flash","subtitle":"Replicated To All (if server)","col":0,"row":2,"outputs":["exec"]},
+    {"id":"loc2","type":"pure","title":"Get Actor Location","subtitle":"Target is Actor","col":0,"row":2,"dy":10,"inputs":["object:Target=self"],"outputs":["vector:Return Value"]},
+    {"id":"snd","type":"function","title":"Play Sound at Location","subtitle":"Target is Gameplay Statics","col":1,"row":2,"inputs":["exec","object:Sound=SFX_RifleFire","vector:Location","rotator:Rotation","float:Volume Multiplier=1.0","float:Pitch Multiplier=1.0"],"outputs":["exec"]}
+  ],
+  "links": ["ia.started -> call","afv.returnvalue -> call.aimdirection","srv -> spawn","srv.aimdirection -> rfx.invec","loc.returnvalue -> spawn.spawntransformlocation","rfx.returnvalue -> spawn.spawntransformrotation","spawn -> mcc","mce -> snd","loc2.returnvalue -> snd.location"],
+  "comments": [
+    {"title":"Owning client · request","nodes":["ia","afv","call"],"color":"#3d86c6"},
+    {"title":"Server · authority does the real work","nodes":["srv","loc","rfx","spawn","mcc"],"color":"#d19a2a"},
+    {"title":"Server + every client · cosmetics only","nodes":["mce","loc2","snd"],"color":"#3fa35f"}
+  ]
+}
+```
+
 ## Movement replication
 
 - **`UCharacterMovementComponent` (CMC)** is the default for Characters and already replicates when the Character has `bReplicates = true` (templates enable this). The owning client predicts movement and sends `ServerMove` RPCs; the server reproduces the move, then either ACKs it (`ClientAckGoodMove`) or sends a correction (`ClientAdjustPosition`). Other clients see a simulated proxy driven by `ReplicatedMovement` (`FRepMovement`) with network smoothing. See [Understanding Networked Movement in the Character Movement Component](https://dev.epicgames.com/documentation/en-us/unreal-engine/understanding-networked-movement-in-the-character-movement-component-for-unreal-engine?application_version=5.9) for the full loop.

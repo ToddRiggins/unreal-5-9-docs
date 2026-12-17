@@ -324,12 +324,12 @@
     <p class="lead">Use UMG Viewmodel (MVVM) bindings, 5.9 in-world widget compositing with depth and velocity, and the Common UI input routing beta in Unreal Engine 5.9.</p>
     <div class="doc-meta">
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
-  <path d="M12 6v6l4 2" /></svg> 8 min read</span>
+  <path d="M12 6v6l4 2" /></svg> 9 min read</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 1,812 words</span>
+  <path d="M16 17H8" /></svg> 1,923 words</span>
       <span class="meta-pill">Intermediate</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
@@ -441,6 +441,7 @@
 </tbody></table></div>
 <p>Creation happens between <strong>PreConstruct</strong> and <strong>Construct</strong>, and bindings execute once in that window. You can assign a Viewmodel after <code>Initialize</code> in C++ or during <code>Initialize</code> in Blueprint; a new instance is created only if one is not already set. Populate global collections in the Game Instance. In C++, <code>UMVVMBlueprintLibrary::SetViewModelByClass(UserWidget, ViewModel)</code> assigns by class, and <code>UMVVMView::SetViewModel(ViewModelName, ViewModel)</code> assigns by name.</p>
 <p>After assignment, access the Viewmodel in Blueprint under <strong>Variables → Viewmodel</strong>. <strong>Arrays</strong> are not directly exposed: create FieldNotify functions to add, remove, and get elements, and notify on add/remove/move — <code>ListView</code>, <code>TreeView</code>, and <code>TileView</code> require it.</p>
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/audio-ui-viewmodel-commonui-global-vm.svg" alt="In the Game Instance's Event Init, Construct Object from Class creates VM_GraphicsOptions, and Add Viewmodel Instance registers it in the MVVM Game Subsystem's global Viewmodel Collection under the context name VM_GraphicsOptions" width="1188" height="476" loading="lazy" decoding="async"><figcaption>Global Viewmodel Collection setup, in the Game Instance: create the Viewmodel once, then register it with Add Viewmodel Instance. Its Context struct is split here into Context Class and Context Name, and Context Name must match the widget's Global Viewmodel Identifier. Every widget that uses that creation type then resolves the same instance, between PreConstruct and Construct.</figcaption></figure>
 <h2 id="view-bindings-and-conversion-functions"><a class="heading-anchor" href="#view-bindings-and-conversion-functions" aria-label="Link to View Bindings and conversion functions">#</a>View Bindings and conversion functions</h2>
 <p>Create bindings by dragging a FieldNotify variable or function from the Viewmodels window onto a property's <strong>Bind</strong> dropdown, or by selecting a widget, clicking <strong>Bind</strong> beside a property (such as a Progress Bar's <strong>Percent</strong>), and choosing a Viewmodel member. For full control, use <strong>Window → View Binding</strong>, click <strong>+ Add Widget</strong>, and add one entry per bound property: target widget/property, Viewmodel member, <strong>Bind Direction</strong>, update type, an <strong>Enabled</strong> toggle (disabled bindings are not compiled or available at runtime), and optional conversion functions.</p>
 <div class="table-wrap"><table>
@@ -554,6 +555,7 @@ WidgetComp-&gt;<span class="hljs-built_in">SetOutputDepthAndVelocity</span>(<spa
 <li>When focus goes astray, check the focus redirect reason and verify <code>GetDesiredFocusTarget</code> and activation order.</li>
 </ol>
 
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/audio-ui-viewmodel-commonui-push-widget.svg" alt="In a Common UI layout widget, the IA_Pause Enhanced Input event pushes WBP_PauseMenu onto the Menu Stack (a Common Activatable Widget Stack) with Push Widget; the pushed widget activates and applies its input config" width="1000" height="360" loading="lazy" decoding="async"><figcaption>Open a menu by pushing an activatable widget class onto a Common Activatable Widget Stack, not with Add to Viewport. The stack creates (or reuses) the instance and activates it. Its Get Desired Input Config and input-mode tags then take over input routing. Deactivating the widget pops it and restores the widget below it.</figcaption></figure>
 <p>Common UI does not support simultaneous mouse and gamepad-style keyboard navigation.</p>
 <h2 id="workflow-and-limitations"><a class="heading-anchor" href="#workflow-and-limitations" aria-label="Link to Workflow and limitations">#</a>Workflow and limitations</h2>
 <p>Keep Viewmodels small and focused (<code>VM_Health</code>, <code>VM_Ammo</code>, <code>VM_GraphicsOptions</code>), create global instances in the Game Instance, assign actor-owned Viewmodels manually, and author bindings in the View Binding window. Nested Viewmodels help testing: a character Viewmodel can contain health and attributes Viewmodels while widgets bind only to the subset they need.</p>

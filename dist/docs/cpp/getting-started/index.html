@@ -320,12 +320,12 @@
     <p class="lead">Set up a C++ workflow in Unreal Engine 5.9, generate project files, write your first Actor with UPROPERTY and UFUNCTION, and test it in PIE.</p>
     <div class="doc-meta">
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
-  <path d="M12 6v6l4 2" /></svg> 6 min read</span>
+  <path d="M12 6v6l4 2" /></svg> 7 min read</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 1,395 words</span>
+  <path d="M16 17H8" /></svg> 1,446 words</span>
       <span class="meta-pill">Beginner</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
@@ -554,6 +554,7 @@ AHealingPickup::<span class="hljs-built_in">AHealingPickup</span>()
 <p>A Blueprint subclass can swap the mesh, change <strong>Heal Amount</strong>, add components, or override Blueprint-assignable events. <code>BlueprintReadWrite</code> properties appear in Blueprint graphs as Get and Set nodes.</p>
 
 </div></div>
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/cpp-getting-started-bp-child.svg" alt="BP_HealingPickup, a Blueprint child of the C++ AHealingPickup, uses its inherited members: Event BeginPlay branches on a Blueprint-only Is Mega Pickup variable, doubles the inherited Heal Amount with a SET node, and scales the inherited Mesh component" width="1344" height="356" loading="lazy" decoding="async"><figcaption>Inside BP_HealingPickup: the inherited BlueprintReadWrite Heal Amount gets both Get and SET nodes. Mesh is BlueprintReadOnly, so you get only a Get node, but you can still call functions on it. Is Mega Pickup is a variable added in the Blueprint. The C++ overlap binding and Destroy logic still run unchanged.</figcaption></figure>
 <h2 id="naming-prefixes-and-header-rules"><a class="heading-anchor" href="#naming-prefixes-and-header-rules" aria-label="Link to Naming prefixes and header rules">#</a>Naming prefixes and header rules</h2>
 <div class="table-wrap"><table>
 <thead>

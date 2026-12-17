@@ -112,6 +112,29 @@ Creation happens between **PreConstruct** and **Construct**, and bindings execut
 
 After assignment, access the Viewmodel in Blueprint under **Variables → Viewmodel**. **Arrays** are not directly exposed: create FieldNotify functions to add, remove, and get elements, and notify on add/remove/move — `ListView`, `TreeView`, and `TileView` require it.
 
+```blueprint
+{
+  "id": "global-vm",
+  "graph": "Event Graph",
+  "gapX": 52,
+  "rowGap": 60,
+  "title": "In the Game Instance's Event Init, Construct Object from Class creates VM_GraphicsOptions, and Add Viewmodel Instance registers it in the MVVM Game Subsystem's global Viewmodel Collection under the context name VM_GraphicsOptions",
+  "caption": "Global Viewmodel Collection setup, in the Game Instance: create the Viewmodel once, then register it with Add Viewmodel Instance. Its Context struct is split here into Context Class and Context Name, and Context Name must match the widget's Global Viewmodel Identifier. Every widget that uses that creation type then resolves the same instance, between PreConstruct and Construct.",
+  "nodes": [
+    {"id":"init","type":"event","title":"Event Init","col":0,"row":0,"outputs":["exec"]},
+    {"id":"self","type":"variable","title":"Self","col":0,"row":0,"dy":40,"outputs":["object"]},
+    {"id":"sub","type":"pure","title":"Get MVVM Game Subsystem","col":0,"row":0,"dy":60,"outputs":["object:Return Value"]},
+    {"id":"co","type":"function","title":"Construct Object from Class","col":1,"row":0,"inputs":["exec","class:Class=VM_GraphicsOptions","object:Outer"],"outputs":["exec","object:Return Value"]},
+    {"id":"col","type":"pure","title":"Get Viewmodel Collection","subtitle":"Target is MVVM Game Subsystem","col":1,"row":0,"dy":60,"inputs":["object:Target"],"outputs":["object:Return Value"]},
+    {"id":"add","type":"function","title":"Add Viewmodel Instance","subtitle":"Target is MVVM View Model Collection Object","col":2,"row":0,"inputs":["exec","object:Target","class:Context Context Class=VM_GraphicsOptions","name:Context Context Name=VM_GraphicsOptions","object:View Model"],"outputs":["exec","bool:Return Value"]}
+  ],
+  "links": ["init -> co","self.out -> co.outer","co -> add","sub.returnvalue -> col.target","col.returnvalue -> add.target","co.returnvalue -> add.viewmodel"],
+  "comments": [
+    {"title":"GI_MyGame · register a global Viewmodel once","nodes":["init","self","sub","co","col","add"],"color":"#3d86c6"}
+  ]
+}
+```
+
 ## View Bindings and conversion functions
 
 Create bindings by dragging a FieldNotify variable or function from the Viewmodels window onto a property's **Bind** dropdown, or by selecting a widget, clicking **Bind** beside a property (such as a Progress Bar's **Percent**), and choosing a Viewmodel member. For full control, use **Window → View Binding**, click **+ Add Widget**, and add one entry per bound property: target widget/property, Viewmodel member, **Bind Direction**, update type, an **Enabled** toggle (disabled bindings are not compiled or available at runtime), and optional conversion functions.
@@ -179,6 +202,27 @@ The 5.9 release notes label **Common UI and Input Routing** Beta. The base model
 4. Use `CommonInput.AddInputTypeLock` / `RemoveInputTypeLock` for debug or fixed-device sequences; inspect locks with `ListInputTypeLocks`.
 5. When focus goes astray, check the focus redirect reason and verify `GetDesiredFocusTarget` and activation order.
 :::
+
+```blueprint
+{
+  "id": "push-widget",
+  "graph": "Event Graph",
+  "gapX": 56,
+  "rowGap": 60,
+  "title": "In a Common UI layout widget, the IA_Pause Enhanced Input event pushes WBP_PauseMenu onto the Menu Stack (a Common Activatable Widget Stack) with Push Widget; the pushed widget activates and applies its input config",
+  "caption": "Open a menu by pushing an activatable widget class onto a Common Activatable Widget Stack, not with Add to Viewport. The stack creates (or reuses) the instance and activates it. Its Get Desired Input Config and input-mode tags then take over input routing. Deactivating the widget pops it and restores the widget below it.",
+  "nodes": [
+    {"id":"ia","type":"event","title":"EnhancedInputAction IA_Pause","icon":"input","col":0,"row":0,"outputs":["exec:Triggered","exec:Started","exec:Completed"]},
+    {"id":"stack","type":"variable","title":"Menu Stack","col":0,"row":0,"dy":30,"outputs":["object"]},
+    {"id":"push","type":"function","title":"Push Widget","subtitle":"Target is Common Activatable Widget Container Base","col":1,"row":0,"inputs":["exec","object:Target","class:Activatable Widget Class=WBP_PauseMenu"],"outputs":["exec","object:Return Value"]},
+    {"id":"set","type":"set","col":2,"row":0,"inputs":["exec","object:Pause Menu"],"outputs":["exec","object"]}
+  ],
+  "links": ["ia.started -> push","stack.out -> push.target","push -> set","push.returnvalue -> set.pausemenu"],
+  "comments": [
+    {"title":"WBP_GameLayout · push the pause menu","nodes":["ia","stack","push","set"],"color":"#3d86c6"}
+  ]
+}
+```
 
 Common UI does not support simultaneous mouse and gamepad-style keyboard navigation.
 

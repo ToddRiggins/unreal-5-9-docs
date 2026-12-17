@@ -325,7 +325,7 @@
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 1,929 words</span>
+  <path d="M16 17H8" /></svg> 1,976 words</span>
       <span class="meta-pill">Intermediate</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
@@ -498,6 +498,7 @@
         }
     }
 };</code></pre></div>
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/world-world-partition-data-layer.svg" alt="BP_DataLayerActivator: Event BeginPlay runs Switch Has Authority; on the server, Get Data Layer Manager feeds Set Data Layer Runtime State with the Quest Layer asset and the Activated state" width="858" height="460" loading="lazy" decoding="async"><figcaption>This is the Blueprint version of the C++ ADataLayerActivator. Switch Has Authority keeps the call on the server, because replicated Data Layer state changes made on clients are ignored. Set the state to Loaded to preload content without showing it, or Activated to load and show it.</figcaption></figure>
 <p>Layers with a Client Only or Server Only filter are local to their side and are not replicated. A Sequencer <strong>Data Layer track</strong> drives layers per section with <strong>Desired State</strong> and <strong>Preroll State</strong> (to preload content); <strong>Flush On Activated/Unload</strong> waits for streaming and layers return to their previous state when a section ends.</p>
 <h3 id="data-layer-performance-and-debugging"><a class="heading-anchor" href="#data-layer-performance-and-debugging" aria-label="Link to Data Layer performance and debugging">#</a>Data Layer performance and debugging</h3>
 <ul>

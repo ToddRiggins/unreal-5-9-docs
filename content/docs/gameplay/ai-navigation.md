@@ -125,6 +125,28 @@ void AMyAIController::OnTargetPerceptionUpdated(AActor* Actor, FAIStimulus Stimu
 
 The delegate signature is `void(AActor* Actor, FAIStimulus Stimulus)`; `Stimulus.WasSuccessfullySensed()` distinguishes gaining from losing a target. Other senses include hearing, damage, team, touch, and prediction; `GetKnownPerceivedActors` and `GetActorsPerception` query the current state. Perception runs on the server, like the rest of the AI brain.
 
+```blueprint
+{
+  "id": "controller",
+  "graph": "Event Graph",
+  "gapX": 52,
+  "rowGap": 44,
+  "title": "AIController Blueprint: Event On Possess runs BT_Enemy with Run Behavior Tree; On Target Perception Updated writes the sensed actor to the TargetActor Blackboard key or clears it when sight is lost",
+  "caption": "BP_EnemyController: Event On Possess starts the Behavior Tree with Run Behavior Tree. On Target Perception Updated (bound from the AIPerception component) breaks the stimulus: when Successfully Sensed is true the actor goes into the TargetActor Blackboard key, otherwise the key is cleared so the tree falls back to patrolling.",
+  "nodes": [
+    {"id":"pos","type":"event","title":"Event On Possess","col":0,"row":0,"outputs":["exec","object:Possessed Pawn"]},
+    {"id":"rbt","type":"function","title":"Run Behavior Tree","subtitle":"Target is AIController","col":1,"row":0,"inputs":["exec","object:Target=self","object:BTAsset=BT_Enemy"],"outputs":["exec","bool:Return Value"]},
+    {"id":"tpu","type":"event","title":"On Target Perception Updated (AIPerception)","col":0,"row":1,"outputs":["exec","actor:Actor","struct:Stimulus"]},
+    {"id":"bks","type":"pure","title":"Break AIStimulus","col":1,"row":1,"dy":170,"inputs":["struct:AIStimulus"],"outputs":["float:Age","vector:Stimulus Location","name:Tag","bool:Successfully Sensed"]},
+    {"id":"br","type":"flow","title":"Branch","col":2,"row":1,"inputs":["exec","bool:Condition"],"outputs":["exec:True","exec:False"],"dy":150},
+    {"id":"gbb","type":"pure","title":"Get Blackboard","subtitle":"Target is AIBlueprint Helper Library","col":2,"row":1,"dy":10,"inputs":["actor:Target=self"],"outputs":["object:Return Value"]},
+    {"id":"set","type":"function","title":"Set Value as Object","subtitle":"Target is Blackboard Component","col":3,"row":1,"inputs":["exec","object:Target","name:Key Name=TargetActor","object:Object Value"],"outputs":["exec"]},
+    {"id":"clr","type":"function","title":"Clear Value","subtitle":"Target is Blackboard Component","col":3,"row":1,"dy":6,"inputs":["exec","object:Target","name:Key Name=TargetActor"],"outputs":["exec"]}
+  ],
+  "links": ["pos -> rbt","tpu -> br","tpu.stimulus -> bks.aistimulus","bks.successfullysensed -> br.condition","br.true -> set","br.false -> clr","gbb.returnvalue -> set.target","gbb.returnvalue -> clr.target","tpu.actor -> set.objectvalue"]
+}
+```
+
 ## Behavior Trees and Blackboard
 
 A **Behavior Tree** asset is a decision graph executed by `UBehaviorTreeComponent`; its **Blackboard** asset stores named keys (`Object`, `Class`, `Bool`, `Int`, `Float`, `Vector`, `Rotator`, `Enum`, `Name`, `String`) shared between tasks, decorators, services, and perception. The Behavior Tree editor opens both assets side by side; the Blackboard keys you define appear in node dropdowns.
@@ -231,6 +253,25 @@ void UMoveToTargetTask::TickTask(UBehaviorTreeComponent& OwnerComp, uint8* NodeM
 ```
 
 `FAIMoveRequest` wraps the parameters of a move request (`SetGoalActor`, `SetGoalLocation`, `SetAcceptanceRadius`, `SetUsePathfinding`, `SetAllowPartialPath`, `SetProjectGoalLocation`, `SetCanStrafe`, `SetReachTestIncludesAgentRadius/GoalRadius`). `FinishLatentTask` is the C++ equivalent of the Blueprint task's **Finish Execute** node; in a Blueprint task (child of `BTTask_BlueprintBase`) you override **Receive Execute AI** / **Receive Tick AI** and call `FinishExecute(bool bSuccess)`. Custom decorators subclass `UBTDecorator` and calculate a condition in `CalculateRawConditionValue`; custom services subclass `UBTService` and override `TickNode`.
+
+```blueprint
+{
+  "id": "bt-task",
+  "graph": "Event Graph",
+  "gapX": 56,
+  "title": "Blueprint Behavior Tree task: Event Receive Execute AI calls AI MoveTo to the PatrolLocation Blackboard vector; On Success calls Finish Execute with Success true, On Fail with Success false",
+  "caption": "BTTask_MoveToPatrol (a Blueprint child of BTTask_BlueprintBase): Receive Execute AI reads the PatrolLocation key with Get Blackboard Value as Vector and starts the latent AI MoveTo. The task stays InProgress until Finish Execute reports the result — forget it and the tree hangs on this task.",
+  "nodes": [
+    {"id":"ev","type":"event","title":"Event Receive Execute AI","col":0,"outputs":["exec","object:Owner Controller","object:Controlled Pawn"]},
+    {"id":"key","type":"variable","title":"Patrol Location","col":0,"dy":60,"outputs":["struct"]},
+    {"id":"bbv","type":"pure","title":"Get Blackboard Value as Vector","subtitle":"Target is BTFunction Library","col":1,"dy":120,"inputs":["struct:Key"],"outputs":["vector:Return Value"]},
+    {"id":"mv","type":"function","title":"AI MoveTo","subtitle":"Target is AIBlueprint Helper Library","latent":true,"col":2,"inputs":["exec","object:Pawn","vector:Destination","actor:Target Actor","float:Acceptance Radius=50.0","bool:Stop on Overlap=false"],"outputs":["exec","exec:On Success","exec:On Fail","enum:Movement Result"]},
+    {"id":"fs","type":"function","title":"Finish Execute","subtitle":"Target is BTTask Blueprint Base","col":3,"inputs":["exec","object:Target=self","bool:Success=true"],"outputs":["exec"]},
+    {"id":"ff","type":"function","title":"Finish Execute","subtitle":"Target is BTTask Blueprint Base","col":3,"dy":6,"inputs":["exec","object:Target=self","bool:Success=false"],"outputs":["exec"]}
+  ],
+  "links": ["ev -> mv","ev.controlledpawn -> mv.pawn","key.out -> bbv.key","bbv.returnvalue -> mv.destination","mv.onsuccess -> fs","mv.onfail -> ff"]
+}
+```
 
 ### EQS overview
 

@@ -94,6 +94,29 @@ UE_LOG(LogTemp, Warning, TEXT("Health is %f on %s"), Health, *GetName());
 
 `LogTemp` is fine for scratch debugging; production code should declare a category with `DECLARE_LOG_CATEGORY_EXTERN` / `DEFINE_LOG_CATEGORY`. Open the **Output Log** from the bottom toolbar to filter by verbosity or search for your message.
 
+```blueprint
+{
+  "id": "breakpoint",
+  "graph": "Event Graph",
+  "gapX": 44,
+  "rowGap": 60,
+  "title": "Blueprint debugging during PIE: Event AnyDamage subtracts Damage from Health; a breakpoint (red dot) on the SET Health node has paused execution there (yellow outline), and a Print String after it logs the new value",
+  "caption": "Debugging in PIE: press F9 on a node to add a breakpoint (red dot). When execution reaches it, the editor pauses, outlines the active node, and lets you hover pins or Watch this Value. Step with F10 / F11. Print String writes the same value to the screen and the Output Log, so you can follow it without pausing.",
+  "nodes": [
+    {"id":"ev","type":"event","title":"Event AnyDamage","col":0,"row":0,"outputs":["exec","float:Damage","object:Damage Type","object:Instigated By","actor:Damage Causer"]},
+    {"id":"h","type":"variable","title":"Health","col":1,"row":0,"dy":140,"outputs":["float"]},
+    {"id":"sub","type":"math","title":"−","col":2,"row":0,"dy":64,"inputs":["float","float"],"outputs":["float"]},
+    {"id":"set","type":"set","col":3,"row":0,"breakpoint":true,"active":true,"inputs":["exec","float:Health"],"outputs":["exec","float"]},
+    {"id":"conv","type":"math","title":"To String","col":4,"row":0,"dy":90,"inputs":["float"],"outputs":["string"]},
+    {"id":"ps","type":"function","title":"Print String","subtitle":"Target is Kismet System Library","col":5,"row":0,"inputs":["exec","string:In String","bool:Print to Screen=true","bool:Print to Log=true","float:Duration=2.0"],"outputs":["exec"]}
+  ],
+  "links": ["ev -> set","h.out -> sub.in","ev.damage -> sub.in2","sub.out -> set.health","set -> ps","set.out -> conv.in","conv.out -> ps.instring"],
+  "comments": [
+    {"title":"BP_Player · paused at a breakpoint during PIE","nodes":["ev","h","sub","set","conv","ps"],"color":"#d19a2a"}
+  ]
+}
+```
+
 ### C++ debugging and Live Coding
 
 For C++ projects, the Level Editor toolbar's **Compile** button recompiles and reloads the game module on the fly, often without stopping PIE or SIE — but structural changes (new `UCLASS`/`UPROPERTY` layouts, headers, or modules) usually require ending PIE and doing a full build. For source-level stepping, attach your IDE debugger to the editor process; see [Build Rules, Modules & Debugging](doc:cpp/build-debugging).

@@ -102,8 +102,8 @@ The fastest way to understand Unreal is to add a small behavior to the level. Ch
 :::tab Blueprint
 1. In the Content Browser, right-click in the `Content/FirstPerson/Blueprints` folder (or create a `Content/MyGame` folder) and choose **Blueprint Class → Actor**. Name it `BP_Spinner`.
 2. Open `BP_Spinner`. In the **Components** panel, click **Add → Cube** (or **Static Mesh**) and set its Static Mesh to the engine cube. Compile and save.
-3. Switch to the **Event Graph**. From **Event Tick**, connect **Add Local Rotation** to the execution pin and set **Delta Rotation** to `(0, 0, 60)`. Make sure the target is the Cube component. This spins the cube 60 degrees per second.
-4. In **My Blueprint → Variables**, create a **Float** named `SpinSpeed`, set its default value to `60.0`, and drag it into the graph as the Z value of Delta Rotation.
+3. Switch to the **Event Graph**. Drag the **Cube** component from the Components panel into the graph, drag off it, and add **Add Local Rotation** (Target is Scene Component). Connect **Event Tick** to its execution pin.
+4. In **My Blueprint → Variables**, create a **Float** named `SpinSpeed` with a default value of `60.0` (degrees per second). Multiply it by Event Tick's **Delta Seconds**, plug the result into the **Z (Yaw)** pin of a **Make Rotator** node (or right-click **Delta Rotation → Split Struct Pin**), and connect that to **Delta Rotation**. Multiplying by Delta Seconds keeps the spin at 60° per second at any frame rate; a fixed `(0, 0, 60)` would rotate 60° every frame.
 5. Drag `BP_Spinner` from the Content Browser into the level and place it above the floor. Press **Alt+P** to Play In Editor; the actor rotates at runtime.
 :::
 :::tab C++
@@ -174,6 +174,29 @@ void ASpinnerActor::Tick(float DeltaSeconds)
 :::
 
 If the C++ version compiles but does not appear in the Content Drawer, click the **C++ Classes** category in the Content Browser or use **Add/Import → C++ Class**; compiled native classes show up under `C++ Classes/MyFirstGame`.
+
+```blueprint
+{
+  "id": "spinner",
+  "graph": "Event Graph",
+  "gapX": 56,
+  "rowGap": 60,
+  "title": "BP_Spinner's Event Tick multiplies the Spin Speed variable by Delta Seconds, feeds it into the Z (Yaw) pin of Make Rotator, and calls Add Local Rotation on the Cube component",
+  "caption": "Multiply Spin Speed (degrees per second) by Delta Seconds so the spin rate stays the same at any frame rate. Plugging 60 straight into Delta Rotation would turn 60° every frame. Z on the rotator is Yaw, the spin around the up axis. Drag the Cube in from the Components panel to get its Target reference.",
+  "nodes": [
+    {"id":"tick","type":"event","title":"Event Tick","col":0,"row":0,"outputs":["exec","float:Delta Seconds"]},
+    {"id":"ss","type":"variable","title":"Spin Speed","col":0,"row":0,"dy":30,"outputs":["float"]},
+    {"id":"mul","type":"math","title":"×","col":1,"row":0,"dy":100,"inputs":["float","float"],"outputs":["float"]},
+    {"id":"cube","type":"variable","title":"Cube","col":2,"row":0,"dy":0,"outputs":["object"],"align":"right"},
+    {"id":"mr","type":"pure","title":"Make Rotator","col":2,"row":0,"dy":50,"inputs":["float:X (Roll)=0.0","float:Y (Pitch)=0.0","float:Z (Yaw)"],"outputs":["rotator:Return Value"]},
+    {"id":"alr","type":"function","title":"Add Local Rotation","subtitle":"Target is Scene Component","col":3,"row":0,"inputs":["exec","object:Target","rotator:Delta Rotation","bool:Sweep=false","bool:Teleport=false"],"outputs":["exec","struct:Sweep Hit Result"]}
+  ],
+  "links": ["tick -> alr","tick.deltaseconds -> mul.in","ss.out -> mul.in2","mul.out -> mr.zyaw","cube.out -> alr.target","mr.returnvalue -> alr.deltarotation"],
+  "comments": [
+    {"title":"BP_Spinner · frame-rate-independent spin","nodes":["tick","ss","mul","cube","mr","alr"],"color":"#3d86c6"}
+  ]
+}
+```
 
 ## 6. Understand Play In Editor
 

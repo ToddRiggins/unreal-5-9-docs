@@ -143,6 +143,28 @@ public:
 };
 ```
 
+```blueprint
+{
+  "id": "data-layer",
+  "graph": "Event Graph",
+  "gapX": 52,
+  "rowGap": 60,
+  "title": "BP_DataLayerActivator: Event BeginPlay runs Switch Has Authority; on the server, Get Data Layer Manager feeds Set Data Layer Runtime State with the Quest Layer asset and the Activated state",
+  "caption": "This is the Blueprint version of the C++ ADataLayerActivator. Switch Has Authority keeps the call on the server, because replicated Data Layer state changes made on clients are ignored. Set the state to Loaded to preload content without showing it, or Activated to load and show it.",
+  "nodes": [
+    {"id":"bp","type":"event","title":"Event BeginPlay","col":0,"row":0,"outputs":["exec"]},
+    {"id":"swa","type":"flow","title":"Switch Has Authority","col":1,"row":0,"inputs":["exec"],"outputs":["exec:Authority","exec:Remote"]},
+    {"id":"ql","type":"variable","title":"Quest Layer","col":1,"row":0,"dy":40,"outputs":["object"]},
+    {"id":"dlm","type":"pure","title":"Get Data Layer Manager","col":1,"row":0,"dy":20,"inputs":[],"outputs":["object:Return Value"]},
+    {"id":"set","type":"function","title":"Set Data Layer Runtime State","subtitle":"Target is Data Layer Manager","col":2,"row":0,"inputs":["exec","object:Target","object:Data Layer Asset","enum:State=Activated","bool:Is Recursive=false"],"outputs":["exec","bool:Return Value"]}
+  ],
+  "links": ["bp -> swa","swa.authority -> set","dlm.returnvalue -> set.target","ql.out -> set.datalayerasset"],
+  "comments": [
+    {"title":"Server only · activate the quest Data Layer","nodes":["bp","swa","dlm","ql","set"],"color":"#d19a2a"}
+  ]
+}
+```
+
 Layers with a Client Only or Server Only filter are local to their side and are not replicated. A Sequencer **Data Layer track** drives layers per section with **Desired State** and **Preroll State** (to preload content); **Flush On Activated/Unload** waits for streaming and layers return to their previous state when a section ends.
 
 ### Data Layer performance and debugging

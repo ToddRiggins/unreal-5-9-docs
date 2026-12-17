@@ -291,7 +291,7 @@ Verified `UAnimInstance` methods include `Montage_Play` (returning a float play 
   "graph": "Event Graph",
   "gapX": 60,
   "title": "Character Event Graph: the Attack custom event calls Play Montage on the Mesh with AM_Attack; On Notify Begin applies melee damage and On Completed and On Interrupted clear Is Attacking",
-  "caption": "Play Montage (latent, clock icon) on the character's Mesh: the top exec pin continues immediately, On Notify Begin fires at the montage's notify (passing Notify Name), and On Completed / On Interrupted are where the attack state is cleared. Play Anim Montage is simpler but has none of these callbacks.",
+  "caption": "Play Montage (latent, clock icon) on the character's Mesh: the top exec pin continues immediately, On Notify Begin fires at the montage's notify (passing Notify Name), and On Completed / On Interrupted are where the attack state is cleared. Play Anim Montage is simpler but has none of these callbacks. Attack and Apply Melee Damage are illustrative example names for your own custom event and function.",
   "nodes": [
     {"id":"ev","type":"event","title":"Attack","subtitle":"Custom Event","col":0,"outputs":["exec"]},
     {"id":"mesh","type":"variable","title":"Mesh","col":0,"dy":12,"outputs":["object"]},

@@ -88,6 +88,46 @@ if (UAnimInstance* Anim = MeshComp->GetAnimInstance())
 :::
 :::
 
+```blueprint
+{
+  "id": "character-hookup",
+  "graph": "Event Graph",
+  "gapX": 56,
+  "rowGap": 70,
+  "title": "Character Event Graph: Event BeginPlay sets the Mesh component's Anim Instance Class to ABP_Manny, and the IA_Attack Started event calls Play Anim Montage with AM_Attack",
+  "caption": "Hooking animation up from the character. Set Anim Instance Class swaps the Animation Blueprint at runtime; normally you just set Anim Class in the Mesh's Details panel. Play Anim Montage plays AM_Attack through the slot its montage track uses, which must exist in the AnimGraph (see the next diagram). It returns the montage length, or 0 if it fails.",
+  "nodes": [
+    {"id":"bp","type":"event","title":"Event BeginPlay","col":0,"row":0,"outputs":["exec"]},
+    {"id":"mesh","type":"variable","title":"Mesh","col":0,"row":0,"dy":30,"outputs":["object"]},
+    {"id":"sac","type":"function","title":"Set Anim Instance Class","subtitle":"Target is Skeletal Mesh Component","col":1,"row":0,"inputs":["exec","object:Target","class:New Class=ABP_Manny"],"outputs":["exec"]},
+    {"id":"ia","type":"event","title":"EnhancedInputAction IA_Attack","icon":"input","col":0,"row":1,"outputs":["exec:Triggered","exec:Started","exec:Completed"]},
+    {"id":"pam","type":"function","title":"Play Anim Montage","subtitle":"Target is Character","col":1,"row":1,"inputs":["exec","object:Target=self","object:Anim Montage=AM_Attack","float:In Play Rate=1.0","name:Start Section Name=None"],"outputs":["exec","float:Return Value"]}
+  ],
+  "links": ["bp -> sac","mesh.out -> sac.target","ia.started -> pam"],
+  "comments": [
+    {"title":"Assign the Animation Blueprint (optional at runtime)","nodes":["bp","mesh","sac"],"color":"#3d86c6"},
+    {"title":"Trigger a one-shot action","nodes":["ia","pam"],"color":"#3fa35f"}
+  ]
+}
+```
+
+```blueprint
+{
+  "id": "animgraph-chain",
+  "graph": "AnimGraph",
+  "gapX": 60,
+  "title": "AnimGraph: the Locomotion state machine feeds Slot DefaultSlot so montages can play, then a Control Rig node (CR_FootIK) adjusts the pose before Output Pose",
+  "caption": "A typical AnimGraph order: the state machine makes the base locomotion pose, Slot 'DefaultSlot' lets montages override it, and a Control Rig node runs procedural fixes such as foot IK on the final pose before Output Pose.",
+  "nodes": [
+    {"id":"sm","type":"anim","title":"Locomotion","subtitle":"State Machine","col":0,"outputs":["pose"]},
+    {"id":"slot","type":"anim","title":"Slot 'DefaultSlot'","col":1,"inputs":["pose:Source"],"outputs":["pose"]},
+    {"id":"cr","type":"anim","title":"Control Rig","subtitle":"CR_FootIK","col":2,"inputs":["pose:Source","float:Alpha=1.0"],"outputs":["pose"]},
+    {"id":"out","type":"anim","title":"Output Pose","subtitle":"Animation Graph","col":3,"inputs":["pose:Result"]}
+  ],
+  "links": ["sm.out -> slot.source","slot.out -> cr.source","cr.out -> out.result"]
+}
+```
+
 The full graph reference, C++ subclass, montage API, notifies, root motion, and debugging are in [Animation Blueprints & State Machines](doc:animation/animation-blueprints).
 
 ## 4. Framerate, root motion, and time

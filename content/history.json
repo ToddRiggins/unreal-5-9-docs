@@ -1,6 +1,103 @@
 [
   {
     "date": "2026-12-17",
+    "title": "Blueprint diagrams Phase 2: 29 more graphs across 18 guides (54 site-wide)",
+    "summary": "Rolled the Unreal Editor-style Blueprint diagrams out beyond the Blueprint section. 29 new zoomable SVG graphs now appear in 18 Gameplay, C++, Audio & UI, Getting Started, Editor, Animation, World, and Build guides, for 54 Blueprint diagrams across the site. Prose fixes caught along the way are listed below.",
+    "changes": [
+      {
+        "text": "Enhanced Input: 2 diagrams (IA_Move with Add Movement Input; IA_Jump / IA_Look trigger pins)",
+        "slug": "gameplay/enhanced-input"
+      },
+      {
+        "text": "Gameplay Framework: 1 diagram (reaching the GameState, PlayerController, and GameInstance with casts, with server-only GameMode logic behind Switch Has Authority)",
+        "slug": "gameplay/framework"
+      },
+      {
+        "text": "Physics & Collision: 2 diagrams (On Component Hit with Add Impulse at Location; Sphere Overlap Actors with For Each Loop and Apply Damage)",
+        "slug": "gameplay/physics-collision"
+      },
+      {
+        "text": "AI & Navigation: 2 diagrams (AIController Run Behavior Tree plus Perception updating the Blackboard; Blueprint Behavior Tree task with AI MoveTo)",
+        "slug": "gameplay/ai-navigation"
+      },
+      {
+        "text": "Networking: 1 diagram (owning client calls a Run on Server event, the server spawns the replicated projectile, and a Multicast event plays cosmetic effects)",
+        "slug": "gameplay/networking"
+      },
+      {
+        "text": "Gameplay Ability System: 3 diagrams (Apply Gameplay Effect Spec to Self with Set By Caller damage, GA_Dash Commit / End Ability, Try Activate Abilities by Tag)",
+        "slug": "gameplay/ability-system"
+      },
+      {
+        "text": "Save & Load: 2 diagrams (Create Save Game Object → Save Game to Slot; Does Save Game Exist and Load Game from Slot with cast)",
+        "slug": "gameplay/save-load"
+      },
+      {
+        "text": "Reflection & Macros: 1 diagram (how BlueprintCallable, BlueprintPure, BlueprintNativeEvent, and BlueprintReadWrite appear as nodes)",
+        "slug": "cpp/reflection-and-macros"
+      },
+      {
+        "text": "Delegates & Interfaces: 2 diagrams (binding and unbinding a BlueprintAssignable dispatcher; calling and implementing a UINTERFACE function). Fixed: React To Trigger returns a bool, so Blueprint implements it as a function graph rather than an Event Graph event",
+        "slug": "cpp/delegates-interfaces"
+      },
+      {
+        "text": "C++ Getting Started: 1 diagram (BP_HealingPickup using the inherited Heal Amount and Mesh)",
+        "slug": "cpp/getting-started"
+      },
+      {
+        "text": "Viewmodels & Common UI: 2 diagrams (registering a global Viewmodel in the Game Instance; Push Widget onto a Common Activatable Widget Stack)",
+        "slug": "audio-ui/viewmodel-commonui"
+      },
+      {
+        "text": "UMG & Slate: 2 diagrams (Create Widget → SET → Add to Viewport; a Resume button's On Clicked handler)",
+        "slug": "audio-ui/umg-slate"
+      },
+      {
+        "text": "Audio: 2 diagrams (Play Sound at Location one-shot; Spawn Sound 2D driving a MetaSound float parameter)",
+        "slug": "audio-ui/audio"
+      },
+      {
+        "text": "Your First Project: 1 diagram (frame-rate-independent BP_Spinner). Fixed: the steps now multiply Spin Speed by Delta Seconds, because a fixed (0, 0, 60) Delta Rotation on Event Tick turns 60° per frame, not per second",
+        "slug": "start/first-project"
+      },
+      {
+        "text": "Play In Editor: 1 diagram (a node paused at a breakpoint, with Print String logging)",
+        "slug": "editor/play-in-editor"
+      },
+      {
+        "text": "Animation Overview: 2 diagrams (Set Anim Instance Class and Play Anim Montage from the character; the AnimGraph chain Locomotion → Slot → Control Rig → Output Pose)",
+        "slug": "animation/overview"
+      },
+      {
+        "text": "World Partition: 1 diagram (server-only Set Data Layer Runtime State)",
+        "slug": "world/world-partition"
+      },
+      {
+        "text": "Debugging & Troubleshooting: 1 diagram (Is Valid guard with an on-screen warning; Draw Debug Line)",
+        "slug": "build/debugging-troubleshooting"
+      },
+      {
+        "text": "Animation Blueprints: the Play Montage caption now notes that Attack and Apply Melee Damage are illustrative example names",
+        "slug": "animation/animation-blueprints"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Blueprint Visual Scripting (Unreal Engine 5.9 documentation)",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/blueprints-visual-scripting-in-unreal-engine?application_version=5.9"
+      },
+      {
+        "title": "Enhanced Input (Unreal Engine 5.9 documentation)",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/enhanced-input-in-unreal-engine?application_version=5.9"
+      },
+      {
+        "title": "Gameplay Ability System (Unreal Engine 5.9 documentation)",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-ability-system-for-unreal-engine?application_version=5.9"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-17",
     "title": "Blueprint diagrams: 25 Unreal Editor-style graphs across the Blueprint and Animation Blueprint guides",
     "summary": "Added a built-in Blueprint diagram renderer that turns node descriptions in the docs into crisp, zoomable SVG graphs styled like the UE 5.9 Blueprint editor (typed pin colors, default-value pills, comment boxes, exec and data wires). Phase 1 adds 25 diagrams to the five Blueprint guides and the Animation Blueprints guide, alongside the existing Epic screenshots.",
     "changes": [

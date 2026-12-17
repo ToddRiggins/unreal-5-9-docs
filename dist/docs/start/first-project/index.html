@@ -322,12 +322,12 @@
     <p class="lead">Go from the Unreal Project Browser to a running, editable, and packageable game: choose a template, learn the project folders, place an actor, and hit Play.</p>
     <div class="doc-meta">
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
-  <path d="M12 6v6l4 2" /></svg> 7 min read</span>
+  <path d="M12 6v6l4 2" /></svg> 8 min read</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 1,536 words</span>
+  <path d="M16 17H8" /></svg> 1,636 words</span>
       <span class="meta-pill">Beginner</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
@@ -464,8 +464,8 @@
 <ol>
 <li>In the Content Browser, right-click in the <code>Content/FirstPerson/Blueprints</code> folder (or create a <code>Content/MyGame</code> folder) and choose <strong>Blueprint Class → Actor</strong>. Name it <code>BP_Spinner</code>.</li>
 <li>Open <code>BP_Spinner</code>. In the <strong>Components</strong> panel, click <strong>Add → Cube</strong> (or <strong>Static Mesh</strong>) and set its Static Mesh to the engine cube. Compile and save.</li>
-<li>Switch to the <strong>Event Graph</strong>. From <strong>Event Tick</strong>, connect <strong>Add Local Rotation</strong> to the execution pin and set <strong>Delta Rotation</strong> to <code>(0, 0, 60)</code>. Make sure the target is the Cube component. This spins the cube 60 degrees per second.</li>
-<li>In <strong>My Blueprint → Variables</strong>, create a <strong>Float</strong> named <code>SpinSpeed</code>, set its default value to <code>60.0</code>, and drag it into the graph as the Z value of Delta Rotation.</li>
+<li>Switch to the <strong>Event Graph</strong>. Drag the <strong>Cube</strong> component from the Components panel into the graph, drag off it, and add <strong>Add Local Rotation</strong> (Target is Scene Component). Connect <strong>Event Tick</strong> to its execution pin.</li>
+<li>In <strong>My Blueprint → Variables</strong>, create a <strong>Float</strong> named <code>SpinSpeed</code> with a default value of <code>60.0</code> (degrees per second). Multiply it by Event Tick's <strong>Delta Seconds</strong>, plug the result into the <strong>Z (Yaw)</strong> pin of a <strong>Make Rotator</strong> node (or right-click <strong>Delta Rotation → Split Struct Pin</strong>), and connect that to <strong>Delta Rotation</strong>. Multiplying by Delta Seconds keeps the spin at 60° per second at any frame rate; a fixed <code>(0, 0, 60)</code> would rotate 60° every frame.</li>
 <li>Drag <code>BP_Spinner</code> from the Content Browser into the level and place it above the floor. Press <strong>Alt+P</strong> to Play In Editor; the actor rotates at runtime.</li>
 </ol>
 
@@ -539,6 +539,7 @@ ASpinnerActor::<span class="hljs-built_in">ASpinnerActor</span>()
 
 </div></div>
 <p>If the C++ version compiles but does not appear in the Content Drawer, click the <strong>C++ Classes</strong> category in the Content Browser or use <strong>Add/Import → C++ Class</strong>; compiled native classes show up under <code>C++ Classes/MyFirstGame</code>.</p>
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/start-first-project-spinner.svg" alt="BP_Spinner's Event Tick multiplies the Spin Speed variable by Delta Seconds, feeds it into the Z (Yaw) pin of Make Rotator, and calls Add Local Rotation on the Cube component" width="1058" height="380" loading="lazy" decoding="async"><figcaption>Multiply Spin Speed (degrees per second) by Delta Seconds so the spin rate stays the same at any frame rate. Plugging 60 straight into Delta Rotation would turn 60° every frame. Z on the rotator is Yaw, the spin around the up axis. Drag the Cube in from the Components panel to get its Target reference.</figcaption></figure>
 <h2 id="6-understand-play-in-editor"><a class="heading-anchor" href="#6-understand-play-in-editor" aria-label="Link to 6. Understand Play In Editor">#</a>6. Understand Play In Editor</h2>
 <p>Press <strong>Alt+P</strong> (or click the green Play button) to start a <strong>Play In Editor (PIE)</strong> session inside the selected viewport. The template player spawns at the nearest <strong>Player Start</strong> and possesses the Pawn.</p>
 <ul>

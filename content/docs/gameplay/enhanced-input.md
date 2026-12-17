@@ -181,6 +181,46 @@ void AMyCharacter::OnMove(const FInputActionValue& Value)
 :::
 :::
 
+```blueprint
+{
+  "id": "move",
+  "graph": "Event Graph",
+  "gapX": 56,
+  "title": "IA_Move Triggered: Break Vector 2D splits the Axis2D Action Value; X drives Add Movement Input along the actor's right vector and Y along its forward vector",
+  "caption": "Movement from an Axis2D action: bind Triggered (fires every frame while the stick or WASD is held), split the Vector2D Action Value with Break Vector 2D, then call Add Movement Input twice: X along Get Actor Right Vector, Y along Get Actor Forward Vector. The Swizzle and Negate modifiers in IMC_Default turn W/A/S/D into that single 2D value.",
+  "nodes": [
+    {"id":"mv","type":"event","title":"EnhancedInputAction IA_Move","icon":"input","col":0,"outputs":["exec:Triggered","exec:Started","exec:Ongoing","exec:Canceled","exec:Completed","struct:Action Value","float:Elapsed Seconds","float:Triggered Seconds","object:Input Action"]},
+    {"id":"rv","type":"pure","title":"Get Actor Right Vector","subtitle":"Target is Actor","col":1,"dy":70,"inputs":["object:Target=self"],"outputs":["vector:Return Value"],"minW":230},
+    {"id":"fv","type":"pure","title":"Get Actor Forward Vector","subtitle":"Target is Actor","col":1,"dy":10,"inputs":["object:Target=self"],"outputs":["vector:Return Value"],"minW":230},
+    {"id":"brk","type":"pure","title":"Break Vector 2D","col":1,"dy":10,"inputs":["struct:In Vec"],"outputs":["float:X","float:Y"],"minW":230},
+    {"id":"amr","type":"function","title":"Add Movement Input","subtitle":"Target is Pawn","col":2,"inputs":["exec","object:Target=self","vector:World Direction","float:Scale Value=1.0","bool:Force=false"],"outputs":["exec"]},
+    {"id":"amf","type":"function","title":"Add Movement Input","subtitle":"Target is Pawn","col":3,"inputs":["exec","object:Target=self","vector:World Direction","float:Scale Value=1.0","bool:Force=false"],"outputs":["exec"],"dy":200}
+  ],
+  "links": ["mv.triggered -> amr","amr -> amf","mv.actionvalue -> brk.invec","rv.returnvalue -> amr.worlddirection","brk.x -> amr.scalevalue","fv.returnvalue -> amf.worlddirection","brk.y -> amf.scalevalue"]
+}
+```
+
+```blueprint
+{
+  "id": "jump-look",
+  "graph": "Event Graph",
+  "gapX": 56,
+  "rowGap": 40,
+  "title": "IA_Jump Started calls Jump and Completed calls Stop Jumping; IA_Look Triggered feeds Action Value X to Add Controller Yaw Input and Y to Add Controller Pitch Input",
+  "caption": "Press and release on one action: IA_Jump's Started pin calls Jump and its Completed pin calls Stop Jumping (two handlers on one node). IA_Look uses Triggered for continuous aiming: X → Add Controller Yaw Input, Y → Add Controller Pitch Input.",
+  "nodes": [
+    {"id":"j","type":"event","title":"EnhancedInputAction IA_Jump","icon":"input","col":0,"row":0,"outputs":["exec:Triggered","exec:Started","exec:Ongoing","exec:Canceled","exec:Completed","bool:Action Value","float:Elapsed Seconds","float:Triggered Seconds","object:Input Action"]},
+    {"id":"jump","type":"function","title":"Jump","subtitle":"Target is Character","col":2,"row":0,"dy":20,"inputs":["exec","object:Target=self"],"outputs":["exec"]},
+    {"id":"stop","type":"function","title":"Stop Jumping","subtitle":"Target is Character","col":2,"row":0,"dy":20,"inputs":["exec","object:Target=self"],"outputs":["exec"]},
+    {"id":"l","type":"event","title":"EnhancedInputAction IA_Look","icon":"input","col":0,"row":1,"outputs":["exec:Triggered","exec:Started","exec:Ongoing","exec:Canceled","exec:Completed","struct:Action Value","float:Elapsed Seconds","float:Triggered Seconds","object:Input Action"]},
+    {"id":"brk","type":"pure","title":"Break Vector 2D","col":1,"row":1,"dy":150,"inputs":["struct:In Vec"],"outputs":["float:X","float:Y"]},
+    {"id":"yaw","type":"function","title":"Add Controller Yaw Input","subtitle":"Target is Pawn","col":2,"row":1,"inputs":["exec","object:Target=self","float:Val"],"outputs":["exec"]},
+    {"id":"pitch","type":"function","title":"Add Controller Pitch Input","subtitle":"Target is Pawn","col":3,"row":1,"inputs":["exec","object:Target=self","float:Val"],"outputs":["exec"],"dy":130}
+  ],
+  "links": ["j.started -> jump","j.completed -> stop","l.triggered -> yaw","yaw -> pitch","l.actionvalue -> brk.invec","brk.x -> yaw.val","brk.y -> pitch.val"]
+}
+```
+
 If a pawn can exist before possession (respawned or swapped), add the context in `PawnClientRestart()` or `NotifyControllerChanged()` instead of `BeginPlay`.
 
 ## Input Modifiers

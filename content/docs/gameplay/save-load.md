@@ -160,6 +160,52 @@ For large worlds or autosaves, prefer `AsyncSaveGameToSlot` (write the data on a
 :::
 :::
 
+```blueprint
+{
+  "id": "save",
+  "graph": "Event Graph",
+  "gapX": 46,
+  "rowGap": 50,
+  "title": "Save Progress: Create Save Game Object of class BP_MySaveGame, set its Player Health from Health, then Save Game to Slot Slot1, user index 0",
+  "caption": "Saving: Create Save Game Object returns a typed BP_MySaveGame (no cast needed). Copy live state into its variables with SET nodes that use the save object as Target (Player Health here; add one SET per field), then Save Game to Slot writes it synchronously and returns success. Use Async Save Game to Slot for large saves and autosaves.",
+  "nodes": [
+    {"id":"ev","type":"event","title":"Save Progress","subtitle":"Custom Event","col":0,"row":0,"outputs":["exec"]},
+    {"id":"cso","type":"function","title":"Create Save Game Object","subtitle":"Target is Gameplay Statics","col":1,"row":0,"inputs":["exec","class:Save Game Class=BP_MySaveGame"],"outputs":["exec","object:Return Value"]},
+    {"id":"h","type":"variable","title":"Health","col":1,"row":0,"dy":30,"outputs":["float"]},
+    {"id":"s1","type":"set","col":2,"row":0,"inputs":["exec","object:Target","float:Player Health"],"outputs":["exec","float"],"dy":120},
+    {"id":"sgs","type":"function","title":"Save Game to Slot","subtitle":"Target is Gameplay Statics","col":3,"row":0,"inputs":["exec","object:Save Game Object","string:Slot Name=Slot1","int:User Index=0"],"outputs":["exec","bool:Return Value"]}
+  ],
+  "links": ["ev -> cso","cso -> s1","cso.returnvalue -> s1.target","h.out -> s1.playerhealth","s1 -> sgs","cso.returnvalue -> sgs.savegameobject"]
+}
+```
+
+```blueprint
+{
+  "id": "load",
+  "graph": "Event Graph",
+  "gapX": 50,
+  "rowGap": 80,
+  "title": "Top: a main-menu widget's Event Construct calls Does Save Game Exist for Slot1 and enables the Continue button from the result. Bottom: Load Progress calls Load Game from Slot, casts to BP_MySaveGame, and copies Player Health back into Health",
+  "caption": "Top (main menu widget): Does Save Game Exist is the cheap check that decides whether Continue is clickable. Bottom: Load Game from Slot returns a plain SaveGame reference (None if the slot is missing), so cast it to BP_MySaveGame, then read its variables — Player Health here — back into the game.",
+  "nodes": [
+    {"id":"ec","type":"event","title":"Event Construct","col":0,"row":0,"outputs":["exec"]},
+    {"id":"dse","type":"function","title":"Does Save Game Exist","subtitle":"Target is Gameplay Statics","col":1,"row":0,"inputs":["exec","string:Slot Name=Slot1","int:User Index=0"],"outputs":["exec","bool:Return Value"]},
+    {"id":"btn","type":"variable","title":"Continue Button","col":1,"row":0,"dy":26,"outputs":["object"]},
+    {"id":"en","type":"function","title":"Set Is Enabled","subtitle":"Target is Widget","col":2,"row":0,"inputs":["exec","object:Target","bool:In Is Enabled"],"outputs":["exec"],"dy":60},
+    {"id":"ev","type":"event","title":"Load Progress","subtitle":"Custom Event","col":0,"row":1,"outputs":["exec"]},
+    {"id":"lgs","type":"function","title":"Load Game from Slot","subtitle":"Target is Gameplay Statics","col":1,"row":1,"inputs":["exec","string:Slot Name=Slot1","int:User Index=0"],"outputs":["exec","object:Return Value"]},
+    {"id":"cast","type":"cast","title":"Cast To BP_MySaveGame","col":2,"row":1,"inputs":["exec","object:Object"],"outputs":["exec","exec:Cast Failed","object:As BP My Save Game"]},
+    {"id":"ph","type":"variable","title":"Player Health","col":3,"row":1,"dy":80,"inputs":["object:Target"],"outputs":["float"]},
+    {"id":"set","type":"set","col":4,"row":1,"inputs":["exec","float:Health"],"outputs":["exec","float"]}
+  ],
+  "links": ["ec -> dse","dse -> en","dse.returnvalue -> en.inisenabled","btn.out -> en.target","ev -> lgs","lgs -> cast","lgs.returnvalue -> cast.object","cast.asbpmysavegame -> ph.target","cast -> set","ph.out -> set.health"],
+  "comments": [
+    {"title":"WBP_MainMenu · enable Continue only when a save exists","nodes":["ec","dse","btn","en"],"color":"#3d86c6"},
+    {"title":"Load Progress","nodes":["ev","lgs","cast","ph","set"],"color":"#3fa35f"}
+  ]
+}
+```
+
 ## Where saves live
 
 On development and desktop platforms, slot saves are binary files named after the slot with the `.sav` extension, under:

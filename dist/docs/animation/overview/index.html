@@ -327,7 +327,7 @@
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 1,411 words</span>
+  <path d="M16 17H8" /></svg> 1,507 words</span>
       <span class="meta-pill">Beginner</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
@@ -492,6 +492,8 @@ MeshComp-&gt;<span class="hljs-built_in">SetAnimInstanceClass</span>(MyAnimBluep
 </ol>
 
 </div></div>
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/animation-overview-character-hookup.svg" alt="Character Event Graph: Event BeginPlay sets the Mesh component's Anim Instance Class to ABP_Manny, and the IA_Attack Started event calls Play Anim Montage with AM_Attack" width="686" height="560" loading="lazy" decoding="async"><figcaption>Hooking animation up from the character. Set Anim Instance Class swaps the Animation Blueprint at runtime; normally you just set Anim Class in the Mesh's Details panel. Play Anim Montage plays AM_Attack through the slot its montage track uses, which must exist in the AnimGraph (see the next diagram). It returns the montage length, or 0 if it fails.</figcaption></figure>
+<figure class="figure bp-figure" data-graph="AnimGraph"><img class="bp-diagram" src="../../../assets/blueprints/animation-overview-animgraph-chain.svg" alt="AnimGraph: the Locomotion state machine feeds Slot DefaultSlot so montages can play, then a Control Rig node (CR_FootIK) adjusts the pose before Output Pose" width="836" height="196" loading="lazy" decoding="async"><figcaption>A typical AnimGraph order: the state machine makes the base locomotion pose, Slot 'DefaultSlot' lets montages override it, and a Control Rig node runs procedural fixes such as foot IK on the final pose before Output Pose.</figcaption></figure>
 <p>The full graph reference, C++ subclass, montage API, notifies, root motion, and debugging are in <a href="../../../docs/animation/animation-blueprints/index.html">Animation Blueprints &amp; State Machines</a>.</p>
 <h2 id="4-framerate-root-motion-and-time"><a class="heading-anchor" href="#4-framerate-root-motion-and-time" aria-label="Link to 4. Framerate, root motion, and time">#</a>4. Framerate, root motion, and time</h2>
 <p>Animation assets and Sequencer sequences have their own frame rates; <strong>Level Sequences default to 30 fps</strong>. Keep source clip rates consistent with your project and Sequencer to avoid resampling surprises.</p>

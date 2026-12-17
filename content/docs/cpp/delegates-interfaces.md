@@ -147,6 +147,35 @@ A `BlueprintAssignable` dynamic multicast delegate appears in the My Blueprint p
 :::
 :::
 
+```blueprint
+{
+  "id": "bind-dispatcher",
+  "graph": "Event Graph",
+  "gapX": 56,
+  "rowGap": 70,
+  "title": "BP_HealthBar binds a custom event to the Health Orb's BlueprintAssignable On Health Changed dispatcher on BeginPlay and unbinds it on EndPlay; the handler receives New Health and New Max Health and divides them for a progress bar",
+  "caption": "The BlueprintAssignable FOnHealthChanged shows up as the On Health Changed dispatcher. Bind Event to On Health Changed links the red delegate pin of a custom event whose parameters (New Health, New Max Health) match the delegate. Unbind it in Event End Play, as the C++ RemoveDynamic does. Each Broadcast from ApplyDamage then runs the handler right away.",
+  "nodes": [
+    {"id":"bp","type":"event","title":"Event BeginPlay","col":0,"row":0,"outputs":["exec"]},
+    {"id":"orb","type":"variable","title":"Orb","col":0,"row":0,"outputs":["object"],"dy":44},
+    {"id":"bind","type":"function","title":"Bind Event to On Health Changed","subtitle":"Target is Health Orb","col":1,"row":0,"inputs":["exec","object:Target","delegate:Event"],"outputs":["exec"]},
+    {"id":"ep","type":"event","title":"Event End Play","col":0,"row":2,"outputs":["exec","enum:End Play Reason"]},
+    {"id":"orb2","type":"variable","title":"Orb","col":0,"row":2,"outputs":["object"],"dy":44},
+    {"id":"unb","type":"function","title":"Unbind Event from On Health Changed","subtitle":"Target is Health Orb","col":1,"row":2,"inputs":["exec","object:Target","delegate:Event"],"outputs":["exec"]},
+    {"id":"h","type":"event","title":"Handle Health Changed","subtitle":"Custom Event","col":0,"row":1,"outputs":["delegate","exec","float:New Health","float:New Max Health"]},
+    {"id":"div","type":"math","title":"÷","col":2,"row":1,"inputs":["float","float"],"outputs":["float"],"dy":100},
+    {"id":"bar","type":"variable","title":"Health Bar","col":2,"row":1,"outputs":["object"],"dy":140},
+    {"id":"sp","type":"function","title":"Set Percent","subtitle":"Target is Progress Bar","col":3,"row":1,"inputs":["exec","object:Target","float:In Percent"],"outputs":["exec"]}
+  ],
+  "links": ["bp -> bind","orb.out -> bind.target","h.out -> bind.event","ep -> unb","orb2.out -> unb.target","h.out -> unb.event","h -> sp","bar.out -> sp.target","h.newhealth -> div.in","h.newmaxhealth -> div.in2","div.out -> sp.inpercent"],
+  "comments": [
+    {"title":"Bind on BeginPlay","nodes":["bp","orb","bind"],"color":"#3d86c6"},
+    {"title":"Handler · signature matches FOnHealthChanged","nodes":["h","div","bar","sp"],"color":"#3fa35f"},
+    {"title":"Unbind on End Play","nodes":["ep","orb2","unb"],"color":"#3d86c6"}
+  ]
+}
+```
+
 ## Interfaces
 
 A `UINTERFACE` is a reflected contract. It uses two classes: an empty `U`-prefixed class that exposes the interface to reflection, and an `I`-prefixed class that declares the functions. Classes implement it by inheriting from the `I` class.
@@ -219,9 +248,36 @@ void ATriggerVolume::Trigger(AActor* Target)
 Add `UInteractable` with `MinimalAPI` to the `UINTERFACE` declaration when the interface is used across modules. Implement `_Implementation` in C++ for `BlueprintNativeEvent` functions; for `BlueprintImplementableEvent` functions, never define them in C++ — call `IInteractable::Execute_FunctionName(Object, Args...)` instead. Avoid calling `FunctionName_Implementation` directly on objects that may be Blueprint subclasses; always go through `Execute_`.
 :::
 :::tab Blueprint
-Open a Blueprint class, go to **Class Settings → Interfaces → Add**, and pick **Interactable**. The **React To Trigger** event appears in the Event Graph; implement it and return a bool. Blueprint classes can also implement Blueprint interfaces created in the Blueprint editor. From Blueprint, call interface functions with the interface message node or a Cast to the interface; in C++, always use `Execute_` for Blueprint-implementable interfaces.
+Open a Blueprint class, go to **Class Settings → Interfaces → Add**, and pick **Interactable**. Because **React To Trigger** returns a bool, it appears under **My Blueprint → Interfaces** as a function rather than an event: double-click it to open its graph and set the value on its Return Node. (Interface functions with no return value appear as events in the Event Graph instead.) Blueprint classes can also implement Blueprint interfaces created in the Blueprint editor. From Blueprint, call interface functions with the interface message node or a Cast to the interface; in C++, always use `Execute_` for Blueprint-implementable interfaces.
 :::
 :::
+
+```blueprint
+{
+  "id": "interface-call",
+  "graph": "Event Graph",
+  "gapX": 56,
+  "rowGap": 84,
+  "title": "Top: a trigger volume checks Does Implement Interface (Interactable) on the overlapping actor and calls the React To Trigger interface message. Bottom: a Blueprint trap implements React To Trigger as a function graph that prints and returns true",
+  "caption": "Top (caller): Does Implement Interface finds both C++ and Blueprint implementers, like Implements<UInteractable>(). The React To Trigger message node then calls it safely, like Execute_ReactToTrigger. Bottom (implementer): React To Trigger returns a bool, so it opens as a function graph with a Return Node, not as an event. Parent: React To Trigger would run the C++ _Implementation of a native parent class.",
+  "nodes": [
+    {"id":"ov","type":"event","title":"Event ActorBeginOverlap","col":0,"row":0,"outputs":["exec","actor:Other Actor"],"dy":90},
+    {"id":"di","type":"pure","title":"Does Implement Interface","subtitle":"Target is Kismet System Library","col":1,"row":0,"dy":0,"inputs":["object:Test Object","class:Interface=Interactable"],"outputs":["bool:Return Value"]},
+    {"id":"br","type":"flow","title":"Branch","col":2,"row":0,"inputs":["exec","bool:Condition"],"outputs":["exec:True","exec:False"],"dy":90},
+    {"id":"self","type":"variable","title":"Self","col":2,"row":0,"dy":60,"outputs":["object"]},
+    {"id":"rr","type":"reroute","col":2,"row":0,"align":"right","dy":20},
+    {"id":"msg","type":"message","title":"React To Trigger","subtitle":"Target is Interactable","col":3,"row":0,"inputs":["exec","object:Target","actor:Trigger Actor"],"outputs":["exec","bool:Return Value"],"dy":90},
+    {"id":"fn","type":"entry","title":"React To Trigger","col":0,"row":1,"outputs":["exec","actor:Trigger Actor"]},
+    {"id":"ps","type":"function","title":"Print String","subtitle":"Target is Kismet System Library","col":1,"row":1,"inputs":["exec","string:In String=Trap triggered!"],"outputs":["exec"]},
+    {"id":"ret","type":"return","title":"Return Node","col":2,"row":1,"inputs":["exec","bool:Return Value=true"]}
+  ],
+  "links": ["ov -> br","ov.otheractor -> di.testobject","di.returnvalue -> br.condition","br.true -> msg","self.out -> msg.triggeractor","fn -> ps","ps -> ret","ov.otheractor -> rr","rr -> msg.target"],
+  "comments": [
+    {"title":"BP_TriggerVolume · call through the interface","nodes":["ov","di","br","self","msg","rr"],"color":"#3d86c6"},
+    {"title":"BP_Trap · Interfaces → React To Trigger (function graph)","nodes":["fn","ps","ret"],"color":"#6b3b8f"}
+  ]
+}
+```
 
 ## Subsystems
 

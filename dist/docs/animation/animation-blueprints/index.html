@@ -327,7 +327,7 @@
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 1,901 words</span>
+  <path d="M16 17H8" /></svg> 1,917 words</span>
       <span class="meta-pill">Intermediate</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
@@ -543,7 +543,7 @@
     Anim-&gt;<span class="hljs-built_in">Montage_Stop</span>(<span class="hljs-number">0.2f</span>, AttackMontage);
 }</code></pre></div>
 <p>Verified <code>UAnimInstance</code> methods include <code>Montage_Play</code> (returning a float play length), <code>Montage_Stop</code>, <code>Montage_JumpToSection</code>, <code>Montage_SetPlayRate</code>, <code>Montage_IsPlaying</code>, and <code>Montage_GetPosition</code>.</p>
-<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/animation-animation-blueprints-play-montage.svg" alt="Character Event Graph: the Attack custom event calls Play Montage on the Mesh with AM_Attack; On Notify Begin applies melee damage and On Completed and On Interrupted clear Is Attacking" width="896" height="338" loading="lazy" decoding="async"><figcaption>Play Montage (latent, clock icon) on the character's Mesh: the top exec pin continues immediately, On Notify Begin fires at the montage's notify (passing Notify Name), and On Completed / On Interrupted are where the attack state is cleared. Play Anim Montage is simpler but has none of these callbacks.</figcaption></figure>
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/animation-animation-blueprints-play-montage.svg" alt="Character Event Graph: the Attack custom event calls Play Montage on the Mesh with AM_Attack; On Notify Begin applies melee damage and On Completed and On Interrupted clear Is Attacking" width="896" height="338" loading="lazy" decoding="async"><figcaption>Play Montage (latent, clock icon) on the character's Mesh: the top exec pin continues immediately, On Notify Begin fires at the montage's notify (passing Notify Name), and On Completed / On Interrupted are where the attack state is cleared. Play Anim Montage is simpler but has none of these callbacks. Attack and Apply Melee Damage are illustrative example names for your own custom event and function.</figcaption></figure>
 <h2 id="anim-notifies-notify-states-and-events"><a class="heading-anchor" href="#anim-notifies-notify-states-and-events" aria-label="Link to Anim Notifies, Notify States, and Events">#</a>Anim Notifies, Notify States, and Events</h2>
 <div class="table-wrap"><table>
 <thead>

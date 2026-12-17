@@ -329,7 +329,7 @@
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 1,715 words</span>
+  <path d="M16 17H8" /></svg> 1,806 words</span>
       <span class="meta-pill">Intermediate</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
@@ -448,6 +448,8 @@
 
 
 </div></div>
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/audio-ui-audio-one-shot.svg" alt="The IA_Fire Enhanced Input Started event plays a spatialized one-shot with Play Sound at Location at the actor's location and rotation" width="642" height="528" loading="lazy" decoding="async"><figcaption>Play Sound at Location is fire-and-forget. No component comes back, so you can't stop it or set parameters on it later. Use Spawn Sound at Location or Spawn Sound Attached when you need that handle.</figcaption></figure>
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/audio-ui-audio-metasound-param.svg" alt="Top: Event BeginPlay spawns a looping wind MetaSound with Spawn Sound 2D and stores the returned Audio Component. Bottom: Event Tick checks the component with Is Valid and sets the MetaSound PawnSpeed float parameter from the length of the character's velocity" width="1276" height="634" loading="lazy" decoding="async"><figcaption>Spawn Sound 2D returns an Audio Component, so store it to keep driving the MetaSound. On Tick, the Is Valid guard skips frames after the sound ends. Set Float Parameter then pushes PawnSpeed into the Graph Input with that exact name; a misspelled name does nothing. Use Execute Trigger Parameter the same way for Trigger inputs.</figcaption></figure>
 <p>Audio components inherit <code>IAudioParameterControllerInterface</code>: <code>SetFloatParameter</code>, <code>SetBoolParameter</code>, <code>SetIntParameter</code>, <code>SetObjectParameter</code>, array variants, and <code>SetTriggerParameter</code>. Names must match MetaSound Graph Inputs; unknown names do nothing.</p>
 <h2 id="audio-modulation"><a class="heading-anchor" href="#audio-modulation" aria-label="Link to Audio Modulation">#</a>Audio Modulation</h2>
 <p>Audio Modulation generalizes classes and mixes into <strong>parameter buses</strong>, each carrying one parameter type such as Volume, Pitch, LPF, or HPF frequency. Sources include Control Bus Mixes, Blueprint calls, gameplay code, and generators (LFO, AD Envelope, Envelope Follower). Sound Classes, MetaSound Sources, and Audio Components are destinations. Create a <strong>Control Bus</strong> (<code>Audio &gt; Modulation &gt; Control Bus</code>) for a named parameter, and a <strong>Control Bus Mix</strong> for stages that drive buses.</p>

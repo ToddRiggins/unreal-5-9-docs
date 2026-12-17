@@ -328,7 +328,7 @@
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 1,882 words</span>
+  <path d="M16 17H8" /></svg> 1,981 words</span>
       <span class="meta-pill">Intermediate</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
@@ -555,6 +555,8 @@
 <figure class="figure"><img src="../../../media/enhanced-input/04.png" alt="An Enhanced Input Action node in Blueprint" loading="lazy" decoding="async"><figcaption>An EnhancedInputAction node wired to a Print String; each trigger event has its own exec pin.</figcaption></figure>
 
 </div></div>
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/gameplay-enhanced-input-move.svg" alt="IA_Move Triggered: Break Vector 2D splits the Axis2D Action Value; X drives Add Movement Input along the actor's right vector and Y along its forward vector" width="1142" height="488" loading="lazy" decoding="async"><figcaption>Movement from an Axis2D action: bind Triggered (fires every frame while the stick or WASD is held), split the Vector2D Action Value with Break Vector 2D, then call Add Movement Input twice: X along Get Actor Right Vector, Y along Get Actor Forward Vector. The Swizzle and Negate modifiers in IMC_Default turn W/A/S/D into that single 2D value.</figcaption></figure>
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/gameplay-enhanced-input-jump-look.svg" alt="IA_Jump Started calls Jump and Completed calls Stop Jumping; IA_Look Triggered feeds Action Value X to Add Controller Yaw Input and Y to Add Controller Pitch Input" width="1134" height="668" loading="lazy" decoding="async"><figcaption>Press and release on one action: IA_Jump's Started pin calls Jump and its Completed pin calls Stop Jumping (two handlers on one node). IA_Look uses Triggered for continuous aiming: X → Add Controller Yaw Input, Y → Add Controller Pitch Input.</figcaption></figure>
 <p>If a pawn can exist before possession (respawned or swapped), add the context in <code>PawnClientRestart()</code> or <code>NotifyControllerChanged()</code> instead of <code>BeginPlay</code>.</p>
 <h2 id="input-modifiers"><a class="heading-anchor" href="#input-modifiers" aria-label="Link to Input Modifiers">#</a>Input Modifiers</h2>
 <p>Modifiers transform the raw value before any trigger sees it, in order:</p>

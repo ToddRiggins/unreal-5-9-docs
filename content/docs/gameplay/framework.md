@@ -50,6 +50,35 @@ GameInstance (process lifetime, not an Actor, not replicated)
     └── GameInstanceSubsystem: none — these hang off GameInstance, not World
 ```
 
+```blueprint
+{
+  "id": "access",
+  "graph": "Event Graph",
+  "gapX": 56,
+  "rowGap": 90,
+  "title": "Reaching framework classes from any Blueprint: Get Game State, Get Player Controller and Get Game Instance feed Cast To nodes; Get Game Mode is cast inside Switch Has Authority because it only exists on the server",
+  "caption": "Reaching the framework from any actor: Get Game State, Get Player Controller (Player Index 0 = first local player) and Get Game Instance work on every machine, each followed by a Cast To your class. Get Game Mode returns None on clients because the GameMode only exists on the server, so guard server logic (here a custom Award Points event) with Switch Has Authority.",
+  "nodes": [
+    {"id":"bp","type":"event","title":"Event BeginPlay","col":0,"row":0,"outputs":["exec"]},
+    {"id":"ggs","type":"pure","title":"Get Game State","subtitle":"Target is Gameplay Statics","col":0,"row":0,"dy":10,"outputs":["object:Return Value"]},
+    {"id":"c1","type":"cast","title":"Cast To BP_MyGameState","col":1,"row":0,"inputs":["exec","object:Object"],"outputs":["exec","exec:Cast Failed","object:As BP My Game State"]},
+    {"id":"gpc","type":"pure","title":"Get Player Controller","subtitle":"Target is Gameplay Statics","col":1,"row":0,"dy":10,"inputs":["int:Player Index=0"],"outputs":["object:Return Value"]},
+    {"id":"c2","type":"cast","title":"Cast To BP_MyPlayerController","col":2,"row":0,"inputs":["exec","object:Object"],"outputs":["exec","exec:Cast Failed","object:As BP My Player Controller"]},
+    {"id":"ggi","type":"pure","title":"Get Game Instance","subtitle":"Target is Gameplay Statics","col":2,"row":0,"dy":10,"outputs":["object:Return Value"]},
+    {"id":"c3","type":"cast","title":"Cast To BP_MyGameInstance","col":3,"row":0,"inputs":["exec","object:Object"],"outputs":["exec","exec:Cast Failed","object:As BP My Game Instance"]},
+    {"id":"swa","type":"flow","title":"Switch Has Authority","col":1,"row":1,"inputs":["exec"],"outputs":["exec:Authority","exec:Remote"]},
+    {"id":"ggm","type":"pure","title":"Get Game Mode","subtitle":"Target is Gameplay Statics","col":1,"row":1,"dy":10,"outputs":["object:Return Value"]},
+    {"id":"c4","type":"cast","title":"Cast To BP_MyGameMode","col":2,"row":1,"inputs":["exec","object:Object"],"outputs":["exec","exec:Cast Failed","object:As BP My Game Mode"]},
+    {"id":"ap","type":"event","title":"Award Points","subtitle":"Custom Event","col":0,"row":1,"outputs":["exec"]}
+  ],
+  "links": ["bp -> c1","ggs.returnvalue -> c1.object","c1 -> c2","gpc.returnvalue -> c2.object","c2 -> c3","ggi.returnvalue -> c3.object","swa.authority -> c4","ggm.returnvalue -> c4.object","ap -> swa"],
+  "comments": [
+    {"title":"Valid on server and clients","nodes":["bp","ggs","c1","gpc","c2","ggi","c3"],"color":"#3d86c6"},
+    {"title":"Server only · the GameMode never exists on clients","nodes":["swa","ggm","c4","ap"],"color":"#d19a2a"}
+  ]
+}
+```
+
 ## How a level starts
 
 The sequence below is what happens when a map loads in standalone or on a listen/dedicated server. Clients skip the GameMode steps and receive the resulting actors through replication.

@@ -232,6 +232,27 @@ void AMyCharacter::ApplyDamageThroughGAS(float DamageAmount, AActor* DamageCause
 
 `UGameplayEffect` duration types are `Instant`, `Infinite`, and `HasDuration`; infinite and timed effects can be periodic, stackable, and grant tags while active. Modifier operations combine as `((Base + Add) * MultiplyAdditive / DivideAdditive * MultiplyCompound) + AddFinal`.
 
+```blueprint
+{
+  "id": "apply-damage",
+  "graph": "Event Graph",
+  "gapX": 50,
+  "rowGap": 50,
+  "title": "Applying GE_Damage from Blueprint: Make Outgoing Spec, Assign Tag Set By Caller Magnitude with Data.Damage set to the negated damage, then Apply Gameplay Effect Spec to Self",
+  "caption": "The Blueprint version of ApplyDamageThroughGAS (call it on the server, for example behind Switch Has Authority): Make Outgoing Spec builds a GE_Damage spec, Assign Tag Set By Caller Magnitude fills the Data.Damage tag the effect's modifier reads (negated, because the modifier Adds to Health), and Apply Gameplay Effect Spec to Self executes it on this character's Ability System Component.",
+  "nodes": [
+    {"id":"ev","type":"event","title":"Apply Damage Through GAS","subtitle":"Custom Event","col":0,"row":0,"outputs":["exec","float:Damage Amount"],"dy":0},
+    {"id":"asc","type":"variable","title":"Ability System Component","col":0,"row":0,"dy":20,"outputs":["component"]},
+    {"id":"mos","type":"function","title":"Make Outgoing Spec","subtitle":"Target is Ability System Component","col":1,"row":0,"inputs":["exec","component:Target","class:Gameplay Effect Class=GE_Damage","float:Level=1.0","struct:Context"],"outputs":["exec","struct:Return Value"],"dy":0},
+    {"id":"neg","type":"math","title":"×","col":1,"row":0,"inputs":["float","float=-1.0"],"outputs":["float"],"dy":30},
+    {"id":"set","type":"function","title":"Assign Tag Set By Caller Magnitude","subtitle":"Target is Ability System Blueprint Library","col":2,"row":0,"inputs":["exec","struct:Spec Handle","struct:Data Tag=Data.Damage","float:Magnitude"],"outputs":["exec","struct:Return Value"],"dy":110},
+    {"id":"asc2","type":"variable","title":"Ability System Component","col":2,"row":0,"dy":20,"outputs":["component"]},
+    {"id":"apply","type":"function","title":"Apply Gameplay Effect Spec to Self","subtitle":"Target is Ability System Component","col":3,"row":0,"inputs":["exec","component:Target","struct:Spec Handle"],"outputs":["exec","struct:Return Value"],"dy":110}
+  ],
+  "links": ["ev -> mos","asc.out -> mos.target","mos -> set","mos.returnvalue -> set.spechandle","ev.damageamount -> neg.in","neg.out -> set.magnitude","set -> apply","set.returnvalue -> apply.spechandle","asc2.out -> apply.target"]
+}
+```
+
 ### 6. Grant and activate an ability
 
 ```cpp
@@ -299,6 +320,46 @@ void UDashAbility::ActivateAbility(const FGameplayAbilitySpecHandle Handle,
 To fire it from input, either bind an Input Action handler that calls `AbilitySystemComponent->AbilityLocalInputPressed(InputID)` for an ability granted with that `InputID`, or call `AbilitySystemComponent->TryActivateAbility(Handle)`, or `TryActivateAbilitiesByTag(TagContainer)`.
 
 In Blueprint, create a child of **Gameplay Ability**, then on the **ActivateAbility** event call **CommitAbility**, perform the work (often an Ability Task such as Play Montage), and call **End Ability**. The **Instancing Policy** choices are `Instanced Per Actor` (default, keeps state between activations), `Instanced Per Execution` (fresh instance each activation), and `Non Instanced` (deprecated in 5.5). **Net Execution Policy** options are `Local Predicted`, `Local Only`, `Server Initiated`, and `Server Only`.
+
+```blueprint
+{
+  "id": "ga-dash",
+  "graph": "Event Graph",
+  "gapX": 48,
+  "rowGap": 40,
+  "title": "GA_Dash Gameplay Ability Blueprint: Event ActivateAbility calls Commit Ability; on success it casts the avatar to Character and calls Launch Character along the avatar's forward vector × 1200, then End Ability; if the commit fails it goes straight to End Ability",
+  "caption": "Inside GA_Dash: Commit Ability spends the cost and starts the cooldown and returns false if either check fails. The success path launches the avatar (Get Avatar Actor from Actor Info → Cast To Character, forward vector × 1200); both paths reach End Ability so the ability never stays active.",
+  "nodes": [
+    {"id":"act","type":"event","title":"Event ActivateAbility","col":0,"row":0,"outputs":["exec"],"dy":0},
+    {"id":"commit","type":"function","title":"Commit Ability","subtitle":"Target is Gameplay Ability","col":1,"row":0,"inputs":["exec","object:Target=self"],"outputs":["exec","bool:Return Value"],"dy":0},
+    {"id":"br","type":"flow","title":"Branch","col":2,"row":0,"inputs":["exec","bool:Condition"],"outputs":["exec:True","exec:False"],"dy":0},
+    {"id":"gaa","type":"pure","title":"Get Avatar Actor from Actor Info","subtitle":"Target is Gameplay Ability","col":1,"row":0,"dy":30,"inputs":["object:Target=self"],"outputs":["actor:Return Value"]},
+    {"id":"cast","type":"cast","title":"Cast To Character","col":3,"row":0,"inputs":["exec","object:Object"],"outputs":["exec","exec:Cast Failed","object:As Character"],"dy":0},
+    {"id":"fwd","type":"pure","title":"Get Actor Forward Vector","subtitle":"Target is Actor","col":2,"row":0,"dy":110,"inputs":["object:Target"],"outputs":["vector:Return Value"]},
+    {"id":"mul","type":"math","title":"×","col":3,"row":0,"dy":110,"inputs":["vector","float=1200.0"],"outputs":["vector"]},
+    {"id":"launch","type":"function","title":"Launch Character","subtitle":"Target is Character","col":4,"row":0,"inputs":["exec","object:Target","vector:Launch Velocity","bool:XYOverride=true","bool:ZOverride=true"],"outputs":["exec"],"dy":0},
+    {"id":"end","type":"function","title":"End Ability","subtitle":"Target is Gameplay Ability","col":4,"row":1,"inputs":["exec","object:Target=self"],"outputs":["exec"],"dy":10},
+    {"id":"rr","type":"reroute","col":3,"row":1,"dy":30,"align":"left"}
+  ],
+  "links": ["act -> commit","commit -> br","commit.returnvalue -> br.condition","br.true -> cast","gaa.returnvalue -> cast.object","gaa.returnvalue -> fwd.target","fwd.returnvalue -> mul.in","mul.out -> launch.launchvelocity","cast.ascharacter -> launch.target","cast -> launch","launch -> end","br.false -> rr","rr -> end"]
+}
+```
+
+```blueprint
+{
+  "id": "activate",
+  "graph": "Event Graph",
+  "gapX": 56,
+  "title": "BP_MyCharacter: IA_Dash Started calls Try Activate Abilities by Tag on the Ability System Component with the Ability.Dash tag",
+  "caption": "Activating by tag from input: the character's IA_Dash Started pin calls Try Activate Abilities by Tag on its Ability System Component. Every granted ability whose Ability Tags match Ability.Dash tries to activate; activation still respects cost, cooldown, and blocked tags.",
+  "nodes": [
+    {"id":"ia","type":"event","title":"EnhancedInputAction IA_Dash","icon":"input","col":0,"row":0,"outputs":["exec:Triggered","exec:Started","exec:Ongoing","exec:Canceled","exec:Completed"]},
+    {"id":"asc","type":"variable","title":"Ability System Component","col":0,"row":0,"dy":10,"outputs":["component"]},
+    {"id":"try","type":"function","title":"Try Activate Abilities by Tag","subtitle":"Target is Ability System Component","col":1,"row":0,"inputs":["exec","component:Target","struct:Gameplay Tag Container=(Ability.Dash)","bool:Allow Remote Activation=true"],"outputs":["exec","bool:Return Value"]}
+  ],
+  "links": ["ia.started -> try","asc.out -> try.target"]
+}
+```
 
 ### 7. Costs, cooldowns, and tags
 

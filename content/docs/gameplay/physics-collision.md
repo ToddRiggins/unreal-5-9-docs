@@ -140,6 +140,27 @@ void AMyActor::FindNearbyTargets(const FVector& Origin)
 :::
 :::
 
+```blueprint
+{
+  "id": "overlap-query",
+  "graph": "Event Graph",
+  "gapX": 40,
+  "title": "Explode custom event: Sphere Overlap Actors around the actor's location finds Pawns within 500 units, ignoring self, and For Each Loop applies 40 damage to each",
+  "caption": "An overlap query instead of a trace: Sphere Overlap Actors returns every actor of the listed Object Types (here Pawn) inside a 500 cm sphere, with self in Actors to Ignore; For Each Loop then calls Apply Damage on each one. Nothing needs to move for a query — unlike overlap events.",
+  "nodes": [
+    {"id":"ev","type":"event","title":"Explode","subtitle":"Custom Event","col":0,"outputs":["exec"]},
+    {"id":"slf","type":"variable","title":"Self","col":0,"dy":150,"outputs":["actor"]},
+    {"id":"loc","type":"pure","title":"Get Actor Location","subtitle":"Target is Actor","col":1,"dy":80,"inputs":["object:Target=self"],"outputs":["vector:Return Value"]},
+    {"id":"ot","type":"pure","title":"Make Array","col":1,"dy":16,"inputs":["enum:[0]=Pawn"],"outputs":["enum[]:Array"]},
+    {"id":"ign","type":"pure","title":"Make Array","col":1,"dy":16,"inputs":["actor:[0]"],"outputs":["actor[]:Array"]},
+    {"id":"ovl","type":"function","title":"Sphere Overlap Actors","subtitle":"Target is Kismet System Library","col":2,"inputs":["exec","vector:Sphere Pos","float:Sphere Radius=500.0","enum[]:Object Types","class:Actor Class Filter","actor[]:Actors to Ignore"],"outputs":["exec","actor[]:Out Actors","bool:Return Value"]},
+    {"id":"loop","type":"flow","title":"For Each Loop","col":3,"inputs":["exec","actor[]:Array"],"outputs":["exec:Loop Body","actor:Array Element","int:Array Index","exec:Completed"]},
+    {"id":"dmg","type":"function","title":"Apply Damage","subtitle":"Target is Gameplay Statics","col":4,"inputs":["exec","actor:Damaged Actor","float:Base Damage=40.0","object:Event Instigator","actor:Damage Causer=self","class:Damage Type Class"],"outputs":["exec","float:Return Value"]}
+  ],
+  "links": ["ev -> ovl","loc.returnvalue -> ovl.spherepos","ot.array -> ovl.objecttypes","slf.out -> ign.0","ign.array -> ovl.actorstoignore","ovl -> loop","ovl.outactors -> loop.array","loop.loopbody -> dmg","loop.arrayelement -> dmg.damagedactor"]
+}
+```
+
 For quick visual debugging in C++, `DrawDebugLine`, `DrawDebugSphere`, `DrawDebugBox`, and `DrawDebugString` live in `DrawDebugHelpers.h`; the Blueprint-exposed equivalents are `UKismetSystemLibrary::DrawDebugLine/Sphere/Box/String`. Remember that `DrawDebug*` is development-only (compiled out or stripped in shipping) and can be costly per frame.
 
 ## Contact events: hit and overlap
@@ -179,6 +200,26 @@ TriggerBox->OnComponentBeginOverlap.AddDynamic(this, &AMyTrigger::OnBeginOverlap
 In Blueprint, select the component, click **+** next to **On Component Hit** / **On Component Begin Overlap** / **On Component End Overlap** in the Details panel (or right-click the component in the Components panel > Add Event). For "Simulation Generates Hit Events", enable **Simulation Generates Hit Events** on the component's Physics settings.
 
 In multiplayer, bind gameplay-relevant hit/overlap handlers on the server (`GetLocalRole() == ROLE_Authority` or `HasAuthority()`) and replicate the consequences, as the official multiplayer projectile example does. Cosmetic-only effects can run on clients.
+
+```blueprint
+{
+  "id": "hit-impulse",
+  "graph": "Event Graph",
+  "gapX": 40,
+  "title": "On Component Hit (ProjectileMesh): if the other component is simulating physics, Add Impulse at Location pushes it along the projectile's velocity",
+  "caption": "A blocking-hit handler (On Component Hit needs Simulation Generates Hit Events on a simulating body): Is Simulating Physics checks Other Comp, then Add Impulse at Location pushes it with the projectile's velocity × 50, applied at the projectile's location. For the exact contact point, split the Hit pin with Break Hit Result → Impact Point. Run gameplay consequences on the server in multiplayer.",
+  "nodes": [
+    {"id":"ev","type":"event","title":"On Component Hit (ProjectileMesh)","col":0,"outputs":["exec","component:Hit Component","actor:Other Actor","component:Other Comp","vector:Normal Impulse","struct:Hit"]},
+    {"id":"sim","type":"pure","title":"Is Simulating Physics","subtitle":"Target is Primitive Component","col":1,"inputs":["component:Target","name:Bone Name=None"],"outputs":["bool:Return Value"],"dy":200},
+    {"id":"br","type":"flow","title":"Branch","col":2,"inputs":["exec","bool:Condition"],"outputs":["exec:True","exec:False"]},
+    {"id":"vel","type":"pure","title":"Get Velocity","subtitle":"Target is Actor","col":2,"dy":150,"inputs":["object:Target=self"],"outputs":["vector:Return Value"]},
+    {"id":"mul","type":"math","title":"×","col":3,"dy":230,"inputs":["vector","float=50.0"],"outputs":["vector"]},
+    {"id":"imp","type":"function","title":"Add Impulse at Location","subtitle":"Target is Primitive Component","col":4,"inputs":["exec","component:Target","vector:Impulse","vector:Location","name:Bone Name=None"],"outputs":["exec"]},
+    {"id":"loc","type":"pure","title":"Get Actor Location","subtitle":"Target is Actor","col":3,"dy":16,"inputs":["object:Target=self"],"outputs":["vector:Return Value"]}
+  ],
+  "links": ["ev -> br","ev.othercomp -> sim.target","sim.returnvalue -> br.condition","br.true -> imp","ev.othercomp -> imp.target","vel.returnvalue -> mul.in","mul.out -> imp.impulse","loc.returnvalue -> imp.location"]
+}
+```
 
 ## Rigid bodies and physics
 
