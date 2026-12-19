@@ -1,5 +1,38 @@
 [
   {
+    "date": "2026-12-18",
+    "title": "Resolved 3 coverage gaps from official UE 5.9 docs: Lumen Performance, PSO Precaching, and Substrate",
+    "summary": "Verified and added official Unreal Engine 5.9 documentation details to close three \"Can't find information\" gaps: the full Lumen scalability tiers and per-pass CVar reference (including Lumen Lite for Switch 2 and medium-spec PCs), the packaged-build PSO Precaching CVar and loading-screen reference, and the complete Substrate node catalog and migration caveats.",
+    "changes": [
+      {
+        "text": "Lumen Global Illumination & Reflections: added the 5.9 scalability table (Cinematic through Low, including Lumen Lite Irradiance Field Gather), per-pass CVar reference (Scene Lighting, Radiance Cache, Screen Probe Gather, Reflections, SWRT/HWRT), and Async Compute profiling guidance",
+        "slug": "rendering/lumen"
+      },
+      {
+        "text": "Debugging & Common Errors: added PSO Precaching for packaged builds, covering core CVars, ProxyCreationDelayStrategy, FShaderPipelineCache::NumPrecompilesRemaining() loading-screen checks, driver cache/memory controls, and precompile thread pool options",
+        "slug": "build/debugging-troubleshooting"
+      },
+      {
+        "text": "Materials & Substrate: added the 5.9 Substrate node catalog (BSDFs, Operators, Building Blocks, Extras, Helpers) and migration/Beta caveats (compile-time compatibility, permanent one-way conversion, Blendable vs. Adaptive GBuffer tradeoffs)",
+        "slug": "rendering/materials"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Lumen Performance Guide for Unreal Engine (5.9)",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/lumen-performance-guide-for-unreal-engine?application_version=5.9"
+      },
+      {
+        "title": "PSO Precaching for Unreal Engine (5.9)",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/pso-precaching-for-unreal-engine?application_version=5.9"
+      },
+      {
+        "title": "Overview of Substrate Materials in Unreal Engine (5.9)",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-substrate-materials-in-unreal-engine?application_version=5.9"
+      }
+    ]
+  },
+  {
     "date": "2026-12-17",
     "title": "Beginner editor basics, all Blueprint types, and Blueprint-to-C++ migration",
     "summary": "Filled in beginner-to-advanced gaps: a plain-English panel glossary in the editor tour, a clearer Asset/Actor/Component and component-hierarchy breakdown, the complete list of Blueprint asset types with a C++ vs. Blueprint comparison and the standard hybrid architecture (plus a new diagram, 66 site-wide), and a step-by-step guide to migrating Blueprint logic to C++.",

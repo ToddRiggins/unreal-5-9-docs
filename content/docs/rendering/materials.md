@@ -5,10 +5,12 @@ section: rendering
 order: 4
 level: Beginner
 tags: [materials, pbr, material-instances, substrate, hlsl, post-process, 5.9]
-updated: "2026-12-17"
+updated: "2026-12-18"
 official:
   - title: "Unreal Engine Materials"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-materials?application_version=5.9"
+  - title: "Overview of Substrate Materials in Unreal Engine"
+    url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-substrate-materials-in-unreal-engine?application_version=5.9"
   - title: "Substrate Materials in Unreal Engine"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/substrate-materials-in-unreal-engine?application_version=5.9"
   - title: "Decal Materials in Unreal Engine"
@@ -204,7 +206,7 @@ Enable it under **Project Settings > Engine > Rendering > Substrate**:
 - **Substrate Bytes Per Pixel** (`r.Substrate.BytesPerPixel`) — 20–256 bytes per pixel for Adaptive GBuffer.
 - **Closure-Per-Pixel Override** — platform closure count or forced project count. **Opaque material rough refraction (Experimental)** needs Adaptive GBuffer and at least two closures.
 
-Substrate materials feed the **Front Material** input on the Material Output node with Substrate BSDF nodes such as **Substrate Slab BSDF** and layering operators. Materials using only legacy root-node inputs still work: `TEMPLATE_USES_SUBSTRATE` is 0 for legacy inputs and 1 when Front Material is connected. Substrate requires DBuffer Decals; on mobile deferred the GBuffer is not used and only DBuffer decals are supported.
+Substrate materials feed the **Front Material** input on the Material Output node with Substrate BSDF nodes such as **Substrate Slab BSDF** and layering operators. Materials using only legacy root-node inputs still work: `TEMPLATE_USES_SUBSTRATE` is 0 for legacy inputs and 1 when Front Material is connected. Adaptive GBuffer uses DBuffer Decals (Blendable GBuffer does not force DBuffer decals to be enabled); on mobile deferred the GBuffer is not used and only DBuffer decals are supported.
 
 ```blueprint
 {
@@ -230,9 +232,22 @@ Substrate materials feed the **Front Material** input on the Material Output nod
 }
 ```
 
-:::missing Can't find information
-The full Substrate node catalog and current 5.9 migration caveats were not retrievable in this workspace; the settings and pipeline behavior above are verified from the 5.9 engine headers and Substrate/Decal documentation. Check Epic's Substrate Materials Overview before converting existing master materials.
-:::
+### Substrate node catalog
+
+| Category | Nodes in 5.9 | Notes |
+| --- | --- | --- |
+| **BSDFs** | **Substrate Slab BSDF** (primary, layerable), **Substrate Eye BSDF**, **Substrate Hair BSDF**, **Substrate Simple Clear Coat**, **Substrate SingleLayerWater BSDF**, **Substrate Unlit BSDF**, **Substrate Volumetric-Fog-Cloud BSDF** | Only **Slab BSDF** and **Simple Clear Coat** can be combined with Operators; specialized BSDFs are used standalone. |
+| **Operators** | **Substrate Coverage Weight**, **Substrate Horizontal Blend**, **Substrate Vertical Layer**, **Substrate Select**, **Substrate Add** | Mix or layer slabs. Enable **Use Parameter Blending** on operators to collapse into one closure for performance; **Select** enforces a single closure per pixel; avoid **Add** when physical plausibility matters. |
+| **Building Blocks** | **Substrate Coated Layer**, **Substrate Standard Surface Opaque**, **Substrate Standard Surface Translucent**, **Substrate UE4 Default Shading**, **Substrate UE5 Unlit Shading** | Inspectable Material Functions providing familiar or industry-standard parameterizations. |
+| **Extras** | **Substrate Convert To Decal**, **Substrate Light Function**, **Substrate Post Process**, **Substrate UI** | Monolithic domain-setting nodes placed right before **Front Material** (incompatible with Operators). **Convert To Decal** requires a translucent or `AlphaComposite` blend mode. |
+| **Helpers** | **Metalness-To-DiffuseColorF0**, **IOR-To-F0**, **Flip Flop**, **Haziness-To-Secondary-Roughness**, **Rotation-To-Tangent**, **Thin-Film**, **Transmittance-To-MeanFreePath**, **View-Dependent-Coverage** | Parameter conversion functions for bridging legacy workflows (such as Metallic/BaseColor) to Substrate inputs. |
+
+### Substrate migration caveats and limitations (5.9 Beta)
+
+- **Existing materials stay untouched:** Opening a legacy non-Substrate material in a Substrate-enabled project no longer alters it; it compiles to Substrate automatically at compile time and remains compatible with non-Substrate projects.
+- **Explicit conversion is permanent:** Right-clicking the root node and choosing **Convert to Substrate** permanently replaces the graph with Substrate nodes. Converted materials cannot be reverted and **render black** if Substrate is later disabled for the project.
+- **Blendable vs. Adaptive GBuffer:** **Blendable GBuffer** targets 60 Hz performance parity with non-Substrate materials, adds no cooking overhead, and does not force DBuffer decals. **Adaptive GBuffer** increases both shader cook time and runtime cost due to multi-closure encoding/decoding.
+- **Beta status:** Platform testing is incomplete (DX11 and Mac may have issues), Path Tracer support is Beta, and features/UX remain subject to change.
 
 ## Performance guidelines
 

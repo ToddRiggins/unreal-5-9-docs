@@ -5,10 +5,12 @@ section: rendering
 order: 2
 level: Intermediate
 tags: [lumen, global-illumination, reflections, ray-tracing, lighting, 5.9]
-updated: "2026-12-17"
+updated: "2026-12-18"
 official:
   - title: "Lumen Global Illumination and Reflections in Unreal Engine"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/lumen-global-illumination-and-reflections-in-unreal-engine?application_version=5.9"
+  - title: "Lumen Performance Guide for Unreal Engine"
+    url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/lumen-performance-guide-for-unreal-engine?application_version=5.9"
   - title: "Unreal Engine 5.9 Release Notes"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-9-release-notes?application_version=5.9"
 ---
@@ -131,9 +133,26 @@ Lumen is built around temporal caches, so cost and latency trade off directly:
 - **Disable static lighting** — set **Allow Static Lighting** off to save shader permutations and enable material AO. Existing levels keep lightmaps until **Force No Precomputed Lighting** in World Settings is applied, lighting is rebuilt, and the level saved.
 - **Verified CVars:** `r.Lumen.Reflections.MaxBounces`, `r.GBufferDiffuseSampleOcclusion`, and `r.Lumen.HardwareRayTracing` (the only SWRT/HWRT toggle in 5.9).
 
-:::missing Can't find information
-Epic's Lumen Performance Guide is referenced by the Lumen page but was not retrieved, so its full per-pass console-variable table is not reproduced here.
-:::
+### Scalability tiers and per-pass CVar reference
+
+Epic's 5.9 Lumen Performance Guide targets **8 ms** (30 fps, **Epic**) and **4 ms** (60 fps, **High**) at 1080p internal resolution upsampled with TSR. Control quality via **Performance & Scalability > Viewport Scalability**, `GameUserSettings`, or `sg.GlobalIlluminationQuality` and `sg.ReflectionQuality`:
+
+| Scalability level | Target | Behavior |
+| --- | --- | --- |
+| **Cinematic** | Movie Render Queue | Highest quality; not tuned for real-time console budgets. |
+| **Epic** | 30 fps console budget | Full Lumen GI and Reflections. |
+| **High** | 60 fps current-gen console budget | Lower trace/cache budgets; set in per-console `*DeviceProfiles.ini`. |
+| **Medium** | 60 fps Switch 2 & medium-spec PC | **Lumen Lite**: GI uses **Irradiance Field Gather** (`r.Lumen.FinalGatherMethod 0`) via World Space Radiance Cache probes; Reflections (`sg.ReflectionQuality 1`) disable Lumen Reflections and fall back to SSR + Lumen GI rough specular. On platforms without Irradiance Fields, SSAO + DFAO replace Lumen GI. |
+| **Low** | Low-spec fallback | Disables Lumen; uses an unshadowed skylight scaled by `r.SkylightIntensityMultiplier=0.8`. |
+
+| Pass / Subsystem | Key 5.9 Console Variables | What they control |
+| --- | --- | --- |
+| **Lumen Scene Lighting** | `r.LumenScene.DirectLighting.UpdateFactor`, `r.LumenScene.Radiosity.UpdateFactor`, `r.LumenScene.DirectLighting.MaxLightsPerTile` | Fraction of the surface cache updated per frame for direct/indirect lighting and max lights evaluated per tile. |
+| **World Space Radiance Cache** | `r.Lumen.ScreenProbeGather.RadianceCache.ProbeResolution`, `NumProbesToTraceBudget`, `GridResolution` (plus `r.Lumen.TranslucencyVolume.RadianceCache.*` & `GridPixelSize`) | Distant lighting probe resolution, per-frame probe update budget, and grid density. |
+| **Screen Probe Gather** | `r.Lumen.ScreenProbeGather.DownsampleFactor`, `TracingOctahedronResolution`, `IntegrateDownsampleFactor 2` | Probe spacing, per-probe angular resolution, and optional half-res integration (faster, noisier). |
+| **Lumen Reflections** | `r.Lumen.Reflections.MaxRoughnessToTraceClamp`, `MaxRoughnessToTraceForFoliage`, `DownsampleFactor` (1 or 2), `DownsampleCheckerboard`, `Allow=0` (fall back to SSR), `RadianceCache=1` | Roughness cutoffs (default 0.4; setting foliage to `0` often gives big wins), ray resolution, and SSR fallback. |
+| **SWRT / HWRT** | `r.GlobalDistanceField.Debug.LogModifiedPrimitives` (SWRT); `r.RayTracing.Culling=3`, `r.RayTracing.Culling.Radius`, `r.RayTracing.Culling.Angle`, `r.Lumen.HardwareRayTracing.MaxIterations` (HWRT) | Catch static actors invalidating the Global Distance Field cache; cull ray-tracing instances and cap BVH traversal iterations. |
+| **Profiling** | `Stat GPU`, `ProfileGPU`, `r.Lumen.AsyncCompute 0` | Lumen splits into **Lumen Scene Lighting**, **Lumen Screen Probe Gather**, and **Lumen Reflections**. Disable Async Compute while profiling so overlapping passes do not skew timings. |
 
 ## What changed in 5.9
 

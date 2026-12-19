@@ -325,17 +325,17 @@
     <p class="lead">How Lumen works in Unreal Engine 5.9: dynamic GI and reflections, software vs hardware ray tracing, Surface Cache, project and post-process settings, materials, performance, and limitations.</p>
     <div class="doc-meta">
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
-  <path d="M12 6v6l4 2" /></svg> 8 min read</span>
+  <path d="M12 6v6l4 2" /></svg> 10 min read</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 1,804 words</span>
+  <path d="M16 17H8" /></svg> 2,085 words</span>
       <span class="meta-pill">Intermediate</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
   <rect x="3" y="3" width="18" height="18" rx="2" />
-  <path d="M3 9h18" /></svg> Updated 2026-12-17</span>
+  <path d="M3 9h18" /></svg> Updated 2026-12-18</span>
       <button class="read-state-btn" type="button" data-mark-read="rendering/lumen"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
   <path d="m16 9-5.5 5.5L8 12" /></svg> <span>Mark as read</span></button>
     </div>
@@ -568,10 +568,81 @@
 <li><strong>Disable static lighting</strong> — set <strong>Allow Static Lighting</strong> off to save shader permutations and enable material AO. Existing levels keep lightmaps until <strong>Force No Precomputed Lighting</strong> in World Settings is applied, lighting is rebuilt, and the level saved.</li>
 <li><strong>Verified CVars:</strong> <code>r.Lumen.Reflections.MaxBounces</code>, <code>r.GBufferDiffuseSampleOcclusion</code>, and <code>r.Lumen.HardwareRayTracing</code> (the only SWRT/HWRT toggle in 5.9).</li>
 </ul>
-<div class="callout missing" role="note"><span class="callout-title">Can't find information</span>
-<p>Epic's Lumen Performance Guide is referenced by the Lumen page but was not retrieved, so its full per-pass console-variable table is not reproduced here.</p>
-
-</div>
+<h3 id="scalability-tiers-and-per-pass-cvar-reference"><a class="heading-anchor" href="#scalability-tiers-and-per-pass-cvar-reference" aria-label="Link to Scalability tiers and per-pass CVar reference">#</a>Scalability tiers and per-pass CVar reference</h3>
+<p>Epic's 5.9 Lumen Performance Guide targets <strong>8 ms</strong> (30 fps, <strong>Epic</strong>) and <strong>4 ms</strong> (60 fps, <strong>High</strong>) at 1080p internal resolution upsampled with TSR. Control quality via <strong>Performance &amp; Scalability &gt; Viewport Scalability</strong>, <code>GameUserSettings</code>, or <code>sg.GlobalIlluminationQuality</code> and <code>sg.ReflectionQuality</code>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Scalability level</th>
+<th>Target</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Cinematic</strong></td>
+<td>Movie Render Queue</td>
+<td>Highest quality; not tuned for real-time console budgets.</td>
+</tr>
+<tr>
+<td><strong>Epic</strong></td>
+<td>30 fps console budget</td>
+<td>Full Lumen GI and Reflections.</td>
+</tr>
+<tr>
+<td><strong>High</strong></td>
+<td>60 fps current-gen console budget</td>
+<td>Lower trace/cache budgets; set in per-console <code>*DeviceProfiles.ini</code>.</td>
+</tr>
+<tr>
+<td><strong>Medium</strong></td>
+<td>60 fps Switch 2 &amp; medium-spec PC</td>
+<td><strong>Lumen Lite</strong>: GI uses <strong>Irradiance Field Gather</strong> (<code>r.Lumen.FinalGatherMethod 0</code>) via World Space Radiance Cache probes; Reflections (<code>sg.ReflectionQuality 1</code>) disable Lumen Reflections and fall back to SSR + Lumen GI rough specular. On platforms without Irradiance Fields, SSAO + DFAO replace Lumen GI.</td>
+</tr>
+<tr>
+<td><strong>Low</strong></td>
+<td>Low-spec fallback</td>
+<td>Disables Lumen; uses an unshadowed skylight scaled by <code>r.SkylightIntensityMultiplier=0.8</code>.</td>
+</tr>
+</tbody></table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pass / Subsystem</th>
+<th>Key 5.9 Console Variables</th>
+<th>What they control</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Lumen Scene Lighting</strong></td>
+<td><code>r.LumenScene.DirectLighting.UpdateFactor</code>, <code>r.LumenScene.Radiosity.UpdateFactor</code>, <code>r.LumenScene.DirectLighting.MaxLightsPerTile</code></td>
+<td>Fraction of the surface cache updated per frame for direct/indirect lighting and max lights evaluated per tile.</td>
+</tr>
+<tr>
+<td><strong>World Space Radiance Cache</strong></td>
+<td><code>r.Lumen.ScreenProbeGather.RadianceCache.ProbeResolution</code>, <code>NumProbesToTraceBudget</code>, <code>GridResolution</code> (plus <code>r.Lumen.TranslucencyVolume.RadianceCache.*</code> &amp; <code>GridPixelSize</code>)</td>
+<td>Distant lighting probe resolution, per-frame probe update budget, and grid density.</td>
+</tr>
+<tr>
+<td><strong>Screen Probe Gather</strong></td>
+<td><code>r.Lumen.ScreenProbeGather.DownsampleFactor</code>, <code>TracingOctahedronResolution</code>, <code>IntegrateDownsampleFactor 2</code></td>
+<td>Probe spacing, per-probe angular resolution, and optional half-res integration (faster, noisier).</td>
+</tr>
+<tr>
+<td><strong>Lumen Reflections</strong></td>
+<td><code>r.Lumen.Reflections.MaxRoughnessToTraceClamp</code>, <code>MaxRoughnessToTraceForFoliage</code>, <code>DownsampleFactor</code> (1 or 2), <code>DownsampleCheckerboard</code>, <code>Allow=0</code> (fall back to SSR), <code>RadianceCache=1</code></td>
+<td>Roughness cutoffs (default 0.4; setting foliage to <code>0</code> often gives big wins), ray resolution, and SSR fallback.</td>
+</tr>
+<tr>
+<td><strong>SWRT / HWRT</strong></td>
+<td><code>r.GlobalDistanceField.Debug.LogModifiedPrimitives</code> (SWRT); <code>r.RayTracing.Culling=3</code>, <code>r.RayTracing.Culling.Radius</code>, <code>r.RayTracing.Culling.Angle</code>, <code>r.Lumen.HardwareRayTracing.MaxIterations</code> (HWRT)</td>
+<td>Catch static actors invalidating the Global Distance Field cache; cull ray-tracing instances and cap BVH traversal iterations.</td>
+</tr>
+<tr>
+<td><strong>Profiling</strong></td>
+<td><code>Stat GPU</code>, <code>ProfileGPU</code>, <code>r.Lumen.AsyncCompute 0</code></td>
+<td>Lumen splits into <strong>Lumen Scene Lighting</strong>, <strong>Lumen Screen Probe Gather</strong>, and <strong>Lumen Reflections</strong>. Disable Async Compute while profiling so overlapping passes do not skew timings.</td>
+</tr>
+</tbody></table></div>
 <h2 id="what-changed-in-5-9"><a class="heading-anchor" href="#what-changed-in-5-9" aria-label="Link to What changed in 5.9">#</a>What changed in 5.9</h2>
 <ul>
 <li><strong>Inline traces replace LumenMinimal</strong>, removing shader-binding table overhead (about one third of hit-lighting shader binding CPU overhead); ray tracing now requires inline support, already implied by DXR 1.1.</li>
@@ -599,7 +670,9 @@
     <div class="source-box"><h4><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16" />
   <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg> Official sources for this guide</h4><ul><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/lumen-global-illumination-and-reflections-in-unreal-engine?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
   <path d="M10 14 21 3" />
-  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Lumen Global Illumination and Reflections in Unreal Engine — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-9-release-notes?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Lumen Global Illumination and Reflections in Unreal Engine — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/lumen-performance-guide-for-unreal-engine?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Lumen Performance Guide for Unreal Engine — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-9-release-notes?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
   <path d="M10 14 21 3" />
   <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Unreal Engine 5.9 Release Notes — Epic Developer Community</a></li></ul></div>
     <nav class="prev-next" aria-label="Previous and next guide">
@@ -617,7 +690,7 @@
   <path d="M8 5h13" />
   <path d="M8 12h13" />
   <path d="M8 19h13" /></svg> On this page</div>
-  <ul class="toc-list"><li class="toc-h2"><a href="#what-lumen-solves" data-toc-link="what-lumen-solves">What Lumen solves</a></li><li class="toc-h2"><a href="#methods-how-lumen-renders" data-toc-link="methods-how-lumen-renders">Methods: how Lumen renders</a></li><li class="toc-h3"><a href="#ray-lighting-mode" data-toc-link="ray-lighting-mode">Ray Lighting Mode</a></li><li class="toc-h2"><a href="#supported-geometry-and-lighting" data-toc-link="supported-geometry-and-lighting">Supported geometry and lighting</a></li><li class="toc-h2"><a href="#project-settings" data-toc-link="project-settings">Project settings</a></li><li class="toc-h2"><a href="#post-process-volume-controls" data-toc-link="post-process-volume-controls">Post Process Volume controls</a></li><li class="toc-h2"><a href="#material-considerations" data-toc-link="material-considerations">Material considerations</a></li><li class="toc-h2"><a href="#performance-tuning-and-limitations" data-toc-link="performance-tuning-and-limitations">Performance tuning and limitations</a></li><li class="toc-h2"><a href="#what-changed-in-5-9" data-toc-link="what-changed-in-5-9">What changed in 5.9</a></li><li class="toc-h2"><a href="#next-steps" data-toc-link="next-steps">Next steps</a></li></ul>
+  <ul class="toc-list"><li class="toc-h2"><a href="#what-lumen-solves" data-toc-link="what-lumen-solves">What Lumen solves</a></li><li class="toc-h2"><a href="#methods-how-lumen-renders" data-toc-link="methods-how-lumen-renders">Methods: how Lumen renders</a></li><li class="toc-h3"><a href="#ray-lighting-mode" data-toc-link="ray-lighting-mode">Ray Lighting Mode</a></li><li class="toc-h2"><a href="#supported-geometry-and-lighting" data-toc-link="supported-geometry-and-lighting">Supported geometry and lighting</a></li><li class="toc-h2"><a href="#project-settings" data-toc-link="project-settings">Project settings</a></li><li class="toc-h2"><a href="#post-process-volume-controls" data-toc-link="post-process-volume-controls">Post Process Volume controls</a></li><li class="toc-h2"><a href="#material-considerations" data-toc-link="material-considerations">Material considerations</a></li><li class="toc-h2"><a href="#performance-tuning-and-limitations" data-toc-link="performance-tuning-and-limitations">Performance tuning and limitations</a></li><li class="toc-h3"><a href="#scalability-tiers-and-per-pass-cvar-reference" data-toc-link="scalability-tiers-and-per-pass-cvar-reference">Scalability tiers and per-pass CVar reference</a></li><li class="toc-h2"><a href="#what-changed-in-5-9" data-toc-link="what-changed-in-5-9">What changed in 5.9</a></li><li class="toc-h2"><a href="#next-steps" data-toc-link="next-steps">Next steps</a></li></ul>
   <div class="toc-progress">
     <strong>Reading progress</strong>
     <span id="toc-progress-label">0%</span>

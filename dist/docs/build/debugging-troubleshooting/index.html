@@ -323,17 +323,17 @@
     <p class="lead">Diagnose Unreal Engine 5.9 failures fast: read logs and crash reports, resolve symbols, attach a debugger, debug Blueprints and Live Coding, and fix common errors.</p>
     <div class="doc-meta">
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
-  <path d="M12 6v6l4 2" /></svg> 9 min read</span>
+  <path d="M12 6v6l4 2" /></svg> 10 min read</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 2,031 words</span>
+  <path d="M16 17H8" /></svg> 2,253 words</span>
       <span class="meta-pill">Intermediate</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
   <rect x="3" y="3" width="18" height="18" rx="2" />
-  <path d="M3 9h18" /></svg> Updated 2026-12-17</span>
+  <path d="M3 9h18" /></svg> Updated 2026-12-18</span>
       <button class="read-state-btn" type="button" data-mark-read="build/debugging-troubleshooting"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
   <path d="m16 9-5.5 5.5L8 12" /></svg> <span>Mark as read</span></button>
     </div>
@@ -525,10 +525,57 @@ FPlatformCrashContext::<span class="hljs-built_in">SetGameData</span>(<span clas
 <td>Fix only the first error and rebuild.</td>
 </tr>
 </tbody></table></div>
-<div class="callout missing" role="note"><span class="callout-title">Can't find information</span>
-<p>The retrieved 5.9 pages do not document a single canonical PSO precaching setup for packaged builds; verify the exact Shader Pipeline Cache settings for your renderer and project version in the engine's shader pipeline cache documentation and console variables.</p>
-
-</div>
+<h3 id="pso-precaching-for-packaged-builds"><a class="heading-anchor" href="#pso-precaching-for-packaged-builds" aria-label="Link to PSO precaching for packaged builds">#</a>PSO precaching for packaged builds</h3>
+<p>Unreal Engine 5.9 uses <strong>PSO Precaching</strong> (enabled by default where <code>GRHISupportsPSOPrecaching</code> is true) to automatically collect and asynchronously compile Pipeline State Objects during <code>PostLoad</code> for <code>UPrimitiveComponent</code>s and at startup for global shaders (Slate, Deferred Lights, Cascade Particle Simulation, Volumetric Fog), avoiding first-use shader hitches without manual playthrough capture.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Console Variable</th>
+<th>Default</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>r.PSOPrecaching</code></td>
+<td>Enabled</td>
+<td>Global toggle for automatic PSO precaching.</td>
+</tr>
+<tr>
+<td><code>r.PSOPrecache.Components</code></td>
+<td>Enabled</td>
+<td>Precache PSOs needed by primitive components across all mesh passes.</td>
+</tr>
+<tr>
+<td><code>r.PSOPrecache.Resources</code></td>
+<td>Disabled</td>
+<td>Also precache from raw assets (<code>UStaticMesh</code>, <code>USkinnedMesh</code>) when component state is not yet loaded.</td>
+</tr>
+<tr>
+<td><code>r.PSOPrecache.GlobalShaders</code></td>
+<td>Enabled</td>
+<td>Precache global compute and supported graphics shaders at startup.</td>
+</tr>
+<tr>
+<td><code>r.PSOPrecache.ProxyCreationWhenPSOReady</code></td>
+<td>Enabled</td>
+<td>Wait to create a component's render proxy until its PSOs finish compiling (marks pending PSOs high-priority).</td>
+</tr>
+<tr>
+<td><code>r.PSOPrecache.ProxyCreationDelayStrategy</code></td>
+<td><code>0</code></td>
+<td>When <code>ProxyCreationWhenPSOReady=1</code>: <code>0</code> skips drawing the component until ready; <code>1</code> temporarily renders with the engine's default material.</td>
+</tr>
+<tr>
+<td><code>r.PSOPrecaching.WaitForHighPriorityRequestsOnly</code></td>
+<td>Disabled</td>
+<td>Wait only on high-priority PSOs during loading while non-essential PSOs continue compiling in the background.</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Loading screens:</strong> Poll <code>FShaderPipelineCache::NumPrecompilesRemaining()</code> and keep your initial loading screen up until it reaches <code>0</code>. This prevents pop-in and hitches on components such as Landscape that cannot safely skip or swap to a default material.</li>
+<li><strong>Memory &amp; driver cache:</strong> Compiled precache PSOs are deleted from RAM after compilation and relied on from the GPU driver's compressed cache. On D3D12 you can keep low-level PSOs with <code>D3D12.PSOPrecache.KeepLowLevel</code>, and on NVIDIA hardware you can retain recently precached PSOs in memory with <code>r.PSOPrecache.KeepInMemoryUntilUsed</code> (bounded by <code>r.PSOPrecache.KeepInMemoryGraphicsMaxNum</code> and <code>r.PSOPrecache.KeepInMemoryComputeMaxNum</code>).</li>
+<li><strong>Thread pool:</strong> Set <code>r.pso.PrecompileThreadPoolSize</code> or <code>r.pso.PrecompileThreadPoolPercentOfHardwareThreads</code> to dedicate a thread pool to async PSO compilation instead of sharing regular background tasks.</li>
+</ul>
 <h2 id="diagnostic-checklist"><a class="heading-anchor" href="#diagnostic-checklist" aria-label="Link to Diagnostic checklist">#</a>Diagnostic checklist</h2>
 <ol>
 <li><strong>Find the first error</strong> in the Output Log or <code>Saved/Logs/&lt;Project&gt;.log</code>; ignore the cascade.</li>
@@ -550,7 +597,9 @@ FPlatformCrashContext::<span class="hljs-built_in">SetGameData</span>(<span clas
   <div class="doc-footer">
     <div class="doc-tags"><span class="label">Tags</span><span class="tag-chip">debugging</span><span class="tag-chip">troubleshooting</span><span class="tag-chip">logs</span><span class="tag-chip">crash-reporter</span><span class="tag-chip">live-coding</span><span class="tag-chip">blueprints</span><span class="tag-chip">gpu-crash</span><span class="tag-chip">cpp</span></div>
     <div class="source-box"><h4><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16" />
-  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg> Official sources for this guide</h4><ul><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/crash-reporting-in-unreal-engine?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg> Official sources for this guide</h4><ul><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/pso-precaching-for-unreal-engine?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> PSO Precaching for Unreal Engine — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/crash-reporting-in-unreal-engine?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
   <path d="M10 14 21 3" />
   <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Crash Reporting in Unreal Engine — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/dealing-with-a-gpu-crash-when-using-unreal-engine?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
   <path d="M10 14 21 3" />
@@ -574,7 +623,7 @@ FPlatformCrashContext::<span class="hljs-built_in">SetGameData</span>(<span clas
   <path d="M8 5h13" />
   <path d="M8 12h13" />
   <path d="M8 19h13" /></svg> On this page</div>
-  <ul class="toc-list"><li class="toc-h2"><a href="#logs-and-the-output-log" data-toc-link="logs-and-the-output-log">Logs and the Output Log</a></li><li class="toc-h2"><a href="#console-pie-and-cvars" data-toc-link="console-pie-and-cvars">Console, PIE, and CVars</a></li><li class="toc-h2"><a href="#crash-reporter-and-callstacks" data-toc-link="crash-reporter-and-callstacks">Crash Reporter and callstacks</a></li><li class="toc-h3"><a href="#symbols-and-pdbs" data-toc-link="symbols-and-pdbs">Symbols and PDBs</a></li><li class="toc-h3"><a href="#gpu-crashes-device-lost-errors-and-tdr" data-toc-link="gpu-crashes-device-lost-errors-and-tdr">GPU crashes, device-lost errors, and TDR</a></li><li class="toc-h2"><a href="#attaching-a-debugger" data-toc-link="attaching-a-debugger">Attaching a debugger</a></li><li class="toc-h2"><a href="#live-coding-failures" data-toc-link="live-coding-failures">Live Coding failures</a></li><li class="toc-h2"><a href="#debugging-blueprints" data-toc-link="debugging-blueprints">Debugging Blueprints</a></li><li class="toc-h2"><a href="#common-errors-and-fixes" data-toc-link="common-errors-and-fixes">Common errors and fixes</a></li><li class="toc-h2"><a href="#diagnostic-checklist" data-toc-link="diagnostic-checklist">Diagnostic checklist</a></li><li class="toc-h2"><a href="#where-to-go-next" data-toc-link="where-to-go-next">Where to go next</a></li></ul>
+  <ul class="toc-list"><li class="toc-h2"><a href="#logs-and-the-output-log" data-toc-link="logs-and-the-output-log">Logs and the Output Log</a></li><li class="toc-h2"><a href="#console-pie-and-cvars" data-toc-link="console-pie-and-cvars">Console, PIE, and CVars</a></li><li class="toc-h2"><a href="#crash-reporter-and-callstacks" data-toc-link="crash-reporter-and-callstacks">Crash Reporter and callstacks</a></li><li class="toc-h3"><a href="#symbols-and-pdbs" data-toc-link="symbols-and-pdbs">Symbols and PDBs</a></li><li class="toc-h3"><a href="#gpu-crashes-device-lost-errors-and-tdr" data-toc-link="gpu-crashes-device-lost-errors-and-tdr">GPU crashes, device-lost errors, and TDR</a></li><li class="toc-h2"><a href="#attaching-a-debugger" data-toc-link="attaching-a-debugger">Attaching a debugger</a></li><li class="toc-h2"><a href="#live-coding-failures" data-toc-link="live-coding-failures">Live Coding failures</a></li><li class="toc-h2"><a href="#debugging-blueprints" data-toc-link="debugging-blueprints">Debugging Blueprints</a></li><li class="toc-h2"><a href="#common-errors-and-fixes" data-toc-link="common-errors-and-fixes">Common errors and fixes</a></li><li class="toc-h3"><a href="#pso-precaching-for-packaged-builds" data-toc-link="pso-precaching-for-packaged-builds">PSO precaching for packaged builds</a></li><li class="toc-h2"><a href="#diagnostic-checklist" data-toc-link="diagnostic-checklist">Diagnostic checklist</a></li><li class="toc-h2"><a href="#where-to-go-next" data-toc-link="where-to-go-next">Where to go next</a></li></ul>
   <div class="toc-progress">
     <strong>Reading progress</strong>
     <span id="toc-progress-label">0%</span>

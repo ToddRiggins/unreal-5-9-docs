@@ -5,8 +5,10 @@ section: build
 order: 5
 level: Intermediate
 tags: [debugging, troubleshooting, logs, crash-reporter, live-coding, blueprints, gpu-crash, cpp]
-updated: "2026-12-17"
+updated: "2026-12-18"
 official:
+  - title: "PSO Precaching for Unreal Engine"
+    url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/pso-precaching-for-unreal-engine?application_version=5.9"
   - title: "Crash Reporting in Unreal Engine"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/crash-reporting-in-unreal-engine?application_version=5.9"
   - title: "Dealing with a GPU Crash When Using Unreal Engine"
@@ -170,9 +172,23 @@ In PIE, **Play** runs the game, **Simulate** runs the world without the default 
 | Shaders recompile every launch or material errors after an update | Corrupted derived data cache (DDC) | Run the DDC commandlet (`-run=DerivedDataCache`, optionally `-fill`) or clear the local DDC; `-ddc=noshared` bypasses shared DDC. FileSystem DDC is deprecated in 5.9 in favor of Zen/Cloud DDC—check your DDC config. |
 | Wall of compiler errors after one header edit | Cascading UHT or include errors | Fix only the first error and rebuild. |
 
-:::missing Can't find information
-The retrieved 5.9 pages do not document a single canonical PSO precaching setup for packaged builds; verify the exact Shader Pipeline Cache settings for your renderer and project version in the engine's shader pipeline cache documentation and console variables.
-:::
+### PSO precaching for packaged builds
+
+Unreal Engine 5.9 uses **PSO Precaching** (enabled by default where `GRHISupportsPSOPrecaching` is true) to automatically collect and asynchronously compile Pipeline State Objects during `PostLoad` for `UPrimitiveComponent`s and at startup for global shaders (Slate, Deferred Lights, Cascade Particle Simulation, Volumetric Fog), avoiding first-use shader hitches without manual playthrough capture.
+
+| Console Variable | Default | Purpose |
+| --- | --- | --- |
+| `r.PSOPrecaching` | Enabled | Global toggle for automatic PSO precaching. |
+| `r.PSOPrecache.Components` | Enabled | Precache PSOs needed by primitive components across all mesh passes. |
+| `r.PSOPrecache.Resources` | Disabled | Also precache from raw assets (`UStaticMesh`, `USkinnedMesh`) when component state is not yet loaded. |
+| `r.PSOPrecache.GlobalShaders` | Enabled | Precache global compute and supported graphics shaders at startup. |
+| `r.PSOPrecache.ProxyCreationWhenPSOReady` | Enabled | Wait to create a component's render proxy until its PSOs finish compiling (marks pending PSOs high-priority). |
+| `r.PSOPrecache.ProxyCreationDelayStrategy` | `0` | When `ProxyCreationWhenPSOReady=1`: `0` skips drawing the component until ready; `1` temporarily renders with the engine's default material. |
+| `r.PSOPrecaching.WaitForHighPriorityRequestsOnly` | Disabled | Wait only on high-priority PSOs during loading while non-essential PSOs continue compiling in the background. |
+
+- **Loading screens:** Poll `FShaderPipelineCache::NumPrecompilesRemaining()` and keep your initial loading screen up until it reaches `0`. This prevents pop-in and hitches on components such as Landscape that cannot safely skip or swap to a default material.
+- **Memory & driver cache:** Compiled precache PSOs are deleted from RAM after compilation and relied on from the GPU driver's compressed cache. On D3D12 you can keep low-level PSOs with `D3D12.PSOPrecache.KeepLowLevel`, and on NVIDIA hardware you can retain recently precached PSOs in memory with `r.PSOPrecache.KeepInMemoryUntilUsed` (bounded by `r.PSOPrecache.KeepInMemoryGraphicsMaxNum` and `r.PSOPrecache.KeepInMemoryComputeMaxNum`).
+- **Thread pool:** Set `r.pso.PrecompileThreadPoolSize` or `r.pso.PrecompileThreadPoolPercentOfHardwareThreads` to dedicate a thread pool to async PSO compilation instead of sharing regular background tasks.
 
 ## Diagnostic checklist
 

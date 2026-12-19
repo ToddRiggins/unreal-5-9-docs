@@ -325,17 +325,17 @@
     <p class="lead">Unreal Engine 5.9 materials: Material Editor, PBR inputs, blend modes and shading models, material types, instances, functions, Custom HLSL, post-process materials, and the Substrate framework.</p>
     <div class="doc-meta">
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
-  <path d="M12 6v6l4 2" /></svg> 10 min read</span>
+  <path d="M12 6v6l4 2" /></svg> 11 min read</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 2,063 words</span>
+  <path d="M16 17H8" /></svg> 2,344 words</span>
       <span class="meta-pill">Beginner</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
   <rect x="3" y="3" width="18" height="18" rx="2" />
-  <path d="M3 9h18" /></svg> Updated 2026-12-17</span>
+  <path d="M3 9h18" /></svg> Updated 2026-12-18</span>
       <button class="read-state-btn" type="button" data-mark-read="rendering/materials"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
   <path d="m16 9-5.5 5.5L8 12" /></svg> <span>Mark as read</span></button>
     </div>
@@ -533,12 +533,50 @@ return saturate(dot(normalize(Normal), normalize(ViewDir)));</code></pre></div>
 <li><strong>Substrate Bytes Per Pixel</strong> (<code>r.Substrate.BytesPerPixel</code>) — 20–256 bytes per pixel for Adaptive GBuffer.</li>
 <li><strong>Closure-Per-Pixel Override</strong> — platform closure count or forced project count. <strong>Opaque material rough refraction (Experimental)</strong> needs Adaptive GBuffer and at least two closures.</li>
 </ul>
-<p>Substrate materials feed the <strong>Front Material</strong> input on the Material Output node with Substrate BSDF nodes such as <strong>Substrate Slab BSDF</strong> and layering operators. Materials using only legacy root-node inputs still work: <code>TEMPLATE_USES_SUBSTRATE</code> is 0 for legacy inputs and 1 when Front Material is connected. Substrate requires DBuffer Decals; on mobile deferred the GBuffer is not used and only DBuffer decals are supported.</p>
+<p>Substrate materials feed the <strong>Front Material</strong> input on the Material Output node with Substrate BSDF nodes such as <strong>Substrate Slab BSDF</strong> and layering operators. Materials using only legacy root-node inputs still work: <code>TEMPLATE_USES_SUBSTRATE</code> is 0 for legacy inputs and 1 when Front Material is connected. Adaptive GBuffer uses DBuffer Decals (Blendable GBuffer does not force DBuffer decals to be enabled); on mobile deferred the GBuffer is not used and only DBuffer decals are supported.</p>
 <figure class="figure bp-figure" data-graph="Material Graph"><img class="bp-diagram" src="../../../assets/blueprints/rendering-materials-substrate.svg" alt="Substrate material graph: texture and parameter nodes feed a Substrate Slab BSDF (Diffuse Albedo, Roughness, Normal), whose output connects to the Front Material input of the material output node" width="712" height="678" loading="lazy" decoding="async"><figcaption>With Substrate enabled (Beta in 5.9, requires an editor restart), surface inputs move onto BSDF nodes such as Substrate Slab BSDF. The slab connects to Front Material instead of Base Color, Roughness, and so on, and connecting it makes the material use Substrate. The slab shows only some of its inputs here; check Epic's Substrate Materials Overview for the full node catalog.</figcaption></figure>
-<div class="callout missing" role="note"><span class="callout-title">Can't find information</span>
-<p>The full Substrate node catalog and current 5.9 migration caveats were not retrievable in this workspace; the settings and pipeline behavior above are verified from the 5.9 engine headers and Substrate/Decal documentation. Check Epic's Substrate Materials Overview before converting existing master materials.</p>
-
-</div>
+<h3 id="substrate-node-catalog"><a class="heading-anchor" href="#substrate-node-catalog" aria-label="Link to Substrate node catalog">#</a>Substrate node catalog</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Nodes in 5.9</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>BSDFs</strong></td>
+<td><strong>Substrate Slab BSDF</strong> (primary, layerable), <strong>Substrate Eye BSDF</strong>, <strong>Substrate Hair BSDF</strong>, <strong>Substrate Simple Clear Coat</strong>, <strong>Substrate SingleLayerWater BSDF</strong>, <strong>Substrate Unlit BSDF</strong>, <strong>Substrate Volumetric-Fog-Cloud BSDF</strong></td>
+<td>Only <strong>Slab BSDF</strong> and <strong>Simple Clear Coat</strong> can be combined with Operators; specialized BSDFs are used standalone.</td>
+</tr>
+<tr>
+<td><strong>Operators</strong></td>
+<td><strong>Substrate Coverage Weight</strong>, <strong>Substrate Horizontal Blend</strong>, <strong>Substrate Vertical Layer</strong>, <strong>Substrate Select</strong>, <strong>Substrate Add</strong></td>
+<td>Mix or layer slabs. Enable <strong>Use Parameter Blending</strong> on operators to collapse into one closure for performance; <strong>Select</strong> enforces a single closure per pixel; avoid <strong>Add</strong> when physical plausibility matters.</td>
+</tr>
+<tr>
+<td><strong>Building Blocks</strong></td>
+<td><strong>Substrate Coated Layer</strong>, <strong>Substrate Standard Surface Opaque</strong>, <strong>Substrate Standard Surface Translucent</strong>, <strong>Substrate UE4 Default Shading</strong>, <strong>Substrate UE5 Unlit Shading</strong></td>
+<td>Inspectable Material Functions providing familiar or industry-standard parameterizations.</td>
+</tr>
+<tr>
+<td><strong>Extras</strong></td>
+<td><strong>Substrate Convert To Decal</strong>, <strong>Substrate Light Function</strong>, <strong>Substrate Post Process</strong>, <strong>Substrate UI</strong></td>
+<td>Monolithic domain-setting nodes placed right before <strong>Front Material</strong> (incompatible with Operators). <strong>Convert To Decal</strong> requires a translucent or <code>AlphaComposite</code> blend mode.</td>
+</tr>
+<tr>
+<td><strong>Helpers</strong></td>
+<td><strong>Metalness-To-DiffuseColorF0</strong>, <strong>IOR-To-F0</strong>, <strong>Flip Flop</strong>, <strong>Haziness-To-Secondary-Roughness</strong>, <strong>Rotation-To-Tangent</strong>, <strong>Thin-Film</strong>, <strong>Transmittance-To-MeanFreePath</strong>, <strong>View-Dependent-Coverage</strong></td>
+<td>Parameter conversion functions for bridging legacy workflows (such as Metallic/BaseColor) to Substrate inputs.</td>
+</tr>
+</tbody></table></div>
+<h3 id="substrate-migration-caveats-and-limitations-5-9-beta"><a class="heading-anchor" href="#substrate-migration-caveats-and-limitations-5-9-beta" aria-label="Link to Substrate migration caveats and limitations (5.9 Beta)">#</a>Substrate migration caveats and limitations (5.9 Beta)</h3>
+<ul>
+<li><strong>Existing materials stay untouched:</strong> Opening a legacy non-Substrate material in a Substrate-enabled project no longer alters it; it compiles to Substrate automatically at compile time and remains compatible with non-Substrate projects.</li>
+<li><strong>Explicit conversion is permanent:</strong> Right-clicking the root node and choosing <strong>Convert to Substrate</strong> permanently replaces the graph with Substrate nodes. Converted materials cannot be reverted and <strong>render black</strong> if Substrate is later disabled for the project.</li>
+<li><strong>Blendable vs. Adaptive GBuffer:</strong> <strong>Blendable GBuffer</strong> targets 60 Hz performance parity with non-Substrate materials, adds no cooking overhead, and does not force DBuffer decals. <strong>Adaptive GBuffer</strong> increases both shader cook time and runtime cost due to multi-closure encoding/decoding.</li>
+<li><strong>Beta status:</strong> Platform testing is incomplete (DX11 and Mac may have issues), Path Tracer support is Beta, and features/UX remain subject to change.</li>
+</ul>
 <h2 id="performance-guidelines"><a class="heading-anchor" href="#performance-guidelines" aria-label="Link to Performance guidelines">#</a>Performance guidelines</h2>
 <ul>
 <li><strong>Opaque and Masked before Translucent.</strong> Translucency costs overdraw, sorting, and separate lower-quality Lumen lighting.</li>
@@ -572,7 +610,9 @@ return saturate(dot(normalize(Normal), normalize(ViewDir)));</code></pre></div>
     <div class="source-box"><h4><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16" />
   <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg> Official sources for this guide</h4><ul><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-materials?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
   <path d="M10 14 21 3" />
-  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Unreal Engine Materials — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/substrate-materials-in-unreal-engine?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Unreal Engine Materials — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-substrate-materials-in-unreal-engine?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Overview of Substrate Materials in Unreal Engine — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/substrate-materials-in-unreal-engine?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
   <path d="M10 14 21 3" />
   <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Substrate Materials in Unreal Engine — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/decal-materials-in-unreal-engine?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
   <path d="M10 14 21 3" />
@@ -594,7 +634,7 @@ return saturate(dot(normalize(Normal), normalize(ViewDir)));</code></pre></div>
   <path d="M8 5h13" />
   <path d="M8 12h13" />
   <path d="M8 19h13" /></svg> On this page</div>
-  <ul class="toc-list"><li class="toc-h2"><a href="#the-material-editor" data-toc-link="the-material-editor">The Material Editor</a></li><li class="toc-h2"><a href="#material-types" data-toc-link="material-types">Material types</a></li><li class="toc-h3"><a href="#decals" data-toc-link="decals">Decals</a></li><li class="toc-h3"><a href="#post-process-materials" data-toc-link="post-process-materials">Post process materials</a></li><li class="toc-h2"><a href="#pbr-material-inputs" data-toc-link="pbr-material-inputs">PBR material inputs</a></li><li class="toc-h2"><a href="#blend-modes-and-shading-models" data-toc-link="blend-modes-and-shading-models">Blend modes and shading models</a></li><li class="toc-h2"><a href="#parameters-instances-and-the-pbr-workflow" data-toc-link="parameters-instances-and-the-pbr-workflow">Parameters, instances, and the PBR workflow</a></li><li class="toc-h3"><a href="#blueprint-runtime-material-instance" data-toc-link="blueprint-runtime-material-instance">Blueprint: runtime material instance</a></li><li class="toc-h2"><a href="#custom-hlsl" data-toc-link="custom-hlsl">Custom HLSL</a></li><li class="toc-h2"><a href="#substrate-materials-in-5-9" data-toc-link="substrate-materials-in-5-9">Substrate materials in 5.9</a></li><li class="toc-h2"><a href="#performance-guidelines" data-toc-link="performance-guidelines">Performance guidelines</a></li><li class="toc-h2"><a href="#pitfalls-checklist" data-toc-link="pitfalls-checklist">Pitfalls checklist</a></li><li class="toc-h2"><a href="#where-to-go-next" data-toc-link="where-to-go-next">Where to go next</a></li></ul>
+  <ul class="toc-list"><li class="toc-h2"><a href="#the-material-editor" data-toc-link="the-material-editor">The Material Editor</a></li><li class="toc-h2"><a href="#material-types" data-toc-link="material-types">Material types</a></li><li class="toc-h3"><a href="#decals" data-toc-link="decals">Decals</a></li><li class="toc-h3"><a href="#post-process-materials" data-toc-link="post-process-materials">Post process materials</a></li><li class="toc-h2"><a href="#pbr-material-inputs" data-toc-link="pbr-material-inputs">PBR material inputs</a></li><li class="toc-h2"><a href="#blend-modes-and-shading-models" data-toc-link="blend-modes-and-shading-models">Blend modes and shading models</a></li><li class="toc-h2"><a href="#parameters-instances-and-the-pbr-workflow" data-toc-link="parameters-instances-and-the-pbr-workflow">Parameters, instances, and the PBR workflow</a></li><li class="toc-h3"><a href="#blueprint-runtime-material-instance" data-toc-link="blueprint-runtime-material-instance">Blueprint: runtime material instance</a></li><li class="toc-h2"><a href="#custom-hlsl" data-toc-link="custom-hlsl">Custom HLSL</a></li><li class="toc-h2"><a href="#substrate-materials-in-5-9" data-toc-link="substrate-materials-in-5-9">Substrate materials in 5.9</a></li><li class="toc-h3"><a href="#substrate-node-catalog" data-toc-link="substrate-node-catalog">Substrate node catalog</a></li><li class="toc-h3"><a href="#substrate-migration-caveats-and-limitations-5-9-beta" data-toc-link="substrate-migration-caveats-and-limitations-5-9-beta">Substrate migration caveats and limitations (5.9 Beta)</a></li><li class="toc-h2"><a href="#performance-guidelines" data-toc-link="performance-guidelines">Performance guidelines</a></li><li class="toc-h2"><a href="#pitfalls-checklist" data-toc-link="pitfalls-checklist">Pitfalls checklist</a></li><li class="toc-h2"><a href="#where-to-go-next" data-toc-link="where-to-go-next">Where to go next</a></li></ul>
   <div class="toc-progress">
     <strong>Reading progress</strong>
     <span id="toc-progress-label">0%</span>
