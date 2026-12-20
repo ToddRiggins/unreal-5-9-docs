@@ -1,5 +1,30 @@
 [
   {
+    "date": "2026-12-20",
+    "title": "Resolved UE 5.9 packaging versioning coverage gap from official Project Settings & API docs",
+    "summary": "Verified and added official Unreal Engine 5.9 documentation for project and packaging version metadata—replacing the \"Can't find information\" gap in Packaging, Cooking & Shipping with the Project Version setting, HTTP Chunk Install Data Version, Deterministic Shader Code Order, and FNetworkVersion::SetProjectVersion.",
+    "changes": [
+      {
+        "text": "Packaging, Cooking & Shipping: documented Project Settings > Project > Description > About > Project Version (UGeneralProjectSettings::ProjectVersion), Project > Packaging > HTTP Chunk Install Data Version and Deterministic Shader Code Order, and FNetworkVersion::SetProjectVersion()",
+        "slug": "build/packaging"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Project Section of the Unreal Engine Project Settings (5.9)",
+        "url": "https://dev.epicgames.com/documentation/unreal-engine/project-section-of-the-unreal-engine-project-settings?lang=en-US"
+      },
+      {
+        "title": "UGeneralProjectSettings API Reference (5.9)",
+        "url": "https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/EngineSettings/UGeneralProjectSettings?lang=en-US"
+      },
+      {
+        "title": "FNetworkVersion::SetProjectVersion API Reference (5.9)",
+        "url": "https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/FNetworkVersion/SetProjectVersion?lang=en-US"
+      }
+    ]
+  },
+  {
     "date": "2026-12-18",
     "title": "Resolved 3 coverage gaps from official UE 5.9 docs: Lumen Performance, PSO Precaching, and Substrate",
     "summary": "Verified and added official Unreal Engine 5.9 documentation details to close three \"Can't find information\" gaps: the full Lumen scalability tiers and per-pass CVar reference (including Lumen Lite for Switch 2 and medium-spec PCs), the packaged-build PSO Precaching CVar and loading-screen reference, and the complete Substrate node catalog and migration caveats.",

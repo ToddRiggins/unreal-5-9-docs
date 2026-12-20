@@ -5,10 +5,12 @@ section: build
 order: 1
 level: Intermediate
 tags: [packaging, cooking, shipping, build-cook-run, uat, ci]
-updated: "2026-12-17"
+updated: "2026-12-20"
 official:
   - title: "Packaging Your Project"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/packaging-your-project?application_version=5.9"
+  - title: "Project Section of the Unreal Engine Project Settings"
+    url: "https://dev.epicgames.com/documentation/unreal-engine/project-section-of-the-unreal-engine-project-settings?lang=en-US"
 ---
 
 Packaging turns an Unreal Engine project into something a player can double-click: a standalone executable and its data files for a target platform such as Windows, Linux, Android, iOS, or a console. Only what the game needs at runtime is included, compiled and cooked for the platform that will run it.
@@ -160,9 +162,15 @@ Packaged builds never send reports to Epic, so `DataRouterUrl` must point at you
 
 Stamp every build with a version and changelist, and keep the build log, symbol archive, and source revision together. Naming the archive folder with that version makes it obvious which symbols match a crash report.
 
-:::missing Can't find information
-The retrieved 5.9 packaging page does not document a built-in project version field or packaging setting for version metadata; stamp the version from your build script into your game and crash context, or check Project Settings > Description in the editor.
-:::
+Unreal Engine 5.9 exposes three built-in places to record or control version metadata:
+
+| Location | Setting / API | Purpose |
+| --- | --- | --- |
+| **Project Settings > Project > Description > About** | **Project Version** (`UGeneralProjectSettings::ProjectVersion`, `GeneralProjectSettings.h`, `Config=Game`) | Sets the project's version number alongside Description, Project ID, and Project Name (informational metadata stored in `DefaultGame.ini`). |
+| **Project Settings > Project > Packaging > Packaging** | **HTTP Chunk Install Data Version** | Sets the version name for HTTP Chunk Install Data when shipping chunked installs. Pair with **Deterministic Shader Code Order** to sort shaders by hash and keep shader libraries more consistent between builds when patching (note: can adversely affect loading times). |
+| **C++ Networking (`Misc/NetworkVersion.h`)** | `FNetworkVersion::SetProjectVersion(const TCHAR* InVersion)` | Sets the project version used for networking at runtime and invalidates cached network version values. |
+
+Because **Project > Description** fields are informational and do not automatically tag build artifacts, continue stamping your version and changelist from CI into archive folder names, build logs, symbol archives, and crash context.
 
 ## Common packaging errors
 

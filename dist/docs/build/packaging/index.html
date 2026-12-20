@@ -323,17 +323,17 @@
     <p class="lead">Turn an Unreal Engine 5.9 project into a distributable build: cook content, choose a build configuration, package for Windows, Linux or mobile, and ship with confidence.</p>
     <div class="doc-meta">
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
-  <path d="M12 6v6l4 2" /></svg> 8 min read</span>
+  <path d="M12 6v6l4 2" /></svg> 9 min read</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 1,806 words</span>
+  <path d="M16 17H8" /></svg> 1,917 words</span>
       <span class="meta-pill">Intermediate</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
   <rect x="3" y="3" width="18" height="18" rx="2" />
-  <path d="M3 9h18" /></svg> Updated 2026-12-17</span>
+  <path d="M3 9h18" /></svg> Updated 2026-12-20</span>
       <button class="read-state-btn" type="button" data-mark-read="build/packaging"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
   <path d="m16 9-5.5 5.5L8 12" /></svg> <span>Mark as read</span></button>
     </div>
@@ -521,10 +521,32 @@
 <p>Packaged builds never send reports to Epic, so <code>DataRouterUrl</code> must point at your own endpoint or a crash service. See <a href="../../../docs/build/debugging-troubleshooting/index.html">Debugging &amp; Common Errors</a> for crash folders, custom context, and symbol resolution.</p>
 <h3 id="versioning"><a class="heading-anchor" href="#versioning" aria-label="Link to Versioning">#</a>Versioning</h3>
 <p>Stamp every build with a version and changelist, and keep the build log, symbol archive, and source revision together. Naming the archive folder with that version makes it obvious which symbols match a crash report.</p>
-<div class="callout missing" role="note"><span class="callout-title">Can't find information</span>
-<p>The retrieved 5.9 packaging page does not document a built-in project version field or packaging setting for version metadata; stamp the version from your build script into your game and crash context, or check Project Settings &gt; Description in the editor.</p>
-
-</div>
+<p>Unreal Engine 5.9 exposes three built-in places to record or control version metadata:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Location</th>
+<th>Setting / API</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Project Settings &gt; Project &gt; Description &gt; About</strong></td>
+<td><strong>Project Version</strong> (<code>UGeneralProjectSettings::ProjectVersion</code>, <code>GeneralProjectSettings.h</code>, <code>Config=Game</code>)</td>
+<td>Sets the project's version number alongside Description, Project ID, and Project Name (informational metadata stored in <code>DefaultGame.ini</code>).</td>
+</tr>
+<tr>
+<td><strong>Project Settings &gt; Project &gt; Packaging &gt; Packaging</strong></td>
+<td><strong>HTTP Chunk Install Data Version</strong></td>
+<td>Sets the version name for HTTP Chunk Install Data when shipping chunked installs. Pair with <strong>Deterministic Shader Code Order</strong> to sort shaders by hash and keep shader libraries more consistent between builds when patching (note: can adversely affect loading times).</td>
+</tr>
+<tr>
+<td><strong>C++ Networking (<code>Misc/NetworkVersion.h</code>)</strong></td>
+<td><code>FNetworkVersion::SetProjectVersion(const TCHAR* InVersion)</code></td>
+<td>Sets the project version used for networking at runtime and invalidates cached network version values.</td>
+</tr>
+</tbody></table></div>
+<p>Because <strong>Project &gt; Description</strong> fields are informational and do not automatically tag build artifacts, continue stamping your version and changelist from CI into archive folder names, build logs, symbol archives, and crash context.</p>
 <h2 id="common-packaging-errors"><a class="heading-anchor" href="#common-packaging-errors" aria-label="Link to Common packaging errors">#</a>Common packaging errors</h2>
 <div class="table-wrap"><table>
 <thead>
@@ -573,7 +595,9 @@
     <div class="source-box"><h4><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16" />
   <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg> Official sources for this guide</h4><ul><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/packaging-your-project?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
   <path d="M10 14 21 3" />
-  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Packaging Your Project — Epic Developer Community</a></li></ul></div>
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Packaging Your Project — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/unreal-engine/project-section-of-the-unreal-engine-project-settings?lang=en-US" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Project Section of the Unreal Engine Project Settings — Epic Developer Community</a></li></ul></div>
     <nav class="prev-next" aria-label="Previous and next guide">
     <a class="pn-card prev" href="../../../docs/world/virtual-production/index.html"><span class="pn-label"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7" />
   <path d="M19 12H5" /></svg> Previous</span><strong>Virtual Production &amp; Movie Render Graph</strong></a>
