@@ -325,17 +325,17 @@
     <p class="lead">Unreal Engine 5.9 Niagara VFX: systems, emitters, modules, renderers, parameters, events and data channels, Scratch Pad HLSL, CPU vs GPU simulation, optimization, and Gaussian Splat integration.</p>
     <div class="doc-meta">
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
-  <path d="M12 6v6l4 2" /></svg> 8 min read</span>
+  <path d="M12 6v6l4 2" /></svg> 9 min read</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 1,820 words</span>
+  <path d="M16 17H8" /></svg> 1,953 words</span>
       <span class="meta-pill">Intermediate</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
   <rect x="3" y="3" width="18" height="18" rx="2" />
-  <path d="M3 9h18" /></svg> Updated 2026-12-17</span>
+  <path d="M3 9h18" /></svg> Updated 2026-12-21</span>
       <button class="read-state-btn" type="button" data-mark-read="rendering/niagara"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
   <path d="m16 9-5.5 5.5L8 12" /></svg> <span>Mark as read</span></button>
     </div>
@@ -447,11 +447,13 @@
 </ul>
 <h2 id="events-and-data-channels"><a class="heading-anchor" href="#events-and-data-channels" aria-label="Link to Events and data channels">#</a>Events and data channels</h2>
 <p><strong>Events</strong> communicate between particles, emitters, and systems. One emitter generates an event with a payload struct; another emitter's <strong>Event Handler</strong> listens and runs a separate execution stack. Events can target one particle by ID, every particle in a system, or spawn particles. Events add overhead; within one system, an attribute reader data interface is usually faster.</p>
-<p><strong>Data channels</strong> (<code>UNiagaraDataChannel</code>, <code>UNiagaraDataChannelAsset</code>, with Reader/Writer data interfaces) provide a shared data stream between Niagara systems and gameplay code when many effects must read or write the same structured data without tight coupling. Channel assets define the data layout; Data Channel Reader and Writer data interfaces consume or produce entries.</p>
-<div class="callout missing" role="note"><span class="callout-title">Can't find information</span>
-<p>The 5.9 Data Channels reference page and exact editor field names for channel layouts were not retrieved; the classes above are verified from the local 5.9 Niagara headers. Consult the Niagara Data Channels documentation for asset setup details.</p>
-
-</div>
+<p><strong>Data channels</strong> (<code>UNiagaraDataChannel</code>, <code>UNiagaraDataChannelAsset</code>, with Reader/Writer data interfaces) provide a shared data stream between game code and Niagara Systems — or between different Niagara Systems. A primary optimization pattern is replacing many individually spawned burst effects (such as rapid weapon impacts) with a single shared continuous simulation fed through a Data Channel.</p>
+<p>Setting up a Niagara Data Channel involves three pieces:</p>
+<ul>
+<li><strong>Niagara Data Channel Asset</strong> — defines the data channel type (for example <strong>Islands</strong>, where you configure <strong>initial and max island extents</strong> and <strong>island pool size</strong>), the payload <strong>channel variables</strong> (primitives like Float or Vector 4, enumerators such as collision channel, physical surface, or Niagara Execution State, plus Chaos destruction and Niagara collision event types), and the list of Niagara Systems spawned within island bounds when events arrive.</li>
+<li><strong>Niagara System (continuous listener)</strong> — one listener system spawns per island. Configure it with <strong>Infinite Loop Behavior</strong> so it stays active while events are arriving, add a <strong>Complete if Unused</strong> module so it destroys itself after a period without events (allowing the data channel to clean up the island), and add two <strong>Scratchpad</strong> modules on the emitter: one to read payload data from the Data Channel and one to spawn particles from what was read.</li>
+<li><strong>Blueprint (or C++) writer</strong> — writes directly into the Niagara Data Channel and populates the payload variables when gameplay events occur.</li>
+</ul>
 <h2 id="blueprint-and-c"><a class="heading-anchor" href="#blueprint-and-c" aria-label="Link to Blueprint and C++">#</a>Blueprint and C++</h2>
 <div class="tabs" data-tabs="tabs-0"><div class="tab-list" role="tablist" aria-label="Choose a workflow"><button class="tab-btn" type="button" role="tab" id="tabs-0-tab-0" aria-controls="tabs-0-panel-0" aria-selected="true" data-tab-btn=""><svg class="icon tab-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"></rect>
   <path d="M7 11v4a2 2 0 0 0 2 2h4"></path>
@@ -563,7 +565,9 @@ UNiagaraComponent* FX = UNiagaraFunctionLibrary::<span class="hljs-built_in">Spa
   <path d="M10 14 21 3" />
   <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Scalability and Best Practices for Niagara — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/system-and-emitter-module-reference-for-niagara-effects-in-unreal-engine?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
   <path d="M10 14 21 3" />
-  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> System and Emitter Module Reference for Niagara Effects — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/gaussian-splats-and-niagara-in-unreal-engine?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> System and Emitter Module Reference for Niagara Effects — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/niagara-data-channels-overview?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Niagara Data Channels Overview — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/gaussian-splats-and-niagara-in-unreal-engine?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
   <path d="M10 14 21 3" />
   <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Gaussian Splats and Niagara in Unreal Engine — Epic Developer Community</a></li></ul></div>
     <nav class="prev-next" aria-label="Previous and next guide">

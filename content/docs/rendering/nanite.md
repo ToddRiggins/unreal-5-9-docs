@@ -5,12 +5,14 @@ section: rendering
 order: 3
 level: Intermediate
 tags: [nanite, geometry, displacement, tessellation, foliage, dynamic-wind, 5.9]
-updated: "2026-12-17"
+updated: "2026-12-21"
 official:
   - title: "Nanite Virtualized Geometry in Unreal Engine"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-virtualized-geometry-in-unreal-engine?application_version=5.9"
   - title: "Nanite in Unreal Engine"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-in-unreal-engine?application_version=5.9"
+  - title: "Dynamic Wind for Nanite Foliage in Unreal Engine"
+    url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/dynamic-wind-for-nanite-foliage-in-unreal-engine?application_version=5.9"
   - title: "Unreal Engine 5.9 Release Notes"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-9-release-notes?application_version=5.9"
 ---
@@ -100,25 +102,47 @@ Nanite Foliage is a set of systems that uses Nanite virtualized geometry to rend
 
 ### Dynamic Wind and Nanite Foliage (experimental, 5.9)
 
-The **Dynamic Wind** plugin (Experimental, disabled by default, category Rendering) describes itself as "extremely experimental dynamic wind support for Nanite foliage." It requires **Shader Model 6** and drives foliage through a GPU-only transform provider, so the simulation stays on the GPU and feeds skinning buffers directly.
+The **Dynamic Wind** plugin (Experimental, disabled by default) simulates wind on Nanite Foliage by driving the bones of skeletal plant meshes on the GPU via Nanite Skinning rather than World Position Offset. Each bone's mass and wind-catching area are analyzed from the mesh's source geometry and skin weights, producing two combined motions per bone: slow, springy **sway** (from drag) and fast **flutter** (from vortex shedding).
 
-Key pieces verified from the plugin headers and the 5.9 release notes:
+#### Enabling and project setup
 
-- **Two wind modes** — `DynamicWind.Mode` selects parametric cardinal wind (`0`) or a force-based GPU spring-mass integrator (`1`). The force pipeline is gated by `DynamicWind.Force.Enable` and costs nothing when disabled.
-- **Two GPU compute dispatches per frame** — an integration pass evaluates drag and per-instance forces per bone with a closed-form damped-harmonic solver; a concatenation pass walks the bone hierarchy and scatters transforms into the skinning buffer.
-- **Shared ambient animation plus promoted instances** — instances share asset-level cardinal animation by default. A force overlapping an instance promotes it to a dedicated simulation track; when the force moves away, it demotes back after a configurable grace period. Only promoted instances pay per-instance cost.
-- **Bone analysis** — an editor-time analyzer derives per-bone mass, drag area, inertia, and center of pressure from source geometry (including Nanite assembly geometry); trunk bones aggregate descendants' properties. Results are DDC-cached through an async compile pipeline.
-- **Simulation groups** on `UDynamicWindSkeletalData` expose Base/Tip frequency, settling time, max bend angle, and falloff power, tapering along the bone chain.
-- **`UDynamicWindForceComponent`** is a sphere-based force with Blueprint setters for strength, falloff, basis, swirl, cone angle, turbulence, and propagation history/speed/compression.
-- **`UDynamicWindPushCapsuleComponent`** registers a capsule that follows the component transform and `CapsuleHalfHeight`; push capsules deflect bones outward when a foliage instance overlaps the capsule volume. `Strength` defaults to `1000.0` and `PenetrationFalloff` to `1.0`; use `SetStrength` and `SetPenetrationFalloff` (or Details) so the subsystem is notified.
-- **Import and platforms** — skeletal wind data imports automatically from USD, with Blueprint/Python import APIs; the subsystem and compute shaders are disabled on ES31 platforms.
+1. Open **Edit > Plugins**, enable **Dynamic Wind** under the **Rendering** category, and restart (enabling **Procedural Vegetation Editor** also enables Dynamic Wind and brings Interchange, Interchange OpenUSD, and USD Core in the editor).
+2. Ensure the project runs at **Shader Model 6 (SM6)** (disabled on ES3.1 platforms) and enable **Project Settings > Engine > Rendering > Nanite Foliage (Experimental)** (`r.Nanite.Foliage`), then restart. Without it, PVE Nanite Assembly meshes fall back to non-Nanite rendering and Dynamic Wind skips them.
+3. For non-Nanite skeletal meshes, enable **Optimize For Instancing** in the mesh's LOD build settings.
+4. On each **Instanced Skinned Mesh** component that uses the mesh, set **Transform Provider** to a **Dynamic Wind Data** asset so it registers with the wind system.
+
+#### Authoring skeletal wind data
+
+Bones are assigned to simulation groups **only by import** (you cannot author the bone-to-group mapping by hand in the editor):
+
+- **Procedural Vegetation Editor (PVE):** choose a preset in the export's **Wind Settings** property when exporting a skeletal mesh.
+- **USD:** import through Interchange with the Dynamic Wind schema applied. Controlled by **Project Settings > Plugins > Dynamic Wind (Foliage) > Enable USD Import** (on by default; changing it requires a restart). Meshes imported before setup must be imported fresh rather than reimported.
+- **JSON:** right-click a Skeletal Mesh in the Content Browser and run the plugin's scripted asset action to import a Dynamic Wind JSON file (also callable from Blueprint and Python).
+
+The resulting **Dynamic Wind Skeletal Data** (`UDynamicWindSkeletalData`) lives in the skeletal mesh's **Asset User Data** and exposes **Is Enabled**, **Include Assembly Geometry** (default on), **Density (Bake)** (default `700` kg/m³), **Leaf Areal Density (Bake)** (default `0.6`), **Leaf Optical Depth (Bake)** (default `0.4`), **Max Active Instances** (overrides the project default of `256`), and **Simulation Groups**. Each simulation group overrides project defaults per bone chain with **Is Trunk?**, **Base/Tip Frequency Scale**, **Base/Tip Settling Time Scale**, **Base/Tip Max Bend Angle** (default `90`°), **Tip Falloff Power**, **Length Frequency Variation**, **Stiffness Compensation Scale**, **Flutter Frequency Scale**, and **Wind Response Scale** (default `1`). Changing any Bake property reanalyzes the mesh.
+
+#### Two-tier simulation, world wind, and local forces
+
+- **Shared vs. promoted instances:** plants feeling only global wind share a small set of simulations per wind direction. When a force source, push capsule, or external velocity volume reaches a plant, it is promoted to its own simulation track (up to **Max Active Instances**), then blends back after `DynamicWind.DemoteGracePeriod` (default `3` s).
+- **World wind:** from Blueprint, get the Dynamic Wind subsystem and call **Update Wind Parameters** with a **Dynamic Wind Parameters** struct (**Wind Direction**, **Wind Speed** default `5` m/s, **Wind Amplitude** default `1`, **Wind Texture**, **Flutter Wind Ramp Start/End** defaults `3`/`20` m/s, and **Flutter Frequency/Amplitude Scale Start/End**).
+- **Dynamic Wind Force Component** (`UDynamicWindForceComponent`): sphere-based air pressure (**Strength** in pascals, radius in centimeters) with four **Basis** shapes — **Radial** (**Lobe Amount**), **Directional**, **Swirl** (**Swirl Core Radius**), and **Cone** (**Cone Angle Degrees**). Blows continuously by default, or set **Base Strength Mode** to **Event Only** for bursts (**Event Type**: `Friedlander`, `Pulse`, or `Burst`; requires **Propagation History Samples** ≥ 2; trigger via **Emit Event** in Details or Blueprint `Emit Event` / `Trigger Shockwave`).
+- **Dynamic Wind Push Capsule Component** (`UDynamicWindPushCapsuleComponent`): direct contact deflection with no air (for characters or vehicles brushing foliage). **Strength** defaults to `1000` (direct force, not pressure) and **Penetration Falloff** defaults to `1` (linear; `2` quadratic).
+- **External Velocity Volumes:** register up to 4 active 3D velocity volume textures on the Dynamic Wind subsystem via **Register External Volume** and call **Update External Volume** when they move.
+
+#### Wind Mass Viewer and key CVars
+
+Open **Window > Dynamic Wind Mass Viewer** in the Skeletal Mesh Editor (opens automatically for meshes with enabled wind data) to inspect each bone's analyzed mass, drag area, resolved sway frequency/settling time, centers of mass/pressure, bone heat maps, and chain graphs.
+
+| Console Variable | Purpose |
+| --- | --- |
+| `DynamicWind.Mode` | `1` (default) runs force-based GPU simulation; `0` runs stateless parametric wind for low-end hardware. |
+| `DynamicWind.OverrideSpeed` / `OverrideAmplitude` | Override wind speed or amplitude for testing (values `< 0` disable the override). |
+| `DynamicWind.DemoteGracePeriod` | Seconds a promoted plant keeps simulating after the last force leaves (default `3`). |
+| `DynamicWind.Flutter.DebugIsolate` | `0` (default) shows both; `1` isolates flutter; `2` isolates sway. |
+| `DynamicWind.Debug.Ring.Enable` / `Bone.Enable` / `Arrow.Enable` / `Tracks` | Visualize promoted-plant rings, per-bone sway/flutter (red at bend limit), force-field arrows, and instance budget fill. |
 
 :::experimental Dynamic Wind is not a shipping system
-The plugin is marked experimental and disabled by default. Expect API and asset changes; enable it only in projects that can absorb churn, and test the wind simulation on target hardware, not just in the editor.
-:::
-
-:::missing Can't find information
-Epic has not published a dedicated 5.9 documentation page for the Dynamic Wind plugin; the details above come from the local 5.9 plugin headers and the 5.9 release notes. Exact editor UI labels for authoring simulation groups and USD import steps are therefore not documented here.
+The plugin is marked experimental and disabled by default. Each bone simulates independently as a spring (no full inter-bone constraint solver). Expect API and asset changes; enable it only in projects that can absorb churn, and test on target SM6 hardware.
 :::
 
 ## Performance and debugging

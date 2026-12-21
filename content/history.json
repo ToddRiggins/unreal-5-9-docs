@@ -1,5 +1,30 @@
 [
   {
+    "date": "2026-12-21",
+    "title": "Resolved UE 5.9 coverage gaps for Dynamic Wind (Nanite Foliage) and Niagara Data Channels",
+    "summary": "Verified and added official Unreal Engine 5.9 documentation details to close two \"Can't find information\" gaps: the full Dynamic Wind for Nanite Foliage setup, import workflows (PVE, USD, JSON), force/push-capsule/volume components, Wind Mass Viewer, and debug CVars; and the Niagara Data Channels architecture (Data Channel Asset, Islands continuous-listener system setup, and Blueprint writer).",
+    "changes": [
+      {
+        "text": "Nanite Virtualized Geometry: documented the official 5.9 Dynamic Wind workflow—enabling the plugin and r.Nanite.Foliage, PVE/USD/JSON wind-data import (and its import-only group limitation), Skeletal Mesh Asset User Data & Simulation Group settings, Dynamic Wind Force / Push Capsule / External Velocity Volume components, Wind Mass Viewer, and debug CVars",
+        "slug": "rendering/nanite"
+      },
+      {
+        "text": "Niagara Visual Effects: documented the official 5.9 Niagara Data Channels architecture—Niagara Data Channel Asset (Islands extents/pool size, payload variable types, spawned system list), continuous-listener Niagara System setup (Infinite Loop Behavior, Complete if Unused, read/spawn Scratchpad modules), and Blueprint writer flow",
+        "slug": "rendering/niagara"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Dynamic Wind for Nanite Foliage in Unreal Engine (5.9)",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/dynamic-wind-for-nanite-foliage-in-unreal-engine?application_version=5.9"
+      },
+      {
+        "title": "Niagara Data Channels Overview (5.9)",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/niagara-data-channels-overview?application_version=5.9"
+      }
+    ]
+  },
+  {
     "date": "2026-12-20",
     "title": "Resolved UE 5.9 packaging versioning coverage gap from official Project Settings & API docs",
     "summary": "Verified and added official Unreal Engine 5.9 documentation for project and packaging version metadata—replacing the \"Can't find information\" gap in Packaging, Cooking & Shipping with the Project Version setting, HTTP Chunk Install Data Version, Deterministic Shader Code Order, and FNetworkVersion::SetProjectVersion.",

@@ -5,7 +5,7 @@ section: rendering
 order: 6
 level: Intermediate
 tags: [niagara, vfx, particles, gpu-simulation, hlsl, gaussian-splats, 5.9]
-updated: "2026-12-17"
+updated: "2026-12-21"
 official:
   - title: "Overview of Niagara Effects for Unreal Engine"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-niagara-effects-for-unreal-engine?application_version=5.9"
@@ -13,6 +13,8 @@ official:
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/scalability-and-best-practices-for-niagara?application_version=5.9"
   - title: "System and Emitter Module Reference for Niagara Effects"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/system-and-emitter-module-reference-for-niagara-effects-in-unreal-engine?application_version=5.9"
+  - title: "Niagara Data Channels Overview"
+    url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/niagara-data-channels-overview?application_version=5.9"
   - title: "Gaussian Splats and Niagara in Unreal Engine"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/gaussian-splats-and-niagara-in-unreal-engine?application_version=5.9"
 ---
@@ -104,11 +106,13 @@ Parameter types are **Primitive** (numbers, vectors, colors), **Enum**, **Struct
 
 **Events** communicate between particles, emitters, and systems. One emitter generates an event with a payload struct; another emitter's **Event Handler** listens and runs a separate execution stack. Events can target one particle by ID, every particle in a system, or spawn particles. Events add overhead; within one system, an attribute reader data interface is usually faster.
 
-**Data channels** (`UNiagaraDataChannel`, `UNiagaraDataChannelAsset`, with Reader/Writer data interfaces) provide a shared data stream between Niagara systems and gameplay code when many effects must read or write the same structured data without tight coupling. Channel assets define the data layout; Data Channel Reader and Writer data interfaces consume or produce entries.
+**Data channels** (`UNiagaraDataChannel`, `UNiagaraDataChannelAsset`, with Reader/Writer data interfaces) provide a shared data stream between game code and Niagara Systems — or between different Niagara Systems. A primary optimization pattern is replacing many individually spawned burst effects (such as rapid weapon impacts) with a single shared continuous simulation fed through a Data Channel.
 
-:::missing Can't find information
-The 5.9 Data Channels reference page and exact editor field names for channel layouts were not retrieved; the classes above are verified from the local 5.9 Niagara headers. Consult the Niagara Data Channels documentation for asset setup details.
-:::
+Setting up a Niagara Data Channel involves three pieces:
+
+- **Niagara Data Channel Asset** — defines the data channel type (for example **Islands**, where you configure **initial and max island extents** and **island pool size**), the payload **channel variables** (primitives like Float or Vector 4, enumerators such as collision channel, physical surface, or Niagara Execution State, plus Chaos destruction and Niagara collision event types), and the list of Niagara Systems spawned within island bounds when events arrive.
+- **Niagara System (continuous listener)** — one listener system spawns per island. Configure it with **Infinite Loop Behavior** so it stays active while events are arriving, add a **Complete if Unused** module so it destroys itself after a period without events (allowing the data channel to clean up the island), and add two **Scratchpad** modules on the emitter: one to read payload data from the Data Channel and one to spawn particles from what was read.
+- **Blueprint (or C++) writer** — writes directly into the Niagara Data Channel and populates the payload variables when gameplay events occur.
 
 ## Blueprint and C++
 

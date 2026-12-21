@@ -325,17 +325,17 @@
     <p class="lead">Enable and use Nanite in Unreal Engine 5.9: cluster streaming, supported geometry and materials, displacement, tessellation, Nanite Foliage with the experimental Dynamic Wind plugin, and 5.9 fixes.</p>
     <div class="doc-meta">
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
-  <path d="M12 6v6l4 2" /></svg> 8 min read</span>
+  <path d="M12 6v6l4 2" /></svg> 10 min read</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 1,795 words</span>
+  <path d="M16 17H8" /></svg> 2,209 words</span>
       <span class="meta-pill">Intermediate</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
   <rect x="3" y="3" width="18" height="18" rx="2" />
-  <path d="M3 9h18" /></svg> Updated 2026-12-17</span>
+  <path d="M3 9h18" /></svg> Updated 2026-12-21</span>
       <button class="read-state-btn" type="button" data-mark-read="rendering/nanite"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
   <path d="m16 9-5.5 5.5L8 12" /></svg> <span>Mark as read</span></button>
     </div>
@@ -413,24 +413,62 @@
 <h3 id="nanite-foliage"><a class="heading-anchor" href="#nanite-foliage" aria-label="Link to Nanite Foliage">#</a>Nanite Foliage</h3>
 <p>Nanite Foliage is a set of systems that uses Nanite virtualized geometry to render dense, highly detailed foliage at scale. It combines instancing, skinned meshes, voxelization, animation, and material characteristics to produce animated foliage at a fraction of the original frame cost. Landscape Grass and Foliage Painter components can feed Nanite foliage.</p>
 <h3 id="dynamic-wind-and-nanite-foliage-experimental-5-9"><a class="heading-anchor" href="#dynamic-wind-and-nanite-foliage-experimental-5-9" aria-label="Link to Dynamic Wind and Nanite Foliage (experimental, 5.9)">#</a>Dynamic Wind and Nanite Foliage (experimental, 5.9)</h3>
-<p>The <strong>Dynamic Wind</strong> plugin (Experimental, disabled by default, category Rendering) describes itself as "extremely experimental dynamic wind support for Nanite foliage." It requires <strong>Shader Model 6</strong> and drives foliage through a GPU-only transform provider, so the simulation stays on the GPU and feeds skinning buffers directly.</p>
-<p>Key pieces verified from the plugin headers and the 5.9 release notes:</p>
+<p>The <strong>Dynamic Wind</strong> plugin (Experimental, disabled by default) simulates wind on Nanite Foliage by driving the bones of skeletal plant meshes on the GPU via Nanite Skinning rather than World Position Offset. Each bone's mass and wind-catching area are analyzed from the mesh's source geometry and skin weights, producing two combined motions per bone: slow, springy <strong>sway</strong> (from drag) and fast <strong>flutter</strong> (from vortex shedding).</p>
+<h4>Enabling and project setup</h4>
+<ol>
+<li>Open <strong>Edit &gt; Plugins</strong>, enable <strong>Dynamic Wind</strong> under the <strong>Rendering</strong> category, and restart (enabling <strong>Procedural Vegetation Editor</strong> also enables Dynamic Wind and brings Interchange, Interchange OpenUSD, and USD Core in the editor).</li>
+<li>Ensure the project runs at <strong>Shader Model 6 (SM6)</strong> (disabled on ES3.1 platforms) and enable <strong>Project Settings &gt; Engine &gt; Rendering &gt; Nanite Foliage (Experimental)</strong> (<code>r.Nanite.Foliage</code>), then restart. Without it, PVE Nanite Assembly meshes fall back to non-Nanite rendering and Dynamic Wind skips them.</li>
+<li>For non-Nanite skeletal meshes, enable <strong>Optimize For Instancing</strong> in the mesh's LOD build settings.</li>
+<li>On each <strong>Instanced Skinned Mesh</strong> component that uses the mesh, set <strong>Transform Provider</strong> to a <strong>Dynamic Wind Data</strong> asset so it registers with the wind system.</li>
+</ol>
+<h4>Authoring skeletal wind data</h4>
+<p>Bones are assigned to simulation groups <strong>only by import</strong> (you cannot author the bone-to-group mapping by hand in the editor):</p>
 <ul>
-<li><strong>Two wind modes</strong> — <code>DynamicWind.Mode</code> selects parametric cardinal wind (<code>0</code>) or a force-based GPU spring-mass integrator (<code>1</code>). The force pipeline is gated by <code>DynamicWind.Force.Enable</code> and costs nothing when disabled.</li>
-<li><strong>Two GPU compute dispatches per frame</strong> — an integration pass evaluates drag and per-instance forces per bone with a closed-form damped-harmonic solver; a concatenation pass walks the bone hierarchy and scatters transforms into the skinning buffer.</li>
-<li><strong>Shared ambient animation plus promoted instances</strong> — instances share asset-level cardinal animation by default. A force overlapping an instance promotes it to a dedicated simulation track; when the force moves away, it demotes back after a configurable grace period. Only promoted instances pay per-instance cost.</li>
-<li><strong>Bone analysis</strong> — an editor-time analyzer derives per-bone mass, drag area, inertia, and center of pressure from source geometry (including Nanite assembly geometry); trunk bones aggregate descendants' properties. Results are DDC-cached through an async compile pipeline.</li>
-<li><strong>Simulation groups</strong> on <code>UDynamicWindSkeletalData</code> expose Base/Tip frequency, settling time, max bend angle, and falloff power, tapering along the bone chain.</li>
-<li><strong><code>UDynamicWindForceComponent</code></strong> is a sphere-based force with Blueprint setters for strength, falloff, basis, swirl, cone angle, turbulence, and propagation history/speed/compression.</li>
-<li><strong><code>UDynamicWindPushCapsuleComponent</code></strong> registers a capsule that follows the component transform and <code>CapsuleHalfHeight</code>; push capsules deflect bones outward when a foliage instance overlaps the capsule volume. <code>Strength</code> defaults to <code>1000.0</code> and <code>PenetrationFalloff</code> to <code>1.0</code>; use <code>SetStrength</code> and <code>SetPenetrationFalloff</code> (or Details) so the subsystem is notified.</li>
-<li><strong>Import and platforms</strong> — skeletal wind data imports automatically from USD, with Blueprint/Python import APIs; the subsystem and compute shaders are disabled on ES31 platforms.</li>
+<li><strong>Procedural Vegetation Editor (PVE):</strong> choose a preset in the export's <strong>Wind Settings</strong> property when exporting a skeletal mesh.</li>
+<li><strong>USD:</strong> import through Interchange with the Dynamic Wind schema applied. Controlled by <strong>Project Settings &gt; Plugins &gt; Dynamic Wind (Foliage) &gt; Enable USD Import</strong> (on by default; changing it requires a restart). Meshes imported before setup must be imported fresh rather than reimported.</li>
+<li><strong>JSON:</strong> right-click a Skeletal Mesh in the Content Browser and run the plugin's scripted asset action to import a Dynamic Wind JSON file (also callable from Blueprint and Python).</li>
 </ul>
+<p>The resulting <strong>Dynamic Wind Skeletal Data</strong> (<code>UDynamicWindSkeletalData</code>) lives in the skeletal mesh's <strong>Asset User Data</strong> and exposes <strong>Is Enabled</strong>, <strong>Include Assembly Geometry</strong> (default on), <strong>Density (Bake)</strong> (default <code>700</code> kg/m³), <strong>Leaf Areal Density (Bake)</strong> (default <code>0.6</code>), <strong>Leaf Optical Depth (Bake)</strong> (default <code>0.4</code>), <strong>Max Active Instances</strong> (overrides the project default of <code>256</code>), and <strong>Simulation Groups</strong>. Each simulation group overrides project defaults per bone chain with <strong>Is Trunk?</strong>, <strong>Base/Tip Frequency Scale</strong>, <strong>Base/Tip Settling Time Scale</strong>, <strong>Base/Tip Max Bend Angle</strong> (default <code>90</code>°), <strong>Tip Falloff Power</strong>, <strong>Length Frequency Variation</strong>, <strong>Stiffness Compensation Scale</strong>, <strong>Flutter Frequency Scale</strong>, and <strong>Wind Response Scale</strong> (default <code>1</code>). Changing any Bake property reanalyzes the mesh.</p>
+<h4>Two-tier simulation, world wind, and local forces</h4>
+<ul>
+<li><strong>Shared vs. promoted instances:</strong> plants feeling only global wind share a small set of simulations per wind direction. When a force source, push capsule, or external velocity volume reaches a plant, it is promoted to its own simulation track (up to <strong>Max Active Instances</strong>), then blends back after <code>DynamicWind.DemoteGracePeriod</code> (default <code>3</code> s).</li>
+<li><strong>World wind:</strong> from Blueprint, get the Dynamic Wind subsystem and call <strong>Update Wind Parameters</strong> with a <strong>Dynamic Wind Parameters</strong> struct (<strong>Wind Direction</strong>, <strong>Wind Speed</strong> default <code>5</code> m/s, <strong>Wind Amplitude</strong> default <code>1</code>, <strong>Wind Texture</strong>, <strong>Flutter Wind Ramp Start/End</strong> defaults <code>3</code>/<code>20</code> m/s, and <strong>Flutter Frequency/Amplitude Scale Start/End</strong>).</li>
+<li><strong>Dynamic Wind Force Component</strong> (<code>UDynamicWindForceComponent</code>): sphere-based air pressure (<strong>Strength</strong> in pascals, radius in centimeters) with four <strong>Basis</strong> shapes — <strong>Radial</strong> (<strong>Lobe Amount</strong>), <strong>Directional</strong>, <strong>Swirl</strong> (<strong>Swirl Core Radius</strong>), and <strong>Cone</strong> (<strong>Cone Angle Degrees</strong>). Blows continuously by default, or set <strong>Base Strength Mode</strong> to <strong>Event Only</strong> for bursts (<strong>Event Type</strong>: <code>Friedlander</code>, <code>Pulse</code>, or <code>Burst</code>; requires <strong>Propagation History Samples</strong> ≥ 2; trigger via <strong>Emit Event</strong> in Details or Blueprint <code>Emit Event</code> / <code>Trigger Shockwave</code>).</li>
+<li><strong>Dynamic Wind Push Capsule Component</strong> (<code>UDynamicWindPushCapsuleComponent</code>): direct contact deflection with no air (for characters or vehicles brushing foliage). <strong>Strength</strong> defaults to <code>1000</code> (direct force, not pressure) and <strong>Penetration Falloff</strong> defaults to <code>1</code> (linear; <code>2</code> quadratic).</li>
+<li><strong>External Velocity Volumes:</strong> register up to 4 active 3D velocity volume textures on the Dynamic Wind subsystem via <strong>Register External Volume</strong> and call <strong>Update External Volume</strong> when they move.</li>
+</ul>
+<h4>Wind Mass Viewer and key CVars</h4>
+<p>Open <strong>Window &gt; Dynamic Wind Mass Viewer</strong> in the Skeletal Mesh Editor (opens automatically for meshes with enabled wind data) to inspect each bone's analyzed mass, drag area, resolved sway frequency/settling time, centers of mass/pressure, bone heat maps, and chain graphs.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Console Variable</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>DynamicWind.Mode</code></td>
+<td><code>1</code> (default) runs force-based GPU simulation; <code>0</code> runs stateless parametric wind for low-end hardware.</td>
+</tr>
+<tr>
+<td><code>DynamicWind.OverrideSpeed</code> / <code>OverrideAmplitude</code></td>
+<td>Override wind speed or amplitude for testing (values <code>&lt; 0</code> disable the override).</td>
+</tr>
+<tr>
+<td><code>DynamicWind.DemoteGracePeriod</code></td>
+<td>Seconds a promoted plant keeps simulating after the last force leaves (default <code>3</code>).</td>
+</tr>
+<tr>
+<td><code>DynamicWind.Flutter.DebugIsolate</code></td>
+<td><code>0</code> (default) shows both; <code>1</code> isolates flutter; <code>2</code> isolates sway.</td>
+</tr>
+<tr>
+<td><code>DynamicWind.Debug.Ring.Enable</code> / <code>Bone.Enable</code> / <code>Arrow.Enable</code> / <code>Tracks</code></td>
+<td>Visualize promoted-plant rings, per-bone sway/flutter (red at bend limit), force-field arrows, and instance budget fill.</td>
+</tr>
+</tbody></table></div>
 <div class="callout experimental" role="note"><span class="callout-title">Dynamic Wind is not a shipping system</span>
-<p>The plugin is marked experimental and disabled by default. Expect API and asset changes; enable it only in projects that can absorb churn, and test the wind simulation on target hardware, not just in the editor.</p>
-
-</div>
-<div class="callout missing" role="note"><span class="callout-title">Can't find information</span>
-<p>Epic has not published a dedicated 5.9 documentation page for the Dynamic Wind plugin; the details above come from the local 5.9 plugin headers and the 5.9 release notes. Exact editor UI labels for authoring simulation groups and USD import steps are therefore not documented here.</p>
+<p>The plugin is marked experimental and disabled by default. Each bone simulates independently as a spring (no full inter-bone constraint solver). Expect API and asset changes; enable it only in projects that can absorb churn, and test on target SM6 hardware.</p>
 
 </div>
 <h2 id="performance-and-debugging"><a class="heading-anchor" href="#performance-and-debugging" aria-label="Link to Performance and debugging">#</a>Performance and debugging</h2>
@@ -474,7 +512,9 @@
   <path d="M10 14 21 3" />
   <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Nanite Virtualized Geometry in Unreal Engine — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-in-unreal-engine?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
   <path d="M10 14 21 3" />
-  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Nanite in Unreal Engine — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-9-release-notes?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Nanite in Unreal Engine — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/dynamic-wind-for-nanite-foliage-in-unreal-engine?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Dynamic Wind for Nanite Foliage in Unreal Engine — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-9-release-notes?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
   <path d="M10 14 21 3" />
   <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Unreal Engine 5.9 Release Notes — Epic Developer Community</a></li></ul></div>
     <nav class="prev-next" aria-label="Previous and next guide">
