@@ -1,5 +1,38 @@
 [
   {
+    "date": "2026-12-22",
+    "title": "Resolved UE 5.9 coverage gaps for GAS Gameplay Effect Components and Mass Characters tuning",
+    "summary": "Verified and added official Unreal Engine 5.9 C++ API reference details to close two \"Can't find information\" gaps: all 12 built-in UGameplayEffectComponent subclasses with their exact Details-panel DisplayName labels and UPROPERTY fields, and the Mass Characters selective pawn-replication API (UMassCharacterSelectivePawnReplicationTrait, FMassCharacterClientConfig, FMassCharacterCVarRegistry, and server-side clamp bindings).",
+    "changes": [
+      {
+        "text": "Gameplay Ability System (GAS): documented all 12 UE 5.9 UGameplayEffectComponent subclasses with their exact Details-panel DisplayName labels, UPROPERTY names/types, and shared-asset/no-runtime-state architecture rules",
+        "slug": "gameplay/ability-system"
+      },
+      {
+        "text": "StateTree, Mass & Mass Characters: documented the official 5.9 MassCharactersRuntime selective pawn-replication API—UMassCharacterSettings, UGameFeatureAction_MassCharactersSetup, UMassCharacterSelectivePawnReplicationTrait, FMassCharacterClientConfig fields, mass.characters.* / mass.characters.<Prefix>.* CVar registry, and FMassCharacterClientConfigBindings server clamp ranges",
+        "slug": "gameplay/state-tree-mass"
+      }
+    ],
+    "sources": [
+      {
+        "title": "UGameplayEffectComponent API Reference (5.9)",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/GameplayAbilities/UGameplayEffectComponent?application_version=5.9"
+      },
+      {
+        "title": "MassCharactersRuntime API Reference (5.9)",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/MassCharactersRuntime?application_version=5.9"
+      },
+      {
+        "title": "FMassCharacterClientConfig API Reference (5.9)",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/MassCharactersRuntime/FMassCharacterClientConfig?application_version=5.9"
+      },
+      {
+        "title": "FMassCharacterCVarRegistry API Reference (5.9)",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/MassCharactersRuntime/FMassCharacterCVarRegistry?application_version=5.9"
+      }
+    ]
+  },
+  {
     "date": "2026-12-21",
     "title": "Resolved UE 5.9 coverage gaps for Dynamic Wind (Nanite Foliage) and Niagara Data Channels",
     "summary": "Verified and added official Unreal Engine 5.9 documentation details to close two \"Can't find information\" gaps: the full Dynamic Wind for Nanite Foliage setup, import workflows (PVE, USD, JSON), force/push-capsule/volume components, Wind Mass Viewer, and debug CVars; and the Niagara Data Channels architecture (Data Channel Asset, Islands continuous-listener system setup, and Blueprint writer).",

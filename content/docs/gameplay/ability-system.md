@@ -5,10 +5,12 @@ section: gameplay
 order: 3
 level: Advanced
 tags: [gas, gameplay-abilities, attributes, gameplay-effects, multiplayer, cpp]
-updated: "2026-12-17"
+updated: "2026-12-22"
 official:
   - title: "Gameplay Ability System for Unreal Engine"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-ability-system-for-unreal-engine?application_version=5.9"
+  - title: "UGameplayEffectComponent API Reference (5.9)"
+    url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/GameplayAbilities/UGameplayEffectComponent?application_version=5.9"
 ---
 
 The **Gameplay Ability System (GAS)** is a framework for building abilities, stats, status effects, and resource costs that works the same in single-player and in server-authoritative multiplayer. Instead of scattering damage numbers and cooldown timers across actors, GAS centralizes them in data-driven assets: abilities describe what can happen, attributes describe numeric state, and Gameplay Effects describe how values change over time.
@@ -379,9 +381,28 @@ GAS is built around server authority with optional client prediction:
 - **`UAbilitySystemGlobals`** loads global curve tables, the cue manager, and tag data on first use (`InitGlobalData()` is called once on first use per its header), so a manual startup call is optional.
 - **Only the server grants abilities and applies gameplay effects.** Clients request activation through predicted `TryActivateAbility`; the server's ASC decides.
 
-:::missing Can't find information
-The official 5.9 GAS page retrieved for this manual is a topic directory rather than a step-by-step guide, and the exact Details-panel labels for every `UGameplayEffectComponent` (such as granted-tags and immunity components) were not verified against 5.9 screenshots; rely on the `GameplayEffectComponents` class list and API reference for property names.
-:::
+## Gameplay Effect Components (`UGameplayEffectComponent`)
+
+Since UE 5.3 (and continuing in 5.9), tag rules, immunity, ability granting, and chained effects on a `UGameplayEffect` are authored as modular **Gameplay Effect Components** (`UGameplayEffectComponent`, `GameplayEffectComponent.h`) added to the Gameplay Effect's **Components** array in the Details panel.
+
+Because a `UGameplayEffectComponent` lives `Within=GameplayEffect`, **one shared instance exists per Gameplay Effect asset across all applied specs** — do not store per-instance mutable runtime state on a GEComponent. Custom GEComponents are currently implemented in native C++ by overriding lifecycle hooks such as `CanGameplayEffectApply` and `OnActiveGameplayEffectAdded`.
+
+All 12 built-in `UGameplayEffectComponent` subclasses in Unreal Engine 5.9 (with their exact `UCLASS(DisplayName)` Details-panel labels and `UPROPERTY` fields from the official 5.9 API reference):
+
+| Details-panel label (`DisplayName`) | C++ class | Key properties & behavior |
+| --- | --- | --- |
+| **Tags This Effect Has (Asset Tags)** | `UAssetTagsGameplayEffectComponent` | `InheritableAssetTags` (label: **AssetTags**) — tags owned by the Gameplay Effect asset itself; not transferred to actors. |
+| **Grant Tags to Target Actor** | `UTargetTagsGameplayEffectComponent` | `InheritableGrantedTagsContainer` (label: **Add Tags**) — tags granted to the target actor while the effect is active. |
+| **Require Tags to Apply/Continue This Effect** | `UTargetTagRequirementsGameplayEffectComponent` | `ApplicationTagRequirements`, `OngoingTagRequirements`, `RemovalTagRequirements` (`FGameplayTagRequirements`) — gates application, on/off inhibition, and removal on target tags. |
+| **Immunity to Other Effects** | `UImmunityGameplayEffectComponent` | `ImmunityQueries` (`TArray<FGameplayEffectQuery>`) — registers a handler on the ASC that blocks incoming `GameplayEffectSpec`s matching any query. |
+| **Remove Other Effects** | `URemoveOtherGameplayEffectComponent` | `RemoveGameplayEffectQueries` (`TArray<FGameplayEffectQuery>`) — removes matching active Gameplay Effects when this effect is applied. |
+| **Block Abilities with Tags** | `UBlockAbilityTagsGameplayEffectComponent` | `InheritableBlockedAbilityTagsContainer` (label: **Block Abilities w/ Tags**) — blocks activation of target abilities matching those tags. |
+| **Cancel Abilities with Tags** | `UCancelAbilityTagsGameplayEffectComponent` | `ComponentMode` (label: **Mode**, `ECancelAbilityTagsGameplayEffectComponentMode`), `InheritableCancelAbilitiesWithTagsContainer` (**Cancel Abilities With Tags**), `InheritableCancelAbilitiesWithoutTagsContainer` (**Cancel Abilities Without Tags**). |
+| **Grant Gameplay Abilities** | `UAbilitiesGameplayEffectComponent` | Grants additional Gameplay Abilities to the target while active (`AddGrantedAbilityConfig(const FGameplayAbilitySpecConfig&)`). |
+| **Apply Additional Effects** | `UAdditionalEffectsGameplayEffectComponent` | `bOnApplicationCopyDataFromOriginalSpec`, `OnApplicationGameplayEffects` (`TArray<FConditionalGameplayEffect>`), plus `OnCompleteAlways`, `OnCompleteNormal`, and `OnCompletePrematurely` (`TArray<TSubclassOf<UGameplayEffect>>`). |
+| **Chance To Apply This Effect** | `UChanceToApplyGameplayEffectComponent` | `ChanceToApplyToTarget` (`FScalableFloat`, `0.0`–`1.0` probability). |
+| **Custom Can Apply This Effect** | `UCustomCanApplyGameplayEffectComponent` | `ApplicationRequirements` (label: **Custom Application Requirement**, `TArray<TSubclassOf<UGameplayEffectCustomApplicationRequirement>>`). |
+| *(Abstract, Blueprintable)* | `UGameplayEffectUIData` | Base class (`GameplayEffectUIData.h`) for game-specific UI metadata describing a Gameplay Effect. |
 
 ## Common pitfalls
 

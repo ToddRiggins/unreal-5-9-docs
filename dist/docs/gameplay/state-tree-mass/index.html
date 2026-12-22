@@ -323,17 +323,17 @@
     <p class="lead">Unreal Engine 5.9 guide to StateTree, Mass Entity crowds, Mass Gameplay, and the new experimental Mass Characters plugin, with 5.9 completion and forced transition changes.</p>
     <div class="doc-meta">
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
-  <path d="M12 6v6l4 2" /></svg> 10 min read</span>
+  <path d="M12 6v6l4 2" /></svg> 11 min read</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 2,094 words</span>
+  <path d="M16 17H8" /></svg> 2,317 words</span>
       <span class="meta-pill">Advanced</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
   <rect x="3" y="3" width="18" height="18" rx="2" />
-  <path d="M3 9h18" /></svg> Updated 2026-12-17</span>
+  <path d="M3 9h18" /></svg> Updated 2026-12-22</span>
       <button class="read-state-btn" type="button" data-mark-read="gameplay/state-tree-mass"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
   <path d="m16 9-5.5 5.5L8 12" /></svg> <span>Mark as read</span></button>
     </div>
@@ -688,10 +688,60 @@ UMoveTargetProcessor::<span class="hljs-built_in">UMoveTargetProcessor</span>()
 <li><strong>Included</strong> (per release notes): a <strong>Game Feature setup action</strong>, animation handling, LOD and significance handling, and debug tools; plugin CVars can be driven from scalability settings.</li>
 <li><strong>Verified in 5.9 headers:</strong> <code>UGameFeatureAction_MassCharactersSetup</code> injects <code>UMassCharacterComponent</code> on the pawn and <code>UMassCharacterClientConfigComponent</code> on the PlayerController; <code>UMassCharacterSettings</code> holds <code>CharacterEntityConfigsToRegister</code>; also <code>UMassCharacterAnimationHandler</code>, <code>AMassCharacterClientBubbleInfo</code>, and processors such as <code>UMassCharacterInstanceProcessor</code> and <code>UMassCharacterPawnReplicationFilterProcessor</code>. Dependencies include Chooser, AnimToTexture, DataRegistry, WorldConditions, GameFeatures, MassGameplay, and ModularGameplay.</li>
 </ul>
-<div class="callout missing" role="note"><span class="callout-title">Can't find information</span>
-<p>The Mass Characters page is not among the retrieved 5.9 documentation pages, and exact tuning properties for the Pawn-upgrade threshold and per-client significance curves were not verified. Read <code>MassCharacterSettings.h</code>, <code>MassCharacterClientConfig.h</code>, and the plugin's CVar registry in engine source for authoritative names and defaults.</p>
-
-</div>
+<h4>Selective Pawn Replication &amp; Client Config API (5.9)</h4>
+<p>From the official 5.9 <code>MassCharactersRuntime</code> C++ API reference:</p>
+<ul>
+<li><strong>Archetype registration &amp; setup:</strong> <code>UMassCharacterSettings</code> (<code>Config=Mass</code>, DisplayName <strong>Mass Characters</strong>, <code>MassCharacterSettings.h</code>) lists <code>CharacterEntityConfigsToRegister</code> (<code>TArray&lt;TSoftObjectPtr&lt;UMassEntityConfigAsset&gt;&gt;</code>). <code>UGameFeatureAction_MassCharactersSetup</code> wires up each archetype by registering its entity config's CVar prefixes and entity template with each matching world, and injecting <code>UMassCharacterComponent</code> onto the Pawn class and <code>UMassCharacterClientConfigComponent</code> onto the <code>APlayerController</code> class via <code>UGameFrameworkComponentManager</code>.</li>
+<li><strong>Selective Pawn Replication trait:</strong> Add <code>UMassCharacterSelectivePawnReplicationTrait</code> (DisplayName <strong>Character Selective Pawn Replication</strong>, <code>MassCharacterTraits.h</code>) to an entity config to author its pawn-upgrade tuning and bind it to a CVar prefix and server-side clamp ranges (<code>FMassCharacterClientConfigBindings</code>).</li>
+<li><strong>Per-client tuning struct (<code>FMassCharacterClientConfig</code>, <code>MassCharacterClientConfig.h</code>):</strong> <code>UMassCharacterClientConfigComponent</code> (replicated to its owning client only) subscribes to each registered CVar's <code>OnChangedDelegate</code>, seeds the server on <code>BeginPlay</code>, and pushes overrides via <code>Server_SetConfig</code> to <code>UMassCharacterSubsystem</code> (stored per <code>PlayerController</code> and CVar prefix). Iris filtering is handled by <code>UMassCharacterGridFilter</code>, and per-controller Mass fidelity replication by <code>AMassCharacterClientBubbleInfo</code>.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field (<code>FMassCharacterClientConfig</code>)</th>
+<th>Type</th>
+<th>Server clamp binding (<code>FMassCharacterClientConfigBindings</code>)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>bOptedIn</code></td>
+<td><code>bool</code></td>
+<td>Starts <code>false</code> in <code>MakeInitialClientConfig()</code> so clients explicitly opt in.</td>
+</tr>
+<tr>
+<td><code>MaxPawnsPerClient</code></td>
+<td><code>int32</code></td>
+<td><code>MaxPawnsPerClientRange</code> (<code>FInt32Interval</code>)</td>
+</tr>
+<tr>
+<td><code>MinPawnsPerClient</code></td>
+<td><code>int32</code></td>
+<td><code>MinPawnsPerClientRange</code> (<code>FInt32Interval</code>)</td>
+</tr>
+<tr>
+<td><code>MinReplicatedTimeSeconds</code></td>
+<td><code>float</code></td>
+<td><code>MinReplicatedTimeSecondsRange</code> (<code>FFloatInterval</code>)</td>
+</tr>
+<tr>
+<td><code>ProximityReplicateCount</code></td>
+<td><code>int32</code></td>
+<td><code>ProximityReplicateCountRange</code> (<code>FInt32Interval</code>)</td>
+</tr>
+<tr>
+<td><code>ProximityReplicateDistance</code></td>
+<td><code>float</code></td>
+<td><code>ProximityReplicateDistanceRange</code> (<code>FFloatInterval</code>)</td>
+</tr>
+<tr>
+<td><code>SetFieldsMask</code></td>
+<td><code>uint8</code></td>
+<td>Bitmask indicating which fields in <code>FMassCharacterCVarRegistry::GetFields()</code> carry explicit client-side CVar overrides.</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>CVar naming &amp; server clamps (<code>FMassCharacterCVarRegistry</code>, <code>MassCharacterCVarRegistry.h</code>):</strong> Setting <code>CVarPrefix</code> to <code>NAME_None</code> registers global CVars under <code>mass.characters.*</code> (for example <code>mass.characters.MaxPawnsPerClient</code>); a non-empty prefix scopes CVars under <code>mass.characters.&lt;Prefix&gt;.*</code> so different archetype families can be tuned independently via scalability or <code>[PluginCVars_*]</code> / <code>[ConsoleVariables]</code> INI entries (<code>ApplyINIOverridesFromMergedConfigs()</code>). On the server, <code>ClampToBindings()</code> clamps client-reported values to each prefix's configured ranges to prevent DoS or misconfiguration. Author numeric defaults on each archetype's <code>UMassCharacterSelectivePawnReplicationTrait</code> asset or via project INI/scalability profiles.</li>
+</ul>
 <h2 id="debugging-debugdraw-in-5-9"><a class="heading-anchor" href="#debugging-debugdraw-in-5-9" aria-label="Link to Debugging: DebugDraw in 5.9">#</a>Debugging: DebugDraw in 5.9</h2>
 <p>The 5.9 release notes add the experimental <strong>DebugDraw</strong> plugin (<code>UE::DebugDraw</code>): a shader-based renderer drawing shapes and text <strong>after tonemapping</strong> through a lock-free pipeline, with wire/solid shapes, world-space thickness, and per-shape depth testing — built for very high volume (crowd and AI debugging) and keeping colors intact under post-processing. Rewind Debugger's Visual Logger track draws through DebugDraw, and <code>RewindDebugger.DebugRender.*</code> CVars are renamed <code>UE.DebugDraw.*</code> with no aliases.</p>
 <h2 id="pitfalls"><a class="heading-anchor" href="#pitfalls" aria-label="Link to Pitfalls">#</a>Pitfalls</h2>
@@ -721,7 +771,9 @@ UMoveTargetProcessor::<span class="hljs-built_in">UMoveTargetProcessor</span>()
   <path d="M10 14 21 3" />
   <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> State Tree in Unreal Engine — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-mass-gameplay-in-unreal-engine?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
   <path d="M10 14 21 3" />
-  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Overview of Mass Gameplay in Unreal Engine — Epic Developer Community</a></li></ul></div>
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Overview of Mass Gameplay in Unreal Engine — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/MassCharactersRuntime?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> MassCharactersRuntime API Reference (5.9) — Epic Developer Community</a></li></ul></div>
     <nav class="prev-next" aria-label="Previous and next guide">
     <a class="pn-card prev" href="../../../docs/gameplay/ai-navigation/index.html"><span class="pn-label"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7" />
   <path d="M19 12H5" /></svg> Previous</span><strong>AI, Behavior Trees &amp; Navigation</strong></a>

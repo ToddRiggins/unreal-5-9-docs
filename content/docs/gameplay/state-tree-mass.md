@@ -6,12 +6,14 @@ order: 8
 level: Advanced
 badge: "5.9"
 tags: [state-tree, mass-entity, mass-gameplay, mass-characters, crowds, 5.9]
-updated: "2026-12-17"
+updated: "2026-12-22"
 official:
   - title: "State Tree in Unreal Engine"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/state-tree-in-unreal-engine?application_version=5.9"
   - title: "Overview of Mass Gameplay in Unreal Engine"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-mass-gameplay-in-unreal-engine?application_version=5.9"
+  - title: "MassCharactersRuntime API Reference (5.9)"
+    url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/MassCharactersRuntime?application_version=5.9"
 ---
 
 Two systems in 5.9 target logic and scale beyond a single Pawn: **StateTree**, a hierarchical state machine combining states with behavior-tree selectors, and **Mass Entity**, a data-oriented framework that simulates thousands of lightweight agents as plain structs processed in batches. Mass Gameplay adds spawning, representation, LOD, movement, and replication, and 5.9 introduces the experimental **Mass Characters** plugin for crowds that upgrade to full Pawns when they matter.
@@ -290,9 +292,25 @@ The 5.9 **Mass Characters** plugin (`Engine/Plugins/Experimental/MassCharacters`
 - **Included** (per release notes): a **Game Feature setup action**, animation handling, LOD and significance handling, and debug tools; plugin CVars can be driven from scalability settings.
 - **Verified in 5.9 headers:** `UGameFeatureAction_MassCharactersSetup` injects `UMassCharacterComponent` on the pawn and `UMassCharacterClientConfigComponent` on the PlayerController; `UMassCharacterSettings` holds `CharacterEntityConfigsToRegister`; also `UMassCharacterAnimationHandler`, `AMassCharacterClientBubbleInfo`, and processors such as `UMassCharacterInstanceProcessor` and `UMassCharacterPawnReplicationFilterProcessor`. Dependencies include Chooser, AnimToTexture, DataRegistry, WorldConditions, GameFeatures, MassGameplay, and ModularGameplay.
 
-:::missing Can't find information
-The Mass Characters page is not among the retrieved 5.9 documentation pages, and exact tuning properties for the Pawn-upgrade threshold and per-client significance curves were not verified. Read `MassCharacterSettings.h`, `MassCharacterClientConfig.h`, and the plugin's CVar registry in engine source for authoritative names and defaults.
-:::
+#### Selective Pawn Replication & Client Config API (5.9)
+
+From the official 5.9 `MassCharactersRuntime` C++ API reference:
+
+- **Archetype registration & setup:** `UMassCharacterSettings` (`Config=Mass`, DisplayName **Mass Characters**, `MassCharacterSettings.h`) lists `CharacterEntityConfigsToRegister` (`TArray<TSoftObjectPtr<UMassEntityConfigAsset>>`). `UGameFeatureAction_MassCharactersSetup` wires up each archetype by registering its entity config's CVar prefixes and entity template with each matching world, and injecting `UMassCharacterComponent` onto the Pawn class and `UMassCharacterClientConfigComponent` onto the `APlayerController` class via `UGameFrameworkComponentManager`.
+- **Selective Pawn Replication trait:** Add `UMassCharacterSelectivePawnReplicationTrait` (DisplayName **Character Selective Pawn Replication**, `MassCharacterTraits.h`) to an entity config to author its pawn-upgrade tuning and bind it to a CVar prefix and server-side clamp ranges (`FMassCharacterClientConfigBindings`).
+- **Per-client tuning struct (`FMassCharacterClientConfig`, `MassCharacterClientConfig.h`):** `UMassCharacterClientConfigComponent` (replicated to its owning client only) subscribes to each registered CVar's `OnChangedDelegate`, seeds the server on `BeginPlay`, and pushes overrides via `Server_SetConfig` to `UMassCharacterSubsystem` (stored per `PlayerController` and CVar prefix). Iris filtering is handled by `UMassCharacterGridFilter`, and per-controller Mass fidelity replication by `AMassCharacterClientBubbleInfo`.
+
+| Field (`FMassCharacterClientConfig`) | Type | Server clamp binding (`FMassCharacterClientConfigBindings`) |
+| --- | --- | --- |
+| `bOptedIn` | `bool` | Starts `false` in `MakeInitialClientConfig()` so clients explicitly opt in. |
+| `MaxPawnsPerClient` | `int32` | `MaxPawnsPerClientRange` (`FInt32Interval`) |
+| `MinPawnsPerClient` | `int32` | `MinPawnsPerClientRange` (`FInt32Interval`) |
+| `MinReplicatedTimeSeconds` | `float` | `MinReplicatedTimeSecondsRange` (`FFloatInterval`) |
+| `ProximityReplicateCount` | `int32` | `ProximityReplicateCountRange` (`FInt32Interval`) |
+| `ProximityReplicateDistance` | `float` | `ProximityReplicateDistanceRange` (`FFloatInterval`) |
+| `SetFieldsMask` | `uint8` | Bitmask indicating which fields in `FMassCharacterCVarRegistry::GetFields()` carry explicit client-side CVar overrides. |
+
+- **CVar naming & server clamps (`FMassCharacterCVarRegistry`, `MassCharacterCVarRegistry.h`):** Setting `CVarPrefix` to `NAME_None` registers global CVars under `mass.characters.*` (for example `mass.characters.MaxPawnsPerClient`); a non-empty prefix scopes CVars under `mass.characters.<Prefix>.*` so different archetype families can be tuned independently via scalability or `[PluginCVars_*]` / `[ConsoleVariables]` INI entries (`ApplyINIOverridesFromMergedConfigs()`). On the server, `ClampToBindings()` clamps client-reported values to each prefix's configured ranges to prevent DoS or misconfiguration. Author numeric defaults on each archetype's `UMassCharacterSelectivePawnReplicationTrait` asset or via project INI/scalability profiles.
 
 ## Debugging: DebugDraw in 5.9
 
