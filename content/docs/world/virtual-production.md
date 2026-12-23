@@ -5,7 +5,7 @@ section: world
 order: 5
 level: Intermediate
 tags: [virtual-production, ndisplay, composure, movie-render-graph, in-camera-vfx, live-link, sequencer]
-updated: "2026-12-17"
+updated: "2026-12-23"
 badge: "5.9"
 official:
   - title: "In-Camera VFX Overview in Unreal Engine"
@@ -16,6 +16,8 @@ official:
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/composure?application_version=5.9"
   - title: "Movie Render Graph Nodes in Unreal Engine"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/movie-render-graph-nodes-in-unreal-engine?application_version=5.9"
+  - title: "DisplayClusterMoviePipeline API Reference (5.9)"
+    url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/DisplayClusterMoviePipeline?application_version=5.9"
 ---
 
 Virtual production in Unreal Engine 5.9 spans **real-time stage work** — LED-volume in-camera VFX, nDisplay clusters, camera tracking, and live compositing — and **offline finishing** through the Movie Render Pipeline. In 5.9, Epic highlights nDisplay ICVFX prerendering in **Movie Render Graph (MRG)**, nDisplay seamless bloom, Composure (Beta) improvements, and MRG additions such as Photoshop PSD output, 180° panoramas, an integrated queue, and much faster graph evaluation.
@@ -127,9 +129,28 @@ MRG evaluates from the Output backward (right to left); nodes closest to the Out
 Epic's older "Transitioning to Movie Render Graph from Movie Render Queue" page still lists nDisplay rendering, high-resolution rendering, the Apple ProRes plugin, and 32-bit post-process materials as unsupported in MRG. The 5.9 What's New and MRG node reference document ProRes outputs, renderer high-resolution tiling, and nDisplay ICVFX support. Treat the transition page as historical and verify in your 5.9 build.
 :::
 
-:::missing Can't find information
-The retrieved 5.9 MRG node reference does not detail the nDisplay-specific ICVFX nodes or exact Render Layer setup for LED-volume playback; the 5.9 What's New only summarizes the capability.
-:::
+### nDisplay ICVFX nodes in Movie Render Graph
+
+The **nDisplay** plugin's `DisplayClusterMoviePipeline` runtime module exposes two dedicated Movie Render Graph render pass nodes for prerendering LED-volume and ICVFX shots:
+
+- **`UDisplayClusterMovieGraphDeferredRenderPassNode`** (inherits `UMovieGraphDeferredRenderPassNode`) — nDisplay deferred render pass for MRG.
+- **`UDisplayClusterMovieGraphPathTracerRenderPassNode`** (inherits `UMovieGraphPathTracerRenderPassNode`) — nDisplay Path Tracer render pass for MRG.
+
+Both nodes expose the same nDisplay override properties (each guarded by a `bOverride_*` toggle so graphs can override per Render Layer or job):
+
+| Property (DisplayName) | Type / Values | Purpose |
+| --- | --- | --- |
+| `RootActorRef` (*Override nDisplay Actor*) / `RootActorClassRef` | `TSoftObjectPtr` / `TSoftClassPtr<ADisplayClusterRootActor>` | Selects the Display Cluster Root Actor (or class across multiple scenes) to render |
+| `AllowedNodeNamesList` (*Render Selected Nodes Only*) & `AllowedViewportNamesList` (*Render Selected Viewports Only*) | `TArray<FString>` | Restricts rendering to named cluster nodes or viewports |
+| `bApplyWarpBlend` (*Apply Warp Blend and Composite ICVFX*) | `bool` | Enables Warp Blend and ICVFX compositing in output (replaces the deprecated `EDisplayClusterMoviePipelineWarpBlendMode` enum) |
+| `bIncludeICVFXCameras` (*Include ICVFX Cameras*) | `bool` | Renders ICVFX inner-frustum cameras |
+| `bIncludeLightCardsAndChromakey` (*Include Light Cards and Chromakey*) | `bool` | Renders ICVFX light cards and chromakey elements |
+| `bIncludeOCIO` (*Include OCIO*) | `bool` | Applies the OpenColorIO configuration from nDisplay |
+| `OutputMethod` (*nDisplay Output Method*) | `EDisplayClusterMoviePipelineOutputMethod`: `PerViewportOutput`, `PerNodeOutputMapping`, `FullClusterOutputMapping`, `FrontProjection` (180° equirectangular), `FullProjection` (360° equirectangular), `CustomMeshProjection` | Chooses per-viewport textures, DCRA output-mapping layouts, or equirectangular / custom-mesh UV projection |
+| `OutputResolution` (*Override Output Resolution*) & `ResolutionScale` (*Resolution Scale*) | `FIntPoint`, `float` | Overrides output dimensions or uniformly scales viewport resolution before rendering |
+| `OverscanMode` (*Overscan Mode*) | `EDisplayClusterMoviePipelineOverscanMode`: `Default` (MRP overscan), `Viewport` (per-nDisplay-viewport overscan) | Selects which overscan configuration drives the render |
+| `StereoMode` (*Stereo Mode*) | `EDisplayClusterMoviePipelineStereoMode`: `None`, `Stereo`, `LeftEye`, `RightEye` | Configures mono, dual-eye stereo, or single-eye output |
+| `EXRLayerGrouping` (*EXR Layer Grouping*) | `EDisplayClusterMoviePipelineEXRLayerGrouping`: `None`, `Viewport`, `Node`, `Cluster` | Groups viewports into multi-layer EXR files (per viewport, per cluster node, or whole cluster) when the output node supports multi-layer EXR |
 
 ## Python automation and MCP
 

@@ -322,17 +322,17 @@
     <p class="lead">Rig, retarget, and animate characters in UE 5.9: IK Rigs and Retargeters, Control Rig solves and Modular Rigs, MetaHuman Animator 5.9, and the experimental GaiA plugin.</p>
     <div class="doc-meta">
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
-  <path d="M12 6v6l4 2" /></svg> 8 min read</span>
+  <path d="M12 6v6l4 2" /></svg> 9 min read</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 1,669 words</span>
+  <path d="M16 17H8" /></svg> 1,855 words</span>
       <span class="meta-pill">Advanced</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
   <rect x="3" y="3" width="18" height="18" rx="2" />
-  <path d="M3 9h18" /></svg> Updated 2026-12-17</span>
+  <path d="M3 9h18" /></svg> Updated 2026-12-23</span>
       <button class="read-state-btn" type="button" data-mark-read="animation/control-rig-metahuman"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
   <path d="m16 9-5.5 5.5L8 12" /></svg> <span>Mark as read</span></button>
     </div>
@@ -436,8 +436,43 @@
 <li>Fix unresolved connectors (red or <code>none</code>) with <strong>Use Selected</strong>, the hierarchy dropdown, or <strong>Auto Resolve</strong>.</li>
 </ol>
 <p>Modules execute sequentially from root to leaf on one thread; the modular rig has no VM of its own and is somewhat more expensive than a single inlined Control Rig. Python exposes <code>rig_blueprint.modular_rig_model</code> and <code>rig_blueprint.get_modular_rig_controller()</code>; C++ uses <code>UModularRig</code>, <code>FModularRigModel</code>, and <code>UModularRigController</code>.</p>
+<h3 id="controlrigphysics-api-experimental"><a class="heading-anchor" href="#controlrigphysics-api-experimental" aria-label="Link to ControlRigPhysics API (Experimental)">#</a>ControlRigPhysics API (Experimental)</h3>
+<p>The <strong>ControlRigPhysics</strong> plugin (<code>Engine/Plugins/Experimental/ControlRigPhysics</code>, depending on Control Rig and Physics Control) exposes four rig-hierarchy physics component structs and a suite of RigVM <code>FRigUnit_*</code> nodes in the official 5.9 C++ API reference:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Component struct</th>
+<th>Role in the rig hierarchy</th>
+<th>Key fields</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>FRigPhysicsSolverComponent</code></td>
+<td>Coordinates physical simulation for bodies attached beneath it</td>
+<td><code>FRigPhysicsSolverSettings</code>, <code>FRigPhysicsSimulationSpaceMotion</code>, <code>FRigPhysicsTeleportDetectionSettings</code></td>
+</tr>
+<tr>
+<td><code>FRigPhysicsBodyComponent</code></td>
+<td>Attaches a physical body to a joint/element</td>
+<td>Construction-time <code>Collision</code> (<code>FRigPhysicsCollision</code>: Box, Capsule, Sphere, Convex) and <code>Dynamics</code> (<code>FRigPhysicsDynamics</code>); runtime <code>BodyData</code> (<code>FPhysicsControlModifierData</code>), <code>KinematicTarget</code>, <code>ForceAndTorques</code>, <code>NoCollisionBodies</code></td>
+</tr>
+<tr>
+<td><code>FRigPhysicsJointComponent</code></td>
+<td>Articulation constraint between two body components</td>
+<td><code>ParentBodyComponentKey</code>, <code>ChildBodyComponentKey</code>, <code>JointData</code> (<code>FRigPhysicsJointData</code>), <code>DriveData</code> (<code>FRigPhysicsDriveData</code> motor), plus <code>FRigPhysicsConeLimit</code>, <code>FRigPhysicsLinearLimit</code>, and <code>FRigPhysicsTwistLimit</code></td>
+</tr>
+<tr>
+<td><code>FRigPhysicsControlComponent</code></td>
+<td>Drives a child body toward a target relative to a parent body</td>
+<td><code>ParentBodyComponentKey</code>, <code>ChildBodyComponentKey</code>, <code>bUseParentBodyAsDefault</code> (walks up the hierarchy for a parent body), <code>ControlData</code>, <code>ControlTarget</code>, <code>ControlMultiplier</code></td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Solver configuration (<code>FRigPhysicsSolverSettings</code>):</strong> chooses <code>SimulationSpace</code> and <code>CollisionSpace</code> via <code>ERigPhysicsSimulationSpace</code> (<code>World</code>, <code>Component</code>, or <code>SpaceBone</code> referencing <code>SpaceBone</code>), world overlap filtering via <code>ERigPhysicsWorldCollisionType</code> (<code>None</code>, <code>Static</code>, <code>Dynamic</code>, <code>All</code>), fixed timestep and iteration counts (<code>FixedTimeStep</code>, <code>MaxTimeSteps</code>, <code>PositionIterations</code>, <code>VelocityIterations</code>, <code>ProjectionIterations</code>), <code>bUseLinearJointSolver</code>, <code>bAllowCCD</code>, <code>bAutomaticallyAddPhysicsBodyComponents</code>, and automatic reset thresholds (<code>PositionThresholdForReset</code>, <code>KinematicSpeedThresholdForReset</code>, <code>KinematicAccelerationThresholdForReset</code>, <code>EvaluationIntervalThresholdForReset</code>).</li>
+<li><strong>RigVM nodes (<code>FRigUnit_*</code>):</strong> construction units add or import components (<code>FRigUnit_AddPhysicsSolver</code>, <code>FRigUnit_AddPhysicsBody</code>, <code>FRigUnit_AddPhysicsJoint</code>, <code>FRigUnit_AddPhysicsControl</code>, <code>FRigUnit_AddPhysicsComponents</code>, <code>FRigUnit_HierarchyInstantiateFromPhysicsAsset</code>, <code>FRigUnit_HierarchyImportCollisionFromPhysicsAsset</code>, <code>FRigUnit_HierarchyAutoCalculateCollision</code>), while runtime units apply forces, update control targets/strengths, toggle collisions, blend simulation weights, and read simulated transforms/velocities (<code>FRigUnit_HierarchyAddPhysicsBodyForce</code>, <code>FRigUnit_HierarchySetControlTarget</code>, <code>FRigUnit_HierarchyUpdateControlTarget</code>, <code>FRigUnit_HierarchySetPhysicsBodyPhysicsBlendWeight</code>, <code>FRigUnit_HierarchyDisableCollisionBetween</code>, <code>FRigUnit_HierarchyGetPhysicsBodyTransform</code>).</li>
+</ul>
 <div class="callout missing" role="note"><span class="callout-title">Can't find information</span>
-<p>A dedicated "Modular Control Rig Physics" documentation page was not available in the retrieved 5.9 documentation. The engine ships the <strong>ControlRigPhysics</strong> plugin (Beta, <code>Engine/Plugins/Experimental/ControlRigPhysics</code>), described as "support for physics simulation in control rig" and depending on Control Rig and Physics Control; a community forum user asked in December 2026 when Modular Control Rig Physics documentation would arrive. Treat physics modules for Modular Control Rigs as undocumented at this time.</p>
+<p>While the <code>ControlRigPhysics</code> C++ API and RigVM units are published in the 5.9 API reference above, Epic has not yet published a dedicated narrative walkthrough for authoring physics modules in Modular Control Rigs (a community forum thread in December 2026 asked when it will arrive).</p>
 
 </div>
 <h2 id="metahuman-5-9"><a class="heading-anchor" href="#metahuman-5-9" aria-label="Link to MetaHuman 5.9">#</a>MetaHuman 5.9</h2>
@@ -505,7 +540,9 @@
   <path d="M10 14 21 3" />
   <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> MetaHuman 5.9 Release Notes — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/metahuman/scripting-and-automating-metahuman-animator-in-unreal-engine?lang=en-US" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
   <path d="M10 14 21 3" />
-  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Scripting and Automating MetaHuman Animator — Epic Developer Community</a></li></ul></div>
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Scripting and Automating MetaHuman Animator — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/ControlRigPhysics?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> ControlRigPhysics API Reference (5.9) — Epic Developer Community</a></li></ul></div>
     <nav class="prev-next" aria-label="Previous and next guide">
     <a class="pn-card prev" href="../../../docs/animation/sequencer/index.html"><span class="pn-label"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7" />
   <path d="M19 12H5" /></svg> Previous</span><strong>Sequencer &amp; Cinematics</strong></a>
@@ -521,7 +558,7 @@
   <path d="M8 5h13" />
   <path d="M8 12h13" />
   <path d="M8 19h13" /></svg> On this page</div>
-  <ul class="toc-list"><li class="toc-h2"><a href="#ik-rig-and-ik-retargeting" data-toc-link="ik-rig-and-ik-retargeting">IK Rig and IK Retargeting</a></li><li class="toc-h3"><a href="#retargeting-workflow" data-toc-link="retargeting-workflow">Retargeting workflow</a></li><li class="toc-h2"><a href="#control-rig" data-toc-link="control-rig">Control Rig</a></li><li class="toc-h3"><a href="#rig-elements" data-toc-link="rig-elements">Rig elements</a></li><li class="toc-h3"><a href="#solve-directions" data-toc-link="solve-directions">Solve directions</a></li><li class="toc-h3"><a href="#animating-and-baking" data-toc-link="animating-and-baking">Animating and baking</a></li><li class="toc-h3"><a href="#modular-control-rigs" data-toc-link="modular-control-rigs">Modular Control Rigs</a></li><li class="toc-h2"><a href="#metahuman-5-9" data-toc-link="metahuman-5-9">MetaHuman 5.9</a></li><li class="toc-h3"><a href="#metahuman-animator-driven-by-agents-and-python" data-toc-link="metahuman-animator-driven-by-agents-and-python">MetaHuman Animator driven by agents and Python</a></li><li class="toc-h3"><a href="#markerless-motion-capture-beta" data-toc-link="markerless-motion-capture-beta">Markerless Motion Capture (Beta)</a></li><li class="toc-h2"><a href="#gaia-ai-assisted-animation-in-sequencer" data-toc-link="gaia-ai-assisted-animation-in-sequencer">GaiA: AI-assisted animation in Sequencer</a></li><li class="toc-h2"><a href="#pitfalls-checklist" data-toc-link="pitfalls-checklist">Pitfalls checklist</a></li><li class="toc-h2"><a href="#where-to-go-next" data-toc-link="where-to-go-next">Where to go next</a></li></ul>
+  <ul class="toc-list"><li class="toc-h2"><a href="#ik-rig-and-ik-retargeting" data-toc-link="ik-rig-and-ik-retargeting">IK Rig and IK Retargeting</a></li><li class="toc-h3"><a href="#retargeting-workflow" data-toc-link="retargeting-workflow">Retargeting workflow</a></li><li class="toc-h2"><a href="#control-rig" data-toc-link="control-rig">Control Rig</a></li><li class="toc-h3"><a href="#rig-elements" data-toc-link="rig-elements">Rig elements</a></li><li class="toc-h3"><a href="#solve-directions" data-toc-link="solve-directions">Solve directions</a></li><li class="toc-h3"><a href="#animating-and-baking" data-toc-link="animating-and-baking">Animating and baking</a></li><li class="toc-h3"><a href="#modular-control-rigs" data-toc-link="modular-control-rigs">Modular Control Rigs</a></li><li class="toc-h3"><a href="#controlrigphysics-api-experimental" data-toc-link="controlrigphysics-api-experimental">ControlRigPhysics API (Experimental)</a></li><li class="toc-h2"><a href="#metahuman-5-9" data-toc-link="metahuman-5-9">MetaHuman 5.9</a></li><li class="toc-h3"><a href="#metahuman-animator-driven-by-agents-and-python" data-toc-link="metahuman-animator-driven-by-agents-and-python">MetaHuman Animator driven by agents and Python</a></li><li class="toc-h3"><a href="#markerless-motion-capture-beta" data-toc-link="markerless-motion-capture-beta">Markerless Motion Capture (Beta)</a></li><li class="toc-h2"><a href="#gaia-ai-assisted-animation-in-sequencer" data-toc-link="gaia-ai-assisted-animation-in-sequencer">GaiA: AI-assisted animation in Sequencer</a></li><li class="toc-h2"><a href="#pitfalls-checklist" data-toc-link="pitfalls-checklist">Pitfalls checklist</a></li><li class="toc-h2"><a href="#where-to-go-next" data-toc-link="where-to-go-next">Where to go next</a></li></ul>
   <div class="toc-progress">
     <strong>Reading progress</strong>
     <span id="toc-progress-label">0%</span>

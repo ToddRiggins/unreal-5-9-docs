@@ -1,5 +1,38 @@
 [
   {
+    "date": "2026-12-23",
+    "title": "Documented UE 5.9 nDisplay Movie Render Graph nodes and ControlRigPhysics API",
+    "summary": "Verified and added official Unreal Engine 5.9 C++ API reference details to resolve the nDisplay ICVFX Movie Render Graph coverage gap and expand Modular Control Rig Physics coverage: the two nDisplay MRG render pass nodes (UDisplayClusterMovieGraphDeferredRenderPassNode and UDisplayClusterMovieGraphPathTracerRenderPassNode) with all properties and output/stereo/EXR enums, plus the ControlRigPhysics plugin's four hierarchy component structs, solver settings, and RigVM authoring/runtime units.",
+    "changes": [
+      {
+        "text": "Virtual Production & Movie Render Graph: documented UDisplayClusterMovieGraphDeferredRenderPassNode and UDisplayClusterMovieGraphPathTracerRenderPassNode from DisplayClusterMoviePipeline, including actor/node/viewport selection, Warp Blend & ICVFX compositing toggles, OCIO, output methods, overscan/stereo modes, and multi-layer EXR grouping",
+        "slug": "world/virtual-production"
+      },
+      {
+        "text": "Control Rig, Modular Rigs & MetaHuman: documented the official 5.9 ControlRigPhysics API—FRigPhysicsSolverComponent, FRigPhysicsBodyComponent, FRigPhysicsJointComponent, FRigPhysicsControlComponent, FRigPhysicsSolverSettings (simulation spaces, world collision modes, reset thresholds), and construction/runtime FRigUnit_* RigVM nodes",
+        "slug": "animation/control-rig-metahuman"
+      }
+    ],
+    "sources": [
+      {
+        "title": "DisplayClusterMoviePipeline API Reference (5.9)",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/DisplayClusterMoviePipeline?application_version=5.9"
+      },
+      {
+        "title": "UDisplayClusterMovieGraphDeferredRenderPassNode API Reference (5.9)",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/DisplayClusterMoviePipeline/UDisplayClusterM-?application_version=5.9"
+      },
+      {
+        "title": "ControlRigPhysics API Reference (5.9)",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/ControlRigPhysics?application_version=5.9"
+      },
+      {
+        "title": "FRigPhysicsSolverSettings API Reference (5.9)",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/ControlRigPhysics/FRigPhysicsSolverSettings?application_version=5.9"
+      }
+    ]
+  },
+  {
     "date": "2026-12-22",
     "title": "Resolved UE 5.9 coverage gaps for GAS Gameplay Effect Components and Mass Characters tuning",
     "summary": "Verified and added official Unreal Engine 5.9 C++ API reference details to close two \"Can't find information\" gaps: all 12 built-in UGameplayEffectComponent subclasses with their exact Details-panel DisplayName labels and UPROPERTY fields, and the Mass Characters selective pawn-replication API (UMassCharacterSelectivePawnReplicationTrait, FMassCharacterClientConfig, FMassCharacterCVarRegistry, and server-side clamp bindings).",

@@ -320,17 +320,17 @@
     <p class="lead">UE 5.9 virtual production guide: LED volume in-camera VFX, nDisplay and Switchboard, Composure real-time compositing, virtual cameras, and Movie Render Graph.</p>
     <div class="doc-meta">
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
-  <path d="M12 6v6l4 2" /></svg> 9 min read</span>
+  <path d="M12 6v6l4 2" /></svg> 10 min read</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 1,964 words</span>
+  <path d="M16 17H8" /></svg> 2,215 words</span>
       <span class="meta-pill">Intermediate</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
   <rect x="3" y="3" width="18" height="18" rx="2" />
-  <path d="M3 9h18" /></svg> Updated 2026-12-17</span>
+  <path d="M3 9h18" /></svg> Updated 2026-12-23</span>
       <button class="read-state-btn" type="button" data-mark-read="world/virtual-production"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
   <path d="m16 9-5.5 5.5L8 12" /></svg> <span>Mark as read</span></button>
     </div>
@@ -479,10 +479,77 @@
 <p>Epic's older "Transitioning to Movie Render Graph from Movie Render Queue" page still lists nDisplay rendering, high-resolution rendering, the Apple ProRes plugin, and 32-bit post-process materials as unsupported in MRG. The 5.9 What's New and MRG node reference document ProRes outputs, renderer high-resolution tiling, and nDisplay ICVFX support. Treat the transition page as historical and verify in your 5.9 build.</p>
 
 </div>
-<div class="callout missing" role="note"><span class="callout-title">Can't find information</span>
-<p>The retrieved 5.9 MRG node reference does not detail the nDisplay-specific ICVFX nodes or exact Render Layer setup for LED-volume playback; the 5.9 What's New only summarizes the capability.</p>
-
-</div>
+<h3 id="ndisplay-icvfx-nodes-in-movie-render-graph"><a class="heading-anchor" href="#ndisplay-icvfx-nodes-in-movie-render-graph" aria-label="Link to nDisplay ICVFX nodes in Movie Render Graph">#</a>nDisplay ICVFX nodes in Movie Render Graph</h3>
+<p>The <strong>nDisplay</strong> plugin's <code>DisplayClusterMoviePipeline</code> runtime module exposes two dedicated Movie Render Graph render pass nodes for prerendering LED-volume and ICVFX shots:</p>
+<ul>
+<li><strong><code>UDisplayClusterMovieGraphDeferredRenderPassNode</code></strong> (inherits <code>UMovieGraphDeferredRenderPassNode</code>) — nDisplay deferred render pass for MRG.</li>
+<li><strong><code>UDisplayClusterMovieGraphPathTracerRenderPassNode</code></strong> (inherits <code>UMovieGraphPathTracerRenderPassNode</code>) — nDisplay Path Tracer render pass for MRG.</li>
+</ul>
+<p>Both nodes expose the same nDisplay override properties (each guarded by a <code>bOverride_*</code> toggle so graphs can override per Render Layer or job):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Property (DisplayName)</th>
+<th>Type / Values</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>RootActorRef</code> (<em>Override nDisplay Actor</em>) / <code>RootActorClassRef</code></td>
+<td><code>TSoftObjectPtr</code> / <code>TSoftClassPtr&lt;ADisplayClusterRootActor&gt;</code></td>
+<td>Selects the Display Cluster Root Actor (or class across multiple scenes) to render</td>
+</tr>
+<tr>
+<td><code>AllowedNodeNamesList</code> (<em>Render Selected Nodes Only</em>) &amp; <code>AllowedViewportNamesList</code> (<em>Render Selected Viewports Only</em>)</td>
+<td><code>TArray&lt;FString&gt;</code></td>
+<td>Restricts rendering to named cluster nodes or viewports</td>
+</tr>
+<tr>
+<td><code>bApplyWarpBlend</code> (<em>Apply Warp Blend and Composite ICVFX</em>)</td>
+<td><code>bool</code></td>
+<td>Enables Warp Blend and ICVFX compositing in output (replaces the deprecated <code>EDisplayClusterMoviePipelineWarpBlendMode</code> enum)</td>
+</tr>
+<tr>
+<td><code>bIncludeICVFXCameras</code> (<em>Include ICVFX Cameras</em>)</td>
+<td><code>bool</code></td>
+<td>Renders ICVFX inner-frustum cameras</td>
+</tr>
+<tr>
+<td><code>bIncludeLightCardsAndChromakey</code> (<em>Include Light Cards and Chromakey</em>)</td>
+<td><code>bool</code></td>
+<td>Renders ICVFX light cards and chromakey elements</td>
+</tr>
+<tr>
+<td><code>bIncludeOCIO</code> (<em>Include OCIO</em>)</td>
+<td><code>bool</code></td>
+<td>Applies the OpenColorIO configuration from nDisplay</td>
+</tr>
+<tr>
+<td><code>OutputMethod</code> (<em>nDisplay Output Method</em>)</td>
+<td><code>EDisplayClusterMoviePipelineOutputMethod</code>: <code>PerViewportOutput</code>, <code>PerNodeOutputMapping</code>, <code>FullClusterOutputMapping</code>, <code>FrontProjection</code> (180° equirectangular), <code>FullProjection</code> (360° equirectangular), <code>CustomMeshProjection</code></td>
+<td>Chooses per-viewport textures, DCRA output-mapping layouts, or equirectangular / custom-mesh UV projection</td>
+</tr>
+<tr>
+<td><code>OutputResolution</code> (<em>Override Output Resolution</em>) &amp; <code>ResolutionScale</code> (<em>Resolution Scale</em>)</td>
+<td><code>FIntPoint</code>, <code>float</code></td>
+<td>Overrides output dimensions or uniformly scales viewport resolution before rendering</td>
+</tr>
+<tr>
+<td><code>OverscanMode</code> (<em>Overscan Mode</em>)</td>
+<td><code>EDisplayClusterMoviePipelineOverscanMode</code>: <code>Default</code> (MRP overscan), <code>Viewport</code> (per-nDisplay-viewport overscan)</td>
+<td>Selects which overscan configuration drives the render</td>
+</tr>
+<tr>
+<td><code>StereoMode</code> (<em>Stereo Mode</em>)</td>
+<td><code>EDisplayClusterMoviePipelineStereoMode</code>: <code>None</code>, <code>Stereo</code>, <code>LeftEye</code>, <code>RightEye</code></td>
+<td>Configures mono, dual-eye stereo, or single-eye output</td>
+</tr>
+<tr>
+<td><code>EXRLayerGrouping</code> (<em>EXR Layer Grouping</em>)</td>
+<td><code>EDisplayClusterMoviePipelineEXRLayerGrouping</code>: <code>None</code>, <code>Viewport</code>, <code>Node</code>, <code>Cluster</code></td>
+<td>Groups viewports into multi-layer EXR files (per viewport, per cluster node, or whole cluster) when the output node supports multi-layer EXR</td>
+</tr>
+</tbody></table></div>
 <h2 id="python-automation-and-mcp"><a class="heading-anchor" href="#python-automation-and-mcp" aria-label="Link to Python automation and MCP">#</a>Python automation and MCP</h2>
 <p>Example scripts ship in <code>/Engine/Plugins/MovieScene/MovieRenderPipeline/Content/Python/</code> (<code>MovieGraphCreateConfigExample.py</code>, <code>MovieGraphEditorExample.py</code>, <code>MovieGraphEditorExampleHelpers.py</code>).</p>
 <div class="code-block"><div class="cb-head"><span class="cb-lang">Python</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> unreal
@@ -516,7 +583,9 @@ graph = job.<span class="hljs-title function_ invoke__">get_graph_preset</span>(
   <path d="M10 14 21 3" />
   <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Composure — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/movie-render-graph-nodes-in-unreal-engine?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
   <path d="M10 14 21 3" />
-  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Movie Render Graph Nodes in Unreal Engine — Epic Developer Community</a></li></ul></div>
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Movie Render Graph Nodes in Unreal Engine — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/DisplayClusterMoviePipeline?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> DisplayClusterMoviePipeline API Reference (5.9) — Epic Developer Community</a></li></ul></div>
     <nav class="prev-next" aria-label="Previous and next guide">
     <a class="pn-card prev" href="../../../docs/world/instancing-large-worlds/index.html"><span class="pn-label"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7" />
   <path d="M19 12H5" /></svg> Previous</span><strong>Instancing &amp; Large Worlds</strong></a>
@@ -532,7 +601,7 @@ graph = job.<span class="hljs-title function_ invoke__">get_graph_preset</span>(
   <path d="M8 5h13" />
   <path d="M8 12h13" />
   <path d="M8 19h13" /></svg> On this page</div>
-  <ul class="toc-list"><li class="toc-h2"><a href="#in-camera-vfx-and-the-led-volume" data-toc-link="in-camera-vfx-and-the-led-volume">In-camera VFX and the LED volume</a></li><li class="toc-h2"><a href="#ndisplay-beta-and-switchboard" data-toc-link="ndisplay-beta-and-switchboard">nDisplay (Beta) and Switchboard</a></li><li class="toc-h2"><a href="#composure-beta-in-5-9" data-toc-link="composure-beta-in-5-9">Composure (Beta) in 5.9</a></li><li class="toc-h2"><a href="#virtual-cameras-and-live-link" data-toc-link="virtual-cameras-and-live-link">Virtual cameras and Live Link</a></li><li class="toc-h2"><a href="#movie-render-graph-vs-movie-render-queue" data-toc-link="movie-render-graph-vs-movie-render-queue">Movie Render Graph vs Movie Render Queue</a></li><li class="toc-h3"><a href="#5-9-movie-render-pipeline-changes" data-toc-link="5-9-movie-render-pipeline-changes">5.9 Movie Render Pipeline changes</a></li><li class="toc-h2"><a href="#python-automation-and-mcp" data-toc-link="python-automation-and-mcp">Python automation and MCP</a></li><li class="toc-h2"><a href="#workflow-checklist-and-pitfalls" data-toc-link="workflow-checklist-and-pitfalls">Workflow checklist and pitfalls</a></li></ul>
+  <ul class="toc-list"><li class="toc-h2"><a href="#in-camera-vfx-and-the-led-volume" data-toc-link="in-camera-vfx-and-the-led-volume">In-camera VFX and the LED volume</a></li><li class="toc-h2"><a href="#ndisplay-beta-and-switchboard" data-toc-link="ndisplay-beta-and-switchboard">nDisplay (Beta) and Switchboard</a></li><li class="toc-h2"><a href="#composure-beta-in-5-9" data-toc-link="composure-beta-in-5-9">Composure (Beta) in 5.9</a></li><li class="toc-h2"><a href="#virtual-cameras-and-live-link" data-toc-link="virtual-cameras-and-live-link">Virtual cameras and Live Link</a></li><li class="toc-h2"><a href="#movie-render-graph-vs-movie-render-queue" data-toc-link="movie-render-graph-vs-movie-render-queue">Movie Render Graph vs Movie Render Queue</a></li><li class="toc-h3"><a href="#5-9-movie-render-pipeline-changes" data-toc-link="5-9-movie-render-pipeline-changes">5.9 Movie Render Pipeline changes</a></li><li class="toc-h3"><a href="#ndisplay-icvfx-nodes-in-movie-render-graph" data-toc-link="ndisplay-icvfx-nodes-in-movie-render-graph">nDisplay ICVFX nodes in Movie Render Graph</a></li><li class="toc-h2"><a href="#python-automation-and-mcp" data-toc-link="python-automation-and-mcp">Python automation and MCP</a></li><li class="toc-h2"><a href="#workflow-checklist-and-pitfalls" data-toc-link="workflow-checklist-and-pitfalls">Workflow checklist and pitfalls</a></li></ul>
   <div class="toc-progress">
     <strong>Reading progress</strong>
     <span id="toc-progress-label">0%</span>

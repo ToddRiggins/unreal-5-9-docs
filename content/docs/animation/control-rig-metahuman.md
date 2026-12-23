@@ -5,7 +5,7 @@ section: animation
 order: 4
 level: Advanced
 tags: [control-rig, ik-rig, retargeting, modular-rig, metahuman, metahuman-animator, gaia]
-updated: "2026-12-17"
+updated: "2026-12-23"
 badge: "5.9"
 official:
   - title: "IK Rig Editor"
@@ -26,6 +26,8 @@ official:
     url: "https://dev.epicgames.com/documentation/metahuman/metahuman-5-9-release-notes-in-unreal-engine?lang=en-US"
   - title: "Scripting and Automating MetaHuman Animator"
     url: "https://dev.epicgames.com/documentation/metahuman/scripting-and-automating-metahuman-animator-in-unreal-engine?lang=en-US"
+  - title: "ControlRigPhysics API Reference (5.9)"
+    url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/ControlRigPhysics?application_version=5.9"
 ---
 
 Above the core animation pipeline sit three workflows: **IK Rig and Control Rig** for rigging, retargeting, and procedural posing; **MetaHuman Animator** for capturing facial and body performance; and **GaiA**, the experimental 5.9 plugin that generates animation inside Sequencer. All build on assets from [Animation Pipeline Overview](doc:animation/overview).
@@ -96,8 +98,22 @@ In C++, Control Rig runs through `UControlRig` (derived from `URigVMHost`) or `U
 
 Modules execute sequentially from root to leaf on one thread; the modular rig has no VM of its own and is somewhat more expensive than a single inlined Control Rig. Python exposes `rig_blueprint.modular_rig_model` and `rig_blueprint.get_modular_rig_controller()`; C++ uses `UModularRig`, `FModularRigModel`, and `UModularRigController`.
 
+### ControlRigPhysics API (Experimental)
+
+The **ControlRigPhysics** plugin (`Engine/Plugins/Experimental/ControlRigPhysics`, depending on Control Rig and Physics Control) exposes four rig-hierarchy physics component structs and a suite of RigVM `FRigUnit_*` nodes in the official 5.9 C++ API reference:
+
+| Component struct | Role in the rig hierarchy | Key fields |
+| --- | --- | --- |
+| `FRigPhysicsSolverComponent` | Coordinates physical simulation for bodies attached beneath it | `FRigPhysicsSolverSettings`, `FRigPhysicsSimulationSpaceMotion`, `FRigPhysicsTeleportDetectionSettings` |
+| `FRigPhysicsBodyComponent` | Attaches a physical body to a joint/element | Construction-time `Collision` (`FRigPhysicsCollision`: Box, Capsule, Sphere, Convex) and `Dynamics` (`FRigPhysicsDynamics`); runtime `BodyData` (`FPhysicsControlModifierData`), `KinematicTarget`, `ForceAndTorques`, `NoCollisionBodies` |
+| `FRigPhysicsJointComponent` | Articulation constraint between two body components | `ParentBodyComponentKey`, `ChildBodyComponentKey`, `JointData` (`FRigPhysicsJointData`), `DriveData` (`FRigPhysicsDriveData` motor), plus `FRigPhysicsConeLimit`, `FRigPhysicsLinearLimit`, and `FRigPhysicsTwistLimit` |
+| `FRigPhysicsControlComponent` | Drives a child body toward a target relative to a parent body | `ParentBodyComponentKey`, `ChildBodyComponentKey`, `bUseParentBodyAsDefault` (walks up the hierarchy for a parent body), `ControlData`, `ControlTarget`, `ControlMultiplier` |
+
+- **Solver configuration (`FRigPhysicsSolverSettings`):** chooses `SimulationSpace` and `CollisionSpace` via `ERigPhysicsSimulationSpace` (`World`, `Component`, or `SpaceBone` referencing `SpaceBone`), world overlap filtering via `ERigPhysicsWorldCollisionType` (`None`, `Static`, `Dynamic`, `All`), fixed timestep and iteration counts (`FixedTimeStep`, `MaxTimeSteps`, `PositionIterations`, `VelocityIterations`, `ProjectionIterations`), `bUseLinearJointSolver`, `bAllowCCD`, `bAutomaticallyAddPhysicsBodyComponents`, and automatic reset thresholds (`PositionThresholdForReset`, `KinematicSpeedThresholdForReset`, `KinematicAccelerationThresholdForReset`, `EvaluationIntervalThresholdForReset`).
+- **RigVM nodes (`FRigUnit_*`):** construction units add or import components (`FRigUnit_AddPhysicsSolver`, `FRigUnit_AddPhysicsBody`, `FRigUnit_AddPhysicsJoint`, `FRigUnit_AddPhysicsControl`, `FRigUnit_AddPhysicsComponents`, `FRigUnit_HierarchyInstantiateFromPhysicsAsset`, `FRigUnit_HierarchyImportCollisionFromPhysicsAsset`, `FRigUnit_HierarchyAutoCalculateCollision`), while runtime units apply forces, update control targets/strengths, toggle collisions, blend simulation weights, and read simulated transforms/velocities (`FRigUnit_HierarchyAddPhysicsBodyForce`, `FRigUnit_HierarchySetControlTarget`, `FRigUnit_HierarchyUpdateControlTarget`, `FRigUnit_HierarchySetPhysicsBodyPhysicsBlendWeight`, `FRigUnit_HierarchyDisableCollisionBetween`, `FRigUnit_HierarchyGetPhysicsBodyTransform`).
+
 :::missing Can't find information
-A dedicated "Modular Control Rig Physics" documentation page was not available in the retrieved 5.9 documentation. The engine ships the **ControlRigPhysics** plugin (Beta, `Engine/Plugins/Experimental/ControlRigPhysics`), described as "support for physics simulation in control rig" and depending on Control Rig and Physics Control; a community forum user asked in December 2026 when Modular Control Rig Physics documentation would arrive. Treat physics modules for Modular Control Rigs as undocumented at this time.
+While the `ControlRigPhysics` C++ API and RigVM units are published in the 5.9 API reference above, Epic has not yet published a dedicated narrative walkthrough for authoring physics modules in Modular Control Rigs (a community forum thread in December 2026 asked when it will arrive).
 :::
 
 ## MetaHuman 5.9
