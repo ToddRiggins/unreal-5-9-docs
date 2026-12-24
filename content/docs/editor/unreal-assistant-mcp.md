@@ -5,7 +5,7 @@ section: editor
 order: 5
 level: Intermediate
 tags: [ai, mcp, unreal-assistant, automation, experimental]
-updated: "2026-12-17"
+updated: "2026-12-24"
 badge: "Experimental · 5.9"
 official:
   - title: "Unreal MCP in Unreal Editor"
@@ -14,6 +14,10 @@ official:
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/run-external-ai-agents-in-the-unreal-assistant-panel-in-unreal-engine?application_version=5.9"
   - title: "AI Features, Tools, and Plugins in Unreal Engine"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/ai-features-tools-and-plugins-in-unreal-engine?application_version=5.9"
+  - title: "Using Python with AI Agents in Unreal Engine"
+    url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/using-python-with-ai-agents-in-unreal-engine?application_version=5.9"
+  - title: "Working with PCG and LLMs Using Unreal MCP"
+    url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/working-with-pcg-and-llms-using-unreal-mcp-in-unreal-engine?application_version=5.9"
 ---
 
 Unreal Engine 5.9 brings AI agents into the editor through two features: **Unreal Assistant**, the chat panel hosting an agent inside the editor, and **Unreal MCP**, the Model Context Protocol server exposing editor toolsets to compatible clients. Both are Experimental; APIs and data formats can change.
@@ -82,6 +86,21 @@ By default **tool search** keeps `tools/list` small: clients get four meta-tools
 4. **Build in small steps.** Example: "Create `/Game/RelicRun/Maps/L_RelicRun`, add a 60 m × 60 m floor at Z = 0 and a Player Start, light it as dusk with dynamic lighting, and explain each step." Audit Required Actions.
 5. **Make the agent prove it.** Require Python checks that print stamped PASS/FAIL lines to the Output Log, and confirm one check can fail on purpose. Test feel in PIE with `stat fps` (see [Play In Editor, Simulation & Debugging](doc:editor/play-in-editor)).
 6. **Review and commit.** Inspect the diff and level, then commit via source control.
+
+## Python scripting, custom toolsets, and agent skills
+
+With the **Python Editor Script Plugin** enabled alongside Unreal MCP, agents can both run editor Python and invoke custom Python-authored toolsets and skills.
+
+- **Running Python through `PythonScriptingTools` (in `EditorToolset`):** `execute_python` runs async editor Python under the `Execute` access mode; `search_symbols`, `get_symbol`, and `grep_stubs` inspect the Python API; `read_me` is intended to be called once per conversation.
+  - All imports must be at the top level and star imports (`from module import *`) are rejected with a line number before execution.
+  - The tool returns the final expression's value (or awaited value if it is an `await`); `print` output goes to the Output Log under `LogPython`, not the tool result.
+  - Scripts can invoke other MCP tools with `await call_tool(name, **arguments)`; results are validated against the tool's output schema (reading a missing field raises `KeyError` listing available fields).
+  - For bulk edits (such as building a widget tree or creating many Material Instances), prompt the agent to run **one Python script** rather than many individual tool calls; keep individual tool calls for inspection, screenshots, and compile errors.
+- **Writing toolsets in Python:** place a module in a plugin's `Content/Python` folder, decorate a `unreal.ToolsetDefinition` subclass with `@unreal.uclass()`, and decorate each exposed method with `@toolset_registry.tool_call(mode=...)` (`unreal.ToolAccessMode.READ`, `WRITE`, or `EXECUTE`) and `@staticmethod`.
+  - Parameter and return type hints generate the JSON schema (`list[T]`, `dict[str, V]`, `set[T]`, `T | None`), Google-style `Args:`/`Returns:` docstrings supply descriptions, `async def` is supported for long-running work, and raised exceptions return to the client as tool errors.
+  - Register the toolset from the plugin's `init_unreal.py` using `Registration([MyTools]).register()` from `toolset_registry.registration`, and register unit tests under `<package>/tests/` with `register_test_runner('<package>.tests', '<Automation.Path>')`. After editing a Python toolset, reload the module and run `ModelContextProtocol.RefreshTools` (clients may need to reconnect).
+- **Writing and filtering agent skills:** an agent skill is a named set of workflow instructions loaded on demand. In Python, decorate a `unreal.AgentSkill` subclass with `@agent_skill` from `toolset_registry.agent_skill`, put trigger guidance in the class docstring, and set `instructions` — skills are discovered automatically without registration. Control which skills are visible to agents with **Agent Skill Blocked Names** and **Agent Skill Allowed Names** under **Editor Preferences > Plugins > Toolset Registry**.
+- **PCG + LLM workflow:** for graph generation, Data View attribute inspection, and the eight built-in PCG agent skills (`Skill_PCGGraphGeneration`, `Skill_PCGBiomeCore`, and more), see [Procedural Content Generation (PCG)](doc:world/pcg).
 
 ## Performance and Fab notes
 

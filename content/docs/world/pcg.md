@@ -5,8 +5,10 @@ section: world
 order: 3
 level: Intermediate
 tags: [pcg, procedural, graph, scatter, runtime-generation, hierarchical-generation]
-updated: "2026-12-17"
+updated: "2026-12-24"
 official:
+  - title: "Working with PCG and LLMs Using Unreal MCP"
+    url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/working-with-pcg-and-llms-using-unreal-mcp-in-unreal-engine?application_version=5.9"
   - title: "Procedural Content Generation Framework"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/procedural-content-generation-framework-in-unreal-engine?application_version=5.9"
   - title: "PCG Editor Mode in Unreal Engine"
@@ -180,6 +182,30 @@ PCG Editor Mode tools spawn their working Actor in the **current level** instead
 | `pcg.FrameTime` / `pcg.EditorFrameTime` | Per-frame PCG budget (16.667 ms / 50 ms default) |
 
 The **Debug Object Tree** labels each local component with its grid size; selecting one shows grid sizes on all nodes and grays out branches on other grids.
+
+## PCG with LLMs and Unreal MCP (5.9)
+
+Unreal Engine 5.9 includes a dedicated **PCG Toolset** (`PCGToolset`) for driving PCG graph creation and inspection through [Unreal MCP](doc:editor/unreal-assistant-mcp).
+
+- **Setup:** enable **Unreal MCP**, **PCGToolset**, and **EditorToolset** (so the LLM can read your current Content Browser and Level Editor selections directly instead of issuing chains of discovery calls). Optionally enable **Semantic Search** and **Semantic Search Toolset**, add an OpenAI-compatible embedding API key under **Editor Preferences > Plugins > Semantic Search**, and index assets via the Content Browser AI toggle.
+- **Example graphs:** register your own reference folders under **Project Settings > Plugins > PCG Toolset > Example Graph Directories**, or point the LLM at the PCG plugin's `SampleContent` folder so it adapts verified graph patterns.
+- **Inspecting attributes with Data View:** the LLM cannot read generated PCG point attributes directly; prompt it to use the **Data View** tool. The first request enables inspection on the target node, so the graph must run again before point data is returned. Ask for a specific attribute and point range to keep responses small; nodes that execute multiple times (such as inside loops) are not yet supported.
+- **Supervised, narrow execution:** ask the LLM for a step-by-step plan before large edits, work on **one graph at a time**, and avoid broad multi-graph or full-dataset inspections through MCP.
+
+### Built-in PCG agent skills
+
+Ask your LLM to list available skills or load a specific skill directly (filter allowed/blocked skills under **Editor Preferences > Plugins > Toolset Registry**):
+
+| Skill | When to use it |
+| --- | --- |
+| `Skill_PCGGraphGeneration` | Foundational PCG graph authoring and node/attribute conventions |
+| `Skill_PCGShapeGrammarDefinition` | Rule-driven modular sequences along paths (facades, corridors, street furniture) |
+| `Skill_PCGMeshPartition` | Authoring PCG graphs for Mesh Terrain (Mesh Partition) layer order and material weight channels |
+| `Skill_PCGInstancingOnMeshActor` | Surface detail scatter via the `Scatter_points_onto_Mesh_Actor` Poisson template with point-count guardrails |
+| `Skill_PCGBiomeCore` | Full biome creation chain (definition, assets, generator, filter); requires **PCG Biome Core** plugin |
+| `Skill_PCGBiomeCoreRefinement` | Troubleshooting existing biomes that produce zero points or partial coverage |
+| `Skill_PCGAssetZoo` | Generating an `Asset_grid_with_Frame` review grid for a set of meshes |
+| `Skill_InstantLevelOperations` | One-off batch level scatter or alignment without creating a persistent PCG graph |
 
 ## Performance and limitations
 

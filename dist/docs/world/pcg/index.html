@@ -320,17 +320,17 @@
     <p class="lead">Use the UE 5.9 PCG Framework: graphs, points, surfaces, splines, subgraphs, PCG Editor Mode, partitioned and runtime generation, debugging, and performance tips.</p>
     <div class="doc-meta">
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
-  <path d="M12 6v6l4 2" /></svg> 10 min read</span>
+  <path d="M12 6v6l4 2" /></svg> 11 min read</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 2,065 words</span>
+  <path d="M16 17H8" /></svg> 2,408 words</span>
       <span class="meta-pill">Intermediate</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
   <rect x="3" y="3" width="18" height="18" rx="2" />
-  <path d="M3 9h18" /></svg> Updated 2026-12-17</span>
+  <path d="M3 9h18" /></svg> Updated 2026-12-24</span>
       <button class="read-state-btn" type="button" data-mark-read="world/pcg"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
   <path d="m16 9-5.5 5.5L8 12" /></svg> <span>Mark as read</span></button>
     </div>
@@ -540,6 +540,56 @@
 </tr>
 </tbody></table></div>
 <p>The <strong>Debug Object Tree</strong> labels each local component with its grid size; selecting one shows grid sizes on all nodes and grays out branches on other grids.</p>
+<h2 id="pcg-with-llms-and-unreal-mcp-5-9"><a class="heading-anchor" href="#pcg-with-llms-and-unreal-mcp-5-9" aria-label="Link to PCG with LLMs and Unreal MCP (5.9)">#</a>PCG with LLMs and Unreal MCP (5.9)</h2>
+<p>Unreal Engine 5.9 includes a dedicated <strong>PCG Toolset</strong> (<code>PCGToolset</code>) for driving PCG graph creation and inspection through <a href="../../../docs/editor/unreal-assistant-mcp/index.html">Unreal MCP</a>.</p>
+<ul>
+<li><strong>Setup:</strong> enable <strong>Unreal MCP</strong>, <strong>PCGToolset</strong>, and <strong>EditorToolset</strong> (so the LLM can read your current Content Browser and Level Editor selections directly instead of issuing chains of discovery calls). Optionally enable <strong>Semantic Search</strong> and <strong>Semantic Search Toolset</strong>, add an OpenAI-compatible embedding API key under <strong>Editor Preferences &gt; Plugins &gt; Semantic Search</strong>, and index assets via the Content Browser AI toggle.</li>
+<li><strong>Example graphs:</strong> register your own reference folders under <strong>Project Settings &gt; Plugins &gt; PCG Toolset &gt; Example Graph Directories</strong>, or point the LLM at the PCG plugin's <code>SampleContent</code> folder so it adapts verified graph patterns.</li>
+<li><strong>Inspecting attributes with Data View:</strong> the LLM cannot read generated PCG point attributes directly; prompt it to use the <strong>Data View</strong> tool. The first request enables inspection on the target node, so the graph must run again before point data is returned. Ask for a specific attribute and point range to keep responses small; nodes that execute multiple times (such as inside loops) are not yet supported.</li>
+<li><strong>Supervised, narrow execution:</strong> ask the LLM for a step-by-step plan before large edits, work on <strong>one graph at a time</strong>, and avoid broad multi-graph or full-dataset inspections through MCP.</li>
+</ul>
+<h3 id="built-in-pcg-agent-skills"><a class="heading-anchor" href="#built-in-pcg-agent-skills" aria-label="Link to Built-in PCG agent skills">#</a>Built-in PCG agent skills</h3>
+<p>Ask your LLM to list available skills or load a specific skill directly (filter allowed/blocked skills under <strong>Editor Preferences &gt; Plugins &gt; Toolset Registry</strong>):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>When to use it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Skill_PCGGraphGeneration</code></td>
+<td>Foundational PCG graph authoring and node/attribute conventions</td>
+</tr>
+<tr>
+<td><code>Skill_PCGShapeGrammarDefinition</code></td>
+<td>Rule-driven modular sequences along paths (facades, corridors, street furniture)</td>
+</tr>
+<tr>
+<td><code>Skill_PCGMeshPartition</code></td>
+<td>Authoring PCG graphs for Mesh Terrain (Mesh Partition) layer order and material weight channels</td>
+</tr>
+<tr>
+<td><code>Skill_PCGInstancingOnMeshActor</code></td>
+<td>Surface detail scatter via the <code>Scatter_points_onto_Mesh_Actor</code> Poisson template with point-count guardrails</td>
+</tr>
+<tr>
+<td><code>Skill_PCGBiomeCore</code></td>
+<td>Full biome creation chain (definition, assets, generator, filter); requires <strong>PCG Biome Core</strong> plugin</td>
+</tr>
+<tr>
+<td><code>Skill_PCGBiomeCoreRefinement</code></td>
+<td>Troubleshooting existing biomes that produce zero points or partial coverage</td>
+</tr>
+<tr>
+<td><code>Skill_PCGAssetZoo</code></td>
+<td>Generating an <code>Asset_grid_with_Frame</code> review grid for a set of meshes</td>
+</tr>
+<tr>
+<td><code>Skill_InstantLevelOperations</code></td>
+<td>One-off batch level scatter or alignment without creating a persistent PCG graph</td>
+</tr>
+</tbody></table></div>
 <h2 id="performance-and-limitations"><a class="heading-anchor" href="#performance-and-limitations" aria-label="Link to Performance and limitations">#</a>Performance and limitations</h2>
 <ul>
 <li><strong>Partition large graphs</strong> and combine Hierarchical with Runtime Generation: large meshes on large grids, dense small meshes on small grids.</li>
@@ -563,7 +613,9 @@
   <div class="doc-footer">
     <div class="doc-tags"><span class="label">Tags</span><span class="tag-chip">pcg</span><span class="tag-chip">procedural</span><span class="tag-chip">graph</span><span class="tag-chip">scatter</span><span class="tag-chip">runtime-generation</span><span class="tag-chip">hierarchical-generation</span></div>
     <div class="source-box"><h4><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16" />
-  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg> Official sources for this guide</h4><ul><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/procedural-content-generation-framework-in-unreal-engine?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg> Official sources for this guide</h4><ul><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/working-with-pcg-and-llms-using-unreal-mcp-in-unreal-engine?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Working with PCG and LLMs Using Unreal MCP — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/procedural-content-generation-framework-in-unreal-engine?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
   <path d="M10 14 21 3" />
   <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Procedural Content Generation Framework — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/pcg-editor-mode-in-unreal-engine?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
   <path d="M10 14 21 3" />
@@ -587,7 +639,7 @@
   <path d="M8 5h13" />
   <path d="M8 12h13" />
   <path d="M8 19h13" /></svg> On this page</div>
-  <ul class="toc-list"><li class="toc-h2"><a href="#core-concepts" data-toc-link="core-concepts">Core concepts</a></li><li class="toc-h2"><a href="#building-and-running-a-graph" data-toc-link="building-and-running-a-graph">Building and running a graph</a></li><li class="toc-h2"><a href="#common-graph-patterns" data-toc-link="common-graph-patterns">Common graph patterns</a></li><li class="toc-h2"><a href="#pcg-editor-mode" data-toc-link="pcg-editor-mode">PCG Editor Mode</a></li><li class="toc-h2"><a href="#partitioning-hierarchical-and-runtime-generation" data-toc-link="partitioning-hierarchical-and-runtime-generation">Partitioning, hierarchical, and runtime generation</a></li><li class="toc-h2"><a href="#performance-and-limitations" data-toc-link="performance-and-limitations">Performance and limitations</a></li><li class="toc-h2"><a href="#pitfalls-and-next-steps" data-toc-link="pitfalls-and-next-steps">Pitfalls and next steps</a></li></ul>
+  <ul class="toc-list"><li class="toc-h2"><a href="#core-concepts" data-toc-link="core-concepts">Core concepts</a></li><li class="toc-h2"><a href="#building-and-running-a-graph" data-toc-link="building-and-running-a-graph">Building and running a graph</a></li><li class="toc-h2"><a href="#common-graph-patterns" data-toc-link="common-graph-patterns">Common graph patterns</a></li><li class="toc-h2"><a href="#pcg-editor-mode" data-toc-link="pcg-editor-mode">PCG Editor Mode</a></li><li class="toc-h2"><a href="#partitioning-hierarchical-and-runtime-generation" data-toc-link="partitioning-hierarchical-and-runtime-generation">Partitioning, hierarchical, and runtime generation</a></li><li class="toc-h2"><a href="#pcg-with-llms-and-unreal-mcp-5-9" data-toc-link="pcg-with-llms-and-unreal-mcp-5-9">PCG with LLMs and Unreal MCP (5.9)</a></li><li class="toc-h3"><a href="#built-in-pcg-agent-skills" data-toc-link="built-in-pcg-agent-skills">Built-in PCG agent skills</a></li><li class="toc-h2"><a href="#performance-and-limitations" data-toc-link="performance-and-limitations">Performance and limitations</a></li><li class="toc-h2"><a href="#pitfalls-and-next-steps" data-toc-link="pitfalls-and-next-steps">Pitfalls and next steps</a></li></ul>
   <div class="toc-progress">
     <strong>Reading progress</strong>
     <span id="toc-progress-label">0%</span>

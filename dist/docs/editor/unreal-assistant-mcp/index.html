@@ -322,17 +322,17 @@
     <p class="lead">Connect AI agents to Unreal Editor 5.9: use the Unreal Assistant panel with Claude Code, Codex, Cursor, or OpenCode, and drive the editor through the Unreal MCP server.</p>
     <div class="doc-meta">
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
-  <path d="M12 6v6l4 2" /></svg> 7 min read</span>
+  <path d="M12 6v6l4 2" /></svg> 9 min read</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 1,502 words</span>
+  <path d="M16 17H8" /></svg> 1,883 words</span>
       <span class="meta-pill">Intermediate</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
   <rect x="3" y="3" width="18" height="18" rx="2" />
-  <path d="M3 9h18" /></svg> Updated 2026-12-17</span>
+  <path d="M3 9h18" /></svg> Updated 2026-12-24</span>
       <button class="read-state-btn" type="button" data-mark-read="editor/unreal-assistant-mcp"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
   <path d="m16 9-5.5 5.5L8 12" /></svg> <span>Mark as read</span></button>
     </div>
@@ -439,6 +439,24 @@
 <li><strong>Make the agent prove it.</strong> Require Python checks that print stamped PASS/FAIL lines to the Output Log, and confirm one check can fail on purpose. Test feel in PIE with <code>stat fps</code> (see <a href="../../../docs/editor/play-in-editor/index.html">Play In Editor, Simulation &amp; Debugging</a>).</li>
 <li><strong>Review and commit.</strong> Inspect the diff and level, then commit via source control.</li>
 </ol>
+<h2 id="python-scripting-custom-toolsets-and-agent-skills"><a class="heading-anchor" href="#python-scripting-custom-toolsets-and-agent-skills" aria-label="Link to Python scripting, custom toolsets, and agent skills">#</a>Python scripting, custom toolsets, and agent skills</h2>
+<p>With the <strong>Python Editor Script Plugin</strong> enabled alongside Unreal MCP, agents can both run editor Python and invoke custom Python-authored toolsets and skills.</p>
+<ul>
+<li><strong>Running Python through <code>PythonScriptingTools</code> (in <code>EditorToolset</code>):</strong> <code>execute_python</code> runs async editor Python under the <code>Execute</code> access mode; <code>search_symbols</code>, <code>get_symbol</code>, and <code>grep_stubs</code> inspect the Python API; <code>read_me</code> is intended to be called once per conversation.<ul>
+<li>All imports must be at the top level and star imports (<code>from module import *</code>) are rejected with a line number before execution.</li>
+<li>The tool returns the final expression's value (or awaited value if it is an <code>await</code>); <code>print</code> output goes to the Output Log under <code>LogPython</code>, not the tool result.</li>
+<li>Scripts can invoke other MCP tools with <code>await call_tool(name, **arguments)</code>; results are validated against the tool's output schema (reading a missing field raises <code>KeyError</code> listing available fields).</li>
+<li>For bulk edits (such as building a widget tree or creating many Material Instances), prompt the agent to run <strong>one Python script</strong> rather than many individual tool calls; keep individual tool calls for inspection, screenshots, and compile errors.</li>
+</ul>
+</li>
+<li><strong>Writing toolsets in Python:</strong> place a module in a plugin's <code>Content/Python</code> folder, decorate a <code>unreal.ToolsetDefinition</code> subclass with <code>@unreal.uclass()</code>, and decorate each exposed method with <code>@toolset_registry.tool_call(mode=...)</code> (<code>unreal.ToolAccessMode.READ</code>, <code>WRITE</code>, or <code>EXECUTE</code>) and <code>@staticmethod</code>.<ul>
+<li>Parameter and return type hints generate the JSON schema (<code>list[T]</code>, <code>dict[str, V]</code>, <code>set[T]</code>, <code>T | None</code>), Google-style <code>Args:</code>/<code>Returns:</code> docstrings supply descriptions, <code>async def</code> is supported for long-running work, and raised exceptions return to the client as tool errors.</li>
+<li>Register the toolset from the plugin's <code>init_unreal.py</code> using <code>Registration([MyTools]).register()</code> from <code>toolset_registry.registration</code>, and register unit tests under <code>&lt;package&gt;/tests/</code> with <code>register_test_runner('&lt;package&gt;.tests', '&lt;Automation.Path&gt;')</code>. After editing a Python toolset, reload the module and run <code>ModelContextProtocol.RefreshTools</code> (clients may need to reconnect).</li>
+</ul>
+</li>
+<li><strong>Writing and filtering agent skills:</strong> an agent skill is a named set of workflow instructions loaded on demand. In Python, decorate a <code>unreal.AgentSkill</code> subclass with <code>@agent_skill</code> from <code>toolset_registry.agent_skill</code>, put trigger guidance in the class docstring, and set <code>instructions</code> — skills are discovered automatically without registration. Control which skills are visible to agents with <strong>Agent Skill Blocked Names</strong> and <strong>Agent Skill Allowed Names</strong> under <strong>Editor Preferences &gt; Plugins &gt; Toolset Registry</strong>.</li>
+<li><strong>PCG + LLM workflow:</strong> for graph generation, Data View attribute inspection, and the eight built-in PCG agent skills (<code>Skill_PCGGraphGeneration</code>, <code>Skill_PCGBiomeCore</code>, and more), see <a href="../../../docs/world/pcg/index.html">Procedural Content Generation (PCG)</a>.</li>
+</ul>
 <h2 id="performance-and-fab-notes"><a class="heading-anchor" href="#performance-and-fab-notes" aria-label="Link to Performance and Fab notes">#</a>Performance and Fab notes</h2>
 <ul>
 <li><strong>One tool call at a time on the game thread;</strong> don't overlap calls, and heavy tools can hitch the editor.</li>
@@ -478,7 +496,11 @@
   <path d="M10 14 21 3" />
   <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Run External AI Agents in the Unreal Assistant Panel — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/ai-features-tools-and-plugins-in-unreal-engine?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
   <path d="M10 14 21 3" />
-  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> AI Features, Tools, and Plugins in Unreal Engine — Epic Developer Community</a></li></ul></div>
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> AI Features, Tools, and Plugins in Unreal Engine — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/using-python-with-ai-agents-in-unreal-engine?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Using Python with AI Agents in Unreal Engine — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/working-with-pcg-and-llms-using-unreal-mcp-in-unreal-engine?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Working with PCG and LLMs Using Unreal MCP — Epic Developer Community</a></li></ul></div>
     <nav class="prev-next" aria-label="Previous and next guide">
     <a class="pn-card prev" href="../../../docs/editor/python-scripting/index.html"><span class="pn-label"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7" />
   <path d="M19 12H5" /></svg> Previous</span><strong>Editor Automation with Python</strong></a>
@@ -494,7 +516,7 @@
   <path d="M8 5h13" />
   <path d="M8 12h13" />
   <path d="M8 19h13" /></svg> On this page</div>
-  <ul class="toc-list"><li class="toc-h2"><a href="#assistant-vs-mcp" data-toc-link="assistant-vs-mcp">Assistant vs MCP</a></li><li class="toc-h2"><a href="#setting-up-unreal-mcp" data-toc-link="setting-up-unreal-mcp">Setting up Unreal MCP</a></li><li class="toc-h3"><a href="#connecting-from-a-terminal-or-ide" data-toc-link="connecting-from-a-terminal-or-ide">Connecting from a terminal or IDE</a></li><li class="toc-h3"><a href="#running-an-external-agent-in-the-assistant-panel" data-toc-link="running-an-external-agent-in-the-assistant-panel">Running an external agent in the Assistant panel</a></li><li class="toc-h2"><a href="#toolsets-and-what-agents-can-do" data-toc-link="toolsets-and-what-agents-can-do">Toolsets and what agents can do</a></li><li class="toc-h2"><a href="#workflow-example-plan-approve-build-verify" data-toc-link="workflow-example-plan-approve-build-verify">Workflow example: plan, approve, build, verify</a></li><li class="toc-h2"><a href="#performance-and-fab-notes" data-toc-link="performance-and-fab-notes">Performance and Fab notes</a></li><li class="toc-h2"><a href="#security-cautions" data-toc-link="security-cautions">Security cautions</a></li><li class="toc-h2"><a href="#gaps-and-next-steps" data-toc-link="gaps-and-next-steps">Gaps and next steps</a></li></ul>
+  <ul class="toc-list"><li class="toc-h2"><a href="#assistant-vs-mcp" data-toc-link="assistant-vs-mcp">Assistant vs MCP</a></li><li class="toc-h2"><a href="#setting-up-unreal-mcp" data-toc-link="setting-up-unreal-mcp">Setting up Unreal MCP</a></li><li class="toc-h3"><a href="#connecting-from-a-terminal-or-ide" data-toc-link="connecting-from-a-terminal-or-ide">Connecting from a terminal or IDE</a></li><li class="toc-h3"><a href="#running-an-external-agent-in-the-assistant-panel" data-toc-link="running-an-external-agent-in-the-assistant-panel">Running an external agent in the Assistant panel</a></li><li class="toc-h2"><a href="#toolsets-and-what-agents-can-do" data-toc-link="toolsets-and-what-agents-can-do">Toolsets and what agents can do</a></li><li class="toc-h2"><a href="#workflow-example-plan-approve-build-verify" data-toc-link="workflow-example-plan-approve-build-verify">Workflow example: plan, approve, build, verify</a></li><li class="toc-h2"><a href="#python-scripting-custom-toolsets-and-agent-skills" data-toc-link="python-scripting-custom-toolsets-and-agent-skills">Python scripting, custom toolsets, and agent skills</a></li><li class="toc-h2"><a href="#performance-and-fab-notes" data-toc-link="performance-and-fab-notes">Performance and Fab notes</a></li><li class="toc-h2"><a href="#security-cautions" data-toc-link="security-cautions">Security cautions</a></li><li class="toc-h2"><a href="#gaps-and-next-steps" data-toc-link="gaps-and-next-steps">Gaps and next steps</a></li></ul>
   <div class="toc-progress">
     <strong>Reading progress</strong>
     <span id="toc-progress-label">0%</span>

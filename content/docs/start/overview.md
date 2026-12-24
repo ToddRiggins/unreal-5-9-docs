@@ -6,7 +6,7 @@ order: 1
 level: Beginner
 badge: "Start here"
 tags: [overview, getting started, 5.9, learning path]
-updated: "2026-12-17"
+updated: "2026-12-24"
 official:
   - title: "Unreal Engine 5.9 Documentation"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-9-documentation?application_version=5.9"
@@ -125,7 +125,7 @@ Read the full tour in [What’s New in 5.9](doc:release/whats-new-5-9) and the c
 No community manual can replace Epic’s complete API reference, and some 5.9 experimental features did not have dedicated documentation at research time. We mark those places explicitly — for example:
 
 :::missing Can't find information
-A complete, official reference for the experimental production Unreal MCP toolsets and Modular Control Rig Physics was not available in the docs retrieved for this build. Summaries come from the official 5.9 release notes; where those notes are silent, the guides say so instead of inventing details.
+While the 5.9 `ControlRigPhysics` C++ API and the Python and PCG Unreal MCP workflows are now documented, a narrative Modular Control Rig Physics walkthrough and complete per-tool schemas for every remaining experimental production MCP toolset are still not published. Where official docs are silent, the guides say so instead of inventing details.
 :::
 
 The full list of gaps, plus the sources used and how the API index was built, lives in [Sources, Methodology & Coverage Gaps](doc:reference/sources-and-gaps).

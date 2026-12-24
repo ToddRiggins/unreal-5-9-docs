@@ -6,7 +6,7 @@ order: 1
 level: Intermediate
 badge: "5.9"
 tags: [5.9, release, whats-new, ai, web, rendering, animation]
-updated: "2026-12-17"
+updated: "2026-12-24"
 official:
   - title: "Unreal Engine 5.9 Release Notes"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-9-release-notes?application_version=5.9"
@@ -146,7 +146,7 @@ The Skeletal Mesh Modeling Tools now support **quad meshes**:
   - Markerless Motion Capture remains in **Beta**, supports one performer and a static camera, and is **Windows only**.
 
 :::missing Can't find information
-Modular Control Rig Physics is mentioned by the community as an anticipated 5.9 feature, but no dedicated documentation for it was available in the retrieved 5.9 docs at research time. See [Sources & Coverage Gaps](doc:reference/sources-and-gaps).
+The 5.9 `ControlRigPhysics` C++ API and RigVM units are now documented in [Control Rig, Modular Rigs & MetaHuman](doc:animation/control-rig-metahuman), but Epic has not yet published a dedicated narrative walkthrough for authoring physics modules in Modular Control Rigs. See [Sources & Coverage Gaps](doc:reference/sources-and-gaps).
 :::
 
 ## 7. Framework: Mass, StateTree, DebugDraw, Common UI, and UMG

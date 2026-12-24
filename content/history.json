@@ -1,5 +1,38 @@
 [
   {
+    "date": "2026-12-24",
+    "title": "Documented UE 5.9 Python AI Agent Toolsets/Skills and PCG + Unreal MCP Workflow",
+    "summary": "Added verified official Unreal Engine 5.9 documentation for running and authoring Python toolsets and agent skills through Unreal MCP (PythonScriptingTools, @toolset_registry.tool_call, @agent_skill, Toolset Registry skill filtering) and for LLM-driven PCG workflows (PCGToolset, Data View attribute inspection, Semantic Search context, and all eight built-in PCG agent skills), and synced coverage-gap callouts to reflect newly documented ControlRigPhysics and MCP references.",
+    "changes": [
+      {
+        "text": "Unreal Assistant & Unreal MCP: added official 5.9 PythonScriptingTools (execute_python, search_symbols, get_symbol, grep_stubs, await call_tool), Python toolset authoring (@unreal.uclass, @toolset_registry.tool_call, Registration, ModelContextProtocol.RefreshTools), and @agent_skill / Toolset Registry allow-block configuration",
+        "slug": "editor/unreal-assistant-mcp"
+      },
+      {
+        "text": "Procedural Content Generation (PCG): added the official 5.9 PCG + Unreal MCP workflow covering PCGToolset, EditorToolset selection context, Semantic Search indexing, Example Graph Directories, Data View attribute inspection, and all eight built-in PCG agent skills",
+        "slug": "world/pcg"
+      },
+      {
+        "text": "What's New in 5.9, Start Here, and Sources & Coverage Gaps: updated coverage-gap notes to reflect the documented ControlRigPhysics C++ API and Python/PCG Unreal MCP workflows while keeping remaining unverified gaps explicit",
+        "slug": "reference/sources-and-gaps"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Using Python with AI Agents in Unreal Engine (5.9)",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/using-python-with-ai-agents-in-unreal-engine?application_version=5.9"
+      },
+      {
+        "title": "Working with PCG and LLMs Using Unreal MCP in Unreal Engine (5.9)",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/working-with-pcg-and-llms-using-unreal-mcp-in-unreal-engine?application_version=5.9"
+      },
+      {
+        "title": "Unreal MCP Plugin Reference (5.9)",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/PluginIndex/ModelContextProtocol?application_version=5.9"
+      }
+    ]
+  },
+  {
     "date": "2026-12-23",
     "title": "Documented UE 5.9 nDisplay Movie Render Graph nodes and ControlRigPhysics API",
     "summary": "Verified and added official Unreal Engine 5.9 C++ API reference details to resolve the nDisplay ICVFX Movie Render Graph coverage gap and expand Modular Control Rig Physics coverage: the two nDisplay MRG render pass nodes (UDisplayClusterMovieGraphDeferredRenderPassNode and UDisplayClusterMovieGraphPathTracerRenderPassNode) with all properties and output/stereo/EXR enums, plus the ControlRigPhysics plugin's four hierarchy component structs, solver settings, and RigVM authoring/runtime units.",

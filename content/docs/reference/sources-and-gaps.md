@@ -6,7 +6,7 @@ order: 5
 level: Beginner
 badge: "Transparency"
 tags: [sources, methodology, coverage, gaps, research]
-updated: "2026-12-17"
+updated: "2026-12-24"
 official:
   - title: "Unreal Engine 5.9 Release Notes"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-9-release-notes?application_version=5.9"
@@ -68,8 +68,8 @@ Epic’s documentation site rate-limited some automated page retrievals during r
 
 | Topic | What is missing | How the manual handles it |
 | --- | --- | --- |
-| **Modular Control Rig Physics** | No dedicated 5.9 documentation was available at research time (a community forum post also asked when it would arrive). | Mentioned only as a known gap; not described with unverified features |
-| **Some 5.9 experimental toolsets** | Exact per-tool schemas for the experimental production MCP toolsets, exact PerfToolSet queries, and full Unreal Insights MCP setup steps were not all available in retrieved pages. | The 5.9 release notes summary is used; pages mark missing setup specifics |
+| **Modular Control Rig Physics** | No dedicated narrative walkthrough for authoring physics modules in Modular Control Rigs has been published yet. | Official 5.9 `ControlRigPhysics` C++ API and RigVM units are documented in [Control Rig, Modular Rigs & MetaHuman](doc:animation/control-rig-metahuman); missing walkthrough remains flagged |
+| **Some 5.9 experimental toolsets** | Exact per-tool schemas for several experimental production MCP toolsets, exact PerfToolset queries, and full Unreal Insights MCP setup steps were not all available in retrieved pages. | Official 5.9 Python (`PythonScriptingTools`, custom toolsets/skills) and PCG (`PCGToolset`, Data View, 8 PCG skills) workflows are now documented; remaining schemas stay flagged |
 | **Unreal Canvas providers and legal terms** | Supported model providers, pricing, data handling, and copyright/indemnification terms vary by provider and were not fully documented in the retrieved 5.9 pages. | Workflow described from release notes; provider/legal specifics marked “can’t find information” |
 | **MetaSounds reference** | The dedicated official MetaSounds page was rate-limited during retrieval. | MetaSounds guide uses the Audio overview page, 5.9 release notes, verified engine APIs, and clearly marked gaps for exact editor details |
 | **Sequencer & Control Rig pages** | Several dedicated animation pages were rate-limited. | Animation guides combine the retrieved Skeletal Mesh page, 5.9 release notes, official 5.9 web searches, and flagged gaps |
