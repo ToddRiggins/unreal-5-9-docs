@@ -327,12 +327,12 @@
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 1,855 words</span>
+  <path d="M16 17H8" /></svg> 1,946 words</span>
       <span class="meta-pill">Advanced</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
   <rect x="3" y="3" width="18" height="18" rx="2" />
-  <path d="M3 9h18" /></svg> Updated 2026-12-23</span>
+  <path d="M3 9h18" /></svg> Updated 2026-12-25</span>
       <button class="read-state-btn" type="button" data-mark-read="animation/control-rig-metahuman"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
   <path d="m16 9-5.5 5.5L8 12" /></svg> <span>Mark as read</span></button>
     </div>
@@ -491,15 +491,19 @@
 <h2 id="gaia-ai-assisted-animation-in-sequencer"><a class="heading-anchor" href="#gaia-ai-assisted-animation-in-sequencer" aria-label="Link to GaiA: AI-assisted animation in Sequencer">#</a>GaiA: AI-assisted animation in Sequencer</h2>
 <p>UE 5.9 introduces <strong>GaiA</strong> (Experimental), a plugin bringing AI-assisted animation generation into <a href="../../../docs/animation/sequencer/index.html">Sequencer</a>, with <strong>NVIDIA Kimodo</strong> as the first pose generator and support for custom generators.</p>
 <p>Workflow examples from the release notes: guide a character along a <strong>spline</strong>, describe the motion style in <strong>text</strong>, or place <strong>key poses</strong> at specific frames, and let the generator fill in the animation in Sequencer for refinement with normal keyframing.</p>
-<p>The installed generator is the experimental <strong>Kimodo</strong> plugin (<code>Engine/Plugins/Experimental/Animation/Kimodo</code>), depending on <strong>AnimGenOffline</strong> and Python ML Packages. The 5.9 API reference lists <code>UKimodoPoseGenerator</code> (DisplayName "Kimodo", extending <code>UAnimGenOfflinePoseGenerator</code>), <code>UKimodoSettings</code>, and <code>UKimodoScriptingSubsystem</code>. The scripting flow uses <code>UAnimGenOfflineScriptingSubsystem</code>: add a character, set pose-generator properties and a movement source, set a prompt with <code>SetAnimDescription</code> or per-frame prompts with <code>SetAnimDescriptionKeys</code>, then call <code>GenerateAnimationsAsync</code>. <code>UKimodoScriptingSubsystem</code> adds <code>GetSettings</code>, <code>SetSettings</code>, <code>LoadModel</code>, <code>UnloadModel</code>, <code>GetModelStatus</code>, and <code>ClearTextEncoderCache</code>. Generator settings cover quality, variations (1–8), diffusion steps, foot-contact threshold, and prompt transitions.</p>
+<p>The installed generator is the experimental <strong>Kimodo</strong> plugin (<code>Engine/Plugins/Experimental/Animation/Kimodo</code>), depending on <strong>AnimGenOffline</strong> and <strong>Python ML Package</strong>. The 5.9 API reference documents <code>UKimodoPoseGenerator</code> (DisplayName <code>"Kimodo"</code>, extending <code>UAnimGenOfflinePoseGenerator</code>), <code>UKimodoSettings</code>, and <code>UKimodoScriptingSubsystem</code>:</p>
+<ul>
+<li><strong>Authentication &amp; model download (<code>UKimodoSettings</code>):</strong> Configure under <strong>Editor Preferences → Plugins → Kimodo</strong> (stored per-user in <code>EditorPerProjectUserSettings.ini</code>). Provide a Hugging Face read token (<code>https://huggingface.co/settings/tokens</code>) with access to the gated <strong><code>meta-llama/Meta-Llama-3-8B-Instruct</code></strong> text encoder, downloaded on the first Generate (leaving it blank falls back to <code>HF_TOKEN</code> or <code>~/.cache/huggingface/token</code>).</li>
+<li><strong>Compute &amp; memory options:</strong> <code>EKimodoModelPlacement</code> selects <strong>GPU (CUDA)</strong> (recommended) or <strong>CPU</strong> (slower, <code>fp32</code>). When running on GPU, <code>EKimodoTextEncoderPlacement</code> places the 8B Llama text encoder in <strong>GPU (VRAM)</strong>, <strong>System RAM (encode on GPU)</strong>, or <strong>CPU (encode on CPU)</strong>, and <code>EKimodoTextEncoderPrecision</code> chooses <strong>Full (bf16 or fp32)</strong> or <strong>4 bit (NF4)</strong> quantization. Cached weights and prompt encodings can be cleared via <code>ClearTextEncoderCache</code>.</li>
+<li><strong>Python &amp; Unreal MCP scripting:</strong> <code>UAnimGenOfflineScriptingSubsystem</code> handles <code>AddCharacter</code> → <code>SetPoseGeneratorProperties</code> → <code>SetMovementSource</code> → <code>SetAnimDescription</code> / <code>SetAnimDescriptionKeys</code> → <code>GetAnimDescription</code> → <code>GenerateAnimationsAsync</code>. <code>UKimodoScriptingSubsystem</code> implements <code>IToolsetProvider</code>, exposing <code>GetSettings</code>, <code>SetSettings</code>, <code>GetModelStatus</code>, <code>LoadModel</code>, <code>UnloadModel</code>, and <code>ClearTextEncoderCache</code> to both Python (<code>PythonCallable</code>) and Unreal MCP (<code>AICallable</code>).</li>
+</ul>
 <p>Limitations and gaps:</p>
 <ul>
-<li><strong>Experimental.</strong> Do not treat output as production-final without review.</li>
-<li><strong>Model setup.</strong> Settings are stored per user in <code>EditorPerProjectUserSettings.ini</code>, including a Hugging Face token, and the plugin needs Python ML packages and <code>AnimGenOffline</code>.</li>
-<li><strong>Documentation gap.</strong> Exact Sequencer UI steps and enablement labels are not in the release notes; installed plugins and classes use Kimodo and AnimGenOffline names.</li>
+<li><strong>Experimental.</strong> Do not treat output as production-final without review; <code>UnloadModel()</code> stops every inference worker across pose generators and cancels queued or running generations.</li>
+<li><strong>Naming.</strong> The release notes refer to "GaiA", while the installed plugins and Sequencer toolbar dropdown use <strong>AnimGenOffline</strong> and <strong>Kimodo</strong>.</li>
 </ul>
 <div class="callout missing" role="note"><span class="callout-title">Can't find information</span>
-<p>Official 5.9 documentation at research time did not include step-by-step GaiA/Guided Animation Sequencer UI instructions, model download locations, or supported hardware requirements. The installed Kimodo plugin manifest and Kimodo API reference are the available sources for setup details.</p>
+<p>While the 5.9 <code>Kimodo</code> and <code>AnimGenOffline</code> C++ API references document the per-user Hugging Face <code>meta-llama/Meta-Llama-3-8B-Instruct</code> setup, GPU (CUDA) / CPU / 4-bit NF4 placement options, and Python/MCP scripting APIs above, Epic has not yet published a dedicated narrative Sequencer UI walkthrough with screenshots or minimum VRAM specifications for GaiA.</p>
 
 </div>
 <h2 id="pitfalls-checklist"><a class="heading-anchor" href="#pitfalls-checklist" aria-label="Link to Pitfalls checklist">#</a>Pitfalls checklist</h2>
@@ -542,7 +546,11 @@
   <path d="M10 14 21 3" />
   <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Scripting and Automating MetaHuman Animator — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/ControlRigPhysics?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
   <path d="M10 14 21 3" />
-  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> ControlRigPhysics API Reference (5.9) — Epic Developer Community</a></li></ul></div>
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> ControlRigPhysics API Reference (5.9) — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/Kimodo?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Kimodo API Reference (5.9) — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/AnimGenOffline?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> AnimGenOffline API Reference (5.9) — Epic Developer Community</a></li></ul></div>
     <nav class="prev-next" aria-label="Previous and next guide">
     <a class="pn-card prev" href="../../../docs/animation/sequencer/index.html"><span class="pn-label"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7" />
   <path d="M19 12H5" /></svg> Previous</span><strong>Sequencer &amp; Cinematics</strong></a>

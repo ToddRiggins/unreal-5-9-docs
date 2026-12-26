@@ -5,7 +5,7 @@ section: animation
 order: 3
 level: Intermediate
 tags: [sequencer, cinematics, level-sequence, camera-cuts, movie-render-queue, movie-render-graph, gaia, python]
-updated: "2026-12-17"
+updated: "2026-12-25"
 official:
   - title: "Sequencer Overview"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-sequencer-movie-tool-overview?application_version=5.9"
@@ -21,6 +21,10 @@ official:
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/python-scripting-in-sequencer-in-unreal-engine?application_version=5.9"
   - title: "Movie Render Pipeline"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/movie-render-pipeline-in-unreal-engine?application_version=5.9"
+  - title: "Kimodo API Reference (5.9)"
+    url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/Kimodo?application_version=5.9"
+  - title: "AnimGenOffline API Reference (5.9)"
+    url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/AnimGenOffline?application_version=5.9"
 ---
 
 **Sequencer** is Unreal Engine's non-linear editor for in-engine cinematics, cutscenes, and animated sequences. It combines multi-track keyframing, camera management, character animation, audio, and scripted events so you can block, time, and render scenes without leaving the editor. Its data lives in **Level Sequence** assets, bound to a level through a **Level Sequence Actor**.
@@ -161,12 +165,28 @@ MRG uses nodes: Global Output Settings, Sampling Method (temporal samples), Rend
 
 ## GaiA: experimental animation generation in Sequencer
 
-Unreal Engine 5.9 introduces **GaiA**, an experimental plugin that brings AI-assisted animation generation into Sequencer, with **NVIDIA Kimodo** as the first pose generator. You give high-level guidance — a spline for a character to follow, a text description of the style, or key poses at specific frames — and Kimodo generates the animation in Sequencer for hand refinement. You can also plug in custom generators.
+Unreal Engine 5.9 introduces **GaiA**, an experimental system that brings AI-assisted animation generation into Sequencer, with **NVIDIA Kimodo** as the first pose generator. You give high-level guidance — a spline or procedural path for a character to follow, a text description of the style, or key poses at specific frames — and Kimodo generates the animation in Sequencer for hand refinement. You can also plug in custom generators.
 
-The installed generator is the experimental **Kimodo** plugin at `Engine/Plugins/Experimental/Animation/Kimodo`, depending on `AnimGenOffline` and Python ML Packages. The 5.9 API reference documents `UKimodoPoseGenerator` (a `UAnimGenOfflinePoseGenerator`), per-user `UKimodoSettings`, and `UKimodoScriptingSubsystem`. Scripting is organized around `UAnimGenOfflineScriptingSubsystem`: add a character, set generator properties and movement source, set a text prompt or per-frame prompts, then call `GenerateAnimationsAsync`. Generator properties include quality mode and level, variations (1–8), random seed, diffusion steps, foot-contact threshold, target pose/effector channels, and prompt transition frames (0–30).
+### Plugins, settings, and model authentication
+
+The installed plugins are **AnimGenOffline** (`Engine/Plugins/Experimental/Animation/AnimGenOffline`) and **Kimodo** (`Engine/Plugins/Experimental/Animation/Kimodo`, depending on `AnimGenOffline` and **Python ML Package**).
+
+- **Per-user settings & Hugging Face token (`UKimodoSettings`):** Open **Editor Preferences → Plugins → Kimodo** (stored in `EditorPerProjectUserSettings.ini` so each developer keeps their own credentials out of shared project config). Enter a Hugging Face read token (`https://huggingface.co/settings/tokens`) with access to the gated **`meta-llama/Meta-Llama-3-8B-Instruct`** text encoder, which downloads automatically on the first Generate. Leave the field blank to fall back to the `HF_TOKEN` environment variable or `~/.cache/huggingface/token`.
+- **Compute & memory placement (`EKimodoModelPlacement`, `EKimodoTextEncoderPlacement`, `EKimodoTextEncoderPrecision`):**
+  - **Model placement:** **GPU (CUDA)** (far faster) or **CPU** (works without a CUDA GPU, much slower, computes in `fp32` because CPU `bf16` is unreliable, while a quantized text encoder retains packed storage).
+  - **Text encoder placement (when running on GPU):** **GPU (VRAM)**, **System RAM (encode on GPU)**, or **CPU (encode on CPU)**.
+  - **Text encoder precision:** **Full (bf16 or fp32)** or **4 bit (NF4)** (quantizes the 8B Llama decoder linear layers while leaving token embeddings and norms untouched).
+- **Cache & worker lifecycle:** The worker caches the merged, quantized Llama 3 text encoder weights and prompt encodings on disk; clear them with `ClearTextEncoderCache`. Idle worker unloading is controlled by `GetIdleUnloadSeconds()` (`0` disables idle unloading).
+
+### Sequencer workflow, trajectories, and generator channels
+
+- **Sequencer entry point:** `FAnimGenOfflineMenuActions` backs the Sequencer toolbar's **AnimGenOffline** dropdown (including `AddCharacter` and `Delete Selected`). Framework behavior is configured in `UAnimGenOfflineEditorSettings` (`Allow Posing in View Mode`, `bAddTransformTrackForNewCharacter`, `bAutoAdjustPlayRange`, `bAutoFocusSequencer`, `bAutoRewindAfterGenerate`).
+- **Trajectory generators:** Built-in movement sources include straight (`UAnimGenOfflineStraightTrajectoryGenerator`), circular (`UAnimGenOfflineCircularTrajectoryGenerator`), in-place turn (`UAnimGenOfflineTurnTrajectoryGenerator`), waypoint (`UAnimGenOfflineWaypointTrajectoryGenerator`), and imported (`UAnimGenOfflineImportedTrajectoryGenerator`) trajectories.
+- **Kimodo channels & parameters (`UKimodoPoseGenerator`):** Supports `AnimDescriptionChannel` / `AnimDescriptionOverride`, full-body `TargetPoseChannel`, 2D position + yaw `TargetTransformChannel`, pelvis `HipsTargetChannel`, and per-limb effector channels (`LeftHandTargetChannel`, `RightHandTargetChannel`, `LeftFootTargetChannel`, `RightFootTargetChannel`), plus `QualityMode` / `QualityLevel`, `NumVariations` (1–8, `MaxNumVariations`), `RandomSeed`, `bPostProcessing` (pins target-pose keyframes and resolves foot contacts), and `FootContactThreshold` (`0.0–0.99`). Segments longer than `MaxPromptSegmentFrames` are automatically split to avoid quality degradation, and `MaxTargetKeysPerChannel` caps constraint density per segment.
+- **Python & Unreal MCP automation:** `UAnimGenOfflineScriptingSubsystem` drives the canonical pipeline (`AddCharacter` → `SetPoseGeneratorProperties` → `SetMovementSource` → `SetAnimDescription` or `SetAnimDescriptionKeys` → `GetAnimDescription` → `GenerateAnimationsAsync`). `UKimodoScriptingSubsystem` implements `IToolsetProvider` so every method (`GetSettings`, `SetSettings`, `GetModelStatus`, `LoadModel`, `UnloadModel`, `ClearTextEncoderCache`) is both `PythonCallable` and an Unreal MCP tool (`AICallable`), returning compact `snake_case` JSON. Note that `UnloadModel()` stops every inference worker (including other pose generators) and cancels queued or running generations.
 
 :::missing Can't find information
-The 5.9 release notes and API reference do not document the exact Sequencer UI steps, menu labels, model download locations, or hardware requirements for GaiA. The release notes name the "GaiA plugin" while the installed modules and API classes are named Kimodo and AnimGenOffline; community forum users report difficulty finding "GaiA" in the plugin browser. Look for Kimodo/AnimGenOffline in the plugins list and check the Kimodo settings in the editor.
+While the 5.9 `Kimodo` and `AnimGenOffline` C++ API references document the settings, Hugging Face `meta-llama/Meta-Llama-3-8B-Instruct` token setup, GPU (CUDA) / CPU / 4-bit NF4 placement options, Sequencer dropdown actions, and Python/MCP scripting APIs above, Epic has not yet published a dedicated narrative UI walkthrough with screenshots or minimum VRAM figures for GaiA. Note also that the release notes call it the "GaiA plugin" while the installed plugins are named `AnimGenOffline` and `Kimodo`.
 :::
 
 ## Workflow tips and pitfalls

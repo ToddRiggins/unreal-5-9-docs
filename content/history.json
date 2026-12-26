@@ -1,5 +1,38 @@
 [
   {
+    "date": "2026-12-25",
+    "title": "Documented UE 5.9 GaiA / Kimodo & AnimGenOffline Setup, Hardware Placement, and MCP Scripting APIs",
+    "summary": "Verified and added official Unreal Engine 5.9 C++ API reference details for the experimental GaiA animation generation system (Kimodo and AnimGenOffline plugins): per-user Editor Preferences > Plugins > Kimodo setup, Hugging Face token authentication for the gated meta-llama/Meta-Llama-3-8B-Instruct text encoder, GPU (CUDA) vs. CPU and 4-bit NF4 text-encoder placement options, Sequencer AnimGenOffline dropdown actions and built-in trajectory generators, UKimodoPoseGenerator target channels, and UKimodoScriptingSubsystem Python/Unreal MCP tools.",
+    "changes": [
+      {
+        "text": "Sequencer & Cinematics: documented UKimodoSettings (Editor Preferences > Plugins > Kimodo, Hugging Face meta-llama/Meta-Llama-3-8B-Instruct token and HF_TOKEN fallback, disk cache and idle unload), EKimodoModelPlacement / EKimodoTextEncoderPlacement / EKimodoTextEncoderPrecision (GPU CUDA vs. CPU, VRAM/System RAM/CPU residency, 4-bit NF4), Sequencer AnimGenOffline dropdown (FAnimGenOfflineMenuActions), built-in trajectory generators, UKimodoPoseGenerator target channels/guardrails, and UKimodoScriptingSubsystem Python + Unreal MCP tools",
+        "slug": "animation/sequencer"
+      },
+      {
+        "text": "Control Rig, Modular Rigs & MetaHuman: updated the GaiA / Kimodo section with verified 5.9 Hugging Face text-encoder setup, CUDA/CPU and 4-bit NF4 placement options, and IToolsetProvider Python/Unreal MCP scripting details, narrowing the remaining coverage gap to the unpublished narrative UI walkthrough and minimum VRAM figures",
+        "slug": "animation/control-rig-metahuman"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Kimodo API Reference (5.9)",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/Kimodo?application_version=5.9"
+      },
+      {
+        "title": "UKimodoSettings API Reference (5.9)",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/Kimodo/UKimodoSettings?application_version=5.9"
+      },
+      {
+        "title": "UKimodoScriptingSubsystem API Reference (5.9)",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/Kimodo/UKimodoScriptingSubsystem?application_version=5.9"
+      },
+      {
+        "title": "AnimGenOffline API Reference (5.9)",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/AnimGenOffline?application_version=5.9"
+      }
+    ]
+  },
+  {
     "date": "2026-12-24",
     "title": "Documented UE 5.9 Python AI Agent Toolsets/Skills and PCG + Unreal MCP Workflow",
     "summary": "Added verified official Unreal Engine 5.9 documentation for running and authoring Python toolsets and agent skills through Unreal MCP (PythonScriptingTools, @toolset_registry.tool_call, @agent_skill, Toolset Registry skill filtering) and for LLM-driven PCG workflows (PCGToolset, Data View attribute inspection, Semantic Search context, and all eight built-in PCG agent skills), and synced coverage-gap callouts to reflect newly documented ControlRigPhysics and MCP references.",

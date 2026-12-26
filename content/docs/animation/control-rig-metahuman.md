@@ -5,7 +5,7 @@ section: animation
 order: 4
 level: Advanced
 tags: [control-rig, ik-rig, retargeting, modular-rig, metahuman, metahuman-animator, gaia]
-updated: "2026-12-23"
+updated: "2026-12-25"
 badge: "5.9"
 official:
   - title: "IK Rig Editor"
@@ -28,6 +28,10 @@ official:
     url: "https://dev.epicgames.com/documentation/metahuman/scripting-and-automating-metahuman-animator-in-unreal-engine?lang=en-US"
   - title: "ControlRigPhysics API Reference (5.9)"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/ControlRigPhysics?application_version=5.9"
+  - title: "Kimodo API Reference (5.9)"
+    url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/Kimodo?application_version=5.9"
+  - title: "AnimGenOffline API Reference (5.9)"
+    url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/AnimGenOffline?application_version=5.9"
 ---
 
 Above the core animation pipeline sit three workflows: **IK Rig and Control Rig** for rigging, retargeting, and procedural posing; **MetaHuman Animator** for capturing facial and body performance; and **GaiA**, the experimental 5.9 plugin that generates animation inside Sequencer. All build on assets from [Animation Pipeline Overview](doc:animation/overview).
@@ -142,16 +146,19 @@ UE 5.9 introduces **GaiA** (Experimental), a plugin bringing AI-assisted animati
 
 Workflow examples from the release notes: guide a character along a **spline**, describe the motion style in **text**, or place **key poses** at specific frames, and let the generator fill in the animation in Sequencer for refinement with normal keyframing.
 
-The installed generator is the experimental **Kimodo** plugin (`Engine/Plugins/Experimental/Animation/Kimodo`), depending on **AnimGenOffline** and Python ML Packages. The 5.9 API reference lists `UKimodoPoseGenerator` (DisplayName "Kimodo", extending `UAnimGenOfflinePoseGenerator`), `UKimodoSettings`, and `UKimodoScriptingSubsystem`. The scripting flow uses `UAnimGenOfflineScriptingSubsystem`: add a character, set pose-generator properties and a movement source, set a prompt with `SetAnimDescription` or per-frame prompts with `SetAnimDescriptionKeys`, then call `GenerateAnimationsAsync`. `UKimodoScriptingSubsystem` adds `GetSettings`, `SetSettings`, `LoadModel`, `UnloadModel`, `GetModelStatus`, and `ClearTextEncoderCache`. Generator settings cover quality, variations (1–8), diffusion steps, foot-contact threshold, and prompt transitions.
+The installed generator is the experimental **Kimodo** plugin (`Engine/Plugins/Experimental/Animation/Kimodo`), depending on **AnimGenOffline** and **Python ML Package**. The 5.9 API reference documents `UKimodoPoseGenerator` (DisplayName `"Kimodo"`, extending `UAnimGenOfflinePoseGenerator`), `UKimodoSettings`, and `UKimodoScriptingSubsystem`:
+
+- **Authentication & model download (`UKimodoSettings`):** Configure under **Editor Preferences → Plugins → Kimodo** (stored per-user in `EditorPerProjectUserSettings.ini`). Provide a Hugging Face read token (`https://huggingface.co/settings/tokens`) with access to the gated **`meta-llama/Meta-Llama-3-8B-Instruct`** text encoder, downloaded on the first Generate (leaving it blank falls back to `HF_TOKEN` or `~/.cache/huggingface/token`).
+- **Compute & memory options:** `EKimodoModelPlacement` selects **GPU (CUDA)** (recommended) or **CPU** (slower, `fp32`). When running on GPU, `EKimodoTextEncoderPlacement` places the 8B Llama text encoder in **GPU (VRAM)**, **System RAM (encode on GPU)**, or **CPU (encode on CPU)**, and `EKimodoTextEncoderPrecision` chooses **Full (bf16 or fp32)** or **4 bit (NF4)** quantization. Cached weights and prompt encodings can be cleared via `ClearTextEncoderCache`.
+- **Python & Unreal MCP scripting:** `UAnimGenOfflineScriptingSubsystem` handles `AddCharacter` → `SetPoseGeneratorProperties` → `SetMovementSource` → `SetAnimDescription` / `SetAnimDescriptionKeys` → `GetAnimDescription` → `GenerateAnimationsAsync`. `UKimodoScriptingSubsystem` implements `IToolsetProvider`, exposing `GetSettings`, `SetSettings`, `GetModelStatus`, `LoadModel`, `UnloadModel`, and `ClearTextEncoderCache` to both Python (`PythonCallable`) and Unreal MCP (`AICallable`).
 
 Limitations and gaps:
 
-- **Experimental.** Do not treat output as production-final without review.
-- **Model setup.** Settings are stored per user in `EditorPerProjectUserSettings.ini`, including a Hugging Face token, and the plugin needs Python ML packages and `AnimGenOffline`.
-- **Documentation gap.** Exact Sequencer UI steps and enablement labels are not in the release notes; installed plugins and classes use Kimodo and AnimGenOffline names.
+- **Experimental.** Do not treat output as production-final without review; `UnloadModel()` stops every inference worker across pose generators and cancels queued or running generations.
+- **Naming.** The release notes refer to "GaiA", while the installed plugins and Sequencer toolbar dropdown use **AnimGenOffline** and **Kimodo**.
 
 :::missing Can't find information
-Official 5.9 documentation at research time did not include step-by-step GaiA/Guided Animation Sequencer UI instructions, model download locations, or supported hardware requirements. The installed Kimodo plugin manifest and Kimodo API reference are the available sources for setup details.
+While the 5.9 `Kimodo` and `AnimGenOffline` C++ API references document the per-user Hugging Face `meta-llama/Meta-Llama-3-8B-Instruct` setup, GPU (CUDA) / CPU / 4-bit NF4 placement options, and Python/MCP scripting APIs above, Epic has not yet published a dedicated narrative Sequencer UI walkthrough with screenshots or minimum VRAM specifications for GaiA.
 :::
 
 ## Pitfalls checklist
