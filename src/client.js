@@ -333,3 +333,71 @@
     });
   }
 })();
+
+/* News & Archive page: month dropdown filters the vertical card list (progressive enhancement). */
+(function initNewsArchive() {
+  const select = document.getElementById('news-month-select');
+  const list = document.getElementById('news-archive-list');
+  if (!select || !list) return;
+  const pill = document.getElementById('news-count-pill');
+  const empty = document.getElementById('news-empty');
+  const cards = Array.from(list.querySelectorAll('.news-archive-card[data-month]'));
+  const headings = Array.from(list.querySelectorAll('[data-month-heading]'));
+  const options = Array.from(select.options);
+  const valid = (v) => options.some((o) => o.value === v);
+  const labelFor = (v) => { const o = options.find((x) => x.value === v); return o ? o.textContent.replace(/\s*\(\d+ cards?\)\s*$/, '') : v; };
+
+  function apply(month, updateUrl) {
+    if (!valid(month)) month = options[0] ? options[0].value : 'all';
+    select.value = month;
+    let shown = 0;
+    cards.forEach((c) => {
+      const show = month === 'all' || c.dataset.month === month;
+      c.hidden = !show;
+      if (show) shown++;
+    });
+    headings.forEach((h) => { h.hidden = !(month === 'all' || h.dataset.monthHeading === month); });
+    if (pill) pill.textContent = month === 'all'
+      ? `Showing all ${shown} update${shown === 1 ? '' : 's'}`
+      : `Showing ${shown} update${shown === 1 ? '' : 's'} in ${labelFor(month)}`;
+    if (empty) empty.hidden = shown > 0;
+    if (updateUrl) {
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set('month', month);
+        window.history.replaceState(null, '', url);
+      } catch (e) { /* file:// or unsupported */ }
+    }
+  }
+
+  function monthFromLocation() {
+    let requested = null;
+    try { requested = new URL(window.location.href).searchParams.get('month'); } catch (e) { requested = null; }
+    if (requested && valid(requested)) return requested;
+    // A shared link to a specific card (history/#update-...) should reveal that card's month.
+    const hash = decodeURIComponent(window.location.hash || '').slice(1);
+    if (hash) {
+      const target = document.getElementById(hash);
+      if (target && target.dataset && target.dataset.month) return target.dataset.month;
+    }
+    return options[0] ? options[0].value : 'all';
+  }
+
+  select.addEventListener('change', () => apply(select.value, true));
+  window.addEventListener('hashchange', () => {
+    const hash = decodeURIComponent(window.location.hash || '').slice(1);
+    const target = hash && document.getElementById(hash);
+    if (target && target.classList.contains('news-archive-card') && target.hidden) {
+      apply(target.dataset.month, false);
+      target.scrollIntoView();
+    }
+  });
+  // Same-page links to a card hidden by the current month filter reveal it.
+  list.addEventListener('click', (ev) => {
+    const a = ev.target.closest('a[href^="#"]');
+    if (!a) return;
+    const target = document.getElementById(a.getAttribute('href').slice(1));
+    if (target && target.classList.contains('news-archive-card') && target.hidden) apply(target.dataset.month, false);
+  });
+  apply(monthFromLocation(), false);
+})();

@@ -374,8 +374,92 @@ for (let i = 0; i < pages.length; i++) {
   await write(path.join('docs', page.section, page.fileSlug, 'index.html'), fileifyLinks(html));
 }
 
+// history data (update log, driven by content/history.json) — also feeds the front-page Latest News rail
+let historyEntries = [];
+try { historyEntries = JSON.parse(await fs.readFile('content/history.json', 'utf8')); } catch (e) { console.warn(`WARN: content/history.json missing or invalid (${e.message})`); }
+if (!Array.isArray(historyEntries)) historyEntries = [];
+historyEntries = historyEntries.filter(e => e && e.date).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+const HISTORY_ACCENTS = ['fuchsia', 'cyan', 'violet', 'amber', 'emerald', 'blue', 'pink', 'orange', 'teal', 'lime'];
+const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const MONTH_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const formatHistoryDate = (d) => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d));
+  if (!m) return String(d);
+  return `${MONTH_NAMES[Number(m[2]) - 1]} ${Number(m[3])}, ${m[1]}`;
+};
+const formatShortDate = (d) => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d));
+  if (!m) return String(d);
+  return `${MONTH_SHORT[Number(m[2]) - 1]} ${Number(m[3])}, ${m[1]}`;
+};
+const monthKeyOf = (d) => { const m = /^(\d{4})-(\d{2})/.exec(String(d)); return m ? `${m[1]}-${m[2]}` : 'undated'; };
+const monthLabelOf = (key) => { const m = /^(\d{4})-(\d{2})$/.exec(key); return m ? `${MONTH_NAMES[Number(m[2]) - 1]} ${m[1]}` : 'Undated'; };
+const monthShortOf = (key) => { const m = /^(\d{4})-(\d{2})$/.exec(key); return m ? `${MONTH_SHORT[Number(m[2]) - 1]} ${m[1]}` : 'Undated'; };
+const normSlug = (s) => String(s || '').replace(/^\/?(?:dist\/)?docs\//, '').replace(/\/index\.html$/, '').replace(/\/$/, '');
+const pageTitleBySlug = new Map(pages.map(p => [p.slug, p.navTitle || p.title]));
+const guideTitle = (slug) => pageTitleBySlug.get(slug) || slug.split('/').pop().replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+// Anchors keep the original update-<date> scheme so existing links to history cards keep working.
+const newsItems = historyEntries.map((e, idx) => ({
+  e, idx,
+  anchor: `update-${e.date}${historyEntries.slice(0, idx).some(x => x.date === e.date) ? `-${idx}` : ''}`,
+  month: monthKeyOf(e.date),
+  changes: Array.isArray(e.changes) ? e.changes : [],
+  sources: Array.isArray(e.sources) ? e.sources : [],
+}));
+const newsMonths = [];
+for (const it of newsItems) {
+  let m = newsMonths.find(x => x.key === it.month);
+  if (!m) { m = { key: it.month, label: monthLabelOf(it.month), count: 0 }; newsMonths.push(m); }
+  m.count++;
+}
+const latestMonth = newsMonths[0] || null;
+const cardsWord = (n) => `${n} card${n === 1 ? '' : 's'}`;
+
+// Front-page Latest News rail: the 5 most recent history entries as compact cards.
+function buildNewsRail() {
+  if (!newsItems.length || !latestMonth) return '';
+  const cards = newsItems.slice(0, 5).map(({ e, idx, anchor, month, changes }) => {
+    const accent = HISTORY_ACCENTS[idx % HISTORY_ACCENTS.length];
+    const primary = changes[0]?.slug ? normSlug(changes[0].slug) : '';
+    const headingHref = primary && pageTitleBySlug.has(primary) ? `docs/${primary}/` : `history/#${anchor}`;
+    const seen = new Set();
+    const guides = [];
+    for (const c of changes) {
+      if (!c.slug) continue;
+      const slug = normSlug(c.slug);
+      if (seen.has(slug) || !pageTitleBySlug.has(slug)) continue;
+      seen.add(slug);
+      guides.push(slug);
+    }
+    const CHIP_LIMIT = 3;
+    const chips = guides.slice(0, CHIP_LIMIT).map(slug => `<a class="news-chip" href="docs/${esc(slug)}/" title="${esc(guideTitle(slug))}">${esc(guideTitle(slug))}</a>`);
+    if (guides.length > CHIP_LIMIT) chips.push(`<a class="news-chip news-chip-more" href="history/#${anchor}">+${guides.length - CHIP_LIMIT} more</a>`);
+    return `<article class="news-card news-card-compact accent-${accent}" data-month="${esc(month)}">
+      <div class="news-card-top"><a class="news-date" href="history/#${anchor}">${T.icon('calendar', 'icon icon-sm')} <time datetime="${esc(e.date)}">${esc(formatShortDate(e.date))}</time></a>${idx === 0 ? '<span class="news-new">New</span>' : ''}</div>
+      <h3 class="news-card-title"><a href="${headingHref}">${esc(e.title || 'Update')}</a></h3>
+      ${e.summary ? `<p class="news-card-summary">${esc(e.summary)}</p>` : ''}
+      ${chips.length ? `<div class="news-chips">${chips.join('')}</div>` : ''}
+    </article>`;
+  }).join('\n');
+  return `<aside class="home-news-rail" aria-labelledby="latest-news-title">
+  <div class="home-news-inner">
+    <div class="news-rail-head">
+      <h2 id="latest-news-title">${T.icon('newspaper', 'icon')} Latest News</h2>
+      <span class="news-month-badge">${esc(monthShortOf(latestMonth.key))}</span>
+      <a class="news-rail-all" href="history/">Archive ${T.icon('arrow-right', 'icon icon-sm')}</a>
+    </div>
+    <p class="news-rail-sub">New guides and verified Unreal Engine 5.9 updates, newest first.</p>
+    <div class="news-rail-list">
+${cards}
+    </div>
+    <a class="news-rail-cta" href="history/?month=${esc(latestMonth.key)}">View all ${esc(latestMonth.label)} updates (${latestMonth.count}) ${T.icon('arrow-right', 'icon icon-sm')}</a>
+  </div>
+</aside>`;
+}
+const newsRailHtml = buildNewsRail();
+
 // home
-const homeHtml = T.homePage({ pagesBySection, pageCount: pages.length }).replaceAll('media/release-04.png', resolveMedia('media/release-04.png'));
+const homeHtml = T.homePage({ pagesBySection, pageCount: pages.length, newsRailHtml }).replaceAll('media/release-04.png', resolveMedia('media/release-04.png'));
 await write('index.html', fileifyLinks(homeHtml));
 
 // API data + page
@@ -487,60 +571,67 @@ ${T.paletteAndLightbox({ prefix: '../' })}
 </body></html>`;
 await write('learn/index.html', fileifyLinks(learnHtml));
 
-// history page (update log, driven by content/history.json)
-let historyEntries = [];
-try { historyEntries = JSON.parse(await fs.readFile('content/history.json', 'utf8')); } catch (e) { console.warn(`WARN: content/history.json missing or invalid (${e.message})`); }
-if (!Array.isArray(historyEntries)) historyEntries = [];
-historyEntries = historyEntries.filter(e => e && e.date).sort((a, b) => String(b.date).localeCompare(String(a.date)));
-const HISTORY_ACCENTS = ['fuchsia', 'cyan', 'violet', 'amber', 'emerald', 'blue', 'pink', 'orange', 'teal', 'lime'];
-const formatHistoryDate = (d) => {
-  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d));
-  if (!m) return String(d);
-  const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-  return `${months[Number(m[2]) - 1]} ${Number(m[3])}, ${m[1]}`;
-};
+// News & Archive page (kept at history/ so existing links and bookmarks keep working)
 const historyDays = new Set(historyEntries.map(e => e.date)).size;
 const historyChangeCount = historyEntries.reduce((n, e) => n + (Array.isArray(e.changes) ? e.changes.length : 0), 0);
 const historyLast = historyEntries[0]?.date || SITE.updated;
-const historyCards = historyEntries.map((e, idx) => {
+const newsArchiveCards = [];
+let lastMonthShown = null;
+for (const { e, idx, anchor, month, changes, sources } of newsItems) {
   const accent = HISTORY_ACCENTS[idx % HISTORY_ACCENTS.length];
-  const anchor = `update-${e.date}${historyEntries.slice(0, idx).some(x => x.date === e.date) ? `-${idx}` : ''}`;
-  const changes = Array.isArray(e.changes) ? e.changes : [];
-  const sources = Array.isArray(e.sources) ? e.sources : [];
+  if (month !== lastMonthShown) {
+    const mc = newsMonths.find(x => x.key === month);
+    newsArchiveCards.push(`<h2 class="news-month-heading" data-month-heading="${esc(month)}"><span>${esc(monthLabelOf(month))}</span><span class="news-month-count">${cardsWord(mc.count)}</span></h2>`);
+    lastMonthShown = month;
+  }
+  const primary = changes[0]?.slug ? normSlug(changes[0].slug) : '';
+  const titleHtml = primary && pageTitleBySlug.has(primary)
+    ? `<a href="../docs/${esc(primary)}/">${esc(e.title || 'Update')}</a>`
+    : esc(e.title || 'Update');
   const changeItems = changes.map(c => {
     const label = esc(c.label || c.text || '');
     if (!label) return '';
-    return c.slug
-      ? `<li>${T.icon('file-pen-line', 'icon icon-sm')}<a href="../docs/${esc(String(c.slug).replace(/^docs\//, '').replace(/\/$/, ''))}/">${label}</a></li>`
-      : `<li>${T.icon('circle-check', 'icon icon-sm')}<span>${label}</span></li>`;
-  }).join('\n        ');
-  const sourceItems = sources.map(src => `<li><a href="${esc(src.url)}" target="_blank" rel="noopener">${T.icon('external-link', 'icon icon-sm')}${esc(src.title || src.url)}</a></li>`).join('\n        ');
-  return `<article class="learn-card history-card accent-${accent}" id="${anchor}">
-  <div class="learn-head">
-    <span class="lh-icon">${T.icon('history', 'icon icon-xl')}</span>
-    <div>
-      <div class="history-date"><a href="#${anchor}">${T.icon('calendar', 'icon icon-sm')} <time datetime="${esc(e.date)}">${esc(formatHistoryDate(e.date))}</time></a>${idx === 0 ? '<span class="history-latest">Latest</span>' : ''}</div>
-      <h2>${esc(e.title || 'Update')}</h2>
-      ${e.summary ? `<p>${esc(e.summary)}</p>` : ''}
-    </div>
+    const slug = c.slug ? normSlug(c.slug) : '';
+    return slug && pageTitleBySlug.has(slug)
+      ? `<li>${T.icon('file-pen-line', 'icon icon-sm')}<div><a class="news-change-link" href="../docs/${esc(slug)}/">${esc(guideTitle(slug))}</a><span class="news-change-text">${label}</span></div></li>`
+      : `<li>${T.icon('circle-check', 'icon icon-sm')}<div><span class="news-change-text">${label}</span></div></li>`;
+  }).filter(Boolean).join('\n        ');
+  const validSources = sources.filter(src => src && src.url);
+  const sourceItems = validSources.map(src => `<li><a href="${esc(src.url)}" target="_blank" rel="noopener">${T.icon('external-link', 'icon icon-sm')}${esc(src.title || src.url)}</a></li>`).join('\n        ');
+  newsArchiveCards.push(`<article class="news-card news-archive-card accent-${accent}" id="${anchor}" data-month="${esc(month)}">
+  <div class="news-card-top">
+    <a class="news-date" href="#${anchor}">${T.icon('calendar', 'icon icon-sm')} <time datetime="${esc(e.date)}">${esc(formatHistoryDate(e.date))}</time></a>
+    ${idx === 0 ? '<span class="news-new">Latest</span>' : ''}
   </div>
-  <div class="history-body">
-    ${changeItems ? `<h3 class="history-sub">${T.icon('list-checks', 'icon icon-sm')} Changes</h3>\n    <ul class="history-changes">\n        ${changeItems}\n    </ul>` : ''}
-    ${sourceItems ? `<h3 class="history-sub">${T.icon('book-open', 'icon icon-sm')} Sources</h3>\n    <ul class="history-sources">\n        ${sourceItems}\n    </ul>` : ''}
-  </div>
-</article>`;
-}).join('\n');
-const historyHtml = `${T.head({ title: 'Update History', description: 'A dated log of every update to the Unreal 5.9 Docs site: new guides, corrections, and newly verified Unreal Engine 5.9 information.', prefix: '../', page: 'history' })}
+  <h3 class="news-card-title">${titleHtml}</h3>
+  ${e.summary ? `<p class="news-card-summary">${esc(e.summary)}</p>` : ''}
+  ${changeItems ? `<div class="news-archive-changes"><h4 class="history-sub">${T.icon('list-checks', 'icon icon-sm')} New &amp; updated sections</h4>\n    <ul class="history-changes news-change-list">\n        ${changeItems}\n    </ul></div>` : ''}
+  ${sourceItems ? `<details class="news-sources"><summary>${T.icon('book-open', 'icon icon-sm')} Official sources (${validSources.length})</summary>\n    <ul class="history-sources">\n        ${sourceItems}\n    </ul></details>` : ''}
+</article>`);
+}
+const monthOptions = newsMonths.map((m, i) => `<option value="${esc(m.key)}"${i === 0 ? ' selected' : ''}>${esc(m.label)} (${cardsWord(m.count)})</option>`).join('')
+  + `<option value="all">All months (${cardsWord(newsItems.length)})</option>`;
+const initialPill = latestMonth ? `Showing ${latestMonth.count} update${latestMonth.count === 1 ? '' : 's'} in ${latestMonth.label}` : 'No updates yet';
+const historyHtml = `${T.head({ title: 'News & Update Archive', description: 'News and monthly archive of every update to the Unreal 5.9 Docs site: new guides, corrections, and newly verified Unreal Engine 5.9 information.', prefix: '../', page: 'history' })}
 ${T.topbar({ prefix: '../', active: 'history', page: 'history' })}
 <div class="page-shell" style="padding-top:0">
 <main id="main" class="main">
 <section class="page-hero"><div class="page-hero-inner">
-  <div class="eyebrow">${T.icon('history', 'icon icon-sm')} Update history</div>
-  <h1>Every update to this manual, logged.</h1>
-  <p>A dated changelog of what changed on the Unreal 5.9 Docs site: new and revised guides, corrections, and newly verified Unreal Engine 5.9 information, with links to the pages that changed and the sources used.</p>
-  <div class="hero-stats"><div class="hero-stat"><b>${historyEntries.length}</b><span>logged update${historyEntries.length === 1 ? '' : 's'}</span></div><div class="hero-stat"><b>${historyDays}</b><span>update day${historyDays === 1 ? '' : 's'}</span></div><div class="hero-stat"><b>${historyChangeCount}</b><span>recorded changes</span></div><div class="hero-stat"><b>${esc(historyLast)}</b><span>last updated</span></div></div>
+  <div class="eyebrow">${T.icon('newspaper', 'icon icon-sm')} News &amp; update archive</div>
+  <h1>News &amp; Update Archive</h1>
+  <p>Every new guide and verified Unreal Engine 5.9 update to this manual, newest first. Daily updates appear here automatically as news cards, and the month archive lets you browse everything added in any month.</p>
+  <div class="hero-stats"><div class="hero-stat"><b>${historyEntries.length}</b><span>news card${historyEntries.length === 1 ? '' : 's'}</span></div><div class="hero-stat"><b>${newsMonths.length}</b><span>month${newsMonths.length === 1 ? '' : 's'} archived</span></div><div class="hero-stat"><b>${historyChangeCount}</b><span>recorded changes</span></div><div class="hero-stat"><b>${esc(historyLast)}</b><span>last updated</span></div></div>
 </div></section>
-<div class="page-wrap"><div class="learn-grid history-grid">${historyCards || '<p>No updates have been logged yet.</p>'}</div></div>
+<div class="page-wrap news-archive-wrap">
+${newsMonths.length ? `<div class="news-archive-bar" id="news-archive-bar">
+    <label class="news-month-label" for="news-month-select">${T.icon('calendar-days', 'icon icon-sm')} Month archive</label>
+    <div class="news-select-wrap"><select id="news-month-select" aria-controls="news-archive-list">${monthOptions}</select>${T.icon('chevron-down', 'icon icon-sm')}</div>
+    <span class="news-count-pill" id="news-count-pill" aria-live="polite">${esc(initialPill)}</span>
+    <noscript><span class="news-noscript">Enable JavaScript to filter by month. All updates are listed below.</span></noscript>
+  </div>` : ''}
+  <div class="news-archive-list" id="news-archive-list">${newsArchiveCards.join('\n') || '<p>No updates have been logged yet.</p>'}</div>
+  <p class="news-empty" id="news-empty" hidden>No news cards for this month.</p>
+</div>
 ${T.footer({ prefix: '../' })}
 </div>
 ${T.paletteAndLightbox({ prefix: '../' })}
@@ -592,8 +683,8 @@ const searchPages = pages.map(p => ({
   d: p.description, tags: p.tags, level: p.level, h: p.toc.map(x => ({ l: x.level === 'h2' ? 2 : 3, i: x.id, t: x.text })), x: p.text.slice(0, 12000),
 }));
 searchPages.push({
-  t: 'Update History', p: 'history', u: 'history/index.html', s: 'history', st: 'Site', a: 'fuchsia', i: 'history',
-  d: 'Dated log of every update to the Unreal 5.9 Docs site, with links to changed guides and sources.', tags: ['history', 'changelog', 'updates', 'update log'], level: '',
+  t: 'News & Update Archive', p: 'history', u: 'history/index.html', s: 'history', st: 'Site', a: 'fuchsia', i: 'history',
+  d: 'News cards and monthly archive of every update to the Unreal 5.9 Docs site, with links to changed guides and sources.', tags: ['news', 'history', 'archive', 'changelog', 'updates', 'update log'], level: '',
   h: historyEntries.map(e => ({ l: 2, i: `update-${e.date}`, t: `${e.date} · ${e.title || 'Update'}` })),
   x: historyEntries.map(e => [e.date, e.title, e.summary, ...(e.changes || []).map(c => c.label || c.text || '')].filter(Boolean).join(' ')).join(' ').slice(0, 12000),
 });

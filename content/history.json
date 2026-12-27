@@ -1,6 +1,22 @@
 [
   {
     "date": "2026-12-26",
+    "title": "New Front-Page Latest News Feed and Monthly News & Archive",
+    "summary": "Added a Latest News column to the right side of the front page showing the five newest updates as cards, each with its date, heading, short summary, and links to the guides it added or changed. The Update History page is now the News & Update Archive: a vertical list of news cards with a month dropdown that shows how many cards each month has, filters the list instantly, and keeps the chosen month in the page link so it can be shared. Both are generated from the same update log, so every future daily update appears automatically as the newest news card.",
+    "changes": [
+      {
+        "text": "Front page: right-side Latest News column with the 5 most recent news cards and a \"View all\" button for the latest month; the hero pill now shows the current guide count"
+      },
+      {
+        "text": "News & Update Archive: the History page (same history/ address) now lists news cards with a Month archive dropdown, per-month card counts, an All months option, and shareable ?month= links"
+      },
+      {
+        "text": "Navigation: the top bar, sidebar, and footer now label the page \"News & History\""
+      }
+    ]
+  },
+  {
+    "date": "2026-12-26",
     "title": "Added 8 New Unreal Engine 5.9 Guides, Lazy-Loaded Search & Mobile History Link",
     "summary": "Expanded the manual from 67 to 75 guides with eight comprehensive beginner-to-advanced guides covering data-driven design, Interchange & Modeling Mode, Cameras & Cine Camera, Mobile & OpenXR, Chaos Destruction/Cloth/Groom, Localization, a Blueprint Node Quick Reference, and an end-to-end mini-game tutorial from blank project to packaged build. Also lazy-loaded search-index.js so pages no longer download ~1 MB on every view, and added an always-visible Update history link to the footer bottom row for mobile visitors.",
     "changes": [

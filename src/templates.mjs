@@ -63,7 +63,7 @@ export function topbar({ prefix = './', active = '', page = 'home' }) {
       ${link('api', 'API Explorer', 'api/')}
       ${link('learn', 'Learning Paths', 'learn/')}
       ${link('release', "What's New", 'docs/release/whats-new-5-9/')}
-      ${link('history', 'History', 'history/')}
+      ${link('history', 'News &amp; History', 'history/')}
     </nav>
     <div class="topbar-actions">
       <button class="search-trigger" type="button" data-search-open aria-label="Search documentation and API">
@@ -110,7 +110,7 @@ export function sidebar({ prefix = '../../', pagesBySection, currentSlug = '', o
     <strong>Unreal Engine 5.9.0</strong>
     <p>Released December 10, 2026. Built from Epic’s 5.9 docs, release notes, and the locally installed engine.</p>
     <a href="${prefix}docs/reference/sources-and-gaps/">Sources &amp; coverage gaps ${icon('arrow-up-right', 'icon icon-sm')}</a>
-    <a class="sidebar-foot-history" href="${prefix}history/">${icon('history', 'icon icon-sm')} Update history</a>
+    <a class="sidebar-foot-history" href="${prefix}history/">${icon('newspaper', 'icon icon-sm')} News &amp; update history</a>
   </div>
 </aside>
 <div class="sidebar-scrim" id="sidebar-scrim"></div>`;
@@ -150,14 +150,14 @@ export function footer({ prefix = './' }) {
         <li><a href="${prefix}docs/reference/console-commands-cvars/">Console commands</a></li>
         <li><a href="${prefix}docs/reference/glossary/">Glossary</a></li>
         <li><a href="${prefix}docs/reference/sources-and-gaps/">Sources &amp; gaps</a></li>
-        <li><a href="${prefix}history/">Update history</a></li>
+        <li><a href="${prefix}history/">News &amp; update history</a></li>
         <li><a href="${prefix}search/">Search</a></li>
       </ul>
     </div>
   </div>
   <div class="footer-bottom">
     <p>Unofficial community documentation for Unreal Engine 5.9. Unreal Engine is a trademark of Epic Games, Inc. Not affiliated with or endorsed by Epic Games.</p>
-    <p>Version 5.9.0 · Built December 2026 · <a href="${prefix}history/">Update history</a></p>
+    <p>Version 5.9.0 · Built December 2026 · <a href="${prefix}history/">News &amp; update history</a></p>
   </div>
 </footer>`;
 }
@@ -281,7 +281,7 @@ export function codeWindow(filename, codeHtml) {
   return `<div class="code-window"><div class="cw-head"><span class="cw-dot"></span><span class="cw-dot"></span><span class="cw-dot"></span><span class="cw-name">${esc(filename)}</span></div><pre>${codeHtml}</pre></div>`;
 }
 
-export function homePage({ pagesBySection, pageCount }) {
+export function homePage({ pagesBySection, pageCount, newsRailHtml = '' }) {
   const sectionCards = SECTIONS.map(sec => {
     const pages = pagesBySection[sec.id] || [];
     return `<a class="section-card accent-${sec.accent}" href="docs/${sec.id}/${pages[0]?.fileSlug || ''}/">
@@ -331,7 +331,7 @@ ${topbar({ prefix: './', active: 'home', page: 'home' })}
     <div class="hero-copy">
       <div class="eyebrow">
         <span class="hero-pill"><span class="pulse"></span> Unreal Engine 5.9.0 · Released Dec 10, 2026</span>
-        <span class="hero-pill hot">${icon('sparkles', 'icon icon-sm')} 60+ guides · 64k API symbols</span>
+        <span class="hero-pill hot">${icon('sparkles', 'icon icon-sm')} ${pageCount} guides · 64k API symbols</span>
       </div>
       <h1>Master <span class="grad">Unreal Engine 5.9</span>, from first graph to final build.</h1>
       <p class="lede">A complete, clean, searchable field manual for the editor, Blueprints, C++, rendering, animation, audio, UI, world building, and everything new in 5.9 — built from Epic’s official docs and the engine on this machine.</p>
@@ -349,6 +349,7 @@ ${topbar({ prefix: './', active: 'home', page: 'home' })}
   </div>
 </section>
 
+<div class="home-layout${newsRailHtml ? ' has-news' : ''}">
 <div class="home-wrap">
   <section class="home-section" id="browse">
     <div class="home-section-head">
@@ -450,6 +451,8 @@ ${topbar({ prefix: './', active: 'home', page: 'home' })}
       <div class="truth-card accent-amber"><span class="t-icon">${icon('circle-help', 'icon icon-lg')}</span><h4>Explicit “can’t find information”</h4><p>Where official 5.9 documentation was unavailable or silent — for example some experimental features — pages mark the gap instead of guessing.</p></div>
     </div>
   </section>
+</div>
+${newsRailHtml}
 </div>
 
 ${footer({ prefix: './' })}
