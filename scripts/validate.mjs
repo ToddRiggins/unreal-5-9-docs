@@ -15,8 +15,8 @@ const EXPECTED = {
   animation: ['overview','animation-blueprints','sequencer','control-rig-metahuman','skeletal-mesh'],
   'audio-ui': ['audio','metasounds','umg-slate','viewmodel-commonui'],
   world: ['world-partition','landscape-foliage','pcg','instancing-large-worlds','virtual-production'],
-  build: ['packaging','web-export','automation-testing','profiling-insights','debugging-troubleshooting','mobile-xr','localization'],
-  reference: ['api-guide','shortcuts','console-commands-cvars','cvar-console-finder','glossary','sources-and-gaps','blueprint-node-reference'],
+  build: ['packaging','web-export','automation-testing','profiling-insights','debugging-troubleshooting','mobile-xr','localization','troubleshooting-matrix'],
+  reference: ['api-guide','shortcuts','console-commands-cvars','cvar-console-finder','glossary','sources-and-gaps','blueprint-node-reference','when-to-use-what'],
 };
 const errors = [], warnings = [];
 const mediaExists = (rel) => { if (fss.existsSync(`public/${rel}`)) return true; const ext = path.extname(rel); return ['.png', '.jpg', '.jpeg'].includes(ext.toLowerCase()) && fss.existsSync(`public/${rel.slice(0, -ext.length)}.webp`); };
@@ -85,7 +85,7 @@ if (fss.existsSync('dist/index.html')) {
       if (/^(https?:|mailto:|data:|javascript:)/.test(v)) continue;
       if (v.startsWith('#')) continue;
       const clean = v.split('#')[0].split('?')[0]; if (!clean) continue;
-      let target = clean === '/unreal-5-9-docs/feed.xml' ? path.resolve('feed.xml') : (clean.startsWith('/') ? path.join('dist', clean) : path.resolve(dir, clean));
+      let target = clean.startsWith('/unreal-5-9-docs/') ? path.resolve('.' + clean.slice('/unreal-5-9-docs'.length)) : (clean.startsWith('/') ? path.join('dist', clean) : path.resolve(dir, clean));
       linksChecked++;
       const isFile = fss.existsSync(target) && fss.statSync(target).isFile();
       if (!isFile) errors.push(`Broken or non-file:// local ${attr} in ${path.relative('dist', hf)}: ${v}${fss.existsSync(target) && fss.statSync(target).isDirectory() ? ' (points to a directory, not index.html)' : ''}`);
@@ -124,7 +124,7 @@ if (fss.existsSync('dist/index.html')) {
       const v = $(el).attr(attr); if (!v || /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(v)) continue;
       rootLinks++;
       const clean = v.split('#')[0].split('?')[0];
-      const target = clean === '/unreal-5-9-docs/feed.xml' ? path.resolve('.', 'feed.xml') : path.resolve('.', clean);
+      const target = clean.startsWith('/unreal-5-9-docs/') ? path.resolve('.' + clean.slice('/unreal-5-9-docs'.length)) : path.resolve('.', clean);
       if (!fss.existsSync(target) || !fss.statSync(target).isFile()) errors.push(`Root index.html has broken/non-file link: ${v}`);
     }
     console.log(`Root index.html: present, ${rootLinks} local file links verified`);
@@ -134,6 +134,77 @@ if (fss.existsSync('dist/index.html')) {
   if (m) { const idx = JSON.parse(m[1]); if (idx.pages.filter(p => !p.u).length !== files.length) warnings.push(`Search index pages ${idx.pages.length} != md files ${files.length}`); }
   console.log(`Built site: ${htmlFiles.length} HTML files, ${linksChecked} local links/assets checked`);
 }
+
+
+  // SEO, social cards, PWA, report modal, and new interactive guides
+  {
+    const pngSize = async (f) => { const b = await fs.readFile(f); if (b.readUInt32BE(0) !== 0x89504e47 && b.toString('latin1', 1, 4) !== 'PNG') return null; return [b.readUInt32BE(16), b.readUInt32BE(20)]; };
+    for (const f of ['sitemap.xml', 'robots.txt', 'manifest.webmanifest', 'sw.js', 'dist/assets/img/og-card.png', 'dist/assets/img/icon-192.png', 'dist/assets/img/icon-512.png', '.github/ISSUE_TEMPLATE/report-outdated.yml', '.github/ISSUE_TEMPLATE/suggest-edit.yml']) {
+      if (!fss.existsSync(f) || fss.statSync(f).size < 50) errors.push(`Missing or empty generated artifact: ${f}`);
+    }
+    if (fss.existsSync('sitemap.xml')) {
+      const xml = await fs.readFile('sitemap.xml', 'utf8');
+      if (!xml.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">') || !xml.includes('</urlset>')) errors.push('sitemap.xml: missing urlset wrapper');
+      const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+      const mods = [...xml.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(m => m[1]);
+      if (locs.length !== allSlugs.size + 5) errors.push(`sitemap.xml: ${locs.length} URLs, expected ${allSlugs.size + 5}`);
+      if (mods.length !== locs.length || mods.some(d => !/^\d{4}-\d{2}-\d{2}$/.test(d))) errors.push('sitemap.xml: missing or invalid <lastmod> entries');
+      for (const slug of allSlugs) if (!locs.includes(`https://toddriggins.github.io/unreal-5-9-docs/dist/docs/${slug}/`)) errors.push(`sitemap.xml: missing guide ${slug}`);
+      for (const u of ['https://toddriggins.github.io/unreal-5-9-docs/', 'https://toddriggins.github.io/unreal-5-9-docs/dist/history/', 'https://toddriggins.github.io/unreal-5-9-docs/dist/api/', 'https://toddriggins.github.io/unreal-5-9-docs/dist/search/', 'https://toddriggins.github.io/unreal-5-9-docs/dist/learn/']) if (!locs.includes(u)) errors.push(`sitemap.xml: missing ${u}`);
+    }
+    if (fss.existsSync('robots.txt') && !(await fs.readFile('robots.txt', 'utf8')).includes('Sitemap: https://toddriggins.github.io/unreal-5-9-docs/sitemap.xml')) errors.push('robots.txt: missing Sitemap line');
+    if (fss.existsSync('manifest.webmanifest')) {
+      try {
+        const m = JSON.parse(await fs.readFile('manifest.webmanifest', 'utf8'));
+        for (const [k, v] of Object.entries({ name: 'Unreal Engine 5.9 Docs', short_name: 'UE 5.9 Docs', start_url: '/unreal-5-9-docs/', scope: '/unreal-5-9-docs/', display: 'standalone' })) if (m[k] !== v) errors.push(`manifest.webmanifest: ${k} is ${JSON.stringify(m[k])}`);
+        if (!m.theme_color || !m.background_color) errors.push('manifest.webmanifest: missing theme_color/background_color');
+        if (!Array.isArray(m.icons) || m.icons.length < 2) errors.push('manifest.webmanifest: missing icons');
+        else for (const ic of m.icons) { const f = ic.src.replace('/unreal-5-9-docs/', ''); if (!fss.existsSync(f)) errors.push(`manifest.webmanifest: icon not found ${ic.src}`); }
+      } catch (e) { errors.push(`manifest.webmanifest: invalid JSON (${e.message})`); }
+    }
+    if (fss.existsSync('sw.js')) {
+      const sw = await fs.readFile('sw.js', 'utf8');
+      if (!/const CACHE_NAME = 'ue59-docs-[0-9a-f]{6,}'/.test(sw)) errors.push('sw.js: missing versioned CACHE_NAME');
+      if (!sw.includes('await fetch(req)') || !sw.includes('cache.match(req')) errors.push('sw.js: not network-first with cache fallback');
+    }
+    for (const [f, wh] of [['dist/assets/img/og-card.png', [1200, 630]], ['dist/assets/img/icon-192.png', [192, 192]], ['dist/assets/img/icon-512.png', [512, 512]]]) {
+      if (!fss.existsSync(f)) continue;
+      const size = await pngSize(f);
+      if (!size || size[0] !== wh[0] || size[1] !== wh[1]) errors.push(`${f}: expected ${wh.join('x')} PNG, got ${size ? size.join('x') : 'not a PNG'}`);
+    }
+    // every HTML page: canonical, OG/Twitter tags, manifest, cache-busted assets
+    const distHtml = [];
+    async function walkDist(d) { for (const e of await fs.readdir(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) await walkDist(p); else if (e.name.endsWith('.html')) distHtml.push(p); } }
+    await walkDist('dist');
+    const allHtml = [...distHtml, 'index.html', '404.html'].filter(f => fss.existsSync(f));
+    let seoOk = 0, reportOk = 0, docCount = 0;
+    for (const hf of allHtml) {
+      const html = await fs.readFile(hf, 'utf8');
+      const need = ['<link rel="canonical"', 'property="og:type"', 'property="og:site_name"', 'property="og:title"', 'property="og:description"', 'property="og:url"', 'property="og:image"', 'name="twitter:card"', 'name="twitter:title"', 'name="twitter:description"', 'name="twitter:image"', 'rel="manifest"', 'name="theme-color"'];
+      const missing = need.filter(n => !html.includes(n));
+      if (missing.length) errors.push(`${hf}: missing SEO/PWA tags ${missing.join(', ')}`); else seoOk++;
+      if (!/assets\/css\/site\.css\?v=[0-9a-f]{8}/.test(html) || !/assets\/js\/site\.js\?v=[0-9a-f]{8}/.test(html)) errors.push(`${hf}: missing ?v= cache-busting on site.css/site.js`);
+      if (/^dist\/docs\/[^/]+\/[^/]+\/index\.html$/.test(hf.replaceAll('\\', '/'))) {
+        docCount++;
+        if (html.includes('data-report-open') && html.includes('id="report-overlay"') && html.includes('data-copy-md')) reportOk++;
+        else errors.push(`${hf}: missing Report / Suggest button or modal`);
+      }
+    }
+    const ts = 'dist/docs/build/troubleshooting-matrix/index.html';
+    if (fss.existsSync(ts)) {
+      const html = await fs.readFile(ts, 'utf8');
+      const n = (html.match(/class="ts-card"/g) || []).length;
+      if (n < 24) errors.push(`troubleshooting matrix has ${n} entries, expected 24+`);
+      if (!html.includes('data-ts-search')) errors.push('troubleshooting matrix: missing search input');
+      for (const c of ['All', 'Rendering &amp; Lumen', 'Nanite', 'Shaders &amp; PSO', 'Packaging &amp; Builds', 'Networking &amp; Replication', 'Physics &amp; Chaos', 'Blueprints &amp; C++', 'Editor &amp; Assets']) if (!html.includes(`data-ts-filter="${c}"`)) errors.push(`troubleshooting matrix: missing category pill ${c}`);
+    }
+    const llms = fss.existsSync('llms.txt') ? await fs.readFile('llms.txt', 'utf8') : '';
+    for (const slug of ['build/troubleshooting-matrix', 'reference/when-to-use-what']) if (!llms.includes(`/dist/raw/${slug}.md`)) errors.push(`llms.txt: missing ${slug}`);
+    const searchJs2 = fss.readFileSync('dist/assets/js/search-index.js', 'utf8');
+    for (const slug of ['build/troubleshooting-matrix', 'reference/when-to-use-what']) if (!searchJs2.includes(`"p":"${slug}"`)) errors.push(`search index: missing ${slug}`);
+    if (files.length !== 81) errors.push(`Expected 81 guides, found ${files.length}`);
+    console.log(`SEO/PWA: ${seoOk}/${allHtml.length} pages have canonical, OG/X, manifest tags; Report / Suggest on ${reportOk}/${docCount} guides; sitemap, robots, manifest, sw.js, icons checked`);
+  }
 
 console.log(`Content: ${files.length}/${allSlugs.size} expected pages, ~${totalWords.toLocaleString()} body words, ${mediaRefs.size} distinct images referenced`);
 for (const [sec, arr] of Object.entries(EXPECTED)) console.log(`  ${sec.padEnd(11)} ${arr.filter(f => files.some(x => x.replaceAll('\\','/').endsWith(`${sec}/${f}.md`))).length}/${arr.length}`);

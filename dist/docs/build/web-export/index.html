@@ -6,18 +6,31 @@
 <title>Packaging for WebAssembly — Unreal 5.9 Docs</title>
 <meta name="description" content="Ship an Unreal Engine 5.9 C++ project to the browser with the experimental WebAssembly and WebGPU target: install Emscripten, package, serve locally, and host it.">
 <meta name="theme-color" content="#060916">
+<link rel="canonical" href="https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/web-export/">
+<meta property="og:site_name" content="Unreal 5.9 Docs">
+<meta property="og:type" content="article">
 <meta property="og:title" content="Packaging for WebAssembly — Unreal 5.9 Docs">
 <meta property="og:description" content="Ship an Unreal Engine 5.9 C++ project to the browser with the experimental WebAssembly and WebGPU target: install Emscripten, package, serve locally, and host it.">
-<meta property="og:type" content="website">
+<meta property="og:url" content="https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/web-export/">
+<meta property="og:image" content="https://toddriggins.github.io/unreal-5-9-docs/dist/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Unreal Engine 5.9 Docs — a clean, searchable field manual">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Packaging for WebAssembly — Unreal 5.9 Docs">
+<meta name="twitter:description" content="Ship an Unreal Engine 5.9 C++ project to the browser with the experimental WebAssembly and WebGPU target: install Emscripten, package, serve locally, and host it.">
+<meta name="twitter:image" content="https://toddriggins.github.io/unreal-5-9-docs/dist/assets/img/og-card.png">
+<link rel="manifest" href="/unreal-5-9-docs/manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../../assets/img/icon-192.png">
 <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
 <link rel="alternate" type="application/rss+xml" title="Unreal Engine 5.9 Docs — News &amp; Updates" href="/unreal-5-9-docs/feed.xml">
 <script>try{var t=localStorage.getItem('ue59-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
 <link rel="preload" href="../../../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../../fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../../assets/css/site.css?v=ab6ec53a">
+<link rel="stylesheet" href="../../../assets/css/site.css?v=e928e710">
 
 </head>
-<body data-search-v="f8c885d6" data-page="doc" data-root="../../../">
+<body data-search-v="a9d8fde6" data-page="doc" data-root="../../../">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar">
   <div class="topbar-inner">
@@ -66,7 +79,7 @@
   <div class="sidebar-search">
     <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
   <circle cx="11" cy="11" r="8" /></svg>
-    <input class="sidebar-filter" id="sidebar-filter" type="search" placeholder="Filter 79 guides…" aria-label="Filter navigation" autocomplete="off">
+    <input class="sidebar-filter" id="sidebar-filter" type="search" placeholder="Filter 81 guides…" aria-label="Filter navigation" autocomplete="off">
   </div>
   <nav aria-label="Guides">
     <details class="nav-section accent-cyan" data-nav-section="start" open>
@@ -273,7 +286,7 @@
   <path d="M3.29 7 12 12l8.71-5" />
   <path d="m7.5 4.27 8.997 5.148" /></svg></span>
         <span class="nav-label">Build &amp; Ship</span>
-        <span class="nav-count">7</span>
+        <span class="nav-count">8</span>
         <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
       </summary>
       <ul class="nav-pages">
@@ -284,6 +297,7 @@
         <li><a class="nav-link" href="../../../docs/build/debugging-troubleshooting/index.html" data-slug="build/debugging-troubleshooting">Debugging &amp; Common Errors<span class="read-dot" aria-hidden="true"></span></a></li>
         <li><a class="nav-link" href="../../../docs/build/mobile-xr/index.html" data-slug="build/mobile-xr">Mobile &amp; XR (OpenXR) Development<span class="read-dot" aria-hidden="true"></span></a></li>
         <li><a class="nav-link" href="../../../docs/build/localization/index.html" data-slug="build/localization">Localization &amp; Internationalization<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/troubleshooting-matrix/index.html" data-slug="build/troubleshooting-matrix">Troubleshooting Matrix<span class="read-dot" aria-hidden="true"></span></a></li>
       </ul>
     </details>
 <details class="nav-section accent-indigo" data-nav-section="reference">
@@ -292,7 +306,7 @@
   <path d="M7 3v18" />
   <path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z" /></svg></span>
         <span class="nav-label">Reference</span>
-        <span class="nav-count">7</span>
+        <span class="nav-count">8</span>
         <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
       </summary>
       <ul class="nav-pages">
@@ -303,6 +317,7 @@
         <li><a class="nav-link" href="../../../docs/reference/glossary/index.html" data-slug="reference/glossary">Unreal Engine 5.9 Glossary<span class="read-dot" aria-hidden="true"></span></a></li>
         <li><a class="nav-link" href="../../../docs/reference/sources-and-gaps/index.html" data-slug="reference/sources-and-gaps">Sources, Methodology &amp; Coverage Gaps<span class="read-dot" aria-hidden="true"></span></a></li>
         <li><a class="nav-link" href="../../../docs/reference/blueprint-node-reference/index.html" data-slug="reference/blueprint-node-reference">Blueprint Node Quick Reference<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/when-to-use-what/index.html" data-slug="reference/when-to-use-what">When to Use What<span class="read-dot" aria-hidden="true"></span></a></li>
       </ul>
     </details>
   </nav>
@@ -350,6 +365,9 @@
   <path d="M3 9h18" /></svg> Updated 2026-12-17</span>
       <button class="copy-md-btn" type="button" data-copy-md="../../../raw/build/web-export.md" title="Copy this guide as clean Markdown for AI tools"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
   <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg> <span>Copy as Markdown</span></button>
+      <button class="copy-md-btn report-btn" type="button" data-report-open data-guide-title="Packaging for WebAssembly" data-guide-url="https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/web-export/" title="Report outdated info or suggest an edit for this guide" aria-haspopup="dialog"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" />
+  <path d="M12 15h.01" />
+  <path d="M12 7v4" /></svg> <span>Report / Suggest</span></button>
       <button class="read-state-btn" type="button" data-mark-read="build/web-export"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
   <path d="m16 9-5.5 5.5L8 12" /></svg> <span>Mark as read</span></button>
     </div>
@@ -657,6 +675,51 @@ emsdk activate 6.0.10 <span class="hljs-attr">--permanent</span></code></pre></d
   <path d="m6 6 12 12" /></svg></button>
   <img alt="">
 </div>
-<script defer src="../../../assets/js/site.js?v=0f487fb6"></script>
+<div class="report-overlay" id="report-overlay" hidden>
+  <div class="report-modal" role="dialog" aria-modal="true" aria-labelledby="report-title" aria-describedby="report-guide">
+    <div class="report-head">
+      <div>
+        <h2 id="report-title">Report outdated info or suggest an edit</h2>
+        <p class="report-guide" id="report-guide">Guide: <strong data-report-guide-title></strong></p>
+      </div>
+      <button class="report-close" type="button" data-report-close aria-label="Close dialog"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></svg></button>
+    </div>
+    <div class="report-tabs" role="tablist" aria-label="Report type">
+      <button class="report-tab active" type="button" role="tab" id="report-tab-outdated" aria-selected="true" aria-controls="report-panel-outdated" data-report-mode="outdated"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528" /></svg> Report Outdated Info</button>
+      <button class="report-tab" type="button" role="tab" id="report-tab-edit" aria-selected="false" aria-controls="report-panel-edit" data-report-mode="edit" tabindex="-1"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 21h8" />
+  <path d="m15 5 4 4" />
+  <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /></svg> Suggest an Edit</button>
+    </div>
+    <form class="report-form" data-report-form novalidate>
+      <div class="report-panel" role="tabpanel" id="report-panel-outdated" aria-labelledby="report-tab-outdated" data-report-panel="outdated">
+        <label class="report-label" for="report-outdated-what">What info on this page is outdated? <span class="report-req" aria-hidden="true">*</span></label>
+        <textarea class="report-input" id="report-outdated-what" data-report-field="outdatedWhat" rows="3" required aria-required="true" aria-describedby="report-err-outdatedWhat" placeholder="Quote or describe the outdated text and where it appears on the page."></textarea>
+        <p class="report-error" id="report-err-outdatedWhat" data-report-error="outdatedWhat" hidden>Please describe what info on this page is outdated.</p>
+        <label class="report-label" for="report-outdated-where">Where is the updated info located? (URL or official source) <span class="report-req" aria-hidden="true">*</span></label>
+        <textarea class="report-input" id="report-outdated-where" data-report-field="outdatedWhere" rows="2" required aria-required="true" aria-describedby="report-err-outdatedWhere" placeholder="Paste a URL, or name the official source (for example, the UE 5.9 release notes section)."></textarea>
+        <p class="report-error" id="report-err-outdatedWhere" data-report-error="outdatedWhere" hidden>Please say where the updated info is located.</p>
+      </div>
+      <div class="report-panel" role="tabpanel" id="report-panel-edit" aria-labelledby="report-tab-edit" data-report-panel="edit" hidden>
+        <label class="report-label" for="report-edit-what">What edit are you suggesting? <span class="report-req" aria-hidden="true">*</span></label>
+        <textarea class="report-input" id="report-edit-what" data-report-field="editWhat" rows="3" required aria-required="true" aria-describedby="report-err-editWhat" placeholder="Describe the change, and include the suggested wording if you have it."></textarea>
+        <p class="report-error" id="report-err-editWhat" data-report-error="editWhat" hidden>Please describe the edit you are suggesting.</p>
+        <label class="report-label" for="report-edit-why">Why is this edit needed? <span class="report-req" aria-hidden="true">*</span></label>
+        <textarea class="report-input" id="report-edit-why" data-report-field="editWhy" rows="2" required aria-required="true" aria-describedby="report-err-editWhy" placeholder="Explain why the edit is needed (for example, it is unclear, incorrect, or missing a step)."></textarea>
+        <p class="report-error" id="report-err-editWhy" data-report-error="editWhy" hidden>Please explain why this edit is needed.</p>
+      </div>
+      <p class="report-note"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> <span>Submitting opens a pre-filled GitHub issue in a new tab. Issues are public on the <a href="https://github.com/ToddRiggins/unreal-5-9-docs/issues" target="_blank" rel="noopener noreferrer">GitHub repository</a>, and posting one requires a GitHub account.</span></p>
+      <div class="report-actions">
+        <button class="report-cancel" type="button" data-report-close>Cancel</button>
+        <button class="report-submit" type="submit" data-report-submit><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> <span>Continue to GitHub Issue</span></button>
+      </div>
+    </form>
+  </div>
+</div>
+<script defer src="../../../assets/js/site.js?v=a096f80f"></script>
 </body>
 </html>

@@ -1,0 +1,950 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UE 5.9 Troubleshooting Matrix (Symptom → Cause → Fix) — Unreal 5.9 Docs</title>
+<meta name="description" content="Searchable, filterable Unreal Engine 5.9 troubleshooting matrix: 45 verified symptoms mapped to likely causes, fixes, related console commands, and the guide that explains each one.">
+<meta name="theme-color" content="#060916">
+<link rel="canonical" href="https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/troubleshooting-matrix/">
+<meta property="og:site_name" content="Unreal 5.9 Docs">
+<meta property="og:type" content="article">
+<meta property="og:title" content="UE 5.9 Troubleshooting Matrix (Symptom → Cause → Fix) — Unreal 5.9 Docs">
+<meta property="og:description" content="Searchable, filterable Unreal Engine 5.9 troubleshooting matrix: 45 verified symptoms mapped to likely causes, fixes, related console commands, and the guide that explains each one.">
+<meta property="og:url" content="https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/troubleshooting-matrix/">
+<meta property="og:image" content="https://toddriggins.github.io/unreal-5-9-docs/dist/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Unreal Engine 5.9 Docs — a clean, searchable field manual">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="UE 5.9 Troubleshooting Matrix (Symptom → Cause → Fix) — Unreal 5.9 Docs">
+<meta name="twitter:description" content="Searchable, filterable Unreal Engine 5.9 troubleshooting matrix: 45 verified symptoms mapped to likely causes, fixes, related console commands, and the guide that explains each one.">
+<meta name="twitter:image" content="https://toddriggins.github.io/unreal-5-9-docs/dist/assets/img/og-card.png">
+<link rel="manifest" href="/unreal-5-9-docs/manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../../assets/img/icon-192.png">
+<link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+<link rel="alternate" type="application/rss+xml" title="Unreal Engine 5.9 Docs — News &amp; Updates" href="/unreal-5-9-docs/feed.xml">
+<script>try{var t=localStorage.getItem('ue59-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="preload" href="../../../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/site.css?v=e928e710">
+
+</head>
+<body data-search-v="a9d8fde6" data-page="doc" data-root="../../../">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn nav-toggle" id="nav-toggle" aria-label="Open documentation navigation" aria-controls="sidebar" aria-expanded="false"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" /></svg></button>
+    <a class="brand" href="../../../index.html" aria-label="Unreal 5.9 Docs home">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.5v8.2C5 16.6 7.9 20 12 20s7-3.4 7-7.3V4.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M9.2 8.2v4.4c0 1.6.9 2.7 2.3 3.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".72"/><circle cx="18.4" cy="5.1" r="1.7" fill="currentColor"/></svg></span>
+      <span class="brand-text">Unreal 5.9 <small>Docs</small></span>
+    </a>
+    <span class="version-pill" title="Version 5.9.0, released December 10, 2026"><span class="dot"></span>v5.9.0 · Dec 10, 2026</span>
+    <nav class="top-links" aria-label="Primary">
+      <a class="top-link active" href="../../../index.html">Documentation</a>
+      <a class="top-link" href="../../../api/index.html">API Explorer</a>
+      <a class="top-link" href="../../../learn/index.html">Learning Paths</a>
+      <a class="top-link" href="../../../docs/release/whats-new-5-9/index.html">What's New</a>
+      <a class="top-link" href="../../../history/index.html">News &amp; History</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-trigger" type="button" data-search-open aria-label="Search documentation and API">
+        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg><span>Search docs, API…</span><kbd>Ctrl K</kbd>
+      </button>
+      <button class="icon-btn theme-toggle" type="button" id="theme-toggle" aria-label="Toggle color theme" title="Toggle dark / light theme">
+        <svg class="icon icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" /></svg><svg class="icon icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page-shell" style="padding-top:0">
+<div class="app-layout">
+<aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+  <div class="sidebar-head">
+    <span class="sidebar-title">Documentation</span>
+    <button class="icon-btn sidebar-close" id="sidebar-close" aria-label="Close navigation"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></svg></button>
+  </div>
+  <div class="sidebar-search">
+    <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg>
+    <input class="sidebar-filter" id="sidebar-filter" type="search" placeholder="Filter 81 guides…" aria-label="Filter navigation" autocomplete="off">
+  </div>
+  <nav aria-label="Guides">
+    <details class="nav-section accent-cyan" data-nav-section="start" open>
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+  <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" />
+  <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" />
+  <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" /></svg></span>
+        <span class="nav-label">Getting Started</span>
+        <span class="nav-count">6</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/start/overview/index.html" data-slug="start/overview">Start Here: Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/start/install-setup/index.html" data-slug="start/install-setup">Install &amp; Set Up Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/start/editor-tour/index.html" data-slug="start/editor-tour">Unreal Editor Tour &amp; Viewport Controls<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/start/first-project/index.html" data-slug="start/first-project">Create Your First 5.9 Project<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/start/end-to-end-mini-game/index.html" data-slug="start/end-to-end-mini-game">End-to-End Mini-Game: Blank Project to Packaged Build<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/start/learning-paths/index.html" data-slug="start/learning-paths">Learning Paths<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-fuchsia" data-nav-section="release">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" /></svg></span>
+        <span class="nav-label">5.9 Release</span>
+        <span class="nav-count">4</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/release/whats-new-5-9/index.html" data-slug="release/whats-new-5-9">What's New in Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/release/release-notes/index.html" data-slug="release/release-notes">Unreal Engine 5.9 Release Notes Digest<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/release/migration-5-8-to-5-9/index.html" data-slug="release/migration-5-8-to-5-9">Migrating to 5.9: Upgrade Checklist &amp; Breaking Changes<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/release/upgrade-5-8-to-5-9/index.html" data-slug="release/upgrade-5-8-to-5-9">5.8 → 5.9 Checklist<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-violet" data-nav-section="editor">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1" />
+  <rect width="7" height="5" x="14" y="3" rx="1" />
+  <rect width="7" height="9" x="14" y="12" rx="1" />
+  <rect width="7" height="5" x="3" y="16" rx="1" /></svg></span>
+        <span class="nav-label">Unreal Editor</span>
+        <span class="nav-count">8</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/editor/content-browser-assets/index.html" data-slug="editor/content-browser-assets">Content Browser &amp; Asset Management<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/actors-levels-outliner/index.html" data-slug="editor/actors-levels-outliner">Actors, Levels &amp; the Outliner<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/play-in-editor/index.html" data-slug="editor/play-in-editor">Play In Editor, Simulation &amp; Debugging<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/python-scripting/index.html" data-slug="editor/python-scripting">Editor Automation with Python<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/unreal-assistant-mcp/index.html" data-slug="editor/unreal-assistant-mcp">Unreal Assistant &amp; Unreal MCP<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/unreal-canvas/index.html" data-slug="editor/unreal-canvas">Unreal Canvas<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/lore-version-control/index.html" data-slug="editor/lore-version-control">Lore Version Control &amp; Workflow<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/asset-import-modeling/index.html" data-slug="editor/asset-import-modeling">3D Asset Import &amp; In-Editor Modeling Tools<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-amber" data-nav-section="blueprints">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2" />
+  <path d="M7 11v4a2 2 0 0 0 2 2h4" />
+  <rect width="8" height="8" x="13" y="13" rx="2" /></svg></span>
+        <span class="nav-label">Blueprints</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/blueprints/overview/index.html" data-slug="blueprints/overview">Blueprints Overview &amp; Editor<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/language-fundamentals/index.html" data-slug="blueprints/language-fundamentals">Blueprint Language Fundamentals<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/advanced-patterns/index.html" data-slug="blueprints/advanced-patterns">Advanced Blueprint Patterns<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/hands-on-hud/index.html" data-slug="blueprints/hands-on-hud">Hands-On: Build a HUD with UMG &amp; Blueprints<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/hands-on-interaction/index.html" data-slug="blueprints/hands-on-interaction">Hands-On: A Reusable Interaction System<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-blue" data-nav-section="cpp">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1" />
+  <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1" /></svg></span>
+        <span class="nav-label">C++ Programming</span>
+        <span class="nav-count">8</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/cpp/getting-started/index.html" data-slug="cpp/getting-started">C++ Getting Started in UE 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/reflection-and-macros/index.html" data-slug="cpp/reflection-and-macros">Reflection: UCLASS, UPROPERTY, UFUNCTION &amp; UHT<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/architecture-and-lifecycle/index.html" data-slug="cpp/architecture-and-lifecycle">UObject, AActor, Components &amp; Lifecycle<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/strings-containers-memory/index.html" data-slug="cpp/strings-containers-memory">Strings, Containers &amp; Memory<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/delegates-interfaces/index.html" data-slug="cpp/delegates-interfaces">Delegates, Interfaces &amp; Subsystems<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/cookbook/index.html" data-slug="cpp/cookbook">C++ Cookbook: Recipes for Gameplay<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/build-debugging/index.html" data-slug="cpp/build-debugging">Build Rules, Modules &amp; Debugging<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/performance-style/index.html" data-slug="cpp/performance-style">C++ Style &amp; Performance<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-emerald" data-nav-section="gameplay">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11" />
+  <line x1="8" x2="8" y1="9" y2="13" />
+  <line x1="15" x2="15.01" y1="12" y2="12" />
+  <line x1="18" x2="18.01" y1="10" y2="10" />
+  <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5" /></svg></span>
+        <span class="nav-label">Gameplay Systems</span>
+        <span class="nav-count">11</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/gameplay/framework/index.html" data-slug="gameplay/framework">Gameplay Framework<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/enhanced-input/index.html" data-slug="gameplay/enhanced-input">Enhanced Input in 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/ability-system/index.html" data-slug="gameplay/ability-system">Gameplay Ability System (GAS)<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/save-load/index.html" data-slug="gameplay/save-load">Saving &amp; Loading<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/networking/index.html" data-slug="gameplay/networking">Multiplayer &amp; Networking<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/physics-collision/index.html" data-slug="gameplay/physics-collision">Physics &amp; Collision<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/ai-navigation/index.html" data-slug="gameplay/ai-navigation">AI, Behavior Trees &amp; Navigation<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/state-tree-mass/index.html" data-slug="gameplay/state-tree-mass">StateTree, Mass &amp; Mass Characters<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/data-assets-tables/index.html" data-slug="gameplay/data-assets-tables">Data Assets, Data Tables &amp; Asset Manager<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/cameras-cine-camera/index.html" data-slug="gameplay/cameras-cine-camera">Cameras &amp; Cine Camera<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/blueprint-cpp-cookbook/index.html" data-slug="gameplay/blueprint-cpp-cookbook">Blueprint ↔ C++ Cookbook<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-pink" data-nav-section="rendering">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m14.31 8 5.74 9.94" />
+  <path d="M9.69 8h11.48" />
+  <path d="m7.38 12 5.74-9.94" />
+  <path d="M9.69 16 3.95 6.06" />
+  <path d="M14.31 16H2.83" />
+  <path d="m16.62 12-5.74 9.94" /></svg></span>
+        <span class="nav-label">Rendering &amp; VFX</span>
+        <span class="nav-count">9</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/rendering/overview/index.html" data-slug="rendering/overview">How Unreal Engine 5.9 Renders a Frame<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/lumen/index.html" data-slug="rendering/lumen">Lumen Global Illumination &amp; Reflections<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/nanite/index.html" data-slug="rendering/nanite">Nanite Virtualized Geometry<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/materials/index.html" data-slug="rendering/materials">Materials &amp; Substrate<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/lighting-postprocess/index.html" data-slug="rendering/lighting-postprocess">Lighting, Atmosphere &amp; Post Process<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/niagara/index.html" data-slug="rendering/niagara">Niagara Visual Effects<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/gaussian-splats/index.html" data-slug="rendering/gaussian-splats">Gaussian Splats in 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/web-rendering/index.html" data-slug="rendering/web-rendering">Web Export &amp; the WebGPU Renderer<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/chaos-cloth-groom/index.html" data-slug="rendering/chaos-cloth-groom">Chaos Destruction, Cloth &amp; Groom (Hair)<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-orange" data-nav-section="animation">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.296 3.464 3.02 3.956" />
+  <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z" />
+  <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+  <path d="m6.18 5.276 3.1 3.899" /></svg></span>
+        <span class="nav-label">Animation &amp; Film</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/animation/overview/index.html" data-slug="animation/overview">Animation Pipeline Overview<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/animation-blueprints/index.html" data-slug="animation/animation-blueprints">Animation Blueprints &amp; State Machines<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/sequencer/index.html" data-slug="animation/sequencer">Sequencer &amp; Cinematics<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/control-rig-metahuman/index.html" data-slug="animation/control-rig-metahuman">Control Rig, MetaHuman &amp; GaiA<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/skeletal-mesh/index.html" data-slug="animation/skeletal-mesh">Skeletal Mesh Pipeline &amp; 5.9 Updates<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-teal" data-nav-section="audio-ui">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10v3" />
+  <path d="M6 6v11" />
+  <path d="M10 3v18" />
+  <path d="M14 8v7" />
+  <path d="M18 5v13" />
+  <path d="M22 10v3" /></svg></span>
+        <span class="nav-label">Audio &amp; UI</span>
+        <span class="nav-count">4</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/audio-ui/audio/index.html" data-slug="audio-ui/audio">Audio Mixer, Cues &amp; Modulation<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/audio-ui/metasounds/index.html" data-slug="audio-ui/metasounds">MetaSounds<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/audio-ui/umg-slate/index.html" data-slug="audio-ui/umg-slate">UMG, Slate &amp; Common UI<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/audio-ui/viewmodel-commonui/index.html" data-slug="audio-ui/viewmodel-commonui">UMG ViewModel &amp; In-World Widgets in 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-lime" data-nav-section="world">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.557 12.585 3.161 3.1a1 1 0 0 0 1.475-.082l1.835-2.248a1 1 0 0 1 1.49-.068l1.407 1.438a1 1 0 0 0 1.347.076l3.821-3.114" />
+  <path d="M9.895 2.553a1 1 0 0 0-1.777-.021l-.06.135-6 17A1 1 0 0 0 3.001 21h18a1 1 0 0 0 .941-1.336l-5-14a1 1 0 0 0-1.717-.296l-1.208 1.993a1 1 0 0 1-1.752-.067z" /></svg></span>
+        <span class="nav-label">World Building</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/world/world-partition/index.html" data-slug="world/world-partition">World Partition, Streaming &amp; Data Layers<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/landscape-foliage/index.html" data-slug="world/landscape-foliage">Landscape &amp; Foliage<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/pcg/index.html" data-slug="world/pcg">Procedural Content Generation (PCG)<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/instancing-large-worlds/index.html" data-slug="world/instancing-large-worlds">Instancing &amp; Large Worlds<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/virtual-production/index.html" data-slug="world/virtual-production">Virtual Production &amp; Movie Render Graph<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-red" data-nav-section="build" open>
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V12" />
+  <path d="m16 17 2 2 4-4" />
+  <path d="M21 11.127V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.32-.753" />
+  <path d="M3.29 7 12 12l8.71-5" />
+  <path d="m7.5 4.27 8.997 5.148" /></svg></span>
+        <span class="nav-label">Build &amp; Ship</span>
+        <span class="nav-count">8</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/build/packaging/index.html" data-slug="build/packaging">Packaging, Cooking &amp; Shipping<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/web-export/index.html" data-slug="build/web-export">Packaging for WebAssembly<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/automation-testing/index.html" data-slug="build/automation-testing">Automation &amp; Testing<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/profiling-insights/index.html" data-slug="build/profiling-insights">Profiling with Unreal Insights<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/debugging-troubleshooting/index.html" data-slug="build/debugging-troubleshooting">Debugging &amp; Common Errors<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/mobile-xr/index.html" data-slug="build/mobile-xr">Mobile &amp; XR (OpenXR) Development<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/localization/index.html" data-slug="build/localization">Localization &amp; Internationalization<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link active" href="../../../docs/build/troubleshooting-matrix/index.html" data-slug="build/troubleshooting-matrix">Troubleshooting Matrix<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-indigo" data-nav-section="reference">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1" />
+  <path d="M7 3v18" />
+  <path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z" /></svg></span>
+        <span class="nav-label">Reference</span>
+        <span class="nav-count">8</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/reference/api-guide/index.html" data-slug="reference/api-guide">C++ API Guide &amp; API Explorer<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/shortcuts/index.html" data-slug="reference/shortcuts">Keyboard Shortcuts for Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/console-commands-cvars/index.html" data-slug="reference/console-commands-cvars">Console Commands &amp; CVars for UE 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/cvar-console-finder/index.html" data-slug="reference/cvar-console-finder">CVar &amp; Command Finder<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/glossary/index.html" data-slug="reference/glossary">Unreal Engine 5.9 Glossary<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/sources-and-gaps/index.html" data-slug="reference/sources-and-gaps">Sources, Methodology &amp; Coverage Gaps<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/blueprint-node-reference/index.html" data-slug="reference/blueprint-node-reference">Blueprint Node Quick Reference<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/when-to-use-what/index.html" data-slug="reference/when-to-use-what">When to Use What<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+  </nav>
+  <div class="sidebar-foot">
+    <strong>Unreal Engine 5.9.0</strong>
+    <p>Released December 10, 2026. Built from Epic’s 5.9 docs, release notes, and the locally installed engine.</p>
+    <a href="../../../docs/reference/sources-and-gaps/index.html">Sources &amp; coverage gaps <svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a>
+    <a class="sidebar-foot-history" href="../../../history/index.html"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18h-5" />
+  <path d="M18 14h-8" />
+  <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2" />
+  <rect width="8" height="4" x="10" y="6" rx="1" /></svg> News &amp; update history</a>
+  </div>
+</aside>
+<div class="sidebar-scrim" id="sidebar-scrim"></div>
+<div class="docs-main">
+<div class="reading-progress"><span id="reading-progress-bar"></span></div>
+<div class="doc-layout">
+<article class="doc accent-red" data-slug="build/troubleshooting-matrix">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../../index.html">Docs</a><svg class="icon sep" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+    <a href="../../../docs/build/packaging/index.html">Build &amp; Ship</a><svg class="icon sep" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+    <span class="current">UE 5.9 Troubleshooting Matrix (Symptom → Cause → Fix)</span>
+  </nav>
+  <header class="doc-header">
+    <div class="doc-eyebrow"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V12" />
+  <path d="m16 17 2 2 4-4" />
+  <path d="M21 11.127V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.32-.753" />
+  <path d="M3.29 7 12 12l8.71-5" />
+  <path d="m7.5 4.27 8.997 5.148" /></svg> Build &amp; Ship · Interactive</div>
+    <h1>UE 5.9 Troubleshooting Matrix (Symptom → Cause → Fix)</h1>
+    <p class="lead">Searchable, filterable Unreal Engine 5.9 troubleshooting matrix: 45 verified symptoms mapped to likely causes, fixes, related console commands, and the guide that explains each one.</p>
+    <div class="doc-meta">
+      <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" /></svg> 13 min read</span>
+      <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" /></svg> 2,776 words</span>
+      <span class="meta-pill">Intermediate</span>
+      <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
+  <path d="M16 2v3" />
+  <rect x="3" y="3" width="18" height="18" rx="2" />
+  <path d="M3 9h18" /></svg> Updated 2026-12-26</span>
+      <button class="copy-md-btn" type="button" data-copy-md="../../../raw/build/troubleshooting-matrix.md" title="Copy this guide as clean Markdown for AI tools"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg> <span>Copy as Markdown</span></button>
+      <button class="copy-md-btn report-btn" type="button" data-report-open data-guide-title="UE 5.9 Troubleshooting Matrix (Symptom → Cause → Fix)" data-guide-url="https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/troubleshooting-matrix/" title="Report outdated info or suggest an edit for this guide" aria-haspopup="dialog"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" />
+  <path d="M12 15h.01" />
+  <path d="M12 7v4" /></svg> <span>Report / Suggest</span></button>
+      <button class="read-state-btn" type="button" data-mark-read="build/troubleshooting-matrix"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" /></svg> <span>Mark as read</span></button>
+    </div>
+  </header>
+  <div class="prose" id="doc-content">
+<p>Find the symptom you are seeing, read the likely cause, and apply the fix. This matrix lists <strong>45 verified Unreal Engine 5.9 issues</strong> collected from the troubleshooting tables and pitfalls checklists in this manual's guides. Type in the search box to filter by symptom, error text, or command, or pick a category pill. Where a console command helps, click <strong>Copy</strong> to paste it into the console, and use <strong>Open the related guide</strong> to read the full explanation.</p>
+<h2 id="how-to-use-this-matrix"><a class="heading-anchor" href="#how-to-use-this-matrix" aria-label="Link to How to use this matrix">#</a>How to use this matrix</h2>
+<ol>
+<li><strong>Read the first error, not the cascade.</strong> Check the Output Log or <code>Saved/Logs/&lt;ProjectName&gt;.log</code> and start from the first <code>Error:</code> line.</li>
+<li><strong>Search for the symptom</strong> below, for example <code>black screen</code>, <code>Accessed None</code>, or <code>overlap</code>.</li>
+<li><strong>Isolate rendering problems</strong> by toggling show flags (<code>ShowFlag.&lt;Name&gt; 0</code>) or <code>r.</code> CVars and seeing whether the artifact disappears. These need a build with console commands and are unavailable in Shipping.</li>
+<li><strong>Verify the fix in the build that failed</strong>, not only in the editor. Packaged-only problems often come from cooking, prerequisites, or Shipping restrictions.</li>
+</ol>
+<h2 id="symptom-cause-fix-matrix"><a class="heading-anchor" href="#symptom-cause-fix-matrix" aria-label="Link to Symptom → Cause → Fix matrix">#</a>Symptom → Cause → Fix matrix</h2>
+<div class="interactive-tool ts-matrix" data-ts-matrix="">
+  <div class="tool-toolbar">
+    <div class="tool-search-wrap">
+      <input type="search" class="tool-search" data-ts-search="" placeholder="Search a symptom, error, or command (e.g. black screen, DXGI_ERROR_DEVICE_REMOVED, RPC, NavMesh)…" aria-label="Search troubleshooting symptoms" autocomplete="off">
+    </div>
+    <div class="tool-count" data-ts-count="" aria-live="polite">Showing <strong>45</strong> of 45 issues</div>
+  </div>
+  <div class="cvar-pills ts-pills" role="group" aria-label="Filter by category">
+      <button type="button" class="cvar-pill ts-pill active" data-ts-filter="All" aria-pressed="true">All <span class="cvar-pill-count">45</span></button>
+      <button type="button" class="cvar-pill ts-pill" data-ts-filter="Rendering &amp; Lumen" aria-pressed="false">Rendering &amp; Lumen <span class="cvar-pill-count">6</span></button>
+      <button type="button" class="cvar-pill ts-pill" data-ts-filter="Nanite" aria-pressed="false">Nanite <span class="cvar-pill-count">5</span></button>
+      <button type="button" class="cvar-pill ts-pill" data-ts-filter="Shaders &amp; PSO" aria-pressed="false">Shaders &amp; PSO <span class="cvar-pill-count">4</span></button>
+      <button type="button" class="cvar-pill ts-pill" data-ts-filter="Packaging &amp; Builds" aria-pressed="false">Packaging &amp; Builds <span class="cvar-pill-count">6</span></button>
+      <button type="button" class="cvar-pill ts-pill" data-ts-filter="Networking &amp; Replication" aria-pressed="false">Networking &amp; Replication <span class="cvar-pill-count">7</span></button>
+      <button type="button" class="cvar-pill ts-pill" data-ts-filter="Physics &amp; Chaos" aria-pressed="false">Physics &amp; Chaos <span class="cvar-pill-count">5</span></button>
+      <button type="button" class="cvar-pill ts-pill" data-ts-filter="Blueprints &amp; C++" aria-pressed="false">Blueprints &amp; C++ <span class="cvar-pill-count">6</span></button>
+      <button type="button" class="cvar-pill ts-pill" data-ts-filter="Editor &amp; Assets" aria-pressed="false">Editor &amp; Assets <span class="cvar-pill-count">6</span></button>
+  </div>
+  <div class="ts-list">
+<article class="ts-card" data-ts-cat="Rendering &amp; Lumen" data-search="rendering &amp; lumen lumen indirect lighting looks noisy or grainy final gather quality is too low for the scene, or tiny, very bright emissive emitters are lighting the scene through final gather. raise **final gather quality** in the post process volume (higher gpu cost). avoid tiny bright emissive sources, or enlarge and dim them. ">
+<div class="ts-card-head"><span class="ts-num">01</span><div class="ts-symptom" role="heading" aria-level="3">Lumen indirect lighting looks noisy or grainy</div><span class="cvar-sub-badge ts-cat">Rendering &amp; Lumen</span></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Likely cause</dt><dd>Final Gather quality is too low for the scene, or tiny, very bright emissive emitters are lighting the scene through Final Gather.</dd></div>
+<div class="ts-row ts-fix"><dt>Fix</dt><dd>Raise <strong>Final Gather Quality</strong> in the Post Process Volume (higher GPU cost). Avoid tiny bright emissive sources, or enlarge and dim them.</dd></div>
+</dl>
+<div class="ts-card-foot"><a class="ts-guide-link" href="../../../docs/rendering/lumen/index.html">Open the related guide →</a></div>
+</article>
+<article class="ts-card" data-ts-cat="Rendering &amp; Lumen" data-search="rendering &amp; lumen light leaks into large interiors such as caves **max trace distance** is too small, so lumen traces end before they hit the surrounding geometry. screen traces can also cause view-dependent leaks. increase **max trace distance** in the post process volume (larger values cost more). disable **screen traces** temporarily to diagnose light leaks or measure the full ray-traced cost. ">
+<div class="ts-card-head"><span class="ts-num">02</span><div class="ts-symptom" role="heading" aria-level="3">Light leaks into large interiors such as caves</div><span class="cvar-sub-badge ts-cat">Rendering &amp; Lumen</span></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Likely cause</dt><dd><strong>Max Trace Distance</strong> is too small, so Lumen traces end before they hit the surrounding geometry. Screen traces can also cause view-dependent leaks.</dd></div>
+<div class="ts-row ts-fix"><dt>Fix</dt><dd>Increase <strong>Max Trace Distance</strong> in the Post Process Volume (larger values cost more). Disable <strong>Screen Traces</strong> temporarily to diagnose light leaks or measure the full ray-traced cost.</dd></div>
+</dl>
+<div class="ts-card-foot"><a class="ts-guide-link" href="../../../docs/rendering/lumen/index.html">Open the related guide →</a></div>
+</article>
+<article class="ts-card" data-ts-cat="Rendering &amp; Lumen" data-search="rendering &amp; lumen interiors go black because skylight is shadowed lumen solves sky lighting with sky shadowing in final gather, so enclosed interiors are naturally darker than outdoors. use the non-physical **skylight leaking**, **skylight leaking tint**, and **full skylight leaking distance** controls in the post process volume to leak sky light into interiors. ">
+<div class="ts-card-head"><span class="ts-num">03</span><div class="ts-symptom" role="heading" aria-level="3">Interiors go black because skylight is shadowed</div><span class="cvar-sub-badge ts-cat">Rendering &amp; Lumen</span></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Likely cause</dt><dd>Lumen solves sky lighting with sky shadowing in Final Gather, so enclosed interiors are naturally darker than outdoors.</dd></div>
+<div class="ts-row ts-fix"><dt>Fix</dt><dd>Use the non-physical <strong>Skylight Leaking</strong>, <strong>Skylight Leaking Tint</strong>, and <strong>Full Skylight Leaking Distance</strong> controls in the Post Process Volume to leak sky light into interiors.</dd></div>
+</dl>
+<div class="ts-card-foot"><a class="ts-guide-link" href="../../../docs/rendering/lumen/index.html">Open the related guide →</a></div>
+</article>
+<article class="ts-card" data-ts-cat="Rendering &amp; Lumen" data-search="rendering &amp; lumen lighting takes seconds to settle after the sun or a light changes lumen is built around temporal caches, so global lighting changes propagate over multiple frames. raise **lumen scene lighting update speed** and **final gather lighting update speed** to shorten the delay, at a higher gpu cost. ">
+<div class="ts-card-head"><span class="ts-num">04</span><div class="ts-symptom" role="heading" aria-level="3">Lighting takes seconds to settle after the sun or a light changes</div><span class="cvar-sub-badge ts-cat">Rendering &amp; Lumen</span></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Likely cause</dt><dd>Lumen is built around temporal caches, so global lighting changes propagate over multiple frames.</dd></div>
+<div class="ts-row ts-fix"><dt>Fix</dt><dd>Raise <strong>Lumen Scene Lighting Update Speed</strong> and <strong>Final Gather Lighting Update Speed</strong> to shorten the delay, at a higher GPU cost.</dd></div>
+</dl>
+<div class="ts-card-foot"><a class="ts-guide-link" href="../../../docs/rendering/lumen/index.html">Open the related guide →</a></div>
+</article>
+<article class="ts-card" data-ts-cat="Rendering &amp; Lumen" data-search="rendering &amp; lumen lumen costs too much gpu time high trace and cache budgets, hwrt scene updates (expensive above 100,000 instances), or hit lighting instead of surface cache ray lighting. profile with stat gpu / profilegpu and set r.lumen.asynccompute 0 while profiling so overlapping passes do not skew timings. lower lumen quality via scalability (sg.globalilluminationquality, sg.reflectionquality), use surface cache ray lighting, and lower quality in distant post process volume zones. r.lumen.asynccompute 0 stat gpu">
+<div class="ts-card-head"><span class="ts-num">05</span><div class="ts-symptom" role="heading" aria-level="3">Lumen costs too much GPU time</div><span class="cvar-sub-badge ts-cat">Rendering &amp; Lumen</span></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Likely cause</dt><dd>High trace and cache budgets, HWRT scene updates (expensive above 100,000 instances), or hit lighting instead of Surface Cache ray lighting.</dd></div>
+<div class="ts-row ts-fix"><dt>Fix</dt><dd>Profile with <code>stat gpu</code> / <code>ProfileGPU</code> and set <code>r.Lumen.AsyncCompute 0</code> while profiling so overlapping passes do not skew timings. Lower Lumen quality via scalability (<code>sg.GlobalIlluminationQuality</code>, <code>sg.ReflectionQuality</code>), use Surface Cache ray lighting, and lower quality in distant Post Process Volume zones.</dd></div>
+</dl>
+<div class="ts-cmds"><span class="ts-cmds-label">Try</span><span class="ts-cmd"><code>r.Lumen.AsyncCompute 0</code><button type="button" class="cvar-copy-btn" data-copy-text="r.Lumen.AsyncCompute 0" aria-label="Copy r.Lumen.AsyncCompute 0">Copy</button></span><span class="ts-cmd"><code>stat gpu</code><button type="button" class="cvar-copy-btn" data-copy-text="stat gpu" aria-label="Copy stat gpu">Copy</button></span></div>
+<div class="ts-card-foot"><a class="ts-guide-link" href="../../../docs/rendering/lumen/index.html">Open the related guide →</a></div>
+</article>
+<article class="ts-card" data-ts-cat="Rendering &amp; Lumen" data-search="rendering &amp; lumen crash or log mentions dxgi_error_device_removed a gpu timeout (tdr, often logged as dxgi_error_device_hung) or a gpu page fault. causes include extremely dense non-nanite meshes, an infinite loop in a custom hlsl node, an overlong niagara gpu system or rdg pass, driver bugs, overheating, or vram exhaustion. update the gpu driver and note its version, confirm the error in the latest saved/logs file, reproduce with -gpucrashdebugging, isolate the triggering content, and capture with pix or renderdoc if needed. ">
+<div class="ts-card-head"><span class="ts-num">06</span><div class="ts-symptom" role="heading" aria-level="3">Crash or log mentions DXGI_ERROR_DEVICE_REMOVED</div><span class="cvar-sub-badge ts-cat">Rendering &amp; Lumen</span></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Likely cause</dt><dd>A GPU timeout (TDR, often logged as <code>DXGI_ERROR_DEVICE_HUNG</code>) or a GPU page fault. Causes include extremely dense non-Nanite meshes, an infinite loop in a custom HLSL node, an overlong Niagara GPU system or RDG pass, driver bugs, overheating, or VRAM exhaustion.</dd></div>
+<div class="ts-row ts-fix"><dt>Fix</dt><dd>Update the GPU driver and note its version, confirm the error in the latest <code>Saved/Logs</code> file, reproduce with <code>-gpucrashdebugging</code>, isolate the triggering content, and capture with PIX or RenderDoc if needed.</dd></div>
+</dl>
+<div class="ts-card-foot"><a class="ts-guide-link" href="../../../docs/build/debugging-troubleshooting/index.html">Open the related guide →</a></div>
+</article>
+<article class="ts-card" data-ts-cat="Nanite" data-search="nanite nanite mesh renders with the default gray material the material uses a blend mode other than **opaque** or **masked**. nanite assigns a default material and writes a warning to the output log. change the material's blend mode to opaque or masked, then check the output log for the nanite warning. ">
+<div class="ts-card-head"><span class="ts-num">07</span><div class="ts-symptom" role="heading" aria-level="3">Nanite mesh renders with the default gray material</div><span class="cvar-sub-badge ts-cat">Nanite</span></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Likely cause</dt><dd>The material uses a blend mode other than <strong>Opaque</strong> or <strong>Masked</strong>. Nanite assigns a default material and writes a warning to the Output Log.</dd></div>
+<div class="ts-row ts-fix"><dt>Fix</dt><dd>Change the material's blend mode to Opaque or Masked, then check the Output Log for the Nanite warning.</dd></div>
+</dl>
+<div class="ts-card-foot"><a class="ts-guide-link" href="../../../docs/rendering/nanite/index.html">Open the related guide →</a></div>
+</article>
+<article class="ts-card" data-ts-cat="Nanite" data-search="nanite world position offset displacement makes nanite clusters pop wpo-displaced nanite meshes split into smaller clusters with individual bounds that are culled separately. clamp displacement with **max world position offset displacement** and inspect the result with the out of bounds pixels visualization. ">
+<div class="ts-card-head"><span class="ts-num">08</span><div class="ts-symptom" role="heading" aria-level="3">World Position Offset displacement makes Nanite clusters pop</div><span class="cvar-sub-badge ts-cat">Nanite</span></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Likely cause</dt><dd>WPO-displaced Nanite meshes split into smaller clusters with individual bounds that are culled separately.</dd></div>
+<div class="ts-row ts-fix"><dt>Fix</dt><dd>Clamp displacement with <strong>Max World Position Offset Displacement</strong> and inspect the result with the Out of Bounds Pixels visualization.</dd></div>
+</dl>
+<div class="ts-card-foot"><a class="ts-guide-link" href="../../../docs/rendering/nanite/index.html">Open the related guide →</a></div>
+</article>
+<article class="ts-card" data-ts-cat="Nanite" data-search="nanite artifacts on a nanite mesh using parallax occlusion mapping or custom nodes custom expression nodes (and functions that use them, such as parallax occlusion mapping) can produce artifacts because nanite does not yet have analytic derivative support. simplify the material graph or move the detail into static displacement. ">
+<div class="ts-card-head"><span class="ts-num">09</span><div class="ts-symptom" role="heading" aria-level="3">Artifacts on a Nanite mesh using Parallax Occlusion Mapping or Custom nodes</div><span class="cvar-sub-badge ts-cat">Nanite</span></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Likely cause</dt><dd>Custom expression nodes (and functions that use them, such as Parallax Occlusion Mapping) can produce artifacts because Nanite does not yet have analytic derivative support.</dd></div>
+<div class="ts-row ts-fix"><dt>Fix</dt><dd>Simplify the material graph or move the detail into static displacement.</dd></div>
+</dl>
+<div class="ts-card-foot"><a class="ts-guide-link" href="../../../docs/rendering/nanite/index.html">Open the related guide →</a></div>
+</article>
+<article class="ts-card" data-ts-cat="Nanite" data-search="nanite nanite does not work with the project's renderer setup nanite does not support forward rendering, stereo rendering for vr, msaa, lighting channels, or view-specific filtering with minimum screen radius or distance culling. use the deferred renderer with the supported settings, or disable nanite on the affected meshes. ">
+<div class="ts-card-head"><span class="ts-num">10</span><div class="ts-symptom" role="heading" aria-level="3">Nanite does not work with the project's renderer setup</div><span class="cvar-sub-badge ts-cat">Nanite</span></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Likely cause</dt><dd>Nanite does not support Forward Rendering, stereo rendering for VR, MSAA, Lighting Channels, or view-specific filtering with Minimum Screen Radius or Distance culling.</dd></div>
+<div class="ts-row ts-fix"><dt>Fix</dt><dd>Use the deferred renderer with the supported settings, or disable Nanite on the affected meshes.</dd></div>
+</dl>
+<div class="ts-card-foot"><a class="ts-guide-link" href="../../../docs/rendering/nanite/index.html">Open the related guide →</a></div>
+</article>
+<article class="ts-card" data-ts-cat="Nanite" data-search="nanite ray-traced nanite geometry looks low detail or uses too much memory ray tracing against nanite meshes falls back to the nanite fallback mesh by default. enable **generate ray tracing proxies**, lower **fallback relative error** (uses more source triangles), or try the experimental r.raytracing.nanite.mode 1 path, which traces native nanite geometry with less gpu memory than a zero-error fallback mesh. r.raytracing.nanite.mode 1">
+<div class="ts-card-head"><span class="ts-num">11</span><div class="ts-symptom" role="heading" aria-level="3">Ray-traced Nanite geometry looks low detail or uses too much memory</div><span class="cvar-sub-badge ts-cat">Nanite</span></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Likely cause</dt><dd>Ray tracing against Nanite meshes falls back to the Nanite fallback mesh by default.</dd></div>
+<div class="ts-row ts-fix"><dt>Fix</dt><dd>Enable <strong>Generate Ray Tracing Proxies</strong>, lower <strong>Fallback Relative Error</strong> (uses more source triangles), or try the experimental <code>r.RayTracing.Nanite.Mode 1</code> path, which traces native Nanite geometry with less GPU memory than a zero-error fallback mesh.</dd></div>
+</dl>
+<div class="ts-cmds"><span class="ts-cmds-label">Try</span><span class="ts-cmd"><code>r.RayTracing.Nanite.Mode 1</code><button type="button" class="cvar-copy-btn" data-copy-text="r.RayTracing.Nanite.Mode 1" aria-label="Copy r.RayTracing.Nanite.Mode 1">Copy</button></span></div>
+<div class="ts-card-foot"><a class="ts-guide-link" href="../../../docs/rendering/nanite/index.html">Open the related guide →</a></div>
+</article>
+<article class="ts-card" data-ts-cat="Shaders &amp; PSO" data-search="shaders &amp; pso shader compilation stutter or hitches during gameplay materials or pipeline states compile at runtime, and first-use effects are not warmed up. cook for the shipping platform, enable shader pipeline caching and pso precaching (r.psoprecaching, enabled by default where supported), and warm up effects during loading. r.psoprecaching">
+<div class="ts-card-head"><span class="ts-num">12</span><div class="ts-symptom" role="heading" aria-level="3">Shader compilation stutter or hitches during gameplay</div><span class="cvar-sub-badge ts-cat">Shaders &amp; PSO</span></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Likely cause</dt><dd>Materials or pipeline states compile at runtime, and first-use effects are not warmed up.</dd></div>
+<div class="ts-row ts-fix"><dt>Fix</dt><dd>Cook for the shipping platform, enable shader pipeline caching and PSO precaching (<code>r.PSOPrecaching</code>, enabled by default where supported), and warm up effects during loading.</dd></div>
+</dl>
+<div class="ts-cmds"><span class="ts-cmds-label">Try</span><span class="ts-cmd"><code>r.PSOPrecaching</code><button type="button" class="cvar-copy-btn" data-copy-text="r.PSOPrecaching" aria-label="Copy r.PSOPrecaching">Copy</button></span></div>
+<div class="ts-card-foot"><a class="ts-guide-link" href="../../../docs/build/debugging-troubleshooting/index.html">Open the related guide →</a></div>
+</article>
+<article class="ts-card" data-ts-cat="Shaders &amp; PSO" data-search="shaders &amp; pso pop-in or hitches right after a loading screen components such as landscape cannot safely skip drawing or swap to a default material while their psos are still compiling. poll fshaderpipelinecache::numprecompilesremaining() and keep the initial loading screen up until it reaches 0. ">
+<div class="ts-card-head"><span class="ts-num">13</span><div class="ts-symptom" role="heading" aria-level="3">Pop-in or hitches right after a loading screen</div><span class="cvar-sub-badge ts-cat">Shaders &amp; PSO</span></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Likely cause</dt><dd>Components such as Landscape cannot safely skip drawing or swap to a default material while their PSOs are still compiling.</dd></div>
+<div class="ts-row ts-fix"><dt>Fix</dt><dd>Poll <code>FShaderPipelineCache::NumPrecompilesRemaining()</code> and keep the initial loading screen up until it reaches <code>0</code>.</dd></div>
+</dl>
+<div class="ts-card-foot"><a class="ts-guide-link" href="../../../docs/build/debugging-troubleshooting/index.html">Open the related guide →</a></div>
+</article>
+<article class="ts-card" data-ts-cat="Shaders &amp; PSO" data-search="shaders &amp; pso shaders recompile on every launch, or materials show errors after an update the derived data cache (ddc) is corrupted. run the ddc commandlet (-run=deriveddatacache, optionally -fill) or clear the local ddc; -ddc=noshared bypasses the shared ddc. filesystem ddc is deprecated in 5.9 in favor of zen/cloud ddc, so check your ddc configuration. ">
+<div class="ts-card-head"><span class="ts-num">14</span><div class="ts-symptom" role="heading" aria-level="3">Shaders recompile on every launch, or materials show errors after an update</div><span class="cvar-sub-badge ts-cat">Shaders &amp; PSO</span></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Likely cause</dt><dd>The derived data cache (DDC) is corrupted.</dd></div>
+<div class="ts-row ts-fix"><dt>Fix</dt><dd>Run the DDC commandlet (<code>-run=DerivedDataCache</code>, optionally <code>-fill</code>) or clear the local DDC; <code>-ddc=noshared</code> bypasses the shared DDC. FileSystem DDC is deprecated in 5.9 in favor of Zen/Cloud DDC, so check your DDC configuration.</dd></div>
+</dl>
+<div class="ts-card-foot"><a class="ts-guide-link" href="../../../docs/build/debugging-troubleshooting/index.html">Open the related guide →</a></div>
+</article>
+<article class="ts-card" data-ts-cat="Shaders &amp; PSO" data-search="shaders &amp; pso periodic frame hitches with no obvious cause garbage collection, streaming or level loads, first-use shader compilation, or large allocations. use stat unitgraph and stat dumphitches, and look for spikes in the unreal insights frames panel. stat dumphitches stat unitgraph">
+<div class="ts-card-head"><span class="ts-num">15</span><div class="ts-symptom" role="heading" aria-level="3">Periodic frame hitches with no obvious cause</div><span class="cvar-sub-badge ts-cat">Shaders &amp; PSO</span></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Likely cause</dt><dd>Garbage collection, streaming or level loads, first-use shader compilation, or large allocations.</dd></div>
+<div class="ts-row ts-fix"><dt>Fix</dt><dd>Use <code>stat unitgraph</code> and <code>stat dumphitches</code>, and look for spikes in the Unreal Insights Frames panel.</dd></div>
+</dl>
+<div class="ts-cmds"><span class="ts-cmds-label">Try</span><span class="ts-cmd"><code>stat dumphitches</code><button type="button" class="cvar-copy-btn" data-copy-text="stat dumphitches" aria-label="Copy stat dumphitches">Copy</button></span><span class="ts-cmd"><code>stat unitgraph</code><button type="button" class="cvar-copy-btn" data-copy-text="stat unitgraph" aria-label="Copy stat unitgraph">Copy</button></span></div>
+<div class="ts-card-foot"><a class="ts-guide-link" href="../../../docs/build/profiling-insights/index.html">Open the related guide →</a></div>
+</article>
+<article class="ts-card" data-ts-cat="Packaging &amp; Builds" data-search="packaging &amp; builds &quot;packaging failed&quot; popup with no clear reason the real error is in the log, not the popup. open **show output log** or **window > message log > packaging results** and read from the first error. ">
+<div class="ts-card-head"><span class="ts-num">16</span><div class="ts-symptom" role="heading" aria-level="3">"Packaging Failed" popup with no clear reason</div><span class="cvar-sub-badge ts-cat">Packaging &amp; Builds</span></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Likely cause</dt><dd>The real error is in the log, not the popup.</dd></div>
+<div class="ts-row ts-fix"><dt>Fix</dt><dd>Open <strong>Show Output Log</strong> or <strong>Window &gt; Message Log &gt; Packaging Results</strong> and read from the first error.</dd></div>
+</dl>
+<div class="ts-card-foot"><a class="ts-guide-link" href="../../../docs/build/packaging/index.html">Open the related guide →</a></div>
+</article>
+<article class="ts-card" data-ts-cat="Packaging &amp; Builds" data-search="packaging &amp; builds black screen when the packaged game launches the game default map is unset or was not cooked. set **maps &amp; modes > game default map** and re-cook. ">
+<div class="ts-card-head"><span class="ts-num">17</span><div class="ts-symptom" role="heading" aria-level="3">Black screen when the packaged game launches</div><span class="cvar-sub-badge ts-cat">Packaging &amp; Builds</span></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Likely cause</dt><dd>The Game Default Map is unset or was not cooked.</dd></div>
+<div class="ts-row ts-fix"><dt>Fix</dt><dd>Set <strong>Maps &amp; Modes &gt; Game Default Map</strong> and re-cook.</dd></div>
+</dl>
+<div class="ts-card-foot"><a class="ts-guide-link" href="../../../docs/build/packaging/index.html">Open the related guide →</a></div>
+</article>
+<article class="ts-card" data-ts-cat="Packaging &amp; Builds" data-search="packaging &amp; builds packaged game exits immediately missing prerequisites or a startup crash. run a development build with -log, read the log, and stage prerequisites with -prereqs. test on a machine that has never had unreal editor installed. ">
+<div class="ts-card-head"><span class="ts-num">18</span><div class="ts-symptom" role="heading" aria-level="3">Packaged game exits immediately</div><span class="cvar-sub-badge ts-cat">Packaging &amp; Builds</span></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Likely cause</dt><dd>Missing prerequisites or a startup crash.</dd></div>
+<div class="ts-row ts-fix"><dt>Fix</dt><dd>Run a Development build with <code>-log</code>, read the log, and stage prerequisites with <code>-prereqs</code>. Test on a machine that has never had Unreal Editor installed.</dd></div>
+</dl>
+<div class="ts-card-foot"><a class="ts-guide-link" href="../../../docs/build/packaging/index.html">Open the related guide →</a></div>
+</article>
+<article class="ts-card" data-ts-cat="Packaging &amp; Builds" data-search="packaging &amp; builds cook fails partway through a referenced asset fails to load or compile, or runtime code uses an editor-only module. fix the first error: line in the output log; guard editor-only code with #if with_editor and editor-only build.cs dependencies. ">
+<div class="ts-card-head"><span class="ts-num">19</span><div class="ts-symptom" role="heading" aria-level="3">Cook fails partway through</div><span class="cvar-sub-badge ts-cat">Packaging &amp; Builds</span></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Likely cause</dt><dd>A referenced asset fails to load or compile, or runtime code uses an editor-only module.</dd></div>
+<div class="ts-row ts-fix"><dt>Fix</dt><dd>Fix the first <code>Error:</code> line in the Output Log; guard editor-only code with <code>#if WITH_EDITOR</code> and editor-only <code>Build.cs</code> dependencies.</dd></div>
+</dl>
+<div class="ts-card-foot"><a class="ts-guide-link" href="../../../docs/build/packaging/index.html">Open the related guide →</a></div>
+</article>
+<article class="ts-card" data-ts-cat="Packaging &amp; Builds" data-search="packaging &amp; builds content missing from the packaged build the asset is only referenced dynamically and was never cooked, or on-the-fly cooking hid the problem. reference the asset from a cooked map or add its folder to the directories to always cook, and test with the default cook instead of on-the-fly cooking. ">
+<div class="ts-card-head"><span class="ts-num">20</span><div class="ts-symptom" role="heading" aria-level="3">Content missing from the packaged build</div><span class="cvar-sub-badge ts-cat">Packaging &amp; Builds</span></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Likely cause</dt><dd>The asset is only referenced dynamically and was never cooked, or on-the-fly cooking hid the problem.</dd></div>
+<div class="ts-row ts-fix"><dt>Fix</dt><dd>Reference the asset from a cooked map or add its folder to the directories to always cook, and test with the default cook instead of on-the-fly cooking.</dd></div>
+</dl>
+<div class="ts-card-foot"><a class="ts-guide-link" href="../../../docs/build/debugging-troubleshooting/index.html">Open the related guide →</a></div>
+</article>
+<article class="ts-card" data-ts-cat="Packaging &amp; Builds" data-search="packaging &amp; builds missing modules on startup or plugins fail to load binaries from another engine version, an uncompiled plugin, or an incomplete launcher install. known 5.9 issue: a launcher older than 0.132.0 may install only core components. rebuild the editor target and recompile plugins for 5.9. in the launcher, open **manage modules and plugins** for 5.9 and enable **engine source** and **templates &amp; feature packs**. ">
+<div class="ts-card-head"><span class="ts-num">21</span><div class="ts-symptom" role="heading" aria-level="3">Missing modules on startup or plugins fail to load</div><span class="cvar-sub-badge ts-cat">Packaging &amp; Builds</span></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Likely cause</dt><dd>Binaries from another engine version, an uncompiled plugin, or an incomplete Launcher install. Known 5.9 issue: a Launcher older than 0.132.0 may install only Core Components.</dd></div>
+<div class="ts-row ts-fix"><dt>Fix</dt><dd>Rebuild the Editor target and recompile plugins for 5.9. In the Launcher, open <strong>Manage modules and plugins</strong> for 5.9 and enable <strong>Engine Source</strong> and <strong>Templates &amp; Feature Packs</strong>.</dd></div>
+</dl>
+<div class="ts-card-foot"><a class="ts-guide-link" href="../../../docs/build/debugging-troubleshooting/index.html">Open the related guide →</a></div>
+</article>
+<article class="ts-card" data-ts-cat="Networking &amp; Replication" data-search="networking &amp; replication replicated variable changes on a client never reach other players clients can read replicated state, but their writes never reach the server and are overwritten on the next update. mutate gameplay state only on the server (hasauthority() / role_authority), usually through a server rpc. ">
+<div class="ts-card-head"><span class="ts-num">22</span><div class="ts-symptom" role="heading" aria-level="3">Replicated variable changes on a client never reach other players</div><span class="cvar-sub-badge ts-cat">Networking &amp; Replication</span></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Likely cause</dt><dd>Clients can read replicated state, but their writes never reach the server and are overwritten on the next update.</dd></div>
+<div class="ts-row ts-fix"><dt>Fix</dt><dd>Mutate gameplay state only on the server (<code>HasAuthority()</code> / <code>ROLE_Authority</code>), usually through a Server RPC.</dd></div>
+</dl>
+<div class="ts-card-foot"><a class="ts-guide-link" href="../../../docs/gameplay/networking/index.html">Open the related guide →</a></div>
+</article>
+<article class="ts-card" data-ts-cat="Networking &amp; Replication" data-search="networking &amp; replication server rpc fails silently on a client server rpcs only work when the caller owns the actor. ownership normally flows playercontroller to pawn. set ownership with setowner for spawned objects, or route the input through the playercontroller or pawn. ">
+<div class="ts-card-head"><span class="ts-num">23</span><div class="ts-symptom" role="heading" aria-level="3">Server RPC fails silently on a client</div><span class="cvar-sub-badge ts-cat">Networking &amp; Replication</span></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Likely cause</dt><dd>Server RPCs only work when the caller owns the actor. Ownership normally flows PlayerController to Pawn.</dd></div>
+<div class="ts-row ts-fix"><dt>Fix</dt><dd>Set ownership with <code>SetOwner</code> for spawned objects, or route the input through the PlayerController or Pawn.</dd></div>
+</dl>
+<div class="ts-card-foot"><a class="ts-guide-link" href="../../../docs/gameplay/networking/index.html">Open the related guide →</a></div>
+</article>
+<article class="ts-card" data-ts-cat="Networking &amp; Replication" data-search="networking &amp; replication actor does not replicate at all setreplicates(true) was not called in the c++ constructor (blueprint actors default differently), or super::getlifetimereplicatedprops is not called so parent-class properties stop replicating. call setreplicates(true) explicitly in the constructor and always call super::getlifetimereplicatedprops(outlifetimeprops). ">
+<div class="ts-card-head"><span class="ts-num">24</span><div class="ts-symptom" role="heading" aria-level="3">Actor does not replicate at all</div><span class="cvar-sub-badge ts-cat">Networking &amp; Replication</span></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Likely cause</dt><dd><code>SetReplicates(true)</code> was not called in the C++ constructor (Blueprint actors default differently), or <code>Super::GetLifetimeReplicatedProps</code> is not called so parent-class properties stop replicating.</dd></div>
+<div class="ts-row ts-fix"><dt>Fix</dt><dd>Call <code>SetReplicates(true)</code> explicitly in the constructor and always call <code>Super::GetLifetimeReplicatedProps(OutLifetimeProps)</code>.</dd></div>
+</dl>
+<div class="ts-card-foot"><a class="ts-guide-link" href="../../../docs/gameplay/networking/index.html">Open the related guide →</a></div>
+</article>
+<article class="ts-card" data-ts-cat="Networking &amp; Replication" data-search="networking &amp; replication server does not react when a replicated value changes onrep functions run on clients when the replicated value changes; on the server they are not called automatically. call your update function directly on the server after changing the value. ">
+<div class="ts-card-head"><span class="ts-num">25</span><div class="ts-symptom" role="heading" aria-level="3">Server does not react when a replicated value changes</div><span class="cvar-sub-badge ts-cat">Networking &amp; Replication</span></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Likely cause</dt><dd><code>OnRep</code> functions run on clients when the replicated value changes; on the server they are not called automatically.</dd></div>
+<div class="ts-row ts-fix"><dt>Fix</dt><dd>Call your update function directly on the server after changing the value.</dd></div>
+</dl>
+<div class="ts-card-foot"><a class="ts-guide-link" href="../../../docs/gameplay/networking/index.html">Open the related guide →</a></div>
+</article>
+<article class="ts-card" data-ts-cat="Networking &amp; Replication" data-search="networking &amp; replication connection drops after spamming an action tick-based or input-spammed reliable rpcs grow the reliable queue until the connection drops. rate-limit player actions (for example with a fire-rate timer), or use unreliable rpcs or repnotify for cosmetic and frequently resent state. stat net">
+<div class="ts-card-head"><span class="ts-num">26</span><div class="ts-symptom" role="heading" aria-level="3">Connection drops after spamming an action</div><span class="cvar-sub-badge ts-cat">Networking &amp; Replication</span></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Likely cause</dt><dd>Tick-based or input-spammed Reliable RPCs grow the reliable queue until the connection drops.</dd></div>
+<div class="ts-row ts-fix"><dt>Fix</dt><dd>Rate-limit player actions (for example with a fire-rate timer), or use Unreliable RPCs or RepNotify for cosmetic and frequently resent state.</dd></div>
+</dl>
+<div class="ts-cmds"><span class="ts-cmds-label">Try</span><span class="ts-cmd"><code>stat net</code><button type="button" class="cvar-copy-btn" data-copy-text="stat net" aria-label="Copy stat net">Copy</button></span></div>
+<div class="ts-card-foot"><a class="ts-guide-link" href="../../../docs/gameplay/networking/index.html">Open the related guide →</a></div>
+</article>
+<article class="ts-card" data-ts-cat="Networking &amp; Replication" data-search="networking &amp; replication double damage or double spawns in multiplayer gameplay runs in cosmetic callbacks such as oncomponenthit or overlap on clients as well as on the server. guard server-only gameplay with hasauthority() (or bind only on the server) and replicate the result. ">
+<div class="ts-card-head"><span class="ts-num">27</span><div class="ts-symptom" role="heading" aria-level="3">Double damage or double spawns in multiplayer</div><span class="cvar-sub-badge ts-cat">Networking &amp; Replication</span></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Likely cause</dt><dd>Gameplay runs in cosmetic callbacks such as <code>OnComponentHit</code> or overlap on clients as well as on the server.</dd></div>
+<div class="ts-row ts-fix"><dt>Fix</dt><dd>Guard server-only gameplay with <code>HasAuthority()</code> (or bind only on the server) and replicate the result.</dd></div>
+</dl>
+<div class="ts-card-foot"><a class="ts-guide-link" href="../../../docs/gameplay/networking/index.html">Open the related guide →</a></div>
+</article>
+<article class="ts-card" data-ts-cat="Networking &amp; Replication" data-search="networking &amp; replication abilities do nothing on the owning client (gas) the client never calls initabilityactorinfo. initialize the ability system component on possession on the server and when the playerstate/asc arrives on the client. ">
+<div class="ts-card-head"><span class="ts-num">28</span><div class="ts-symptom" role="heading" aria-level="3">Abilities do nothing on the owning client (GAS)</div><span class="cvar-sub-badge ts-cat">Networking &amp; Replication</span></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Likely cause</dt><dd>The client never calls <code>InitAbilityActorInfo</code>.</dd></div>
+<div class="ts-row ts-fix"><dt>Fix</dt><dd>Initialize the Ability System Component on possession on the server and when the PlayerState/ASC arrives on the client.</dd></div>
+</dl>
+<div class="ts-card-foot"><a class="ts-guide-link" href="../../../docs/gameplay/ability-system/index.html">Open the related guide →</a></div>
+</article>
+<article class="ts-card" data-ts-cat="Physics &amp; Chaos" data-search="physics &amp; chaos overlap events never fire the collision response is block instead of overlap, either component has **generate overlap events** off, neither component is moving or updating overlaps, or the profile is nocollision/physicsonly. set the response to overlap, enable **generate overlap events** on both components, and check the collision profile. ">
+<div class="ts-card-head"><span class="ts-num">29</span><div class="ts-symptom" role="heading" aria-level="3">Overlap events never fire</div><span class="cvar-sub-badge ts-cat">Physics &amp; Chaos</span></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Likely cause</dt><dd>The collision response is <code>Block</code> instead of <code>Overlap</code>, either component has <strong>Generate Overlap Events</strong> off, neither component is moving or updating overlaps, or the profile is <code>NoCollision</code>/<code>PhysicsOnly</code>.</dd></div>
+<div class="ts-row ts-fix"><dt>Fix</dt><dd>Set the response to Overlap, enable <strong>Generate Overlap Events</strong> on both components, and check the collision profile.</dd></div>
+</dl>
+<div class="ts-card-foot"><a class="ts-guide-link" href="../../../docs/gameplay/physics-collision/index.html">Open the related guide →</a></div>
+</article>
+<article class="ts-card" data-ts-cat="Physics &amp; Chaos" data-search="physics &amp; chaos hit events never fire the component is not simulating physics, **simulation generates hit events** (setnotifyrigidbodycollision) is off, or the other body only overlaps. enable physics simulation and **simulation generates hit events** on the component. ">
+<div class="ts-card-head"><span class="ts-num">30</span><div class="ts-symptom" role="heading" aria-level="3">Hit events never fire</div><span class="cvar-sub-badge ts-cat">Physics &amp; Chaos</span></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Likely cause</dt><dd>The component is not simulating physics, <strong>Simulation Generates Hit Events</strong> (<code>SetNotifyRigidBodyCollision</code>) is off, or the other body only overlaps.</dd></div>
+<div class="ts-row ts-fix"><dt>Fix</dt><dd>Enable physics simulation and <strong>Simulation Generates Hit Events</strong> on the component.</dd></div>
+</dl>
+<div class="ts-card-foot"><a class="ts-guide-link" href="../../../docs/gameplay/physics-collision/index.html">Open the related guide →</a></div>
+</article>
+<article class="ts-card" data-ts-cat="Physics &amp; Chaos" data-search="physics &amp; chaos physics object falls through the floor or tunnels through thin walls the floor is queryonly or ignores ecc_physicsbody, the prop spawned inside geometry, or it moves too fast for the simulation step. fix the floor's collision, spawn the prop clear of geometry, enable ccd with setuseccd(true) on fast, small objects, and enable substepping in **project settings > physics** if needed. ">
+<div class="ts-card-head"><span class="ts-num">31</span><div class="ts-symptom" role="heading" aria-level="3">Physics object falls through the floor or tunnels through thin walls</div><span class="cvar-sub-badge ts-cat">Physics &amp; Chaos</span></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Likely cause</dt><dd>The floor is QueryOnly or ignores <code>ECC_PhysicsBody</code>, the prop spawned inside geometry, or it moves too fast for the simulation step.</dd></div>
+<div class="ts-row ts-fix"><dt>Fix</dt><dd>Fix the floor's collision, spawn the prop clear of geometry, enable CCD with <code>SetUseCCD(true)</code> on fast, small objects, and enable substepping in <strong>Project Settings &gt; Physics</strong> if needed.</dd></div>
+</dl>
+<div class="ts-card-foot"><a class="ts-guide-link" href="../../../docs/gameplay/physics-collision/index.html">Open the related guide →</a></div>
+</article>
+<article class="ts-card" data-ts-cat="Physics &amp; Chaos" data-search="physics &amp; chaos setsimulatephysics(true) does nothing the component's mobility is static, or its collision is nocollision or queryonly. set mobility to movable and use a collision profile that enables physics, such as physicsactor. ">
+<div class="ts-card-head"><span class="ts-num">32</span><div class="ts-symptom" role="heading" aria-level="3">SetSimulatePhysics(true) does nothing</div><span class="cvar-sub-badge ts-cat">Physics &amp; Chaos</span></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Likely cause</dt><dd>The component's mobility is Static, or its collision is <code>NoCollision</code> or <code>QueryOnly</code>.</dd></div>
+<div class="ts-row ts-fix"><dt>Fix</dt><dd>Set mobility to Movable and use a collision profile that enables physics, such as <code>PhysicsActor</code>.</dd></div>
+</dl>
+<div class="ts-card-foot"><a class="ts-guide-link" href="../../../docs/gameplay/physics-collision/index.html">Open the related guide →</a></div>
+</article>
+<article class="ts-card" data-ts-cat="Physics &amp; Chaos" data-search="physics &amp; chaos collision changes at runtime do not take effect overlaps are not refreshed after the collision responses change. call updateoverlaps() after changing responses (or use the bupdateoverlaps parameter of setcollisionprofilename). ">
+<div class="ts-card-head"><span class="ts-num">33</span><div class="ts-symptom" role="heading" aria-level="3">Collision changes at runtime do not take effect</div><span class="cvar-sub-badge ts-cat">Physics &amp; Chaos</span></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Likely cause</dt><dd>Overlaps are not refreshed after the collision responses change.</dd></div>
+<div class="ts-row ts-fix"><dt>Fix</dt><dd>Call <code>UpdateOverlaps()</code> after changing responses (or use the <code>bUpdateOverlaps</code> parameter of <code>SetCollisionProfileName</code>).</dd></div>
+</dl>
+<div class="ts-card-foot"><a class="ts-guide-link" href="../../../docs/gameplay/physics-collision/index.html">Open the related guide →</a></div>
+</article>
+<article class="ts-card" data-ts-cat="Blueprints &amp; C++" data-search="blueprints &amp; c++ accessed none errors in a blueprint an object reference is null when a node tries to use it. guard object references with the **is valid** macro and print a clear message on the is not valid path instead of failing silently. ">
+<div class="ts-card-head"><span class="ts-num">34</span><div class="ts-symptom" role="heading" aria-level="3">Accessed None errors in a Blueprint</div><span class="cvar-sub-badge ts-cat">Blueprints &amp; C++</span></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Likely cause</dt><dd>An object reference is null when a node tries to use it.</dd></div>
+<div class="ts-row ts-fix"><dt>Fix</dt><dd>Guard object references with the <strong>Is Valid</strong> macro and print a clear message on the Is Not Valid path instead of failing silently.</dd></div>
+</dl>
+<div class="ts-card-foot"><a class="ts-guide-link" href="../../../docs/build/debugging-troubleshooting/index.html">Open the related guide →</a></div>
+</article>
+<article class="ts-card" data-ts-cat="Blueprints &amp; C++" data-search="blueprints &amp; c++ blueprint will not compile after a c++ change a reflected member was renamed or removed, a module was stripped, or the parent class is missing. fix or reparent the blueprint, add core redirects for renamed symbols, and make sure the module exists in the cooked target. ">
+<div class="ts-card-head"><span class="ts-num">35</span><div class="ts-symptom" role="heading" aria-level="3">Blueprint will not compile after a C++ change</div><span class="cvar-sub-badge ts-cat">Blueprints &amp; C++</span></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Likely cause</dt><dd>A reflected member was renamed or removed, a module was stripped, or the parent class is missing.</dd></div>
+<div class="ts-row ts-fix"><dt>Fix</dt><dd>Fix or reparent the Blueprint, add Core Redirects for renamed symbols, and make sure the module exists in the cooked target.</dd></div>
+</dl>
+<div class="ts-card-foot"><a class="ts-guide-link" href="../../../docs/build/debugging-troubleshooting/index.html">Open the related guide →</a></div>
+</article>
+<article class="ts-card" data-ts-cat="Blueprints &amp; C++" data-search="blueprints &amp; c++ lnk2019 / lnk2001 unresolved external symbol a missing module in build.cs, a missing mygame_api export, or a wrong blueprintnativeevent body name. add the dependency to publicdependencymodulenames/privatedependencymodulenames, export the class with your _api macro, and implement foo_implementation for blueprintnativeevent functions and rpcs. ">
+<div class="ts-card-head"><span class="ts-num">36</span><div class="ts-symptom" role="heading" aria-level="3">LNK2019 / LNK2001 unresolved external symbol</div><span class="cvar-sub-badge ts-cat">Blueprints &amp; C++</span></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Likely cause</dt><dd>A missing module in <code>Build.cs</code>, a missing <code>MYGAME_API</code> export, or a wrong <code>BlueprintNativeEvent</code> body name.</dd></div>
+<div class="ts-row ts-fix"><dt>Fix</dt><dd>Add the dependency to <code>PublicDependencyModuleNames</code>/<code>PrivateDependencyModuleNames</code>, export the class with your <code>_API</code> macro, and implement <code>Foo_Implementation</code> for <code>BlueprintNativeEvent</code> functions and RPCs.</dd></div>
+</dl>
+<div class="ts-card-foot"><a class="ts-guide-link" href="../../../docs/build/debugging-troubleshooting/index.html">Open the related guide →</a></div>
+</article>
+<article class="ts-card" data-ts-cat="Blueprints &amp; C++" data-search="blueprints &amp; c++ unreal header tool errors around .generated.h .generated.h is not the last include, generated_body() is missing or misplaced, or #pragma once is missing. put #include &quot;myclass.generated.h&quot; last, generated_body() first in the class, and #pragma once at the top. fix only the first error in a cascade and rebuild. ">
+<div class="ts-card-head"><span class="ts-num">37</span><div class="ts-symptom" role="heading" aria-level="3">Unreal Header Tool errors around .generated.h</div><span class="cvar-sub-badge ts-cat">Blueprints &amp; C++</span></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Likely cause</dt><dd><code>.generated.h</code> is not the last include, <code>GENERATED_BODY()</code> is missing or misplaced, or <code>#pragma once</code> is missing.</dd></div>
+<div class="ts-row ts-fix"><dt>Fix</dt><dd>Put <code>#include "MyClass.generated.h"</code> last, <code>GENERATED_BODY()</code> first in the class, and <code>#pragma once</code> at the top. Fix only the first error in a cascade and rebuild.</dd></div>
+</dl>
+<div class="ts-card-foot"><a class="ts-guide-link" href="../../../docs/cpp/reflection-and-macros/index.html">Open the related guide →</a></div>
+</article>
+<article class="ts-card" data-ts-cat="Blueprints &amp; C++" data-search="blueprints &amp; c++ ide build fails while the editor is open live coding owns the binaries while it is active. press **ctrl+alt+f11** to compile through live coding, or save, close the editor, rebuild, and reopen. ">
+<div class="ts-card-head"><span class="ts-num">38</span><div class="ts-symptom" role="heading" aria-level="3">IDE build fails while the editor is open</div><span class="cvar-sub-badge ts-cat">Blueprints &amp; C++</span></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Likely cause</dt><dd>Live Coding owns the binaries while it is active.</dd></div>
+<div class="ts-row ts-fix"><dt>Fix</dt><dd>Press <strong>Ctrl+Alt+F11</strong> to compile through Live Coding, or save, close the editor, rebuild, and reopen.</dd></div>
+</dl>
+<div class="ts-card-foot"><a class="ts-guide-link" href="../../../docs/build/debugging-troubleshooting/index.html">Open the related guide →</a></div>
+</article>
+<article class="ts-card" data-ts-cat="Blueprints &amp; C++" data-search="blueprints &amp; c++ live coding change crashes or does not update instances structural changes (new or removed uproperty/ufunction members, changed layouts) rely on object reinstancing, and constructor defaults changed in a .cpp do not update existing instances. keep object reinstancing on, refresh pointers held to reinstanced objects via reloadreinstancingcompletedelegate and reloadcompletedelegate, change defaults in the .h, and restart the editor after large header refactors. ">
+<div class="ts-card-head"><span class="ts-num">39</span><div class="ts-symptom" role="heading" aria-level="3">Live Coding change crashes or does not update instances</div><span class="cvar-sub-badge ts-cat">Blueprints &amp; C++</span></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Likely cause</dt><dd>Structural changes (new or removed UPROPERTY/UFUNCTION members, changed layouts) rely on Object Reinstancing, and constructor defaults changed in a <code>.cpp</code> do not update existing instances.</dd></div>
+<div class="ts-row ts-fix"><dt>Fix</dt><dd>Keep Object Reinstancing on, refresh pointers held to reinstanced objects via <code>ReloadReinstancingCompleteDelegate</code> and <code>ReloadCompleteDelegate</code>, change defaults in the <code>.h</code>, and restart the editor after large header refactors.</dd></div>
+</dl>
+<div class="ts-card-foot"><a class="ts-guide-link" href="../../../docs/build/debugging-troubleshooting/index.html">Open the related guide →</a></div>
+</article>
+<article class="ts-card" data-ts-cat="Editor &amp; Assets" data-search="editor &amp; assets wasd does nothing in pie, or the cursor is stuck the game does not have mouse control, or the editor is capturing keys. click the viewport, then press **shift+f1** to release the cursor. ">
+<div class="ts-card-head"><span class="ts-num">40</span><div class="ts-symptom" role="heading" aria-level="3">WASD does nothing in PIE, or the cursor is stuck</div><span class="cvar-sub-badge ts-cat">Editor &amp; Assets</span></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Likely cause</dt><dd>The game does not have mouse control, or the editor is capturing keys.</dd></div>
+<div class="ts-row ts-fix"><dt>Fix</dt><dd>Click the viewport, then press <strong>Shift+F1</strong> to release the cursor.</dd></div>
+</dl>
+<div class="ts-card-foot"><a class="ts-guide-link" href="../../../docs/editor/play-in-editor/index.html">Open the related guide →</a></div>
+</article>
+<article class="ts-card" data-ts-cat="Editor &amp; Assets" data-search="editor &amp; assets changes made during pie disappear after stopping pie changes are discarded when play ends unless they are kept. select the actors and use **keep simulation changes** (**k**), or edit defaults and assets instead. ">
+<div class="ts-card-head"><span class="ts-num">41</span><div class="ts-symptom" role="heading" aria-level="3">Changes made during PIE disappear after stopping</div><span class="cvar-sub-badge ts-cat">Editor &amp; Assets</span></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Likely cause</dt><dd>PIE changes are discarded when play ends unless they are kept.</dd></div>
+<div class="ts-row ts-fix"><dt>Fix</dt><dd>Select the actors and use <strong>Keep Simulation Changes</strong> (<strong>K</strong>), or edit defaults and assets instead.</dd></div>
+</dl>
+<div class="ts-card-foot"><a class="ts-guide-link" href="../../../docs/editor/play-in-editor/index.html">Open the related guide →</a></div>
+</article>
+<article class="ts-card" data-ts-cat="Editor &amp; Assets" data-search="editor &amp; assets player spawns inside a wall or uses the wrong gamemode the level's game mode override or player start is wrong, or play started from the camera location. check **world settings > game mode override** and the **default player start**; try default player start instead of camera location. ">
+<div class="ts-card-head"><span class="ts-num">42</span><div class="ts-symptom" role="heading" aria-level="3">Player spawns inside a wall or uses the wrong GameMode</div><span class="cvar-sub-badge ts-cat">Editor &amp; Assets</span></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Likely cause</dt><dd>The level's Game Mode Override or Player Start is wrong, or play started from the camera location.</dd></div>
+<div class="ts-row ts-fix"><dt>Fix</dt><dd>Check <strong>World Settings &gt; Game Mode Override</strong> and the <strong>Default Player Start</strong>; try Default Player Start instead of Camera Location.</dd></div>
+</dl>
+<div class="ts-card-foot"><a class="ts-guide-link" href="../../../docs/editor/play-in-editor/index.html">Open the related guide →</a></div>
+</article>
+<article class="ts-card" data-ts-cat="Editor &amp; Assets" data-search="editor &amp; assets pressing p shows no navmesh no navmeshboundsvolume covers the area (or it is too small or floating), the geometry is not blocking, or navigation needs rebuilding. add or resize the navmeshboundsvolume, check **project settings > navigation system**, and use the navigation visualization. ">
+<div class="ts-card-head"><span class="ts-num">43</span><div class="ts-symptom" role="heading" aria-level="3">Pressing P shows no NavMesh</div><span class="cvar-sub-badge ts-cat">Editor &amp; Assets</span></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Likely cause</dt><dd>No <code>NavMeshBoundsVolume</code> covers the area (or it is too small or floating), the geometry is not blocking, or navigation needs rebuilding.</dd></div>
+<div class="ts-row ts-fix"><dt>Fix</dt><dd>Add or resize the NavMeshBoundsVolume, check <strong>Project Settings &gt; Navigation System</strong>, and use the navigation visualization.</dd></div>
+</dl>
+<div class="ts-card-foot"><a class="ts-guide-link" href="../../../docs/gameplay/ai-navigation/index.html">Open the related guide →</a></div>
+</article>
+<article class="ts-card" data-ts-cat="Editor &amp; Assets" data-search="editor &amp; assets substrate material fails to render dbuffer decals are disabled, the editor was not restarted after enabling substrate, or the gbuffer format does not support the closure count. enable dbuffer decals, restart the editor after enabling substrate, and check that the gbuffer format supports the closure count. ">
+<div class="ts-card-head"><span class="ts-num">44</span><div class="ts-symptom" role="heading" aria-level="3">Substrate material fails to render</div><span class="cvar-sub-badge ts-cat">Editor &amp; Assets</span></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Likely cause</dt><dd>DBuffer Decals are disabled, the editor was not restarted after enabling Substrate, or the GBuffer format does not support the closure count.</dd></div>
+<div class="ts-row ts-fix"><dt>Fix</dt><dd>Enable DBuffer Decals, restart the editor after enabling Substrate, and check that the GBuffer format supports the closure count.</dd></div>
+</dl>
+<div class="ts-card-foot"><a class="ts-guide-link" href="../../../docs/rendering/materials/index.html">Open the related guide →</a></div>
+</article>
+<article class="ts-card" data-ts-cat="Editor &amp; Assets" data-search="editor &amp; assets gpu niagara particles disappear when they move gpu emitters cannot compute bounds dynamically, so particles outside the fixed bounds are culled. set **fixed bounds** large enough to contain the effect. ">
+<div class="ts-card-head"><span class="ts-num">45</span><div class="ts-symptom" role="heading" aria-level="3">GPU Niagara particles disappear when they move</div><span class="cvar-sub-badge ts-cat">Editor &amp; Assets</span></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Likely cause</dt><dd>GPU emitters cannot compute bounds dynamically, so particles outside the fixed bounds are culled.</dd></div>
+<div class="ts-row ts-fix"><dt>Fix</dt><dd>Set <strong>Fixed Bounds</strong> large enough to contain the effect.</dd></div>
+</dl>
+<div class="ts-card-foot"><a class="ts-guide-link" href="../../../docs/rendering/niagara/index.html">Open the related guide →</a></div>
+</article>
+  <p class="tool-empty" data-ts-empty="" hidden="">No matching issues. Try a shorter keyword or choose <strong>All</strong>.</p>
+  </div>
+</div><h2 id="general-diagnostic-checklist"><a class="heading-anchor" href="#general-diagnostic-checklist" aria-label="Link to General diagnostic checklist">#</a>General diagnostic checklist</h2>
+<ol>
+<li><strong>Reproduce reliably</strong> and record the steps, map, configuration, and platform. Test the packaged build if the problem only happens there.</li>
+<li><strong>Classify the failure:</strong> build/UHT, link, Blueprint compile, runtime crash, GPU device-lost, packaging failure, or missing content.</li>
+<li><strong>Collect artifacts:</strong> the log, the crash report from <code>Saved/Crashes</code>, matching PDBs, and for GPU crashes the driver version and the <code>-gpucrashdebugging</code> log.</li>
+<li><strong>Check state:</strong> Live Coding after structural edits, stale binaries, stale DDC or cooked content, and missing Launcher components.</li>
+<li><strong>Isolate:</strong> disable plugins, reproduce in a blank project, bisect recent commits or assets, and toggle show flags and CVars for rendering issues.</li>
+</ol>
+<div class="callout tip" role="note"><span class="callout-title">Tip</span>
+<p>Spotted a symptom that belongs here? Use the <strong>Report / Suggest</strong> button at the top of this page to suggest an edit, and include the guide or official source that documents the fix.</p>
+
+</div>
+<h2 id="where-to-go-next"><a class="heading-anchor" href="#where-to-go-next" aria-label="Link to Where to go next">#</a>Where to go next</h2>
+<ul>
+<li><a href="../../../docs/build/debugging-troubleshooting/index.html">Debugging &amp; Common Errors</a> — logs, crash reports, symbols, Live Coding, and the common errors table.</li>
+<li><a href="../../../docs/build/packaging/index.html">Packaging, Cooking &amp; Shipping</a> — packaging logs and common packaging errors.</li>
+<li><a href="../../../docs/build/profiling-insights/index.html">Profiling with Unreal Insights</a> — diagnosing slow frames and hitches.</li>
+<li><a href="../../../docs/reference/cvar-console-finder/index.html">UE 5.9 CVar &amp; Console Command Finder</a> — searchable list of verified console variables and stat commands.</li>
+<li><a href="../../../docs/reference/when-to-use-what/index.html">When to Use What: UE 5.9 Decision Guide</a> — compare architecture options before problems start.</li>
+</ul>
+
+  </div>
+  <div class="doc-footer">
+    <div class="doc-tags"><span class="label">Tags</span><span class="tag-chip">troubleshooting</span><span class="tag-chip">debugging</span><span class="tag-chip">lumen</span><span class="tag-chip">nanite</span><span class="tag-chip">pso</span><span class="tag-chip">packaging</span><span class="tag-chip">replication</span><span class="tag-chip">physics</span><span class="tag-chip">blueprints</span><span class="tag-chip">cpp</span></div>
+    <div class="source-box"><h4><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg> Official sources for this guide</h4><ul><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-9-documentation?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Unreal Engine 5.9 Documentation — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/pso-precaching-for-unreal-engine?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> PSO Precaching for Unreal Engine — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/dealing-with-a-gpu-crash-when-using-unreal-engine?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Dealing with a GPU Crash When Using Unreal Engine — Epic Developer Community</a></li></ul></div>
+    <nav class="prev-next" aria-label="Previous and next guide">
+    <a class="pn-card prev" href="../../../docs/build/localization/index.html"><span class="pn-label"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" /></svg> Previous</span><strong>Localization &amp; Internationalization</strong></a>
+    <a class="pn-card next" href="../../../docs/reference/api-guide/index.html"><span class="pn-label">Next <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg></span><strong>C++ API Guide &amp; API Explorer</strong></a>
+  </nav>
+  </div>
+</article>
+<aside class="toc" aria-label="On this page">
+  <div class="toc-title"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01" />
+  <path d="M3 12h.01" />
+  <path d="M3 19h.01" />
+  <path d="M8 5h13" />
+  <path d="M8 12h13" />
+  <path d="M8 19h13" /></svg> On this page</div>
+  <ul class="toc-list"><li class="toc-h2"><a href="#how-to-use-this-matrix" data-toc-link="how-to-use-this-matrix">How to use this matrix</a></li><li class="toc-h2"><a href="#symptom-cause-fix-matrix" data-toc-link="symptom-cause-fix-matrix">Symptom → Cause → Fix matrix</a></li><li class="toc-h2"><a href="#general-diagnostic-checklist" data-toc-link="general-diagnostic-checklist">General diagnostic checklist</a></li><li class="toc-h2"><a href="#where-to-go-next" data-toc-link="where-to-go-next">Where to go next</a></li></ul>
+  <div class="toc-progress">
+    <strong>Reading progress</strong>
+    <span id="toc-progress-label">0%</span>
+    <div class="bar"><i id="toc-progress-bar"></i></div>
+  </div>
+</aside>
+</div>
+</div>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.5v8.2C5 16.6 7.9 20 12 20s7-3.4 7-7.3V4.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M9.2 8.2v4.4c0 1.6.9 2.7 2.3 3.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".72"/><circle cx="18.4" cy="5.1" r="1.7" fill="currentColor"/></svg></span><span class="brand-text">Unreal 5.9 <small>Docs</small></span></a>
+      <p>A clean, colorful, searchable field manual for Unreal Engine 5.9 — editor, Blueprints, C++, rendering, animation, audio, UI, world building, and shipping.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Learn</h4>
+      <ul>
+        <li><a href="../../../docs/start/overview/index.html">Start here</a></li>
+        <li><a href="../../../learn/index.html">Learning paths</a></li>
+        <li><a href="../../../docs/release/whats-new-5-9/index.html">What’s new in 5.9</a></li>
+        <li><a href="../../../docs/blueprints/overview/index.html">Blueprints</a></li>
+        <li><a href="../../../docs/cpp/getting-started/index.html">C++ programming</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="../../../api/index.html">API Explorer</a></li>
+        <li><a href="../../../docs/editor/unreal-assistant-mcp/index.html">Unreal Assistant &amp; MCP</a></li>
+        <li><a href="../../../docs/rendering/lumen/index.html">Lumen &amp; Nanite</a></li>
+        <li><a href="../../../docs/gameplay/enhanced-input/index.html">Enhanced Input</a></li>
+        <li><a href="../../../docs/build/packaging/index.html">Packaging &amp; shipping</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Reference</h4>
+      <ul>
+        <li><a href="../../../docs/reference/shortcuts/index.html">Shortcuts</a></li>
+        <li><a href="../../../docs/reference/cvar-console-finder/index.html">CVar &amp; Command Finder</a></li>
+        <li><a href="../../../docs/reference/console-commands-cvars/index.html">Console commands</a></li>
+        <li><a href="../../../docs/reference/glossary/index.html">Glossary</a></li>
+        <li><a href="../../../docs/reference/sources-and-gaps/index.html">Sources &amp; gaps</a></li>
+        <li><a href="../../../history/index.html">News &amp; update history</a></li>
+        <li><a href="../../../search/index.html">Search</a></li>
+        <li><a href="../../../llms.txt">llms.txt (AI index)</a> · <a href="../../../llms-full.txt">Full</a></li>
+        <li><a href="../../../feed.xml">RSS Feed</a></li>
+        <li><a href="https://github.com/ToddRiggins/unreal-5-9-docs" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>Unofficial community documentation for Unreal Engine 5.9. Unreal Engine is a trademark of Epic Games, Inc. Not affiliated with or endorsed by Epic Games.</p>
+    <p>Version 5.9.0 · Built December 2026 · <a href="../../../history/index.html">News &amp; history</a> · <a href="../../../feed.xml">RSS</a> · <a href="../../../llms.txt">llms.txt</a> · <a href="../../../llms-full.txt">llms-full.txt</a> · <a href="https://github.com/ToddRiggins/unreal-5-9-docs" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+  </div>
+</footer>
+</div>
+<div class="palette-overlay" id="palette-overlay" role="dialog" aria-modal="true" aria-label="Search documentation">
+  <div class="palette" role="combobox" aria-expanded="true" aria-haspopup="listbox">
+    <div class="palette-input-row">
+      <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg>
+      <input class="palette-input" id="palette-input" type="text" placeholder="Search guides, headings, C++ classes…" autocomplete="off" spellcheck="false" aria-controls="palette-results" aria-label="Search query">
+      <kbd class="palette-esc">Esc</kbd>
+    </div>
+    <div class="palette-filters" role="tablist" aria-label="Filter results">
+      <button class="pf-btn active" data-palette-filter="all" role="tab" aria-selected="true">All</button>
+      <button class="pf-btn" data-palette-filter="docs" role="tab" aria-selected="false">Guides</button>
+      <button class="pf-btn" data-palette-filter="api" role="tab" aria-selected="false">API <span class="pf-count">64k</span></button>
+      <span class="palette-hint">↑↓ navigate · ↵ open · Ctrl K</span>
+    </div>
+    <div class="palette-results" id="palette-results" role="listbox"></div>
+    <div class="palette-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> select</span><span><kbd>↵</kbd> open</span><span><kbd>Esc</kbd> close</span>
+      <span class="spacer"></span>
+      <a href="../../../search/index.html" style="color:inherit">Open full search page →</a>
+    </div>
+  </div>
+</div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+  <button class="lb-close" type="button" id="lightbox-close" aria-label="Close image preview"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></svg></button>
+  <img alt="">
+</div>
+<div class="report-overlay" id="report-overlay" hidden>
+  <div class="report-modal" role="dialog" aria-modal="true" aria-labelledby="report-title" aria-describedby="report-guide">
+    <div class="report-head">
+      <div>
+        <h2 id="report-title">Report outdated info or suggest an edit</h2>
+        <p class="report-guide" id="report-guide">Guide: <strong data-report-guide-title></strong></p>
+      </div>
+      <button class="report-close" type="button" data-report-close aria-label="Close dialog"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></svg></button>
+    </div>
+    <div class="report-tabs" role="tablist" aria-label="Report type">
+      <button class="report-tab active" type="button" role="tab" id="report-tab-outdated" aria-selected="true" aria-controls="report-panel-outdated" data-report-mode="outdated"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528" /></svg> Report Outdated Info</button>
+      <button class="report-tab" type="button" role="tab" id="report-tab-edit" aria-selected="false" aria-controls="report-panel-edit" data-report-mode="edit" tabindex="-1"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 21h8" />
+  <path d="m15 5 4 4" />
+  <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /></svg> Suggest an Edit</button>
+    </div>
+    <form class="report-form" data-report-form novalidate>
+      <div class="report-panel" role="tabpanel" id="report-panel-outdated" aria-labelledby="report-tab-outdated" data-report-panel="outdated">
+        <label class="report-label" for="report-outdated-what">What info on this page is outdated? <span class="report-req" aria-hidden="true">*</span></label>
+        <textarea class="report-input" id="report-outdated-what" data-report-field="outdatedWhat" rows="3" required aria-required="true" aria-describedby="report-err-outdatedWhat" placeholder="Quote or describe the outdated text and where it appears on the page."></textarea>
+        <p class="report-error" id="report-err-outdatedWhat" data-report-error="outdatedWhat" hidden>Please describe what info on this page is outdated.</p>
+        <label class="report-label" for="report-outdated-where">Where is the updated info located? (URL or official source) <span class="report-req" aria-hidden="true">*</span></label>
+        <textarea class="report-input" id="report-outdated-where" data-report-field="outdatedWhere" rows="2" required aria-required="true" aria-describedby="report-err-outdatedWhere" placeholder="Paste a URL, or name the official source (for example, the UE 5.9 release notes section)."></textarea>
+        <p class="report-error" id="report-err-outdatedWhere" data-report-error="outdatedWhere" hidden>Please say where the updated info is located.</p>
+      </div>
+      <div class="report-panel" role="tabpanel" id="report-panel-edit" aria-labelledby="report-tab-edit" data-report-panel="edit" hidden>
+        <label class="report-label" for="report-edit-what">What edit are you suggesting? <span class="report-req" aria-hidden="true">*</span></label>
+        <textarea class="report-input" id="report-edit-what" data-report-field="editWhat" rows="3" required aria-required="true" aria-describedby="report-err-editWhat" placeholder="Describe the change, and include the suggested wording if you have it."></textarea>
+        <p class="report-error" id="report-err-editWhat" data-report-error="editWhat" hidden>Please describe the edit you are suggesting.</p>
+        <label class="report-label" for="report-edit-why">Why is this edit needed? <span class="report-req" aria-hidden="true">*</span></label>
+        <textarea class="report-input" id="report-edit-why" data-report-field="editWhy" rows="2" required aria-required="true" aria-describedby="report-err-editWhy" placeholder="Explain why the edit is needed (for example, it is unclear, incorrect, or missing a step)."></textarea>
+        <p class="report-error" id="report-err-editWhy" data-report-error="editWhy" hidden>Please explain why this edit is needed.</p>
+      </div>
+      <p class="report-note"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> <span>Submitting opens a pre-filled GitHub issue in a new tab. Issues are public on the <a href="https://github.com/ToddRiggins/unreal-5-9-docs/issues" target="_blank" rel="noopener noreferrer">GitHub repository</a>, and posting one requires a GitHub account.</span></p>
+      <div class="report-actions">
+        <button class="report-cancel" type="button" data-report-close>Cancel</button>
+        <button class="report-submit" type="submit" data-report-submit><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> <span>Continue to GitHub Issue</span></button>
+      </div>
+    </form>
+  </div>
+</div>
+<script defer src="../../../assets/js/site.js?v=a096f80f"></script>
+</body>
+</html>

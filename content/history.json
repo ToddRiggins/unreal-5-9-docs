@@ -1,6 +1,40 @@
 [
   {
     "date": "2026-12-26",
+    "title": "Five More Docs Upgrades: SEO & Social Cards, Report / Suggest, Troubleshooting Matrix, Decision Guide & Offline App",
+    "summary": "Added search-engine and social preview metadata with sitemap.xml, robots.txt, and a branded 1200×630 preview card; a Report / Suggest button on every guide that opens a pre-filled GitHub issue; an interactive Troubleshooting Matrix with 45 verified symptom → cause → fix entries; a When to Use What decision guide for 8 core UE 5.9 architecture choices; and offline, installable docs via a web app manifest and network-first service worker.",
+    "changes": [
+      {
+        "slug": "build/troubleshooting-matrix",
+        "label": "New interactive UE 5.9 Troubleshooting Matrix with 45 verified symptom → cause → fix entries, live search, 8 category filters, click-to-copy commands, and links to the related guides"
+      },
+      {
+        "slug": "reference/when-to-use-what",
+        "label": "New When to Use What decision guide comparing Lumen vs baked lighting, Nanite vs LODs, Blueprints vs C++ vs hybrid, StateTree vs Behavior Trees, GAS vs custom components, World Partition vs sublevels, MetaSounds vs Sound Cues, and Substrate vs legacy shading models"
+      },
+      {
+        "label": "Report / Suggest button beside Copy as Markdown on every guide: a themed modal with Report Outdated Info (what is outdated + where the updated info is) and Suggest an Edit (what edit + why it is needed) modes that open a pre-filled public GitHub issue, plus matching GitHub issue forms"
+      },
+      {
+        "label": "SEO: auto-generated sitemap.xml and robots.txt, canonical URLs, and Open Graph / X preview tags on every page using a new 1200×630 social preview card"
+      },
+      {
+        "label": "Offline / installable docs (PWA): web app manifest, app icons, and a network-first service worker so online visitors always get the latest pages and styles while offline visitors can read cached pages"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Unreal Engine 5.9 Documentation",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-9-documentation?application_version=5.9"
+      },
+      {
+        "title": "Unreal Engine 5.9 Release Notes",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-9-release-notes?application_version=5.9"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-26",
     "title": "Six Major Docs Upgrades: AI llms.txt, CVar Finder, 5.8→5.9 Checklist, Learning Paths, BP↔C++ Cookbook & RSS",
     "summary": "Added AI-ready llms.txt / llms-full.txt with one-click Copy as Markdown on every guide, a searchable 110-command UE 5.9 CVar Finder, an interactive 5.8 → 5.9 Upgrade Checklist, 4 guided Learning Paths with browser-saved progress, a Side-by-Side Blueprint ↔ C++ Pattern Cookbook, and an auto-generated RSS 2.0 feed.",
     "changes": [

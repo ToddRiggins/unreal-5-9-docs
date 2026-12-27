@@ -24,7 +24,35 @@ export function brandMark() {
   return `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.5v8.2C5 16.6 7.9 20 12 20s7-3.4 7-7.3V4.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M9.2 8.2v4.4c0 1.6.9 2.7 2.3 3.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".72"/><circle cx="18.4" cy="5.1" r="1.7" fill="currentColor"/></svg>`;
 }
 
-export function head({ title, description, prefix = './', page = 'home', extraHead = '' }) {
+const SITE_ORIGIN = SITE.siteUrl || 'https://toddriggins.github.io/unreal-5-9-docs';
+const BASE_PATH = SITE.basePath || '/unreal-5-9-docs/';
+
+// SEO + social preview + PWA tags shared by every generated page.
+// canonical: site-relative path such as "" (home), "dist/docs/start/overview/", "dist/api/".
+export function seoTags({ title, description, canonical = '', ogType = 'website', prefix = './', noindex = false }) {
+  const fullTitle = title === SITE.name ? SITE.title : `${title} — ${SITE.name}`;
+  const desc = description || SITE.description;
+  const url = `${SITE_ORIGIN}/${canonical}`;
+  const image = `${SITE_ORIGIN}/dist/assets/img/og-card.png`;
+  return `<link rel="canonical" href="${esc(url)}">
+${noindex ? '<meta name="robots" content="noindex">\n' : ''}<meta property="og:site_name" content="${esc(SITE.name)}">
+<meta property="og:type" content="${ogType}">
+<meta property="og:title" content="${esc(fullTitle)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${esc(url)}">
+<meta property="og:image" content="${image}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Unreal Engine 5.9 Docs — a clean, searchable field manual">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(fullTitle)}">
+<meta name="twitter:description" content="${esc(desc)}">
+<meta name="twitter:image" content="${image}">
+<link rel="manifest" href="${BASE_PATH}manifest.webmanifest">
+<link rel="apple-touch-icon" href="${prefix}assets/img/icon-192.png">`;
+}
+
+export function head({ title, description, prefix = './', page = 'home', extraHead = '', canonical = '', ogType = 'website', noindex = false }) {
   const fullTitle = title === SITE.name ? SITE.title : `${title} — ${SITE.name}`;
   return `<!doctype html>
 <html lang="en" data-theme="dark">
@@ -34,9 +62,7 @@ export function head({ title, description, prefix = './', page = 'home', extraHe
 <title>${esc(fullTitle)}</title>
 <meta name="description" content="${esc(description || SITE.description)}">
 <meta name="theme-color" content="#060916">
-<meta property="og:title" content="${esc(fullTitle)}">
-<meta property="og:description" content="${esc(description || SITE.description)}">
-<meta property="og:type" content="website">
+${seoTags({ title, description, canonical, ogType, prefix, noindex })}
 <link rel="icon" type="image/svg+xml" href="${prefix}assets/favicon.svg">
 <link rel="alternate" type="application/rss+xml" title="Unreal Engine 5.9 Docs — News &amp; Updates" href="/unreal-5-9-docs/feed.xml">
 <script>try{var t=localStorage.getItem('ue59-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
@@ -327,7 +353,7 @@ export function homePage({ pagesBySection, pageCount, newsRailHtml = '' }) {
     <span class="c-kw">void</span> <span class="c-fn">Interact</span>(APawn* By);
 };`;
 
-  return `${head({ title: SITE.name, description: SITE.description, prefix: './', page: 'home' })}
+  return `${head({ title: SITE.name, description: SITE.description, prefix: './', page: 'home', canonical: '' })}
 ${topbar({ prefix: './', active: 'home', page: 'home' })}
 <div class="page-shell" style="padding-top:0">
 <main id="main" class="main">
@@ -470,7 +496,7 @@ ${paletteAndLightbox({ prefix: './' })}
 
 export function docPage({ page, contentHtml, tocHtml, sidebarHtml, footerHtml, navHtml, paletteHtml, prefix, prev, next, section, relatedSources = [] }) {
   const accent = section?.accent || 'cyan';
-  return `${head({ title: page.title, description: page.description, prefix, page: 'doc', extraHead: '' })}
+  return `${head({ title: page.title, description: page.description, prefix, page: 'doc', extraHead: '', canonical: `dist/docs/${page.slug}/`, ogType: 'article' })}
 ${topbar({ prefix, active: 'docs', page: 'doc' })}
 <div class="page-shell" style="padding-top:0">
 <div class="app-layout">
@@ -494,6 +520,7 @@ ${sidebarHtml}
       ${page.level ? `<span class="meta-pill">${esc(page.level)}</span>` : ''}
       ${page.updated ? `<span>${icon('calendar')} Updated ${esc(page.updated)}</span>` : ''}
       <button class="copy-md-btn" type="button" data-copy-md="${prefix}raw/${page.section}/${page.fileSlug}.md" title="Copy this guide as clean Markdown for AI tools">${icon('copy', 'icon icon-sm')} <span>Copy as Markdown</span></button>
+      <button class="copy-md-btn report-btn" type="button" data-report-open data-guide-title="${esc(page.title)}" data-guide-url="${SITE_ORIGIN}/dist/docs/${page.slug}/" title="Report outdated info or suggest an edit for this guide" aria-haspopup="dialog">${icon('message-square-warning', 'icon icon-sm')} <span>Report / Suggest</span></button>
       <button class="read-state-btn" type="button" data-mark-read="${page.slug}">${icon('circle-check', 'icon icon-sm')} <span>Mark as read</span></button>
     </div>
   </header>
@@ -521,9 +548,53 @@ ${contentHtml}
 ${footerHtml}
 </div>
 ${paletteHtml}
+${reportModal()}
 <script defer src="${prefix}assets/js/site.js"></script>
 </body>
 </html>`;
+}
+
+
+// Report Outdated Info / Suggest an Edit modal (one per guide page).
+export function reportModal() {
+  return `<div class="report-overlay" id="report-overlay" hidden>
+  <div class="report-modal" role="dialog" aria-modal="true" aria-labelledby="report-title" aria-describedby="report-guide">
+    <div class="report-head">
+      <div>
+        <h2 id="report-title">Report outdated info or suggest an edit</h2>
+        <p class="report-guide" id="report-guide">Guide: <strong data-report-guide-title></strong></p>
+      </div>
+      <button class="report-close" type="button" data-report-close aria-label="Close dialog">${icon('x')}</button>
+    </div>
+    <div class="report-tabs" role="tablist" aria-label="Report type">
+      <button class="report-tab active" type="button" role="tab" id="report-tab-outdated" aria-selected="true" aria-controls="report-panel-outdated" data-report-mode="outdated">${icon('flag', 'icon icon-sm')} Report Outdated Info</button>
+      <button class="report-tab" type="button" role="tab" id="report-tab-edit" aria-selected="false" aria-controls="report-panel-edit" data-report-mode="edit" tabindex="-1">${icon('pencil-line', 'icon icon-sm')} Suggest an Edit</button>
+    </div>
+    <form class="report-form" data-report-form novalidate>
+      <div class="report-panel" role="tabpanel" id="report-panel-outdated" aria-labelledby="report-tab-outdated" data-report-panel="outdated">
+        <label class="report-label" for="report-outdated-what">What info on this page is outdated? <span class="report-req" aria-hidden="true">*</span></label>
+        <textarea class="report-input" id="report-outdated-what" data-report-field="outdatedWhat" rows="3" required aria-required="true" aria-describedby="report-err-outdatedWhat" placeholder="Quote or describe the outdated text and where it appears on the page."></textarea>
+        <p class="report-error" id="report-err-outdatedWhat" data-report-error="outdatedWhat" hidden>Please describe what info on this page is outdated.</p>
+        <label class="report-label" for="report-outdated-where">Where is the updated info located? (URL or official source) <span class="report-req" aria-hidden="true">*</span></label>
+        <textarea class="report-input" id="report-outdated-where" data-report-field="outdatedWhere" rows="2" required aria-required="true" aria-describedby="report-err-outdatedWhere" placeholder="Paste a URL, or name the official source (for example, the UE 5.9 release notes section)."></textarea>
+        <p class="report-error" id="report-err-outdatedWhere" data-report-error="outdatedWhere" hidden>Please say where the updated info is located.</p>
+      </div>
+      <div class="report-panel" role="tabpanel" id="report-panel-edit" aria-labelledby="report-tab-edit" data-report-panel="edit" hidden>
+        <label class="report-label" for="report-edit-what">What edit are you suggesting? <span class="report-req" aria-hidden="true">*</span></label>
+        <textarea class="report-input" id="report-edit-what" data-report-field="editWhat" rows="3" required aria-required="true" aria-describedby="report-err-editWhat" placeholder="Describe the change, and include the suggested wording if you have it."></textarea>
+        <p class="report-error" id="report-err-editWhat" data-report-error="editWhat" hidden>Please describe the edit you are suggesting.</p>
+        <label class="report-label" for="report-edit-why">Why is this edit needed? <span class="report-req" aria-hidden="true">*</span></label>
+        <textarea class="report-input" id="report-edit-why" data-report-field="editWhy" rows="2" required aria-required="true" aria-describedby="report-err-editWhy" placeholder="Explain why the edit is needed (for example, it is unclear, incorrect, or missing a step)."></textarea>
+        <p class="report-error" id="report-err-editWhy" data-report-error="editWhy" hidden>Please explain why this edit is needed.</p>
+      </div>
+      <p class="report-note">${icon('external-link', 'icon icon-sm')} <span>Submitting opens a pre-filled GitHub issue in a new tab. Issues are public on the <a href="https://github.com/ToddRiggins/unreal-5-9-docs/issues" target="_blank" rel="noopener noreferrer">GitHub repository</a>, and posting one requires a GitHub account.</span></p>
+      <div class="report-actions">
+        <button class="report-cancel" type="button" data-report-close>Cancel</button>
+        <button class="report-submit" type="submit" data-report-submit>${icon('external-link', 'icon icon-sm')} <span>Continue to GitHub Issue</span></button>
+      </div>
+    </form>
+  </div>
+</div>`;
 }
 
 export function homeFooter() { return footer({ prefix: './' }); }

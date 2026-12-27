@@ -473,6 +473,7 @@ const apiPageHtml = `<!doctype html>
 <title>C++ API Explorer — ${SITE.name}</title>
 <meta name="description" content="Search 64,000+ Unreal Engine 5.9 C++ classes, structs, enums, and interfaces parsed from the installed engine headers, with curated tours of core classes.">
 <meta name="theme-color" content="#060916">
+${T.seoTags({ title: 'C++ API Explorer', description: 'Search 64,000+ Unreal Engine 5.9 C++ classes, structs, enums, and interfaces parsed from the installed engine headers, with curated tours of core classes.', canonical: 'dist/api/', prefix: '../' })}
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="alternate" type="application/rss+xml" title="Unreal Engine 5.9 Docs — News &amp; Updates" href="/unreal-5-9-docs/feed.xml">
 <script>try{var t=localStorage.getItem('ue59-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
@@ -556,7 +557,7 @@ const learnCards = LEARNING_PATHS.map(p => `<section class="learn-card accent-${
   </div>
   <ol class="learn-steps">${p.steps.map((s, k) => `<li class="learn-step" data-step="${p.id}:${k}"><button class="step-check" type="button" aria-label="Mark step complete" data-step-check>${T.icon('check', 'icon')}</button><span class="step-num">${String(k + 1).padStart(2, '0')}</span><a class="step-link" href="../${s.href}">${esc(s.label)}</a><a class="step-go" href="../${s.href}" aria-label="Open guide">${T.icon('arrow-up-right', 'icon icon-sm')}</a></li>`).join('')}</ol>
 </section>`).join('\n');
-const learnHtml = `${T.head({ title: 'Learning Paths', description: 'Role-based learning paths for Unreal Engine 5.9: newcomer, C++ programmer, rendering and environments, animation/audio/UI.', prefix: '../', page: 'learn' })}
+const learnHtml = `${T.head({ title: 'Learning Paths', description: 'Role-based learning paths for Unreal Engine 5.9: newcomer, C++ programmer, rendering and environments, animation/audio/UI.', prefix: '../', page: 'learn', canonical: 'dist/learn/' })}
 ${T.topbar({ prefix: '../', active: 'learn', page: 'learn' })}
 <div class="page-shell" style="padding-top:0">
 <main id="main" class="main">
@@ -615,7 +616,7 @@ for (const { e, idx, anchor, month, changes, sources } of newsItems) {
 const monthOptions = newsMonths.map((m, i) => `<option value="${esc(m.key)}"${i === 0 ? ' selected' : ''}>${esc(m.label)} (${cardsWord(m.count)})</option>`).join('')
   + `<option value="all">All months (${cardsWord(newsItems.length)})</option>`;
 const initialPill = latestMonth ? `Showing ${latestMonth.count} update${latestMonth.count === 1 ? '' : 's'} in ${latestMonth.label}` : 'No updates yet';
-const historyHtml = `${T.head({ title: 'News & Update Archive', description: 'News and monthly archive of every update to the Unreal 5.9 Docs site: new guides, corrections, and newly verified Unreal Engine 5.9 information.', prefix: '../', page: 'history' })}
+const historyHtml = `${T.head({ title: 'News & Update Archive', description: 'News and monthly archive of every update to the Unreal 5.9 Docs site: new guides, corrections, and newly verified Unreal Engine 5.9 information.', prefix: '../', page: 'history', canonical: 'dist/history/' })}
 ${T.topbar({ prefix: '../', active: 'history', page: 'history' })}
 <div class="page-shell" style="padding-top:0">
 <main id="main" class="main">
@@ -644,7 +645,7 @@ ${T.paletteAndLightbox({ prefix: '../' })}
 await write('history/index.html', fileifyLinks(historyHtml));
 
 // search page
-const searchHtml = `${T.head({ title: 'Search', description: 'Search all Unreal Engine 5.9 guides, headings, and API symbols.', prefix: '../', page: 'search' })}
+const searchHtml = `${T.head({ title: 'Search', description: 'Search all Unreal Engine 5.9 guides, headings, and API symbols.', prefix: '../', page: 'search', canonical: 'dist/search/' })}
 ${T.topbar({ prefix: '../', active: '', page: 'search' })}
 <div class="page-shell" style="padding-top:0">
 <main id="main" class="main">
@@ -667,7 +668,7 @@ ${T.paletteAndLightbox({ prefix: '../' })}
 await write('search/index.html', fileifyLinks(searchHtml));
 
 // 404
-const notFoundHtml = `${T.head({ title: 'Page not found', description: 'The requested page could not be found.', prefix: './', page: '404' })}
+const notFoundHtml = `${T.head({ title: 'Page not found', description: 'The requested page could not be found.', prefix: './', page: '404', canonical: '404.html', noindex: true })}
 ${T.topbar({ prefix: './', active: '', page: '404' })}
 <div class="page-shell" style="padding-top:0">
 <main id="main" class="main">
@@ -802,6 +803,110 @@ ${rssItems}
 `;
 await write('feed.xml', feedXml);
 await fs.writeFile('feed.xml', feedXml);
+
+
+// ---------- SEO: sitemap.xml + robots.txt; PWA: manifest.webmanifest + sw.js ----------
+const latestUpdated = [SITE.updated, ...pages.map(p => p.updated), ...historyEntries.map(e => e.date)].filter(d => /^\d{4}-\d{2}-\d{2}$/.test(String(d))).sort().pop() || SITE.updated;
+const sitemapEntries = [
+  { loc: `${SITE_URL}/`, lastmod: latestUpdated },
+  { loc: `${SITE_URL}/dist/history/`, lastmod: historyEntries[0]?.date || latestUpdated },
+  { loc: `${SITE_URL}/dist/api/`, lastmod: latestUpdated },
+  { loc: `${SITE_URL}/dist/search/`, lastmod: latestUpdated },
+  { loc: `${SITE_URL}/dist/learn/`, lastmod: latestUpdated },
+  ...SECTIONS.flatMap(sec => (pagesBySection[sec.id] || []).map(p => ({ loc: `${SITE_URL}/dist/docs/${p.slug}/`, lastmod: /^\d{4}-\d{2}-\d{2}$/.test(String(p.updated)) ? p.updated : latestUpdated }))),
+];
+const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${sitemapEntries.map(e => `  <url>\n    <loc>${escXml(e.loc)}</loc>\n    <lastmod>${escXml(e.lastmod)}</lastmod>\n  </url>`).join('\n')}
+</urlset>
+`;
+await fs.writeFile('sitemap.xml', sitemapXml);
+const robotsTxt = `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`;
+await fs.writeFile('robots.txt', robotsTxt);
+
+const basePath = SITE.basePath || '/unreal-5-9-docs/';
+const manifest = {
+  name: 'Unreal Engine 5.9 Docs',
+  short_name: 'UE 5.9 Docs',
+  description: SITE.description,
+  start_url: basePath,
+  scope: basePath,
+  display: 'standalone',
+  theme_color: '#060916',
+  background_color: '#060916',
+  lang: 'en',
+  icons: [
+    { src: `${basePath}dist/assets/img/icon-192.png`, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+    { src: `${basePath}dist/assets/img/icon-512.png`, sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
+  ],
+};
+await fs.writeFile('manifest.webmanifest', JSON.stringify(manifest, null, 2) + '\n');
+
+// Service worker version = hash of the built shell assets, so each deploy gets a fresh cache name.
+const swHash = crypto.createHash('sha256')
+  .update(await fs.readFile(path.join(DIST, 'assets/css/site.css')))
+  .update(await fs.readFile(path.join(DIST, 'assets/js/site.js')))
+  .update(await fs.readFile(path.join(DIST, 'index.html')))
+  .update(sitemapXml)
+  .digest('hex').slice(0, 10);
+const swJs = `// Unreal Engine 5.9 Docs service worker (generated by scripts/build.mjs).
+// Strategy: network-first with cache fallback, so online visitors always get fresh pages,
+// styles, and scripts, while offline visitors get the last cached copy.
+const CACHE_NAME = 'ue59-docs-${swHash}';
+const CACHE_PREFIX = 'ue59-docs-';
+const PRECACHE = [
+  '${basePath}',
+  '${basePath}dist/assets/img/icon-192.png',
+  '${basePath}dist/assets/img/icon-512.png',
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    await Promise.all(PRECACHE.map((u) => cache.add(new Request(u, { cache: 'reload' })).catch(() => {})));
+    await self.skipWaiting();
+  })());
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter((k) => k.startsWith(CACHE_PREFIX) && k !== CACHE_NAME).map((k) => caches.delete(k)));
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin || !url.pathname.startsWith('${basePath}')) return;
+  if (url.pathname.endsWith('/sw.js')) return;
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    try {
+      const fresh = await fetch(req);
+      if (fresh && fresh.ok && fresh.type === 'basic') {
+        event.waitUntil(cache.put(req, fresh.clone()).catch(() => {}));
+      }
+      return fresh;
+    } catch (err) {
+      const cached = await cache.match(req);
+      if (cached) return cached;
+      // Ignore ?v= cache-busting query when falling back (e.g. a page cached with an older asset hash).
+      const loose = await cache.match(req, { ignoreSearch: true });
+      if (loose) return loose;
+      if (req.mode === 'navigate') {
+        const home = (await cache.match('${basePath}')) || (await cache.match('${basePath}index.html'));
+        if (home) return home;
+      }
+      return new Response('Offline and this page is not cached yet.', { status: 503, statusText: 'Offline', headers: { 'content-type': 'text/plain; charset=utf-8' } });
+    }
+  })());
+});
+`;
+await fs.writeFile('sw.js', swJs);
+console.log(`SEO & PWA outputs: sitemap.xml (${sitemapEntries.length} URLs), robots.txt, manifest.webmanifest, sw.js (cache ue59-docs-${swHash})`);
 
 // Root launcher page: a copy of the home page whose relative URLs point into dist/,
 // so double-clicking index.html in the project root opens the full site from disk.

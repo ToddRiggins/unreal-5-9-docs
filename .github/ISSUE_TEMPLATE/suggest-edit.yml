@@ -1,0 +1,39 @@
+name: Suggest an edit
+description: Suggest a change to a guide and explain why the edit is needed.
+title: "Suggested edit: "
+labels: ["suggested-edit"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve the Unreal Engine 5.9 Docs. Please fill in every required field.
+  - type: input
+    id: guide-title
+    attributes:
+      label: Guide title
+      description: The title of the guide you want to change.
+      placeholder: "e.g. Packaging, Cooking & Shipping"
+    validations:
+      required: true
+  - type: input
+    id: guide-url
+    attributes:
+      label: Guide URL
+      description: The address of the guide page.
+      placeholder: "https://toddriggins.github.io/unreal-5-9-docs/dist/docs/..."
+    validations:
+      required: true
+  - type: textarea
+    id: edit-what
+    attributes:
+      label: What edit are you suggesting?
+      description: Describe the change, and include the suggested wording if you have it.
+    validations:
+      required: true
+  - type: textarea
+    id: edit-why
+    attributes:
+      label: Why is this edit needed?
+      description: Explain why the edit is needed (for example, it is unclear, incorrect, or missing a step).
+    validations:
+      required: true

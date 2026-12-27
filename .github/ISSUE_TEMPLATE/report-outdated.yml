@@ -1,0 +1,39 @@
+name: Report outdated info
+description: Tell us which information on a guide is outdated and where the updated information is located.
+title: "Outdated info: "
+labels: ["outdated-info"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping keep the Unreal Engine 5.9 Docs accurate. Please fill in every required field.
+  - type: input
+    id: guide-title
+    attributes:
+      label: Guide title
+      description: The title of the guide that contains the outdated information.
+      placeholder: "e.g. Lumen Global Illumination & Reflections"
+    validations:
+      required: true
+  - type: input
+    id: guide-url
+    attributes:
+      label: Guide URL
+      description: The address of the guide page.
+      placeholder: "https://toddriggins.github.io/unreal-5-9-docs/dist/docs/..."
+    validations:
+      required: true
+  - type: textarea
+    id: outdated-what
+    attributes:
+      label: What info on this page is outdated?
+      description: Quote or describe the outdated text and where it appears on the page.
+    validations:
+      required: true
+  - type: textarea
+    id: outdated-where
+    attributes:
+      label: Where is the updated info located? (URL or official source)
+      description: Paste a URL, or name the official source (for example, the UE 5.9 release notes section).
+    validations:
+      required: true

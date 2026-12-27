@@ -110,6 +110,7 @@
 - [Debugging & Common Errors](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/build/debugging-troubleshooting.md): Diagnose Unreal Engine 5.9 failures fast: read logs and crash reports, resolve symbols, attach a debugger, debug Blueprints and Live Coding, and fix common errors.
 - [Mobile & XR (OpenXR) Development](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/build/mobile-xr.md): Configure, optimize, and package Unreal Engine 5.9 projects for Android, iOS, and VR/AR headsets using Mobile Rendering modes, touch input, and OpenXR.
 - [Localization & Internationalization](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/build/localization.md): Localize Unreal Engine 5.9 games cleanly with FText, String Tables, the Localization Dashboard, .po export/import, runtime culture switching, and pseudolocalization.
+- [UE 5.9 Troubleshooting Matrix (Symptom → Cause → Fix)](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/build/troubleshooting-matrix.md): Searchable, filterable Unreal Engine 5.9 troubleshooting matrix: 45 verified symptoms mapped to likely causes, fixes, related console commands, and the guide that explains each one.
 
 ## Reference
 
@@ -120,3 +121,4 @@
 - [Unreal Engine 5.9 Glossary](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/reference/glossary.md): Plain-language definitions of the Unreal Engine terms you meet first: actors, components, assets, Blueprints, UObjects, reflection, Lumen, Nanite, World Partition, and more.
 - [Sources, Methodology & Coverage Gaps](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/reference/sources-and-gaps.md): How this Unreal Engine 5.9 manual was researched and built, which official sources and local engine files were used, and exactly what could not be verified.
 - [Blueprint Node Quick Reference](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/reference/blueprint-node-reference.md): A scannable Unreal Engine 5.9 cheat sheet of everyday Blueprint nodes: Flow Control, Timers & Latent nodes, Actor/Component lifecycle, Casting vs. Interfaces, Traces, Math, Arrays/Maps, and Debugging.
+- [When to Use What: UE 5.9 Decision Guide](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/reference/when-to-use-what.md): Side-by-side comparison tables and choose-this-when guidance for 8 core Unreal Engine 5.9 architecture decisions, from Lumen vs baked lighting to Substrate vs legacy materials.

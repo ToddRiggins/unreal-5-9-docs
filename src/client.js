@@ -589,3 +589,157 @@
     });
   }
 })();
+
+/* ---------- Troubleshooting Matrix (search + category pills) ---------- */
+(() => {
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  $$('[data-ts-matrix]').forEach((root) => {
+    const input = root.querySelector('[data-ts-search]');
+    const pills = $$('[data-ts-filter]', root);
+    const cards = $$('.ts-card', root);
+    const countEl = root.querySelector('[data-ts-count]');
+    const emptyEl = root.querySelector('[data-ts-empty]');
+    let activeCat = 'All';
+    const apply = () => {
+      const terms = (input?.value || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
+      let visible = 0;
+      cards.forEach((card) => {
+        const catOk = activeCat === 'All' || card.dataset.tsCat === activeCat;
+        const hay = card.dataset.search || '';
+        const qOk = terms.every((t) => hay.includes(t));
+        const show = catOk && qOk;
+        card.hidden = !show;
+        if (show) visible++;
+      });
+      if (countEl) countEl.innerHTML = 'Showing <strong>' + visible + '</strong> of ' + cards.length + ' issues';
+      if (emptyEl) emptyEl.hidden = visible > 0;
+    };
+    pills.forEach((p) => p.addEventListener('click', () => {
+      activeCat = p.dataset.tsFilter || 'All';
+      pills.forEach((x) => { x.classList.toggle('active', x === p); x.setAttribute('aria-pressed', x === p ? 'true' : 'false'); });
+      apply();
+    }));
+    if (input) input.addEventListener('input', apply);
+    apply();
+  });
+})();
+
+/* ---------- Report Outdated Info / Suggest an Edit modal ---------- */
+(() => {
+  const overlay = document.getElementById('report-overlay');
+  if (!overlay) return;
+  const $$ = (sel, root = overlay) => Array.from(root.querySelectorAll(sel));
+  const ISSUE_BASE = 'https://github.com/ToddRiggins/unreal-5-9-docs/issues/new';
+  const modal = overlay.querySelector('.report-modal');
+  const form = overlay.querySelector('[data-report-form]');
+  const tabs = $$('[data-report-mode]');
+  const panels = $$('[data-report-panel]');
+  let mode = 'outdated';
+  let opener = null;
+  let guideTitle = document.title;
+  let guideUrl = location.href.split('#')[0];
+
+  const setMode = (next, focusTab = false) => {
+    mode = next === 'edit' ? 'edit' : 'outdated';
+    tabs.forEach((t) => {
+      const on = t.dataset.reportMode === mode;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      if (on && focusTab) t.focus();
+    });
+    panels.forEach((p) => { p.hidden = p.dataset.reportPanel !== mode; });
+    $$('[data-report-error]').forEach((e) => { e.hidden = true; });
+    $$('[data-report-field]').forEach((f) => { f.removeAttribute('aria-invalid'); f.classList.remove('is-invalid'); });
+  };
+  tabs.forEach((t) => t.addEventListener('click', () => setMode(t.dataset.reportMode)));
+  overlay.querySelector('.report-tabs')?.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); setMode(mode === 'outdated' ? 'edit' : 'outdated', true); }
+  });
+
+  const open = (btn) => {
+    opener = btn || null;
+    guideTitle = btn?.getAttribute('data-guide-title') || document.querySelector('article.doc h1')?.textContent || document.title;
+    guideUrl = btn?.getAttribute('data-guide-url') || location.href.split('#')[0];
+    const t = overlay.querySelector('[data-report-guide-title]');
+    if (t) t.textContent = guideTitle;
+    setMode('outdated');
+    overlay.hidden = false;
+    document.documentElement.classList.add('report-open');
+    setTimeout(() => overlay.querySelector('#report-outdated-what')?.focus(), 0);
+  };
+  const close = () => {
+    overlay.hidden = true;
+    document.documentElement.classList.remove('report-open');
+    if (opener) opener.focus();
+  };
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-report-open]');
+    if (btn) { open(btn); return; }
+    if (e.target.closest('[data-report-close]')) { close(); return; }
+    if (e.target === overlay) close();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (overlay.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+    if (e.key === 'Tab') {
+      const focusables = $$('button, textarea, a[href], [tabindex]:not([tabindex="-1"])', modal).filter((el) => !el.disabled && el.offsetParent !== null && el.tabIndex !== -1);
+      if (!focusables.length) return;
+      const first = focusables[0], last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  const field = (name) => overlay.querySelector('[data-report-field="' + name + '"]');
+  const buildIssueUrl = () => {
+    const isEdit = mode === 'edit';
+    const title = (isEdit ? 'Suggested edit: ' : 'Outdated info: ') + guideTitle;
+    const label = isEdit ? 'suggested-edit' : 'outdated-info';
+    const lines = ['### Guide', '', '- **Title:** ' + guideTitle, '- **URL:** ' + guideUrl, ''];
+    if (isEdit) {
+      lines.push('### What edit are you suggesting?', '', field('editWhat').value.trim(), '', '### Why is this edit needed?', '', field('editWhy').value.trim());
+    } else {
+      lines.push('### What info on this page is outdated?', '', field('outdatedWhat').value.trim(), '', '### Where is the updated info located?', '', field('outdatedWhere').value.trim());
+    }
+    lines.push('', '---', '_Submitted from the Report / Suggest button on the Unreal Engine 5.9 Docs site._');
+    return ISSUE_BASE + '?title=' + encodeURIComponent(title) + '&labels=' + encodeURIComponent(label) + '&body=' + encodeURIComponent(lines.join('\n'));
+  };
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const names = mode === 'edit' ? ['editWhat', 'editWhy'] : ['outdatedWhat', 'outdatedWhere'];
+    let firstBad = null;
+    names.forEach((n) => {
+      const f = field(n);
+      const err = overlay.querySelector('[data-report-error="' + n + '"]');
+      const bad = !f.value.trim();
+      if (err) err.hidden = !bad;
+      f.classList.toggle('is-invalid', bad);
+      if (bad) { f.setAttribute('aria-invalid', 'true'); if (!firstBad) firstBad = f; }
+      else f.removeAttribute('aria-invalid');
+    });
+    if (firstBad) { firstBad.focus(); return; }
+    const url = buildIssueUrl();
+    overlay.dataset.lastIssueUrl = url;
+    window.open(url, '_blank', 'noopener');
+    close();
+  });
+  $$('[data-report-field]').forEach((f) => f.addEventListener('input', () => {
+    if (!f.value.trim()) return;
+    f.classList.remove('is-invalid'); f.removeAttribute('aria-invalid');
+    const err = overlay.querySelector('[data-report-error="' + f.dataset.reportField + '"]');
+    if (err) err.hidden = true;
+  }));
+})();
+
+/* ---------- Offline / installable docs (service worker, network-first) ---------- */
+(() => {
+  if (!('serviceWorker' in navigator)) return;
+  if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
+  const base = '/unreal-5-9-docs/';
+  if (!location.pathname.startsWith(base)) return;
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register(base + 'sw.js', { scope: base, updateViaCache: 'none' }).catch(() => {});
+  });
+})();

@@ -1,0 +1,25 @@
+{
+  "name": "Unreal Engine 5.9 Docs",
+  "short_name": "UE 5.9 Docs",
+  "description": "A clean, colorful, searchable field manual for Unreal Engine 5.9: the editor, Blueprints, C++, rendering, animation, audio, UI, world building, shipping, and the 5.9 release.",
+  "start_url": "/unreal-5-9-docs/",
+  "scope": "/unreal-5-9-docs/",
+  "display": "standalone",
+  "theme_color": "#060916",
+  "background_color": "#060916",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/unreal-5-9-docs/dist/assets/img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/unreal-5-9-docs/dist/assets/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
