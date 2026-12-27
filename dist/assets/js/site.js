@@ -150,7 +150,8 @@
     if (searchIndexPromise) return searchIndexPromise;
     searchIndexPromise = new Promise((resolve, reject) => {
       const s = document.createElement('script');
-      s.src = root + 'assets/js/search-index.js';
+      const searchV = document.body?.dataset?.searchV;
+      s.src = root + 'assets/js/search-index.js' + (searchV ? '?v=' + encodeURIComponent(searchV) : '');
       s.async = true;
       s.onload = () => {
         index = window.__SEARCH_INDEX__ || { pages: [], api: [] };

@@ -1,4 +1,5 @@
 import fs from 'node:fs/promises';
+import crypto from 'node:crypto';
 import fss from 'node:fs';
 import path from 'node:path';
 import { marked } from 'marked';
@@ -827,6 +828,44 @@ let root404 = await fs.readFile(path.join(DIST, '404.html'), 'utf8');
 root404 = toDistUrls(root404).replace('data-root="./"', 'data-root="dist/"');
 root404 = root404.replace('<meta charset="utf-8">', `<meta charset="utf-8">\n<base href="${SITE.basePath || '/unreal-5-9-docs/'}">`);
 await fs.writeFile('404.html', root404);
+
+
+// Content-hash cache busting so browsers that cached the previous site.css/site.js
+// (GitHub Pages sends max-age=600) fetch the new widget styles instead of rendering
+// native light button chrome with inherited light text.
+const shortHash = async (file) => crypto.createHash('sha256').update(await fs.readFile(file)).digest('hex').slice(0, 8);
+const cssV = await shortHash(path.join(DIST, 'assets/css/site.css'));
+const jsV = await shortHash(path.join(DIST, 'assets/js/site.js'));
+const searchV = await shortHash(path.join(DIST, 'assets/js/search-index.js'));
+const apiJsV = fss.existsSync(path.join(DIST, 'assets/js/api.js')) ? await shortHash(path.join(DIST, 'assets/js/api.js')) : '';
+const apiDataV = fss.existsSync(path.join(DIST, 'assets/data/api-index.js')) ? await shortHash(path.join(DIST, 'assets/data/api-index.js')) : '';
+
+function bustAssetUrls(html) {
+  html = html.replace(/(href|src)="([^"]*assets\/css\/site\.css)(?:\?[^"]*)?"/g, `$1="$2?v=${cssV}"`);
+  html = html.replace(/(href|src)="([^"]*assets\/js\/site\.js)(?:\?[^"]*)?"/g, `$1="$2?v=${jsV}"`);
+  if (apiJsV) html = html.replace(/(href|src)="([^"]*assets\/js\/api\.js)(?:\?[^"]*)?"/g, `$1="$2?v=${apiJsV}"`);
+  if (apiDataV) html = html.replace(/(href|src)="([^"]*assets\/data\/api-index\.js)(?:\?[^"]*)?"/g, `$1="$2?v=${apiDataV}"`);
+  if (!html.includes('data-search-v=')) html = html.replace(/<body\b/, `<body data-search-v="${searchV}"`);
+  else html = html.replace(/data-search-v="[^"]*"/, `data-search-v="${searchV}"`);
+  return html;
+}
+
+async function bustTree(dir) {
+  for (const e of await fs.readdir(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) await bustTree(p);
+    else if (e.name.endsWith('.html')) {
+      const html = await fs.readFile(p, 'utf8');
+      await fs.writeFile(p, bustAssetUrls(html));
+    }
+  }
+}
+await bustTree(DIST);
+for (const rootHtml of ['index.html', '404.html']) {
+  if (!fss.existsSync(rootHtml)) continue;
+  await fs.writeFile(rootHtml, bustAssetUrls(await fs.readFile(rootHtml, 'utf8')));
+}
+console.log(`Cache-busting assets: site.css?v=${cssV}, site.js?v=${jsV}, search-index.js?v=${searchV}`);
 
 // report
 const totalWords = pages.reduce((n, p) => n + p.wordCount, 0);
