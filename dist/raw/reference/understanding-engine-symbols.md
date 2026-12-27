@@ -107,6 +107,6 @@ Every symbol in the 64k index follows a strict one-letter prefix convention that
 
 ## Next steps
 
-- Browse the [Friendly Class & Module Reference](../../../api/classes/) (71 core classes across Gameplay, UI/UMG, AI & Navigation, Animation, Audio & VFX, GAS & Tags, and Systems/Rendering/Networking + 14 major modules)
+- Browse the [Friendly Class & Module Reference](../../../api/classes/) (110 core classes across Gameplay, UI/UMG, CommonUI & Slate, AI & Navigation, Animation, Audio & VFX, GAS & Tags, Physics & Chaos, World Partition & PCG, Sequencer & Camera, Mass Entity, Assets & Editor Utilities, and Systems/Rendering/Networking + 28 major modules)
 - Search all 64,355 symbols in the [C++ API Explorer](../../../api/)
 - Read the [C++ API Guide](../../../docs/reference/api-guide/) for tips on reading Unreal headers and `Build.cs` dependencies

@@ -1,4 +1,4 @@
-// Master Class & Module Reference Registry (Waves 1 & 2 — 71 Core UE 5.9 Classes)
+// Master Class & Module Reference Registry (Waves 1–3 — 110 Core UE 5.9 Classes)
 import { MODULES } from './modules.mjs';
 import { CORE_ACTORS } from './core-actors.mjs';
 import { COMPONENTS_BASE } from './components-base.mjs';
@@ -13,6 +13,12 @@ import { ANIMATION } from './animation.mjs';
 import { AUDIO_VFX } from './audio-vfx.mjs';
 import { GAS_TAGS } from './gas-tags.mjs';
 import { SYSTEMS_RENDERING_NET } from './systems-rendering-net.mjs';
+import { PHYSICS_CHAOS } from './physics-chaos.mjs';
+import { WORLD_PCG } from './world-pcg.mjs';
+import { CINEMATICS_CAMERA } from './cinematics-camera.mjs';
+import { MASS_ECS } from './mass-ecs.mjs';
+import { COMMONUI_SLATE } from './commonui-slate.mjs';
+import { ASSETS_EDITOR } from './assets-editor.mjs';
 
 export { MODULES };
 
@@ -30,6 +36,12 @@ export const CLASS_CATEGORIES = [
   { id: 'audio-vfx', label: 'Audio & VFX', accent: 'indigo' },
   { id: 'gas-tags', label: 'GAS & Gameplay Tags', accent: 'fuchsia' },
   { id: 'systems-rendering-net', label: 'Systems, Rendering & Net', accent: 'blue' },
+  { id: 'physics-chaos', label: 'Physics & Chaos', accent: 'red' },
+  { id: 'world-pcg', label: 'World Partition & PCG', accent: 'emerald' },
+  { id: 'cinematics-camera', label: 'Sequencer, Camera & Post-Process', accent: 'amber' },
+  { id: 'mass-ecs', label: 'Mass Entity & Large-Scale Systems', accent: 'indigo' },
+  { id: 'commonui-slate', label: 'CommonUI, Slate & Widgets', accent: 'teal' },
+  { id: 'assets-editor', label: 'Assets, Curves & Editor Utilities', accent: 'pink' },
 ];
 
 export const CLASSES = [
@@ -46,6 +58,12 @@ export const CLASSES = [
   ...AUDIO_VFX,
   ...GAS_TAGS,
   ...SYSTEMS_RENDERING_NET,
+  ...PHYSICS_CHAOS,
+  ...WORLD_PCG,
+  ...CINEMATICS_CAMERA,
+  ...MASS_ECS,
+  ...COMMONUI_SLATE,
+  ...ASSETS_EDITOR,
 ];
 
 export const CLASS_BY_NAME = new Map(CLASSES.map((c) => [c.name, c]));

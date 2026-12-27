@@ -8,9 +8,19 @@
     <lastBuildDate>Sun, 27 Dec 2026 12:00:00 GMT</lastBuildDate>
     <atom:link href="https://toddriggins.github.io/unreal-5-9-docs/feed.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Class &amp; Module Reference Wave 2: +36 Classes (71 Core UE 5.9 Classes Total)</title>
+      <title>Class &amp; Module Reference Wave 3: +39 Classes (110 Core UE 5.9 Classes Total)</title>
       <link>https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-27</link>
       <guid isPermaLink="true">https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-27</guid>
+      <pubDate>Sun, 27 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Expanded the Unity/Godot-style UE 5.9 Class &amp; Module Reference from 71 to 110 dedicated class pages and 28 major modules, adding plain-English guides and game-style C++ snippets for Physics &amp; Chaos, World Partition &amp; PCG, Sequencer/Camera/Post-Process, Mass Entity &amp; StateTree, CommonUI &amp; Slate, and Assets/Curves/Editor Utilities.
+
+- Added 39 Wave 3 class pages across 6 new categories: Physics &amp; Chaos (UPhysicsConstraintComponent, UPhysicsHandleComponent, URadialForceComponent, UGeometryCollectionComponent, UPhysicalMaterial, UFieldSystemComponent, UPhysicsAsset), World Partition &amp; PCG (UPCGComponent, UPCGGraph, UPCGBlueprintElement, UWorldPartitionSubsystem, UWorldPartitionStreamingSourceComponent, UDataLayerManager, ALandscape), Sequencer, Camera &amp; Post-Process (ALevelSequenceActor, ULevelSequencePlayer, ULevelSequence, ACineCameraActor, UCineCameraComponent, UCameraShakeBase, APostProcessVolume), Mass Entity &amp; Large-Scale Systems (UMassEntitySubsystem, UMassProcessor, UMassEntityConfigAsset, UMassAgentComponent, AMassSpawner, UStateTree), CommonUI, Slate &amp; Widgets (UCommonActivatableWidget, UCommonButtonBase, UCommonUIActionRouterBase, UCanvasPanel, UVerticalBox, SCompoundWidget), and Assets, Curves &amp; Editor Utilities (UPrimaryDataAsset, UCurveFloat, UCurveTable, FStreamableManager, UEditorUtilityWidget, UEditorAssetSubsystem).
+- Expanded Major Modules overview to 28 modules (adding PCG, Landscape, LevelSequence, CinematicCamera, CommonUI, SlateCore, MassEntity, MassSpawner, MassActors, StateTreeModule, GeometryCollectionEngine, FieldSystemEngine, Blutility, and UnrealEd) with clickable links to all 110 documented classes.</description>
+    </item>
+    <item>
+      <title>Class &amp; Module Reference Wave 2: +36 Classes (71 Core UE 5.9 Classes Total)</title>
+      <link>https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-27-1</link>
+      <guid isPermaLink="true">https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-27-1</guid>
       <pubDate>Sun, 27 Dec 2026 12:00:00 GMT</pubDate>
       <description>Expanded the Unity/Godot-style UE 5.9 Class &amp; Module Reference from 35 to 71 dedicated class pages and 14 major modules, adding full plain-English guides and game-style C++ snippets for UI/UMG, AI &amp; Navigation, Animation, Audio &amp; VFX, GAS &amp; Gameplay Tags, and Systems/Rendering/Networking.
 
@@ -19,8 +29,8 @@
     </item>
     <item>
       <title>Unity/Godot-Style Class &amp; Module Reference (Wave 1) + 64,000 Engine Symbols Guide</title>
-      <link>https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-27-1</link>
-      <guid isPermaLink="true">https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-27-1</guid>
+      <link>https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-27-2</link>
+      <guid isPermaLink="true">https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-27-2</guid>
       <pubDate>Sun, 27 Dec 2026 12:00:00 GMT</pubDate>
       <description>Launched the friendly UE 5.9 Class &amp; Module Reference covering 35 core gameplay, component, framework, utility, input/data, and math classes (150 documented functions with game-style C++ snippets) plus 12 major module overviews and a new guide explaining Unreal&apos;s 64,355 indexed engine symbols.
 
@@ -30,8 +40,8 @@
     </item>
     <item>
       <title>Added Epic Online Services (EOS) &amp; Online Services Multiplayer Guide</title>
-      <link>https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-27-2</link>
-      <guid isPermaLink="true">https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-27-2</guid>
+      <link>https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-27-3</link>
+      <guid isPermaLink="true">https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-27-3</guid>
       <pubDate>Sun, 27 Dec 2026 12:00:00 GMT</pubDate>
       <description>New guide covering Epic Online Services in standalone Unreal Engine 5.9: what EOS offers for free, Epic Account Services vs. Game Services (Connect), Online Subsystem EOS vs. the Beta Online Services EOS plugins, Epic Developer Portal product, sandbox, deployment, client and client policy setup, plugin, DefaultEngine.ini, and Build.cs configuration, Dev Auth Tool testing, login types, lobbies vs. sessions, a Blueprint-callable C++ lobby subsystem with host and join Blueprint diagrams, P2P listen servers vs. dedicated servers, voice, achievements, storage, anti-cheat, and troubleshooting.
 
@@ -40,8 +50,8 @@
     </item>
     <item>
       <title>Added Antigravity and Official External-Agent Setup Details for the Unreal Assistant Panel</title>
-      <link>https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-27-3</link>
-      <guid isPermaLink="true">https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-27-3</guid>
+      <link>https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-27-4</link>
+      <guid isPermaLink="true">https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-27-4</guid>
       <pubDate>Sun, 27 Dec 2026 12:00:00 GMT</pubDate>
       <description>Epic&apos;s official 5.9 page &quot;Run External AI Agents in the Unreal Assistant Panel&quot; (updated December 22, 2026) lists Antigravity as a supported external agent alongside Claude Code, Codex, Cursor, OpenCode, and Custom ACP agents. Added Antigravity and its adapter command, the official OpenCode install guidance, per-agent sign-in commands, adapter publisher and local-model notes, Custom agent ACP examples, Antigravity/OpenCode troubleshooting, and where agent approvals are stored on Windows and macOS.
 
@@ -63,8 +73,8 @@
     </item>
     <item>
       <title>Six Major Docs Upgrades: AI llms.txt, CVar Finder, 5.8→5.9 Checklist, Learning Paths, BP↔C++ Cookbook &amp; RSS</title>
-      <link>https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-26-5</link>
-      <guid isPermaLink="true">https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-26-5</guid>
+      <link>https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-26-6</link>
+      <guid isPermaLink="true">https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-26-6</guid>
       <pubDate>Sat, 26 Dec 2026 12:00:00 GMT</pubDate>
       <description>Added AI-ready llms.txt / llms-full.txt with one-click Copy as Markdown on every guide, a searchable 110-command UE 5.9 CVar Finder, an interactive 5.8 → 5.9 Upgrade Checklist, 4 guided Learning Paths with browser-saved progress, a Side-by-Side Blueprint ↔ C++ Pattern Cookbook, and an auto-generated RSS 2.0 feed.
 
@@ -77,8 +87,8 @@
     </item>
     <item>
       <title>New Front-Page Latest News Feed and Monthly News &amp; Archive</title>
-      <link>https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-26-6</link>
-      <guid isPermaLink="true">https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-26-6</guid>
+      <link>https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-26-7</link>
+      <guid isPermaLink="true">https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-26-7</guid>
       <pubDate>Sat, 26 Dec 2026 12:00:00 GMT</pubDate>
       <description>Added a Latest News column to the right side of the front page showing the five newest updates as cards, each with its date, heading, short summary, and links to the guides it added or changed. The Update History page is now the News &amp; Update Archive: a vertical list of news cards with a month dropdown that shows how many cards each month has, filters the list instantly, and keeps the chosen month in the page link so it can be shared. Both are generated from the same update log, so every future daily update appears automatically as the newest news card.
 
@@ -88,8 +98,8 @@
     </item>
     <item>
       <title>Added 8 New Unreal Engine 5.9 Guides, Lazy-Loaded Search &amp; Mobile History Link</title>
-      <link>https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-26-7</link>
-      <guid isPermaLink="true">https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-26-7</guid>
+      <link>https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-26-8</link>
+      <guid isPermaLink="true">https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-26-8</guid>
       <pubDate>Sat, 26 Dec 2026 12:00:00 GMT</pubDate>
       <description>Expanded the manual from 67 to 75 guides with eight comprehensive beginner-to-advanced guides covering data-driven design, Interchange &amp; Modeling Mode, Cameras &amp; Cine Camera, Mobile &amp; OpenXR, Chaos Destruction/Cloth/Groom, Localization, a Blueprint Node Quick Reference, and an end-to-end mini-game tutorial from blank project to packaged build. Also lazy-loaded search-index.js so pages no longer download ~1 MB on every view, and added an always-visible Update history link to the footer bottom row for mobile visitors.
 
@@ -189,8 +199,8 @@
     </item>
     <item>
       <title>Node-graph diagrams for UE&apos;s other visual editors: 11 new graphs (65 site-wide)</title>
-      <link>https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-17-16</link>
-      <guid isPermaLink="true">https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-17-16</guid>
+      <link>https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-17-17</link>
+      <guid isPermaLink="true">https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-17-17</guid>
       <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
       <description>Extended the diagram renderer beyond Blueprints to the Material Editor, MetaSounds, PCG, StateTree, Behavior Trees, and Niagara, with editor-specific pin types (audio, trigger, material channels, PCG points, surfaces, and splines) and stack layouts. 11 new zoomable SVG graphs across 6 guides bring the site to 65 diagrams. Fixes caught along the way are listed below.
 
@@ -205,8 +215,8 @@
     </item>
     <item>
       <title>Blueprint diagrams Phase 2: 29 more graphs across 18 guides (54 site-wide)</title>
-      <link>https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-17-17</link>
-      <guid isPermaLink="true">https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-17-17</guid>
+      <link>https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-17-18</link>
+      <guid isPermaLink="true">https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-17-18</guid>
       <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
       <description>Rolled the Unreal Editor-style Blueprint diagrams out beyond the Blueprint section. 29 new zoomable SVG graphs now appear in 18 Gameplay, C++, Audio &amp; UI, Getting Started, Editor, Animation, World, and Build guides, for 54 Blueprint diagrams across the site. Prose fixes caught along the way are listed below.
 
@@ -232,8 +242,8 @@
     </item>
     <item>
       <title>Blueprint diagrams: 25 Unreal Editor-style graphs across the Blueprint and Animation Blueprint guides</title>
-      <link>https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-17-18</link>
-      <guid isPermaLink="true">https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-17-18</guid>
+      <link>https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-17-19</link>
+      <guid isPermaLink="true">https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-17-19</guid>
       <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
       <description>Added a built-in Blueprint diagram renderer that turns node descriptions in the docs into crisp, zoomable SVG graphs styled like the UE 5.9 Blueprint editor (typed pin colors, default-value pills, comment boxes, exec and data wires). Phase 1 adds 25 diagrams to the five Blueprint guides and the Animation Blueprints guide, alongside the existing Epic screenshots.
 
@@ -247,8 +257,8 @@
     </item>
     <item>
       <title>Initial publication of the Unreal Engine 5.9 documentation site</title>
-      <link>https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-17-19</link>
-      <guid isPermaLink="true">https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-17-19</guid>
+      <link>https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-17-20</link>
+      <guid isPermaLink="true">https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-17-20</guid>
       <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
       <description>Published the Unreal 5.9 Docs community field manual on GitHub Pages: 67 in-depth guides across 12 sections, a C++ API Explorer indexing 64,355 engine symbols, and 4 Learning Paths with progress tracking. Added this Update History page to log future changes.
 

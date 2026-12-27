@@ -1,6 +1,29 @@
 [
   {
     "date": "2026-12-27",
+    "title": "Class & Module Reference Wave 3: +39 Classes (110 Core UE 5.9 Classes Total)",
+    "summary": "Expanded the Unity/Godot-style UE 5.9 Class & Module Reference from 71 to 110 dedicated class pages and 28 major modules, adding plain-English guides and game-style C++ snippets for Physics & Chaos, World Partition & PCG, Sequencer/Camera/Post-Process, Mass Entity & StateTree, CommonUI & Slate, and Assets/Curves/Editor Utilities.",
+    "changes": [
+      {
+        "label": "Added 39 Wave 3 class pages across 6 new categories: Physics & Chaos (UPhysicsConstraintComponent, UPhysicsHandleComponent, URadialForceComponent, UGeometryCollectionComponent, UPhysicalMaterial, UFieldSystemComponent, UPhysicsAsset), World Partition & PCG (UPCGComponent, UPCGGraph, UPCGBlueprintElement, UWorldPartitionSubsystem, UWorldPartitionStreamingSourceComponent, UDataLayerManager, ALandscape), Sequencer, Camera & Post-Process (ALevelSequenceActor, ULevelSequencePlayer, ULevelSequence, ACineCameraActor, UCineCameraComponent, UCameraShakeBase, APostProcessVolume), Mass Entity & Large-Scale Systems (UMassEntitySubsystem, UMassProcessor, UMassEntityConfigAsset, UMassAgentComponent, AMassSpawner, UStateTree), CommonUI, Slate & Widgets (UCommonActivatableWidget, UCommonButtonBase, UCommonUIActionRouterBase, UCanvasPanel, UVerticalBox, SCompoundWidget), and Assets, Curves & Editor Utilities (UPrimaryDataAsset, UCurveFloat, UCurveTable, FStreamableManager, UEditorUtilityWidget, UEditorAssetSubsystem)."
+      },
+      {
+        "label": "Expanded Major Modules overview to 28 modules (adding PCG, Landscape, LevelSequence, CinematicCamera, CommonUI, SlateCore, MassEntity, MassSpawner, MassActors, StateTreeModule, GeometryCollectionEngine, FieldSystemEngine, Blutility, and UnrealEd) with clickable links to all 110 documented classes."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Unreal Engine 5.9 C++ API Reference",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API?application_version=5.9"
+      },
+      {
+        "title": "Unreal Engine Modules Overview",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-modules?application_version=5.9"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-27",
     "title": "Class & Module Reference Wave 2: +36 Classes (71 Core UE 5.9 Classes Total)",
     "summary": "Expanded the Unity/Godot-style UE 5.9 Class & Module Reference from 35 to 71 dedicated class pages and 14 major modules, adding full plain-English guides and game-style C++ snippets for UI/UMG, AI & Navigation, Animation, Audio & VFX, GAS & Gameplay Tags, and Systems/Rendering/Networking.",
     "changes": [

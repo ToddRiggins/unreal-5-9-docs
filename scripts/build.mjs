@@ -501,7 +501,7 @@ ${T.topbar({ prefix: '../', active: 'api', page: 'api' })}
 <div class="page-wrap">
   <div class="api-cref-banner">
     <div class="api-cref-banner-text">
-      <strong>New: Friendly Class &amp; Module Reference (Wave 1 — ${CLASSES.length} Core Classes)</strong>
+      <strong>Friendly Class &amp; Module Reference (${CLASSES.length} Core UE 5.9 Classes)</strong>
       <span>Plain-English overviews, verified <code>#include</code> paths, Blueprint equivalents, and game-style C++ snippets — plus a guide to all 64,355 engine symbols.</span>
     </div>
     <div class="api-cref-banner-actions">
