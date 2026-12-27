@@ -156,12 +156,13 @@ export function footer({ prefix = './' }) {
         <li><a href="${prefix}search/">Search</a></li>
         <li><a href="${prefix}llms.txt">llms.txt (AI index)</a> · <a href="${prefix}llms-full.txt">Full</a></li>
         <li><a href="${prefix}feed.xml">RSS Feed</a></li>
+        <li><a href="https://github.com/ToddRiggins/unreal-5-9-docs" target="_blank" rel="noopener noreferrer">GitHub</a></li>
       </ul>
     </div>
   </div>
   <div class="footer-bottom">
     <p>Unofficial community documentation for Unreal Engine 5.9. Unreal Engine is a trademark of Epic Games, Inc. Not affiliated with or endorsed by Epic Games.</p>
-    <p>Version 5.9.0 · Built December 2026 · <a href="${prefix}history/">News &amp; history</a> · <a href="${prefix}feed.xml">RSS</a> · <a href="${prefix}llms.txt">llms.txt</a> · <a href="${prefix}llms-full.txt">llms-full.txt</a></p>
+    <p>Version 5.9.0 · Built December 2026 · <a href="${prefix}history/">News &amp; history</a> · <a href="${prefix}feed.xml">RSS</a> · <a href="${prefix}llms.txt">llms.txt</a> · <a href="${prefix}llms-full.txt">llms-full.txt</a> · <a href="https://github.com/ToddRiggins/unreal-5-9-docs" target="_blank" rel="noopener noreferrer">GitHub</a></p>
   </div>
 </footer>`;
 }
