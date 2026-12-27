@@ -87,6 +87,7 @@ export function topbar({ prefix = './', active = '', page = 'home' }) {
     <span class="version-pill" title="Version 5.9.0, released December 10, 2026"><span class="dot"></span>v${SITE.version} · Dec 10, 2026</span>
     <nav class="top-links" aria-label="Primary">
       ${link('docs', 'Documentation', page === 'doc' ? '' : 'docs/start/overview/')}
+      ${link('classes', 'Browse Class &amp; Module Reference', 'api/classes/')}
       ${link('api', 'API Explorer', 'api/')}
       ${link('learn', 'Learning Paths', 'learn/')}
       ${link('release', "What's New", 'docs/release/whats-new-5-9/')}
@@ -658,7 +659,7 @@ export function classRefIndexPage({ classes, modules, categories }) {
   })}
 <body data-page="class-ref" data-root="${prefix}" class="no-sidebar">
 <a class="skip-link" href="#main">Skip to content</a>
-${topbar({ prefix, active: 'api', page: 'api' })}
+${topbar({ prefix, active: 'classes', page: 'classes' })}
 <div class="page-shell" style="padding-top:0">
 <main id="main" class="main">
 <section class="page-hero">
@@ -862,7 +863,7 @@ export function classRefDetailPage({ cls, classByName, renderCode }) {
   })}
 <body data-page="class-detail" data-root="${prefix}" class="no-sidebar">
 <a class="skip-link" href="#main">Skip to content</a>
-${topbar({ prefix, active: 'api', page: 'api' })}
+${topbar({ prefix, active: 'classes', page: 'classes' })}
 <div class="page-shell" style="padding-top:0">
 <main id="main" class="main">
 <div class="doc-layout cref-detail-layout">

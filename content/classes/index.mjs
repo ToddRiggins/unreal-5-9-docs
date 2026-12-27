@@ -1,4 +1,4 @@
-// Master Class & Module Reference Registry (Waves 1–6 — 250 Core UE 5.9 Classes)
+// Master Class & Module Reference Registry (Waves 1–7 — 300 Core UE 5.9 Classes)
 import { MODULES } from './modules.mjs';
 import { CORE_ACTORS } from './core-actors.mjs';
 import { COMPONENTS_BASE } from './components-base.mjs';
@@ -37,6 +37,12 @@ import { AI_TASKS_SENSES } from './ai-tasks-senses.mjs';
 import { UI_INVENTORY_WIDGETS } from './ui-inventory-widgets.mjs';
 import { MODULAR_GAMEPLAY } from './modular-gameplay.mjs';
 import { WORLD_VOLUMES_MATCH } from './world-volumes-match.mjs';
+import { REPLAYS_GAMEFEATURES } from './replays-gamefeatures.mjs';
+import { CAMERAS_MOVEMENT_EXTRA } from './cameras-movement-extra.mjs';
+import { SLATE_CORE_WIDGETS } from './slate-core-widgets.mjs';
+import { RENDERING_MATERIALS_EXTRA } from './rendering-materials-extra.mjs';
+import { AUDIO_INPUT_LOCALIZATION } from './audio-input-localization.mjs';
+import { EDITOR_ASSETS_VALIDATION } from './editor-assets-validation.mjs';
 
 export { MODULES };
 
@@ -78,6 +84,12 @@ export const CLASS_CATEGORIES = [
   { id: 'ui-inventory-widgets', label: 'Inventory, Drag-and-Drop & Interactive UI', accent: 'teal' },
   { id: 'modular-gameplay', label: 'Modular Gameplay & Movement Bases', accent: 'emerald' },
   { id: 'world-volumes-match', label: 'Match Flow, Volumes, Cameras & Platforms', accent: 'violet' },
+  { id: 'replays-gamefeatures', label: 'Replays, Game Features & Streaming', accent: 'cyan' },
+  { id: 'cameras-movement-extra', label: 'Cameras, Mover & Movement Extras', accent: 'blue' },
+  { id: 'slate-core-widgets', label: 'Slate Core & UMG Layout Polish', accent: 'teal' },
+  { id: 'rendering-materials-extra', label: 'Materials, Mesh Bases & Post-Process', accent: 'violet' },
+  { id: 'audio-input-localization', label: 'Audio Mixing, Localization & Core Utilities', accent: 'indigo' },
+  { id: 'editor-assets-validation', label: 'Editor Subsystems, Asset Registry & Validation', accent: 'pink' },
 ];
 
 export const CLASSES = [
@@ -118,6 +130,12 @@ export const CLASSES = [
   ...UI_INVENTORY_WIDGETS,
   ...MODULAR_GAMEPLAY,
   ...WORLD_VOLUMES_MATCH,
+  ...REPLAYS_GAMEFEATURES,
+  ...CAMERAS_MOVEMENT_EXTRA,
+  ...SLATE_CORE_WIDGETS,
+  ...RENDERING_MATERIALS_EXTRA,
+  ...AUDIO_INPUT_LOCALIZATION,
+  ...EDITOR_ASSETS_VALIDATION,
 ];
 
 export const CLASS_BY_NAME = new Map(CLASSES.map((c) => [c.name, c]));

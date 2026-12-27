@@ -1,6 +1,22 @@
 [
   {
     "date": "2026-12-27",
+    "tag": "Wave 7",
+    "title": "Class & Module Reference hits 300 classes + top-nav & API Explorer cross-links",
+    "summary": "Added 50 more verified UE 5.9 classes (reaching 300 dedicated class pages and 52 major module overviews) across Replays & Game Features, Mover & Camera Rigs, Slate Core, Materials & Post-Process, Audio Mixing & Localization, and Editor Subsystems & Data Validation. Added a top-level Browse Class & Module Reference link between Documentation and API Explorer, plus direct table-row, filter, and top-of-drawer cross-links from the 64k API Explorer back to every documented class.",
+    "links": [
+      {
+        "label": "Browse Class & Module Reference (300)",
+        "href": "api/classes/"
+      },
+      {
+        "label": "C++ API Explorer (64k symbols)",
+        "href": "api/"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-27",
     "version": "UE 5.9.0",
     "title": "Class & Module Reference Wave 6: 50 Gameplay Deep-Dive Classes (250 Total)",
     "summary": "Expanded the Unity/Godot-style Unreal Engine 5.9 Class & Module Reference from 200 to 250 dedicated class pages (+200 documented functions, 996 total) and 45 major module overviews across Combat/Damage & GAS Execution, Player Settings/Input & Haptics, Custom AI Tasks/Senses & Dynamic Nav, Inventory/Drag-and-Drop & Interactive UI, Modular Gameplay & Movement Bases, and Match Flow/Volumes/Cameras & Platforms.",

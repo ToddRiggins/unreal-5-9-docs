@@ -518,6 +518,7 @@ ${T.topbar({ prefix: '../', active: 'api', page: 'api' })}
       <option value="all">All kinds</option><option value="u">UObject classes</option><option value="a">AActor classes</option><option value="c">Other classes</option><option value="s">Structs</option><option value="e">Enums</option><option value="i">Interfaces</option>
     </select>
     <select class="api-select" id="api-module" aria-label="Filter by module"><option value="all">All modules</option></select>
+    <label class="api-toggle"><input type="checkbox" id="api-cref-only"> Has Class Reference (${CLASSES.length})</label>
     <label class="api-toggle"><input type="checkbox" id="api-curated-only"> Curated only</label>
   </div>
   <div class="api-quick" id="api-quick"><span class="label">Quick jump</span></div>
