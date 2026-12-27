@@ -1,6 +1,19 @@
 [
   {
     "date": "2026-12-27",
+    "title": "Class & Module Reference Wave 4: +40 Classes (150 Core UE 5.9 Classes Total)",
+    "summary": "Expanded the Unity/Godot-style UE 5.9 Class & Module Reference from 110 to 150 dedicated class pages and 35 major modules, adding plain-English guides and game-style C++ snippets for Networking & Online, Splines/Decals/Dynamic Meshes, AI EQS & Smart Objects, MetaSounds/Quartz & Media, Core C++ Types & Smart Pointers, and Lighting/Sky & Subsystems.",
+    "changes": [
+      {
+        "label": "Added 40 Wave 4 class pages across 6 new categories: Networking & Online (UReplicationGraph, UNetConnection, UActorChannel, AGameSession, AGameNetworkManager, AOnlineBeaconHost, UNetPushModelHelpers), Splines/Decals/Dynamic Meshes (USplineComponent, USplineMeshComponent, UDecalComponent, UProceduralMeshComponent, UDynamicMeshComponent, UDynamicMesh, UInstancedStaticMeshComponent), AI EQS & Smart Objects (UEnvQueryManager, UEnvQuery, UEnvQueryInstanceBlueprintWrapper, USmartObjectSubsystem, USmartObjectComponent, ANavLinkProxy), MetaSounds/Quartz & Media (UMetaSoundSource, UQuartzSubsystem, UQuartzClockHandle, USoundSubmix, USoundAttenuation, UMediaPlayer, UMediaTexture), Core C++ Types (TArray, FName, FText, TSharedPtr, TSoftObjectPtr, TSubclassOf), and Lighting/Sky & Subsystems (UDirectionalLightComponent, UPointLightComponent, USkyLightComponent, USkyAtmosphereComponent, UExponentialHeightFogComponent, UTickableWorldSubsystem, UTimelineComponent)."
+      },
+      {
+        "label": "Expanded Major Modules overview to 35 modules (adding ReplicationGraph, OnlineSubsystemUtils, ProceduralMeshComponent, GeometryFramework, SmartObjectsModule, MetasoundEngine, and MediaAssets) with clickable links to all 150 documented classes."
+      }
+    ]
+  },
+  {
+    "date": "2026-12-27",
     "title": "Class & Module Reference Wave 3: +39 Classes (110 Core UE 5.9 Classes Total)",
     "summary": "Expanded the Unity/Godot-style UE 5.9 Class & Module Reference from 71 to 110 dedicated class pages and 28 major modules, adding plain-English guides and game-style C++ snippets for Physics & Chaos, World Partition & PCG, Sequencer/Camera/Post-Process, Mass Entity & StateTree, CommonUI & Slate, and Assets/Curves/Editor Utilities.",
     "changes": [

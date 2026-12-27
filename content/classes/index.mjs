@@ -1,4 +1,4 @@
-// Master Class & Module Reference Registry (Waves 1–3 — 110 Core UE 5.9 Classes)
+// Master Class & Module Reference Registry (Waves 1–4 — 150 Core UE 5.9 Classes)
 import { MODULES } from './modules.mjs';
 import { CORE_ACTORS } from './core-actors.mjs';
 import { COMPONENTS_BASE } from './components-base.mjs';
@@ -19,6 +19,12 @@ import { CINEMATICS_CAMERA } from './cinematics-camera.mjs';
 import { MASS_ECS } from './mass-ecs.mjs';
 import { COMMONUI_SLATE } from './commonui-slate.mjs';
 import { ASSETS_EDITOR } from './assets-editor.mjs';
+import { NETWORKING_ONLINE } from './networking-online.mjs';
+import { GEOMETRY_SPLINES } from './geometry-splines.mjs';
+import { AI_EQS_SMARTOBJECTS } from './ai-eqs-smartobjects.mjs';
+import { AUDIO_MEDIA } from './audio-media.mjs';
+import { CORE_CPP_TYPES } from './core-cpp-types.mjs';
+import { WORLD_LIGHTING_SUBSYSTEMS } from './world-lighting-subsystems.mjs';
 
 export { MODULES };
 
@@ -42,6 +48,12 @@ export const CLASS_CATEGORIES = [
   { id: 'mass-ecs', label: 'Mass Entity & Large-Scale Systems', accent: 'indigo' },
   { id: 'commonui-slate', label: 'CommonUI, Slate & Widgets', accent: 'teal' },
   { id: 'assets-editor', label: 'Assets, Curves & Editor Utilities', accent: 'pink' },
+  { id: 'networking-online', label: 'Networking & Online', accent: 'blue' },
+  { id: 'geometry-splines', label: 'Splines, Decals & Dynamic Meshes', accent: 'emerald' },
+  { id: 'ai-eqs-smartobjects', label: 'AI EQS, Smart Objects & Nav Extras', accent: 'orange' },
+  { id: 'audio-media', label: 'MetaSounds, Quartz & Media', accent: 'indigo' },
+  { id: 'core-cpp-types', label: 'Core C++ Types & Smart Pointers', accent: 'cyan' },
+  { id: 'world-lighting-subsystems', label: 'Lighting, Sky & Subsystems', accent: 'amber' },
 ];
 
 export const CLASSES = [
@@ -64,6 +76,12 @@ export const CLASSES = [
   ...MASS_ECS,
   ...COMMONUI_SLATE,
   ...ASSETS_EDITOR,
+  ...NETWORKING_ONLINE,
+  ...GEOMETRY_SPLINES,
+  ...AI_EQS_SMARTOBJECTS,
+  ...AUDIO_MEDIA,
+  ...CORE_CPP_TYPES,
+  ...WORLD_LIGHTING_SUBSYSTEMS,
 ];
 
 export const CLASS_BY_NAME = new Map(CLASSES.map((c) => [c.name, c]));

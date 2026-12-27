@@ -1,4 +1,4 @@
-// Major Unreal Engine 5.9 Modules Overview (28 Major Modules)
+// Major Unreal Engine 5.9 Modules Overview (35 Major Modules)
 export const MODULES = [
   {
     name: 'Engine',
@@ -7,7 +7,7 @@ export const MODULES = [
     accent: 'blue',
     summary: 'The core gameplay runtime: actors, pawns, characters, components, world management, timers, cameras, physics constraints, World Partition, curves, animation, audio, lights, materials, save games, asset streaming, and networking.',
     whenToAdd: 'Included by default in every Unreal C++ project template.',
-    keyClasses: ['AActor', 'APawn', 'ACharacter', 'UWorld', 'UGameplayStatics', 'UAnimInstance', 'UAudioComponent', 'UAssetManager', 'USaveGame', 'UMaterialInstanceDynamic', 'ULightComponent', 'UWorldSubsystem', 'UNetDriver', 'APlayerCameraManager', 'AHUD', 'UPhysicsConstraintComponent', 'UPhysicsHandleComponent', 'URadialForceComponent', 'UPhysicsAsset', 'UWorldPartitionSubsystem', 'UWorldPartitionStreamingSourceComponent', 'UDataLayerManager', 'UCameraShakeBase', 'APostProcessVolume', 'UPrimaryDataAsset', 'UCurveFloat', 'UCurveTable', 'FStreamableManager'],
+    keyClasses: ['AActor', 'APawn', 'ACharacter', 'UWorld', 'UGameplayStatics', 'UAnimInstance', 'UAudioComponent', 'UAssetManager', 'USaveGame', 'UMaterialInstanceDynamic', 'ULightComponent', 'UWorldSubsystem', 'UNetDriver', 'APlayerCameraManager', 'AHUD', 'UPhysicsConstraintComponent', 'UPhysicsHandleComponent', 'URadialForceComponent', 'UPhysicsAsset', 'UWorldPartitionSubsystem', 'UWorldPartitionStreamingSourceComponent', 'UDataLayerManager', 'UCameraShakeBase', 'APostProcessVolume', 'UPrimaryDataAsset', 'UCurveFloat', 'UCurveTable', 'FStreamableManager', 'UNetConnection', 'UActorChannel', 'AGameSession', 'AGameNetworkManager', 'UNetPushModelHelpers', 'USplineComponent', 'USplineMeshComponent', 'UDecalComponent', 'UInstancedStaticMeshComponent', 'USoundSubmix', 'USoundAttenuation', 'UDirectionalLightComponent', 'UPointLightComponent', 'USkyLightComponent', 'USkyAtmosphereComponent', 'UExponentialHeightFogComponent', 'UTickableWorldSubsystem', 'UTimelineComponent'],
   },
   {
     name: 'Core',
@@ -16,7 +16,7 @@ export const MODULES = [
     accent: 'cyan',
     summary: 'Low-level C++ foundations: math types (FVector, FRotator, FTransform), containers (TArray, TMap, TSet), strings (FString, FName, FText), smart pointers, logging, and threading.',
     whenToAdd: 'Included by default in every Unreal C++ project template.',
-    keyClasses: ['FVector', 'FRotator', 'FTransform'],
+    keyClasses: ['FVector', 'FRotator', 'FTransform', 'TArray', 'FName', 'FText', 'TSharedPtr'],
   },
   {
     name: 'CoreUObject',
@@ -25,7 +25,7 @@ export const MODULES = [
     accent: 'violet',
     summary: "Unreal's reflection, garbage collection, and serialization layer: UObject, UClass, UPROPERTY/UFUNCTION reflection, soft object pointers, and asset loading.",
     whenToAdd: 'Included by default in every Unreal C++ project template.',
-    keyClasses: ['UObject', 'UClass', 'FSoftObjectPath'],
+    keyClasses: ['UObject', 'UClass', 'FSoftObjectPath', 'TSoftObjectPtr', 'TSubclassOf'],
   },
   {
     name: 'EnhancedInput',
@@ -70,7 +70,7 @@ export const MODULES = [
     accent: 'orange',
     summary: 'AI controllers, perception (sight, hearing, damage), Behavior Trees, Blackboards, Environment Query System (EQS), and crowd following.',
     whenToAdd: 'Add "AIModule" when writing custom AAIController subclasses, AI perception, or BT/EQS nodes in C++.',
-    keyClasses: ['AAIController', 'UBehaviorTreeComponent', 'UBlackboardComponent', 'UAIPerceptionComponent'],
+    keyClasses: ['AAIController', 'UBehaviorTreeComponent', 'UBlackboardComponent', 'UAIPerceptionComponent', 'UEnvQueryManager', 'UEnvQuery', 'UEnvQueryInstanceBlueprintWrapper', 'ANavLinkProxy'],
   },
   {
     name: 'GameplayStateTreeModule',
@@ -232,7 +232,7 @@ export const MODULES = [
     accent: 'indigo',
     summary: "Unreal's multi-platform DSP audio mixer, submixes, source effects, and modern MetaSounds playback backend.",
     whenToAdd: 'Add "AudioMixer" when writing custom audio submix effects or querying mixer devices in C++.',
-    keyClasses: ['UAudioComponent', 'USoundBase', 'USoundCue'],
+    keyClasses: ['UAudioComponent', 'USoundBase', 'USoundCue', 'UQuartzSubsystem', 'UQuartzClockHandle'],
   },
   {
     name: 'Blutility',
@@ -251,5 +251,68 @@ export const MODULES = [
     summary: 'Core Unreal Editor framework, Editor Subsystems (UEditorAssetSubsystem, UEditorActorSubsystem), asset factories, and content pipeline automation.',
     whenToAdd: 'Add "UnrealEd" strictly inside Editor-only modules (never Shipping/Runtime targets) for editor tooling.',
     keyClasses: ['UEditorAssetSubsystem'],
+  },
+  {
+    name: 'ReplicationGraph',
+    buildCs: 'ReplicationGraph',
+    area: 'Plugins',
+    accent: 'blue',
+    summary: 'High-scale spatial replication driver replacing the default actor-list loop for large multiplayer worlds (50–200+ players) via grid and relevance graph nodes.',
+    whenToAdd: 'Enable the ReplicationGraph plugin and add "ReplicationGraph" to Build.cs when implementing a custom UReplicationGraph subclass.',
+    keyClasses: ['UReplicationGraph'],
+  },
+  {
+    name: 'OnlineSubsystemUtils',
+    buildCs: 'OnlineSubsystemUtils',
+    area: 'Plugins',
+    accent: 'blue',
+    summary: 'Online Beacons (AOnlineBeaconHost/Client), party reservation hosts, Blueprint online session callbacks, and IP net-driver utilities.',
+    whenToAdd: 'Add "OnlineSubsystemUtils" to Build.cs when using Online Beacons or Blueprint-exposed Online Subsystem helpers.',
+    keyClasses: ['AOnlineBeaconHost'],
+  },
+  {
+    name: 'ProceduralMeshComponent',
+    buildCs: 'ProceduralMeshComponent',
+    area: 'Plugins',
+    accent: 'emerald',
+    summary: 'Runtime procedural geometry component that constructs renderable meshes and async Chaos collision directly from vertex, triangle, normal, and UV arrays.',
+    whenToAdd: 'Enable the ProceduralMeshComponent plugin and add "ProceduralMeshComponent" to Build.cs.',
+    keyClasses: ['UProceduralMeshComponent'],
+  },
+  {
+    name: 'GeometryFramework',
+    buildCs: 'GeometryFramework',
+    area: 'Runtime',
+    accent: 'emerald',
+    summary: 'Modern UE 5 dynamic mesh runtime (UDynamicMesh, UDynamicMeshComponent) powering Geometry Script booleans, sculpting, remeshing, and runtime mesh edits.',
+    whenToAdd: 'Add "GeometryFramework" (and "GeometryScriptingCore" for Geometry Script) to Build.cs.',
+    keyClasses: ['UDynamicMeshComponent', 'UDynamicMesh'],
+  },
+  {
+    name: 'SmartObjectsModule',
+    buildCs: 'SmartObjectsModule',
+    area: 'Plugins',
+    accent: 'orange',
+    summary: 'World-placed interactive slot framework allowing AI agents and Mass crowds to discover, claim, occupy, and release world activities via Gameplay Tags.',
+    whenToAdd: 'Enable the SmartObjects plugin and add "SmartObjectsModule" to Build.cs.',
+    keyClasses: ['USmartObjectSubsystem', 'USmartObjectComponent'],
+  },
+  {
+    name: 'MetasoundEngine',
+    buildCs: 'MetasoundEngine',
+    area: 'Plugins',
+    accent: 'indigo',
+    summary: 'UE 5 procedural node-graph audio synthesis engine (UMetaSoundSource) with sample-accurate DSP and live gameplay parameter control.',
+    whenToAdd: 'Enable the Metasound plugin and add "MetasoundEngine" to Build.cs when referencing UMetaSoundSource directly in C++.',
+    keyClasses: ['UMetaSoundSource'],
+  },
+  {
+    name: 'MediaAssets',
+    buildCs: 'MediaAssets',
+    area: 'Runtime',
+    accent: 'indigo',
+    summary: 'Cross-platform video/audio playback assets (UMediaPlayer, UMediaTexture, UFileMediaSource) for cutscenes, UI video backgrounds, and in-world screens.',
+    whenToAdd: 'Add "MediaAssets" to Build.cs when controlling UMediaPlayer or binding UMediaTexture in C++.',
+    keyClasses: ['UMediaPlayer', 'UMediaTexture'],
   },
 ];
