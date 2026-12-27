@@ -6,7 +6,7 @@ order: 1
 level: Beginner
 badge: "Start here"
 tags: [overview, getting started, 5.9, learning path]
-updated: "2026-12-24"
+updated: "2026-12-27"
 official:
   - title: "Unreal Engine 5.9 Documentation"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-9-documentation?application_version=5.9"
@@ -91,7 +91,7 @@ The same pattern repeats for Enhanced Input, save games, interfaces, replication
 
 The 5.9 release notes lead with workflow features inside the editor:
 
-- **Unreal Assistant** (formerly Epic Developer Assistant) connects Claude Code, Codex, Cursor, or OpenCode to the editor, with scene context and deep links to edited assets.
+- **Unreal Assistant** (formerly Epic Developer Assistant) connects Claude Code, Codex, Cursor, OpenCode, or Antigravity to the editor, with scene context and deep links to edited assets.
 - **Unreal MCP** launches automatically with the editor, keeps sessions alive across restarts, and expands its toolsets for rendering, profiling, debugging, gameplay testing, UI, audio, and level construction.
 - **Expanded Python APIs** cover audio, MetaSounds, modeling, physics, Niagara, materials, PCG, networking, UI, Sequencer, and animation.
 - **Unreal Canvas** (Experimental) generates concept art, images, and 3D meshes in-editor from prompts, reference images, or your own scenes.

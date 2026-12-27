@@ -5,7 +5,7 @@ section: reference
 order: 4
 level: Beginner
 tags: [glossary, terminology, reference, concepts]
-updated: "2026-12-17"
+updated: "2026-12-27"
 official:
   - title: "Unreal Engine 5.9 Documentation"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-9-documentation?application_version=5.9"
@@ -105,7 +105,7 @@ Unreal uses precise names for objects that other engines call different things. 
 | **Unreal Insights** | Unreal’s profiling and tracing suite: Trace capture, Session Browser, CPU/GPU/Frame/Memory/Asset/Networking tracks, and analysis tools. |
 | **UAT / RunUAT** | Unreal Automation Tool, the command-line orchestrator for building, cooking, packaging, testing, and more. |
 | **Unreal MCP** | The 5.9 Model Context Protocol server in the editor that exposes toolsets to external AI agents. |
-| **Unreal Assistant** | The in-editor agent panel that connects supported external agents (Claude Code, Codex, Cursor, OpenCode) to Unreal MCP. |
+| **Unreal Assistant** | The in-editor agent panel that connects supported external agents (Claude Code, Codex, Cursor, OpenCode, Antigravity) to Unreal MCP. |
 | **Unreal Canvas** | Experimental 5.9 card-based workspace for generating images, video, and meshes with AI models using your own provider keys. |
 
 ## Next steps

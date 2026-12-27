@@ -4,7 +4,7 @@
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/start/overview/
 Section: Getting Started
-Updated: 2026-12-24
+Updated: 2026-12-27
 
 Unreal Engine 5.9 shipped on **December 10, 2026**. It continues the UE5 toolset rather than resetting it: existing 5.x knowledge still applies, while the release pushes more of the workflow into the editor with AI agents, wider Python automation, browser export, and new animation and rendering tools.
 
@@ -81,7 +81,7 @@ The same pattern repeats for Enhanced Input, save games, interfaces, replication
 
 The 5.9 release notes lead with workflow features inside the editor:
 
-- **Unreal Assistant** (formerly Epic Developer Assistant) connects Claude Code, Codex, Cursor, or OpenCode to the editor, with scene context and deep links to edited assets.
+- **Unreal Assistant** (formerly Epic Developer Assistant) connects Claude Code, Codex, Cursor, OpenCode, or Antigravity to the editor, with scene context and deep links to edited assets.
 - **Unreal MCP** launches automatically with the editor, keeps sessions alive across restarts, and expands its toolsets for rendering, profiling, debugging, gameplay testing, UI, audio, and level construction.
 - **Expanded Python APIs** cover audio, MetaSounds, modeling, physics, Niagara, materials, PCG, networking, UI, Sequencer, and animation.
 - **Unreal Canvas** (Experimental) generates concept art, images, and 3D meshes in-editor from prompts, reference images, or your own scenes.

@@ -12,7 +12,7 @@
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/start/overview/
 Section: Getting Started
-Updated: 2026-12-24
+Updated: 2026-12-27
 
 Unreal Engine 5.9 shipped on **December 10, 2026**. It continues the UE5 toolset rather than resetting it: existing 5.x knowledge still applies, while the release pushes more of the workflow into the editor with AI agents, wider Python automation, browser export, and new animation and rendering tools.
 
@@ -89,7 +89,7 @@ The same pattern repeats for Enhanced Input, save games, interfaces, replication
 
 The 5.9 release notes lead with workflow features inside the editor:
 
-- **Unreal Assistant** (formerly Epic Developer Assistant) connects Claude Code, Codex, Cursor, or OpenCode to the editor, with scene context and deep links to edited assets.
+- **Unreal Assistant** (formerly Epic Developer Assistant) connects Claude Code, Codex, Cursor, OpenCode, or Antigravity to the editor, with scene context and deep links to edited assets.
 - **Unreal MCP** launches automatically with the editor, keeps sessions alive across restarts, and expands its toolsets for rendering, profiling, debugging, gameplay testing, UI, audio, and level construction.
 - **Expanded Python APIs** cover audio, MetaSounds, modeling, physics, Niagara, materials, PCG, networking, UI, Sequencer, and animation.
 - **Unreal Canvas** (Experimental) generates concept art, images, and 3D meshes in-editor from prompts, reference images, or your own scenes.
@@ -2915,15 +2915,15 @@ When replacing a level in existing scripts, pass the unsaved-changes policy expl
 
 # Unreal Assistant & Unreal MCP
 
-> Connect AI agents to Unreal Editor 5.9: use the Unreal Assistant panel with Claude Code, Codex, Cursor, or OpenCode, and drive the editor through the Unreal MCP server.
+> Connect AI agents to Unreal Editor 5.9: use the Unreal Assistant panel with Claude Code, Codex, Cursor, OpenCode, or Antigravity, and drive the editor through the Unreal MCP server.
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/editor/unreal-assistant-mcp/
 Section: Unreal Editor
-Updated: 2026-12-24
+Updated: 2026-12-27
 
 Unreal Engine 5.9 brings AI agents into the editor through two features: **Unreal Assistant**, the chat panel hosting an agent inside the editor, and **Unreal MCP**, the Model Context Protocol server exposing editor toolsets to compatible clients. Both are Experimental; APIs and data formats can change.
 
-Unreal Assistant (formerly the Epic Developer Assistant) works with Claude Code, Codex, Cursor, OpenCode, or a custom ACP agent under your own account, or with the built-in Unreal Assistant service. Unreal MCP is the server beneath it: it auto-starts with the editor, keeps sessions connected across restarts, and lets agents inspect the scene, take viewport screenshots, edit assets and Blueprints, render, profile, test gameplay, and build levels using the editor's own operations.
+Unreal Assistant (formerly the Epic Developer Assistant) works with Claude Code, Codex, Cursor, OpenCode, Antigravity, or a custom ACP agent under your own account, or with the built-in Unreal Assistant service. Unreal MCP is the server beneath it: it auto-starts with the editor, keeps sessions connected across restarts, and lets agents inspect the scene, take viewport screenshots, edit assets and Blueprints, render, profile, test gameplay, and build levels using the editor's own operations.
 
 ## Assistant vs MCP
 
@@ -2934,7 +2934,7 @@ Unreal Assistant (formerly the Epic Developer Assistant) works with Claude Code,
 | What the agent gets | Scene context, viewport screenshots, editor state; deep links jump to the Material or Blueprint nodes it edited; UMG/MVVM/Common UI toolsets. | Registered toolsets: actors, levels, Blueprints, materials, MetaSounds, PCG, Niagara, Sequencer, rendering, profiling, tests, source control, and more. |
 | Setup | Window > Unreal Assistant; select and approve an external agent. | Enable plugins, check auto-start, generate a client config or use the Assistant panel. |
 
-The panel supports Claude Code, Codex, Cursor, OpenCode, and custom Agent Client Protocol (ACP) agents, each with its own chat history. External-agent mode is off by default; capabilities vary by harness. The panel connects the agent to Unreal MCP automatically, so no config file is needed; agents edit project files with their own file tools.
+The panel supports Claude Code, Codex, Cursor, OpenCode, Antigravity, and custom Agent Client Protocol (ACP) agents, each with its own chat history. External-agent mode is off by default; capabilities vary by harness. The panel connects the agent to Unreal MCP automatically, so no config file is needed; agents edit project files with their own file tools.
 
 ## Setting up Unreal MCP
 
@@ -2963,10 +2963,17 @@ Prerequisites: Assistant and MCP enabled, All Toolsets (or needed toolsets) enab
 | Claude Code | `claude-agent-acp` | `npm install -g @agentclientprotocol/claude-agent-acp` |
 | Codex | `codex-acp` | `npm install -g @agentclientprotocol/codex-acp` |
 | Cursor | `agent acp` | Install the Cursor CLI |
-| OpenCode | `opencode acp` | Install the OpenCode CLI |
+| OpenCode | `opencode acp` | Install OpenCode 2 (`npm install -g @opencode/cli`); OpenCode 1.0.0 or later also works |
+| Antigravity | `agy acp` | Install the Antigravity CLI |
 | Custom | Your command | Your own ACP agent |
 
 Open **Window > Unreal Assistant** (or click **Assistant** on the status bar). In **Editor Preferences > General > Unreal Assistant > External Agent**, choose your agent and enable **Use External Agent**; **External Agent Status** should show the adapter path. For Custom, never put credentials in the command or arguments — they appear in the panel and log; use environment variables or the agent's config. Click **Allow** on the first approval prompt; approvals are saved per user, project, and command line. If the adapter is missing, restart the editor after installing (on Windows, try the full `.cmd` path under Custom). The Agent selector switches the prompt bar to that agent's permission, model, and reasoning controls; **Required Actions** lists MCP tool calls.
+
+Epic notes that the npm adapters (`@agentclientprotocol/claude-agent-acp` and `@agentclientprotocol/codex-acp`) are published by the Agent Client Protocol project, not by Epic Games; packages with the same names but without the `@agentclientprotocol/` scope come from other publishers. The panel uses whatever model your agent is set up with, and Epic has not tested local models in the panel. To sign in, use your agent's own CLI if you have not already: `claude-agent-acp --cli auth login` (Claude Code), `codex-acp cli login` (Codex), `agent login` (Cursor), `opencode auth login` (OpenCode), or `agy acp --login` (Antigravity). On Windows, install and sign in as the Windows account that runs the editor, in a terminal that is not elevated as another account; on macOS, start the editor from Terminal so it can find the adapter and Node.js on your `PATH`.
+
+If the OpenCode choice cannot find your install because it uses a different program name, select **Custom**, enter the full path as **Custom Agent Command**, and enter `acp` as **Custom Agent Arguments**. A Custom agent must be a program that speaks ACP on standard input and output, which often needs an argument, for example `gemini --acp` for Gemini CLI or `copilot --acp` for GitHub Copilot CLI. If Antigravity exits as soon as you send a message, run `agy acp --help`; if `agy` does not know the `acp` command, update the Antigravity CLI. If OpenCode reports `Configuration is invalid` or `Database is not empty and has no session table`, update to OpenCode 2.
+
+To remove an approval or see the approval prompt again, delete the agent's entry from the approvals list and restart the editor: on Windows the approvals are in the registry under `HKCU\Software\Epic Games\Unreal Engine\AIAssistant\ApprovedAgentCommands`; on macOS they are in `~/Library/Application Support/Epic/Epic Games/KeyValueStore.ini`, in the `[Unreal Engine/AIAssistant/ApprovedAgentCommands]` section.
 
 ## Toolsets and what agents can do
 
@@ -18759,7 +18766,7 @@ For the full list of upgrade steps and breaking changes, see the [UE 5.8 → 5.9
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/reference/glossary/
 Section: Reference
-Updated: 2026-12-17
+Updated: 2026-12-27
 
 Unreal uses precise names for objects that other engines call different things. This glossary defines the terms used throughout the manual. Where a term maps to a C++ class, the class name is shown in parentheses.
 
@@ -18853,7 +18860,7 @@ Unreal uses precise names for objects that other engines call different things. 
 | **Unreal Insights** | Unreal’s profiling and tracing suite: Trace capture, Session Browser, CPU/GPU/Frame/Memory/Asset/Networking tracks, and analysis tools. |
 | **UAT / RunUAT** | Unreal Automation Tool, the command-line orchestrator for building, cooking, packaging, testing, and more. |
 | **Unreal MCP** | The 5.9 Model Context Protocol server in the editor that exposes toolsets to external AI agents. |
-| **Unreal Assistant** | The in-editor agent panel that connects supported external agents (Claude Code, Codex, Cursor, OpenCode) to Unreal MCP. |
+| **Unreal Assistant** | The in-editor agent panel that connects supported external agents (Claude Code, Codex, Cursor, OpenCode, Antigravity) to Unreal MCP. |
 | **Unreal Canvas** | Experimental 5.9 card-based workspace for generating images, video, and meshes with AI models using your own provider keys. |
 
 ## Next steps

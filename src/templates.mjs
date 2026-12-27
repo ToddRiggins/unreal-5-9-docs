@@ -409,7 +409,7 @@ ${topbar({ prefix: './', active: 'home', page: 'home' })}
         <h3>Unreal Assistant, Unreal MCP, and Unreal Canvas</h3>
         <p>Connect your preferred coding agent to the editor, let it inspect scenes and profile performance, automate production with wider Python APIs, and generate concept art, images, and meshes inside the editor.</p>
         <ul class="rf-list">
-          <li>${icon('bot', 'icon')} <span><strong>Unreal Assistant</strong> connects Claude Code, Codex, Cursor, or OpenCode to the editor with deep links to edited assets.</span></li>
+          <li>${icon('bot', 'icon')} <span><strong>Unreal Assistant</strong> connects Claude Code, Codex, Cursor, OpenCode, or Antigravity to the editor with deep links to edited assets.</span></li>
           <li>${icon('plug', 'icon')} <span><strong>Unreal MCP</strong> launches automatically, survives restarts, and adds toolsets for rendering, profiling, debugging, gameplay testing, and level building.</span></li>
           <li>${icon('globe', 'icon')} <span><strong>Web export</strong> ships WebAssembly + WebGPU builds — experimental, source build + C++ project, Chrome first.</span></li>
           <li>${icon('blend', 'icon')} <span><strong>Gaussian Splats</strong>, <strong>Retain Polygons</strong> quads, <strong>Lore</strong> version control, and the <strong>Unreal Animation Framework</strong> headline the rest.</span></li>

@@ -1,5 +1,26 @@
 [
   {
+    "date": "2026-12-27",
+    "title": "Added Antigravity and Official External-Agent Setup Details for the Unreal Assistant Panel",
+    "summary": "Epic's official 5.9 page \"Run External AI Agents in the Unreal Assistant Panel\" (updated December 22, 2026) lists Antigravity as a supported external agent alongside Claude Code, Codex, Cursor, OpenCode, and Custom ACP agents. Added Antigravity and its adapter command, the official OpenCode install guidance, per-agent sign-in commands, adapter publisher and local-model notes, Custom agent ACP examples, Antigravity/OpenCode troubleshooting, and where agent approvals are stored on Windows and macOS.",
+    "changes": [
+      {
+        "text": "Unreal Assistant & Unreal MCP: added Antigravity (`agy acp`, Antigravity CLI, `agy acp --login`) to the supported external agents and setup table; documented OpenCode 2 install (`npm install -g @opencode/cli`, 1.0.0+ also works), sign-in commands for each agent, that the npm ACP adapters are published by the Agent Client Protocol project rather than Epic, that local models are untested in the panel, Custom agent examples (`gemini --acp`, `copilot --acp`), Antigravity and OpenCode troubleshooting, and the Windows registry / macOS KeyValueStore.ini locations for removing agent approvals",
+        "slug": "editor/unreal-assistant-mcp"
+      },
+      {
+        "text": "Start Here and Glossary: included Antigravity in the list of external agents that Unreal Assistant connects to the editor",
+        "slug": "start/overview"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Run External AI Agents in the Unreal Assistant Panel in Unreal Engine (5.9)",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/run-external-ai-agents-in-the-unreal-assistant-panel-in-unreal-engine?application_version=5.9"
+      }
+    ]
+  },
+  {
     "date": "2026-12-26",
     "title": "Five More Docs Upgrades: SEO & Social Cards, Report / Suggest, Troubleshooting Matrix, Decision Guide & Offline App",
     "summary": "Added search-engine and social preview metadata with sitemap.xml, robots.txt, and a branded 1200×630 preview card; a Report / Suggest button on every guide that opens a pre-filled GitHub issue; an interactive Troubleshooting Matrix with 45 verified symptom → cause → fix entries; a When to Use What decision guide for 8 core UE 5.9 architecture choices; and offline, installable docs via a web app manifest and network-first service worker.",

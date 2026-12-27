@@ -125,7 +125,7 @@ export const LEARNING_PATHS = [
 ];
 
 export const HOME_FEATURES_59 = [
-  { title: 'Unreal Assistant + MCP', text: 'Bring Claude Code, Codex, Cursor, or OpenCode into the editor with MCP toolsets for building, profiling, rendering, and testing.', icon: 'bot', href: 'docs/editor/unreal-assistant-mcp/', accent: 'violet', tag: 'Experimental' },
+  { title: 'Unreal Assistant + MCP', text: 'Bring Claude Code, Codex, Cursor, OpenCode, or Antigravity into the editor with MCP toolsets for building, profiling, rendering, and testing.', icon: 'bot', href: 'docs/editor/unreal-assistant-mcp/', accent: 'violet', tag: 'Experimental' },
   { title: 'Web export with WebGPU', text: 'Ship experiences to the browser via WebAssembly + WebGPU. Requires a source build and C++ project in 5.9.', icon: 'globe', href: 'docs/rendering/web-rendering/', accent: 'cyan', tag: 'Experimental' },
   { title: 'Gaussian Splats', text: 'Drag PLY or SPZ captures into the Content Browser, then place and light them beside meshes with dynamic LOD.', icon: 'blend', href: 'docs/rendering/gaussian-splats/', accent: 'pink', tag: 'Experimental' },
   { title: 'Unreal Canvas', text: 'Generate concept art, images, and 3D meshes in-editor from prompts, references, or your own scenes.', icon: 'brush', href: 'docs/editor/unreal-canvas/', accent: 'amber', tag: 'Experimental' },
