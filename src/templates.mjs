@@ -38,6 +38,7 @@ export function head({ title, description, prefix = './', page = 'home', extraHe
 <meta property="og:description" content="${esc(description || SITE.description)}">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="${prefix}assets/favicon.svg">
+<link rel="alternate" type="application/rss+xml" title="Unreal Engine 5.9 Docs — News &amp; Updates" href="/unreal-5-9-docs/feed.xml">
 <script>try{var t=localStorage.getItem('ue59-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
 <link rel="preload" href="${prefix}fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${prefix}fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -147,17 +148,20 @@ export function footer({ prefix = './' }) {
       <h4>Reference</h4>
       <ul>
         <li><a href="${prefix}docs/reference/shortcuts/">Shortcuts</a></li>
+        <li><a href="${prefix}docs/reference/cvar-console-finder/">CVar &amp; Command Finder</a></li>
         <li><a href="${prefix}docs/reference/console-commands-cvars/">Console commands</a></li>
         <li><a href="${prefix}docs/reference/glossary/">Glossary</a></li>
         <li><a href="${prefix}docs/reference/sources-and-gaps/">Sources &amp; gaps</a></li>
         <li><a href="${prefix}history/">News &amp; update history</a></li>
         <li><a href="${prefix}search/">Search</a></li>
+        <li><a href="${prefix}llms.txt">llms.txt (AI index)</a> · <a href="${prefix}llms-full.txt">Full</a></li>
+        <li><a href="${prefix}feed.xml">RSS Feed</a></li>
       </ul>
     </div>
   </div>
   <div class="footer-bottom">
     <p>Unofficial community documentation for Unreal Engine 5.9. Unreal Engine is a trademark of Epic Games, Inc. Not affiliated with or endorsed by Epic Games.</p>
-    <p>Version 5.9.0 · Built December 2026 · <a href="${prefix}history/">News &amp; update history</a></p>
+    <p>Version 5.9.0 · Built December 2026 · <a href="${prefix}history/">News &amp; history</a> · <a href="${prefix}feed.xml">RSS</a> · <a href="${prefix}llms.txt">llms.txt</a> · <a href="${prefix}llms-full.txt">llms-full.txt</a></p>
   </div>
 </footer>`;
 }
@@ -310,7 +314,7 @@ export function homePage({ pagesBySection, pageCount, newsRailHtml = '' }) {
     <span class="path-meta"><span>${p.steps.length} steps</span><span>View path ${icon('arrow-right', 'icon icon-sm')}</span></span>
   </a>`).join('\n');
 
-  const stats = `<div class="hero-stats">${SITE_STATS.map(s => `<div class="hero-stat"><b>${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join('')}</div>`;
+  const stats = `<div class="hero-stats">${SITE_STATS.map(s => `<div class="hero-stat"><b>${esc(s.dynamicPageCount ? String(pageCount) : s.value)}</b><span>${esc(s.label)}</span></div>`).join('')}</div>`;
 
   const codeHtml = `<span class="c-cm">// Interactable.h — expose one C++ function to Blueprints</span>
 <span class="c-kw">UCLASS</span>(Blueprintable)
@@ -385,7 +389,7 @@ ${topbar({ prefix: './', active: 'home', page: 'home' })}
         </ul>
         <div class="hero-actions" style="margin-top:4px">
           <a class="btn btn-primary" href="docs/release/whats-new-5-9/">Read what’s new ${icon('arrow-right', 'icon icon-sm')}</a>
-          <a class="btn btn-ghost" href="docs/release/migration-5-8-to-5-9/">Upgrade from 5.8</a>
+          <a class="btn btn-ghost" href="docs/release/upgrade-5-8-to-5-9/">5.8 → 5.9 Checklist</a>
         </div>
       </div>
       <div class="rf-media tall"><img src="media/release-04.png" alt="External AI agents connected to Unreal Editor in Unreal Engine 5.9" loading="lazy"></div>
@@ -411,7 +415,7 @@ ${topbar({ prefix: './', active: 'home', page: 'home' })}
         <h2>Pick a route. Track your progress.</h2>
         <p>Curated sequences with checkable steps. Your progress is saved in this browser.</p>
       </div>
-      <a class="more" href="learn/">Open learning paths ${icon('arrow-right', 'icon icon-sm')}</a>
+      <a class="more" href="docs/start/learning-paths/">Interactive progress tracker ${icon('arrow-right', 'icon icon-sm')}</a>
     </div>
     <div class="path-grid">${paths}</div>
   </section>
@@ -488,6 +492,7 @@ ${sidebarHtml}
       <span>${icon('file-text')} ${page.wordCount.toLocaleString()} words</span>
       ${page.level ? `<span class="meta-pill">${esc(page.level)}</span>` : ''}
       ${page.updated ? `<span>${icon('calendar')} Updated ${esc(page.updated)}</span>` : ''}
+      <button class="copy-md-btn" type="button" data-copy-md="${prefix}raw/${page.section}/${page.fileSlug}.md" title="Copy this guide as clean Markdown for AI tools">${icon('copy', 'icon icon-sm')} <span>Copy as Markdown</span></button>
       <button class="read-state-btn" type="button" data-mark-read="${page.slug}">${icon('circle-check', 'icon icon-sm')} <span>Mark as read</span></button>
     </div>
   </header>

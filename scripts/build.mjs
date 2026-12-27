@@ -244,7 +244,7 @@ function postprocessHtml(html, ctx) {
     toc.push({ level: el.tagName.toLowerCase(), id, text });
   });
   // task list checkboxes
-  root.find('input[type="checkbox"]').attr('disabled', 'disabled').addClass('task-check');
+  root.find('input[type="checkbox"]').not('.chk-box, .lp-box').attr('disabled', 'disabled').addClass('task-check');
   return { html: root.html(), toc };
 }
 
@@ -446,6 +446,7 @@ function buildNewsRail() {
     <div class="news-rail-head">
       <h2 id="latest-news-title">${T.icon('newspaper', 'icon')} Latest News</h2>
       <span class="news-month-badge">${esc(monthShortOf(latestMonth.key))}</span>
+      <a class="rss-pill" href="feed.xml" title="Subscribe to Unreal 5.9 Docs News RSS feed">${T.icon('rss', 'icon icon-sm')} RSS</a>
       <a class="news-rail-all" href="history/">Archive ${T.icon('arrow-right', 'icon icon-sm')}</a>
     </div>
     <p class="news-rail-sub">New guides and verified Unreal Engine 5.9 updates, newest first.</p>
@@ -472,6 +473,7 @@ const apiPageHtml = `<!doctype html>
 <meta name="description" content="Search 64,000+ Unreal Engine 5.9 C++ classes, structs, enums, and interfaces parsed from the installed engine headers, with curated tours of core classes.">
 <meta name="theme-color" content="#060916">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="alternate" type="application/rss+xml" title="Unreal Engine 5.9 Docs — News &amp; Updates" href="/unreal-5-9-docs/feed.xml">
 <script>try{var t=localStorage.getItem('ue59-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
 <link rel="stylesheet" href="../assets/css/site.css">
 </head>
@@ -627,6 +629,7 @@ ${newsMonths.length ? `<div class="news-archive-bar" id="news-archive-bar">
     <label class="news-month-label" for="news-month-select">${T.icon('calendar-days', 'icon icon-sm')} Month archive</label>
     <div class="news-select-wrap"><select id="news-month-select" aria-controls="news-archive-list">${monthOptions}</select>${T.icon('chevron-down', 'icon icon-sm')}</div>
     <span class="news-count-pill" id="news-count-pill" aria-live="polite">${esc(initialPill)}</span>
+    <a class="rss-pill" href="../feed.xml" title="Subscribe to RSS 2.0 feed">${T.icon('rss', 'icon icon-sm')} RSS Feed</a>
     <noscript><span class="news-noscript">Enable JavaScript to filter by month. All updates are listed below.</span></noscript>
   </div>` : ''}
   <div class="news-archive-list" id="news-archive-list">${newsArchiveCards.join('\n') || '<p>No updates have been logged yet.</p>'}</div>
@@ -695,11 +698,115 @@ await write('assets/js/search-index.js', `window.__SEARCH_INDEX__=${searchIndex}
 const favicon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".5" stop-color="#6d5cff"/><stop offset="1" stop-color="#f055a5"/></linearGradient></defs><rect width="64" height="64" rx="17" fill="url(#g)"/><path d="M17 15v19c0 9 6.5 16 15 16s15-7 15-16V15" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="48" cy="15" r="4" fill="#fff"/></svg>`;
 await write('assets/favicon.svg', favicon);
 
+
+// ---------- Raw Markdown, llms.txt, llms-full.txt ----------
+const SITE_URL = SITE.siteUrl || 'https://toddriggins.github.io/unreal-5-9-docs';
+function cleanRawMarkdown(page) {
+  let body = page.body.trim();
+  // Convert doc:sec/slug links to canonical URLs
+  body = body.replace(/\]\(doc:([a-z0-9-]+\/[a-z0-9-]+)(#[^)]+)?\)/g, (_, s, hash = '') => `](${SITE_URL}/dist/docs/${s}/${hash})`);
+  const header = `# ${page.title}\n\n${page.description ? `> ${page.description}\n\n` : ''}Canonical URL: ${SITE_URL}/dist/docs/${page.slug}/\nSection: ${SECTION_BY_ID[page.section]?.title || page.section}\nUpdated: ${page.updated}\n\n`;
+  return header + body + '\n';
+}
+
+const llmsIndexLines = [
+  '# Unreal 5.9 Docs',
+  '',
+  '> Standalone Unreal Engine 5.9 community documentation covering the Editor, Blueprints, C++, Gameplay Systems, Rendering & VFX, Animation, Audio & UI, World Building, Build & Ship, Release Notes, and Reference guides. Excludes UEFN, Fortnite Creative, and UE6/Verse.',
+  '',
+  `- Full single-file dump: [${SITE_URL}/llms-full.txt](${SITE_URL}/llms-full.txt)`,
+  `- News & Updates RSS feed: [${SITE_URL}/feed.xml](${SITE_URL}/feed.xml)`,
+  `- Live documentation: [${SITE_URL}/](${SITE_URL}/)`,
+  '',
+];
+
+const llmsFullChunks = [
+  '# Unreal 5.9 Docs — Complete Documentation',
+  '',
+  `> Generated ${TODAY} from ${pages.length} verified Unreal Engine 5.9 guides. Canonical site: ${SITE_URL}/`,
+  '',
+];
+
+for (const sec of SECTIONS) {
+  const secPages = pagesBySection[sec.id] || [];
+  if (!secPages.length) continue;
+  llmsIndexLines.push(`## ${sec.title}`, '');
+  llmsFullChunks.push(`---\n\n# Section: ${sec.title}\n`);
+  for (const page of secPages) {
+    const rawMd = cleanRawMarkdown(page);
+    await write(path.join('raw', page.section, `${page.fileSlug}.md`), rawMd);
+    llmsIndexLines.push(`- [${page.title}](${SITE_URL}/dist/raw/${page.section}/${page.fileSlug}.md): ${page.description}`);
+    llmsFullChunks.push(rawMd, '');
+  }
+  llmsIndexLines.push('');
+}
+
+const llmsTxt = llmsIndexLines.join('\n');
+const llmsFullTxt = llmsFullChunks.join('\n');
+await write('llms.txt', llmsTxt);
+await write('llms-full.txt', llmsFullTxt);
+await fs.writeFile('llms.txt', llmsTxt);
+await fs.writeFile('llms-full.txt', llmsFullTxt);
+
+// ---------- RSS 2.0 feed.xml from content/history.json ----------
+const escXml = (s = '') => String(s)
+  .replace(/&/g, '&amp;')
+  .replace(/</g, '&lt;')
+  .replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;')
+  .replace(/'/g, '&apos;');
+
+const toRfc822 = (dateStr) => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr));
+  if (!m) return new Date().toUTCString();
+  const dt = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12, 0, 0));
+  return dt.toUTCString();
+};
+
+const rssItems = newsItems.map(({ e, anchor, changes }) => {
+  const link = `${SITE_URL}/dist/history/#${anchor}`;
+  const bullets = changes
+    .map(c => {
+      const text = c.label || c.text || '';
+      const slug = c.slug ? normSlug(c.slug) : '';
+      return slug && pageTitleBySlug.has(slug)
+        ? `- ${guideTitle(slug)}: ${text}`
+        : `- ${text}`;
+    })
+    .filter(Boolean)
+    .join('\n');
+  const desc = [e.summary || '', bullets].filter(Boolean).join('\n\n');
+  return `    <item>
+      <title>${escXml(e.title || 'Unreal 5.9 Docs Update')}</title>
+      <link>${escXml(link)}</link>
+      <guid isPermaLink="true">${escXml(link)}</guid>
+      <pubDate>${escXml(toRfc822(e.date))}</pubDate>
+      <description>${escXml(desc)}</description>
+    </item>`;
+}).join('\n');
+
+const lastBuildDate = historyEntries[0]?.date ? toRfc822(historyEntries[0].date) : new Date().toUTCString();
+const feedXml = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Unreal Engine 5.9 Docs — News &amp; Updates</title>
+    <link>${escXml(SITE_URL + '/')}</link>
+    <description>Daily verified Unreal Engine 5.9 documentation updates, new guides, and engine release notes.</description>
+    <language>en-us</language>
+    <lastBuildDate>${escXml(lastBuildDate)}</lastBuildDate>
+    <atom:link href="${escXml(SITE_URL + '/feed.xml')}" rel="self" type="application/rss+xml" />
+${rssItems}
+  </channel>
+</rss>
+`;
+await write('feed.xml', feedXml);
+await fs.writeFile('feed.xml', feedXml);
+
 // Root launcher page: a copy of the home page whose relative URLs point into dist/,
 // so double-clicking index.html in the project root opens the full site from disk.
 let rootIndex = await fs.readFile(path.join(DIST, 'index.html'), 'utf8');
 rootIndex = rootIndex.replace(/\b(href|src)="([^"]+)"/g, (m, attr, val) => {
-  if (/^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(val)) return m;
+  if (/^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(val)) return m;
   const clean = val.replace(/^\.\//, '');
   if (clean.startsWith('dist/')) return m;
   return `${attr}="dist/${clean}"`;
@@ -711,7 +818,7 @@ await fs.writeFile('index.html', rootIndex);
 // URLs into dist/ (like the root index.html) and add a <base> pointing at the site root, so
 // links and assets still resolve when the missing URL is nested (e.g. /docs/old-page/).
 const toDistUrls = (html) => html.replace(/\b(href|src)="([^"]+)"/g, (m, attr, val) => {
-  if (/^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(val)) return m;
+  if (/^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(val)) return m;
   const clean = val.replace(/^\.\//, '');
   if (clean.startsWith('dist/')) return m;
   return `${attr}="dist/${clean}"`;
@@ -729,4 +836,5 @@ console.log(`Blueprint diagrams: ${BLUEPRINT_SVGS.size} SVGs in dist/assets/blue
 console.log(`API index: ${apiData.count} symbols, ${apiData.curated.length} curated; palette top ${apiData.top.length}`);
 console.log(`Search index size: ${(fss.statSync(path.join(DIST, 'assets/js/search-index.js')).size / 1024).toFixed(0)} KB; API data: ${(fss.statSync(path.join(DIST, 'assets/data/api-index.js')).size / 1024).toFixed(0)} KB`);
 console.log('Root 404: 404.html → styled not-found page using dist/ assets');
+console.log(`AI & RSS outputs: llms.txt (${(llmsTxt.length/1024).toFixed(1)} KB), llms-full.txt (${(llmsFullTxt.length/1024).toFixed(0)} KB), ${pages.length} raw .md files, feed.xml (${newsItems.length} items)`);
 console.log('Root launcher: index.html → loads the full site from dist/ (works when opened directly from disk)');

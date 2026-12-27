@@ -5,18 +5,18 @@ import matter from 'gray-matter';
 import * as cheerio from 'cheerio';
 
 const EXPECTED = {
-  start: ['overview','install-setup','editor-tour','first-project','end-to-end-mini-game'],
-  release: ['whats-new-5-9','release-notes','migration-5-8-to-5-9'],
+  start: ['overview','install-setup','editor-tour','first-project','end-to-end-mini-game','learning-paths'],
+  release: ['whats-new-5-9','release-notes','migration-5-8-to-5-9','upgrade-5-8-to-5-9'],
   editor: ['content-browser-assets','actors-levels-outliner','play-in-editor','python-scripting','unreal-assistant-mcp','unreal-canvas','lore-version-control','asset-import-modeling'],
   blueprints: ['overview','language-fundamentals','advanced-patterns','hands-on-hud','hands-on-interaction'],
   cpp: ['getting-started','reflection-and-macros','architecture-and-lifecycle','strings-containers-memory','delegates-interfaces','cookbook','build-debugging','performance-style'],
-  gameplay: ['framework','enhanced-input','ability-system','save-load','networking','physics-collision','ai-navigation','state-tree-mass','data-assets-tables','cameras-cine-camera'],
+  gameplay: ['framework','enhanced-input','ability-system','save-load','networking','physics-collision','ai-navigation','state-tree-mass','data-assets-tables','cameras-cine-camera','blueprint-cpp-cookbook'],
   rendering: ['overview','lumen','nanite','materials','lighting-postprocess','niagara','gaussian-splats','web-rendering','chaos-cloth-groom'],
   animation: ['overview','animation-blueprints','sequencer','control-rig-metahuman','skeletal-mesh'],
   'audio-ui': ['audio','metasounds','umg-slate','viewmodel-commonui'],
   world: ['world-partition','landscape-foliage','pcg','instancing-large-worlds','virtual-production'],
   build: ['packaging','web-export','automation-testing','profiling-insights','debugging-troubleshooting','mobile-xr','localization'],
-  reference: ['api-guide','shortcuts','console-commands-cvars','glossary','sources-and-gaps','blueprint-node-reference'],
+  reference: ['api-guide','shortcuts','console-commands-cvars','cvar-console-finder','glossary','sources-and-gaps','blueprint-node-reference'],
 };
 const errors = [], warnings = [];
 const mediaExists = (rel) => { if (fss.existsSync(`public/${rel}`)) return true; const ext = path.extname(rel); return ['.png', '.jpg', '.jpeg'].includes(ext.toLowerCase()) && fss.existsSync(`public/${rel.slice(0, -ext.length)}.webp`); };
@@ -85,7 +85,7 @@ if (fss.existsSync('dist/index.html')) {
       if (/^(https?:|mailto:|data:|javascript:)/.test(v)) continue;
       if (v.startsWith('#')) continue;
       const clean = v.split('#')[0].split('?')[0]; if (!clean) continue;
-      let target = clean.startsWith('/') ? path.join('dist', clean) : path.resolve(dir, clean);
+      let target = clean === '/unreal-5-9-docs/feed.xml' ? path.resolve('feed.xml') : (clean.startsWith('/') ? path.join('dist', clean) : path.resolve(dir, clean));
       linksChecked++;
       const isFile = fss.existsSync(target) && fss.statSync(target).isFile();
       if (!isFile) errors.push(`Broken or non-file:// local ${attr} in ${path.relative('dist', hf)}: ${v}${fss.existsSync(target) && fss.statSync(target).isDirectory() ? ' (points to a directory, not index.html)' : ''}`);
@@ -93,6 +93,25 @@ if (fss.existsSync('dist/index.html')) {
     const html = await fs.readFile(hf, 'utf8');
     if (html.includes('UEBLOCKTOKEN')) errors.push(`Unresolved block token in ${path.relative('dist', hf)}`);
   }
+
+  // AI llms.txt, llms-full.txt, raw markdown, and RSS feed.xml checks
+  for (const f of ['llms.txt', 'llms-full.txt', 'feed.xml', 'dist/llms.txt', 'dist/llms-full.txt', 'dist/feed.xml']) {
+    if (!fss.existsSync(f) || fss.statSync(f).size < 100) errors.push(`Missing or empty generated artifact: ${f}`);
+  }
+  if (fss.existsSync('feed.xml')) {
+    const xml = await fs.readFile('feed.xml', 'utf8');
+    if (!xml.includes('<rss version="2.0"') || !xml.includes('</rss>')) errors.push('feed.xml: missing valid <rss version="2.0"> wrapper');
+    const itemCount = (xml.match(/<item>/g) || []).length;
+    if (itemCount === 0) errors.push('feed.xml: contains 0 <item> entries');
+  }
+  let rawMdChecked = 0;
+  for (const slug of allSlugs) {
+    const rawPath = path.join('dist/raw', slug + '.md');
+    if (!fss.existsSync(rawPath) || fss.statSync(rawPath).size < 50) errors.push(`Missing or empty raw markdown: ${rawPath}`);
+    else rawMdChecked++;
+  }
+  console.log(`Checked llms.txt, llms-full.txt, feed.xml, and ${rawMdChecked} raw markdown files.`);
+
   // Root launcher check: index.html at project root must work when opened directly from disk.
   if (!fss.existsSync('index.html')) errors.push('Missing root index.html launcher');
   else {
@@ -105,7 +124,7 @@ if (fss.existsSync('dist/index.html')) {
       const v = $(el).attr(attr); if (!v || /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(v)) continue;
       rootLinks++;
       const clean = v.split('#')[0].split('?')[0];
-      const target = path.resolve('.', clean);
+      const target = clean === '/unreal-5-9-docs/feed.xml' ? path.resolve('.', 'feed.xml') : path.resolve('.', clean);
       if (!fss.existsSync(target) || !fss.statSync(target).isFile()) errors.push(`Root index.html has broken/non-file link: ${v}`);
     }
     console.log(`Root index.html: present, ${rootLinks} local file links verified`);

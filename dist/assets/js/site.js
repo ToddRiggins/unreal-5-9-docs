@@ -400,4 +400,191 @@
     if (target && target.classList.contains('news-archive-card') && target.hidden) apply(target.dataset.month, false);
   });
   apply(monthFromLocation(), false);
+
+})();
+
+(() => {
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  function copyFallback(text, done) {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch {}
+    document.body.removeChild(ta);
+  }
+  function copyToClipboard(text, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(() => copyFallback(text, done));
+    } else copyFallback(text, done);
+  }
+
+  /* ---------- Copy as Markdown button ---------- */
+  const rawMdCache = new Map();
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-copy-md]');
+    if (!btn) return;
+    const url = btn.getAttribute('data-copy-md');
+    if (!url) return;
+    const label = btn.querySelector('span');
+    const origText = label ? label.textContent : 'Copy as Markdown';
+    const showCopied = () => {
+      btn.classList.add('copied');
+      if (label) label.textContent = 'Copied!';
+      setTimeout(() => { btn.classList.remove('copied'); if (label) label.textContent = origText; }, 1800);
+    };
+    if (rawMdCache.has(url)) { copyToClipboard(rawMdCache.get(url), showCopied); return; }
+    if (label) label.textContent = 'Loading…';
+    fetch(url).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+      .then((md) => { rawMdCache.set(url, md); copyToClipboard(md, showCopied); })
+      .catch(() => {
+        const art = document.querySelector('article.doc');
+        const h1 = art?.querySelector('h1')?.textContent || document.title;
+        const body = art?.querySelector('#doc-content')?.innerText || '';
+        copyToClipboard('# ' + h1 + '\n\n' + body, showCopied);
+      });
+  });
+
+  /* ---------- Copy plain text buttons (CVar Finder) ---------- */
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-copy-text]');
+    if (!btn) return;
+    const text = btn.getAttribute('data-copy-text') || '';
+    const done = () => {
+      btn.classList.add('copied');
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.classList.remove('copied'); btn.textContent = 'Copy'; }, 1500);
+    };
+    copyToClipboard(text, done);
+  });
+
+  /* ---------- CVar & Console Command Finder ---------- */
+  $$('[data-cvar-finder]').forEach((root) => {
+    const input = root.querySelector('[data-cvar-search]');
+    const pills = $$('[data-cvar-filter]', root);
+    const rows = $$('.cvar-row', root);
+    const countEl = root.querySelector('[data-cvar-count]');
+    const emptyEl = root.querySelector('[data-cvar-empty]');
+    let activeSub = 'All';
+    const apply = () => {
+      const q = (input?.value || '').trim().toLowerCase();
+      let visible = 0;
+      rows.forEach((row) => {
+        const subOk = activeSub === 'All' || row.dataset.sub === activeSub;
+        const qOk = !q || (row.dataset.search || '').includes(q);
+        const show = subOk && qOk;
+        row.hidden = !show;
+        if (show) visible++;
+      });
+      if (countEl) countEl.innerHTML = 'Showing <strong>' + visible + '</strong> of ' + rows.length + ' commands';
+      if (emptyEl) emptyEl.hidden = visible > 0;
+    };
+    pills.forEach((p) => p.addEventListener('click', () => {
+      activeSub = p.dataset.cvarFilter || 'All';
+      pills.forEach((x) => x.classList.toggle('active', x === p));
+      apply();
+    }));
+    if (input) input.addEventListener('input', apply);
+    apply();
+  });
+
+  /* ---------- Interactive Upgrade Checklist (localStorage) ---------- */
+  $$('[data-checklist]').forEach((root) => {
+    const key = root.dataset.checklist || 'ue59-checklist';
+    const boxes = $$('[data-chk-id]', root);
+    const summaryEl = root.querySelector('[data-chk-summary]');
+    const barEl = root.querySelector('[data-chk-bar]');
+    const barWrap = root.querySelector('[data-chk-bar-wrap]');
+    const resetBtn = root.querySelector('[data-chk-reset]');
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch { saved = {}; }
+    const persist = () => { try { localStorage.setItem(key, JSON.stringify(saved)); } catch {} };
+    const update = () => {
+      let done = 0;
+      boxes.forEach((b) => {
+        const checked = !!saved[b.dataset.chkId];
+        b.checked = checked;
+        b.closest('.chk-item')?.classList.toggle('is-done', checked);
+        if (checked) done++;
+      });
+      $$('[data-chk-group]', root).forEach((grp) => {
+        const gBoxes = $$('[data-chk-id]', grp);
+        const gDone = gBoxes.filter((b) => b.checked).length;
+        const cEl = grp.querySelector('[data-chk-group-count]');
+        if (cEl) cEl.textContent = gDone + ' / ' + gBoxes.length;
+      });
+      const pct = boxes.length ? Math.round((done / boxes.length) * 100) : 0;
+      if (summaryEl) summaryEl.innerHTML = '<strong>' + done + '</strong> / ' + boxes.length + ' completed (' + pct + '%)';
+      if (barEl) barEl.style.width = pct + '%';
+      if (barWrap) barWrap.setAttribute('aria-valuenow', String(done));
+    };
+    boxes.forEach((b) => b.addEventListener('change', () => {
+      if (b.checked) saved[b.dataset.chkId] = 1; else delete saved[b.dataset.chkId];
+      persist(); update();
+    }));
+    if (resetBtn) resetBtn.addEventListener('click', () => { saved = {}; persist(); update(); });
+    update();
+  });
+
+  /* ---------- Interactive Learning Paths (localStorage) ---------- */
+  $$('[data-learning-paths]').forEach((root) => {
+    const key = root.dataset.learningPaths || 'ue59-learning-paths-v1';
+    const boxes = $$('[data-lp-id]', root);
+    const summaryEl = root.querySelector('[data-lp-summary]');
+    const barEl = root.querySelector('[data-lp-bar]');
+    const barWrap = root.querySelector('[data-lp-bar-wrap]');
+    const resetBtn = root.querySelector('[data-lp-reset]');
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch { saved = {}; }
+    const persist = () => { try { localStorage.setItem(key, JSON.stringify(saved)); } catch {} };
+    const update = () => {
+      let totalDone = 0;
+      boxes.forEach((b) => {
+        const checked = !!saved[b.dataset.lpId];
+        b.checked = checked;
+        b.closest('.lp-step')?.classList.toggle('is-done', checked);
+        if (checked) totalDone++;
+      });
+      $$('[data-lp-track-card]', root).forEach((card) => {
+        const tid = card.dataset.lpTrackCard;
+        const tBoxes = $$('[data-lp-id]', card);
+        const tDone = tBoxes.filter((b) => b.checked).length;
+        const tPct = tBoxes.length ? Math.round((tDone / tBoxes.length) * 100) : 0;
+        const cEl = card.querySelector('[data-lp-track-count="' + tid + '"]');
+        const bEl = card.querySelector('[data-lp-track-bar="' + tid + '"]');
+        if (cEl) cEl.textContent = tDone + ' / ' + tBoxes.length + ' completed';
+        if (bEl) bEl.style.width = tPct + '%';
+      });
+      const pct = boxes.length ? Math.round((totalDone / boxes.length) * 100) : 0;
+      if (summaryEl) summaryEl.innerHTML = '<strong>' + totalDone + '</strong> / ' + boxes.length + ' steps completed (' + pct + '%)';
+      if (barEl) barEl.style.width = pct + '%';
+      if (barWrap) barWrap.setAttribute('aria-valuenow', String(totalDone));
+    };
+    boxes.forEach((b) => b.addEventListener('change', () => {
+      if (b.checked) saved[b.dataset.lpId] = 1; else delete saved[b.dataset.lpId];
+      persist(); update();
+    }));
+    if (resetBtn) resetBtn.addEventListener('click', () => { saved = {}; persist(); update(); });
+    update();
+  });
+
+  /* ---------- Blueprint <-> C++ Cookbook view toggles ---------- */
+  const cookbookPairs = $$('[data-cookbook-pair]');
+  if (cookbookPairs.length) {
+    const setPairView = (pair, view) => {
+      pair.dataset.view = view;
+      $$('[data-cookbook-view]', pair).forEach((btn) => btn.classList.toggle('active', btn.dataset.cookbookView === view));
+    };
+    cookbookPairs.forEach((pair) => {
+      $$('[data-cookbook-view]', pair).forEach((btn) => {
+        btn.addEventListener('click', () => setPairView(pair, btn.dataset.cookbookView || 'split'));
+      });
+    });
+    $$('[data-cookbook-set-all]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const view = btn.dataset.cookbookSetAll || 'split';
+        $$('[data-cookbook-set-all]').forEach((b) => b.classList.toggle('active', b === btn));
+        cookbookPairs.forEach((pair) => setPairView(pair, view));
+      });
+    });
+  }
 })();

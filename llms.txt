@@ -1,0 +1,122 @@
+# Unreal 5.9 Docs
+
+> Standalone Unreal Engine 5.9 community documentation covering the Editor, Blueprints, C++, Gameplay Systems, Rendering & VFX, Animation, Audio & UI, World Building, Build & Ship, Release Notes, and Reference guides. Excludes UEFN, Fortnite Creative, and UE6/Verse.
+
+- Full single-file dump: [https://toddriggins.github.io/unreal-5-9-docs/llms-full.txt](https://toddriggins.github.io/unreal-5-9-docs/llms-full.txt)
+- News & Updates RSS feed: [https://toddriggins.github.io/unreal-5-9-docs/feed.xml](https://toddriggins.github.io/unreal-5-9-docs/feed.xml)
+- Live documentation: [https://toddriggins.github.io/unreal-5-9-docs/](https://toddriggins.github.io/unreal-5-9-docs/)
+
+## Getting Started
+
+- [Start Here: Unreal Engine 5.9](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/start/overview.md): How this manual is organized, what is new in 5.9, and the fastest route from zero to a packaged Unreal project.
+- [Install & Set Up Unreal Engine 5.9](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/start/install-setup.md): Install UE 5.9 through the Epic Games Launcher, choose the right components, set up your C++ toolchain, and avoid the known 5.9 launcher pitfalls.
+- [Unreal Editor Tour & Viewport Controls](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/start/editor-tour.md): A guided tour of the Unreal Editor 5.9 interface — menus, toolbars, viewport, Content Drawer, Outliner, Details, modes — plus verified navigation and transform controls.
+- [Create Your First 5.9 Project](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/start/first-project.md): Go from the Unreal Project Browser to a running, editable, and packageable game: choose a template, learn the project folders, place an actor, and hit Play.
+- [End-to-End Mini-Game: Blank Project to Packaged Build](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/start/end-to-end-mini-game.md): Build a complete 3D Coin Rush mini-game in Unreal Engine 5.9 from blank project to packaged Windows build—covering Enhanced Input, pickups, audio/VFX, UMG HUD, and SaveGame.
+- [Guided Learning Paths & Progress Tracker](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/start/learning-paths.md): Four curated Unreal Engine 5.9 learning tracks—Zero to First Game, Coming from Godot or Unity, Blueprint to C++, and Graphics, Worlds & Performance—with browser-saved checkboxes and progress bars.
+
+## 5.9 Release
+
+- [What's New in Unreal Engine 5.9](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/release/whats-new-5-9.md): Every headline feature in Unreal Engine 5.9 — Unreal Assistant and MCP, Python automation, Unreal Canvas, WebGPU web export, Gaussian Splats, UAF, GaiA, MetaHuman, and the updated EULA.
+- [Unreal Engine 5.9 Release Notes Digest](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/release/release-notes.md): A navigable digest of the Unreal Engine 5.9 release notes: AI and MCP, animation, audio, editor, framework, rendering, platforms, upgrade notes, and known issues.
+- [Migrating to 5.9: Upgrade Checklist & Breaking Changes](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/release/migration-5-8-to-5-9.md): A practical 5.8-to-5.9 upgrade checklist: backups, toolchains, C++ and Blueprint fixes, rendering CVars, GAS deprecations, Python and web export caveats, validation, and rollback.
+- [UE 5.8 → 5.9 Upgrade & Breaking Changes Checklist](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/release/upgrade-5-8-to-5-9.md): Interactive UE 5.8 to 5.9 upgrade checklist covering platform SDKs, MegaLights & Substrate shifts, C++ deprecations, Python 3.13, and packaging validation.
+
+## Unreal Editor
+
+- [Content Browser & Asset Management](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/editor/content-browser-assets.md): Master the Unreal Editor Content Browser: interface, search and filters, collections, importing, references, migration, naming conventions, and loading assets from C++.
+- [Actors, Levels & the Outliner](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/editor/actors-levels-outliner.md): Understand Actors, Assets, Components, and Levels; place and transform Actors with gizmos and snapping; organize scenes in the Outliner; and learn the Actor lifecycle.
+- [Play In Editor, Simulation & Debugging](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/editor/play-in-editor.md): Test gameplay in Unreal Editor: run PIE or Simulate, configure play modes, multiplayer and net modes, step and possess sessions, and debug with stats, logs, and breakpoints.
+- [Editor Automation with Python](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/editor/python-scripting.md): Automate Unreal Editor with Python: enable the plugin, run scripts from the console, menus, startup, and commandlets, use the unreal API, and automate assets and levels safely.
+- [Unreal Assistant & Unreal MCP](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/editor/unreal-assistant-mcp.md): Connect AI agents to Unreal Editor 5.9: use the Unreal Assistant panel with Claude Code, Codex, Cursor, or OpenCode, and drive the editor through the Unreal MCP server.
+- [Unreal Canvas](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/editor/unreal-canvas.md): Unreal Canvas in UE 5.9: generate images, video, and 3D meshes from prompts, reference images, or your scene, refine them on a card canvas, and import results into your project.
+- [Lore Version Control & Workflow](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/editor/lore-version-control.md): An introduction to Lore, Epic's open-source version control system, and the experimental Unreal Engine 5.9 plugin: concepts, setup, agent automation, and limitations.
+- [3D Asset Import & In-Editor Modeling Tools](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/editor/asset-import-modeling.md): Import FBX, glTF/GLB, and USD assets with Unreal Engine 5.9's Interchange Framework, configure Static Mesh LODs and collision, and sculpt or edit UVs in Modeling Mode.
+
+## Blueprints
+
+- [Blueprints Overview & Editor](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/blueprints/overview.md): What Blueprints are, the Blueprint asset types, a tour of the Blueprint Editor, the build-compile-test workflow, and when to choose C++ instead.
+- [Blueprint Language Fundamentals](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/blueprints/language-fundamentals.md): Blueprint language reference: graph types, execution and data wires, variables, flow control, casting, interfaces, event dispatchers, and common compile errors.
+- [Advanced Blueprint Patterns](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/blueprints/advanced-patterns.md): Blueprint architecture that scales: components, interfaces, event dispatchers, soft references, data assets, replication, profiling, and debugging.
+- [Hands-On: Build a HUD with UMG & Blueprints](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/blueprints/hands-on-hud.md): Build a working UMG HUD in Blueprint: lay out health, energy, and ammo widgets, spawn them from the character, bind values, and test in PIE.
+- [Hands-On: A Reusable Interaction System](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/blueprints/hands-on-interaction.md): Build a reusable interaction system in Blueprint with BPI_Interactable, a base BP_Interactable actor, a Timeline-driven BP_Door, and an interaction trace.
+
+## C++ Programming
+
+- [C++ Getting Started in UE 5.9](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/cpp/getting-started.md): Set up a C++ workflow in Unreal Engine 5.9, generate project files, write your first Actor with UPROPERTY and UFUNCTION, and test it in PIE.
+- [Reflection: UCLASS, UPROPERTY, UFUNCTION & UHT](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/cpp/reflection-and-macros.md): Learn how Unreal Header Tool turns UCLASS, UPROPERTY, UFUNCTION, USTRUCT, and UENUM declarations into editor, Blueprint, replication, and runtime reflection features.
+- [UObject, AActor, Components & Lifecycle](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/cpp/architecture-and-lifecycle.md): Understand UObject, AActor, components, the Class Default Object, garbage collection reachability, and the exact Actor lifecycle from spawn to destruction.
+- [Strings, Containers & Memory](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/cpp/strings-containers-memory.md): Choose between FString, FName, and FText; use TArray, TMap, TSet, TQueue and Algo; and apply UE 5.9 ownership rules for UObject and non-UObject memory.
+- [Delegates, Interfaces & Subsystems](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/cpp/delegates-interfaces.md): Use native and dynamic delegates, implement UINTERFACE contracts for C++ and Blueprint, structure systems as subsystems, and load soft references safely in UE 5.9.
+- [C++ Cookbook: Recipes for Gameplay](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/cpp/cookbook.md): Ten practical UE 5.9 C++ recipes: ticking actors, interaction traces, Enhanced Input, save games, timers, subsystems, projectiles, UMG widgets, gameplay tags, and soft references.
+- [Build Rules, Modules & Debugging](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/cpp/build-debugging.md): Learn how .uproject, Target.cs, and Build.cs files define modules, how to build with Live Coding or UBT, and how to debug UE 5.9 C++ with logs and breakpoints.
+- [C++ Style & Performance](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/cpp/performance-style.md): Apply Epic's C++ naming and formatting conventions, choose the right reference types, avoid Tick and per-frame allocations, and profile UE 5.9 code with Insights and trace scopes.
+
+## Gameplay Systems
+
+- [Gameplay Framework](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/gameplay/framework.md): How Unreal Engine 5.9's Gameplay Framework classes fit together: GameMode, GameState, PlayerController, Pawn, PlayerState, HUD, and GameInstance, plus spawn order and overrides.
+- [Enhanced Input in 5.9](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/gameplay/enhanced-input.md): Build contextual player controls with Input Actions, Mapping Contexts, modifiers, triggers, remapping, C++ SetupPlayerInputComponent bindings, and Blueprint events in UE 5.9.
+- [Gameplay Ability System (GAS)](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/gameplay/ability-system.md): Build abilities, attributes, effects, and tags with Unreal Engine 5.9's Gameplay Ability System: plugin setup, ASC initialization, attribute sets, prediction, and pitfalls.
+- [Saving & Loading](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/gameplay/save-load.md): Implement save and load systems in Unreal Engine 5.9: USaveGame classes, sync and async slot APIs, JSON saves, versioning, save locations, and multiplayer security.
+- [Multiplayer & Networking](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/gameplay/networking.md): Unreal Engine 5.9 networking for gameplay programmers: server authority, net modes and roles, property replication, RepNotify, RPCs, movement replication, and PIE testing.
+- [Physics & Collision](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/gameplay/physics-collision.md): Unreal Engine 5.9 collision and physics: channels, profiles, responses, traces, sweeps, overlaps, hit events, rigid bodies, physics materials, constraints, and collision debugging.
+- [AI, Behavior Trees & Navigation](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/gameplay/ai-navigation.md): Unreal Engine 5.9 AI guide: AIController, AI Perception, Behavior Trees and Blackboard, custom C++ tasks, EQS, NavMesh setup, MoveTo requests, avoidance, and debugging.
+- [StateTree, Mass & Mass Characters](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/gameplay/state-tree-mass.md): Unreal Engine 5.9 guide to StateTree, Mass Entity crowds, Mass Gameplay, and the new experimental Mass Characters plugin, with 5.9 completion and forced transition changes.
+- [Data Assets, Data Tables & Asset Manager](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/gameplay/data-assets-tables.md): Build data-driven Unreal Engine 5.9 games with UDataAsset, UPrimaryDataAsset, UDataTable, soft references, Asset Bundles, and async loading via UAssetManager.
+- [Cameras & Cine Camera](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/gameplay/cameras-cine-camera.md): Master cameras in Unreal Engine 5.9: UCameraComponent, USpringArmComponent, APlayerCameraManager view targets and blends, Camera Modifiers, Camera Shakes, and UCineCameraComponent.
+- [Side-by-Side Blueprint ↔ C++ Pattern Cookbook](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/gameplay/blueprint-cpp-cookbook.md): Six everyday UE 5.9 gameplay patterns—line traces, timers, delegates, Enhanced Input, Gameplay Tags, and replication—comparing Blueprint graphs beside UE 5.9 C++.
+
+## Rendering & VFX
+
+- [How Unreal Engine 5.9 Renders a Frame](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/rendering/overview.md): Follow a frame through Unreal Engine 5.9 from game thread to GPU: visibility, Nanite, Lumen, shadows, translucency, post process, TSR, and the deferred, forward, mobile, and web renderers.
+- [Lumen Global Illumination & Reflections](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/rendering/lumen.md): How Lumen works in Unreal Engine 5.9: dynamic GI and reflections, software vs hardware ray tracing, Surface Cache, project and post-process settings, materials, performance, and limitations.
+- [Nanite Virtualized Geometry](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/rendering/nanite.md): Enable and use Nanite in Unreal Engine 5.9: cluster streaming, supported geometry and materials, displacement, tessellation, Nanite Foliage with the experimental Dynamic Wind plugin, and 5.9 fixes.
+- [Materials & Substrate](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/rendering/materials.md): Unreal Engine 5.9 materials: Material Editor, PBR inputs, blend modes and shading models, material types, instances, functions, Custom HLSL, post-process materials, and the Substrate framework.
+- [Lighting, Atmosphere & Post Process](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/rendering/lighting-postprocess.md): Light types and mobility, physical units, lighting channels, IES profiles, Lumen and MegaLights, Virtual Shadow Maps, sky lighting and atmosphere, and Post Process Volume color grading in Unreal Engine 5.9.
+- [Niagara Visual Effects](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/rendering/niagara.md): Unreal Engine 5.9 Niagara VFX: systems, emitters, modules, renderers, parameters, events and data channels, Scratch Pad HLSL, CPU vs GPU simulation, optimization, and Gaussian Splat integration.
+- [Gaussian Splats in 5.9](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/rendering/gaussian-splats.md): Experimental Gaussian Splats in Unreal Engine 5.9: enable the plugin, import PLY and SPZ files, place splats, rendering behavior, Niagara integration, and limitations.
+- [Web Export & the WebGPU Renderer](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/rendering/web-rendering.md): Unreal Engine 5.9 experimental web export: WebAssembly and WebGPU, mobile deferred and mobile forward tiers, BC vs ASTC textures, project settings, packaging, and rendering caveats.
+- [Chaos Destruction, Cloth & Groom (Hair)](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/rendering/chaos-cloth-groom.md): Simulate destructible Geometry Collections with Chaos Destruction, author garments with Chaos Cloth and Dataflow, and render strand-based hair and fur with Groom in Unreal Engine 5.9.
+
+## Animation & Film
+
+- [Animation Pipeline Overview](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/animation/overview.md): End-to-end Unreal Engine 5.9 animation pipeline: FBX and skeletal mesh import, Skeleton, Animation Sequences, Anim Blueprints, montages, Control Rig, retargeting, and Sequencer.
+- [Animation Blueprints & State Machines](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/animation/animation-blueprints.md): Build runtime character animation in UE 5.9 with Animation Blueprints: AnimGraph nodes, State Machines and conduits, blend spaces, montages, notifies, root motion, and C++ hooks.
+- [Sequencer & Cinematics](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/animation/sequencer.md): Create cutscenes in UE 5.9 with Sequencer: Level Sequences, tracks, keyframes, camera cuts, spawnables, shots, event tracks, scripting, Movie Render Graph, and GaiA.
+- [Control Rig, MetaHuman & GaiA](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/animation/control-rig-metahuman.md): Rig, retarget, and animate characters in UE 5.9: IK Rigs and Retargeters, Control Rig solves and Modular Rigs, MetaHuman Animator 5.9, and the experimental GaiA plugin.
+- [Skeletal Mesh Pipeline & 5.9 Updates](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/animation/skeletal-mesh.md): Import skinned FBX meshes in UE 5.9, edit them in the Skeletal Mesh Editor, manage LODs, skin weights, Physics Assets, sockets and morph targets, and use Retain Polygons.
+
+## Audio & UI
+
+- [Audio Mixer, Cues & Modulation](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/audio-ui/audio.md): Understand UE 5.9 audio: the Audio Mixer architecture, legacy Sound Cues, Classes and Mixes, Attenuation, Concurrency, Audio Modulation, Quartz, analysis, and playback.
+- [MetaSounds](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/audio-ui/metasounds.md): Author sample-accurate procedural audio in UE 5.9 with MetaSounds: DSP graphs, Wave Players, triggers, Graph Inputs, presets, Builder API, and performance tips.
+- [UMG, Slate & Common UI](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/audio-ui/umg-slate.md): Build UE 5.9 interfaces with UMG Widget Blueprints, Slate C++, invalidation and DPI scaling — plus Common UI input routing, C++ subclasses, and performance tips.
+- [UMG ViewModel & In-World Widgets in 5.9](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/audio-ui/viewmodel-commonui.md): Use UMG Viewmodel (MVVM) bindings, 5.9 in-world widget compositing with depth and velocity, and the Common UI input routing beta in Unreal Engine 5.9.
+
+## World Building
+
+- [World Partition, Streaming & Data Layers](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/world/world-partition.md): Build large UE 5.9 worlds with World Partition: runtime grids, streaming sources, HLODs, One File Per Actor, Data Layers, builder commandlets, and Level Streaming compared.
+- [Landscape & Foliage](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/world/landscape-foliage.md): Create and sculpt UE 5.9 Landscapes with edit layers, materials, and splines, then paint scalable Foliage with culling, LODs, and World Partition support.
+- [Procedural Content Generation (PCG)](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/world/pcg.md): Use the UE 5.9 PCG Framework: graphs, points, surfaces, splines, subgraphs, PCG Editor Mode, partitioned and runtime generation, debugging, and performance tips.
+- [Instancing & Large Worlds](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/world/instancing-large-worlds.md): Optimize repeated geometry in UE 5.9 with ISM and HISM components, per-instance custom data, culling, LODs, Nanite, and Large World Coordinates for huge maps.
+- [Virtual Production & Movie Render Graph](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/world/virtual-production.md): UE 5.9 virtual production guide: LED volume in-camera VFX, nDisplay and Switchboard, Composure real-time compositing, virtual cameras, and Movie Render Graph.
+
+## Build & Ship
+
+- [Packaging, Cooking & Shipping](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/build/packaging.md): Turn an Unreal Engine 5.9 project into a distributable build: cook content, choose a build configuration, package for Windows, Linux or mobile, and ship with confidence.
+- [Packaging for WebAssembly](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/build/web-export.md): Ship an Unreal Engine 5.9 C++ project to the browser with the experimental WebAssembly and WebGPU target: install Emscripten, package, serve locally, and host it.
+- [Automation & Testing](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/build/automation-testing.md): Test Unreal Engine 5.9 projects at every level: C++ automation tests, BDD specs, Functional Test actors, Session Frontend runs, headless CI commandlets, and Gauntlet.
+- [Profiling with Unreal Insights](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/build/profiling-insights.md): Find and fix frame-time and memory problems in Unreal Engine 5.9: capture traces with Unreal Insights, read Timing and Memory Insights, and use stat commands for fast triage.
+- [Debugging & Common Errors](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/build/debugging-troubleshooting.md): Diagnose Unreal Engine 5.9 failures fast: read logs and crash reports, resolve symbols, attach a debugger, debug Blueprints and Live Coding, and fix common errors.
+- [Mobile & XR (OpenXR) Development](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/build/mobile-xr.md): Configure, optimize, and package Unreal Engine 5.9 projects for Android, iOS, and VR/AR headsets using Mobile Rendering modes, touch input, and OpenXR.
+- [Localization & Internationalization](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/build/localization.md): Localize Unreal Engine 5.9 games cleanly with FText, String Tables, the Localization Dashboard, .po export/import, runtime culture switching, and pseudolocalization.
+
+## Reference
+
+- [C++ API Guide & API Explorer](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/reference/api-guide.md): How to use the UE 5.9 API Explorer, read Unreal class names and headers, and find the right engine class or module before you write code.
+- [Keyboard Shortcuts for Unreal Engine 5.9](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/reference/shortcuts.md): Verified Unreal Editor 5.9 shortcuts for viewport navigation, transforms, PIE, Blueprint graphs, node alignment, and view modes — plus how to remap and export them.
+- [Console Commands & CVars for UE 5.9](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/reference/console-commands-cvars.md): Open the console, inspect performance, toggle the major UE5 rendering systems, and debug UI with this practical reference of stat commands and console variables.
+- [UE 5.9 CVar & Console Command Finder](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/reference/cvar-console-finder.md): Searchable, filterable reference of verified Unreal Engine 5.9 console variables (CVars) and stat profiling commands across Lumen, Nanite, Substrate, MegaLights, Niagara, Mass, PSO, World Partition, Audio, and Physics.
+- [Unreal Engine 5.9 Glossary](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/reference/glossary.md): Plain-language definitions of the Unreal Engine terms you meet first: actors, components, assets, Blueprints, UObjects, reflection, Lumen, Nanite, World Partition, and more.
+- [Sources, Methodology & Coverage Gaps](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/reference/sources-and-gaps.md): How this Unreal Engine 5.9 manual was researched and built, which official sources and local engine files were used, and exactly what could not be verified.
+- [Blueprint Node Quick Reference](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/reference/blueprint-node-reference.md): A scannable Unreal Engine 5.9 cheat sheet of everyday Blueprint nodes: Flow Control, Timers & Latent nodes, Actor/Component lifecycle, Casting vs. Interfaces, Traces, Math, Arrays/Maps, and Debugging.

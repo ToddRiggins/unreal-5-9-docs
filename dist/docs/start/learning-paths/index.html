@@ -1,0 +1,996 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guided Learning Paths &amp; Progress Tracker — Unreal 5.9 Docs</title>
+<meta name="description" content="Four curated Unreal Engine 5.9 learning tracks—Zero to First Game, Coming from Godot or Unity, Blueprint to C++, and Graphics, Worlds &amp; Performance—with browser-saved checkboxes and progress bars.">
+<meta name="theme-color" content="#060916">
+<meta property="og:title" content="Guided Learning Paths &amp; Progress Tracker — Unreal 5.9 Docs">
+<meta property="og:description" content="Four curated Unreal Engine 5.9 learning tracks—Zero to First Game, Coming from Godot or Unity, Blueprint to C++, and Graphics, Worlds &amp; Performance—with browser-saved checkboxes and progress bars.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+<link rel="alternate" type="application/rss+xml" title="Unreal Engine 5.9 Docs — News &amp; Updates" href="/unreal-5-9-docs/feed.xml">
+<script>try{var t=localStorage.getItem('ue59-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="preload" href="../../../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/site.css">
+
+</head>
+<body data-page="doc" data-root="../../../">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn nav-toggle" id="nav-toggle" aria-label="Open documentation navigation" aria-controls="sidebar" aria-expanded="false"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" /></svg></button>
+    <a class="brand" href="../../../index.html" aria-label="Unreal 5.9 Docs home">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.5v8.2C5 16.6 7.9 20 12 20s7-3.4 7-7.3V4.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M9.2 8.2v4.4c0 1.6.9 2.7 2.3 3.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".72"/><circle cx="18.4" cy="5.1" r="1.7" fill="currentColor"/></svg></span>
+      <span class="brand-text">Unreal 5.9 <small>Docs</small></span>
+    </a>
+    <span class="version-pill" title="Version 5.9.0, released December 10, 2026"><span class="dot"></span>v5.9.0 · Dec 10, 2026</span>
+    <nav class="top-links" aria-label="Primary">
+      <a class="top-link active" href="../../../index.html">Documentation</a>
+      <a class="top-link" href="../../../api/index.html">API Explorer</a>
+      <a class="top-link" href="../../../learn/index.html">Learning Paths</a>
+      <a class="top-link" href="../../../docs/release/whats-new-5-9/index.html">What's New</a>
+      <a class="top-link" href="../../../history/index.html">News &amp; History</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-trigger" type="button" data-search-open aria-label="Search documentation and API">
+        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg><span>Search docs, API…</span><kbd>Ctrl K</kbd>
+      </button>
+      <button class="icon-btn theme-toggle" type="button" id="theme-toggle" aria-label="Toggle color theme" title="Toggle dark / light theme">
+        <svg class="icon icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" /></svg><svg class="icon icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page-shell" style="padding-top:0">
+<div class="app-layout">
+<aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+  <div class="sidebar-head">
+    <span class="sidebar-title">Documentation</span>
+    <button class="icon-btn sidebar-close" id="sidebar-close" aria-label="Close navigation"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></svg></button>
+  </div>
+  <div class="sidebar-search">
+    <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg>
+    <input class="sidebar-filter" id="sidebar-filter" type="search" placeholder="Filter 79 guides…" aria-label="Filter navigation" autocomplete="off">
+  </div>
+  <nav aria-label="Guides">
+    <details class="nav-section accent-cyan" data-nav-section="start" open>
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+  <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" />
+  <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" />
+  <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" /></svg></span>
+        <span class="nav-label">Getting Started</span>
+        <span class="nav-count">6</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/start/overview/index.html" data-slug="start/overview">Start Here: Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/start/install-setup/index.html" data-slug="start/install-setup">Install &amp; Set Up Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/start/editor-tour/index.html" data-slug="start/editor-tour">Unreal Editor Tour &amp; Viewport Controls<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/start/first-project/index.html" data-slug="start/first-project">Create Your First 5.9 Project<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/start/end-to-end-mini-game/index.html" data-slug="start/end-to-end-mini-game">End-to-End Mini-Game: Blank Project to Packaged Build<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link active" href="../../../docs/start/learning-paths/index.html" data-slug="start/learning-paths">Learning Paths<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-fuchsia" data-nav-section="release">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" /></svg></span>
+        <span class="nav-label">5.9 Release</span>
+        <span class="nav-count">4</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/release/whats-new-5-9/index.html" data-slug="release/whats-new-5-9">What's New in Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/release/release-notes/index.html" data-slug="release/release-notes">Unreal Engine 5.9 Release Notes Digest<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/release/migration-5-8-to-5-9/index.html" data-slug="release/migration-5-8-to-5-9">Migrating to 5.9: Upgrade Checklist &amp; Breaking Changes<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/release/upgrade-5-8-to-5-9/index.html" data-slug="release/upgrade-5-8-to-5-9">5.8 → 5.9 Checklist<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-violet" data-nav-section="editor">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1" />
+  <rect width="7" height="5" x="14" y="3" rx="1" />
+  <rect width="7" height="9" x="14" y="12" rx="1" />
+  <rect width="7" height="5" x="3" y="16" rx="1" /></svg></span>
+        <span class="nav-label">Unreal Editor</span>
+        <span class="nav-count">8</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/editor/content-browser-assets/index.html" data-slug="editor/content-browser-assets">Content Browser &amp; Asset Management<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/actors-levels-outliner/index.html" data-slug="editor/actors-levels-outliner">Actors, Levels &amp; the Outliner<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/play-in-editor/index.html" data-slug="editor/play-in-editor">Play In Editor, Simulation &amp; Debugging<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/python-scripting/index.html" data-slug="editor/python-scripting">Editor Automation with Python<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/unreal-assistant-mcp/index.html" data-slug="editor/unreal-assistant-mcp">Unreal Assistant &amp; Unreal MCP<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/unreal-canvas/index.html" data-slug="editor/unreal-canvas">Unreal Canvas<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/lore-version-control/index.html" data-slug="editor/lore-version-control">Lore Version Control &amp; Workflow<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/asset-import-modeling/index.html" data-slug="editor/asset-import-modeling">3D Asset Import &amp; In-Editor Modeling Tools<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-amber" data-nav-section="blueprints">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2" />
+  <path d="M7 11v4a2 2 0 0 0 2 2h4" />
+  <rect width="8" height="8" x="13" y="13" rx="2" /></svg></span>
+        <span class="nav-label">Blueprints</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/blueprints/overview/index.html" data-slug="blueprints/overview">Blueprints Overview &amp; Editor<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/language-fundamentals/index.html" data-slug="blueprints/language-fundamentals">Blueprint Language Fundamentals<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/advanced-patterns/index.html" data-slug="blueprints/advanced-patterns">Advanced Blueprint Patterns<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/hands-on-hud/index.html" data-slug="blueprints/hands-on-hud">Hands-On: Build a HUD with UMG &amp; Blueprints<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/hands-on-interaction/index.html" data-slug="blueprints/hands-on-interaction">Hands-On: A Reusable Interaction System<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-blue" data-nav-section="cpp">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1" />
+  <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1" /></svg></span>
+        <span class="nav-label">C++ Programming</span>
+        <span class="nav-count">8</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/cpp/getting-started/index.html" data-slug="cpp/getting-started">C++ Getting Started in UE 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/reflection-and-macros/index.html" data-slug="cpp/reflection-and-macros">Reflection: UCLASS, UPROPERTY, UFUNCTION &amp; UHT<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/architecture-and-lifecycle/index.html" data-slug="cpp/architecture-and-lifecycle">UObject, AActor, Components &amp; Lifecycle<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/strings-containers-memory/index.html" data-slug="cpp/strings-containers-memory">Strings, Containers &amp; Memory<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/delegates-interfaces/index.html" data-slug="cpp/delegates-interfaces">Delegates, Interfaces &amp; Subsystems<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/cookbook/index.html" data-slug="cpp/cookbook">C++ Cookbook: Recipes for Gameplay<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/build-debugging/index.html" data-slug="cpp/build-debugging">Build Rules, Modules &amp; Debugging<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/performance-style/index.html" data-slug="cpp/performance-style">C++ Style &amp; Performance<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-emerald" data-nav-section="gameplay">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11" />
+  <line x1="8" x2="8" y1="9" y2="13" />
+  <line x1="15" x2="15.01" y1="12" y2="12" />
+  <line x1="18" x2="18.01" y1="10" y2="10" />
+  <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5" /></svg></span>
+        <span class="nav-label">Gameplay Systems</span>
+        <span class="nav-count">11</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/gameplay/framework/index.html" data-slug="gameplay/framework">Gameplay Framework<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/enhanced-input/index.html" data-slug="gameplay/enhanced-input">Enhanced Input in 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/ability-system/index.html" data-slug="gameplay/ability-system">Gameplay Ability System (GAS)<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/save-load/index.html" data-slug="gameplay/save-load">Saving &amp; Loading<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/networking/index.html" data-slug="gameplay/networking">Multiplayer &amp; Networking<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/physics-collision/index.html" data-slug="gameplay/physics-collision">Physics &amp; Collision<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/ai-navigation/index.html" data-slug="gameplay/ai-navigation">AI, Behavior Trees &amp; Navigation<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/state-tree-mass/index.html" data-slug="gameplay/state-tree-mass">StateTree, Mass &amp; Mass Characters<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/data-assets-tables/index.html" data-slug="gameplay/data-assets-tables">Data Assets, Data Tables &amp; Asset Manager<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/cameras-cine-camera/index.html" data-slug="gameplay/cameras-cine-camera">Cameras &amp; Cine Camera<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/blueprint-cpp-cookbook/index.html" data-slug="gameplay/blueprint-cpp-cookbook">Blueprint ↔ C++ Cookbook<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-pink" data-nav-section="rendering">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m14.31 8 5.74 9.94" />
+  <path d="M9.69 8h11.48" />
+  <path d="m7.38 12 5.74-9.94" />
+  <path d="M9.69 16 3.95 6.06" />
+  <path d="M14.31 16H2.83" />
+  <path d="m16.62 12-5.74 9.94" /></svg></span>
+        <span class="nav-label">Rendering &amp; VFX</span>
+        <span class="nav-count">9</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/rendering/overview/index.html" data-slug="rendering/overview">How Unreal Engine 5.9 Renders a Frame<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/lumen/index.html" data-slug="rendering/lumen">Lumen Global Illumination &amp; Reflections<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/nanite/index.html" data-slug="rendering/nanite">Nanite Virtualized Geometry<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/materials/index.html" data-slug="rendering/materials">Materials &amp; Substrate<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/lighting-postprocess/index.html" data-slug="rendering/lighting-postprocess">Lighting, Atmosphere &amp; Post Process<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/niagara/index.html" data-slug="rendering/niagara">Niagara Visual Effects<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/gaussian-splats/index.html" data-slug="rendering/gaussian-splats">Gaussian Splats in 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/web-rendering/index.html" data-slug="rendering/web-rendering">Web Export &amp; the WebGPU Renderer<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/chaos-cloth-groom/index.html" data-slug="rendering/chaos-cloth-groom">Chaos Destruction, Cloth &amp; Groom (Hair)<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-orange" data-nav-section="animation">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.296 3.464 3.02 3.956" />
+  <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z" />
+  <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+  <path d="m6.18 5.276 3.1 3.899" /></svg></span>
+        <span class="nav-label">Animation &amp; Film</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/animation/overview/index.html" data-slug="animation/overview">Animation Pipeline Overview<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/animation-blueprints/index.html" data-slug="animation/animation-blueprints">Animation Blueprints &amp; State Machines<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/sequencer/index.html" data-slug="animation/sequencer">Sequencer &amp; Cinematics<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/control-rig-metahuman/index.html" data-slug="animation/control-rig-metahuman">Control Rig, MetaHuman &amp; GaiA<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/skeletal-mesh/index.html" data-slug="animation/skeletal-mesh">Skeletal Mesh Pipeline &amp; 5.9 Updates<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-teal" data-nav-section="audio-ui">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10v3" />
+  <path d="M6 6v11" />
+  <path d="M10 3v18" />
+  <path d="M14 8v7" />
+  <path d="M18 5v13" />
+  <path d="M22 10v3" /></svg></span>
+        <span class="nav-label">Audio &amp; UI</span>
+        <span class="nav-count">4</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/audio-ui/audio/index.html" data-slug="audio-ui/audio">Audio Mixer, Cues &amp; Modulation<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/audio-ui/metasounds/index.html" data-slug="audio-ui/metasounds">MetaSounds<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/audio-ui/umg-slate/index.html" data-slug="audio-ui/umg-slate">UMG, Slate &amp; Common UI<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/audio-ui/viewmodel-commonui/index.html" data-slug="audio-ui/viewmodel-commonui">UMG ViewModel &amp; In-World Widgets in 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-lime" data-nav-section="world">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.557 12.585 3.161 3.1a1 1 0 0 0 1.475-.082l1.835-2.248a1 1 0 0 1 1.49-.068l1.407 1.438a1 1 0 0 0 1.347.076l3.821-3.114" />
+  <path d="M9.895 2.553a1 1 0 0 0-1.777-.021l-.06.135-6 17A1 1 0 0 0 3.001 21h18a1 1 0 0 0 .941-1.336l-5-14a1 1 0 0 0-1.717-.296l-1.208 1.993a1 1 0 0 1-1.752-.067z" /></svg></span>
+        <span class="nav-label">World Building</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/world/world-partition/index.html" data-slug="world/world-partition">World Partition, Streaming &amp; Data Layers<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/landscape-foliage/index.html" data-slug="world/landscape-foliage">Landscape &amp; Foliage<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/pcg/index.html" data-slug="world/pcg">Procedural Content Generation (PCG)<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/instancing-large-worlds/index.html" data-slug="world/instancing-large-worlds">Instancing &amp; Large Worlds<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/virtual-production/index.html" data-slug="world/virtual-production">Virtual Production &amp; Movie Render Graph<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-red" data-nav-section="build">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V12" />
+  <path d="m16 17 2 2 4-4" />
+  <path d="M21 11.127V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.32-.753" />
+  <path d="M3.29 7 12 12l8.71-5" />
+  <path d="m7.5 4.27 8.997 5.148" /></svg></span>
+        <span class="nav-label">Build &amp; Ship</span>
+        <span class="nav-count">7</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/build/packaging/index.html" data-slug="build/packaging">Packaging, Cooking &amp; Shipping<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/web-export/index.html" data-slug="build/web-export">Packaging for WebAssembly<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/automation-testing/index.html" data-slug="build/automation-testing">Automation &amp; Testing<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/profiling-insights/index.html" data-slug="build/profiling-insights">Profiling with Unreal Insights<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/debugging-troubleshooting/index.html" data-slug="build/debugging-troubleshooting">Debugging &amp; Common Errors<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/mobile-xr/index.html" data-slug="build/mobile-xr">Mobile &amp; XR (OpenXR) Development<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/localization/index.html" data-slug="build/localization">Localization &amp; Internationalization<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-indigo" data-nav-section="reference">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1" />
+  <path d="M7 3v18" />
+  <path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z" /></svg></span>
+        <span class="nav-label">Reference</span>
+        <span class="nav-count">7</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/reference/api-guide/index.html" data-slug="reference/api-guide">C++ API Guide &amp; API Explorer<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/shortcuts/index.html" data-slug="reference/shortcuts">Keyboard Shortcuts for Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/console-commands-cvars/index.html" data-slug="reference/console-commands-cvars">Console Commands &amp; CVars for UE 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/cvar-console-finder/index.html" data-slug="reference/cvar-console-finder">CVar &amp; Command Finder<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/glossary/index.html" data-slug="reference/glossary">Unreal Engine 5.9 Glossary<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/sources-and-gaps/index.html" data-slug="reference/sources-and-gaps">Sources, Methodology &amp; Coverage Gaps<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/blueprint-node-reference/index.html" data-slug="reference/blueprint-node-reference">Blueprint Node Quick Reference<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+  </nav>
+  <div class="sidebar-foot">
+    <strong>Unreal Engine 5.9.0</strong>
+    <p>Released December 10, 2026. Built from Epic’s 5.9 docs, release notes, and the locally installed engine.</p>
+    <a href="../../../docs/reference/sources-and-gaps/index.html">Sources &amp; coverage gaps <svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a>
+    <a class="sidebar-foot-history" href="../../../history/index.html"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18h-5" />
+  <path d="M18 14h-8" />
+  <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2" />
+  <rect width="8" height="4" x="10" y="6" rx="1" /></svg> News &amp; update history</a>
+  </div>
+</aside>
+<div class="sidebar-scrim" id="sidebar-scrim"></div>
+<div class="docs-main">
+<div class="reading-progress"><span id="reading-progress-bar"></span></div>
+<div class="doc-layout">
+<article class="doc accent-cyan" data-slug="start/learning-paths">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../../index.html">Docs</a><svg class="icon sep" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+    <a href="../../../docs/start/overview/index.html">Getting Started</a><svg class="icon sep" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+    <span class="current">Guided Learning Paths &amp; Progress Tracker</span>
+  </nav>
+  <header class="doc-header">
+    <div class="doc-eyebrow"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+  <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" />
+  <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" />
+  <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" /></svg> Getting Started · Interactive</div>
+    <h1>Guided Learning Paths &amp; Progress Tracker</h1>
+    <p class="lead">Four curated Unreal Engine 5.9 learning tracks—Zero to First Game, Coming from Godot or Unity, Blueprint to C++, and Graphics, Worlds &amp; Performance—with browser-saved checkboxes and progress bars.</p>
+    <div class="doc-meta">
+      <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" /></svg> 5 min read</span>
+      <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" /></svg> 1,180 words</span>
+      <span class="meta-pill">Beginner</span>
+      <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
+  <path d="M16 2v3" />
+  <rect x="3" y="3" width="18" height="18" rx="2" />
+  <path d="M3 9h18" /></svg> Updated 2026-12-26</span>
+      <button class="copy-md-btn" type="button" data-copy-md="../../../raw/start/learning-paths.md" title="Copy this guide as clean Markdown for AI tools"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg> <span>Copy as Markdown</span></button>
+      <button class="read-state-btn" type="button" data-mark-read="start/learning-paths"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" /></svg> <span>Mark as read</span></button>
+    </div>
+  </header>
+  <div class="prose" id="doc-content">
+<p>Unreal Engine 5.9 covers everything from visual scripting and C++ gameplay architecture to Lumen, Nanite, and large-world streaming. Rather than reading guides in alphabetical order, pick the track below that matches your background and goal. Check off each step as you finish it—your completion state is stored locally in your browser via <code>localStorage</code>, so you can return anytime and pick up right where you left off.</p>
+<div class="interactive-tool lp-widget" data-learning-paths="ue59-learning-paths-v1">
+  <div class="progress-banner">
+    <div class="progress-meta">
+      <div class="progress-title">Overall Learning Progress</div>
+      <div class="progress-stats" data-lp-summary=""><strong>0</strong> / 39 steps completed (0%)</div>
+    </div>
+    <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="39" aria-valuenow="0" data-lp-bar-wrap="">
+      <div class="progress-fill" data-lp-bar="" style="width:0%"></div>
+    </div>
+    <div class="progress-actions">
+      <button type="button" class="tool-reset-btn" data-lp-reset="">Reset Progress</button>
+    </div>
+  </div>
+  <section class="lp-track accent-cyan" data-lp-track-card="zero-to-first-game">
+    <div class="lp-track-head">
+      <div>
+        <div class="lp-track-meta">
+          <span class="lp-audience">Complete Beginner</span>
+          <span class="lp-duration">1–2 weeks</span>
+        </div>
+        <h3 id="1-zero-to-first-game"><a class="heading-anchor" href="#1-zero-to-first-game" aria-label="Link to 1. Zero to First Game">#</a>1. Zero to First Game</h3>
+        <p class="lp-track-intro">Start from a clean install of Unreal Engine 5.9 and build your way to a playable, packaged mini-game using the editor, Blueprints, Enhanced Input, and UMG.</p>
+      </div>
+      <div class="lp-track-progress">
+        <span class="lp-track-count" data-lp-track-count="zero-to-first-game">0 / 10 completed</span>
+        <div class="progress-track sm"><div class="progress-fill" data-lp-track-bar="zero-to-first-game" style="width:0%"></div></div>
+      </div>
+    </div>
+    <div class="lp-steps">
+      <div class="lp-step" data-lp-step="z1">
+        <label class="lp-check-wrap">
+          <input type="checkbox" class="lp-box" data-lp-id="z1" data-lp-track="zero-to-first-game">
+          <span class="lp-check" aria-hidden="true"></span>
+          <span class="lp-num">01</span>
+        </label>
+        <div class="lp-step-body">
+          <a class="lp-step-link" href="../../start/install-setup/index.html">Install &amp; Set Up UE 5.9</a>
+          <p class="lp-step-desc">Install Unreal Engine 5.9, verify your GPU/SDK setup, and configure editor preferences.</p>
+        </div>
+      </div>
+      <div class="lp-step" data-lp-step="z2">
+        <label class="lp-check-wrap">
+          <input type="checkbox" class="lp-box" data-lp-id="z2" data-lp-track="zero-to-first-game">
+          <span class="lp-check" aria-hidden="true"></span>
+          <span class="lp-num">02</span>
+        </label>
+        <div class="lp-step-body">
+          <a class="lp-step-link" href="../../start/first-project/index.html">Create Your First Project</a>
+          <p class="lp-step-desc">Pick the right template, understand .uproject layout, and configure starter content.</p>
+        </div>
+      </div>
+      <div class="lp-step" data-lp-step="z3">
+        <label class="lp-check-wrap">
+          <input type="checkbox" class="lp-box" data-lp-id="z3" data-lp-track="zero-to-first-game">
+          <span class="lp-check" aria-hidden="true"></span>
+          <span class="lp-num">03</span>
+        </label>
+        <div class="lp-step-body">
+          <a class="lp-step-link" href="../../start/editor-tour/index.html">Unreal Editor Tour</a>
+          <p class="lp-step-desc">Master viewport navigation, Outliner, Details panel, and Content Drawer shortcuts.</p>
+        </div>
+      </div>
+      <div class="lp-step" data-lp-step="z4">
+        <label class="lp-check-wrap">
+          <input type="checkbox" class="lp-box" data-lp-id="z4" data-lp-track="zero-to-first-game">
+          <span class="lp-check" aria-hidden="true"></span>
+          <span class="lp-num">04</span>
+        </label>
+        <div class="lp-step-body">
+          <a class="lp-step-link" href="../../editor/actors-levels-outliner/index.html">Actors, Levels &amp; Outliner</a>
+          <p class="lp-step-desc">Place, transform, group, and organize Actors and components inside a level.</p>
+        </div>
+      </div>
+      <div class="lp-step" data-lp-step="z5">
+        <label class="lp-check-wrap">
+          <input type="checkbox" class="lp-box" data-lp-id="z5" data-lp-track="zero-to-first-game">
+          <span class="lp-check" aria-hidden="true"></span>
+          <span class="lp-num">05</span>
+        </label>
+        <div class="lp-step-body">
+          <a class="lp-step-link" href="../../blueprints/overview/index.html">Blueprints Overview</a>
+          <p class="lp-step-desc">Understand Blueprint classes, Event Graphs, variables, and execution flow.</p>
+        </div>
+      </div>
+      <div class="lp-step" data-lp-step="z6">
+        <label class="lp-check-wrap">
+          <input type="checkbox" class="lp-box" data-lp-id="z6" data-lp-track="zero-to-first-game">
+          <span class="lp-check" aria-hidden="true"></span>
+          <span class="lp-num">06</span>
+        </label>
+        <div class="lp-step-body">
+          <a class="lp-step-link" href="../../gameplay/enhanced-input/index.html">Enhanced Input</a>
+          <p class="lp-step-desc">Map keyboard, mouse, and gamepad actions using Input Actions and Mapping Contexts.</p>
+        </div>
+      </div>
+      <div class="lp-step" data-lp-step="z7">
+        <label class="lp-check-wrap">
+          <input type="checkbox" class="lp-box" data-lp-id="z7" data-lp-track="zero-to-first-game">
+          <span class="lp-check" aria-hidden="true"></span>
+          <span class="lp-num">07</span>
+        </label>
+        <div class="lp-step-body">
+          <a class="lp-step-link" href="../../blueprints/hands-on-interaction/index.html">Hands-On: Interaction System</a>
+          <p class="lp-step-desc">Build a reusable Blueprint Interface interaction system for doors, pickups, and switches.</p>
+        </div>
+      </div>
+      <div class="lp-step" data-lp-step="z8">
+        <label class="lp-check-wrap">
+          <input type="checkbox" class="lp-box" data-lp-id="z8" data-lp-track="zero-to-first-game">
+          <span class="lp-check" aria-hidden="true"></span>
+          <span class="lp-num">08</span>
+        </label>
+        <div class="lp-step-body">
+          <a class="lp-step-link" href="../../blueprints/hands-on-hud/index.html">Hands-On: Player HUD</a>
+          <p class="lp-step-desc">Create a UMG HUD widget displaying health, prompts, and objectives.</p>
+        </div>
+      </div>
+      <div class="lp-step" data-lp-step="z9">
+        <label class="lp-check-wrap">
+          <input type="checkbox" class="lp-box" data-lp-id="z9" data-lp-track="zero-to-first-game">
+          <span class="lp-check" aria-hidden="true"></span>
+          <span class="lp-num">09</span>
+        </label>
+        <div class="lp-step-body">
+          <a class="lp-step-link" href="../../start/end-to-end-mini-game/index.html">End-to-End Mini-Game</a>
+          <p class="lp-step-desc">Tie gameplay loop, win/loss state, audio, and UI together into a complete playable slice.</p>
+        </div>
+      </div>
+      <div class="lp-step" data-lp-step="z10">
+        <label class="lp-check-wrap">
+          <input type="checkbox" class="lp-box" data-lp-id="z10" data-lp-track="zero-to-first-game">
+          <span class="lp-check" aria-hidden="true"></span>
+          <span class="lp-num">10</span>
+        </label>
+        <div class="lp-step-body">
+          <a class="lp-step-link" href="../../build/packaging/index.html">Packaging &amp; Shipping</a>
+          <p class="lp-step-desc">Cook content and package a standalone executable build you can share and test.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="lp-track accent-emerald" data-lp-track-card="godot-unity-switchers">
+    <div class="lp-track-head">
+      <div>
+        <div class="lp-track-meta">
+          <span class="lp-audience">Engine Switchers</span>
+          <span class="lp-duration">1 week</span>
+        </div>
+        <h3 id="2-coming-from-godot-or-unity"><a class="heading-anchor" href="#2-coming-from-godot-or-unity" aria-label="Link to 2. Coming from Godot or Unity">#</a>2. Coming from Godot or Unity</h3>
+        <p class="lp-track-intro">Translate your mental model from Godot Nodes/Scenes or Unity GameObjects/Prefabs to Unreal's Actor/Component hierarchy, Gameplay Framework, and asset pipeline.</p>
+      </div>
+      <div class="lp-track-progress">
+        <span class="lp-track-count" data-lp-track-count="godot-unity-switchers">0 / 9 completed</span>
+        <div class="progress-track sm"><div class="progress-fill" data-lp-track-bar="godot-unity-switchers" style="width:0%"></div></div>
+      </div>
+    </div>
+    <div class="lp-steps">
+      <div class="lp-step" data-lp-step="g1">
+        <label class="lp-check-wrap">
+          <input type="checkbox" class="lp-box" data-lp-id="g1" data-lp-track="godot-unity-switchers">
+          <span class="lp-check" aria-hidden="true"></span>
+          <span class="lp-num">01</span>
+        </label>
+        <div class="lp-step-body">
+          <a class="lp-step-link" href="../../start/overview/index.html">Unreal 5.9 Mental Model &amp; Overview</a>
+          <p class="lp-step-desc">Map Godot Scenes / Unity Prefabs to UE Actors, Blueprints, Levels, and Subsystems.</p>
+        </div>
+      </div>
+      <div class="lp-step" data-lp-step="g2">
+        <label class="lp-check-wrap">
+          <input type="checkbox" class="lp-box" data-lp-id="g2" data-lp-track="godot-unity-switchers">
+          <span class="lp-check" aria-hidden="true"></span>
+          <span class="lp-num">02</span>
+        </label>
+        <div class="lp-step-body">
+          <a class="lp-step-link" href="../../editor/content-browser-assets/index.html">Content Browser &amp; Assets</a>
+          <p class="lp-step-desc">Learn how .uasset packages, redirectors, and Soft Object References work.</p>
+        </div>
+      </div>
+      <div class="lp-step" data-lp-step="g3">
+        <label class="lp-check-wrap">
+          <input type="checkbox" class="lp-box" data-lp-id="g3" data-lp-track="godot-unity-switchers">
+          <span class="lp-check" aria-hidden="true"></span>
+          <span class="lp-num">03</span>
+        </label>
+        <div class="lp-step-body">
+          <a class="lp-step-link" href="../../editor/asset-import-modeling/index.html">Asset Import &amp; Modeling Mode</a>
+          <p class="lp-step-desc">Import GLB/FBX/USD meshes through Interchange and edit geometry inside UE 5.9.</p>
+        </div>
+      </div>
+      <div class="lp-step" data-lp-step="g4">
+        <label class="lp-check-wrap">
+          <input type="checkbox" class="lp-box" data-lp-id="g4" data-lp-track="godot-unity-switchers">
+          <span class="lp-check" aria-hidden="true"></span>
+          <span class="lp-num">04</span>
+        </label>
+        <div class="lp-step-body">
+          <a class="lp-step-link" href="../../gameplay/framework/index.html">Gameplay Framework</a>
+          <p class="lp-step-desc">Understand GameMode, GameState, PlayerController, Pawn, Character, and GameInstance.</p>
+        </div>
+      </div>
+      <div class="lp-step" data-lp-step="g5">
+        <label class="lp-check-wrap">
+          <input type="checkbox" class="lp-box" data-lp-id="g5" data-lp-track="godot-unity-switchers">
+          <span class="lp-check" aria-hidden="true"></span>
+          <span class="lp-num">05</span>
+        </label>
+        <div class="lp-step-body">
+          <a class="lp-step-link" href="../../gameplay/physics-collision/index.html">Physics &amp; Collision</a>
+          <p class="lp-step-desc">Configure Chaos collision channels, object responses, traces, and overlap events.</p>
+        </div>
+      </div>
+      <div class="lp-step" data-lp-step="g6">
+        <label class="lp-check-wrap">
+          <input type="checkbox" class="lp-box" data-lp-id="g6" data-lp-track="godot-unity-switchers">
+          <span class="lp-check" aria-hidden="true"></span>
+          <span class="lp-num">06</span>
+        </label>
+        <div class="lp-step-body">
+          <a class="lp-step-link" href="../../gameplay/data-assets-tables/index.html">Data Assets &amp; Data Tables</a>
+          <p class="lp-step-desc">Structure ScriptableObject / Resource-style game data with PrimaryDataAssets and DataTables.</p>
+        </div>
+      </div>
+      <div class="lp-step" data-lp-step="g7">
+        <label class="lp-check-wrap">
+          <input type="checkbox" class="lp-box" data-lp-id="g7" data-lp-track="godot-unity-switchers">
+          <span class="lp-check" aria-hidden="true"></span>
+          <span class="lp-num">07</span>
+        </label>
+        <div class="lp-step-body">
+          <a class="lp-step-link" href="../../gameplay/save-load/index.html">Save &amp; Load Systems</a>
+          <p class="lp-step-desc">Serialize player progress cleanly with USaveGame objects and async slot saves.</p>
+        </div>
+      </div>
+      <div class="lp-step" data-lp-step="g8">
+        <label class="lp-check-wrap">
+          <input type="checkbox" class="lp-box" data-lp-id="g8" data-lp-track="godot-unity-switchers">
+          <span class="lp-check" aria-hidden="true"></span>
+          <span class="lp-num">08</span>
+        </label>
+        <div class="lp-step-body">
+          <a class="lp-step-link" href="../../audio-ui/umg-slate/index.html">UMG &amp; Slate UI</a>
+          <p class="lp-step-desc">Build responsive menus and HUDs with Common UI, anchors, and event-driven bindings.</p>
+        </div>
+      </div>
+      <div class="lp-step" data-lp-step="g9">
+        <label class="lp-check-wrap">
+          <input type="checkbox" class="lp-box" data-lp-id="g9" data-lp-track="godot-unity-switchers">
+          <span class="lp-check" aria-hidden="true"></span>
+          <span class="lp-num">09</span>
+        </label>
+        <div class="lp-step-body">
+          <a class="lp-step-link" href="../../gameplay/blueprint-cpp-cookbook/index.html">Blueprint ↔ C++ Pattern Cookbook</a>
+          <p class="lp-step-desc">See everyday gameplay patterns side by side in Blueprint and C++.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="lp-track accent-blue" data-lp-track-card="blueprint-to-cpp">
+    <div class="lp-track-head">
+      <div>
+        <div class="lp-track-meta">
+          <span class="lp-audience">Gameplay Programmers</span>
+          <span class="lp-duration">2–3 weeks</span>
+        </div>
+        <h3 id="3-blueprint-to-c"><a class="heading-anchor" href="#3-blueprint-to-c" aria-label="Link to 3. Blueprint to C++">#</a>3. Blueprint to C++</h3>
+        <p class="lp-track-intro">Transition from visual scripting into idiomatic Unreal C++—learning UHT reflection macros, garbage-collected memory, delegates, GAS, and multiplayer replication.</p>
+      </div>
+      <div class="lp-track-progress">
+        <span class="lp-track-count" data-lp-track-count="blueprint-to-cpp">0 / 10 completed</span>
+        <div class="progress-track sm"><div class="progress-fill" data-lp-track-bar="blueprint-to-cpp" style="width:0%"></div></div>
+      </div>
+    </div>
+    <div class="lp-steps">
+      <div class="lp-step" data-lp-step="c1">
+        <label class="lp-check-wrap">
+          <input type="checkbox" class="lp-box" data-lp-id="c1" data-lp-track="blueprint-to-cpp">
+          <span class="lp-check" aria-hidden="true"></span>
+          <span class="lp-num">01</span>
+        </label>
+        <div class="lp-step-body">
+          <a class="lp-step-link" href="../../cpp/getting-started/index.html">C++ Getting Started &amp; Toolchain</a>
+          <p class="lp-step-desc">Set up Visual Studio / Rider / Xcode, Live Coding, and your first C++ Actor class.</p>
+        </div>
+      </div>
+      <div class="lp-step" data-lp-step="c2">
+        <label class="lp-check-wrap">
+          <input type="checkbox" class="lp-box" data-lp-id="c2" data-lp-track="blueprint-to-cpp">
+          <span class="lp-check" aria-hidden="true"></span>
+          <span class="lp-num">02</span>
+        </label>
+        <div class="lp-step-body">
+          <a class="lp-step-link" href="../../cpp/reflection-and-macros/index.html">Reflection &amp; Macros</a>
+          <p class="lp-step-desc">Master UCLASS, UPROPERTY, UFUNCTION, USTRUCT, and how to expose C++ cleanly to Blueprints.</p>
+        </div>
+      </div>
+      <div class="lp-step" data-lp-step="c3">
+        <label class="lp-check-wrap">
+          <input type="checkbox" class="lp-box" data-lp-id="c3" data-lp-track="blueprint-to-cpp">
+          <span class="lp-check" aria-hidden="true"></span>
+          <span class="lp-num">03</span>
+        </label>
+        <div class="lp-step-body">
+          <a class="lp-step-link" href="../../cpp/architecture-and-lifecycle/index.html">Architecture &amp; Object Lifecycle</a>
+          <p class="lp-step-desc">Trace Constructor, PostInitializeComponents, BeginPlay, Tick, EndPlay, and Subsystems.</p>
+        </div>
+      </div>
+      <div class="lp-step" data-lp-step="c4">
+        <label class="lp-check-wrap">
+          <input type="checkbox" class="lp-box" data-lp-id="c4" data-lp-track="blueprint-to-cpp">
+          <span class="lp-check" aria-hidden="true"></span>
+          <span class="lp-num">04</span>
+        </label>
+        <div class="lp-step-body">
+          <a class="lp-step-link" href="../../cpp/strings-containers-memory/index.html">Strings, Containers &amp; Memory</a>
+          <p class="lp-step-desc">Use FString, FName, FText, TArray, TMap, TObjectPtr, and TWeakObjectPtr safely with GC.</p>
+        </div>
+      </div>
+      <div class="lp-step" data-lp-step="c5">
+        <label class="lp-check-wrap">
+          <input type="checkbox" class="lp-box" data-lp-id="c5" data-lp-track="blueprint-to-cpp">
+          <span class="lp-check" aria-hidden="true"></span>
+          <span class="lp-num">05</span>
+        </label>
+        <div class="lp-step-body">
+          <a class="lp-step-link" href="../../cpp/delegates-interfaces/index.html">Delegates &amp; Interfaces</a>
+          <p class="lp-step-desc">Decouple systems with dynamic multicast delegates and UInterface contracts.</p>
+        </div>
+      </div>
+      <div class="lp-step" data-lp-step="c6">
+        <label class="lp-check-wrap">
+          <input type="checkbox" class="lp-box" data-lp-id="c6" data-lp-track="blueprint-to-cpp">
+          <span class="lp-check" aria-hidden="true"></span>
+          <span class="lp-num">06</span>
+        </label>
+        <div class="lp-step-body">
+          <a class="lp-step-link" href="../../gameplay/blueprint-cpp-cookbook/index.html">Blueprint ↔ C++ Pattern Cookbook</a>
+          <p class="lp-step-desc">Compare line traces, timers, delegates, Enhanced Input, Gameplay Tags, and RPCs.</p>
+        </div>
+      </div>
+      <div class="lp-step" data-lp-step="c7">
+        <label class="lp-check-wrap">
+          <input type="checkbox" class="lp-box" data-lp-id="c7" data-lp-track="blueprint-to-cpp">
+          <span class="lp-check" aria-hidden="true"></span>
+          <span class="lp-num">07</span>
+        </label>
+        <div class="lp-step-body">
+          <a class="lp-step-link" href="../../cpp/cookbook/index.html">Unreal C++ Cookbook</a>
+          <p class="lp-step-desc">Apply practical C++ recipes for spawning, timers, async asset loading, and logging.</p>
+        </div>
+      </div>
+      <div class="lp-step" data-lp-step="c8">
+        <label class="lp-check-wrap">
+          <input type="checkbox" class="lp-box" data-lp-id="c8" data-lp-track="blueprint-to-cpp">
+          <span class="lp-check" aria-hidden="true"></span>
+          <span class="lp-num">08</span>
+        </label>
+        <div class="lp-step-body">
+          <a class="lp-step-link" href="../../gameplay/networking/index.html">Networking &amp; Multiplayer</a>
+          <p class="lp-step-desc">Implement Server Authority, ReplicatedUsing (RepNotify), and Server/Client/Multicast RPCs.</p>
+        </div>
+      </div>
+      <div class="lp-step" data-lp-step="c9">
+        <label class="lp-check-wrap">
+          <input type="checkbox" class="lp-box" data-lp-id="c9" data-lp-track="blueprint-to-cpp">
+          <span class="lp-check" aria-hidden="true"></span>
+          <span class="lp-num">09</span>
+        </label>
+        <div class="lp-step-body">
+          <a class="lp-step-link" href="../../gameplay/ability-system/index.html">Gameplay Ability System (GAS)</a>
+          <p class="lp-step-desc">Build scalable abilities, attributes, Gameplay Effects, and Gameplay Tags.</p>
+        </div>
+      </div>
+      <div class="lp-step" data-lp-step="c10">
+        <label class="lp-check-wrap">
+          <input type="checkbox" class="lp-box" data-lp-id="c10" data-lp-track="blueprint-to-cpp">
+          <span class="lp-check" aria-hidden="true"></span>
+          <span class="lp-num">10</span>
+        </label>
+        <div class="lp-step-body">
+          <a class="lp-step-link" href="../../cpp/build-debugging/index.html">Build &amp; Debugging C++</a>
+          <p class="lp-step-desc">Configure Build.cs modules, debug crashes, and inspect symbols with Unreal Insights.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="lp-track accent-pink" data-lp-track-card="graphics-worlds-perf">
+    <div class="lp-track-head">
+      <div>
+        <div class="lp-track-meta">
+          <span class="lp-audience">Technical Artists &amp; Rendering</span>
+          <span class="lp-duration">2–3 weeks</span>
+        </div>
+        <h3 id="4-graphics-worlds-and-performance"><a class="heading-anchor" href="#4-graphics-worlds-and-performance" aria-label="Link to 4. Graphics, Worlds &amp; Performance">#</a>4. Graphics, Worlds &amp; Performance</h3>
+        <p class="lp-track-intro">Master UE 5.9's visual and large-world pipeline—Lumen, Nanite, Substrate materials, MegaLights, Niagara, World Partition, PCG, and frame-time profiling.</p>
+      </div>
+      <div class="lp-track-progress">
+        <span class="lp-track-count" data-lp-track-count="graphics-worlds-perf">0 / 10 completed</span>
+        <div class="progress-track sm"><div class="progress-fill" data-lp-track-bar="graphics-worlds-perf" style="width:0%"></div></div>
+      </div>
+    </div>
+    <div class="lp-steps">
+      <div class="lp-step" data-lp-step="w1">
+        <label class="lp-check-wrap">
+          <input type="checkbox" class="lp-box" data-lp-id="w1" data-lp-track="graphics-worlds-perf">
+          <span class="lp-check" aria-hidden="true"></span>
+          <span class="lp-num">01</span>
+        </label>
+        <div class="lp-step-body">
+          <a class="lp-step-link" href="../../rendering/overview/index.html">Rendering Architecture Overview</a>
+          <p class="lp-step-desc">Understand UE 5.9's deferred/forward paths, TSR, and frame render passes.</p>
+        </div>
+      </div>
+      <div class="lp-step" data-lp-step="w2">
+        <label class="lp-check-wrap">
+          <input type="checkbox" class="lp-box" data-lp-id="w2" data-lp-track="graphics-worlds-perf">
+          <span class="lp-check" aria-hidden="true"></span>
+          <span class="lp-num">02</span>
+        </label>
+        <div class="lp-step-body">
+          <a class="lp-step-link" href="../../rendering/nanite/index.html">Nanite Virtualized Geometry</a>
+          <p class="lp-step-desc">Author high-density meshes, foliage, and displacement without manual LOD chains.</p>
+        </div>
+      </div>
+      <div class="lp-step" data-lp-step="w3">
+        <label class="lp-check-wrap">
+          <input type="checkbox" class="lp-box" data-lp-id="w3" data-lp-track="graphics-worlds-perf">
+          <span class="lp-check" aria-hidden="true"></span>
+          <span class="lp-num">03</span>
+        </label>
+        <div class="lp-step-body">
+          <a class="lp-step-link" href="../../rendering/lumen/index.html">Lumen GI &amp; Reflections</a>
+          <p class="lp-step-desc">Tune software vs. hardware ray tracing, surface cache cards, and reflection roughness.</p>
+        </div>
+      </div>
+      <div class="lp-step" data-lp-step="w4">
+        <label class="lp-check-wrap">
+          <input type="checkbox" class="lp-box" data-lp-id="w4" data-lp-track="graphics-worlds-perf">
+          <span class="lp-check" aria-hidden="true"></span>
+          <span class="lp-num">04</span>
+        </label>
+        <div class="lp-step-body">
+          <a class="lp-step-link" href="../../rendering/materials/index.html">Materials &amp; Substrate</a>
+          <p class="lp-step-desc">Build layered PBR and Substrate materials while controlling instruction and GBuffer cost.</p>
+        </div>
+      </div>
+      <div class="lp-step" data-lp-step="w5">
+        <label class="lp-check-wrap">
+          <input type="checkbox" class="lp-box" data-lp-id="w5" data-lp-track="graphics-worlds-perf">
+          <span class="lp-check" aria-hidden="true"></span>
+          <span class="lp-num">05</span>
+        </label>
+        <div class="lp-step-body">
+          <a class="lp-step-link" href="../../rendering/lighting-postprocess/index.html">Lighting, MegaLights &amp; Post-Process</a>
+          <p class="lp-step-desc">Configure Virtual Shadow Maps, MegaLights, exposure, and post-process volumes.</p>
+        </div>
+      </div>
+      <div class="lp-step" data-lp-step="w6">
+        <label class="lp-check-wrap">
+          <input type="checkbox" class="lp-box" data-lp-id="w6" data-lp-track="graphics-worlds-perf">
+          <span class="lp-check" aria-hidden="true"></span>
+          <span class="lp-num">06</span>
+        </label>
+        <div class="lp-step-body">
+          <a class="lp-step-link" href="../../rendering/niagara/index.html">Niagara VFX</a>
+          <p class="lp-step-desc">Author GPU/CPU particle emitters, Niagara Fluids, and data interfaces.</p>
+        </div>
+      </div>
+      <div class="lp-step" data-lp-step="w7">
+        <label class="lp-check-wrap">
+          <input type="checkbox" class="lp-box" data-lp-id="w7" data-lp-track="graphics-worlds-perf">
+          <span class="lp-check" aria-hidden="true"></span>
+          <span class="lp-num">07</span>
+        </label>
+        <div class="lp-step-body">
+          <a class="lp-step-link" href="../../world/world-partition/index.html">World Partition &amp; Streaming</a>
+          <p class="lp-step-desc">Divide open worlds into streaming cells, Data Layers, and HLODs.</p>
+        </div>
+      </div>
+      <div class="lp-step" data-lp-step="w8">
+        <label class="lp-check-wrap">
+          <input type="checkbox" class="lp-box" data-lp-id="w8" data-lp-track="graphics-worlds-perf">
+          <span class="lp-check" aria-hidden="true"></span>
+          <span class="lp-num">08</span>
+        </label>
+        <div class="lp-step-body">
+          <a class="lp-step-link" href="../../world/pcg/index.html">PCG Framework</a>
+          <p class="lp-step-desc">Scatter biomes, props, and structures procedurally with editor and runtime PCG graphs.</p>
+        </div>
+      </div>
+      <div class="lp-step" data-lp-step="w9">
+        <label class="lp-check-wrap">
+          <input type="checkbox" class="lp-box" data-lp-id="w9" data-lp-track="graphics-worlds-perf">
+          <span class="lp-check" aria-hidden="true"></span>
+          <span class="lp-num">09</span>
+        </label>
+        <div class="lp-step-body">
+          <a class="lp-step-link" href="../../build/profiling-insights/index.html">Profiling &amp; Unreal Insights</a>
+          <p class="lp-step-desc">Diagnose CPU vs. GPU bottlenecks using stat unit, ProfileGPU, and Unreal Insights traces.</p>
+        </div>
+      </div>
+      <div class="lp-step" data-lp-step="w10">
+        <label class="lp-check-wrap">
+          <input type="checkbox" class="lp-box" data-lp-id="w10" data-lp-track="graphics-worlds-perf">
+          <span class="lp-check" aria-hidden="true"></span>
+          <span class="lp-num">10</span>
+        </label>
+        <div class="lp-step-body">
+          <a class="lp-step-link" href="../../reference/cvar-console-finder/index.html">CVar &amp; Console Command Finder</a>
+          <p class="lp-step-desc">Keep essential Lumen, Nanite, VSM, PSO, and stat profiling commands at your fingertips.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><h2 id="how-to-pick-the-right-track"><a class="heading-anchor" href="#how-to-pick-the-right-track" aria-label="Link to How to Pick the Right Track">#</a>How to Pick the Right Track</h2>
+<ul>
+<li><strong>New to game engines or new to Unreal?</strong> Start with <strong>Zero to First Game</strong>. It avoids C++ compiler setup on day one and gets you shipping a playable Blueprint mini-game quickly so the editor feels familiar before you dive deeper.</li>
+<li><strong>Experienced in Godot or Unity?</strong> Choose <strong>Coming from Godot or Unity</strong>. It skips generic game-dev basics and focuses immediately on the concepts that differ most in Unreal: the Gameplay Framework (<code>GameMode</code> vs. <code>PlayerController</code> vs. <code>Pawn</code>), <code>.uasset</code> packaging, Data Assets, and Chaos collision channels.</li>
+<li><strong>Comfortable with Blueprints and ready for native code?</strong> Follow <strong>Blueprint to C++</strong>. You will learn why Unreal uses <code>UCLASS</code>/<code>UPROPERTY</code> macros for garbage collection and serialization, how to expose C++ cleanly back to designers, and how to compare everyday patterns side by side.</li>
+<li><strong>Focused on visuals, environments, or frame-rate budgets?</strong> Take <strong>Graphics, Worlds &amp; Performance</strong>. It pairs rendering fundamentals (Nanite, Lumen, Substrate, MegaLights) directly with profiling tools so every visual upgrade stays within your frame budget.</li>
+</ul>
+<h2 id="study-tips-for-retaining-unreal-engine-5-9"><a class="heading-anchor" href="#study-tips-for-retaining-unreal-engine-5-9" aria-label="Link to Study Tips for Retaining Unreal Engine 5.9">#</a>Study Tips for Retaining Unreal Engine 5.9</h2>
+<ol>
+<li><strong>Build a sandbox project alongside your track.</strong> Create one scratch UE 5.9 project with Starter Content enabled and test every guide's example inside a dedicated level map (<code>L_InputTest</code>, <code>L_TraceTest</code>, <code>L_LumenTest</code>).</li>
+<li><strong>Use the Copy as Markdown button when working with AI coding assistants.</strong> Every guide page now includes a one-click <strong>Copy as Markdown</strong> button at the top, and the entire documentation set is indexed in <code>llms.txt</code> so you can keep your assistant grounded in verified UE 5.9 APIs instead of outdated UE4 patterns.</li>
+<li><strong>Profile early, not at the end.</strong> Even in beginner prototypes, get in the habit of opening the PIE console (<code>~</code>) and typing <code>stat unit</code> so you develop an intuition for Game Thread vs. GPU time.</li>
+<li><strong>Mix Blueprints and C++ intentionally.</strong> Shipping UE 5.9 projects rarely use 100% Blueprint or 100% C++. Put heavy math, core base classes, replication, and data structures in C++, and let Blueprints handle level wiring, asset references, UI layout, and rapid iteration.</li>
+</ol>
+<p>When you finish a track, explore the <a href="../../../docs/reference/api-guide/index.html">C++ API Explorer</a>, bookmark the <a href="../../../docs/reference/cvar-console-finder/index.html">CVar &amp; Console Command Finder</a>, or check <a href="../../../docs/release/whats-new-5-9/index.html">What's New in 5.9</a> to adopt the newest 5.9 workflows.</p>
+
+  </div>
+  <div class="doc-footer">
+    <div class="doc-tags"><span class="label">Tags</span><span class="tag-chip">learning-paths</span><span class="tag-chip">beginner</span><span class="tag-chip">godot</span><span class="tag-chip">unity</span><span class="tag-chip">blueprints</span><span class="tag-chip">cpp</span><span class="tag-chip">rendering</span><span class="tag-chip">progress</span></div>
+    <div class="source-box"><h4><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg> Official sources for this guide</h4><ul><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-9-documentation?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Unreal Engine 5.9 Documentation — Epic Developer Community</a></li></ul></div>
+    <nav class="prev-next" aria-label="Previous and next guide">
+    <a class="pn-card prev" href="../../../docs/start/end-to-end-mini-game/index.html"><span class="pn-label"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" /></svg> Previous</span><strong>End-to-End Mini-Game: Blank Project to Packaged Build</strong></a>
+    <a class="pn-card next" href="../../../docs/release/whats-new-5-9/index.html"><span class="pn-label">Next <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg></span><strong>What's New in Unreal Engine 5.9</strong></a>
+  </nav>
+  </div>
+</article>
+<aside class="toc" aria-label="On this page">
+  <div class="toc-title"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01" />
+  <path d="M3 12h.01" />
+  <path d="M3 19h.01" />
+  <path d="M8 5h13" />
+  <path d="M8 12h13" />
+  <path d="M8 19h13" /></svg> On this page</div>
+  <ul class="toc-list"><li class="toc-h3"><a href="#1-zero-to-first-game" data-toc-link="1-zero-to-first-game">1. Zero to First Game</a></li><li class="toc-h3"><a href="#2-coming-from-godot-or-unity" data-toc-link="2-coming-from-godot-or-unity">2. Coming from Godot or Unity</a></li><li class="toc-h3"><a href="#3-blueprint-to-c" data-toc-link="3-blueprint-to-c">3. Blueprint to C++</a></li><li class="toc-h3"><a href="#4-graphics-worlds-and-performance" data-toc-link="4-graphics-worlds-and-performance">4. Graphics, Worlds &amp; Performance</a></li><li class="toc-h2"><a href="#how-to-pick-the-right-track" data-toc-link="how-to-pick-the-right-track">How to Pick the Right Track</a></li><li class="toc-h2"><a href="#study-tips-for-retaining-unreal-engine-5-9" data-toc-link="study-tips-for-retaining-unreal-engine-5-9">Study Tips for Retaining Unreal Engine 5.9</a></li></ul>
+  <div class="toc-progress">
+    <strong>Reading progress</strong>
+    <span id="toc-progress-label">0%</span>
+    <div class="bar"><i id="toc-progress-bar"></i></div>
+  </div>
+</aside>
+</div>
+</div>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.5v8.2C5 16.6 7.9 20 12 20s7-3.4 7-7.3V4.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M9.2 8.2v4.4c0 1.6.9 2.7 2.3 3.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".72"/><circle cx="18.4" cy="5.1" r="1.7" fill="currentColor"/></svg></span><span class="brand-text">Unreal 5.9 <small>Docs</small></span></a>
+      <p>A clean, colorful, searchable field manual for Unreal Engine 5.9 — editor, Blueprints, C++, rendering, animation, audio, UI, world building, and shipping.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Learn</h4>
+      <ul>
+        <li><a href="../../../docs/start/overview/index.html">Start here</a></li>
+        <li><a href="../../../learn/index.html">Learning paths</a></li>
+        <li><a href="../../../docs/release/whats-new-5-9/index.html">What’s new in 5.9</a></li>
+        <li><a href="../../../docs/blueprints/overview/index.html">Blueprints</a></li>
+        <li><a href="../../../docs/cpp/getting-started/index.html">C++ programming</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="../../../api/index.html">API Explorer</a></li>
+        <li><a href="../../../docs/editor/unreal-assistant-mcp/index.html">Unreal Assistant &amp; MCP</a></li>
+        <li><a href="../../../docs/rendering/lumen/index.html">Lumen &amp; Nanite</a></li>
+        <li><a href="../../../docs/gameplay/enhanced-input/index.html">Enhanced Input</a></li>
+        <li><a href="../../../docs/build/packaging/index.html">Packaging &amp; shipping</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Reference</h4>
+      <ul>
+        <li><a href="../../../docs/reference/shortcuts/index.html">Shortcuts</a></li>
+        <li><a href="../../../docs/reference/cvar-console-finder/index.html">CVar &amp; Command Finder</a></li>
+        <li><a href="../../../docs/reference/console-commands-cvars/index.html">Console commands</a></li>
+        <li><a href="../../../docs/reference/glossary/index.html">Glossary</a></li>
+        <li><a href="../../../docs/reference/sources-and-gaps/index.html">Sources &amp; gaps</a></li>
+        <li><a href="../../../history/index.html">News &amp; update history</a></li>
+        <li><a href="../../../search/index.html">Search</a></li>
+        <li><a href="../../../llms.txt">llms.txt (AI index)</a> · <a href="../../../llms-full.txt">Full</a></li>
+        <li><a href="../../../feed.xml">RSS Feed</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>Unofficial community documentation for Unreal Engine 5.9. Unreal Engine is a trademark of Epic Games, Inc. Not affiliated with or endorsed by Epic Games.</p>
+    <p>Version 5.9.0 · Built December 2026 · <a href="../../../history/index.html">News &amp; history</a> · <a href="../../../feed.xml">RSS</a> · <a href="../../../llms.txt">llms.txt</a> · <a href="../../../llms-full.txt">llms-full.txt</a></p>
+  </div>
+</footer>
+</div>
+<div class="palette-overlay" id="palette-overlay" role="dialog" aria-modal="true" aria-label="Search documentation">
+  <div class="palette" role="combobox" aria-expanded="true" aria-haspopup="listbox">
+    <div class="palette-input-row">
+      <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg>
+      <input class="palette-input" id="palette-input" type="text" placeholder="Search guides, headings, C++ classes…" autocomplete="off" spellcheck="false" aria-controls="palette-results" aria-label="Search query">
+      <kbd class="palette-esc">Esc</kbd>
+    </div>
+    <div class="palette-filters" role="tablist" aria-label="Filter results">
+      <button class="pf-btn active" data-palette-filter="all" role="tab" aria-selected="true">All</button>
+      <button class="pf-btn" data-palette-filter="docs" role="tab" aria-selected="false">Guides</button>
+      <button class="pf-btn" data-palette-filter="api" role="tab" aria-selected="false">API <span class="pf-count">64k</span></button>
+      <span class="palette-hint">↑↓ navigate · ↵ open · Ctrl K</span>
+    </div>
+    <div class="palette-results" id="palette-results" role="listbox"></div>
+    <div class="palette-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> select</span><span><kbd>↵</kbd> open</span><span><kbd>Esc</kbd> close</span>
+      <span class="spacer"></span>
+      <a href="../../../search/index.html" style="color:inherit">Open full search page →</a>
+    </div>
+  </div>
+</div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+  <button class="lb-close" type="button" id="lightbox-close" aria-label="Close image preview"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></svg></button>
+  <img alt="">
+</div>
+<script defer src="../../../assets/js/site.js"></script>
+</body>
+</html>

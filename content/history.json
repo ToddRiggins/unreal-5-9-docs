@@ -1,6 +1,45 @@
 [
   {
     "date": "2026-12-26",
+    "title": "Six Major Docs Upgrades: AI llms.txt, CVar Finder, 5.8→5.9 Checklist, Learning Paths, BP↔C++ Cookbook & RSS",
+    "summary": "Added AI-ready llms.txt / llms-full.txt with one-click Copy as Markdown on every guide, a searchable 110-command UE 5.9 CVar Finder, an interactive 5.8 → 5.9 Upgrade Checklist, 4 guided Learning Paths with browser-saved progress, a Side-by-Side Blueprint ↔ C++ Pattern Cookbook, and an auto-generated RSS 2.0 feed.",
+    "changes": [
+      {
+        "slug": "reference/cvar-console-finder",
+        "label": "New interactive CVar & Console Command Finder with 110 verified UE 5.9 commands across Lumen, Nanite, Substrate, MegaLights, Niagara, Mass, PSO, World Partition, Audio, Physics, and stat profiling"
+      },
+      {
+        "slug": "release/upgrade-5-8-to-5-9",
+        "label": "New interactive UE 5.8 → 5.9 Upgrade & Breaking Changes Checklist with browser-saved progress covering SDK/toolchain bumps, MegaLights & Substrate shifts, C++ deprecations, and Python 3.13"
+      },
+      {
+        "slug": "start/learning-paths",
+        "label": "New Guided Learning Paths guide featuring 4 curated tracks (Zero to First Game, Coming from Godot/Unity, Blueprint to C++, Graphics & Performance) with localStorage progress tracking"
+      },
+      {
+        "slug": "gameplay/blueprint-cpp-cookbook",
+        "label": "New Side-by-Side Blueprint ↔ C++ Pattern Cookbook pairing 6 UE5 Blueprint SVG diagrams with idiomatic UE 5.9 C++ (line traces, timers, delegates, Enhanced Input, Gameplay Tags, RepNotify & Server RPC)"
+      },
+      {
+        "label": "AI-ready llms.txt, llms-full.txt, and dist/raw/*.md exports generated on every build, plus a one-click Copy as Markdown button on every guide page"
+      },
+      {
+        "label": "Auto-generated RSS 2.0 feed (feed.xml) from history.json with RSS autodiscovery in <head> and subscribe links in Latest News and the Update Archive"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Unreal Engine 5.9 Release Notes",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-9-release-notes?application_version=5.9"
+      },
+      {
+        "title": "Unreal Engine 5.9 Documentation",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-9-documentation?application_version=5.9"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-26",
     "title": "New Front-Page Latest News Feed and Monthly News & Archive",
     "summary": "Added a Latest News column to the right side of the front page showing the five newest updates as cards, each with its date, heading, short summary, and links to the guides it added or changed. The Update History page is now the News & Update Archive: a vertical list of news cards with a month dropdown that shows how many cards each month has, filters the list instantly, and keeps the chosen month in the page link so it can be shared. Both are generated from the same update log, so every future daily update appears automatically as the newest news card.",
     "changes": [

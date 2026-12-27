@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Unreal Engine 5.9 Docs — News &amp; Updates</title>
+    <link>https://toddriggins.github.io/unreal-5-9-docs/</link>
+    <description>Daily verified Unreal Engine 5.9 documentation updates, new guides, and engine release notes.</description>
+    <language>en-us</language>
+    <lastBuildDate>Sat, 26 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <atom:link href="https://toddriggins.github.io/unreal-5-9-docs/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Six Major Docs Upgrades: AI llms.txt, CVar Finder, 5.8→5.9 Checklist, Learning Paths, BP↔C++ Cookbook &amp; RSS</title>
+      <link>https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-26</link>
+      <guid isPermaLink="true">https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-26</guid>
+      <pubDate>Sat, 26 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Added AI-ready llms.txt / llms-full.txt with one-click Copy as Markdown on every guide, a searchable 110-command UE 5.9 CVar Finder, an interactive 5.8 → 5.9 Upgrade Checklist, 4 guided Learning Paths with browser-saved progress, a Side-by-Side Blueprint ↔ C++ Pattern Cookbook, and an auto-generated RSS 2.0 feed.
+
+- CVar &amp; Command Finder: New interactive CVar &amp; Console Command Finder with 110 verified UE 5.9 commands across Lumen, Nanite, Substrate, MegaLights, Niagara, Mass, PSO, World Partition, Audio, Physics, and stat profiling
+- 5.8 → 5.9 Checklist: New interactive UE 5.8 → 5.9 Upgrade &amp; Breaking Changes Checklist with browser-saved progress covering SDK/toolchain bumps, MegaLights &amp; Substrate shifts, C++ deprecations, and Python 3.13
+- Learning Paths: New Guided Learning Paths guide featuring 4 curated tracks (Zero to First Game, Coming from Godot/Unity, Blueprint to C++, Graphics &amp; Performance) with localStorage progress tracking
+- Blueprint ↔ C++ Cookbook: New Side-by-Side Blueprint ↔ C++ Pattern Cookbook pairing 6 UE5 Blueprint SVG diagrams with idiomatic UE 5.9 C++ (line traces, timers, delegates, Enhanced Input, Gameplay Tags, RepNotify &amp; Server RPC)
+- AI-ready llms.txt, llms-full.txt, and dist/raw/*.md exports generated on every build, plus a one-click Copy as Markdown button on every guide page
+- Auto-generated RSS 2.0 feed (feed.xml) from history.json with RSS autodiscovery in &lt;head&gt; and subscribe links in Latest News and the Update Archive</description>
+    </item>
+    <item>
+      <title>New Front-Page Latest News Feed and Monthly News &amp; Archive</title>
+      <link>https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-26-1</link>
+      <guid isPermaLink="true">https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-26-1</guid>
+      <pubDate>Sat, 26 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Added a Latest News column to the right side of the front page showing the five newest updates as cards, each with its date, heading, short summary, and links to the guides it added or changed. The Update History page is now the News &amp; Update Archive: a vertical list of news cards with a month dropdown that shows how many cards each month has, filters the list instantly, and keeps the chosen month in the page link so it can be shared. Both are generated from the same update log, so every future daily update appears automatically as the newest news card.
+
+- Front page: right-side Latest News column with the 5 most recent news cards and a &quot;View all&quot; button for the latest month; the hero pill now shows the current guide count
+- News &amp; Update Archive: the History page (same history/ address) now lists news cards with a Month archive dropdown, per-month card counts, an All months option, and shareable ?month= links
+- Navigation: the top bar, sidebar, and footer now label the page &quot;News &amp; History&quot;</description>
+    </item>
+    <item>
+      <title>Added 8 New Unreal Engine 5.9 Guides, Lazy-Loaded Search &amp; Mobile History Link</title>
+      <link>https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-26-2</link>
+      <guid isPermaLink="true">https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-26-2</guid>
+      <pubDate>Sat, 26 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Expanded the manual from 67 to 75 guides with eight comprehensive beginner-to-advanced guides covering data-driven design, Interchange &amp; Modeling Mode, Cameras &amp; Cine Camera, Mobile &amp; OpenXR, Chaos Destruction/Cloth/Groom, Localization, a Blueprint Node Quick Reference, and an end-to-end mini-game tutorial from blank project to packaged build. Also lazy-loaded search-index.js so pages no longer download ~1 MB on every view, and added an always-visible Update history link to the footer bottom row for mobile visitors.
+
+- Data Assets, Data Tables &amp; Asset Manager: Data Assets, Data Tables &amp; Asset Manager: UDataAsset vs. UPrimaryDataAsset, UDataTable &amp; UCurveTable, hard vs. soft references, Asset Bundles, and async loading with Blueprint diagrams
+- 3D Asset Import &amp; In-Editor Modeling Tools: 3D Asset Import &amp; In-Editor Modeling Tools: Interchange Framework (FBX, glTF/GLB, USD, OBJ), Static Mesh Nanite/LODs/collision/sockets, and in-editor Modeling Mode &amp; UV tools
+- Cameras &amp; Cine Camera: Cameras &amp; Cine Camera: USpringArmComponent, APlayerCameraManager view targets and blends, Camera Shakes &amp; Modifiers, and UCineCameraComponent filmback/focus/lookat tracking
+- Mobile &amp; XR (OpenXR) Development: Mobile &amp; XR (OpenXR) Development: Android/iOS Mobile Forward vs. Deferred rendering, touch input, packaging/signing, and OpenXR VR Pawn setup, Enhanced Input, Instanced Stereo, and comfort guidelines
+- Chaos Destruction, Cloth &amp; Groom (Hair): Chaos Destruction, Cloth &amp; Groom (Hair): Fracture Mode &amp; Geometry Collections, Damage Thresholds &amp; Fields, Panel Cloth Editor / Dataflow cloth, and Alembic Groom hair strands/cards/meshes
+- Localization &amp; Internationalization: Localization &amp; Internationalization: FText vs. FString/FName, String Tables, Localization Dashboard (.po/.locres), runtime culture switching, packaging settings, and pseudolocalization
+- Blueprint Node Quick Reference: Blueprint Node Quick Reference: scannable cheat sheet covering Flow Control, Timers &amp; Latent nodes, Actor lifecycle, Casting vs. Interfaces, Traces, Math, Arrays/Maps/Sets, and Debugging with 3 Blueprint diagrams
+- End-to-End Mini-Game: Blank Project to Packaged Build: End-to-End Mini-Game: Blank Project to Packaged Build: complete Coin Rush walkthrough tying together Enhanced Input, pickups with audio/VFX, GameMode countdown timer, UMG HUD, SaveGame high scores, and standalone Windows packaging with 4 Blueprint diagrams
+- Site UX: lazy-loaded search-index.js on demand when opening search instead of eagerly on every page load, and added an Update history link to the footer bottom row for mobile navigation</description>
+    </item>
+    <item>
+      <title>Documented UE 5.9 GaiA / Kimodo &amp; AnimGenOffline Setup, Hardware Placement, and MCP Scripting APIs</title>
+      <link>https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-25</link>
+      <guid isPermaLink="true">https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-25</guid>
+      <pubDate>Fri, 25 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Verified and added official Unreal Engine 5.9 C++ API reference details for the experimental GaiA animation generation system (Kimodo and AnimGenOffline plugins): per-user Editor Preferences &gt; Plugins &gt; Kimodo setup, Hugging Face token authentication for the gated meta-llama/Meta-Llama-3-8B-Instruct text encoder, GPU (CUDA) vs. CPU and 4-bit NF4 text-encoder placement options, Sequencer AnimGenOffline dropdown actions and built-in trajectory generators, UKimodoPoseGenerator target channels, and UKimodoScriptingSubsystem Python/Unreal MCP tools.
+
+- Sequencer &amp; Cinematics: Sequencer &amp; Cinematics: documented UKimodoSettings (Editor Preferences &gt; Plugins &gt; Kimodo, Hugging Face meta-llama/Meta-Llama-3-8B-Instruct token and HF_TOKEN fallback, disk cache and idle unload), EKimodoModelPlacement / EKimodoTextEncoderPlacement / EKimodoTextEncoderPrecision (GPU CUDA vs. CPU, VRAM/System RAM/CPU residency, 4-bit NF4), Sequencer AnimGenOffline dropdown (FAnimGenOfflineMenuActions), built-in trajectory generators, UKimodoPoseGenerator target channels/guardrails, and UKimodoScriptingSubsystem Python + Unreal MCP tools
+- Control Rig, MetaHuman &amp; GaiA: Control Rig, Modular Rigs &amp; MetaHuman: updated the GaiA / Kimodo section with verified 5.9 Hugging Face text-encoder setup, CUDA/CPU and 4-bit NF4 placement options, and IToolsetProvider Python/Unreal MCP scripting details, narrowing the remaining coverage gap to the unpublished narrative UI walkthrough and minimum VRAM figures</description>
+    </item>
+    <item>
+      <title>Documented UE 5.9 Python AI Agent Toolsets/Skills and PCG + Unreal MCP Workflow</title>
+      <link>https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-24</link>
+      <guid isPermaLink="true">https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-24</guid>
+      <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Added verified official Unreal Engine 5.9 documentation for running and authoring Python toolsets and agent skills through Unreal MCP (PythonScriptingTools, @toolset_registry.tool_call, @agent_skill, Toolset Registry skill filtering) and for LLM-driven PCG workflows (PCGToolset, Data View attribute inspection, Semantic Search context, and all eight built-in PCG agent skills), and synced coverage-gap callouts to reflect newly documented ControlRigPhysics and MCP references.
+
+- Unreal Assistant &amp; Unreal MCP: Unreal Assistant &amp; Unreal MCP: added official 5.9 PythonScriptingTools (execute_python, search_symbols, get_symbol, grep_stubs, await call_tool), Python toolset authoring (@unreal.uclass, @toolset_registry.tool_call, Registration, ModelContextProtocol.RefreshTools), and @agent_skill / Toolset Registry allow-block configuration
+- Procedural Content Generation (PCG): Procedural Content Generation (PCG): added the official 5.9 PCG + Unreal MCP workflow covering PCGToolset, EditorToolset selection context, Semantic Search indexing, Example Graph Directories, Data View attribute inspection, and all eight built-in PCG agent skills
+- Sources, Methodology &amp; Coverage Gaps: What&apos;s New in 5.9, Start Here, and Sources &amp; Coverage Gaps: updated coverage-gap notes to reflect the documented ControlRigPhysics C++ API and Python/PCG Unreal MCP workflows while keeping remaining unverified gaps explicit</description>
+    </item>
+    <item>
+      <title>Documented UE 5.9 nDisplay Movie Render Graph nodes and ControlRigPhysics API</title>
+      <link>https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-23</link>
+      <guid isPermaLink="true">https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-23</guid>
+      <pubDate>Wed, 23 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Verified and added official Unreal Engine 5.9 C++ API reference details to resolve the nDisplay ICVFX Movie Render Graph coverage gap and expand Modular Control Rig Physics coverage: the two nDisplay MRG render pass nodes (UDisplayClusterMovieGraphDeferredRenderPassNode and UDisplayClusterMovieGraphPathTracerRenderPassNode) with all properties and output/stereo/EXR enums, plus the ControlRigPhysics plugin&apos;s four hierarchy component structs, solver settings, and RigVM authoring/runtime units.
+
+- Virtual Production &amp; Movie Render Graph: Virtual Production &amp; Movie Render Graph: documented UDisplayClusterMovieGraphDeferredRenderPassNode and UDisplayClusterMovieGraphPathTracerRenderPassNode from DisplayClusterMoviePipeline, including actor/node/viewport selection, Warp Blend &amp; ICVFX compositing toggles, OCIO, output methods, overscan/stereo modes, and multi-layer EXR grouping
+- Control Rig, MetaHuman &amp; GaiA: Control Rig, Modular Rigs &amp; MetaHuman: documented the official 5.9 ControlRigPhysics API—FRigPhysicsSolverComponent, FRigPhysicsBodyComponent, FRigPhysicsJointComponent, FRigPhysicsControlComponent, FRigPhysicsSolverSettings (simulation spaces, world collision modes, reset thresholds), and construction/runtime FRigUnit_* RigVM nodes</description>
+    </item>
+    <item>
+      <title>Resolved UE 5.9 coverage gaps for GAS Gameplay Effect Components and Mass Characters tuning</title>
+      <link>https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-22</link>
+      <guid isPermaLink="true">https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-22</guid>
+      <pubDate>Tue, 22 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Verified and added official Unreal Engine 5.9 C++ API reference details to close two &quot;Can&apos;t find information&quot; gaps: all 12 built-in UGameplayEffectComponent subclasses with their exact Details-panel DisplayName labels and UPROPERTY fields, and the Mass Characters selective pawn-replication API (UMassCharacterSelectivePawnReplicationTrait, FMassCharacterClientConfig, FMassCharacterCVarRegistry, and server-side clamp bindings).
+
+- Gameplay Ability System (GAS): Gameplay Ability System (GAS): documented all 12 UE 5.9 UGameplayEffectComponent subclasses with their exact Details-panel DisplayName labels, UPROPERTY names/types, and shared-asset/no-runtime-state architecture rules
+- StateTree, Mass &amp; Mass Characters: StateTree, Mass &amp; Mass Characters: documented the official 5.9 MassCharactersRuntime selective pawn-replication API—UMassCharacterSettings, UGameFeatureAction_MassCharactersSetup, UMassCharacterSelectivePawnReplicationTrait, FMassCharacterClientConfig fields, mass.characters.* / mass.characters.&lt;Prefix&gt;.* CVar registry, and FMassCharacterClientConfigBindings server clamp ranges</description>
+    </item>
+    <item>
+      <title>Resolved UE 5.9 coverage gaps for Dynamic Wind (Nanite Foliage) and Niagara Data Channels</title>
+      <link>https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-21</link>
+      <guid isPermaLink="true">https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-21</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Verified and added official Unreal Engine 5.9 documentation details to close two &quot;Can&apos;t find information&quot; gaps: the full Dynamic Wind for Nanite Foliage setup, import workflows (PVE, USD, JSON), force/push-capsule/volume components, Wind Mass Viewer, and debug CVars; and the Niagara Data Channels architecture (Data Channel Asset, Islands continuous-listener system setup, and Blueprint writer).
+
+- Nanite Virtualized Geometry: Nanite Virtualized Geometry: documented the official 5.9 Dynamic Wind workflow—enabling the plugin and r.Nanite.Foliage, PVE/USD/JSON wind-data import (and its import-only group limitation), Skeletal Mesh Asset User Data &amp; Simulation Group settings, Dynamic Wind Force / Push Capsule / External Velocity Volume components, Wind Mass Viewer, and debug CVars
+- Niagara Visual Effects: Niagara Visual Effects: documented the official 5.9 Niagara Data Channels architecture—Niagara Data Channel Asset (Islands extents/pool size, payload variable types, spawned system list), continuous-listener Niagara System setup (Infinite Loop Behavior, Complete if Unused, read/spawn Scratchpad modules), and Blueprint writer flow</description>
+    </item>
+    <item>
+      <title>Resolved UE 5.9 packaging versioning coverage gap from official Project Settings &amp; API docs</title>
+      <link>https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-20</link>
+      <guid isPermaLink="true">https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-20</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Verified and added official Unreal Engine 5.9 documentation for project and packaging version metadata—replacing the &quot;Can&apos;t find information&quot; gap in Packaging, Cooking &amp; Shipping with the Project Version setting, HTTP Chunk Install Data Version, Deterministic Shader Code Order, and FNetworkVersion::SetProjectVersion.
+
+- Packaging, Cooking &amp; Shipping: Packaging, Cooking &amp; Shipping: documented Project Settings &gt; Project &gt; Description &gt; About &gt; Project Version (UGeneralProjectSettings::ProjectVersion), Project &gt; Packaging &gt; HTTP Chunk Install Data Version and Deterministic Shader Code Order, and FNetworkVersion::SetProjectVersion()</description>
+    </item>
+    <item>
+      <title>Resolved 3 coverage gaps from official UE 5.9 docs: Lumen Performance, PSO Precaching, and Substrate</title>
+      <link>https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-18</link>
+      <guid isPermaLink="true">https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-18</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Verified and added official Unreal Engine 5.9 documentation details to close three &quot;Can&apos;t find information&quot; gaps: the full Lumen scalability tiers and per-pass CVar reference (including Lumen Lite for Switch 2 and medium-spec PCs), the packaged-build PSO Precaching CVar and loading-screen reference, and the complete Substrate node catalog and migration caveats.
+
+- Lumen Global Illumination &amp; Reflections: Lumen Global Illumination &amp; Reflections: added the 5.9 scalability table (Cinematic through Low, including Lumen Lite Irradiance Field Gather), per-pass CVar reference (Scene Lighting, Radiance Cache, Screen Probe Gather, Reflections, SWRT/HWRT), and Async Compute profiling guidance
+- Debugging &amp; Common Errors: Debugging &amp; Common Errors: added PSO Precaching for packaged builds, covering core CVars, ProxyCreationDelayStrategy, FShaderPipelineCache::NumPrecompilesRemaining() loading-screen checks, driver cache/memory controls, and precompile thread pool options
+- Materials &amp; Substrate: Materials &amp; Substrate: added the 5.9 Substrate node catalog (BSDFs, Operators, Building Blocks, Extras, Helpers) and migration/Beta caveats (compile-time compatibility, permanent one-way conversion, Blendable vs. Adaptive GBuffer tradeoffs)</description>
+    </item>
+    <item>
+      <title>Beginner editor basics, all Blueprint types, and Blueprint-to-C++ migration</title>
+      <link>https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-17</link>
+      <guid isPermaLink="true">https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-17</guid>
+      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Filled in beginner-to-advanced gaps: a plain-English panel glossary in the editor tour, a clearer Asset/Actor/Component and component-hierarchy breakdown, the complete list of Blueprint asset types with a C++ vs. Blueprint comparison and the standard hybrid architecture (plus a new diagram, 66 site-wide), and a step-by-step guide to migrating Blueprint logic to C++.
+
+- Unreal Editor Tour &amp; Viewport Controls: Editor Tour: added a &quot;What Every Core Panel Means&quot; quick reference covering the Level Viewport, Content Drawer/Content Browser, Outliner, Details, World Settings, Toolbar, Place Actors / Quick Add, and Output Log / Message Log
+- Actors, Levels &amp; the Outliner: Actors, Levels &amp; the Outliner: added Asset vs. Actor vs. Component with everyday examples, the UActorComponent / USceneComponent / UPrimitiveComponent hierarchy, and Root Component
+- Blueprints Overview &amp; Editor: Blueprints Overview: expanded the Blueprint types table (Data-Only, Interface, Function Library, Macro Library, Editor Utility, and specialized Animation, Widget, and Control Rig Blueprints), replaced the comparison with a C++ layer vs. Blueprint layer table, and added the 3-step hybrid architecture with a child-Blueprint diagram
+- Reflection: UCLASS, UPROPERTY, UFUNCTION &amp; UHT: Reflection &amp; Macros: added &quot;Migrating Logic from Blueprint to C++&quot; with when to migrate, a 5-step reparenting workflow with the name-collision tip, and a paired C++/Blueprint pickup counter example
+- Advanced Blueprint Patterns: Advanced Blueprint Patterns: linked to the new migration guide</description>
+    </item>
+    <item>
+      <title>Node-graph diagrams for UE&apos;s other visual editors: 11 new graphs (65 site-wide)</title>
+      <link>https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-17-11</link>
+      <guid isPermaLink="true">https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-17-11</guid>
+      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Extended the diagram renderer beyond Blueprints to the Material Editor, MetaSounds, PCG, StateTree, Behavior Trees, and Niagara, with editor-specific pin types (audio, trigger, material channels, PCG points, surfaces, and splines) and stack layouts. 11 new zoomable SVG graphs across 6 guides bring the site to 65 diagrams. Fixes caught along the way are listed below.
+
+- Materials &amp; Substrate: Materials: 3 diagrams (PBR master material with Texture Sample Parameters and a packed ORM texture; runtime Create Dynamic Material Instance with Set Scalar/Vector Parameter Value; Substrate Slab BSDF into Front Material)
+- Materials &amp; Substrate: Materials fix: the Blueprint steps now note that the mesh component&apos;s Create Dynamic Material Instance already applies the instance; only the Kismet Material Library version needs Set Material
+- MetaSounds: MetaSounds: 2 diagrams (MSS_Impact with Random Get, Wave Player, and volume applied after the player; two layers with Mono Mixer and Trigger Accumulator)
+- Procedural Content Generation (PCG): PCG: 2 diagrams (Landscape scatter with slope filtering via Normal To Density and Density Filter; spline fence with Spline Sampler in Distance mode)
+- Procedural Content Generation (PCG): PCG fix: three weight-1 Static Mesh Spawner entries give about 33% each, not 25%
+- StateTree, Mass &amp; Mass Characters: StateTree: 1 diagram (example guard tree with Root selection order and OnEvent / OnStateSucceeded / OnStateCompleted transitions)
+- AI, Behavior Trees &amp; Navigation: AI &amp; Navigation: 1 diagram (Behavior Tree Selector with a Blackboard decorator aborting a lower-priority Patrol sequence)
+- Niagara Visual Effects: Niagara: 2 diagrams (emitter stack groups in execution order, with forces before Solve Forces and Velocity; Spawn System at Location with Set Niagara Variable (Float) on User.Intensity)</description>
+    </item>
+    <item>
+      <title>Blueprint diagrams Phase 2: 29 more graphs across 18 guides (54 site-wide)</title>
+      <link>https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-17-12</link>
+      <guid isPermaLink="true">https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-17-12</guid>
+      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Rolled the Unreal Editor-style Blueprint diagrams out beyond the Blueprint section. 29 new zoomable SVG graphs now appear in 18 Gameplay, C++, Audio &amp; UI, Getting Started, Editor, Animation, World, and Build guides, for 54 Blueprint diagrams across the site. Prose fixes caught along the way are listed below.
+
+- Enhanced Input in 5.9: Enhanced Input: 2 diagrams (IA_Move with Add Movement Input; IA_Jump / IA_Look trigger pins)
+- Gameplay Framework: Gameplay Framework: 1 diagram (reaching the GameState, PlayerController, and GameInstance with casts, with server-only GameMode logic behind Switch Has Authority)
+- Physics &amp; Collision: Physics &amp; Collision: 2 diagrams (On Component Hit with Add Impulse at Location; Sphere Overlap Actors with For Each Loop and Apply Damage)
+- AI, Behavior Trees &amp; Navigation: AI &amp; Navigation: 2 diagrams (AIController Run Behavior Tree plus Perception updating the Blackboard; Blueprint Behavior Tree task with AI MoveTo)
+- Multiplayer &amp; Networking: Networking: 1 diagram (owning client calls a Run on Server event, the server spawns the replicated projectile, and a Multicast event plays cosmetic effects)
+- Gameplay Ability System (GAS): Gameplay Ability System: 3 diagrams (Apply Gameplay Effect Spec to Self with Set By Caller damage, GA_Dash Commit / End Ability, Try Activate Abilities by Tag)
+- Saving &amp; Loading: Save &amp; Load: 2 diagrams (Create Save Game Object → Save Game to Slot; Does Save Game Exist and Load Game from Slot with cast)
+- Reflection: UCLASS, UPROPERTY, UFUNCTION &amp; UHT: Reflection &amp; Macros: 1 diagram (how BlueprintCallable, BlueprintPure, BlueprintNativeEvent, and BlueprintReadWrite appear as nodes)
+- Delegates, Interfaces &amp; Subsystems: Delegates &amp; Interfaces: 2 diagrams (binding and unbinding a BlueprintAssignable dispatcher; calling and implementing a UINTERFACE function). Fixed: React To Trigger returns a bool, so Blueprint implements it as a function graph rather than an Event Graph event
+- C++ Getting Started in UE 5.9: C++ Getting Started: 1 diagram (BP_HealingPickup using the inherited Heal Amount and Mesh)
+- UMG ViewModel &amp; In-World Widgets in 5.9: Viewmodels &amp; Common UI: 2 diagrams (registering a global Viewmodel in the Game Instance; Push Widget onto a Common Activatable Widget Stack)
+- UMG, Slate &amp; Common UI: UMG &amp; Slate: 2 diagrams (Create Widget → SET → Add to Viewport; a Resume button&apos;s On Clicked handler)
+- Audio Mixer, Cues &amp; Modulation: Audio: 2 diagrams (Play Sound at Location one-shot; Spawn Sound 2D driving a MetaSound float parameter)
+- Create Your First 5.9 Project: Your First Project: 1 diagram (frame-rate-independent BP_Spinner). Fixed: the steps now multiply Spin Speed by Delta Seconds, because a fixed (0, 0, 60) Delta Rotation on Event Tick turns 60° per frame, not per second
+- Play In Editor, Simulation &amp; Debugging: Play In Editor: 1 diagram (a node paused at a breakpoint, with Print String logging)
+- Animation Pipeline Overview: Animation Overview: 2 diagrams (Set Anim Instance Class and Play Anim Montage from the character; the AnimGraph chain Locomotion → Slot → Control Rig → Output Pose)
+- World Partition, Streaming &amp; Data Layers: World Partition: 1 diagram (server-only Set Data Layer Runtime State)
+- Debugging &amp; Common Errors: Debugging &amp; Troubleshooting: 1 diagram (Is Valid guard with an on-screen warning; Draw Debug Line)
+- Animation Blueprints &amp; State Machines: Animation Blueprints: the Play Montage caption now notes that Attack and Apply Melee Damage are illustrative example names</description>
+    </item>
+    <item>
+      <title>Blueprint diagrams: 25 Unreal Editor-style graphs across the Blueprint and Animation Blueprint guides</title>
+      <link>https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-17-13</link>
+      <guid isPermaLink="true">https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-17-13</guid>
+      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Added a built-in Blueprint diagram renderer that turns node descriptions in the docs into crisp, zoomable SVG graphs styled like the UE 5.9 Blueprint editor (typed pin colors, default-value pills, comment boxes, exec and data wires). Phase 1 adds 25 diagrams to the five Blueprint guides and the Animation Blueprints guide, alongside the existing Epic screenshots.
+
+- Blueprints Overview &amp; Editor: Blueprints Overview: 3 diagrams (Event Graph anatomy, Construction Script, calling exposed C++)
+- Blueprint Language Fundamentals: Blueprint Language Fundamentals: 5 diagrams (Get/Set and Branch, For Each Loop, timers, Cast Failed, Event Dispatchers)
+- Advanced Blueprint Patterns: Advanced Blueprint Patterns: 4 diagrams (interface message calls, component dispatchers, async soft-reference loading, server-authoritative replication with RepNotify)
+- Hands-On: A Reusable Interaction System: Hands-On Interaction System: 5 diagrams (base Interact gate, Event Activate door logic, door Timeline, interaction trace, hit handling); clarified that the door calls Play from Start / Reverse on the DoorTimeline component and that the hinge rotation is Yaw (Z)
+- Hands-On: Build a HUD with UMG &amp; Blueprints: Hands-On HUD: 3 diagrams (test hooks, guarded progress-bar binding, rifle pickup creating the ammo widget)
+- Animation Blueprints &amp; State Machines: Animation Blueprints: 5 diagrams (Update Animation event graph, Slot before Output Pose, upper-body layered blend with cached poses, Locomotion state machine, Play Montage callbacks)
+- Diagrams open full-screen in the image lightbox and work in both dark and light themes</description>
+    </item>
+    <item>
+      <title>Initial publication of the Unreal Engine 5.9 documentation site</title>
+      <link>https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-17-14</link>
+      <guid isPermaLink="true">https://toddriggins.github.io/unreal-5-9-docs/dist/history/#update-2026-12-17-14</guid>
+      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Published the Unreal 5.9 Docs community field manual on GitHub Pages: 67 in-depth guides across 12 sections, a C++ API Explorer indexing 64,355 engine symbols, and 4 Learning Paths with progress tracking. Added this Update History page to log future changes.
+
+- Start Here: Unreal Engine 5.9: Published 67 guides across 12 sections (Getting Started, 5.9 Release, Editor, Blueprints, C++, Gameplay, Rendering &amp; VFX, Animation &amp; Film, Audio &amp; UI, World Building, Build &amp; Ship, Reference)
+- Added the C++ API Explorer with 64,355 indexed symbols and 27 curated class tours
+- Added 4 Learning Paths: New to Unreal, C++ Programmer, Rendering &amp; Environments, and Animation, Audio &amp; UI
+- Added the Update History page and a History link in the site navigation
+- Fixed the GitHub Pages 404 page so missing URLs show the site&apos;s styled &quot;page not found&quot; page</description>
+    </item>
+  </channel>
+</rss>

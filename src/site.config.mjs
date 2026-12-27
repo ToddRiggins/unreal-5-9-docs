@@ -7,6 +7,8 @@ export const SITE = {
   releaseDate: '2026-12-10',
   updated: '2026-12-26',
   base: process.env.BASE_PATH || './',
+  basePath: '/unreal-5-9-docs/',
+  siteUrl: 'https://toddriggins.github.io/unreal-5-9-docs',
   repo: '',
   tagline: 'Editor · Blueprints · C++ · Rendering · Animation · Shipping',
 };
@@ -132,7 +134,7 @@ export const HOME_FEATURES_59 = [
 ];
 
 export const SITE_STATS = [
-  { value: '60+', label: 'deep-dive guides' },
+  { value: '79', label: 'deep-dive guides', dynamicPageCount: true },
   { value: '12', label: 'sections, start to ship' },
   { value: '64k', label: 'indexed C++ API symbols' },
   { value: '5.9.0', label: 'release · Dec 10, 2026' },
@@ -145,6 +147,9 @@ export const HOME_QUICK_LINKS = [
   { title: 'Enhanced Input', text: 'Mapping contexts, modifiers, triggers, recipes', href: 'docs/gameplay/enhanced-input/', icon: 'gamepad-2', accent: 'emerald' },
   { title: 'Lumen & Nanite', text: 'The UE5 rendering core, tuned for 5.9', href: 'docs/rendering/lumen/', icon: 'aperture', accent: 'pink' },
   { title: 'What’s new in 5.9', text: 'Every headline feature and upgrade note', href: 'docs/release/whats-new-5-9/', icon: 'sparkles', accent: 'fuchsia' },
+  { title: 'CVar & Command Finder', text: 'Searchable Lumen, Nanite, PSO & stat commands', href: 'docs/reference/cvar-console-finder/', icon: 'terminal', accent: 'indigo' },
+  { title: 'Blueprint ↔ C++ Cookbook', text: 'Side-by-side graphs and UE 5.9 C++ patterns', href: 'docs/gameplay/blueprint-cpp-cookbook/', icon: 'arrow-left-right', accent: 'cyan' },
+  { title: '5.8 → 5.9 Checklist', text: 'Interactive upgrade & breaking changes tracker', href: 'docs/release/upgrade-5-8-to-5-9/', icon: 'list-checks', accent: 'orange' },
 ];
 
 export const SOURCES = [

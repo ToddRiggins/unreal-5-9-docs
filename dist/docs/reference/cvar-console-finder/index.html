@@ -1,0 +1,1739 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UE 5.9 CVar &amp; Console Command Finder — Unreal 5.9 Docs</title>
+<meta name="description" content="Searchable, filterable reference of verified Unreal Engine 5.9 console variables (CVars) and stat profiling commands across Lumen, Nanite, Substrate, MegaLights, Niagara, Mass, PSO, World Partition, Audio, and Physics.">
+<meta name="theme-color" content="#060916">
+<meta property="og:title" content="UE 5.9 CVar &amp; Console Command Finder — Unreal 5.9 Docs">
+<meta property="og:description" content="Searchable, filterable reference of verified Unreal Engine 5.9 console variables (CVars) and stat profiling commands across Lumen, Nanite, Substrate, MegaLights, Niagara, Mass, PSO, World Partition, Audio, and Physics.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+<link rel="alternate" type="application/rss+xml" title="Unreal Engine 5.9 Docs — News &amp; Updates" href="/unreal-5-9-docs/feed.xml">
+<script>try{var t=localStorage.getItem('ue59-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="preload" href="../../../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/site.css">
+
+</head>
+<body data-page="doc" data-root="../../../">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn nav-toggle" id="nav-toggle" aria-label="Open documentation navigation" aria-controls="sidebar" aria-expanded="false"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" /></svg></button>
+    <a class="brand" href="../../../index.html" aria-label="Unreal 5.9 Docs home">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.5v8.2C5 16.6 7.9 20 12 20s7-3.4 7-7.3V4.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M9.2 8.2v4.4c0 1.6.9 2.7 2.3 3.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".72"/><circle cx="18.4" cy="5.1" r="1.7" fill="currentColor"/></svg></span>
+      <span class="brand-text">Unreal 5.9 <small>Docs</small></span>
+    </a>
+    <span class="version-pill" title="Version 5.9.0, released December 10, 2026"><span class="dot"></span>v5.9.0 · Dec 10, 2026</span>
+    <nav class="top-links" aria-label="Primary">
+      <a class="top-link active" href="../../../index.html">Documentation</a>
+      <a class="top-link" href="../../../api/index.html">API Explorer</a>
+      <a class="top-link" href="../../../learn/index.html">Learning Paths</a>
+      <a class="top-link" href="../../../docs/release/whats-new-5-9/index.html">What's New</a>
+      <a class="top-link" href="../../../history/index.html">News &amp; History</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-trigger" type="button" data-search-open aria-label="Search documentation and API">
+        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg><span>Search docs, API…</span><kbd>Ctrl K</kbd>
+      </button>
+      <button class="icon-btn theme-toggle" type="button" id="theme-toggle" aria-label="Toggle color theme" title="Toggle dark / light theme">
+        <svg class="icon icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" /></svg><svg class="icon icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page-shell" style="padding-top:0">
+<div class="app-layout">
+<aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+  <div class="sidebar-head">
+    <span class="sidebar-title">Documentation</span>
+    <button class="icon-btn sidebar-close" id="sidebar-close" aria-label="Close navigation"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></svg></button>
+  </div>
+  <div class="sidebar-search">
+    <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg>
+    <input class="sidebar-filter" id="sidebar-filter" type="search" placeholder="Filter 79 guides…" aria-label="Filter navigation" autocomplete="off">
+  </div>
+  <nav aria-label="Guides">
+    <details class="nav-section accent-cyan" data-nav-section="start" open>
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+  <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" />
+  <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" />
+  <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" /></svg></span>
+        <span class="nav-label">Getting Started</span>
+        <span class="nav-count">6</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/start/overview/index.html" data-slug="start/overview">Start Here: Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/start/install-setup/index.html" data-slug="start/install-setup">Install &amp; Set Up Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/start/editor-tour/index.html" data-slug="start/editor-tour">Unreal Editor Tour &amp; Viewport Controls<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/start/first-project/index.html" data-slug="start/first-project">Create Your First 5.9 Project<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/start/end-to-end-mini-game/index.html" data-slug="start/end-to-end-mini-game">End-to-End Mini-Game: Blank Project to Packaged Build<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/start/learning-paths/index.html" data-slug="start/learning-paths">Learning Paths<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-fuchsia" data-nav-section="release">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" /></svg></span>
+        <span class="nav-label">5.9 Release</span>
+        <span class="nav-count">4</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/release/whats-new-5-9/index.html" data-slug="release/whats-new-5-9">What's New in Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/release/release-notes/index.html" data-slug="release/release-notes">Unreal Engine 5.9 Release Notes Digest<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/release/migration-5-8-to-5-9/index.html" data-slug="release/migration-5-8-to-5-9">Migrating to 5.9: Upgrade Checklist &amp; Breaking Changes<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/release/upgrade-5-8-to-5-9/index.html" data-slug="release/upgrade-5-8-to-5-9">5.8 → 5.9 Checklist<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-violet" data-nav-section="editor">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1" />
+  <rect width="7" height="5" x="14" y="3" rx="1" />
+  <rect width="7" height="9" x="14" y="12" rx="1" />
+  <rect width="7" height="5" x="3" y="16" rx="1" /></svg></span>
+        <span class="nav-label">Unreal Editor</span>
+        <span class="nav-count">8</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/editor/content-browser-assets/index.html" data-slug="editor/content-browser-assets">Content Browser &amp; Asset Management<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/actors-levels-outliner/index.html" data-slug="editor/actors-levels-outliner">Actors, Levels &amp; the Outliner<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/play-in-editor/index.html" data-slug="editor/play-in-editor">Play In Editor, Simulation &amp; Debugging<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/python-scripting/index.html" data-slug="editor/python-scripting">Editor Automation with Python<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/unreal-assistant-mcp/index.html" data-slug="editor/unreal-assistant-mcp">Unreal Assistant &amp; Unreal MCP<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/unreal-canvas/index.html" data-slug="editor/unreal-canvas">Unreal Canvas<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/lore-version-control/index.html" data-slug="editor/lore-version-control">Lore Version Control &amp; Workflow<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/asset-import-modeling/index.html" data-slug="editor/asset-import-modeling">3D Asset Import &amp; In-Editor Modeling Tools<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-amber" data-nav-section="blueprints">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2" />
+  <path d="M7 11v4a2 2 0 0 0 2 2h4" />
+  <rect width="8" height="8" x="13" y="13" rx="2" /></svg></span>
+        <span class="nav-label">Blueprints</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/blueprints/overview/index.html" data-slug="blueprints/overview">Blueprints Overview &amp; Editor<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/language-fundamentals/index.html" data-slug="blueprints/language-fundamentals">Blueprint Language Fundamentals<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/advanced-patterns/index.html" data-slug="blueprints/advanced-patterns">Advanced Blueprint Patterns<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/hands-on-hud/index.html" data-slug="blueprints/hands-on-hud">Hands-On: Build a HUD with UMG &amp; Blueprints<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/hands-on-interaction/index.html" data-slug="blueprints/hands-on-interaction">Hands-On: A Reusable Interaction System<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-blue" data-nav-section="cpp">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1" />
+  <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1" /></svg></span>
+        <span class="nav-label">C++ Programming</span>
+        <span class="nav-count">8</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/cpp/getting-started/index.html" data-slug="cpp/getting-started">C++ Getting Started in UE 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/reflection-and-macros/index.html" data-slug="cpp/reflection-and-macros">Reflection: UCLASS, UPROPERTY, UFUNCTION &amp; UHT<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/architecture-and-lifecycle/index.html" data-slug="cpp/architecture-and-lifecycle">UObject, AActor, Components &amp; Lifecycle<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/strings-containers-memory/index.html" data-slug="cpp/strings-containers-memory">Strings, Containers &amp; Memory<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/delegates-interfaces/index.html" data-slug="cpp/delegates-interfaces">Delegates, Interfaces &amp; Subsystems<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/cookbook/index.html" data-slug="cpp/cookbook">C++ Cookbook: Recipes for Gameplay<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/build-debugging/index.html" data-slug="cpp/build-debugging">Build Rules, Modules &amp; Debugging<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/performance-style/index.html" data-slug="cpp/performance-style">C++ Style &amp; Performance<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-emerald" data-nav-section="gameplay">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11" />
+  <line x1="8" x2="8" y1="9" y2="13" />
+  <line x1="15" x2="15.01" y1="12" y2="12" />
+  <line x1="18" x2="18.01" y1="10" y2="10" />
+  <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5" /></svg></span>
+        <span class="nav-label">Gameplay Systems</span>
+        <span class="nav-count">11</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/gameplay/framework/index.html" data-slug="gameplay/framework">Gameplay Framework<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/enhanced-input/index.html" data-slug="gameplay/enhanced-input">Enhanced Input in 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/ability-system/index.html" data-slug="gameplay/ability-system">Gameplay Ability System (GAS)<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/save-load/index.html" data-slug="gameplay/save-load">Saving &amp; Loading<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/networking/index.html" data-slug="gameplay/networking">Multiplayer &amp; Networking<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/physics-collision/index.html" data-slug="gameplay/physics-collision">Physics &amp; Collision<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/ai-navigation/index.html" data-slug="gameplay/ai-navigation">AI, Behavior Trees &amp; Navigation<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/state-tree-mass/index.html" data-slug="gameplay/state-tree-mass">StateTree, Mass &amp; Mass Characters<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/data-assets-tables/index.html" data-slug="gameplay/data-assets-tables">Data Assets, Data Tables &amp; Asset Manager<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/cameras-cine-camera/index.html" data-slug="gameplay/cameras-cine-camera">Cameras &amp; Cine Camera<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/blueprint-cpp-cookbook/index.html" data-slug="gameplay/blueprint-cpp-cookbook">Blueprint ↔ C++ Cookbook<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-pink" data-nav-section="rendering">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m14.31 8 5.74 9.94" />
+  <path d="M9.69 8h11.48" />
+  <path d="m7.38 12 5.74-9.94" />
+  <path d="M9.69 16 3.95 6.06" />
+  <path d="M14.31 16H2.83" />
+  <path d="m16.62 12-5.74 9.94" /></svg></span>
+        <span class="nav-label">Rendering &amp; VFX</span>
+        <span class="nav-count">9</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/rendering/overview/index.html" data-slug="rendering/overview">How Unreal Engine 5.9 Renders a Frame<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/lumen/index.html" data-slug="rendering/lumen">Lumen Global Illumination &amp; Reflections<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/nanite/index.html" data-slug="rendering/nanite">Nanite Virtualized Geometry<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/materials/index.html" data-slug="rendering/materials">Materials &amp; Substrate<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/lighting-postprocess/index.html" data-slug="rendering/lighting-postprocess">Lighting, Atmosphere &amp; Post Process<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/niagara/index.html" data-slug="rendering/niagara">Niagara Visual Effects<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/gaussian-splats/index.html" data-slug="rendering/gaussian-splats">Gaussian Splats in 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/web-rendering/index.html" data-slug="rendering/web-rendering">Web Export &amp; the WebGPU Renderer<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/chaos-cloth-groom/index.html" data-slug="rendering/chaos-cloth-groom">Chaos Destruction, Cloth &amp; Groom (Hair)<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-orange" data-nav-section="animation">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.296 3.464 3.02 3.956" />
+  <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z" />
+  <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+  <path d="m6.18 5.276 3.1 3.899" /></svg></span>
+        <span class="nav-label">Animation &amp; Film</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/animation/overview/index.html" data-slug="animation/overview">Animation Pipeline Overview<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/animation-blueprints/index.html" data-slug="animation/animation-blueprints">Animation Blueprints &amp; State Machines<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/sequencer/index.html" data-slug="animation/sequencer">Sequencer &amp; Cinematics<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/control-rig-metahuman/index.html" data-slug="animation/control-rig-metahuman">Control Rig, MetaHuman &amp; GaiA<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/skeletal-mesh/index.html" data-slug="animation/skeletal-mesh">Skeletal Mesh Pipeline &amp; 5.9 Updates<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-teal" data-nav-section="audio-ui">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10v3" />
+  <path d="M6 6v11" />
+  <path d="M10 3v18" />
+  <path d="M14 8v7" />
+  <path d="M18 5v13" />
+  <path d="M22 10v3" /></svg></span>
+        <span class="nav-label">Audio &amp; UI</span>
+        <span class="nav-count">4</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/audio-ui/audio/index.html" data-slug="audio-ui/audio">Audio Mixer, Cues &amp; Modulation<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/audio-ui/metasounds/index.html" data-slug="audio-ui/metasounds">MetaSounds<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/audio-ui/umg-slate/index.html" data-slug="audio-ui/umg-slate">UMG, Slate &amp; Common UI<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/audio-ui/viewmodel-commonui/index.html" data-slug="audio-ui/viewmodel-commonui">UMG ViewModel &amp; In-World Widgets in 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-lime" data-nav-section="world">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.557 12.585 3.161 3.1a1 1 0 0 0 1.475-.082l1.835-2.248a1 1 0 0 1 1.49-.068l1.407 1.438a1 1 0 0 0 1.347.076l3.821-3.114" />
+  <path d="M9.895 2.553a1 1 0 0 0-1.777-.021l-.06.135-6 17A1 1 0 0 0 3.001 21h18a1 1 0 0 0 .941-1.336l-5-14a1 1 0 0 0-1.717-.296l-1.208 1.993a1 1 0 0 1-1.752-.067z" /></svg></span>
+        <span class="nav-label">World Building</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/world/world-partition/index.html" data-slug="world/world-partition">World Partition, Streaming &amp; Data Layers<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/landscape-foliage/index.html" data-slug="world/landscape-foliage">Landscape &amp; Foliage<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/pcg/index.html" data-slug="world/pcg">Procedural Content Generation (PCG)<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/instancing-large-worlds/index.html" data-slug="world/instancing-large-worlds">Instancing &amp; Large Worlds<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/virtual-production/index.html" data-slug="world/virtual-production">Virtual Production &amp; Movie Render Graph<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-red" data-nav-section="build">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V12" />
+  <path d="m16 17 2 2 4-4" />
+  <path d="M21 11.127V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.32-.753" />
+  <path d="M3.29 7 12 12l8.71-5" />
+  <path d="m7.5 4.27 8.997 5.148" /></svg></span>
+        <span class="nav-label">Build &amp; Ship</span>
+        <span class="nav-count">7</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/build/packaging/index.html" data-slug="build/packaging">Packaging, Cooking &amp; Shipping<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/web-export/index.html" data-slug="build/web-export">Packaging for WebAssembly<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/automation-testing/index.html" data-slug="build/automation-testing">Automation &amp; Testing<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/profiling-insights/index.html" data-slug="build/profiling-insights">Profiling with Unreal Insights<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/debugging-troubleshooting/index.html" data-slug="build/debugging-troubleshooting">Debugging &amp; Common Errors<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/mobile-xr/index.html" data-slug="build/mobile-xr">Mobile &amp; XR (OpenXR) Development<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/localization/index.html" data-slug="build/localization">Localization &amp; Internationalization<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-indigo" data-nav-section="reference" open>
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1" />
+  <path d="M7 3v18" />
+  <path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z" /></svg></span>
+        <span class="nav-label">Reference</span>
+        <span class="nav-count">7</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/reference/api-guide/index.html" data-slug="reference/api-guide">C++ API Guide &amp; API Explorer<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/shortcuts/index.html" data-slug="reference/shortcuts">Keyboard Shortcuts for Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/console-commands-cvars/index.html" data-slug="reference/console-commands-cvars">Console Commands &amp; CVars for UE 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link active" href="../../../docs/reference/cvar-console-finder/index.html" data-slug="reference/cvar-console-finder">CVar &amp; Command Finder<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/glossary/index.html" data-slug="reference/glossary">Unreal Engine 5.9 Glossary<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/sources-and-gaps/index.html" data-slug="reference/sources-and-gaps">Sources, Methodology &amp; Coverage Gaps<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/blueprint-node-reference/index.html" data-slug="reference/blueprint-node-reference">Blueprint Node Quick Reference<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+  </nav>
+  <div class="sidebar-foot">
+    <strong>Unreal Engine 5.9.0</strong>
+    <p>Released December 10, 2026. Built from Epic’s 5.9 docs, release notes, and the locally installed engine.</p>
+    <a href="../../../docs/reference/sources-and-gaps/index.html">Sources &amp; coverage gaps <svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a>
+    <a class="sidebar-foot-history" href="../../../history/index.html"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18h-5" />
+  <path d="M18 14h-8" />
+  <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2" />
+  <rect width="8" height="4" x="10" y="6" rx="1" /></svg> News &amp; update history</a>
+  </div>
+</aside>
+<div class="sidebar-scrim" id="sidebar-scrim"></div>
+<div class="docs-main">
+<div class="reading-progress"><span id="reading-progress-bar"></span></div>
+<div class="doc-layout">
+<article class="doc accent-indigo" data-slug="reference/cvar-console-finder">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../../index.html">Docs</a><svg class="icon sep" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+    <a href="../../../docs/reference/api-guide/index.html">Reference</a><svg class="icon sep" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+    <span class="current">UE 5.9 CVar &amp; Console Command Finder</span>
+  </nav>
+  <header class="doc-header">
+    <div class="doc-eyebrow"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1" />
+  <path d="M7 3v18" />
+  <path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z" /></svg> Reference · Interactive</div>
+    <h1>UE 5.9 CVar &amp; Console Command Finder</h1>
+    <p class="lead">Searchable, filterable reference of verified Unreal Engine 5.9 console variables (CVars) and stat profiling commands across Lumen, Nanite, Substrate, MegaLights, Niagara, Mass, PSO, World Partition, Audio, and Physics.</p>
+    <div class="doc-meta">
+      <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" /></svg> 12 min read</span>
+      <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" /></svg> 2,496 words</span>
+      <span class="meta-pill">Intermediate</span>
+      <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
+  <path d="M16 2v3" />
+  <rect x="3" y="3" width="18" height="18" rx="2" />
+  <path d="M3 9h18" /></svg> Updated 2026-12-26</span>
+      <button class="copy-md-btn" type="button" data-copy-md="../../../raw/reference/cvar-console-finder.md" title="Copy this guide as clean Markdown for AI tools"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg> <span>Copy as Markdown</span></button>
+      <button class="read-state-btn" type="button" data-mark-read="reference/cvar-console-finder"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" /></svg> <span>Mark as read</span></button>
+    </div>
+  </header>
+  <div class="prose" id="doc-content">
+<p>Use this interactive finder to search and filter <strong>110 verified Unreal Engine 5.9 console variables (CVars) and console commands</strong> drawn directly from our UE 5.9 guides and Epic's official 5.9 release notes. Filter by subsystem, search by command name or behavior, jump straight to the guide that explains the feature in depth, or click <strong>Copy</strong> to paste the command directly into the Output Log or Play In Editor (<code>~</code>) console.</p>
+<div class="interactive-tool cvar-finder" data-cvar-finder="">
+  <div class="tool-toolbar">
+    <div class="tool-search-wrap">
+      <input type="search" class="tool-search" data-cvar-search="" placeholder="Filter by CVar, stat command, or keyword (e.g. Lumen, PSO, MegaLights, stat gpu)…" aria-label="Search CVars and console commands" autocomplete="off">
+    </div>
+    <div class="tool-count" data-cvar-count="">Showing <strong>110</strong> of 110 commands</div>
+  </div>
+  <div class="cvar-pills" role="group" aria-label="Filter by subsystem">
+      <button type="button" class="cvar-pill active" data-cvar-filter="All">All <span class="cvar-pill-count">110</span></button>
+      <button type="button" class="cvar-pill" data-cvar-filter="Lumen">Lumen <span class="cvar-pill-count">18</span></button>
+      <button type="button" class="cvar-pill" data-cvar-filter="Nanite">Nanite <span class="cvar-pill-count">4</span></button>
+      <button type="button" class="cvar-pill" data-cvar-filter="Lighting">Lighting <span class="cvar-pill-count">18</span></button>
+      <button type="button" class="cvar-pill" data-cvar-filter="Substrate">Substrate <span class="cvar-pill-count">4</span></button>
+      <button type="button" class="cvar-pill" data-cvar-filter="Rendering">Rendering <span class="cvar-pill-count">12</span></button>
+      <button type="button" class="cvar-pill" data-cvar-filter="PSO">PSO <span class="cvar-pill-count">8</span></button>
+      <button type="button" class="cvar-pill" data-cvar-filter="Niagara">Niagara <span class="cvar-pill-count">3</span></button>
+      <button type="button" class="cvar-pill" data-cvar-filter="Mass">Mass <span class="cvar-pill-count">1</span></button>
+      <button type="button" class="cvar-pill" data-cvar-filter="World">World <span class="cvar-pill-count">10</span></button>
+      <button type="button" class="cvar-pill" data-cvar-filter="Profiling">Profiling <span class="cvar-pill-count">20</span></button>
+      <button type="button" class="cvar-pill" data-cvar-filter="Networking">Networking <span class="cvar-pill-count">1</span></button>
+      <button type="button" class="cvar-pill" data-cvar-filter="Physics">Physics <span class="cvar-pill-count">2</span></button>
+      <button type="button" class="cvar-pill" data-cvar-filter="Audio &amp; UI">Audio &amp; UI <span class="cvar-pill-count">5</span></button>
+      <button type="button" class="cvar-pill" data-cvar-filter="Animation">Animation <span class="cvar-pill-count">2</span></button>
+      <button type="button" class="cvar-pill" data-cvar-filter="Editor">Editor <span class="cvar-pill-count">2</span></button>
+  </div>
+  <div class="cvar-list" data-cvar-tbody="">
+<div class="cvar-row cvar-card" data-sub="Lumen" data-search="r.dynamicglobalilluminationmethod lumen int (0=none, 1=lumen, 2=ssgi) selects the active dynamic global illumination method for the scene.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.DynamicGlobalIlluminationMethod</code>
+<span class="cvar-sub-badge">Lumen</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.DynamicGlobalIlluminationMethod" aria-label="Copy r.DynamicGlobalIlluminationMethod">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>int (0=None, 1=Lumen, 2=SSGI)</code></span>
+<span class="cvar-desc">Selects the active dynamic global illumination method for the scene. <a class="cvar-guide-link" href="../../reference/console-commands-cvars/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Lumen" data-search="r.reflectionmethod lumen int (0=none, 1=lumen, 2=ssr) selects the active dynamic reflection method.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.ReflectionMethod</code>
+<span class="cvar-sub-badge">Lumen</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.ReflectionMethod" aria-label="Copy r.ReflectionMethod">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>int (0=None, 1=Lumen, 2=SSR)</code></span>
+<span class="cvar-desc">Selects the active dynamic reflection method. <a class="cvar-guide-link" href="../../reference/console-commands-cvars/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Lumen" data-search="r.lumen.diffuseindirect.allow lumen bool (0 | 1) enables or disables lumen diffuse indirect global illumination at runtime for quick a/b comparison.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.Lumen.DiffuseIndirect.Allow</code>
+<span class="cvar-sub-badge">Lumen</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.Lumen.DiffuseIndirect.Allow" aria-label="Copy r.Lumen.DiffuseIndirect.Allow">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>bool (0 | 1)</code></span>
+<span class="cvar-desc">Enables or disables Lumen diffuse indirect global illumination at runtime for quick A/B comparison. <a class="cvar-guide-link" href="../../reference/console-commands-cvars/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Lumen" data-search="r.lumen.reflections.allow lumen bool (0 | 1) enables or disables lumen reflections at runtime.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.Lumen.Reflections.Allow</code>
+<span class="cvar-sub-badge">Lumen</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.Lumen.Reflections.Allow" aria-label="Copy r.Lumen.Reflections.Allow">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>bool (0 | 1)</code></span>
+<span class="cvar-desc">Enables or disables Lumen reflections at runtime. <a class="cvar-guide-link" href="../../reference/console-commands-cvars/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Lumen" data-search="r.lumen.hardwareraytracing lumen bool (0 | 1) toggles hardware ray tracing for lumen traces (when supported by hardware and project settings).">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.Lumen.HardwareRayTracing</code>
+<span class="cvar-sub-badge">Lumen</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.Lumen.HardwareRayTracing" aria-label="Copy r.Lumen.HardwareRayTracing">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>bool (0 | 1)</code></span>
+<span class="cvar-desc">Toggles Hardware Ray Tracing for Lumen traces (when supported by hardware and project settings). <a class="cvar-guide-link" href="../../rendering/lumen/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Lumen" data-search="r.lumen.hardwareraytracing.maxiterations lumen int caps hardware ray tracing traversal iterations for lumen rays to control gpu cost.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.Lumen.HardwareRayTracing.MaxIterations</code>
+<span class="cvar-sub-badge">Lumen</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.Lumen.HardwareRayTracing.MaxIterations" aria-label="Copy r.Lumen.HardwareRayTracing.MaxIterations">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>int</code></span>
+<span class="cvar-desc">Caps hardware ray tracing traversal iterations for Lumen rays to control GPU cost. <a class="cvar-guide-link" href="../../rendering/lumen/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Lumen" data-search="r.lumen.asynccompute lumen bool (0 | 1) controls whether eligible lumen gpu passes execute on the async compute queue.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.Lumen.AsyncCompute</code>
+<span class="cvar-sub-badge">Lumen</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.Lumen.AsyncCompute" aria-label="Copy r.Lumen.AsyncCompute">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>bool (0 | 1)</code></span>
+<span class="cvar-desc">Controls whether eligible Lumen GPU passes execute on the async compute queue. <a class="cvar-guide-link" href="../../rendering/lumen/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Lumen" data-search="r.lumen.finalgathermethod lumen int selects the lumen final gather method used to integrate indirect lighting.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.Lumen.FinalGatherMethod</code>
+<span class="cvar-sub-badge">Lumen</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.Lumen.FinalGatherMethod" aria-label="Copy r.Lumen.FinalGatherMethod">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>int</code></span>
+<span class="cvar-desc">Selects the Lumen final gather method used to integrate indirect lighting. <a class="cvar-guide-link" href="../../rendering/lumen/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Lumen" data-search="r.lumen.reflections.maxbounces lumen int sets maximum reflection bounces traced by lumen reflections.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.Lumen.Reflections.MaxBounces</code>
+<span class="cvar-sub-badge">Lumen</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.Lumen.Reflections.MaxBounces" aria-label="Copy r.Lumen.Reflections.MaxBounces">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>int</code></span>
+<span class="cvar-desc">Sets maximum reflection bounces traced by Lumen Reflections. <a class="cvar-guide-link" href="../../rendering/lumen/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Lumen" data-search="r.lumen.reflections.maxroughnesstotraceclamp lumen float (0.0–1.0) clamps the maximum surface roughness that triggers dedicated lumen reflection rays.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.Lumen.Reflections.MaxRoughnessToTraceClamp</code>
+<span class="cvar-sub-badge">Lumen</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.Lumen.Reflections.MaxRoughnessToTraceClamp" aria-label="Copy r.Lumen.Reflections.MaxRoughnessToTraceClamp">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>float (0.0–1.0)</code></span>
+<span class="cvar-desc">Clamps the maximum surface roughness that triggers dedicated Lumen reflection rays. <a class="cvar-guide-link" href="../../rendering/lumen/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Lumen" data-search="r.lumen.screenprobegather.downsamplefactor lumen int (e.g. 16, 32) controls screen probe spacing in pixels for lumen screen probe gather.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.Lumen.ScreenProbeGather.DownsampleFactor</code>
+<span class="cvar-sub-badge">Lumen</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.Lumen.ScreenProbeGather.DownsampleFactor" aria-label="Copy r.Lumen.ScreenProbeGather.DownsampleFactor">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>int (e.g. 16, 32)</code></span>
+<span class="cvar-desc">Controls screen probe spacing in pixels for Lumen Screen Probe Gather. <a class="cvar-guide-link" href="../../rendering/lumen/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Lumen" data-search="r.lumen.screenprobegather.radiancecache.proberesolution lumen int sets the angular resolution of lumen radiance cache probes.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.Lumen.ScreenProbeGather.RadianceCache.ProbeResolution</code>
+<span class="cvar-sub-badge">Lumen</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.Lumen.ScreenProbeGather.RadianceCache.ProbeResolution" aria-label="Copy r.Lumen.ScreenProbeGather.RadianceCache.ProbeResolution">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>int</code></span>
+<span class="cvar-desc">Sets the angular resolution of Lumen Radiance Cache probes. <a class="cvar-guide-link" href="../../rendering/lumen/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Lumen" data-search="r.lumenscene.gpudrivenupdate lumen bool (0 | 1) enables gpu-driven lumen scene updates introduced/expanded for lower cpu overhead.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.LumenScene.GPUDrivenUpdate</code>
+<span class="cvar-sub-badge">Lumen</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.LumenScene.GPUDrivenUpdate" aria-label="Copy r.LumenScene.GPUDrivenUpdate">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>bool (0 | 1)</code></span>
+<span class="cvar-desc">Enables GPU-driven Lumen Scene updates introduced/expanded for lower CPU overhead. <a class="cvar-guide-link" href="../../rendering/lumen/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Lumen" data-search="r.lumenscene.directlighting.maxlightspertile lumen int caps the number of direct lights evaluated per lumen scene card tile.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.LumenScene.DirectLighting.MaxLightsPerTile</code>
+<span class="cvar-sub-badge">Lumen</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.LumenScene.DirectLighting.MaxLightsPerTile" aria-label="Copy r.LumenScene.DirectLighting.MaxLightsPerTile">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>int</code></span>
+<span class="cvar-desc">Caps the number of direct lights evaluated per Lumen Scene card tile. <a class="cvar-guide-link" href="../../rendering/lumen/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Lumen" data-search="r.lumenscene.directlighting.updatefactor lumen float scales how frequently lumen scene direct lighting surface cache cards refresh.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.LumenScene.DirectLighting.UpdateFactor</code>
+<span class="cvar-sub-badge">Lumen</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.LumenScene.DirectLighting.UpdateFactor" aria-label="Copy r.LumenScene.DirectLighting.UpdateFactor">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>float</code></span>
+<span class="cvar-desc">Scales how frequently Lumen Scene direct lighting surface cache cards refresh. <a class="cvar-guide-link" href="../../rendering/lumen/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Lumen" data-search="r.lumenscene.radiosity.updatefactor lumen float scales the update rate of lumen scene multi-bounce radiosity cards.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.LumenScene.Radiosity.UpdateFactor</code>
+<span class="cvar-sub-badge">Lumen</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.LumenScene.Radiosity.UpdateFactor" aria-label="Copy r.LumenScene.Radiosity.UpdateFactor">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>float</code></span>
+<span class="cvar-desc">Scales the update rate of Lumen Scene multi-bounce radiosity cards. <a class="cvar-guide-link" href="../../rendering/lumen/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Lumen" data-search="sg.globalilluminationquality lumen int (0–4) scalability group quality tier for global illumination (low=0 through cinematic=4).">
+<div class="cvar-card-top">
+<code class="cvar-cmd">sg.GlobalIlluminationQuality</code>
+<span class="cvar-sub-badge">Lumen</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="sg.GlobalIlluminationQuality" aria-label="Copy sg.GlobalIlluminationQuality">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>int (0–4)</code></span>
+<span class="cvar-desc">Scalability group quality tier for Global Illumination (Low=0 through Cinematic=4). <a class="cvar-guide-link" href="../../rendering/lumen/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Lumen" data-search="sg.reflectionquality lumen int (0–4) scalability group quality tier for reflections (low=0 through cinematic=4).">
+<div class="cvar-card-top">
+<code class="cvar-cmd">sg.ReflectionQuality</code>
+<span class="cvar-sub-badge">Lumen</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="sg.ReflectionQuality" aria-label="Copy sg.ReflectionQuality">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>int (0–4)</code></span>
+<span class="cvar-desc">Scalability group quality tier for Reflections (Low=0 through Cinematic=4). <a class="cvar-guide-link" href="../../rendering/lumen/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Nanite" data-search="r.nanite nanite bool (0 | 1) runtime toggle to enable or disable nanite virtualized geometry rendering.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.Nanite</code>
+<span class="cvar-sub-badge">Nanite</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.Nanite" aria-label="Copy r.Nanite">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>bool (0 | 1)</code></span>
+<span class="cvar-desc">Runtime toggle to enable or disable Nanite virtualized geometry rendering. <a class="cvar-guide-link" href="../../reference/console-commands-cvars/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Nanite" data-search="r.nanite.projectenabled nanite bool (0 | 1, config) project-wide config setting enabling nanite support (requires restart when changed).">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.Nanite.ProjectEnabled</code>
+<span class="cvar-sub-badge">Nanite</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.Nanite.ProjectEnabled" aria-label="Copy r.Nanite.ProjectEnabled">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>bool (0 | 1, config)</code></span>
+<span class="cvar-desc">Project-wide config setting enabling Nanite support (requires restart when changed). <a class="cvar-guide-link" href="../../rendering/nanite/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Nanite" data-search="r.nanite.foliage nanite bool (0 | 1) controls nanite foliage rendering path support.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.Nanite.Foliage</code>
+<span class="cvar-sub-badge">Nanite</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.Nanite.Foliage" aria-label="Copy r.Nanite.Foliage">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>bool (0 | 1)</code></span>
+<span class="cvar-desc">Controls Nanite foliage rendering path support. <a class="cvar-guide-link" href="../../rendering/nanite/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Nanite" data-search="r.raytracing.nanite.mode nanite int (0=fallback, 1=preserve area) selects how nanite meshes are represented in hardware ray tracing acceleration structures.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.RayTracing.Nanite.Mode</code>
+<span class="cvar-sub-badge">Nanite</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.RayTracing.Nanite.Mode" aria-label="Copy r.RayTracing.Nanite.Mode">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>int (0=Fallback, 1=Preserve Area)</code></span>
+<span class="cvar-desc">Selects how Nanite meshes are represented in hardware ray tracing acceleration structures. <a class="cvar-guide-link" href="../../rendering/nanite/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Lighting" data-search="r.megalights.enableforproject lighting bool (0 | 1, config) enables megalights for the project to handle many shadowed area and local lights.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.MegaLights.EnableForProject</code>
+<span class="cvar-sub-badge">Lighting</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.MegaLights.EnableForProject" aria-label="Copy r.MegaLights.EnableForProject">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>bool (0 | 1, config)</code></span>
+<span class="cvar-desc">Enables MegaLights for the project to handle many shadowed area and local lights. <a class="cvar-guide-link" href="../../rendering/lighting-postprocess/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Lighting" data-search="r.lightculling.lightattenuationfalloff lighting float renamed from r.megalights.lightattenuationfalloff in ue 5.9; controls light culling attenuation falloff.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.LightCulling.LightAttenuationFalloff</code>
+<span class="cvar-sub-badge">Lighting</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.LightCulling.LightAttenuationFalloff" aria-label="Copy r.LightCulling.LightAttenuationFalloff">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>float</code></span>
+<span class="cvar-desc">Renamed from r.MegaLights.LightAttenuationFalloff in UE 5.9; controls light culling attenuation falloff. <a class="cvar-guide-link" href="../../rendering/lighting-postprocess/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Lighting" data-search="r.lightculling.minsampleweight lighting float renamed from r.megalights.minsampleweight in ue 5.9; sets minimum sample weight for light culling.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.LightCulling.MinSampleWeight</code>
+<span class="cvar-sub-badge">Lighting</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.LightCulling.MinSampleWeight" aria-label="Copy r.LightCulling.MinSampleWeight">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>float</code></span>
+<span class="cvar-desc">Renamed from r.MegaLights.MinSampleWeight in UE 5.9; sets minimum sample weight for light culling. <a class="cvar-guide-link" href="../../rendering/lighting-postprocess/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Lighting" data-search="r.raytracing.shadows.supported lighting bool (0 | 1, default 0 in 5.9) legacy ray-traced shadows support flag; defaults to off in ue 5.9 in favor of megalights.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.RayTracing.Shadows.Supported</code>
+<span class="cvar-sub-badge">Lighting</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.RayTracing.Shadows.Supported" aria-label="Copy r.RayTracing.Shadows.Supported">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>bool (0 | 1, default 0 in 5.9)</code></span>
+<span class="cvar-desc">Legacy ray-traced shadows support flag; defaults to off in UE 5.9 in favor of MegaLights. <a class="cvar-guide-link" href="../../release/migration-5-8-to-5-9/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Lighting" data-search="r.raytracing.ambientocclusion.supported lighting bool (0 | 1, default 0 in 5.9) legacy ray-traced ambient occlusion support flag; defaults to off in ue 5.9.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.RayTracing.AmbientOcclusion.Supported</code>
+<span class="cvar-sub-badge">Lighting</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.RayTracing.AmbientOcclusion.Supported" aria-label="Copy r.RayTracing.AmbientOcclusion.Supported">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>bool (0 | 1, default 0 in 5.9)</code></span>
+<span class="cvar-desc">Legacy ray-traced ambient occlusion support flag; defaults to off in UE 5.9. <a class="cvar-guide-link" href="../../release/release-notes/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Lighting" data-search="r.raytracing.skylight.supported lighting bool (0 | 1, default 0 in 5.9) legacy ray-traced skylight support flag; defaults to off in ue 5.9.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.RayTracing.Skylight.Supported</code>
+<span class="cvar-sub-badge">Lighting</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.RayTracing.Skylight.Supported" aria-label="Copy r.RayTracing.Skylight.Supported">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>bool (0 | 1, default 0 in 5.9)</code></span>
+<span class="cvar-desc">Legacy ray-traced skylight support flag; defaults to off in UE 5.9. <a class="cvar-guide-link" href="../../release/release-notes/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Lighting" data-search="r.raytracing.translucency.supported lighting bool (0 | 1, default 0 in 5.9) legacy ray-traced translucency support flag; defaults to off in ue 5.9.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.RayTracing.Translucency.Supported</code>
+<span class="cvar-sub-badge">Lighting</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.RayTracing.Translucency.Supported" aria-label="Copy r.RayTracing.Translucency.Supported">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>bool (0 | 1, default 0 in 5.9)</code></span>
+<span class="cvar-desc">Legacy ray-traced translucency support flag; defaults to off in UE 5.9. <a class="cvar-guide-link" href="../../release/release-notes/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Lighting" data-search="r.shadow.virtual.enable lighting bool (0 | 1) enables or disables virtual shadow maps (vsm).">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.Shadow.Virtual.Enable</code>
+<span class="cvar-sub-badge">Lighting</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.Shadow.Virtual.Enable" aria-label="Copy r.Shadow.Virtual.Enable">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>bool (0 | 1)</code></span>
+<span class="cvar-desc">Enables or disables Virtual Shadow Maps (VSM). <a class="cvar-guide-link" href="../../reference/console-commands-cvars/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Lighting" data-search="r.shadow.virtual.maxphysicalpages lighting int sets the physical page pool budget for virtual shadow maps.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.Shadow.Virtual.MaxPhysicalPages</code>
+<span class="cvar-sub-badge">Lighting</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.Shadow.Virtual.MaxPhysicalPages" aria-label="Copy r.Shadow.Virtual.MaxPhysicalPages">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>int</code></span>
+<span class="cvar-desc">Sets the physical page pool budget for Virtual Shadow Maps. <a class="cvar-guide-link" href="../../rendering/lighting-postprocess/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Lighting" data-search="r.shadow.virtual.normalbias lighting float adjusts normal-offset shadow bias for virtual shadow maps.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.Shadow.Virtual.NormalBias</code>
+<span class="cvar-sub-badge">Lighting</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.Shadow.Virtual.NormalBias" aria-label="Copy r.Shadow.Virtual.NormalBias">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>float</code></span>
+<span class="cvar-desc">Adjusts normal-offset shadow bias for Virtual Shadow Maps. <a class="cvar-guide-link" href="../../rendering/lighting-postprocess/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Lighting" data-search="r.shadow.virtual.asyncprojection lighting bool (0 | 1) controls asynchronous projection for virtual shadow maps.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.Shadow.Virtual.AsyncProjection</code>
+<span class="cvar-sub-badge">Lighting</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.Shadow.Virtual.AsyncProjection" aria-label="Copy r.Shadow.Virtual.AsyncProjection">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>bool (0 | 1)</code></span>
+<span class="cvar-desc">Controls asynchronous projection for Virtual Shadow Maps. <a class="cvar-guide-link" href="../../rendering/lighting-postprocess/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Lighting" data-search="r.shadow.virtual.projectionresolutionscale lighting float scales virtual shadow map projection resolution for performance tuning.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.Shadow.Virtual.ProjectionResolutionScale</code>
+<span class="cvar-sub-badge">Lighting</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.Shadow.Virtual.ProjectionResolutionScale" aria-label="Copy r.Shadow.Virtual.ProjectionResolutionScale">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>float</code></span>
+<span class="cvar-desc">Scales Virtual Shadow Map projection resolution for performance tuning. <a class="cvar-guide-link" href="../../rendering/lighting-postprocess/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Lighting" data-search="r.shadow.virtual.stats lighting bool (0 | 1) toggles on-screen virtual shadow map page-pool and cache statistics.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.Shadow.Virtual.Stats</code>
+<span class="cvar-sub-badge">Lighting</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.Shadow.Virtual.Stats" aria-label="Copy r.Shadow.Virtual.Stats">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>bool (0 | 1)</code></span>
+<span class="cvar-desc">Toggles on-screen Virtual Shadow Map page-pool and cache statistics. <a class="cvar-guide-link" href="../../rendering/lighting-postprocess/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Lighting" data-search="r.shadow.csmshadowdepthreuse lighting bool (0 | 1) enables shadow depth reuse optimization for cascaded shadow maps (csm).">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.Shadow.CSMShadowDepthReuse</code>
+<span class="cvar-sub-badge">Lighting</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.Shadow.CSMShadowDepthReuse" aria-label="Copy r.Shadow.CSMShadowDepthReuse">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>bool (0 | 1)</code></span>
+<span class="cvar-desc">Enables shadow depth reuse optimization for Cascaded Shadow Maps (CSM). <a class="cvar-guide-link" href="../../rendering/lighting-postprocess/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Lighting" data-search="r.shadow.visualizecsmdepthbuffers lighting bool (0 | 1) visualizes cascaded shadow map depth buffers in the viewport.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.Shadow.VisualizeCSMDepthBuffers</code>
+<span class="cvar-sub-badge">Lighting</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.Shadow.VisualizeCSMDepthBuffers" aria-label="Copy r.Shadow.VisualizeCSMDepthBuffers">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>bool (0 | 1)</code></span>
+<span class="cvar-desc">Visualizes Cascaded Shadow Map depth buffers in the viewport. <a class="cvar-guide-link" href="../../rendering/lighting-postprocess/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Lighting" data-search="r.shadow.visualizecsmoverlay lighting bool (0 | 1) overlays cascaded shadow map cascade boundaries on the scene.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.Shadow.VisualizeCSMOverlay</code>
+<span class="cvar-sub-badge">Lighting</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.Shadow.VisualizeCSMOverlay" aria-label="Copy r.Shadow.VisualizeCSMOverlay">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>bool (0 | 1)</code></span>
+<span class="cvar-desc">Overlays Cascaded Shadow Map cascade boundaries on the scene. <a class="cvar-guide-link" href="../../rendering/lighting-postprocess/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Lighting" data-search="r.volumetricfog lighting bool (0 | 1) enables or disables volumetric fog rendering.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.VolumetricFog</code>
+<span class="cvar-sub-badge">Lighting</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.VolumetricFog" aria-label="Copy r.VolumetricFog">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>bool (0 | 1)</code></span>
+<span class="cvar-desc">Enables or disables volumetric fog rendering. <a class="cvar-guide-link" href="../../reference/console-commands-cvars/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Lighting" data-search="r.skylight.realtimereflectioncapture.timeslice lighting bool (0 | 1) spreads real-time skylight capture work across multiple frames to avoid spikes.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.SkyLight.RealTimeReflectionCapture.TimeSlice</code>
+<span class="cvar-sub-badge">Lighting</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.SkyLight.RealTimeReflectionCapture.TimeSlice" aria-label="Copy r.SkyLight.RealTimeReflectionCapture.TimeSlice">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>bool (0 | 1)</code></span>
+<span class="cvar-desc">Spreads real-time skylight capture work across multiple frames to avoid spikes. <a class="cvar-guide-link" href="../../rendering/lighting-postprocess/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Substrate" data-search="r.substrate substrate bool (0 | 1, config) enables the substrate material framework for the project (restart required).">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.Substrate</code>
+<span class="cvar-sub-badge">Substrate</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.Substrate" aria-label="Copy r.Substrate">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>bool (0 | 1, config)</code></span>
+<span class="cvar-desc">Enables the Substrate material framework for the project (restart required). <a class="cvar-guide-link" href="../../rendering/materials/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Substrate" data-search="r.substrate.bytesperpixel substrate int (e.g. 64, 80, 96) sets the gbuffer byte budget per pixel allocated for substrate material data.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.Substrate.BytesPerPixel</code>
+<span class="cvar-sub-badge">Substrate</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.Substrate.BytesPerPixel" aria-label="Copy r.Substrate.BytesPerPixel">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>int (e.g. 64, 80, 96)</code></span>
+<span class="cvar-desc">Sets the GBuffer byte budget per pixel allocated for Substrate material data. <a class="cvar-guide-link" href="../../rendering/materials/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Substrate" data-search="r.substrate.projectclosuresperpixel substrate int caps the maximum number of substrate closures evaluated per pixel.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.Substrate.ProjectClosuresPerPixel</code>
+<span class="cvar-sub-badge">Substrate</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.Substrate.ProjectClosuresPerPixel" aria-label="Copy r.Substrate.ProjectClosuresPerPixel">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>int</code></span>
+<span class="cvar-desc">Caps the maximum number of Substrate closures evaluated per pixel. <a class="cvar-guide-link" href="../../rendering/materials/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Substrate" data-search="r.substrate.projectgbufferformat substrate int selects the project-wide substrate gbuffer storage format.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.Substrate.ProjectGBufferFormat</code>
+<span class="cvar-sub-badge">Substrate</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.Substrate.ProjectGBufferFormat" aria-label="Copy r.Substrate.ProjectGBufferFormat">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>int</code></span>
+<span class="cvar-desc">Selects the project-wide Substrate GBuffer storage format. <a class="cvar-guide-link" href="../../rendering/materials/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Rendering" data-search="r.antialiasingmethod rendering int (0=none, 1=fxaa, 2=taa, 3=msaa, 4=tsr) switches the active anti-aliasing and upscaling method.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.AntiAliasingMethod</code>
+<span class="cvar-sub-badge">Rendering</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.AntiAliasingMethod" aria-label="Copy r.AntiAliasingMethod">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>int (0=None, 1=FXAA, 2=TAA, 3=MSAA, 4=TSR)</code></span>
+<span class="cvar-desc">Switches the active anti-aliasing and upscaling method. <a class="cvar-guide-link" href="../../reference/console-commands-cvars/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Rendering" data-search="r.screenpercentage rendering float (e.g. 50–100) sets internal rendering resolution percentage relative to the viewport.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.ScreenPercentage</code>
+<span class="cvar-sub-badge">Rendering</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.ScreenPercentage" aria-label="Copy r.ScreenPercentage">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>float (e.g. 50–100)</code></span>
+<span class="cvar-desc">Sets internal rendering resolution percentage relative to the viewport. <a class="cvar-guide-link" href="../../reference/console-commands-cvars/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Rendering" data-search="r.forwardshading rendering bool (0 | 1, config) switches between deferred (0) and forward (1) desktop rendering paths.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.ForwardShading</code>
+<span class="cvar-sub-badge">Rendering</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.ForwardShading" aria-label="Copy r.ForwardShading">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>bool (0 | 1, config)</code></span>
+<span class="cvar-desc">Switches between Deferred (0) and Forward (1) desktop rendering paths. <a class="cvar-guide-link" href="../../rendering/overview/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Rendering" data-search="r.vsync rendering bool (0 | 1) enables or disables vertical synchronization at runtime.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.VSync</code>
+<span class="cvar-sub-badge">Rendering</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.VSync" aria-label="Copy r.VSync">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>bool (0 | 1)</code></span>
+<span class="cvar-desc">Enables or disables vertical synchronization at runtime. <a class="cvar-guide-link" href="../../reference/console-commands-cvars/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Rendering" data-search="r.bloomquality rendering int (0–5) adjusts bloom quality; set to 0 to disable bloom completely.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.BloomQuality</code>
+<span class="cvar-sub-badge">Rendering</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.BloomQuality" aria-label="Copy r.BloomQuality">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>int (0–5)</code></span>
+<span class="cvar-desc">Adjusts bloom quality; set to 0 to disable bloom completely. <a class="cvar-guide-link" href="../../reference/console-commands-cvars/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Rendering" data-search="r.motionblurquality rendering int (0–4) adjusts motion blur quality; set to 0 to disable motion blur.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.MotionBlurQuality</code>
+<span class="cvar-sub-badge">Rendering</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.MotionBlurQuality" aria-label="Copy r.MotionBlurQuality">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>int (0–4)</code></span>
+<span class="cvar-desc">Adjusts motion blur quality; set to 0 to disable motion blur. <a class="cvar-guide-link" href="../../reference/console-commands-cvars/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Rendering" data-search="r.ssr.quality rendering int (0–4) controls screen space reflections quality when ssr is active.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.SSR.Quality</code>
+<span class="cvar-sub-badge">Rendering</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.SSR.Quality" aria-label="Copy r.SSR.Quality">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>int (0–4)</code></span>
+<span class="cvar-desc">Controls Screen Space Reflections quality when SSR is active. <a class="cvar-guide-link" href="../../reference/console-commands-cvars/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Rendering" data-search="r.tsr.alphachannel rendering bool (0 | 1) controls alpha channel propagation through temporal super resolution (tsr).">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.TSR.AlphaChannel</code>
+<span class="cvar-sub-badge">Rendering</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.TSR.AlphaChannel" aria-label="Copy r.TSR.AlphaChannel">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>bool (0 | 1)</code></span>
+<span class="cvar-desc">Controls alpha channel propagation through Temporal Super Resolution (TSR). <a class="cvar-guide-link" href="../../release/release-notes/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Rendering" data-search="r.vt.feedbackcompaction rendering bool (0 | 1) controls virtual texture feedback compaction behavior.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.VT.FeedbackCompaction</code>
+<span class="cvar-sub-badge">Rendering</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.VT.FeedbackCompaction" aria-label="Copy r.VT.FeedbackCompaction">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>bool (0 | 1)</code></span>
+<span class="cvar-desc">Controls virtual texture feedback compaction behavior. <a class="cvar-guide-link" href="../../release/release-notes/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Rendering" data-search="r.mobile.shadingpath rendering int (0=forward, 1=deferred) selects forward or deferred shading on mobile renderers.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.Mobile.ShadingPath</code>
+<span class="cvar-sub-badge">Rendering</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.Mobile.ShadingPath" aria-label="Copy r.Mobile.ShadingPath">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>int (0=Forward, 1=Deferred)</code></span>
+<span class="cvar-desc">Selects Forward or Deferred shading on mobile renderers. <a class="cvar-guide-link" href="../../rendering/overview/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Rendering" data-search="r.mobilecontentscalefactor rendering float scales mobile rendering resolution relative to native device pixels.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.MobileContentScaleFactor</code>
+<span class="cvar-sub-badge">Rendering</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.MobileContentScaleFactor" aria-label="Copy r.MobileContentScaleFactor">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>float</code></span>
+<span class="cvar-desc">Scales mobile rendering resolution relative to native device pixels. <a class="cvar-guide-link" href="../../build/mobile-xr/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Rendering" data-search="t.maxfps rendering float (0=uncapped) caps maximum frame rate in pie or packaged builds.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">t.MaxFPS</code>
+<span class="cvar-sub-badge">Rendering</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="t.MaxFPS" aria-label="Copy t.MaxFPS">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>float (0=Uncapped)</code></span>
+<span class="cvar-desc">Caps maximum frame rate in PIE or packaged builds. <a class="cvar-guide-link" href="../../editor/play-in-editor/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="PSO" data-search="r.psoprecaching pso bool (0 | 1) enables runtime pipeline state object (pso) precaching to reduce shader-compilation hitches.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.PSOPrecaching</code>
+<span class="cvar-sub-badge">PSO</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.PSOPrecaching" aria-label="Copy r.PSOPrecaching">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>bool (0 | 1)</code></span>
+<span class="cvar-desc">Enables runtime Pipeline State Object (PSO) precaching to reduce shader-compilation hitches. <a class="cvar-guide-link" href="../../build/debugging-troubleshooting/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="PSO" data-search="r.psoprecache.components pso bool (0 | 1) precaches psos when primitive components are created.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.PSOPrecache.Components</code>
+<span class="cvar-sub-badge">PSO</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.PSOPrecache.Components" aria-label="Copy r.PSOPrecache.Components">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>bool (0 | 1)</code></span>
+<span class="cvar-desc">Precaches PSOs when primitive components are created. <a class="cvar-guide-link" href="../../build/debugging-troubleshooting/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="PSO" data-search="r.psoprecache.globalshaders pso bool (0 | 1) precaches global shader psos during startup.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.PSOPrecache.GlobalShaders</code>
+<span class="cvar-sub-badge">PSO</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.PSOPrecache.GlobalShaders" aria-label="Copy r.PSOPrecache.GlobalShaders">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>bool (0 | 1)</code></span>
+<span class="cvar-desc">Precaches global shader PSOs during startup. <a class="cvar-guide-link" href="../../build/debugging-troubleshooting/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="PSO" data-search="r.psoprecache.resources pso bool (0 | 1) precaches psos at asset/resource post-load time.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.PSOPrecache.Resources</code>
+<span class="cvar-sub-badge">PSO</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.PSOPrecache.Resources" aria-label="Copy r.PSOPrecache.Resources">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>bool (0 | 1)</code></span>
+<span class="cvar-desc">Precaches PSOs at asset/resource post-load time. <a class="cvar-guide-link" href="../../build/debugging-troubleshooting/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="PSO" data-search="r.psoprecache.proxycreationwhenpsoready pso bool (0 | 1) delays render proxy creation until required psos finish compiling.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.PSOPrecache.ProxyCreationWhenPSOReady</code>
+<span class="cvar-sub-badge">PSO</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.PSOPrecache.ProxyCreationWhenPSOReady" aria-label="Copy r.PSOPrecache.ProxyCreationWhenPSOReady">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>bool (0 | 1)</code></span>
+<span class="cvar-desc">Delays render proxy creation until required PSOs finish compiling. <a class="cvar-guide-link" href="../../build/debugging-troubleshooting/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="PSO" data-search="r.psoprecache.proxycreationdelaystrategy pso int controls fallback rendering strategy while waiting on a precached pso.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.PSOPrecache.ProxyCreationDelayStrategy</code>
+<span class="cvar-sub-badge">PSO</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.PSOPrecache.ProxyCreationDelayStrategy" aria-label="Copy r.PSOPrecache.ProxyCreationDelayStrategy">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>int</code></span>
+<span class="cvar-desc">Controls fallback rendering strategy while waiting on a precached PSO. <a class="cvar-guide-link" href="../../build/debugging-troubleshooting/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="PSO" data-search="r.pso.precompilethreadpoolsize pso int sets explicit thread count for background pso compilation.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.pso.PrecompileThreadPoolSize</code>
+<span class="cvar-sub-badge">PSO</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.pso.PrecompileThreadPoolSize" aria-label="Copy r.pso.PrecompileThreadPoolSize">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>int</code></span>
+<span class="cvar-desc">Sets explicit thread count for background PSO compilation. <a class="cvar-guide-link" href="../../build/debugging-troubleshooting/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="PSO" data-search="r.pso.precompilethreadpoolpercentofhardwarethreads pso int (percent) sets background pso precompile threads as a percentage of hardware threads.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">r.pso.PrecompileThreadPoolPercentOfHardwareThreads</code>
+<span class="cvar-sub-badge">PSO</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="r.pso.PrecompileThreadPoolPercentOfHardwareThreads" aria-label="Copy r.pso.PrecompileThreadPoolPercentOfHardwareThreads">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>int (percent)</code></span>
+<span class="cvar-desc">Sets background PSO precompile threads as a percentage of hardware threads. <a class="cvar-guide-link" href="../../build/debugging-troubleshooting/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Niagara" data-search="fx.niagara.emitterbounds.dynamicsnapvalue niagara float snaps dynamic niagara emitter bounds to increments to reduce bounds thrashing.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">fx.Niagara.EmitterBounds.DynamicSnapValue</code>
+<span class="cvar-sub-badge">Niagara</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="fx.Niagara.EmitterBounds.DynamicSnapValue" aria-label="Copy fx.Niagara.EmitterBounds.DynamicSnapValue">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>float</code></span>
+<span class="cvar-desc">Snaps dynamic Niagara emitter bounds to increments to reduce bounds thrashing. <a class="cvar-guide-link" href="../../rendering/niagara/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Niagara" data-search="niagara.gpuculling.cputogputhreshold niagara int threshold controlling when niagara particle culling switches from cpu to gpu.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">Niagara.GPUCulling.CPUToGPUThreshold</code>
+<span class="cvar-sub-badge">Niagara</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="Niagara.GPUCulling.CPUToGPUThreshold" aria-label="Copy Niagara.GPUCulling.CPUToGPUThreshold">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>int</code></span>
+<span class="cvar-desc">Threshold controlling when Niagara particle culling switches from CPU to GPU. <a class="cvar-guide-link" href="../../rendering/niagara/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Niagara" data-search="niagara.gpusorting.cputogputhreshold niagara int threshold controlling when niagara particle sorting moves from cpu to gpu.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">Niagara.GPUSorting.CPUToGPUThreshold</code>
+<span class="cvar-sub-badge">Niagara</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="Niagara.GPUSorting.CPUToGPUThreshold" aria-label="Copy Niagara.GPUSorting.CPUToGPUThreshold">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>int</code></span>
+<span class="cvar-desc">Threshold controlling when Niagara particle sorting moves from CPU to GPU. <a class="cvar-guide-link" href="../../rendering/niagara/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Mass" data-search="mass.characters.maxpawnsperclient mass int caps replicated mass character pawns per client.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">mass.characters.MaxPawnsPerClient</code>
+<span class="cvar-sub-badge">Mass</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="mass.characters.MaxPawnsPerClient" aria-label="Copy mass.characters.MaxPawnsPerClient">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>int</code></span>
+<span class="cvar-desc">Caps replicated Mass character pawns per client. <a class="cvar-guide-link" href="../../gameplay/state-tree-mass/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="World" data-search="wp.runtime.toggledrawruntimehash2d world command toggles the 2d world partition streaming grid debug overlay.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">wp.Runtime.ToggleDrawRuntimeHash2D</code>
+<span class="cvar-sub-badge">World</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="wp.Runtime.ToggleDrawRuntimeHash2D" aria-label="Copy wp.Runtime.ToggleDrawRuntimeHash2D">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>command</code></span>
+<span class="cvar-desc">Toggles the 2D World Partition streaming grid debug overlay. <a class="cvar-guide-link" href="../../world/world-partition/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="World" data-search="wp.runtime.toggledrawdatalayers world command toggles on-screen visualization of active world partition data layers.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">wp.Runtime.ToggleDrawDataLayers</code>
+<span class="cvar-sub-badge">World</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="wp.Runtime.ToggleDrawDataLayers" aria-label="Copy wp.Runtime.ToggleDrawDataLayers">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>command</code></span>
+<span class="cvar-desc">Toggles on-screen visualization of active World Partition Data Layers. <a class="cvar-guide-link" href="../../world/world-partition/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="World" data-search="wp.runtime.dumpdatalayers world command logs all data layers and their current runtime states to the output log.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">wp.Runtime.DumpDataLayers</code>
+<span class="cvar-sub-badge">World</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="wp.Runtime.DumpDataLayers" aria-label="Copy wp.Runtime.DumpDataLayers">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>command</code></span>
+<span class="cvar-desc">Logs all Data Layers and their current runtime states to the Output Log. <a class="cvar-guide-link" href="../../world/world-partition/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="World" data-search="wp.runtime.hlod world bool (0 | 1) enables or disables world partition hierarchical lod actors at runtime.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">wp.Runtime.HLOD</code>
+<span class="cvar-sub-badge">World</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="wp.Runtime.HLOD" aria-label="Copy wp.Runtime.HLOD">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>bool (0 | 1)</code></span>
+<span class="cvar-desc">Enables or disables World Partition Hierarchical LOD actors at runtime. <a class="cvar-guide-link" href="../../world/world-partition/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="World" data-search="wp.runtime.overrideruntimeloadingrange world command overrides the world partition streaming loading range for testing.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">wp.Runtime.OverrideRuntimeLoadingRange</code>
+<span class="cvar-sub-badge">World</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="wp.Runtime.OverrideRuntimeLoadingRange" aria-label="Copy wp.Runtime.OverrideRuntimeLoadingRange">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>command</code></span>
+<span class="cvar-desc">Overrides the World Partition streaming loading range for testing. <a class="cvar-guide-link" href="../../world/world-partition/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="World" data-search="wp.runtime.maxloadingstreamingcells world int limits concurrent world partition cells allowed to load simultaneously.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">wp.Runtime.MaxLoadingStreamingCells</code>
+<span class="cvar-sub-badge">World</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="wp.Runtime.MaxLoadingStreamingCells" aria-label="Copy wp.Runtime.MaxLoadingStreamingCells">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>int</code></span>
+<span class="cvar-desc">Limits concurrent World Partition cells allowed to load simultaneously. <a class="cvar-guide-link" href="../../world/world-partition/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="World" data-search="pcg.runtimegeneration.enable world bool (0 | 1) enables or disables runtime procedural content generation (pcg) scheduling.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">pcg.RuntimeGeneration.Enable</code>
+<span class="cvar-sub-badge">World</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="pcg.RuntimeGeneration.Enable" aria-label="Copy pcg.RuntimeGeneration.Enable">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>bool (0 | 1)</code></span>
+<span class="cvar-desc">Enables or disables runtime Procedural Content Generation (PCG) scheduling. <a class="cvar-guide-link" href="../../world/pcg/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="World" data-search="pcg.frametime world float (ms) sets per-frame cpu time budget in milliseconds for runtime pcg work.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">pcg.FrameTime</code>
+<span class="cvar-sub-badge">World</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="pcg.FrameTime" aria-label="Copy pcg.FrameTime">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>float (ms)</code></span>
+<span class="cvar-desc">Sets per-frame CPU time budget in milliseconds for runtime PCG work. <a class="cvar-guide-link" href="../../world/pcg/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="World" data-search="pcg.editorframetime world float (ms) sets per-frame cpu time budget in milliseconds for editor pcg generation.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">pcg.EditorFrameTime</code>
+<span class="cvar-sub-badge">World</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="pcg.EditorFrameTime" aria-label="Copy pcg.EditorFrameTime">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>float (ms)</code></span>
+<span class="cvar-desc">Sets per-frame CPU time budget in milliseconds for editor PCG generation. <a class="cvar-guide-link" href="../../world/pcg/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="World" data-search="foliage.densityscale world float (0.0–1.0+) scales rendered foliage instance density.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">foliage.DensityScale</code>
+<span class="cvar-sub-badge">World</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="foliage.DensityScale" aria-label="Copy foliage.DensityScale">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>float (0.0–1.0+)</code></span>
+<span class="cvar-desc">Scales rendered foliage instance density. <a class="cvar-guide-link" href="../../world/landscape-foliage/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Profiling" data-search="stat fps profiling command displays current frame rate and frame time in milliseconds.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">stat fps</code>
+<span class="cvar-sub-badge">Profiling</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="stat fps" aria-label="Copy stat fps">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>command</code></span>
+<span class="cvar-desc">Displays current frame rate and frame time in milliseconds. <a class="cvar-guide-link" href="../../build/profiling-insights/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Profiling" data-search="stat unit profiling command shows frame, game, draw, rhi, and gpu thread timings side by side.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">stat unit</code>
+<span class="cvar-sub-badge">Profiling</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="stat unit" aria-label="Copy stat unit">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>command</code></span>
+<span class="cvar-desc">Shows Frame, Game, Draw, RHI, and GPU thread timings side by side. <a class="cvar-guide-link" href="../../build/profiling-insights/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Profiling" data-search="stat unitgraph profiling command adds a live rolling graph below stat unit to spot frame spikes.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">stat unitgraph</code>
+<span class="cvar-sub-badge">Profiling</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="stat unitgraph" aria-label="Copy stat unitgraph">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>command</code></span>
+<span class="cvar-desc">Adds a live rolling graph below stat unit to spot frame spikes. <a class="cvar-guide-link" href="../../build/profiling-insights/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Profiling" data-search="stat gpu profiling command breaks down gpu pass timings (basepass, shadowdepths, lumen, postprocessing).">
+<div class="cvar-card-top">
+<code class="cvar-cmd">stat gpu</code>
+<span class="cvar-sub-badge">Profiling</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="stat gpu" aria-label="Copy stat gpu">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>command</code></span>
+<span class="cvar-desc">Breaks down GPU pass timings (BasePass, ShadowDepths, Lumen, PostProcessing). <a class="cvar-guide-link" href="../../build/profiling-insights/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Profiling" data-search="stat game profiling command breaks down game thread tick costs (world tick, blueprint, physics).">
+<div class="cvar-card-top">
+<code class="cvar-cmd">stat game</code>
+<span class="cvar-sub-badge">Profiling</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="stat game" aria-label="Copy stat game">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>command</code></span>
+<span class="cvar-desc">Breaks down Game Thread tick costs (World Tick, Blueprint, Physics). <a class="cvar-guide-link" href="../../build/profiling-insights/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Profiling" data-search="stat scenerendering profiling command displays draw call counts, mesh draw commands, and render thread timings.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">stat scenerendering</code>
+<span class="cvar-sub-badge">Profiling</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="stat scenerendering" aria-label="Copy stat scenerendering">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>command</code></span>
+<span class="cvar-desc">Displays draw call counts, mesh draw commands, and render thread timings. <a class="cvar-guide-link" href="../../build/profiling-insights/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Profiling" data-search="stat memory profiling command shows high-level engine memory usage across allocators.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">stat memory</code>
+<span class="cvar-sub-badge">Profiling</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="stat memory" aria-label="Copy stat memory">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>command</code></span>
+<span class="cvar-desc">Shows high-level engine memory usage across allocators. <a class="cvar-guide-link" href="../../build/profiling-insights/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Profiling" data-search="stat llm profiling command displays low-level memory tracker tags when launched with -llm.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">stat llm</code>
+<span class="cvar-sub-badge">Profiling</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="stat llm" aria-label="Copy stat llm">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>command</code></span>
+<span class="cvar-desc">Displays Low-Level Memory Tracker tags when launched with -llm. <a class="cvar-guide-link" href="../../build/profiling-insights/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Profiling" data-search="stat streaming profiling command inspects texture streaming pool usage, over-budget mb, and mip residency.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">stat streaming</code>
+<span class="cvar-sub-badge">Profiling</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="stat streaming" aria-label="Copy stat streaming">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>command</code></span>
+<span class="cvar-desc">Inspects texture streaming pool usage, over-budget MB, and mip residency. <a class="cvar-guide-link" href="../../build/profiling-insights/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Profiling" data-search="stat anim profiling command profiles skeletal mesh and animation blueprint evaluation costs.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">stat anim</code>
+<span class="cvar-sub-badge">Profiling</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="stat anim" aria-label="Copy stat anim">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>command</code></span>
+<span class="cvar-desc">Profiles skeletal mesh and Animation Blueprint evaluation costs. <a class="cvar-guide-link" href="../../build/profiling-insights/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Profiling" data-search="stat particles profiling command displays active particle and vfx simulation timings.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">stat particles</code>
+<span class="cvar-sub-badge">Profiling</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="stat particles" aria-label="Copy stat particles">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>command</code></span>
+<span class="cvar-desc">Displays active particle and VFX simulation timings. <a class="cvar-guide-link" href="../../build/profiling-insights/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Profiling" data-search="stat physics profiling command displays chaos physics solver and collision query timings.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">stat physics</code>
+<span class="cvar-sub-badge">Profiling</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="stat physics" aria-label="Copy stat physics">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>command</code></span>
+<span class="cvar-desc">Displays Chaos physics solver and collision query timings. <a class="cvar-guide-link" href="../../build/profiling-insights/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Profiling" data-search="stat net profiling command shows replication bandwidth, packet rate, ping, and actor channel counts.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">stat net</code>
+<span class="cvar-sub-badge">Profiling</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="stat net" aria-label="Copy stat net">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>command</code></span>
+<span class="cvar-desc">Shows replication bandwidth, packet rate, ping, and actor channel counts. <a class="cvar-guide-link" href="../../gameplay/networking/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Profiling" data-search="stat slate profiling command profiles slate and umg ui layout, paint, and tick timings.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">stat slate</code>
+<span class="cvar-sub-badge">Profiling</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="stat slate" aria-label="Copy stat slate">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>command</code></span>
+<span class="cvar-desc">Profiles Slate and UMG UI layout, paint, and tick timings. <a class="cvar-guide-link" href="../../audio-ui/umg-slate/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Profiling" data-search="stat dumphitches profiling command logs call-stack stat dumps whenever a frame exceeds the hitch threshold.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">stat dumphitches</code>
+<span class="cvar-sub-badge">Profiling</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="stat dumphitches" aria-label="Copy stat dumphitches">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>command</code></span>
+<span class="cvar-desc">Logs call-stack stat dumps whenever a frame exceeds the hitch threshold. <a class="cvar-guide-link" href="../../build/profiling-insights/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Profiling" data-search="stat none profiling command clears all active stat overlays from the viewport.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">stat none</code>
+<span class="cvar-sub-badge">Profiling</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="stat none" aria-label="Copy stat none">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>command</code></span>
+<span class="cvar-desc">Clears all active stat overlays from the viewport. <a class="cvar-guide-link" href="../../reference/console-commands-cvars/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Profiling" data-search="profilegpu profiling command captures a single-frame gpu pass breakdown tree into the gpu visualizer.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">ProfileGPU</code>
+<span class="cvar-sub-badge">Profiling</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="ProfileGPU" aria-label="Copy ProfileGPU">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>command</code></span>
+<span class="cvar-desc">Captures a single-frame GPU pass breakdown tree into the GPU Visualizer. <a class="cvar-guide-link" href="../../build/profiling-insights/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Profiling" data-search="trace.file profiling command ([path] [channelset]) starts recording an unreal insights .utrace capture to disk.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">Trace.File</code>
+<span class="cvar-sub-badge">Profiling</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="Trace.File" aria-label="Copy Trace.File">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>command ([Path] [ChannelSet])</code></span>
+<span class="cvar-desc">Starts recording an Unreal Insights .utrace capture to disk. <a class="cvar-guide-link" href="../../build/profiling-insights/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Profiling" data-search="trace.stop profiling command stops the active unreal insights trace capture.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">Trace.Stop</code>
+<span class="cvar-sub-badge">Profiling</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="Trace.Stop" aria-label="Copy Trace.Stop">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>command</code></span>
+<span class="cvar-desc">Stops the active Unreal Insights trace capture. <a class="cvar-guide-link" href="../../build/profiling-insights/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Profiling" data-search="trace.bookmark profiling command (<name>) drops a named timeline bookmark into an active unreal insights trace.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">Trace.Bookmark</code>
+<span class="cvar-sub-badge">Profiling</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="Trace.Bookmark" aria-label="Copy Trace.Bookmark">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>command (&lt;Name&gt;)</code></span>
+<span class="cvar-desc">Drops a named timeline bookmark into an active Unreal Insights trace. <a class="cvar-guide-link" href="../../build/profiling-insights/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Networking" data-search="net.supportslistenservers networking bool (0 | 1) controls whether listen server hosting is supported.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">net.SupportsListenServers</code>
+<span class="cvar-sub-badge">Networking</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="net.SupportsListenServers" aria-label="Copy net.SupportsListenServers">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>bool (0 | 1)</code></span>
+<span class="cvar-desc">Controls whether listen server hosting is supported. <a class="cvar-guide-link" href="../../release/release-notes/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Physics" data-search="p.chaos.meshcontactgenerator.guaranteeedgecontactclassification physics bool (0 | 1) enforces edge contact classification in chaos mesh contact generation.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">p.Chaos.MeshContactGenerator.GuaranteeEdgeContactClassification</code>
+<span class="cvar-sub-badge">Physics</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="p.Chaos.MeshContactGenerator.GuaranteeEdgeContactClassification" aria-label="Copy p.Chaos.MeshContactGenerator.GuaranteeEdgeContactClassification">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>bool (0 | 1)</code></span>
+<span class="cvar-desc">Enforces edge contact classification in Chaos mesh contact generation. <a class="cvar-guide-link" href="../../gameplay/physics-collision/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Physics" data-search="showflag.collision physics bool (0 | 1) toggles collision wireframe visualization in the viewport.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">ShowFlag.Collision</code>
+<span class="cvar-sub-badge">Physics</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="ShowFlag.Collision" aria-label="Copy ShowFlag.Collision">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>bool (0 | 1)</code></span>
+<span class="cvar-desc">Toggles collision wireframe visualization in the viewport. <a class="cvar-guide-link" href="../../reference/console-commands-cvars/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Audio &amp; UI" data-search="au.debug.modulation.enable.matrix audio &amp; ui bool (0 | 1) displays the audio modulation debug matrix overlay.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">au.Debug.Modulation.Enable.Matrix</code>
+<span class="cvar-sub-badge">Audio &amp; UI</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="au.Debug.Modulation.Enable.Matrix" aria-label="Copy au.Debug.Modulation.Enable.Matrix">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>bool (0 | 1)</code></span>
+<span class="cvar-desc">Displays the Audio Modulation debug matrix overlay. <a class="cvar-guide-link" href="../../audio-ui/audio/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Audio &amp; UI" data-search="stat soundcues audio &amp; ui command lists active sound cues and audio voice counts.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">stat soundcues</code>
+<span class="cvar-sub-badge">Audio &amp; UI</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="stat soundcues" aria-label="Copy stat soundcues">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>command</code></span>
+<span class="cvar-desc">Lists active Sound Cues and audio voice counts. <a class="cvar-guide-link" href="../../audio-ui/audio/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Audio &amp; UI" data-search="stat soundwave audio &amp; ui command lists active sound waves currently playing.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">stat soundwave</code>
+<span class="cvar-sub-badge">Audio &amp; UI</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="stat soundwave" aria-label="Copy stat soundwave">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>command</code></span>
+<span class="cvar-desc">Lists active Sound Waves currently playing. <a class="cvar-guide-link" href="../../audio-ui/metasounds/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Audio &amp; UI" data-search="slate.enableglobalinvalidation audio &amp; ui bool (0 | 1) enables slate global invalidation to skip redundant ui widget prepass/paint work.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">Slate.EnableGlobalInvalidation</code>
+<span class="cvar-sub-badge">Audio &amp; UI</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="Slate.EnableGlobalInvalidation" aria-label="Copy Slate.EnableGlobalInvalidation">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>bool (0 | 1)</code></span>
+<span class="cvar-desc">Enables Slate global invalidation to skip redundant UI widget prepass/paint work. <a class="cvar-guide-link" href="../../audio-ui/umg-slate/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Audio &amp; UI" data-search="slate.openwidgetreflector audio &amp; ui command opens the widget reflector to inspect umg/slate widget trees and hit-testing.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">Slate.OpenWidgetReflector</code>
+<span class="cvar-sub-badge">Audio &amp; UI</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="Slate.OpenWidgetReflector" aria-label="Copy Slate.OpenWidgetReflector">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>command</code></span>
+<span class="cvar-desc">Opens the Widget Reflector to inspect UMG/Slate widget trees and hit-testing. <a class="cvar-guide-link" href="../../reference/console-commands-cvars/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Animation" data-search="a.animnode.controlrig.lodthreshold animation int caps control rig anim node lod threshold via scalability settings (new in ue 5.9).">
+<div class="cvar-card-top">
+<code class="cvar-cmd">a.AnimNode.ControlRig.LODThreshold</code>
+<span class="cvar-sub-badge">Animation</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="a.AnimNode.ControlRig.LODThreshold" aria-label="Copy a.AnimNode.ControlRig.LODThreshold">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>int</code></span>
+<span class="cvar-desc">Caps Control Rig anim node LOD threshold via scalability settings (new in UE 5.9). <a class="cvar-guide-link" href="../../animation/control-rig-metahuman/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Animation" data-search="sequencer.animmixer.useanimops animation bool (0 | 1) controls animops evaluation in sequencer's animation mixer.">
+<div class="cvar-card-top">
+<code class="cvar-cmd">Sequencer.AnimMixer.UseAnimOps</code>
+<span class="cvar-sub-badge">Animation</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="Sequencer.AnimMixer.UseAnimOps" aria-label="Copy Sequencer.AnimMixer.UseAnimOps">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>bool (0 | 1)</code></span>
+<span class="cvar-desc">Controls AnimOps evaluation in Sequencer's Animation Mixer. <a class="cvar-guide-link" href="../../release/release-notes/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Editor" data-search="editor.vertexsnapping.useskinnedpositions editor bool (0 | 1, default 1 in 5.9) snaps vertices to posed/skinned skeletal mesh positions in the viewport (on by default in ue 5.9).">
+<div class="cvar-card-top">
+<code class="cvar-cmd">Editor.VertexSnapping.UseSkinnedPositions</code>
+<span class="cvar-sub-badge">Editor</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="Editor.VertexSnapping.UseSkinnedPositions" aria-label="Copy Editor.VertexSnapping.UseSkinnedPositions">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>bool (0 | 1, default 1 in 5.9)</code></span>
+<span class="cvar-desc">Snaps vertices to posed/skinned Skeletal Mesh positions in the viewport (on by default in UE 5.9). <a class="cvar-guide-link" href="../../release/release-notes/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="cvar-row cvar-card" data-sub="Editor" data-search="highresshot editor command (<multiplier> or <wxh>) captures a high-resolution viewport screenshot (e.g. highresshot 2 or highresshot 3840x2160).">
+<div class="cvar-card-top">
+<code class="cvar-cmd">HighResShot</code>
+<span class="cvar-sub-badge">Editor</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="HighResShot" aria-label="Copy HighResShot">Copy</button>
+</div>
+<div class="cvar-card-meta">
+<span class="cvar-type"><code>command (&lt;Multiplier&gt; or &lt;WxH&gt;)</code></span>
+<span class="cvar-desc">Captures a high-resolution viewport screenshot (e.g. HighResShot 2 or HighResShot 3840x2160). <a class="cvar-guide-link" href="../../reference/console-commands-cvars/index.html">Guide →</a></span>
+</div>
+</div>
+<div class="tool-empty" data-cvar-empty="" hidden="">No commands match your filter. Try a broader keyword or switch the subsystem pill back to <strong>All</strong>.</div>
+</div>
+</div><h2 id="how-cvars-work-in-unreal-engine-5-9"><a class="heading-anchor" href="#how-cvars-work-in-unreal-engine-5-9" aria-label="Link to How CVars Work in Unreal Engine 5.9">#</a>How CVars Work in Unreal Engine 5.9</h2>
+<p>Console variables and console commands serve slightly different roles even though you type both into the same <strong>Output Log</strong> command box or Play In Editor (<code>~</code>) prompt:</p>
+<ul>
+<li><strong>Console commands</strong> (such as <code>stat unit</code>, <code>ProfileGPU</code>, <code>HighResShot 2</code>, or <code>wp.Runtime.DumpDataLayers</code>) execute a one-shot action or toggle a debug overlay.</li>
+<li><strong>Console variables (CVars)</strong> (such as <code>r.Lumen.HardwareRayTracing 1</code> or <code>r.ScreenPercentage 75</code>) store typed engine settings—booleans, integers, floats, or strings—that systems read every frame or during initialization.</li>
+</ul>
+<p>To inspect the current value and built-in help string of any CVar directly inside the UE 5.9 editor, append a question mark:</p>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">Text</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-plaintext">r.Lumen.HardwareRayTracing ?
+r.Shadow.Virtual.MaxPhysicalPages ?</code></pre></div>
+<p>To export the complete list of every CVar registered in your current engine and plugin configuration to an HTML reference file on disk, run <code>Help</code> in the Output Log. That file reflects your exact enabled plugins and project build, which is the fastest way to verify experimental CVars that vary by platform or plugin version.</p>
+<h2 id="runtime-overrides-vs-project-configuration-defaultengine-ini"><a class="heading-anchor" href="#runtime-overrides-vs-project-configuration-defaultengine-ini" aria-label="Link to Runtime Overrides vs. Project Configuration (DefaultEngine.ini)">#</a>Runtime Overrides vs. Project Configuration (<code>DefaultEngine.ini</code>)</h2>
+<p>Not every CVar can be changed live in the console. Some variables are marked <strong>Read-Only</strong> or <strong>RenderThread / Startup</strong> because they alter shader permutations, GBuffer layouts, or project-wide acceleration structures:</p>
+<ol>
+<li><strong>Runtime-tunable CVars</strong> (like <code>r.ScreenPercentage</code>, <code>r.BloomQuality</code>, <code>t.MaxFPS</code>, or <code>r.Lumen.DiffuseIndirect.Allow</code>) take effect immediately in PIE and Development builds, making them ideal for A/B profiling sessions.</li>
+<li><strong>Project config CVars</strong> (like <code>r.Substrate</code>, <code>r.Nanite.ProjectEnabled</code>, <code>r.ForwardShading</code>, or <code>r.MegaLights.EnableForProject</code>) must be set under <code>[/Script/Engine.RendererSettings]</code> or <code>[SystemSettings]</code> in <code>Config/DefaultEngine.ini</code> and require restarting the editor (and often recompiling shaders).</li>
+</ol>
+<p>When persisting runtime CVars across sessions, add them under <code>[SystemSettings]</code> in <code>Config/DefaultEngine.ini</code> (for all platforms) or inside platform-specific overrides such as <code>Config/Windows/WindowsEngine.ini</code>:</p>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">INI</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-ini"><span class="hljs-section">[SystemSettings]</span>
+<span class="hljs-attr">r.ScreenPercentage</span>=<span class="hljs-number">100</span>
+<span class="hljs-attr">r.PSOPrecaching</span>=<span class="hljs-number">1</span>
+<span class="hljs-attr">r.Shadow.Virtual.MaxPhysicalPages</span>=<span class="hljs-number">4096</span></code></pre></div>
+<div class="callout tip" role="note"><span class="callout-title">Tip</span>
+<p>If you want settings to scale automatically with the user's graphics menu instead of hard-coding a single value, place your CVars inside <code>Config/DefaultScalability.ini</code> under tier sections like <code>[GlobalIlluminationQuality@2]</code> or <code>[ShadowQuality@3]</code> rather than <code>[SystemSettings]</code>.</p>
+
+</div>
+<h2 id="ue-5-9-cvar-changes-to-watch-out-for"><a class="heading-anchor" href="#ue-5-9-cvar-changes-to-watch-out-for" aria-label="Link to UE 5.9 CVar Changes to Watch Out For">#</a>UE 5.9 CVar Changes to Watch Out For</h2>
+<p>Several rendering CVars changed defaults or names between Unreal Engine 5.8 and 5.9. If you are upgrading an existing project's <code>.ini</code> files or console scripts, audit these first:</p>
+<ul>
+<li><strong>Legacy ray-traced passes default off:</strong> <code>r.RayTracing.Shadows.Supported</code>, <code>r.RayTracing.AmbientOcclusion.Supported</code>, <code>r.RayTracing.Skylight.Supported</code>, and <code>r.RayTracing.Translucency.Supported</code> default to <code>0</code> in UE 5.9, with MegaLights serving as the primary replacement for ray-traced shadows.</li>
+<li><strong>MegaLights culling CVars renamed:</strong> <code>r.MegaLights.LightAttenuationFalloff</code> and <code>r.MegaLights.MinSampleWeight</code> were renamed to <code>r.LightCulling.LightAttenuationFalloff</code> and <code>r.LightCulling.MinSampleWeight</code>.</li>
+<li><strong>New 5.9 workflow CVars:</strong> Control Rig LOD scaling gained <code>a.AnimNode.ControlRig.LODThreshold</code>, and Skeletal Mesh viewport vertex snapping gained <code>Editor.VertexSnapping.UseSkinnedPositions</code> (enabled by default in 5.9).</li>
+</ul>
+<p>For the full list of upgrade steps and breaking changes, see the <a href="../../../docs/release/upgrade-5-8-to-5-9/index.html">UE 5.8 → 5.9 Upgrade Checklist</a>. For broader console workflow tips and command-line flags, see <a href="../../../docs/reference/console-commands-cvars/index.html">Console Commands &amp; CVars</a> and <a href="../../../docs/build/profiling-insights/index.html">Profiling &amp; Unreal Insights</a>.</p>
+
+  </div>
+  <div class="doc-footer">
+    <div class="doc-tags"><span class="label">Tags</span><span class="tag-chip">cvars</span><span class="tag-chip">console</span><span class="tag-chip">commands</span><span class="tag-chip">lumen</span><span class="tag-chip">nanite</span><span class="tag-chip">substrate</span><span class="tag-chip">niagara</span><span class="tag-chip">mass</span><span class="tag-chip">pso</span><span class="tag-chip">profiling</span><span class="tag-chip">reference</span></div>
+    <div class="source-box"><h4><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg> Official sources for this guide</h4><ul><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-9-release-notes?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Unreal Engine 5.9 Release Notes — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/console-variables-in-cplusplus-in-unreal-engine?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Console Variables and Commands in Unreal Engine — Epic Developer Community</a></li></ul></div>
+    <nav class="prev-next" aria-label="Previous and next guide">
+    <a class="pn-card prev" href="../../../docs/reference/console-commands-cvars/index.html"><span class="pn-label"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" /></svg> Previous</span><strong>Console Commands &amp; CVars for UE 5.9</strong></a>
+    <a class="pn-card next" href="../../../docs/reference/glossary/index.html"><span class="pn-label">Next <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg></span><strong>Unreal Engine 5.9 Glossary</strong></a>
+  </nav>
+  </div>
+</article>
+<aside class="toc" aria-label="On this page">
+  <div class="toc-title"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01" />
+  <path d="M3 12h.01" />
+  <path d="M3 19h.01" />
+  <path d="M8 5h13" />
+  <path d="M8 12h13" />
+  <path d="M8 19h13" /></svg> On this page</div>
+  <ul class="toc-list"><li class="toc-h2"><a href="#how-cvars-work-in-unreal-engine-5-9" data-toc-link="how-cvars-work-in-unreal-engine-5-9">How CVars Work in Unreal Engine 5.9</a></li><li class="toc-h2"><a href="#runtime-overrides-vs-project-configuration-defaultengine-ini" data-toc-link="runtime-overrides-vs-project-configuration-defaultengine-ini">Runtime Overrides vs. Project Configuration (DefaultEngine.ini)</a></li><li class="toc-h2"><a href="#ue-5-9-cvar-changes-to-watch-out-for" data-toc-link="ue-5-9-cvar-changes-to-watch-out-for">UE 5.9 CVar Changes to Watch Out For</a></li></ul>
+  <div class="toc-progress">
+    <strong>Reading progress</strong>
+    <span id="toc-progress-label">0%</span>
+    <div class="bar"><i id="toc-progress-bar"></i></div>
+  </div>
+</aside>
+</div>
+</div>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.5v8.2C5 16.6 7.9 20 12 20s7-3.4 7-7.3V4.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M9.2 8.2v4.4c0 1.6.9 2.7 2.3 3.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".72"/><circle cx="18.4" cy="5.1" r="1.7" fill="currentColor"/></svg></span><span class="brand-text">Unreal 5.9 <small>Docs</small></span></a>
+      <p>A clean, colorful, searchable field manual for Unreal Engine 5.9 — editor, Blueprints, C++, rendering, animation, audio, UI, world building, and shipping.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Learn</h4>
+      <ul>
+        <li><a href="../../../docs/start/overview/index.html">Start here</a></li>
+        <li><a href="../../../learn/index.html">Learning paths</a></li>
+        <li><a href="../../../docs/release/whats-new-5-9/index.html">What’s new in 5.9</a></li>
+        <li><a href="../../../docs/blueprints/overview/index.html">Blueprints</a></li>
+        <li><a href="../../../docs/cpp/getting-started/index.html">C++ programming</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="../../../api/index.html">API Explorer</a></li>
+        <li><a href="../../../docs/editor/unreal-assistant-mcp/index.html">Unreal Assistant &amp; MCP</a></li>
+        <li><a href="../../../docs/rendering/lumen/index.html">Lumen &amp; Nanite</a></li>
+        <li><a href="../../../docs/gameplay/enhanced-input/index.html">Enhanced Input</a></li>
+        <li><a href="../../../docs/build/packaging/index.html">Packaging &amp; shipping</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Reference</h4>
+      <ul>
+        <li><a href="../../../docs/reference/shortcuts/index.html">Shortcuts</a></li>
+        <li><a href="../../../docs/reference/cvar-console-finder/index.html">CVar &amp; Command Finder</a></li>
+        <li><a href="../../../docs/reference/console-commands-cvars/index.html">Console commands</a></li>
+        <li><a href="../../../docs/reference/glossary/index.html">Glossary</a></li>
+        <li><a href="../../../docs/reference/sources-and-gaps/index.html">Sources &amp; gaps</a></li>
+        <li><a href="../../../history/index.html">News &amp; update history</a></li>
+        <li><a href="../../../search/index.html">Search</a></li>
+        <li><a href="../../../llms.txt">llms.txt (AI index)</a> · <a href="../../../llms-full.txt">Full</a></li>
+        <li><a href="../../../feed.xml">RSS Feed</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>Unofficial community documentation for Unreal Engine 5.9. Unreal Engine is a trademark of Epic Games, Inc. Not affiliated with or endorsed by Epic Games.</p>
+    <p>Version 5.9.0 · Built December 2026 · <a href="../../../history/index.html">News &amp; history</a> · <a href="../../../feed.xml">RSS</a> · <a href="../../../llms.txt">llms.txt</a> · <a href="../../../llms-full.txt">llms-full.txt</a></p>
+  </div>
+</footer>
+</div>
+<div class="palette-overlay" id="palette-overlay" role="dialog" aria-modal="true" aria-label="Search documentation">
+  <div class="palette" role="combobox" aria-expanded="true" aria-haspopup="listbox">
+    <div class="palette-input-row">
+      <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg>
+      <input class="palette-input" id="palette-input" type="text" placeholder="Search guides, headings, C++ classes…" autocomplete="off" spellcheck="false" aria-controls="palette-results" aria-label="Search query">
+      <kbd class="palette-esc">Esc</kbd>
+    </div>
+    <div class="palette-filters" role="tablist" aria-label="Filter results">
+      <button class="pf-btn active" data-palette-filter="all" role="tab" aria-selected="true">All</button>
+      <button class="pf-btn" data-palette-filter="docs" role="tab" aria-selected="false">Guides</button>
+      <button class="pf-btn" data-palette-filter="api" role="tab" aria-selected="false">API <span class="pf-count">64k</span></button>
+      <span class="palette-hint">↑↓ navigate · ↵ open · Ctrl K</span>
+    </div>
+    <div class="palette-results" id="palette-results" role="listbox"></div>
+    <div class="palette-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> select</span><span><kbd>↵</kbd> open</span><span><kbd>Esc</kbd> close</span>
+      <span class="spacer"></span>
+      <a href="../../../search/index.html" style="color:inherit">Open full search page →</a>
+    </div>
+  </div>
+</div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+  <button class="lb-close" type="button" id="lightbox-close" aria-label="Close image preview"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></svg></button>
+  <img alt="">
+</div>
+<script defer src="../../../assets/js/site.js"></script>
+</body>
+</html>
