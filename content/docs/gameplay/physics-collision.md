@@ -2,7 +2,7 @@
 title: "Physics & Collision"
 description: "Unreal Engine 5.9 collision and physics: channels, profiles, responses, traces, sweeps, overlaps, hit events, rigid bodies, physics materials, constraints, and collision debugging."
 section: gameplay
-order: 6
+order: 7
 level: Intermediate
 tags: [collision, physics, traces, overlaps, chaos, cpp, blueprint]
 updated: "2026-12-17"

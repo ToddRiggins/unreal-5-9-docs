@@ -2,7 +2,7 @@
 title: "AI, Behavior Trees & Navigation"
 description: "Unreal Engine 5.9 AI guide: AIController, AI Perception, Behavior Trees and Blackboard, custom C++ tasks, EQS, NavMesh setup, MoveTo requests, avoidance, and debugging."
 section: gameplay
-order: 7
+order: 8
 level: Intermediate
 tags: [ai, behavior-tree, navigation, navmesh, eqs, cpp]
 updated: "2026-12-17"

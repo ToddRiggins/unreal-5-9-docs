@@ -205,6 +205,7 @@ Add `UE_LOG(LogTemp, Log, TEXT("..."))` on both server and client paths (check t
 
 - [Detailed Actor Replication Flow](https://dev.epicgames.com/documentation/en-us/unreal-engine/detailed-actor-replication-flow-in-unreal-engine?application_version=5.9) for the exact server-side ordering and prioritization.
 - [Understanding Networked Movement in the Character Movement Component](https://dev.epicgames.com/documentation/en-us/unreal-engine/understanding-networked-movement-in-the-character-movement-component-for-unreal-engine?application_version=5.9) for prediction, corrections, and root motion.
+- [Epic Online Services (EOS) & Online Services](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/epic-online-services/) for signing players in and connecting them with EOS lobbies, sessions, and P2P listen servers.
 - [Gameplay Ability System (GAS)](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/ability-system/) for ability prediction on top of this replication layer.
 - [Gameplay Framework](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/framework/) for which framework classes exist on server versus client.
 - [Saving & Loading](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/save-load/) for why client-side saves cannot be trusted with multiplayer state.

@@ -1,6 +1,39 @@
 [
   {
     "date": "2026-12-27",
+    "title": "Added Epic Online Services (EOS) & Online Services Multiplayer Guide",
+    "summary": "New guide covering Epic Online Services in standalone Unreal Engine 5.9: what EOS offers for free, Epic Account Services vs. Game Services (Connect), Online Subsystem EOS vs. the Beta Online Services EOS plugins, Epic Developer Portal product, sandbox, deployment, client and client policy setup, plugin, DefaultEngine.ini, and Build.cs configuration, Dev Auth Tool testing, login types, lobbies vs. sessions, a Blueprint-callable C++ lobby subsystem with host and join Blueprint diagrams, P2P listen servers vs. dedicated servers, voice, achievements, storage, anti-cheat, and troubleshooting.",
+    "changes": [
+      {
+        "text": "New guide: Epic Online Services (EOS) & Online Services Multiplayer, with Developer Portal setup, UE 5.9 plugin and config steps, Dev Auth Tool, login, lobbies and sessions, P2P vs. dedicated servers, and two Blueprint diagrams",
+        "slug": "gameplay/epic-online-services"
+      },
+      {
+        "text": "Multiplayer & Networking: linked the new EOS guide from Where to go next",
+        "slug": "gameplay/networking"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Online Subsystem EOS Plugin in Unreal Engine (5.9)",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/online-subsystem-eos-plugin-in-unreal-engine?application_version=5.9"
+      },
+      {
+        "title": "Enable and Configure Online Services EOS in Unreal Engine (5.9)",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/enable-and-configure-online-services-eos-in-unreal-engine?application_version=5.9"
+      },
+      {
+        "title": "Epic Online Services (EOS) Overview",
+        "url": "https://dev.epicgames.com/docs/epic-online-services/eos-overview"
+      },
+      {
+        "title": "Unreal Engine 5.9 Release Notes (Epic)",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-9-release-notes?application_version=5.9"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-27",
     "title": "Added Antigravity and Official External-Agent Setup Details for the Unreal Assistant Panel",
     "summary": "Epic's official 5.9 page \"Run External AI Agents in the Unreal Assistant Panel\" (updated December 22, 2026) lists Antigravity as a supported external agent alongside Claude Code, Codex, Cursor, OpenCode, and Custom ACP agents. Added Antigravity and its adapter command, the official OpenCode install guidance, per-agent sign-in commands, adapter publisher and local-model notes, Custom agent ACP examples, Antigravity/OpenCode troubleshooting, and where agent approvals are stored on Windows and macOS.",
     "changes": [

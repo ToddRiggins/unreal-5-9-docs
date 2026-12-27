@@ -3,7 +3,7 @@ title: "Side-by-Side Blueprint ↔ C++ Pattern Cookbook"
 navTitle: "Blueprint ↔ C++ Cookbook"
 description: "Six everyday UE 5.9 gameplay patterns—line traces, timers, delegates, Enhanced Input, Gameplay Tags, and replication—comparing Blueprint graphs beside UE 5.9 C++."
 section: gameplay
-order: 11
+order: 12
 level: Intermediate
 tags: [blueprints, cpp, cookbook, line-trace, timers, delegates, enhanced-input, gameplay-tags, networking]
 updated: "2026-12-26"

@@ -2,7 +2,7 @@
 title: "Cameras & Cine Camera"
 description: "Master cameras in Unreal Engine 5.9: UCameraComponent, USpringArmComponent, APlayerCameraManager view targets and blends, Camera Modifiers, Camera Shakes, and UCineCameraComponent."
 section: gameplay
-order: 10
+order: 11
 level: Intermediate
 tags: [camera, spring-arm, player-camera-manager, camera-shake, cine-camera, dof, blueprint, cpp]
 updated: "2026-12-26"

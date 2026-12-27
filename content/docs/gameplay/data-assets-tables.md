@@ -2,7 +2,7 @@
 title: "Data Assets, Data Tables & Asset Manager"
 description: "Build data-driven Unreal Engine 5.9 games with UDataAsset, UPrimaryDataAsset, UDataTable, soft references, Asset Bundles, and async loading via UAssetManager."
 section: gameplay
-order: 9
+order: 10
 level: Intermediate
 tags: [data-asset, data-table, asset-manager, soft-reference, async-loading, cpp, blueprint]
 updated: "2026-12-26"

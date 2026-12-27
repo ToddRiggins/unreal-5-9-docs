@@ -10,7 +10,7 @@ const EXPECTED = {
   editor: ['content-browser-assets','actors-levels-outliner','play-in-editor','python-scripting','unreal-assistant-mcp','unreal-canvas','lore-version-control','asset-import-modeling'],
   blueprints: ['overview','language-fundamentals','advanced-patterns','hands-on-hud','hands-on-interaction'],
   cpp: ['getting-started','reflection-and-macros','architecture-and-lifecycle','strings-containers-memory','delegates-interfaces','cookbook','build-debugging','performance-style'],
-  gameplay: ['framework','enhanced-input','ability-system','save-load','networking','physics-collision','ai-navigation','state-tree-mass','data-assets-tables','cameras-cine-camera','blueprint-cpp-cookbook'],
+  gameplay: ['framework','enhanced-input','ability-system','save-load','networking','epic-online-services','physics-collision','ai-navigation','state-tree-mass','data-assets-tables','cameras-cine-camera','blueprint-cpp-cookbook'],
   rendering: ['overview','lumen','nanite','materials','lighting-postprocess','niagara','gaussian-splats','web-rendering','chaos-cloth-groom'],
   animation: ['overview','animation-blueprints','sequencer','control-rig-metahuman','skeletal-mesh'],
   'audio-ui': ['audio','metasounds','umg-slate','viewmodel-commonui'],
@@ -202,7 +202,7 @@ if (fss.existsSync('dist/index.html')) {
     for (const slug of ['build/troubleshooting-matrix', 'reference/when-to-use-what']) if (!llms.includes(`/dist/raw/${slug}.md`)) errors.push(`llms.txt: missing ${slug}`);
     const searchJs2 = fss.readFileSync('dist/assets/js/search-index.js', 'utf8');
     for (const slug of ['build/troubleshooting-matrix', 'reference/when-to-use-what']) if (!searchJs2.includes(`"p":"${slug}"`)) errors.push(`search index: missing ${slug}`);
-    if (files.length !== 81) errors.push(`Expected 81 guides, found ${files.length}`);
+    if (files.length !== 82) errors.push(`Expected 82 guides, found ${files.length}`);
     console.log(`SEO/PWA: ${seoOk}/${allHtml.length} pages have canonical, OG/X, manifest tags; Report / Suggest on ${reportOk}/${docCount} guides; sitemap, robots, manifest, sw.js, icons checked`);
   }
 

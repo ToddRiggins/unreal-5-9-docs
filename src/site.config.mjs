@@ -36,7 +36,7 @@ export const SECTIONS = [
   },
   {
     id: 'gameplay', title: 'Gameplay Systems', short: 'Gameplay', icon: 'gamepad-2', accent: 'emerald', order: 6,
-    description: 'Gameplay Framework, Enhanced Input, GAS, saving, networking, physics, AI, StateTree, and Mass.',
+    description: 'Gameplay Framework, Enhanced Input, GAS, saving, networking, Epic Online Services (EOS), physics, AI, StateTree, and Mass.',
   },
   {
     id: 'rendering', title: 'Rendering & VFX', short: 'Rendering', icon: 'aperture', accent: 'pink', order: 7,

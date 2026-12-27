@@ -2,7 +2,7 @@
 title: "StateTree, Mass & Mass Characters"
 description: "Unreal Engine 5.9 guide to StateTree, Mass Entity crowds, Mass Gameplay, and the new experimental Mass Characters plugin, with 5.9 completion and forced transition changes."
 section: gameplay
-order: 8
+order: 9
 level: Advanced
 badge: "5.9"
 tags: [state-tree, mass-entity, mass-gameplay, mass-characters, crowds, 5.9]
