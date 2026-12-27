@@ -313,7 +313,7 @@ export function codeWindow(filename, codeHtml) {
   return `<div class="code-window"><div class="cw-head"><span class="cw-dot"></span><span class="cw-dot"></span><span class="cw-dot"></span><span class="cw-name">${esc(filename)}</span></div><pre>${codeHtml}</pre></div>`;
 }
 
-export function homePage({ pagesBySection, pageCount, newsRailHtml = '' }) {
+export function homePage({ pagesBySection, pageCount, newsRailHtml = '', classCount = 71, moduleCount = 14 }) {
   const sectionCards = SECTIONS.map(sec => {
     const pages = pagesBySection[sec.id] || [];
     return `<a class="section-card accent-${sec.accent}" href="docs/${sec.id}/${pages[0]?.fileSlug || ''}/">
@@ -460,9 +460,9 @@ ${topbar({ prefix: './', active: 'home', page: 'home' })}
           <a class="btn btn-outline" href="docs/reference/understanding-engine-symbols/">${icon('layers', 'icon')} 64k Symbols Explained</a>
         </div>
         <div class="api-stats">
-          <div><b>35</b><span>friendly class guides</span></div>
+          <div><b>${classCount}</b><span>friendly class guides</span></div>
           <div><b>64,355</b><span>indexed symbols</span></div>
-          <div><b>12</b><span>major modules</span></div>
+          <div><b>${moduleCount}</b><span>major modules</span></div>
         </div>
       </div>
       ${codeWindow('Interactable.h', codeHtml)}
@@ -663,7 +663,7 @@ ${topbar({ prefix, active: 'api', page: 'api' })}
 <main id="main" class="main">
 <section class="page-hero">
   <div class="page-hero-inner">
-    <div class="eyebrow">${icon('book-open', 'icon icon-sm')} Class &amp; Module Reference · Wave 1</div>
+    <div class="eyebrow">${icon('book-open', 'icon icon-sm')} Class &amp; Module Reference · UE 5.9</div>
     <h1>Core UE 5.9 classes, explained like a game manual.</h1>
     <p>Plain-English descriptions, when-to-use comparisons, verified <code>#include</code> paths, Blueprint node names, and game-style C++ code snippets for the classes you actually use every day.</p>
     <div class="hero-actions" style="margin-top:16px">
@@ -671,7 +671,7 @@ ${topbar({ prefix, active: 'api', page: 'api' })}
       <a class="btn btn-outline btn-sm" href="../../docs/reference/understanding-engine-symbols/">${icon('layers', 'icon icon-sm')} What are the 64,000 engine symbols?</a>
     </div>
     <div class="hero-stats">
-      <div class="hero-stat"><b>${classes.length}</b><span>core classes (Wave 1)</span></div>
+      <div class="hero-stat"><b>${classes.length}</b><span>core classes</span></div>
       <div class="hero-stat"><b>${totalFns}</b><span>documented functions &amp; snippets</span></div>
       <div class="hero-stat"><b>${modules.length}</b><span>major UE 5.9 modules</span></div>
       <div class="hero-stat"><b>5.9.0</b><span>verified local headers</span></div>

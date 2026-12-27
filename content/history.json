@@ -1,6 +1,29 @@
 [
   {
     "date": "2026-12-27",
+    "title": "Class & Module Reference Wave 2: +36 Classes (71 Core UE 5.9 Classes Total)",
+    "summary": "Expanded the Unity/Godot-style UE 5.9 Class & Module Reference from 35 to 71 dedicated class pages and 14 major modules, adding full plain-English guides and game-style C++ snippets for UI/UMG, AI & Navigation, Animation, Audio & VFX, GAS & Gameplay Tags, and Systems/Rendering/Networking.",
+    "changes": [
+      {
+        "label": "Added 36 Wave 2 class pages across 6 new categories: UI & HUD (UUserWidget, UWidget, UButton, UTextBlock, UProgressBar, AHUD), AI & Navigation (AAIController, UBehaviorTreeComponent, UBlackboardComponent, UAIPerceptionComponent, UStateTreeComponent, UNavigationSystemV1), Animation (UAnimInstance, UAnimMontage, UAnimSequence, UBlendSpace, UControlRigComponent), Audio & VFX (UAudioComponent, USoundBase, USoundCue, UNiagaraComponent, UNiagaraSystem, UNiagaraFunctionLibrary), GAS & Gameplay Tags (UAbilitySystemComponent, UGameplayAbility, UGameplayEffect, UAttributeSet, FGameplayTag, FGameplayTagContainer), and Systems/Rendering/Net (UAssetManager, USaveGame, UMaterialInstanceDynamic, ULightComponent, UWorldSubsystem, UNetDriver, APlayerCameraManager)."
+      },
+      {
+        "label": "Expanded Major Modules overview to 14 modules (adding GameplayStateTreeModule and ControlRig) with clickable links to all 71 documented classes."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Unreal Engine 5.9 C++ API Reference",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API?application_version=5.9"
+      },
+      {
+        "title": "Unreal Engine Modules Overview",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-modules?application_version=5.9"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-27",
     "title": "Unity/Godot-Style Class & Module Reference (Wave 1) + 64,000 Engine Symbols Guide",
     "summary": "Launched the friendly UE 5.9 Class & Module Reference covering 35 core gameplay, component, framework, utility, input/data, and math classes (150 documented functions with game-style C++ snippets) plus 12 major module overviews and a new guide explaining Unreal's 64,355 indexed engine symbols.",
     "changes": [

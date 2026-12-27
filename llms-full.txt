@@ -18004,7 +18004,7 @@ Every symbol in the 64k index follows a strict one-letter prefix convention that
 
 ## Next steps
 
-- Browse the [Friendly Class & Module Reference](../../../api/classes/) (Wave 1: 35 core gameplay, component, framework, input, data, and math classes + 12 major modules)
+- Browse the [Friendly Class & Module Reference](../../../api/classes/) (71 core classes across Gameplay, UI/UMG, AI & Navigation, Animation, Audio & VFX, GAS & Tags, and Systems/Rendering/Networking + 14 major modules)
 - Search all 64,355 symbols in the [C++ API Explorer](../../../api/)
 - Read the [C++ API Guide](../../../docs/reference/api-guide/) for tips on reading Unreal headers and `Build.cs` dependencies
 

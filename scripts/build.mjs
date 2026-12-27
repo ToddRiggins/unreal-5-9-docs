@@ -462,7 +462,7 @@ ${cards}
 const newsRailHtml = buildNewsRail();
 
 // home
-const homeHtml = T.homePage({ pagesBySection, pageCount: pages.length, newsRailHtml }).replaceAll('media/release-04.png', resolveMedia('media/release-04.png'));
+const homeHtml = T.homePage({ pagesBySection, pageCount: pages.length, newsRailHtml, classCount: CLASSES.length, moduleCount: MODULES.length }).replaceAll('media/release-04.png', resolveMedia('media/release-04.png'));
 await write('index.html', fileifyLinks(homeHtml));
 
 // API data + page

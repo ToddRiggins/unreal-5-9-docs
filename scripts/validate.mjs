@@ -147,7 +147,8 @@ if (fss.existsSync('dist/index.html')) {
       if (!xml.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">') || !xml.includes('</urlset>')) errors.push('sitemap.xml: missing urlset wrapper');
       const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
       const mods = [...xml.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(m => m[1]);
-      if (locs.length !== allSlugs.size + 41) errors.push(`sitemap.xml: ${locs.length} URLs, expected ${allSlugs.size + 41}`);
+      const { CLASSES: _smClasses } = await import('../content/classes/index.mjs');
+      if (locs.length !== allSlugs.size + 6 + _smClasses.length) errors.push(`sitemap.xml: ${locs.length} URLs, expected ${allSlugs.size + 6 + _smClasses.length}`);
       if (mods.length !== locs.length || mods.some(d => !/^\d{4}-\d{2}-\d{2}$/.test(d))) errors.push('sitemap.xml: missing or invalid <lastmod> entries');
       for (const slug of allSlugs) if (!locs.includes(`https://toddriggins.github.io/unreal-5-9-docs/dist/docs/${slug}/`)) errors.push(`sitemap.xml: missing guide ${slug}`);
       for (const u of ['https://toddriggins.github.io/unreal-5-9-docs/', 'https://toddriggins.github.io/unreal-5-9-docs/dist/history/', 'https://toddriggins.github.io/unreal-5-9-docs/dist/api/', 'https://toddriggins.github.io/unreal-5-9-docs/dist/search/', 'https://toddriggins.github.io/unreal-5-9-docs/dist/learn/']) if (!locs.includes(u)) errors.push(`sitemap.xml: missing ${u}`);

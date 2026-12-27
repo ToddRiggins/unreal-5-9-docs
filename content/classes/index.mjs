@@ -1,5 +1,4 @@
-// Master Class & Module Reference Registry (Wave 1 — 35 Core UE 5.9 Classes)
-// Adding Wave 2/3/4 is as simple as adding a new category file and spreading it into CLASSES.
+// Master Class & Module Reference Registry (Waves 1 & 2 — 71 Core UE 5.9 Classes)
 import { MODULES } from './modules.mjs';
 import { CORE_ACTORS } from './core-actors.mjs';
 import { COMPONENTS_BASE } from './components-base.mjs';
@@ -8,6 +7,12 @@ import { FRAMEWORK } from './framework.mjs';
 import { UTILITIES } from './utilities.mjs';
 import { INPUT_DATA } from './input-data.mjs';
 import { MATH_HITS } from './math-hits.mjs';
+import { UI_HUD } from './ui-hud.mjs';
+import { AI_NAVIGATION } from './ai-navigation.mjs';
+import { ANIMATION } from './animation.mjs';
+import { AUDIO_VFX } from './audio-vfx.mjs';
+import { GAS_TAGS } from './gas-tags.mjs';
+import { SYSTEMS_RENDERING_NET } from './systems-rendering-net.mjs';
 
 export { MODULES };
 
@@ -19,6 +24,12 @@ export const CLASS_CATEGORIES = [
   { id: 'utility-libraries', label: 'Utility Libraries', accent: 'amber' },
   { id: 'input-data', label: 'Input & Data', accent: 'pink' },
   { id: 'math-spatial', label: 'Math & Spatial', accent: 'cyan' },
+  { id: 'ui-hud', label: 'UI & HUD', accent: 'teal' },
+  { id: 'ai-navigation', label: 'AI & Navigation', accent: 'orange' },
+  { id: 'animation', label: 'Animation', accent: 'violet' },
+  { id: 'audio-vfx', label: 'Audio & VFX', accent: 'indigo' },
+  { id: 'gas-tags', label: 'GAS & Gameplay Tags', accent: 'fuchsia' },
+  { id: 'systems-rendering-net', label: 'Systems, Rendering & Net', accent: 'blue' },
 ];
 
 export const CLASSES = [
@@ -29,6 +40,12 @@ export const CLASSES = [
   ...UTILITIES,
   ...INPUT_DATA,
   ...MATH_HITS,
+  ...UI_HUD,
+  ...AI_NAVIGATION,
+  ...ANIMATION,
+  ...AUDIO_VFX,
+  ...GAS_TAGS,
+  ...SYSTEMS_RENDERING_NET,
 ];
 
 export const CLASS_BY_NAME = new Map(CLASSES.map((c) => [c.name, c]));
