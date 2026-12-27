@@ -1,6 +1,30 @@
 [
   {
     "date": "2026-12-27",
+    "version": "UE 5.9.0",
+    "title": "Class & Module Reference Wave 5: 50 New Classes (200 Total Milestone)",
+    "summary": "Expanded the Unity/Godot-style Unreal Engine 5.9 Class & Module Reference from 150 to 200 dedicated class pages (+200 documented functions, 796 total) and from 35 to 44 major module overviews across Motion Matching & IK, HTTP/JSON/WebSockets & File I/O, Core C++ Objects & Math, Rendering/Capture/Clouds & Foliage, UMG Layout & Input Widgets, and Gameplay/Movement/Subsystems.",
+    "changes": [
+      {
+        "label": "Added 50 verified UE 5.9 Wave 5 class pages across 6 new categories: Motion Matching, IK & Animation Extras (UPoseSearchDatabase, UPoseSearchSchema, UMotionWarpingComponent, UIKRigDefinition, UIKRetargeter, UAnimNotify, UAnimNotifyState, UControlRig), HTTP, JSON, WebSockets & File I/O (IHttpRequest, IHttpResponse, FJsonObject, FJsonObjectConverter, IWebSocket, FFileHelper, FPaths, FConfigCacheIni), Core C++ Objects, Math & Utility Structs (UObject, TMap, FQuat, FLinearColor, FBox, FSoftObjectPath, FPrimaryAssetId, FGuid), Rendering, Materials, Capture & Foliage (USpotLightComponent, URectLightComponent, UVolumetricCloudComponent, USceneCaptureComponent2D, UTextureRenderTarget2D, UTexture2D, UMaterialParameterCollection, UHierarchicalInstancedStaticMeshComponent, AInstancedFoliageActor), UMG Layout, Lists & Input Widgets (UHorizontalBox, UOverlay, UImage, UScrollBox, UWidgetSwitcher, USlider, UWidgetComponent, UCommonInputSubsystem), and Gameplay, Movement, Subsystems & World Actors (ULocalPlayerSubsystem, UEngineSubsystem, UChildActorComponent, UFloatingPawnMovement, URotatingMovementComponent, ATriggerBox, APlayerStart, ULevelStreamingDynamic, UInputMappingContext)."
+      },
+      {
+        "label": "Expanded Major Modules overview from 35 to 44 modules (adding PoseSearch, MotionWarping, IKRig, HTTP, Json, JsonUtilities, WebSockets, Foliage, and CommonInput) with clickable links to all 200 documented classes."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Unreal Engine 5.9 C++ API Reference",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API?application_version=5.9"
+      },
+      {
+        "title": "Unreal Engine Modules Overview",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-modules?application_version=5.9"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-27",
     "title": "Class & Module Reference Wave 4: +40 Classes (150 Core UE 5.9 Classes Total)",
     "summary": "Expanded the Unity/Godot-style UE 5.9 Class & Module Reference from 110 to 150 dedicated class pages and 35 major modules, adding plain-English guides and game-style C++ snippets for Networking & Online, Splines/Decals/Dynamic Meshes, AI EQS & Smart Objects, MetaSounds/Quartz & Media, Core C++ Types & Smart Pointers, and Lighting/Sky & Subsystems.",
     "changes": [

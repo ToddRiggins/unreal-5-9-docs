@@ -1,4 +1,4 @@
-// Master Class & Module Reference Registry (Waves 1–4 — 150 Core UE 5.9 Classes)
+// Master Class & Module Reference Registry (Waves 1–5 — 200 Core UE 5.9 Classes)
 import { MODULES } from './modules.mjs';
 import { CORE_ACTORS } from './core-actors.mjs';
 import { COMPONENTS_BASE } from './components-base.mjs';
@@ -25,6 +25,12 @@ import { AI_EQS_SMARTOBJECTS } from './ai-eqs-smartobjects.mjs';
 import { AUDIO_MEDIA } from './audio-media.mjs';
 import { CORE_CPP_TYPES } from './core-cpp-types.mjs';
 import { WORLD_LIGHTING_SUBSYSTEMS } from './world-lighting-subsystems.mjs';
+import { ANIMATION_MOTION } from './animation-motion.mjs';
+import { HTTP_JSON_IO } from './http-json-io.mjs';
+import { CORE_CPP_EXTRA } from './core-cpp-extra.mjs';
+import { RENDERING_ENVIRONMENT } from './rendering-environment.mjs';
+import { UMG_WIDGETS_EXTRA } from './umg-widgets-extra.mjs';
+import { GAMEPLAY_FRAMEWORK_EXTRA } from './gameplay-framework-extra.mjs';
 
 export { MODULES };
 
@@ -54,6 +60,12 @@ export const CLASS_CATEGORIES = [
   { id: 'audio-media', label: 'MetaSounds, Quartz & Media', accent: 'indigo' },
   { id: 'core-cpp-types', label: 'Core C++ Types & Smart Pointers', accent: 'cyan' },
   { id: 'world-lighting-subsystems', label: 'Lighting, Sky & Subsystems', accent: 'amber' },
+  { id: 'animation-motion', label: 'Motion Matching, IK & Animation Extras', accent: 'violet' },
+  { id: 'http-json-io', label: 'HTTP, JSON, WebSockets & File I/O', accent: 'cyan' },
+  { id: 'core-cpp-extra', label: 'Core C++ Objects, Math & Utility Structs', accent: 'cyan' },
+  { id: 'rendering-environment', label: 'Rendering, Materials, Capture & Foliage', accent: 'amber' },
+  { id: 'umg-widgets-extra', label: 'UMG Layout, Lists & Input Widgets', accent: 'teal' },
+  { id: 'gameplay-framework-extra', label: 'Gameplay, Movement, Subsystems & World Actors', accent: 'violet' },
 ];
 
 export const CLASSES = [
@@ -82,6 +94,12 @@ export const CLASSES = [
   ...AUDIO_MEDIA,
   ...CORE_CPP_TYPES,
   ...WORLD_LIGHTING_SUBSYSTEMS,
+  ...ANIMATION_MOTION,
+  ...HTTP_JSON_IO,
+  ...CORE_CPP_EXTRA,
+  ...RENDERING_ENVIRONMENT,
+  ...UMG_WIDGETS_EXTRA,
+  ...GAMEPLAY_FRAMEWORK_EXTRA,
 ];
 
 export const CLASS_BY_NAME = new Map(CLASSES.map((c) => [c.name, c]));
