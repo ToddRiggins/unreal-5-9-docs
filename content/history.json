@@ -1,5 +1,93 @@
 [
   {
+    "date": "2026-12-26",
+    "title": "Added 8 New Unreal Engine 5.9 Guides, Lazy-Loaded Search & Mobile History Link",
+    "summary": "Expanded the manual from 67 to 75 guides with eight comprehensive beginner-to-advanced guides covering data-driven design, Interchange & Modeling Mode, Cameras & Cine Camera, Mobile & OpenXR, Chaos Destruction/Cloth/Groom, Localization, a Blueprint Node Quick Reference, and an end-to-end mini-game tutorial from blank project to packaged build. Also lazy-loaded search-index.js so pages no longer download ~1 MB on every view, and added an always-visible Update history link to the footer bottom row for mobile visitors.",
+    "changes": [
+      {
+        "text": "Data Assets, Data Tables & Asset Manager: UDataAsset vs. UPrimaryDataAsset, UDataTable & UCurveTable, hard vs. soft references, Asset Bundles, and async loading with Blueprint diagrams",
+        "slug": "gameplay/data-assets-tables"
+      },
+      {
+        "text": "3D Asset Import & In-Editor Modeling Tools: Interchange Framework (FBX, glTF/GLB, USD, OBJ), Static Mesh Nanite/LODs/collision/sockets, and in-editor Modeling Mode & UV tools",
+        "slug": "editor/asset-import-modeling"
+      },
+      {
+        "text": "Cameras & Cine Camera: USpringArmComponent, APlayerCameraManager view targets and blends, Camera Shakes & Modifiers, and UCineCameraComponent filmback/focus/lookat tracking",
+        "slug": "gameplay/cameras-cine-camera"
+      },
+      {
+        "text": "Mobile & XR (OpenXR) Development: Android/iOS Mobile Forward vs. Deferred rendering, touch input, packaging/signing, and OpenXR VR Pawn setup, Enhanced Input, Instanced Stereo, and comfort guidelines",
+        "slug": "build/mobile-xr"
+      },
+      {
+        "text": "Chaos Destruction, Cloth & Groom (Hair): Fracture Mode & Geometry Collections, Damage Thresholds & Fields, Panel Cloth Editor / Dataflow cloth, and Alembic Groom hair strands/cards/meshes",
+        "slug": "rendering/chaos-cloth-groom"
+      },
+      {
+        "text": "Localization & Internationalization: FText vs. FString/FName, String Tables, Localization Dashboard (.po/.locres), runtime culture switching, packaging settings, and pseudolocalization",
+        "slug": "build/localization"
+      },
+      {
+        "text": "Blueprint Node Quick Reference: scannable cheat sheet covering Flow Control, Timers & Latent nodes, Actor lifecycle, Casting vs. Interfaces, Traces, Math, Arrays/Maps/Sets, and Debugging with 3 Blueprint diagrams",
+        "slug": "reference/blueprint-node-reference"
+      },
+      {
+        "text": "End-to-End Mini-Game: Blank Project to Packaged Build: complete Coin Rush walkthrough tying together Enhanced Input, pickups with audio/VFX, GameMode countdown timer, UMG HUD, SaveGame high scores, and standalone Windows packaging with 4 Blueprint diagrams",
+        "slug": "start/end-to-end-mini-game"
+      },
+      {
+        "text": "Site UX: lazy-loaded search-index.js on demand when opening search instead of eagerly on every page load, and added an Update history link to the footer bottom row for mobile navigation"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Asset Management in Unreal Engine (5.9)",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/asset-management-in-unreal-engine?application_version=5.9"
+      },
+      {
+        "title": "Interchange Framework in Unreal Engine (5.9)",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/interchange-framework-in-unreal-engine?application_version=5.9"
+      },
+      {
+        "title": "Modeling Mode in Unreal Engine (5.9)",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/modeling-mode-in-unreal-engine?application_version=5.9"
+      },
+      {
+        "title": "Using Cameras in Unreal Engine (5.9)",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/using-cameras-in-unreal-engine?application_version=5.9"
+      },
+      {
+        "title": "Mobile Rendering and Shading Modes (5.9)",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/mobile-rendering-and-shading-modes-for-unreal-engine?application_version=5.9"
+      },
+      {
+        "title": "Making Interactive XR Experiences (5.9)",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/making-interactive-xr-experiences-in-unreal-engine?application_version=5.9"
+      },
+      {
+        "title": "Chaos Destruction in Unreal Engine (5.9)",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/chaos-destruction-in-unreal-engine?application_version=5.9"
+      },
+      {
+        "title": "Hair Rendering and Simulation (5.9)",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/hair-rendering-and-simulation-in-unreal-engine?application_version=5.9"
+      },
+      {
+        "title": "Localization Overview for Unreal Engine (5.9)",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/localization-overview-for-unreal-engine?application_version=5.9"
+      },
+      {
+        "title": "Flow Control in Unreal Engine (5.9)",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/flow-control-in-unreal-engine?application_version=5.9"
+      },
+      {
+        "title": "Packaging Unreal Engine Projects (5.9)",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/packaging-your-project?application_version=5.9"
+      }
+    ]
+  },
+  {
     "date": "2026-12-25",
     "title": "Documented UE 5.9 GaiA / Kimodo & AnimGenOffline Setup, Hardware Placement, and MCP Scripting APIs",
     "summary": "Verified and added official Unreal Engine 5.9 C++ API reference details for the experimental GaiA animation generation system (Kimodo and AnimGenOffline plugins): per-user Editor Preferences > Plugins > Kimodo setup, Hugging Face token authentication for the gated meta-llama/Meta-Llama-3-8B-Instruct text encoder, GPU (CUDA) vs. CPU and 4-bit NF4 text-encoder placement options, Sequencer AnimGenOffline dropdown actions and built-in trajectory generators, UKimodoPoseGenerator target channels, and UKimodoScriptingSubsystem Python/Unreal MCP tools.",

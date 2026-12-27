@@ -157,7 +157,7 @@ export function footer({ prefix = './' }) {
   </div>
   <div class="footer-bottom">
     <p>Unofficial community documentation for Unreal Engine 5.9. Unreal Engine is a trademark of Epic Games, Inc. Not affiliated with or endorsed by Epic Games.</p>
-    <p>Version 5.9.0 · Built December 2026</p>
+    <p>Version 5.9.0 · Built December 2026 · <a href="${prefix}history/">Update history</a></p>
   </div>
 </footer>`;
 }
@@ -455,7 +455,6 @@ ${topbar({ prefix: './', active: 'home', page: 'home' })}
 ${footer({ prefix: './' })}
 </div>
 ${paletteAndLightbox({ prefix: './' })}
-<script defer src="./assets/js/search-index.js"></script>
 <script defer src="./assets/js/site.js"></script>
 </body>
 </html>`;
@@ -463,7 +462,7 @@ ${paletteAndLightbox({ prefix: './' })}
 
 export function docPage({ page, contentHtml, tocHtml, sidebarHtml, footerHtml, navHtml, paletteHtml, prefix, prev, next, section, relatedSources = [] }) {
   const accent = section?.accent || 'cyan';
-  return `${head({ title: page.title, description: page.description, prefix, page: 'doc', extraHead: `<script defer src="${prefix}assets/js/search-index.js"></script>` })}
+  return `${head({ title: page.title, description: page.description, prefix, page: 'doc', extraHead: '' })}
 ${topbar({ prefix, active: 'docs', page: 'doc' })}
 <div class="page-shell" style="padding-top:0">
 <div class="app-layout">

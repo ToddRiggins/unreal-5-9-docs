@@ -5,18 +5,18 @@ import matter from 'gray-matter';
 import * as cheerio from 'cheerio';
 
 const EXPECTED = {
-  start: ['overview','install-setup','editor-tour','first-project'],
+  start: ['overview','install-setup','editor-tour','first-project','end-to-end-mini-game'],
   release: ['whats-new-5-9','release-notes','migration-5-8-to-5-9'],
-  editor: ['content-browser-assets','actors-levels-outliner','play-in-editor','python-scripting','unreal-assistant-mcp','unreal-canvas','lore-version-control'],
+  editor: ['content-browser-assets','actors-levels-outliner','play-in-editor','python-scripting','unreal-assistant-mcp','unreal-canvas','lore-version-control','asset-import-modeling'],
   blueprints: ['overview','language-fundamentals','advanced-patterns','hands-on-hud','hands-on-interaction'],
   cpp: ['getting-started','reflection-and-macros','architecture-and-lifecycle','strings-containers-memory','delegates-interfaces','cookbook','build-debugging','performance-style'],
-  gameplay: ['framework','enhanced-input','ability-system','save-load','networking','physics-collision','ai-navigation','state-tree-mass'],
-  rendering: ['overview','lumen','nanite','materials','lighting-postprocess','niagara','gaussian-splats','web-rendering'],
+  gameplay: ['framework','enhanced-input','ability-system','save-load','networking','physics-collision','ai-navigation','state-tree-mass','data-assets-tables','cameras-cine-camera'],
+  rendering: ['overview','lumen','nanite','materials','lighting-postprocess','niagara','gaussian-splats','web-rendering','chaos-cloth-groom'],
   animation: ['overview','animation-blueprints','sequencer','control-rig-metahuman','skeletal-mesh'],
   'audio-ui': ['audio','metasounds','umg-slate','viewmodel-commonui'],
   world: ['world-partition','landscape-foliage','pcg','instancing-large-worlds','virtual-production'],
-  build: ['packaging','web-export','automation-testing','profiling-insights','debugging-troubleshooting'],
-  reference: ['api-guide','shortcuts','console-commands-cvars','glossary','sources-and-gaps'],
+  build: ['packaging','web-export','automation-testing','profiling-insights','debugging-troubleshooting','mobile-xr','localization'],
+  reference: ['api-guide','shortcuts','console-commands-cvars','glossary','sources-and-gaps','blueprint-node-reference'],
 };
 const errors = [], warnings = [];
 const mediaExists = (rel) => { if (fss.existsSync(`public/${rel}`)) return true; const ext = path.extname(rel); return ['.png', '.jpg', '.jpeg'].includes(ext.toLowerCase()) && fss.existsSync(`public/${rel.slice(0, -ext.length)}.webp`); };

@@ -450,7 +450,6 @@ ${T.footer({ prefix: '../' })}
 <div class="api-drawer-overlay" id="api-drawer-overlay"></div>
 <aside class="api-drawer" id="api-drawer" aria-label="Symbol details" aria-hidden="true"></aside>
 ${T.paletteAndLightbox({ prefix: '../' })}
-<script defer src="../assets/js/search-index.js"></script>
 <script defer src="../assets/data/api-index.js"></script>
 <script defer src="../assets/js/site.js"></script>
 <script defer src="../assets/js/api.js"></script>
@@ -484,7 +483,6 @@ ${T.topbar({ prefix: '../', active: 'learn', page: 'learn' })}
 ${T.footer({ prefix: '../' })}
 </div>
 ${T.paletteAndLightbox({ prefix: '../' })}
-<script defer src="../assets/js/search-index.js"></script>
 <script defer src="../assets/js/site.js"></script>
 </body></html>`;
 await write('learn/index.html', fileifyLinks(learnHtml));
@@ -546,7 +544,6 @@ ${T.topbar({ prefix: '../', active: 'history', page: 'history' })}
 ${T.footer({ prefix: '../' })}
 </div>
 ${T.paletteAndLightbox({ prefix: '../' })}
-<script defer src="../assets/js/search-index.js"></script>
 <script defer src="../assets/js/site.js"></script>
 </body></html>`;
 await write('history/index.html', fileifyLinks(historyHtml));
@@ -570,7 +567,6 @@ ${T.topbar({ prefix: '../', active: '', page: 'search' })}
 ${T.footer({ prefix: '../' })}
 </div>
 ${T.paletteAndLightbox({ prefix: '../' })}
-<script defer src="../assets/js/search-index.js"></script>
 <script defer src="../assets/js/site.js"></script>
 </body></html>`;
 await write('search/index.html', fileifyLinks(searchHtml));
@@ -586,7 +582,6 @@ ${T.topbar({ prefix: './', active: '', page: '404' })}
 ${T.footer({ prefix: './' })}
 </div>
 ${T.paletteAndLightbox({ prefix: './' })}
-<script defer src="./assets/js/search-index.js"></script>
 <script defer src="./assets/js/site.js"></script>
 </body></html>`;
 await write('404.html', fileifyLinks(notFoundHtml));

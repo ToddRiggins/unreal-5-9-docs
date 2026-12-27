@@ -140,6 +140,31 @@
   /* ---------- Command palette ---------- */
   const overlay = $('#palette-overlay'), input = $('#palette-input'), resultsEl = $('#palette-results');
   let index = window.__SEARCH_INDEX__ || { pages: [], api: [] };
+  let searchIndexLoaded = Boolean(window.__SEARCH_INDEX__);
+  let searchIndexPromise = null;
+  function ensureSearchIndex() {
+    if (searchIndexLoaded && window.__SEARCH_INDEX__) {
+      index = window.__SEARCH_INDEX__;
+      return Promise.resolve(index);
+    }
+    if (searchIndexPromise) return searchIndexPromise;
+    searchIndexPromise = new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = root + 'assets/js/search-index.js';
+      s.async = true;
+      s.onload = () => {
+        index = window.__SEARCH_INDEX__ || { pages: [], api: [] };
+        searchIndexLoaded = true;
+        resolve(index);
+      };
+      s.onerror = () => {
+        searchIndexPromise = null;
+        reject(new Error('Failed to load search index'));
+      };
+      document.head.appendChild(s);
+    });
+    return searchIndexPromise;
+  }
   let paletteFilter = 'all', paletteResults = [], paletteActive = 0, lastFocus = null;
   const quickLinks = () => [
     { type: 'Quick link', title: 'Start here', desc: 'How to use this manual and where to begin', href: root + 'docs/start/overview/index.html', icon: 'rocket', accent: 'cyan' },
@@ -191,6 +216,10 @@
     const q = input.value;
     paletteResults = searchAll(q, paletteFilter);
     if (paletteActive >= paletteResults.length) paletteActive = Math.max(0, paletteResults.length - 1);
+    if (!searchIndexLoaded && q.trim()) {
+      resultsEl.innerHTML = `<div class="p-empty"><strong>Loading search…</strong>Fetching the Unreal 5.9 guide &amp; API index.</div>`;
+      return;
+    }
     if (!paletteResults.length) {
       resultsEl.innerHTML = `<div class="p-empty"><strong>No matches for “${esc(q)}”</strong>Try a different keyword, or search just guides or just API in the filters above.</div>`;
       return;
@@ -214,6 +243,9 @@
     lastFocus = document.activeElement;
     overlay.classList.add('open'); document.body.classList.add('palette-open');
     paletteActive = 0; renderPalette(); setTimeout(() => { input.focus(); input.select(); }, 30);
+    if (!searchIndexLoaded) {
+      ensureSearchIndex().then(() => { if (overlay.classList.contains('open')) renderPalette(); }).catch(() => {});
+    }
   }
   function closePalette() {
     if (!overlay) return; overlay.classList.remove('open'); document.body.classList.remove('palette-open');
@@ -270,7 +302,12 @@
     spForm.addEventListener('submit', (e) => { e.preventDefault(); const q = spInput.value.trim(); const url = new URL(window.location.href); if (q) url.searchParams.set('q', q); else url.searchParams.delete('q'); history.replaceState(null, '', url); runSearchPage(q); });
     spInput.addEventListener('input', () => { const q = spInput.value.trim(); runSearchPage(q); });
     $$('[data-search-suggest]').forEach((b) => b.addEventListener('click', () => { spInput.value = b.dataset.searchSuggest; spForm.dispatchEvent(new Event('submit')); spInput.focus(); }));
-    const q0 = new URLSearchParams(location.search).get('q') || ''; spInput.value = q0; runSearchPage(q0);
+    const q0 = new URLSearchParams(location.search).get('q') || ''; spInput.value = q0;
+    if (searchIndexLoaded) { runSearchPage(q0); }
+    else {
+      spSummary.textContent = 'Loading search index…';
+      ensureSearchIndex().then(() => runSearchPage(spInput.value.trim())).catch(() => { spSummary.textContent = 'Could not load search index.'; });
+    }
   }
 
   /* ---------- Learning paths ---------- */

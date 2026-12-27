@@ -5,7 +5,7 @@ export const SITE = {
   description: 'A clean, colorful, searchable field manual for Unreal Engine 5.9: the editor, Blueprints, C++, rendering, animation, audio, UI, world building, shipping, and the 5.9 release.',
   version: '5.9.0',
   releaseDate: '2026-12-10',
-  updated: '2026-12-17',
+  updated: '2026-12-26',
   base: process.env.BASE_PATH || './',
   repo: '',
   tagline: 'Editor · Blueprints · C++ · Rendering · Animation · Shipping',
