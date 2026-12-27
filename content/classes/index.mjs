@@ -1,4 +1,4 @@
-// Master Class & Module Reference Registry (Waves 1–5 — 200 Core UE 5.9 Classes)
+// Master Class & Module Reference Registry (Waves 1–6 — 250 Core UE 5.9 Classes)
 import { MODULES } from './modules.mjs';
 import { CORE_ACTORS } from './core-actors.mjs';
 import { COMPONENTS_BASE } from './components-base.mjs';
@@ -31,6 +31,12 @@ import { CORE_CPP_EXTRA } from './core-cpp-extra.mjs';
 import { RENDERING_ENVIRONMENT } from './rendering-environment.mjs';
 import { UMG_WIDGETS_EXTRA } from './umg-widgets-extra.mjs';
 import { GAMEPLAY_FRAMEWORK_EXTRA } from './gameplay-framework-extra.mjs';
+import { COMBAT_GAS_TASKS } from './combat-gas-tasks.mjs';
+import { PLAYER_SETTINGS_INPUT } from './player-settings-input.mjs';
+import { AI_TASKS_SENSES } from './ai-tasks-senses.mjs';
+import { UI_INVENTORY_WIDGETS } from './ui-inventory-widgets.mjs';
+import { MODULAR_GAMEPLAY } from './modular-gameplay.mjs';
+import { WORLD_VOLUMES_MATCH } from './world-volumes-match.mjs';
 
 export { MODULES };
 
@@ -66,6 +72,12 @@ export const CLASS_CATEGORIES = [
   { id: 'rendering-environment', label: 'Rendering, Materials, Capture & Foliage', accent: 'amber' },
   { id: 'umg-widgets-extra', label: 'UMG Layout, Lists & Input Widgets', accent: 'teal' },
   { id: 'gameplay-framework-extra', label: 'Gameplay, Movement, Subsystems & World Actors', accent: 'violet' },
+  { id: 'combat-gas-tasks', label: 'Combat, Damage & GAS Execution', accent: 'fuchsia' },
+  { id: 'player-settings-input', label: 'Player Settings, Input & Haptics', accent: 'pink' },
+  { id: 'ai-tasks-senses', label: 'Custom AI Tasks, Senses & Dynamic Nav', accent: 'orange' },
+  { id: 'ui-inventory-widgets', label: 'Inventory, Drag-and-Drop & Interactive UI', accent: 'teal' },
+  { id: 'modular-gameplay', label: 'Modular Gameplay & Movement Bases', accent: 'emerald' },
+  { id: 'world-volumes-match', label: 'Match Flow, Volumes, Cameras & Platforms', accent: 'violet' },
 ];
 
 export const CLASSES = [
@@ -100,6 +112,12 @@ export const CLASSES = [
   ...RENDERING_ENVIRONMENT,
   ...UMG_WIDGETS_EXTRA,
   ...GAMEPLAY_FRAMEWORK_EXTRA,
+  ...COMBAT_GAS_TASKS,
+  ...PLAYER_SETTINGS_INPUT,
+  ...AI_TASKS_SENSES,
+  ...UI_INVENTORY_WIDGETS,
+  ...MODULAR_GAMEPLAY,
+  ...WORLD_VOLUMES_MATCH,
 ];
 
 export const CLASS_BY_NAME = new Map(CLASSES.map((c) => [c.name, c]));

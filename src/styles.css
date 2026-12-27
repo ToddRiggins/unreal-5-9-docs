@@ -1455,6 +1455,7 @@ html.report-open, html.report-open body { overflow: hidden; }
   padding: 16px; margin: 0 0 28px; border-radius: 14px;
   background: var(--surface); border: 1px solid var(--border);
 }
+.cref-meta-item { min-width: 0; }
 .cref-meta-wide { grid-column: 1 / -1; }
 .cref-meta-label {
   display: block; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
@@ -1464,6 +1465,7 @@ html.report-open, html.report-open body { overflow: hidden; }
 .cref-meta-code-row code {
   font-family: var(--font-mono); font-size: 12.5px; padding: 5px 9px; border-radius: 7px;
   background: var(--code-bg); color: #e2e8f0; border: 1px solid var(--code-border);
+  max-width: 100%; overflow-wrap: anywhere;
 }
 .cref-copy-mini {
   appearance: none; -webkit-appearance: none;

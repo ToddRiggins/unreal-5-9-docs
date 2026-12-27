@@ -2,6 +2,30 @@
   {
     "date": "2026-12-27",
     "version": "UE 5.9.0",
+    "title": "Class & Module Reference Wave 6: 50 Gameplay Deep-Dive Classes (250 Total)",
+    "summary": "Expanded the Unity/Godot-style Unreal Engine 5.9 Class & Module Reference from 200 to 250 dedicated class pages (+200 documented functions, 996 total) and 45 major module overviews across Combat/Damage & GAS Execution, Player Settings/Input & Haptics, Custom AI Tasks/Senses & Dynamic Nav, Inventory/Drag-and-Drop & Interactive UI, Modular Gameplay & Movement Bases, and Match Flow/Volumes/Cameras & Platforms.",
+    "changes": [
+      {
+        "label": "Added 50 verified UE 5.9 Wave 6 gameplay class pages across 6 new categories: Combat, Damage & GAS Execution (UDamageType, UAbilityTask, UAbilityTask_PlayMontageAndWait, UAbilityTask_WaitGameplayEvent, UGameplayCueManager, UGameplayCueNotify_Static, AGameplayCueNotify_Actor, FGameplayAbilitySpec, FGameplayEffectContextHandle), Player Settings, Input & Haptics (UGameUserSettings, UPlayerInput, UInputTrigger, UInputModifier, ULocalPlayer, UForceFeedbackEffect, ASpectatorPawn, UCheatManager), Custom AI Tasks, Senses & Dynamic Nav (UBTTaskNode, UBTDecorator, UBTService, UAISense_Sight, UAISense_Hearing, UAISense_Damage, UCrowdFollowingComponent, UNavigationInvokerComponent, UNavModifierComponent), Inventory, Drag-and-Drop & Interactive UI (UTileView, UDragDropOperation, UUserObjectListEntry, UWidgetAnimation, UCommonActivatableWidgetStack, UCheckBox, UEditableTextBox, UComboBoxString), Modular Gameplay & Movement Bases (UGameFrameworkComponentManager, UPawnComponent, UControllerComponent, UGameStateComponent, UMovementComponent, UNavMovementComponent, UPawnMovementComponent), and Match Flow, Volumes, Cameras & Platforms (AGameMode, AGameState, AWorldSettings, APhysicsVolume, APainCausingVolume, ATriggerVolume, ABlockingVolume, UCameraModifier, UInterpToMovementComponent)."
+      },
+      {
+        "label": "Added ModularGameplay to Major Modules (45 modules total) and cross-linked all 50 new gameplay classes into Engine, GameplayAbilities, EnhancedInput, AIModule, NavigationSystem, UMG, CommonUI, and ModularGameplay."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Unreal Engine 5.9 C++ API Reference",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API?application_version=5.9"
+      },
+      {
+        "title": "Unreal Engine Modules Overview",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-modules?application_version=5.9"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-27",
+    "version": "UE 5.9.0",
     "title": "Class & Module Reference Wave 5: 50 New Classes (200 Total Milestone)",
     "summary": "Expanded the Unity/Godot-style Unreal Engine 5.9 Class & Module Reference from 150 to 200 dedicated class pages (+200 documented functions, 796 total) and from 35 to 44 major module overviews across Motion Matching & IK, HTTP/JSON/WebSockets & File I/O, Core C++ Objects & Math, Rendering/Capture/Clouds & Foliage, UMG Layout & Input Widgets, and Gameplay/Movement/Subsystems.",
     "changes": [

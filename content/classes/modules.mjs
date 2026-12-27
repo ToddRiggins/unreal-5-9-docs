@@ -7,7 +7,7 @@ export const MODULES = [
     accent: 'blue',
     summary: 'The core gameplay runtime: actors, pawns, characters, components, world management, timers, cameras, physics constraints, World Partition, curves, animation, audio, lights, materials, save games, asset streaming, and networking.',
     whenToAdd: 'Included by default in every Unreal C++ project template.',
-    keyClasses: ['AActor', 'APawn', 'ACharacter', 'UWorld', 'UGameplayStatics', 'UAnimInstance', 'UAudioComponent', 'UAssetManager', 'USaveGame', 'UMaterialInstanceDynamic', 'ULightComponent', 'UWorldSubsystem', 'UNetDriver', 'APlayerCameraManager', 'AHUD', 'UPhysicsConstraintComponent', 'UPhysicsHandleComponent', 'URadialForceComponent', 'UPhysicsAsset', 'UWorldPartitionSubsystem', 'UWorldPartitionStreamingSourceComponent', 'UDataLayerManager', 'UCameraShakeBase', 'APostProcessVolume', 'UPrimaryDataAsset', 'UCurveFloat', 'UCurveTable', 'FStreamableManager', 'UNetConnection', 'UActorChannel', 'AGameSession', 'AGameNetworkManager', 'UNetPushModelHelpers', 'USplineComponent', 'USplineMeshComponent', 'UDecalComponent', 'UInstancedStaticMeshComponent', 'USoundSubmix', 'USoundAttenuation', 'UDirectionalLightComponent', 'UPointLightComponent', 'USkyLightComponent', 'USkyAtmosphereComponent', 'UExponentialHeightFogComponent', 'UTickableWorldSubsystem', 'UTimelineComponent', 'UAnimNotify', 'UAnimNotifyState', 'USpotLightComponent', 'URectLightComponent', 'UVolumetricCloudComponent', 'USceneCaptureComponent2D', 'UTextureRenderTarget2D', 'UTexture2D', 'UMaterialParameterCollection', 'UHierarchicalInstancedStaticMeshComponent', 'ULocalPlayerSubsystem', 'UEngineSubsystem', 'UChildActorComponent', 'UFloatingPawnMovement', 'URotatingMovementComponent', 'ATriggerBox', 'APlayerStart', 'ULevelStreamingDynamic'],
+    keyClasses: ['AActor', 'APawn', 'ACharacter', 'UWorld', 'UGameplayStatics', 'UAnimInstance', 'UAudioComponent', 'UAssetManager', 'USaveGame', 'UMaterialInstanceDynamic', 'ULightComponent', 'UWorldSubsystem', 'UNetDriver', 'APlayerCameraManager', 'AHUD', 'UPhysicsConstraintComponent', 'UPhysicsHandleComponent', 'URadialForceComponent', 'UPhysicsAsset', 'UWorldPartitionSubsystem', 'UWorldPartitionStreamingSourceComponent', 'UDataLayerManager', 'UCameraShakeBase', 'APostProcessVolume', 'UPrimaryDataAsset', 'UCurveFloat', 'UCurveTable', 'FStreamableManager', 'UNetConnection', 'UActorChannel', 'AGameSession', 'AGameNetworkManager', 'UNetPushModelHelpers', 'USplineComponent', 'USplineMeshComponent', 'UDecalComponent', 'UInstancedStaticMeshComponent', 'USoundSubmix', 'USoundAttenuation', 'UDirectionalLightComponent', 'UPointLightComponent', 'USkyLightComponent', 'USkyAtmosphereComponent', 'UExponentialHeightFogComponent', 'UTickableWorldSubsystem', 'UTimelineComponent', 'UAnimNotify', 'UAnimNotifyState', 'USpotLightComponent', 'URectLightComponent', 'UVolumetricCloudComponent', 'USceneCaptureComponent2D', 'UTextureRenderTarget2D', 'UTexture2D', 'UMaterialParameterCollection', 'UHierarchicalInstancedStaticMeshComponent', 'ULocalPlayerSubsystem', 'UEngineSubsystem', 'UChildActorComponent', 'UFloatingPawnMovement', 'URotatingMovementComponent', 'ATriggerBox', 'APlayerStart', 'ULevelStreamingDynamic', 'UDamageType', 'UGameUserSettings', 'UPlayerInput', 'ULocalPlayer', 'UForceFeedbackEffect', 'ASpectatorPawn', 'UCheatManager', 'UMovementComponent', 'UNavMovementComponent', 'UPawnMovementComponent', 'AGameMode', 'AGameState', 'AWorldSettings', 'APhysicsVolume', 'APainCausingVolume', 'ATriggerVolume', 'ABlockingVolume', 'UCameraModifier', 'UInterpToMovementComponent'],
   },
   {
     name: 'Core',
@@ -34,7 +34,7 @@ export const MODULES = [
     accent: 'emerald',
     summary: 'Context-driven input system supporting Input Actions, Input Mapping Contexts, triggers (Hold, Tap, Chord), and modifiers (Dead Zone, Swizzle, Negate).',
     whenToAdd: 'Add "EnhancedInput" to PublicDependencyModuleNames whenever you bind actions or swap mapping contexts in C++.',
-    keyClasses: ['UEnhancedInputComponent', 'UEnhancedInputLocalPlayerSubsystem', 'UInputAction', 'UInputMappingContext'],
+    keyClasses: ['UEnhancedInputComponent', 'UEnhancedInputLocalPlayerSubsystem', 'UInputAction', 'UInputMappingContext', 'UInputTrigger', 'UInputModifier'],
   },
   {
     name: 'UMG',
@@ -43,7 +43,7 @@ export const MODULES = [
     accent: 'teal',
     summary: 'Unreal Motion Graphics — the designer-friendly HUD and menu system built on top of Slate (UUserWidget, panels, buttons, text blocks, progress bars, animations).',
     whenToAdd: 'Add "UMG" (and usually "Slate", "SlateCore") when creating or driving widgets from C++.',
-    keyClasses: ['UUserWidget', 'UWidget', 'UButton', 'UTextBlock', 'UProgressBar', 'UCanvasPanel', 'UVerticalBox', 'UHorizontalBox', 'UOverlay', 'UImage', 'UScrollBox', 'UWidgetSwitcher', 'USlider', 'UWidgetComponent'],
+    keyClasses: ['UUserWidget', 'UWidget', 'UButton', 'UTextBlock', 'UProgressBar', 'UCanvasPanel', 'UVerticalBox', 'UHorizontalBox', 'UOverlay', 'UImage', 'UScrollBox', 'UWidgetSwitcher', 'USlider', 'UWidgetComponent', 'UTileView', 'UDragDropOperation', 'UUserObjectListEntry', 'UWidgetAnimation', 'UCheckBox', 'UEditableTextBox', 'UComboBoxString'],
   },
   {
     name: 'CommonUI',
@@ -52,7 +52,7 @@ export const MODULES = [
     accent: 'teal',
     summary: 'Cross-platform UI framework layered on UMG for gamepad/mouse focus restoration, activatable screen stacks, shared button styles, and context-sensitive input action prompts.',
     whenToAdd: 'Enable the CommonUI plugin and add "CommonUI" (plus "CommonInput") to Build.cs.',
-    keyClasses: ['UCommonActivatableWidget', 'UCommonButtonBase', 'UCommonUIActionRouterBase'],
+    keyClasses: ['UCommonActivatableWidget', 'UCommonButtonBase', 'UCommonUIActionRouterBase', 'UCommonActivatableWidgetStack'],
   },
   {
     name: 'SlateCore',
@@ -70,7 +70,7 @@ export const MODULES = [
     accent: 'orange',
     summary: 'AI controllers, perception (sight, hearing, damage), Behavior Trees, Blackboards, Environment Query System (EQS), and crowd following.',
     whenToAdd: 'Add "AIModule" when writing custom AAIController subclasses, AI perception, or BT/EQS nodes in C++.',
-    keyClasses: ['AAIController', 'UBehaviorTreeComponent', 'UBlackboardComponent', 'UAIPerceptionComponent', 'UEnvQueryManager', 'UEnvQuery', 'UEnvQueryInstanceBlueprintWrapper', 'ANavLinkProxy'],
+    keyClasses: ['AAIController', 'UBehaviorTreeComponent', 'UBlackboardComponent', 'UAIPerceptionComponent', 'UEnvQueryManager', 'UEnvQuery', 'UEnvQueryInstanceBlueprintWrapper', 'ANavLinkProxy', 'UBTTaskNode', 'UBTDecorator', 'UBTService', 'UAISense_Sight', 'UAISense_Hearing', 'UAISense_Damage', 'UCrowdFollowingComponent'],
   },
   {
     name: 'GameplayStateTreeModule',
@@ -97,7 +97,7 @@ export const MODULES = [
     accent: 'lime',
     summary: 'NavMesh generation, pathfinding queries, random reachable points, nav modifiers, and dynamic obstacle avoidance.',
     whenToAdd: 'Add "NavigationSystem" when calling UNavigationSystemV1 pathfinding or projection helpers in C++.',
-    keyClasses: ['UNavigationSystemV1', 'ANavMeshBoundsVolume', 'UNavModifierComponent'],
+    keyClasses: ['UNavigationSystemV1', 'ANavMeshBoundsVolume', 'UNavModifierComponent', 'UNavigationInvokerComponent'],
   },
   {
     name: 'ControlRig',
@@ -115,7 +115,7 @@ export const MODULES = [
     accent: 'fuchsia',
     summary: 'Gameplay Ability System (GAS) for RPG/action/multiplayer abilities, Gameplay Effects, Attribute Sets, Gameplay Cues, and client-side prediction.',
     whenToAdd: 'Enable the Gameplay Abilities plugin and add "GameplayAbilities", "GameplayTags", and "GameplayTasks".',
-    keyClasses: ['UAbilitySystemComponent', 'UGameplayAbility', 'UGameplayEffect', 'UAttributeSet'],
+    keyClasses: ['UAbilitySystemComponent', 'UGameplayAbility', 'UGameplayEffect', 'UAttributeSet', 'UAbilityTask', 'UAbilityTask_PlayMontageAndWait', 'UAbilityTask_WaitGameplayEvent', 'UGameplayCueManager', 'UGameplayCueNotify_Static', 'AGameplayCueNotify_Actor', 'FGameplayAbilitySpec', 'FGameplayEffectContextHandle'],
   },
   {
     name: 'GameplayTags',
@@ -395,5 +395,14 @@ export const MODULES = [
     summary: 'Cross-platform input device detection subsystem (UCommonInputSubsystem) that swaps Mouse/Keyboard, Gamepad, and Touch prompts automatically.',
     whenToAdd: 'Enable CommonUI and add "CommonInput" to Build.cs.',
     keyClasses: ['UCommonInputSubsystem'],
+  },
+  {
+    name: 'ModularGameplay',
+    buildCs: 'ModularGameplay',
+    area: 'Plugins',
+    accent: 'emerald',
+    summary: 'Lyra-style modular actor component framework (UGameFrameworkComponentManager, UPawnComponent, UControllerComponent, UGameStateComponent) for decoupled feature injection and extension events.',
+    whenToAdd: 'Enable the Modular Gameplay plugin and add "ModularGameplay" to PublicDependencyModuleNames in Build.cs.',
+    keyClasses: ['UGameFrameworkComponentManager', 'UPawnComponent', 'UControllerComponent', 'UGameStateComponent'],
   },
 ];
