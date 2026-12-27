@@ -10,6 +10,7 @@
   const KIND = { a: 'AActor class', u: 'UObject class', c: 'Class', s: 'Struct', e: 'Enum', i: 'Interface' };
   const KIND_SHORT = { a: 'Actor', u: 'UObject', c: 'Class', s: 'Struct', e: 'Enum', i: 'Interface' };
   const curated = new Map(curatedList.map((c) => [c.name, c]));
+  const friendlySet = new Set(window.__CLASS_REF_NAMES__ || []);
 
   // decoded compact records
   const records = full.map((a) => ({ n: a[0], k: a[1], a: a[2], mod: a[3], sub: a[4] || '' }));
@@ -93,8 +94,9 @@
     let html = '';
     for (let i = 0; i < limit; i++) {
       const r = list[i]; const c = curated.get(r.n);
+      const hasGuide = friendlySet.has(r.n);
       html += `<tr class="api-row" data-name="${esc(r.n)}" tabindex="0">
-        <td><span class="api-name"><span class="api-letter ${kindClass(r.k)}">${esc(kindLetter(r))}</span>${esc(r.n)}${c ? ' <span class="pill accent" style="font-size:9.5px;padding:1px 5px">curated</span>' : ''}</span></td>
+        <td><span class="api-name"><span class="api-letter ${kindClass(r.k)}">${esc(kindLetter(r))}</span>${esc(r.n)}${hasGuide ? ` <a class="api-guide-pill" href="classes/${encodeURIComponent(r.n)}/index.html" onclick="event.stopPropagation()">Friendly Class Guide →</a>` : (c ? ' <span class="pill accent" style="font-size:9.5px;padding:1px 5px">curated</span>' : '')}</span></td>
         <td class="api-kind">${KIND[r.k] || r.k}</td>
         <td class="api-mod">${esc(r.mod)}</td>
         <td class="api-mod" style="color:var(--faint)">${r.a === 'P' ? 'Plugins' : AREA[r.a]}${r.sub ? ' / ' + esc(r.sub.split('/').slice(-1)[0]) : ''}</td>
@@ -143,7 +145,8 @@
       <dt>Header</dt><dd><code>${esc(hp)}</code></dd>
     </dl></div>`;
     if (c && c.tip) html += `<div class="dr-tip">${esc(c.tip)}</div>`;
-    html += `<div class="dr-actions"><a class="btn btn-primary btn-sm" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Official API reference <svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a><button class="btn btn-outline btn-sm" type="button" data-copy-include>Copy include path</button></div>`;
+    const friendlyBtn = friendlySet.has(r.n) ? `<a class="btn btn-primary btn-sm" href="classes/${encodeURIComponent(r.n)}/index.html">Open Friendly Class Guide →</a>` : '';
+    html += `<div class="dr-actions">${friendlyBtn}<a class="btn ${friendlyBtn ? 'btn-outline' : 'btn-primary'} btn-sm" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Official API reference <svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a><button class="btn btn-outline btn-sm" type="button" data-copy-include>Copy include path</button></div>`;
     drawer.innerHTML = html;
     drawer.classList.add('open'); drawer.setAttribute('aria-hidden', 'false'); drawerOverlay.classList.add('open');
     history.replaceState(null, '', '#class=' + encodeURIComponent(name));

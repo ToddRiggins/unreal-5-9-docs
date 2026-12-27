@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UE 5.9 Class &amp; Module Reference — Unreal 5.9 Docs</title>
+<meta name="description" content="Unity/Godot-style plain-English guides for the core Unreal Engine 5.9 C++ classes and modules — with verified signatures, parameter notes, Blueprint equivalents, and game-style C++ snippets.">
+<meta name="theme-color" content="#060916">
+<link rel="canonical" href="https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/">
+<meta property="og:site_name" content="Unreal 5.9 Docs">
+<meta property="og:type" content="website">
+<meta property="og:title" content="UE 5.9 Class &amp; Module Reference — Unreal 5.9 Docs">
+<meta property="og:description" content="Unity/Godot-style plain-English guides for the core Unreal Engine 5.9 C++ classes and modules — with verified signatures, parameter notes, Blueprint equivalents, and game-style C++ snippets.">
+<meta property="og:url" content="https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/">
+<meta property="og:image" content="https://toddriggins.github.io/unreal-5-9-docs/dist/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Unreal Engine 5.9 Docs — a clean, searchable field manual">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="UE 5.9 Class &amp; Module Reference — Unreal 5.9 Docs">
+<meta name="twitter:description" content="Unity/Godot-style plain-English guides for the core Unreal Engine 5.9 C++ classes and modules — with verified signatures, parameter notes, Blueprint equivalents, and game-style C++ snippets.">
+<meta name="twitter:image" content="https://toddriggins.github.io/unreal-5-9-docs/dist/assets/img/og-card.png">
+<link rel="manifest" href="/unreal-5-9-docs/manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/img/icon-192.png">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="alternate" type="application/rss+xml" title="Unreal Engine 5.9 Docs — News &amp; Updates" href="/unreal-5-9-docs/feed.xml">
+<script>try{var t=localStorage.getItem('ue59-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="preload" href="../../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=d0a6c17a">
+
+</head>
+<body data-search-v="ba15fe5f" data-page="api" data-root="../../">
+<a class="skip-link" href="#main">Skip to content</a>
+<body data-page="class-ref" data-root="../../" class="no-sidebar">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn nav-toggle" id="nav-toggle" aria-label="Open documentation navigation" aria-controls="sidebar" aria-expanded="false"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" /></svg></button>
+    <a class="brand" href="../../index.html" aria-label="Unreal 5.9 Docs home">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.5v8.2C5 16.6 7.9 20 12 20s7-3.4 7-7.3V4.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M9.2 8.2v4.4c0 1.6.9 2.7 2.3 3.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".72"/><circle cx="18.4" cy="5.1" r="1.7" fill="currentColor"/></svg></span>
+      <span class="brand-text">Unreal 5.9 <small>Docs</small></span>
+    </a>
+    <span class="version-pill" title="Version 5.9.0, released December 10, 2026"><span class="dot"></span>v5.9.0 · Dec 10, 2026</span>
+    <nav class="top-links" aria-label="Primary">
+      <a class="top-link" href="../../docs/start/overview/index.html">Documentation</a>
+      <a class="top-link active" href="../../api/index.html">API Explorer</a>
+      <a class="top-link" href="../../learn/index.html">Learning Paths</a>
+      <a class="top-link" href="../../docs/release/whats-new-5-9/index.html">What's New</a>
+      <a class="top-link" href="../../history/index.html">News &amp; History</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-trigger" type="button" data-search-open aria-label="Search documentation and API">
+        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg><span>Search docs, API…</span><kbd>Ctrl K</kbd>
+      </button>
+      <button class="icon-btn theme-toggle" type="button" id="theme-toggle" aria-label="Toggle color theme" title="Toggle dark / light theme">
+        <svg class="icon icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" /></svg><svg class="icon icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page-shell" style="padding-top:0">
+<main id="main" class="main">
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="eyebrow"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg> Class &amp; Module Reference · Wave 1</div>
+    <h1>Core UE 5.9 classes, explained like a game manual.</h1>
+    <p>Plain-English descriptions, when-to-use comparisons, verified <code>#include</code> paths, Blueprint node names, and game-style C++ code snippets for the classes you actually use every day.</p>
+    <div class="hero-actions" style="margin-top:16px">
+      <a class="btn btn-outline btn-sm" href="../index.html"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg> Search all 64,355 symbols</a>
+      <a class="btn btn-outline btn-sm" href="../../docs/reference/understanding-engine-symbols/index.html"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
+  <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+  <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></svg> What are the 64,000 engine symbols?</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><b>35</b><span>core classes (Wave 1)</span></div>
+      <div class="hero-stat"><b>150</b><span>documented functions &amp; snippets</span></div>
+      <div class="hero-stat"><b>12</b><span>major UE 5.9 modules</span></div>
+      <div class="hero-stat"><b>5.9.0</b><span>verified local headers</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="page-wrap">
+  <div class="cref-toolbar">
+    <div class="cref-search-wrap">
+      <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg>
+      <input class="cref-search" id="cref-search" data-cref-search type="search" placeholder="Filter classes or functions (e.g. AActor, LineTrace, SetTimer, FVector, EnhancedInput)…" autocomplete="off" spellcheck="false" aria-label="Filter core classes">
+    </div>
+    <select class="cref-select" id="cref-mod" data-cref-mod aria-label="Filter by module">
+      <option value="all">All modules</option>
+      <option value="Core">Core</option><option value="Engine">Engine</option><option value="EnhancedInput">EnhancedInput</option>
+    </select>
+  </div>
+
+  <div class="cref-pills" role="tablist" aria-label="Filter classes by category">
+    <button class="cref-pill active" type="button" data-cref-cat="all">All Classes <span>35</span></button><button class="cref-pill" type="button" data-cref-cat="actors-pawns">Actors &amp; Pawns <span>3</span></button><button class="cref-pill" type="button" data-cref-cat="components">Components <span>12</span></button><button class="cref-pill" type="button" data-cref-cat="framework-world">Framework &amp; World <span>7</span></button><button class="cref-pill" type="button" data-cref-cat="utility-libraries">Utility Libraries <span>4</span></button><button class="cref-pill" type="button" data-cref-cat="input-data">Input &amp; Data <span>5</span></button><button class="cref-pill" type="button" data-cref-cat="math-spatial">Math &amp; Spatial <span>4</span></button>
+  </div>
+
+  <div class="cref-count-bar">
+    <span id="cref-count">Showing 35 of 35 classes</span>
+    <a class="cref-inline-link" href="#modules">Jump to Major Modules (12) <svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14" />
+  <path d="m19 12-7 7-7-7" /></svg></a>
+  </div>
+
+  <div class="cref-grid" id="cref-grid">
+<a class="cref-card accent-blue" href="AActor/index.html" data-cref-card data-cat="actors-pawns" data-mod="Engine" data-q="aactor engine actors &amp; pawns base class for anything that can be placed in or spawned into a level. getactorlocation / setactorlocation addactorworldoffset / addactorlocaloffset findcomponentbyclass&lt;t&gt; attachtocomponent destroy / setlifespan hasauthority">
+      <div class="cref-card-top">
+        <span class="cref-class-name">AActor</span>
+        <span class="cref-mod-badge">Engine</span>
+      </div>
+      <p class="cref-one-liner">Base class for anything that can be placed in or spawned into a level.</p>
+      <div class="cref-card-foot">
+        <span class="cref-cat-tag">Actors &amp; Pawns</span>
+        <span class="cref-fn-count"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4" />
+  <path d="m6 8-4 4 4 4" />
+  <path d="m14.5 4-5 16" /></svg> 6 functions</span>
+      </div>
+    </a>
+<a class="cref-card accent-blue" href="APawn/index.html" data-cref-card data-cat="actors-pawns" data-mod="Engine" data-q="apawn engine actors &amp; pawns an actor that can be possessed and controlled by a player or ai controller. addmovementinput addcontrolleryawinput / addcontrollerpitchinput getcontroller&lt;t&gt; getcontrolrotation islocallycontrolled">
+      <div class="cref-card-top">
+        <span class="cref-class-name">APawn</span>
+        <span class="cref-mod-badge">Engine</span>
+      </div>
+      <p class="cref-one-liner">An Actor that can be possessed and controlled by a player or AI controller.</p>
+      <div class="cref-card-foot">
+        <span class="cref-cat-tag">Actors &amp; Pawns</span>
+        <span class="cref-fn-count"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4" />
+  <path d="m6 8-4 4 4 4" />
+  <path d="m14.5 4-5 16" /></svg> 5 functions</span>
+      </div>
+    </a>
+<a class="cref-card accent-blue" href="ACharacter/index.html" data-cref-card data-cat="actors-pawns" data-mod="Engine" data-q="acharacter engine actors &amp; pawns a specialized pawn with a capsule collider, skeletal mesh, and networked walking/jumping movement. jump / stopjumping launchcharacter crouch / uncrouch playanimmontage getcharactermovement / getmesh / getcapsulecomponent">
+      <div class="cref-card-top">
+        <span class="cref-class-name">ACharacter</span>
+        <span class="cref-mod-badge">Engine</span>
+      </div>
+      <p class="cref-one-liner">A specialized Pawn with a capsule collider, skeletal mesh, and networked walking/jumping movement.</p>
+      <div class="cref-card-foot">
+        <span class="cref-cat-tag">Actors &amp; Pawns</span>
+        <span class="cref-fn-count"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4" />
+  <path d="m6 8-4 4 4 4" />
+  <path d="m14.5 4-5 16" /></svg> 5 functions</span>
+      </div>
+    </a>
+<a class="cref-card accent-emerald" href="UActorComponent/index.html" data-cref-card data-cat="components" data-mod="Engine" data-q="uactorcomponent engine components reusable non-spatial behavior attached to an actor (health, inventory, status effects, stamina). getowner activate / deactivate / isactive setcomponenttickenabled registercomponent">
+      <div class="cref-card-top">
+        <span class="cref-class-name">UActorComponent</span>
+        <span class="cref-mod-badge">Engine</span>
+      </div>
+      <p class="cref-one-liner">Reusable non-spatial behavior attached to an Actor (health, inventory, status effects, stamina).</p>
+      <div class="cref-card-foot">
+        <span class="cref-cat-tag">Components</span>
+        <span class="cref-fn-count"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4" />
+  <path d="m6 8-4 4 4 4" />
+  <path d="m14.5 4-5 16" /></svg> 4 functions</span>
+      </div>
+    </a>
+<a class="cref-card accent-emerald" href="USceneComponent/index.html" data-cref-card data-cat="components" data-mod="Engine" data-q="uscenecomponent engine components an actorcomponent with a 3d transform (location, rotation, scale) and parent/child attachment hierarchy. setupattachment getcomponentlocation / setworldlocation setrelativelocation / setrelativerotation setvisibility">
+      <div class="cref-card-top">
+        <span class="cref-class-name">USceneComponent</span>
+        <span class="cref-mod-badge">Engine</span>
+      </div>
+      <p class="cref-one-liner">An ActorComponent with a 3D transform (location, rotation, scale) and parent/child attachment hierarchy.</p>
+      <div class="cref-card-foot">
+        <span class="cref-cat-tag">Components</span>
+        <span class="cref-fn-count"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4" />
+  <path d="m6 8-4 4 4 4" />
+  <path d="m14.5 4-5 16" /></svg> 4 functions</span>
+      </div>
+    </a>
+<a class="cref-card accent-emerald" href="UPrimitiveComponent/index.html" data-cref-card data-cat="components" data-mod="Engine" data-q="uprimitivecomponent engine components base class for all components that render geometry or participate in chaos physics &amp; collision. setcollisionprofilename setsimulatephysics addimpulse / addimpulseatlocation setmaterial / createandsetmaterialinstancedynamic ignoreactorwhenmoving">
+      <div class="cref-card-top">
+        <span class="cref-class-name">UPrimitiveComponent</span>
+        <span class="cref-mod-badge">Engine</span>
+      </div>
+      <p class="cref-one-liner">Base class for all components that render geometry or participate in Chaos physics &amp; collision.</p>
+      <div class="cref-card-foot">
+        <span class="cref-cat-tag">Components</span>
+        <span class="cref-fn-count"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4" />
+  <path d="m6 8-4 4 4 4" />
+  <path d="m14.5 4-5 16" /></svg> 5 functions</span>
+      </div>
+    </a>
+<a class="cref-card accent-emerald" href="UStaticMeshComponent/index.html" data-cref-card data-cat="components" data-mod="Engine" data-q="ustaticmeshcomponent engine components renders a non-deforming 3d mesh asset (ustaticmesh), supporting nanite, lumen, and chaos collision. setstaticmesh getsockettransform / doessocketexist getlocalbounds setrendercustomdepth">
+      <div class="cref-card-top">
+        <span class="cref-class-name">UStaticMeshComponent</span>
+        <span class="cref-mod-badge">Engine</span>
+      </div>
+      <p class="cref-one-liner">Renders a non-deforming 3D mesh asset (UStaticMesh), supporting Nanite, Lumen, and Chaos collision.</p>
+      <div class="cref-card-foot">
+        <span class="cref-cat-tag">Components</span>
+        <span class="cref-fn-count"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4" />
+  <path d="m6 8-4 4 4 4" />
+  <path d="m14.5 4-5 16" /></svg> 4 functions</span>
+      </div>
+    </a>
+<a class="cref-card accent-emerald" href="USkeletalMeshComponent/index.html" data-cref-card data-cat="components" data-mod="Engine" data-q="uskeletalmeshcomponent engine components renders a rigged, bone-animated 3d mesh driven by an animation blueprint, montages, or ragdoll physics. getaniminstance getsocketlocation / getbonelocation setallbodiessimulatephysics setmorphtarget">
+      <div class="cref-card-top">
+        <span class="cref-class-name">USkeletalMeshComponent</span>
+        <span class="cref-mod-badge">Engine</span>
+      </div>
+      <p class="cref-one-liner">Renders a rigged, bone-animated 3D mesh driven by an Animation Blueprint, Montages, or ragdoll physics.</p>
+      <div class="cref-card-foot">
+        <span class="cref-cat-tag">Components</span>
+        <span class="cref-fn-count"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4" />
+  <path d="m6 8-4 4 4 4" />
+  <path d="m14.5 4-5 16" /></svg> 4 functions</span>
+      </div>
+    </a>
+<a class="cref-card accent-emerald" href="UCapsuleComponent/index.html" data-cref-card data-cat="components" data-mod="Engine" data-q="ucapsulecomponent engine components a pill-shaped collision volume used as the default root collider for acharacter. initcapsulesize setcapsulesize getscaledcapsuleradius / getscaledcapsulehalfheight oncomponentbeginoverlap.adddynamic">
+      <div class="cref-card-top">
+        <span class="cref-class-name">UCapsuleComponent</span>
+        <span class="cref-mod-badge">Engine</span>
+      </div>
+      <p class="cref-one-liner">A pill-shaped collision volume used as the default root collider for ACharacter.</p>
+      <div class="cref-card-foot">
+        <span class="cref-cat-tag">Components</span>
+        <span class="cref-fn-count"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4" />
+  <path d="m6 8-4 4 4 4" />
+  <path d="m14.5 4-5 16" /></svg> 4 functions</span>
+      </div>
+    </a>
+<a class="cref-card accent-emerald" href="UBoxComponent/index.html" data-cref-card data-cat="components" data-mod="Engine" data-q="uboxcomponent engine components a rectangular box collision/trigger volume defined by half-extents (x, y, z). initboxextent setboxextent getscaledboxextent getoverlappingactors">
+      <div class="cref-card-top">
+        <span class="cref-class-name">UBoxComponent</span>
+        <span class="cref-mod-badge">Engine</span>
+      </div>
+      <p class="cref-one-liner">A rectangular box collision/trigger volume defined by half-extents (X, Y, Z).</p>
+      <div class="cref-card-foot">
+        <span class="cref-cat-tag">Components</span>
+        <span class="cref-fn-count"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4" />
+  <path d="m6 8-4 4 4 4" />
+  <path d="m14.5 4-5 16" /></svg> 4 functions</span>
+      </div>
+    </a>
+<a class="cref-card accent-emerald" href="USphereComponent/index.html" data-cref-card data-cat="components" data-mod="Engine" data-q="uspherecomponent engine components a lightweight spherical collision/overlap volume defined by a single radius. initsphereradius setsphereradius getscaledsphereradius oncomponenthit.adddynamic">
+      <div class="cref-card-top">
+        <span class="cref-class-name">USphereComponent</span>
+        <span class="cref-mod-badge">Engine</span>
+      </div>
+      <p class="cref-one-liner">A lightweight spherical collision/overlap volume defined by a single radius.</p>
+      <div class="cref-card-foot">
+        <span class="cref-cat-tag">Components</span>
+        <span class="cref-fn-count"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4" />
+  <path d="m6 8-4 4 4 4" />
+  <path d="m14.5 4-5 16" /></svg> 4 functions</span>
+      </div>
+    </a>
+<a class="cref-card accent-emerald" href="UCharacterMovementComponent/index.html" data-cref-card data-cat="components" data-mod="Engine" data-q="ucharactermovementcomponent engine components full-featured, multiplayer-predicted movement engine attached to every acharacter. setmovementmode isfalling / ismovingonground / isswimming stopmovementimmediately disablemovement">
+      <div class="cref-card-top">
+        <span class="cref-class-name">UCharacterMovementComponent</span>
+        <span class="cref-mod-badge">Engine</span>
+      </div>
+      <p class="cref-one-liner">Full-featured, multiplayer-predicted movement engine attached to every ACharacter.</p>
+      <div class="cref-card-foot">
+        <span class="cref-cat-tag">Components</span>
+        <span class="cref-fn-count"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4" />
+  <path d="m6 8-4 4 4 4" />
+  <path d="m14.5 4-5 16" /></svg> 4 functions</span>
+      </div>
+    </a>
+<a class="cref-card accent-emerald" href="UProjectileMovementComponent/index.html" data-cref-card data-cat="components" data-mod="Engine" data-q="uprojectilemovementcomponent engine components moves an actor along a ballistic, bouncing, or homing trajectory without needing rigid-body physics. setvelocityinlocalspace homingtargetcomponent stopsimulating isvelocityundersimulationthreshold">
+      <div class="cref-card-top">
+        <span class="cref-class-name">UProjectileMovementComponent</span>
+        <span class="cref-mod-badge">Engine</span>
+      </div>
+      <p class="cref-one-liner">Moves an Actor along a ballistic, bouncing, or homing trajectory without needing rigid-body physics.</p>
+      <div class="cref-card-foot">
+        <span class="cref-cat-tag">Components</span>
+        <span class="cref-fn-count"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4" />
+  <path d="m6 8-4 4 4 4" />
+  <path d="m14.5 4-5 16" /></svg> 4 functions</span>
+      </div>
+    </a>
+<a class="cref-card accent-emerald" href="UCameraComponent/index.html" data-cref-card data-cat="components" data-mod="Engine" data-q="ucameracomponent engine components defines a viewpoint (fov, projection, post-process settings) that a playercontroller can render through. setfieldofview getcameraview setprojectionmode addorupdateblendable">
+      <div class="cref-card-top">
+        <span class="cref-class-name">UCameraComponent</span>
+        <span class="cref-mod-badge">Engine</span>
+      </div>
+      <p class="cref-one-liner">Defines a viewpoint (FOV, projection, post-process settings) that a PlayerController can render through.</p>
+      <div class="cref-card-foot">
+        <span class="cref-cat-tag">Components</span>
+        <span class="cref-fn-count"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4" />
+  <path d="m6 8-4 4 4 4" />
+  <path d="m14.5 4-5 16" /></svg> 4 functions</span>
+      </div>
+    </a>
+<a class="cref-card accent-emerald" href="USpringArmComponent/index.html" data-cref-card data-cat="components" data-mod="Engine" data-q="uspringarmcomponent engine components a collision-aware camera boom that keeps a third-person camera from clipping through walls and adds smooth lag. setupattachment(..., uspringarmcomponent::socketname) iscollisionfixapplied gettargetrotation getunfixedcameraposition">
+      <div class="cref-card-top">
+        <span class="cref-class-name">USpringArmComponent</span>
+        <span class="cref-mod-badge">Engine</span>
+      </div>
+      <p class="cref-one-liner">A collision-aware camera boom that keeps a third-person camera from clipping through walls and adds smooth lag.</p>
+      <div class="cref-card-foot">
+        <span class="cref-cat-tag">Components</span>
+        <span class="cref-fn-count"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4" />
+  <path d="m6 8-4 4 4 4" />
+  <path d="m14.5 4-5 16" /></svg> 4 functions</span>
+      </div>
+    </a>
+<a class="cref-card accent-violet" href="APlayerController/index.html" data-cref-card data-cat="framework-world" data-mod="Engine" data-q="aplayercontroller engine framework &amp; world the human player's persistent &quot;brain&quot; — owns input mode, mouse cursor, hud, camera manager, and pawn possession. setinputmode setviewtargetwithblend gethitresultundercursor possess / unpossess deprojectmousepositiontoworld">
+      <div class="cref-card-top">
+        <span class="cref-class-name">APlayerController</span>
+        <span class="cref-mod-badge">Engine</span>
+      </div>
+      <p class="cref-one-liner">The human player's persistent &quot;brain&quot; — owns input mode, mouse cursor, HUD, camera manager, and Pawn possession.</p>
+      <div class="cref-card-foot">
+        <span class="cref-cat-tag">Framework &amp; World</span>
+        <span class="cref-fn-count"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4" />
+  <path d="m6 8-4 4 4 4" />
+  <path d="m14.5 4-5 16" /></svg> 5 functions</span>
+      </div>
+    </a>
+<a class="cref-card accent-violet" href="AGameModeBase/index.html" data-cref-card data-cat="framework-world" data-mod="Engine" data-q="agamemodebase engine framework &amp; world server-only referee defining the rules of the level: default pawn/controller classes, spawning, and win/loss conditions. restartplayer chooseplayerstart getnumplayers getgamestate&lt;t&gt;">
+      <div class="cref-card-top">
+        <span class="cref-class-name">AGameModeBase</span>
+        <span class="cref-mod-badge">Engine</span>
+      </div>
+      <p class="cref-one-liner">Server-only referee defining the rules of the level: default Pawn/Controller classes, spawning, and win/loss conditions.</p>
+      <div class="cref-card-foot">
+        <span class="cref-cat-tag">Framework &amp; World</span>
+        <span class="cref-fn-count"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4" />
+  <path d="m6 8-4 4 4 4" />
+  <path d="m14.5 4-5 16" /></svg> 4 functions</span>
+      </div>
+    </a>
+<a class="cref-card accent-violet" href="AGameStateBase/index.html" data-cref-card data-cat="framework-world" data-mod="Engine" data-q="agamestatebase engine framework &amp; world replicated scoreboard &amp; match state visible to the server and every connected client. getserverworldtimeseconds hasbegunplay playerarray iteration getdefaultpawnclassforcontroller">
+      <div class="cref-card-top">
+        <span class="cref-class-name">AGameStateBase</span>
+        <span class="cref-mod-badge">Engine</span>
+      </div>
+      <p class="cref-one-liner">Replicated scoreboard &amp; match state visible to the server AND every connected client.</p>
+      <div class="cref-card-foot">
+        <span class="cref-cat-tag">Framework &amp; World</span>
+        <span class="cref-fn-count"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4" />
+  <path d="m6 8-4 4 4 4" />
+  <path d="m14.5 4-5 16" /></svg> 4 functions</span>
+      </div>
+    </a>
+<a class="cref-card accent-violet" href="APlayerState/index.html" data-cref-card data-cat="framework-world" data-mod="Engine" data-q="aplayerstate engine framework &amp; world replicated per-player data (name, score, team, ping, gas attributes) visible to everyone in the match. getplayername getscore / setscore getpinginmilliseconds getpawn / getplayercontroller">
+      <div class="cref-card-top">
+        <span class="cref-class-name">APlayerState</span>
+        <span class="cref-mod-badge">Engine</span>
+      </div>
+      <p class="cref-one-liner">Replicated per-player data (name, score, team, ping, GAS attributes) visible to everyone in the match.</p>
+      <div class="cref-card-foot">
+        <span class="cref-cat-tag">Framework &amp; World</span>
+        <span class="cref-fn-count"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4" />
+  <path d="m6 8-4 4 4 4" />
+  <path d="m14.5 4-5 16" /></svg> 4 functions</span>
+      </div>
+    </a>
+<a class="cref-card accent-violet" href="UGameInstance/index.html" data-cref-card data-cat="framework-world" data-mod="Engine" data-q="ugameinstance engine framework &amp; world app-lifetime singleton object that survives level transitions from launch until the game closes. getsubsystem&lt;t&gt; getfirstlocalplayercontroller getprimaryplayeruniqueidrepl getworld">
+      <div class="cref-card-top">
+        <span class="cref-class-name">UGameInstance</span>
+        <span class="cref-mod-badge">Engine</span>
+      </div>
+      <p class="cref-one-liner">App-lifetime singleton object that survives level transitions from launch until the game closes.</p>
+      <div class="cref-card-foot">
+        <span class="cref-cat-tag">Framework &amp; World</span>
+        <span class="cref-fn-count"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4" />
+  <path d="m6 8-4 4 4 4" />
+  <path d="m14.5 4-5 16" /></svg> 4 functions</span>
+      </div>
+    </a>
+<a class="cref-card accent-violet" href="UGameInstanceSubsystem/index.html" data-cref-card data-cat="framework-world" data-mod="Engine" data-q="ugameinstancesubsystem engine framework &amp; world auto-created, level-persistent manager class — the clean modern replacement for stuffing everything into ugameinstance. initialize / deinitialize getgameinstance shouldcreatesubsystem ugameinstance::getsubsystem&lt;t&gt;">
+      <div class="cref-card-top">
+        <span class="cref-class-name">UGameInstanceSubsystem</span>
+        <span class="cref-mod-badge">Engine</span>
+      </div>
+      <p class="cref-one-liner">Auto-created, level-persistent manager class — the clean modern replacement for stuffing everything into UGameInstance.</p>
+      <div class="cref-card-foot">
+        <span class="cref-cat-tag">Framework &amp; World</span>
+        <span class="cref-fn-count"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4" />
+  <path d="m6 8-4 4 4 4" />
+  <path d="m14.5 4-5 16" /></svg> 4 functions</span>
+      </div>
+    </a>
+<a class="cref-card accent-violet" href="UWorld/index.html" data-cref-card data-cat="framework-world" data-mod="Engine" data-q="uworld engine framework &amp; world the live level container — spawns actors, runs line traces/sweeps, owns the timermanager, and tracks world time. spawnactor&lt;t&gt; linetracesinglebychannel sweepsinglebychannel gettimermanager gettimeseconds / getdeltaseconds">
+      <div class="cref-card-top">
+        <span class="cref-class-name">UWorld</span>
+        <span class="cref-mod-badge">Engine</span>
+      </div>
+      <p class="cref-one-liner">The live level container — spawns Actors, runs line traces/sweeps, owns the TimerManager, and tracks world time.</p>
+      <div class="cref-card-foot">
+        <span class="cref-cat-tag">Framework &amp; World</span>
+        <span class="cref-fn-count"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4" />
+  <path d="m6 8-4 4 4 4" />
+  <path d="m14.5 4-5 16" /></svg> 5 functions</span>
+      </div>
+    </a>
+<a class="cref-card accent-amber" href="UGameplayStatics/index.html" data-cref-card data-cat="utility-libraries" data-mod="Engine" data-q="ugameplaystatics engine utility libraries unreal's swiss-army-knife static helper library for sounds, damage, level loading, actors, save games, and time dilation. playsoundatlocation / playsound2d applyradialdamage / applydamage openlevel getallactorsofclass getplayercharacter / getplayercontroller setglobaltimedilation">
+      <div class="cref-card-top">
+        <span class="cref-class-name">UGameplayStatics</span>
+        <span class="cref-mod-badge">Engine</span>
+      </div>
+      <p class="cref-one-liner">Unreal's Swiss-army-knife static helper library for sounds, damage, level loading, actors, save games, and time dilation.</p>
+      <div class="cref-card-foot">
+        <span class="cref-cat-tag">Utility Libraries</span>
+        <span class="cref-fn-count"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4" />
+  <path d="m6 8-4 4 4 4" />
+  <path d="m14.5 4-5 16" /></svg> 6 functions</span>
+      </div>
+    </a>
+<a class="cref-card accent-amber" href="UKismetMathLibrary/index.html" data-cref-card data-cat="utility-libraries" data-mod="Engine" data-q="ukismetmathlibrary engine utility libraries blueprint-exposed math library packed with lookat rotations, smooth interpolation, easing curves, and range mapping. findlookatrotation maprangeclamped randompointinboundingbox ease">
+      <div class="cref-card-top">
+        <span class="cref-class-name">UKismetMathLibrary</span>
+        <span class="cref-mod-badge">Engine</span>
+      </div>
+      <p class="cref-one-liner">Blueprint-exposed math library packed with LookAt rotations, smooth interpolation, easing curves, and range mapping.</p>
+      <div class="cref-card-foot">
+        <span class="cref-cat-tag">Utility Libraries</span>
+        <span class="cref-fn-count"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4" />
+  <path d="m6 8-4 4 4 4" />
+  <path d="m14.5 4-5 16" /></svg> 4 functions</span>
+      </div>
+    </a>
+<a class="cref-card accent-amber" href="UKismetSystemLibrary/index.html" data-cref-card data-cat="utility-libraries" data-mod="Engine" data-q="ukismetsystemlibrary engine utility libraries system utilities for debug drawing, sphere/box overlap queries, printstring, console commands, and quitting the game. sphereoverlapactors drawdebugsphere / drawdebugline executeconsolecommand quitgame">
+      <div class="cref-card-top">
+        <span class="cref-class-name">UKismetSystemLibrary</span>
+        <span class="cref-mod-badge">Engine</span>
+      </div>
+      <p class="cref-one-liner">System utilities for debug drawing, sphere/box overlap queries, PrintString, console commands, and quitting the game.</p>
+      <div class="cref-card-foot">
+        <span class="cref-cat-tag">Utility Libraries</span>
+        <span class="cref-fn-count"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4" />
+  <path d="m6 8-4 4 4 4" />
+  <path d="m14.5 4-5 16" /></svg> 4 functions</span>
+      </div>
+    </a>
+<a class="cref-card accent-amber" href="FTimerManager/index.html" data-cref-card data-cat="utility-libraries" data-mod="Engine" data-q="ftimermanager engine utility libraries schedules one-shot or repeating callbacks without wasting cpu polling inside tick(). settimer cleartimer gettimerremaining / istimeractive pausetimer / unpausetimer">
+      <div class="cref-card-top">
+        <span class="cref-class-name">FTimerManager</span>
+        <span class="cref-mod-badge">Engine</span>
+      </div>
+      <p class="cref-one-liner">Schedules one-shot or repeating callbacks without wasting CPU polling inside Tick().</p>
+      <div class="cref-card-foot">
+        <span class="cref-cat-tag">Utility Libraries</span>
+        <span class="cref-fn-count"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4" />
+  <path d="m6 8-4 4 4 4" />
+  <path d="m14.5 4-5 16" /></svg> 4 functions</span>
+      </div>
+    </a>
+<a class="cref-card accent-pink" href="UEnhancedInputComponent/index.html" data-cref-card data-cat="input-data" data-mod="EnhancedInput" data-q="uenhancedinputcomponent enhancedinput input &amp; data binds uinputaction assets to your c++ handler functions inside setupplayerinputcomponent(). bindaction bindactionvalue removebindingbyhandle clearactionbindings">
+      <div class="cref-card-top">
+        <span class="cref-class-name">UEnhancedInputComponent</span>
+        <span class="cref-mod-badge">EnhancedInput</span>
+      </div>
+      <p class="cref-one-liner">Binds UInputAction assets to your C++ handler functions inside SetupPlayerInputComponent().</p>
+      <div class="cref-card-foot">
+        <span class="cref-cat-tag">Input &amp; Data</span>
+        <span class="cref-fn-count"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4" />
+  <path d="m6 8-4 4 4 4" />
+  <path d="m14.5 4-5 16" /></svg> 4 functions</span>
+      </div>
+    </a>
+<a class="cref-card accent-pink" href="UEnhancedInputLocalPlayerSubsystem/index.html" data-cref-card data-cat="input-data" data-mod="EnhancedInput" data-q="uenhancedinputlocalplayersubsystem enhancedinput input &amp; data per-local-player subsystem that adds, removes, and prioritizes input mapping contexts (onfoot, vehicle, ui). addmappingcontext removemappingcontext clearallmappings hasmappingcontext">
+      <div class="cref-card-top">
+        <span class="cref-class-name">UEnhancedInputLocalPlayerSubsystem</span>
+        <span class="cref-mod-badge">EnhancedInput</span>
+      </div>
+      <p class="cref-one-liner">Per-local-player subsystem that adds, removes, and prioritizes Input Mapping Contexts (OnFoot, Vehicle, UI).</p>
+      <div class="cref-card-foot">
+        <span class="cref-cat-tag">Input &amp; Data</span>
+        <span class="cref-fn-count"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4" />
+  <path d="m6 8-4 4 4 4" />
+  <path d="m14.5 4-5 16" /></svg> 4 functions</span>
+      </div>
+    </a>
+<a class="cref-card accent-pink" href="UInputAction/index.html" data-cref-card data-cat="input-data" data-mod="EnhancedInput" data-q="uinputaction enhancedinput input &amp; data data asset representing an abstract player intent (jump, move, fire, interact) independent of physical keys. finputactionvalue::get&lt;t&gt; valuetype inspection bconsumeinput btriggerwhenpaused">
+      <div class="cref-card-top">
+        <span class="cref-class-name">UInputAction</span>
+        <span class="cref-mod-badge">EnhancedInput</span>
+      </div>
+      <p class="cref-one-liner">Data asset representing an abstract player intent (Jump, Move, Fire, Interact) independent of physical keys.</p>
+      <div class="cref-card-foot">
+        <span class="cref-cat-tag">Input &amp; Data</span>
+        <span class="cref-fn-count"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4" />
+  <path d="m6 8-4 4 4 4" />
+  <path d="m14.5 4-5 16" /></svg> 4 functions</span>
+      </div>
+    </a>
+<a class="cref-card accent-pink" href="UDataAsset/index.html" data-cref-card data-cat="input-data" data-mod="Engine" data-q="udataasset engine input &amp; data reusable content-browser asset holding read-only game configuration (weapon stats, item definitions, enemy profiles). subclassing uprimarydataasset getprimaryassetid referencing a dataasset on an actor loadsynchronous (on tsoftobjectptr fields)">
+      <div class="cref-card-top">
+        <span class="cref-class-name">UDataAsset</span>
+        <span class="cref-mod-badge">Engine</span>
+      </div>
+      <p class="cref-one-liner">Reusable content-browser asset holding read-only game configuration (weapon stats, item definitions, enemy profiles).</p>
+      <div class="cref-card-foot">
+        <span class="cref-cat-tag">Input &amp; Data</span>
+        <span class="cref-fn-count"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4" />
+  <path d="m6 8-4 4 4 4" />
+  <path d="m14.5 4-5 16" /></svg> 4 functions</span>
+      </div>
+    </a>
+<a class="cref-card accent-pink" href="UDataTable/index.html" data-cref-card data-cat="input-data" data-mod="Engine" data-q="udatatable engine input &amp; data spreadsheet-style lookup table of ftablerowbase structs, importable from csv or json. findrow&lt;t&gt; getallrows&lt;t&gt; getrownames ftablerowbase struct definition">
+      <div class="cref-card-top">
+        <span class="cref-class-name">UDataTable</span>
+        <span class="cref-mod-badge">Engine</span>
+      </div>
+      <p class="cref-one-liner">Spreadsheet-style lookup table of FTableRowBase structs, importable from CSV or JSON.</p>
+      <div class="cref-card-foot">
+        <span class="cref-cat-tag">Input &amp; Data</span>
+        <span class="cref-fn-count"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4" />
+  <path d="m6 8-4 4 4 4" />
+  <path d="m14.5 4-5 16" /></svg> 4 functions</span>
+      </div>
+    </a>
+<a class="cref-card accent-cyan" href="FVector/index.html" data-cref-card data-cat="math-spatial" data-mod="Core" data-q="fvector core math &amp; spatial a 3d point or direction (x, y, z) in double precision (ue 5.x large world coordinates). fvector::dist / distsquared getsafenormal dotproduct / crossproduct size / size2d rotation">
+      <div class="cref-card-top">
+        <span class="cref-class-name">FVector</span>
+        <span class="cref-mod-badge">Core</span>
+      </div>
+      <p class="cref-one-liner">A 3D point or direction (X, Y, Z) in double precision (UE 5.x Large World Coordinates).</p>
+      <div class="cref-card-foot">
+        <span class="cref-cat-tag">Math &amp; Spatial</span>
+        <span class="cref-fn-count"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4" />
+  <path d="m6 8-4 4 4 4" />
+  <path d="m14.5 4-5 16" /></svg> 5 functions</span>
+      </div>
+    </a>
+<a class="cref-card accent-cyan" href="FRotator/index.html" data-cref-card data-cat="math-spatial" data-mod="Core" data-q="frotator core math &amp; spatial an euler rotation stored in degrees as pitch (y), yaw (z), and roll (x). vector quaternion rotatevector getnormalized">
+      <div class="cref-card-top">
+        <span class="cref-class-name">FRotator</span>
+        <span class="cref-mod-badge">Core</span>
+      </div>
+      <p class="cref-one-liner">An Euler rotation stored in degrees as Pitch (Y), Yaw (Z), and Roll (X).</p>
+      <div class="cref-card-foot">
+        <span class="cref-cat-tag">Math &amp; Spatial</span>
+        <span class="cref-fn-count"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4" />
+  <path d="m6 8-4 4 4 4" />
+  <path d="m14.5 4-5 16" /></svg> 4 functions</span>
+      </div>
+    </a>
+<a class="cref-card accent-cyan" href="FTransform/index.html" data-cref-card data-cat="math-spatial" data-mod="Core" data-q="ftransform core math &amp; spatial combines rotation (fquat), translation (fvector), and 3d scale (fvector) into one spatial transform. getlocation / getrotation / getscale3d transformposition / inversetransformposition transformvectornoscale getrelativetransform">
+      <div class="cref-card-top">
+        <span class="cref-class-name">FTransform</span>
+        <span class="cref-mod-badge">Core</span>
+      </div>
+      <p class="cref-one-liner">Combines Rotation (FQuat), Translation (FVector), and 3D Scale (FVector) into one spatial transform.</p>
+      <div class="cref-card-foot">
+        <span class="cref-cat-tag">Math &amp; Spatial</span>
+        <span class="cref-fn-count"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4" />
+  <path d="m6 8-4 4 4 4" />
+  <path d="m14.5 4-5 16" /></svg> 4 functions</span>
+      </div>
+    </a>
+<a class="cref-card accent-cyan" href="FHitResult/index.html" data-cref-card data-cat="math-spatial" data-mod="Engine" data-q="fhitresult engine math &amp; spatial detailed output struct describing a collision, line trace, or sweep impact. getactor getcomponent isvalidblockinghit reset">
+      <div class="cref-card-top">
+        <span class="cref-class-name">FHitResult</span>
+        <span class="cref-mod-badge">Engine</span>
+      </div>
+      <p class="cref-one-liner">Detailed output struct describing a collision, line trace, or sweep impact.</p>
+      <div class="cref-card-foot">
+        <span class="cref-cat-tag">Math &amp; Spatial</span>
+        <span class="cref-fn-count"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4" />
+  <path d="m6 8-4 4 4 4" />
+  <path d="m14.5 4-5 16" /></svg> 4 functions</span>
+      </div>
+    </a>
+  </div>
+  <div class="cref-empty" id="cref-empty" hidden>
+    <strong>No core classes match that filter.</strong>
+    <p>Try a shorter query, clear the category filter, or <a href="../index.html">search all 64,355 engine symbols in the API Explorer</a>.</p>
+  </div>
+
+  <section class="cref-modules-section" id="modules">
+    <div class="cref-section-head">
+      <div>
+        <span class="kicker accent-violet"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3z" />
+  <path d="m7 16.5-4.74-2.85" />
+  <path d="m7 16.5 5-3" />
+  <path d="M7 16.5v5.17" />
+  <path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5z" />
+  <path d="m17 16.5-5-3" />
+  <path d="m17 16.5 4.74-2.85" />
+  <path d="M17 16.5v5.17" />
+  <path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0z" />
+  <path d="M12 8 7.26 5.15" />
+  <path d="m12 8 4.74-2.85" />
+  <path d="M12 13.5V8" /></svg> Engine Architecture</span>
+        <h2>Major UE 5.9 Modules Overview</h2>
+        <p>Every Unreal C++ class lives in a module. Here are the 12 modules game programmers use most, what each one does, and the exact name to add in your <code>.Build.cs</code> file.</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="../../docs/reference/understanding-engine-symbols/index.html">Read 64k Symbols Guide <svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg></a>
+    </div>
+    <div class="cref-mod-grid">
+<article class="cref-mod-card accent-blue">
+      <div class="cref-mod-head">
+        <h3>Engine</h3>
+        <span class="cref-area-pill">Runtime</span>
+      </div>
+      <p class="cref-mod-summary">The core gameplay runtime: actors, pawns, characters, components, world management, timers, cameras, audio playback, and Kismet blueprint libraries.</p>
+      <div class="cref-mod-build"><code>PublicDependencyModuleNames.Add("Engine");</code></div>
+      <p class="cref-mod-when"><strong>When to add:</strong> Included by default in every Unreal C++ project template.</p>
+      <div class="cref-mod-classes"><a class="cref-mod-link" href="AActor/index.html">AActor</a><a class="cref-mod-link" href="APawn/index.html">APawn</a><a class="cref-mod-link" href="ACharacter/index.html">ACharacter</a><a class="cref-mod-link" href="UWorld/index.html">UWorld</a><a class="cref-mod-link" href="UGameplayStatics/index.html">UGameplayStatics</a><a class="cref-mod-link" href="UCharacterMovementComponent/index.html">UCharacterMovementComponent</a><a class="cref-mod-link" href="FTimerManager/index.html">FTimerManager</a></div>
+    </article>
+<article class="cref-mod-card accent-cyan">
+      <div class="cref-mod-head">
+        <h3>Core</h3>
+        <span class="cref-area-pill">Runtime</span>
+      </div>
+      <p class="cref-mod-summary">Low-level C++ foundations: math types (FVector, FRotator, FTransform), containers (TArray, TMap, TSet), strings (FString, FName, FText), smart pointers, logging, and threading.</p>
+      <div class="cref-mod-build"><code>PublicDependencyModuleNames.Add("Core");</code></div>
+      <p class="cref-mod-when"><strong>When to add:</strong> Included by default in every Unreal C++ project template.</p>
+      <div class="cref-mod-classes"><a class="cref-mod-link" href="FVector/index.html">FVector</a><a class="cref-mod-link" href="FRotator/index.html">FRotator</a><a class="cref-mod-link" href="FTransform/index.html">FTransform</a></div>
+    </article>
+<article class="cref-mod-card accent-violet">
+      <div class="cref-mod-head">
+        <h3>CoreUObject</h3>
+        <span class="cref-area-pill">Runtime</span>
+      </div>
+      <p class="cref-mod-summary">Unreal's reflection, garbage collection, and serialization layer: UObject, UClass, UPROPERTY/UFUNCTION reflection, soft object pointers, and asset loading.</p>
+      <div class="cref-mod-build"><code>PublicDependencyModuleNames.Add("CoreUObject");</code></div>
+      <p class="cref-mod-when"><strong>When to add:</strong> Included by default in every Unreal C++ project template.</p>
+      <div class="cref-mod-classes"><a class="cref-mod-link cref-mod-link-api" href="../index.html#class=UObject" title="View in 64k API Explorer">UObject</a><a class="cref-mod-link cref-mod-link-api" href="../index.html#class=UClass" title="View in 64k API Explorer">UClass</a><a class="cref-mod-link cref-mod-link-api" href="../index.html#class=FSoftObjectPath" title="View in 64k API Explorer">FSoftObjectPath</a></div>
+    </article>
+<article class="cref-mod-card accent-emerald">
+      <div class="cref-mod-head">
+        <h3>EnhancedInput</h3>
+        <span class="cref-area-pill">Plugins</span>
+      </div>
+      <p class="cref-mod-summary">Context-driven input system supporting Input Actions, Input Mapping Contexts, triggers (Hold, Tap, Chord), and modifiers (Dead Zone, Swizzle, Negate).</p>
+      <div class="cref-mod-build"><code>PublicDependencyModuleNames.Add("EnhancedInput");</code></div>
+      <p class="cref-mod-when"><strong>When to add:</strong> Add &quot;EnhancedInput&quot; to PublicDependencyModuleNames whenever you bind actions or swap mapping contexts in C++.</p>
+      <div class="cref-mod-classes"><a class="cref-mod-link" href="UEnhancedInputComponent/index.html">UEnhancedInputComponent</a><a class="cref-mod-link" href="UEnhancedInputLocalPlayerSubsystem/index.html">UEnhancedInputLocalPlayerSubsystem</a><a class="cref-mod-link" href="UInputAction/index.html">UInputAction</a></div>
+    </article>
+<article class="cref-mod-card accent-teal">
+      <div class="cref-mod-head">
+        <h3>UMG</h3>
+        <span class="cref-area-pill">Runtime</span>
+      </div>
+      <p class="cref-mod-summary">Unreal Motion Graphics — the designer-friendly HUD and menu system built on top of Slate (UUserWidget, panels, buttons, progress bars, animations).</p>
+      <div class="cref-mod-build"><code>PublicDependencyModuleNames.Add("UMG");</code></div>
+      <p class="cref-mod-when"><strong>When to add:</strong> Add &quot;UMG&quot; (and usually &quot;Slate&quot;, &quot;SlateCore&quot;) when creating or driving widgets from C++.</p>
+      <div class="cref-mod-classes"><a class="cref-mod-link cref-mod-link-api" href="../index.html#class=UUserWidget" title="View in 64k API Explorer">UUserWidget</a><a class="cref-mod-link cref-mod-link-api" href="../index.html#class=UCanvasPanel" title="View in 64k API Explorer">UCanvasPanel</a><a class="cref-mod-link cref-mod-link-api" href="../index.html#class=UTextBlock" title="View in 64k API Explorer">UTextBlock</a><a class="cref-mod-link cref-mod-link-api" href="../index.html#class=UButton" title="View in 64k API Explorer">UButton</a></div>
+    </article>
+<article class="cref-mod-card accent-orange">
+      <div class="cref-mod-head">
+        <h3>AIModule</h3>
+        <span class="cref-area-pill">Runtime</span>
+      </div>
+      <p class="cref-mod-summary">AI controllers, perception (sight, hearing, damage), Behavior Trees, Blackboards, Environment Query System (EQS), and crowd following.</p>
+      <div class="cref-mod-build"><code>PublicDependencyModuleNames.Add("AIModule");</code></div>
+      <p class="cref-mod-when"><strong>When to add:</strong> Add &quot;AIModule&quot; when writing custom AAIController subclasses, AI perception, or BT/EQS nodes in C++.</p>
+      <div class="cref-mod-classes"><a class="cref-mod-link cref-mod-link-api" href="../index.html#class=AAIController" title="View in 64k API Explorer">AAIController</a><a class="cref-mod-link cref-mod-link-api" href="../index.html#class=UAIPerceptionComponent" title="View in 64k API Explorer">UAIPerceptionComponent</a><a class="cref-mod-link cref-mod-link-api" href="../index.html#class=UBehaviorTree" title="View in 64k API Explorer">UBehaviorTree</a><a class="cref-mod-link cref-mod-link-api" href="../index.html#class=UBlackboardComponent" title="View in 64k API Explorer">UBlackboardComponent</a></div>
+    </article>
+<article class="cref-mod-card accent-fuchsia">
+      <div class="cref-mod-head">
+        <h3>GameplayAbilities</h3>
+        <span class="cref-area-pill">Plugins</span>
+      </div>
+      <p class="cref-mod-summary">Gameplay Ability System (GAS) for RPG/action/multiplayer abilities, Gameplay Effects, Attribute Sets, Gameplay Cues, and client-side prediction.</p>
+      <div class="cref-mod-build"><code>PublicDependencyModuleNames.Add("GameplayAbilities");</code></div>
+      <p class="cref-mod-when"><strong>When to add:</strong> Enable the Gameplay Abilities plugin and add &quot;GameplayAbilities&quot;, &quot;GameplayTags&quot;, and &quot;GameplayTasks&quot;.</p>
+      <div class="cref-mod-classes"><a class="cref-mod-link cref-mod-link-api" href="../index.html#class=UAbilitySystemComponent" title="View in 64k API Explorer">UAbilitySystemComponent</a><a class="cref-mod-link cref-mod-link-api" href="../index.html#class=UGameplayAbility" title="View in 64k API Explorer">UGameplayAbility</a><a class="cref-mod-link cref-mod-link-api" href="../index.html#class=UAttributeSet" title="View in 64k API Explorer">UAttributeSet</a><a class="cref-mod-link cref-mod-link-api" href="../index.html#class=UGameplayEffect" title="View in 64k API Explorer">UGameplayEffect</a></div>
+    </article>
+<article class="cref-mod-card accent-amber">
+      <div class="cref-mod-head">
+        <h3>GameplayTags</h3>
+        <span class="cref-area-pill">Runtime</span>
+      </div>
+      <p class="cref-mod-summary">Hierarchical dot-separated labels (e.g. State.Combat.Stunned) stored in FGameplayTag and FGameplayTagContainer for clean, typo-proof state checks.</p>
+      <div class="cref-mod-build"><code>PublicDependencyModuleNames.Add("GameplayTags");</code></div>
+      <p class="cref-mod-when"><strong>When to add:</strong> Add &quot;GameplayTags&quot; whenever you store or query FGameplayTag / FGameplayTagContainer in C++.</p>
+      <div class="cref-mod-classes"><a class="cref-mod-link cref-mod-link-api" href="../index.html#class=FGameplayTag" title="View in 64k API Explorer">FGameplayTag</a><a class="cref-mod-link cref-mod-link-api" href="../index.html#class=FGameplayTagContainer" title="View in 64k API Explorer">FGameplayTagContainer</a><a class="cref-mod-link cref-mod-link-api" href="../index.html#class=IGameplayTagAssetInterface" title="View in 64k API Explorer">IGameplayTagAssetInterface</a></div>
+    </article>
+<article class="cref-mod-card accent-pink">
+      <div class="cref-mod-head">
+        <h3>Niagara</h3>
+        <span class="cref-area-pill">Plugins</span>
+      </div>
+      <p class="cref-mod-summary">Unreal's programmable GPU/CPU VFX system for particles, ribbons, fluids, meshes, and procedural visual effects.</p>
+      <div class="cref-mod-build"><code>PublicDependencyModuleNames.Add("Niagara");</code></div>
+      <p class="cref-mod-when"><strong>When to add:</strong> Add &quot;Niagara&quot; when spawning Niagara systems or setting user parameters from C++.</p>
+      <div class="cref-mod-classes"><a class="cref-mod-link cref-mod-link-api" href="../index.html#class=UNiagaraComponent" title="View in 64k API Explorer">UNiagaraComponent</a><a class="cref-mod-link cref-mod-link-api" href="../index.html#class=UNiagaraFunctionLibrary" title="View in 64k API Explorer">UNiagaraFunctionLibrary</a><a class="cref-mod-link cref-mod-link-api" href="../index.html#class=UNiagaraSystem" title="View in 64k API Explorer">UNiagaraSystem</a></div>
+    </article>
+<article class="cref-mod-card accent-red">
+      <div class="cref-mod-head">
+        <h3>PhysicsCore</h3>
+        <span class="cref-area-pill">Runtime</span>
+      </div>
+      <p class="cref-mod-summary">Shared physical materials (UPhysicalMaterial), surface types (EPhysicalSurface), and Chaos physics core definitions used by collision and trace queries.</p>
+      <div class="cref-mod-build"><code>PublicDependencyModuleNames.Add("PhysicsCore");</code></div>
+      <p class="cref-mod-when"><strong>When to add:</strong> Add &quot;PhysicsCore&quot; when reading UPhysicalMaterial or EPhysicalSurface from FHitResult in C++.</p>
+      <div class="cref-mod-classes"><a class="cref-mod-link cref-mod-link-api" href="../index.html#class=UPhysicalMaterial" title="View in 64k API Explorer">UPhysicalMaterial</a><a class="cref-mod-link" href="FHitResult/index.html">FHitResult</a></div>
+    </article>
+<article class="cref-mod-card accent-lime">
+      <div class="cref-mod-head">
+        <h3>NavigationSystem</h3>
+        <span class="cref-area-pill">Runtime</span>
+      </div>
+      <p class="cref-mod-summary">NavMesh generation, pathfinding queries, random reachable points, nav modifiers, and dynamic obstacle avoidance.</p>
+      <div class="cref-mod-build"><code>PublicDependencyModuleNames.Add("NavigationSystem");</code></div>
+      <p class="cref-mod-when"><strong>When to add:</strong> Add &quot;NavigationSystem&quot; when calling UNavigationSystemV1 pathfinding or projection helpers in C++.</p>
+      <div class="cref-mod-classes"><a class="cref-mod-link cref-mod-link-api" href="../index.html#class=UNavigationSystemV1" title="View in 64k API Explorer">UNavigationSystemV1</a><a class="cref-mod-link cref-mod-link-api" href="../index.html#class=ANavMeshBoundsVolume" title="View in 64k API Explorer">ANavMeshBoundsVolume</a><a class="cref-mod-link cref-mod-link-api" href="../index.html#class=UNavModifierComponent" title="View in 64k API Explorer">UNavModifierComponent</a></div>
+    </article>
+<article class="cref-mod-card accent-indigo">
+      <div class="cref-mod-head">
+        <h3>AudioMixer</h3>
+        <span class="cref-area-pill">Runtime</span>
+      </div>
+      <p class="cref-mod-summary">Unreal's multi-platform DSP audio mixer, submixes, source effects, and modern MetaSounds playback backend.</p>
+      <div class="cref-mod-build"><code>PublicDependencyModuleNames.Add("AudioMixer");</code></div>
+      <p class="cref-mod-when"><strong>When to add:</strong> Add &quot;AudioMixer&quot; when writing custom audio submix effects or querying mixer devices in C++.</p>
+      <div class="cref-mod-classes"><a class="cref-mod-link cref-mod-link-api" href="../index.html#class=UAudioComponent" title="View in 64k API Explorer">UAudioComponent</a><a class="cref-mod-link cref-mod-link-api" href="../index.html#class=USoundBase" title="View in 64k API Explorer">USoundBase</a><a class="cref-mod-link cref-mod-link-api" href="../index.html#class=USoundSubmix" title="View in 64k API Explorer">USoundSubmix</a></div>
+    </article>
+    </div>
+  </section>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.5v8.2C5 16.6 7.9 20 12 20s7-3.4 7-7.3V4.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M9.2 8.2v4.4c0 1.6.9 2.7 2.3 3.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".72"/><circle cx="18.4" cy="5.1" r="1.7" fill="currentColor"/></svg></span><span class="brand-text">Unreal 5.9 <small>Docs</small></span></a>
+      <p>A clean, colorful, searchable field manual for Unreal Engine 5.9 — editor, Blueprints, C++, rendering, animation, audio, UI, world building, and shipping.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Learn</h4>
+      <ul>
+        <li><a href="../../docs/start/overview/index.html">Start here</a></li>
+        <li><a href="../../learn/index.html">Learning paths</a></li>
+        <li><a href="../../docs/release/whats-new-5-9/index.html">What’s new in 5.9</a></li>
+        <li><a href="../../docs/blueprints/overview/index.html">Blueprints</a></li>
+        <li><a href="../../docs/cpp/getting-started/index.html">C++ programming</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="../../api/classes/index.html">Class &amp; Module Reference</a></li>
+        <li><a href="../../api/index.html">API Explorer (64k symbols)</a></li>
+        <li><a href="../../docs/editor/unreal-assistant-mcp/index.html">Unreal Assistant &amp; MCP</a></li>
+        <li><a href="../../docs/rendering/lumen/index.html">Lumen &amp; Nanite</a></li>
+        <li><a href="../../docs/gameplay/enhanced-input/index.html">Enhanced Input</a></li>
+        <li><a href="../../docs/build/packaging/index.html">Packaging &amp; shipping</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Reference</h4>
+      <ul>
+        <li><a href="../../docs/reference/shortcuts/index.html">Shortcuts</a></li>
+        <li><a href="../../docs/reference/cvar-console-finder/index.html">CVar &amp; Command Finder</a></li>
+        <li><a href="../../docs/reference/console-commands-cvars/index.html">Console commands</a></li>
+        <li><a href="../../docs/reference/glossary/index.html">Glossary</a></li>
+        <li><a href="../../docs/reference/sources-and-gaps/index.html">Sources &amp; gaps</a></li>
+        <li><a href="../../history/index.html">News &amp; update history</a></li>
+        <li><a href="../../search/index.html">Search</a></li>
+        <li><a href="../../llms.txt">llms.txt (AI index)</a> · <a href="../../llms-full.txt">Full</a></li>
+        <li><a href="../../feed.xml">RSS Feed</a></li>
+        <li><a href="https://github.com/ToddRiggins/unreal-5-9-docs" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>Unofficial community documentation for Unreal Engine 5.9. Unreal Engine is a trademark of Epic Games, Inc. Not affiliated with or endorsed by Epic Games.</p>
+    <p>Version 5.9.0 · Built December 2026 · <a href="../../history/index.html">News &amp; history</a> · <a href="../../feed.xml">RSS</a> · <a href="../../llms.txt">llms.txt</a> · <a href="../../llms-full.txt">llms-full.txt</a> · <a href="https://github.com/ToddRiggins/unreal-5-9-docs" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+  </div>
+</footer>
+</div>
+<div class="palette-overlay" id="palette-overlay" role="dialog" aria-modal="true" aria-label="Search documentation">
+  <div class="palette" role="combobox" aria-expanded="true" aria-haspopup="listbox">
+    <div class="palette-input-row">
+      <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg>
+      <input class="palette-input" id="palette-input" type="text" placeholder="Search guides, headings, C++ classes…" autocomplete="off" spellcheck="false" aria-controls="palette-results" aria-label="Search query">
+      <kbd class="palette-esc">Esc</kbd>
+    </div>
+    <div class="palette-filters" role="tablist" aria-label="Filter results">
+      <button class="pf-btn active" data-palette-filter="all" role="tab" aria-selected="true">All</button>
+      <button class="pf-btn" data-palette-filter="docs" role="tab" aria-selected="false">Guides</button>
+      <button class="pf-btn" data-palette-filter="api" role="tab" aria-selected="false">API <span class="pf-count">64k</span></button>
+      <span class="palette-hint">↑↓ navigate · ↵ open · Ctrl K</span>
+    </div>
+    <div class="palette-results" id="palette-results" role="listbox"></div>
+    <div class="palette-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> select</span><span><kbd>↵</kbd> open</span><span><kbd>Esc</kbd> close</span>
+      <span class="spacer"></span>
+      <a href="../../search/index.html" style="color:inherit">Open full search page →</a>
+    </div>
+  </div>
+</div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+  <button class="lb-close" type="button" id="lightbox-close" aria-label="Close image preview"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></svg></button>
+  <img alt="">
+</div>
+<script defer src="../../assets/js/site.js?v=a096f80f"></script>
+<script>
+(function(){
+  const input = document.querySelector('[data-cref-search]');
+  const modSel = document.querySelector('[data-cref-mod]');
+  const pills = Array.from(document.querySelectorAll('[data-cref-cat]'));
+  const cards = Array.from(document.querySelectorAll('[data-cref-card]'));
+  const countEl = document.getElementById('cref-count');
+  const emptyEl = document.getElementById('cref-empty');
+  let activeCat = 'all';
+  function apply(){
+    const q = (input.value || '').trim().toLowerCase();
+    const mod = modSel.value || 'all';
+    let shown = 0;
+    for (const c of cards) {
+      const okCat = activeCat === 'all' || c.dataset.cat === activeCat;
+      const okMod = mod === 'all' || c.dataset.mod === mod;
+      const okQ = !q || (c.dataset.q || '').includes(q);
+      const vis = okCat && okMod && okQ;
+      c.hidden = !vis;
+      if (vis) shown++;
+    }
+    countEl.textContent = 'Showing ' + shown + ' of ' + cards.length + ' classes';
+    emptyEl.hidden = shown > 0;
+  }
+  input.addEventListener('input', apply);
+  modSel.addEventListener('change', apply);
+  for (const p of pills) {
+    p.addEventListener('click', () => {
+      activeCat = p.dataset.crefCat;
+      for (const x of pills) x.classList.toggle('active', x === p);
+      apply();
+    });
+  }
+})();
+</script>
+</body>
+</html>

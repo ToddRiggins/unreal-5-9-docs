@@ -8,6 +8,7 @@ import * as cheerio from 'cheerio';
 import hljs from 'highlight.js';
 import { SITE, SECTIONS, SECTION_BY_ID, LEARNING_PATHS, COVERAGE_GAPS, SOURCES } from '../src/site.config.mjs';
 import { CURATED_API } from '../src/api-curated.mjs';
+import { CLASSES, MODULES, CLASS_CATEGORIES, CLASS_BY_NAME } from '../content/classes/index.mjs';
 import * as T from '../src/templates.mjs';
 import { renderBlueprintSvg } from './blueprint-svg.mjs';
 
@@ -498,6 +499,16 @@ ${T.topbar({ prefix: '../', active: 'api', page: 'api' })}
   </div>
 </section>
 <div class="page-wrap">
+  <div class="api-cref-banner">
+    <div class="api-cref-banner-text">
+      <strong>New: Friendly Class &amp; Module Reference (Wave 1 — ${CLASSES.length} Core Classes)</strong>
+      <span>Plain-English overviews, verified <code>#include</code> paths, Blueprint equivalents, and game-style C++ snippets — plus a guide to all 64,355 engine symbols.</span>
+    </div>
+    <div class="api-cref-banner-actions">
+      <a class="btn btn-primary btn-sm" href="classes/">${T.icon('book-open', 'icon icon-sm')} Browse Class &amp; Module Reference (${CLASSES.length})</a>
+      <a class="btn btn-outline btn-sm" href="../docs/reference/understanding-engine-symbols/">${T.icon('layers', 'icon icon-sm')} 64k Symbols Explained</a>
+    </div>
+  </div>
   <div class="api-toolbar">
     <div class="api-search-wrap">${T.icon('search')}<input class="api-search" id="api-search" type="search" placeholder="Search AActor, UGameplayStatics, FVector, EnhancedInput…" autocomplete="off" spellcheck="false" aria-label="Search C++ API"></div>
     <select class="api-select" id="api-area" aria-label="Filter by area">
@@ -540,10 +551,70 @@ ${T.footer({ prefix: '../' })}
 ${T.paletteAndLightbox({ prefix: '../' })}
 <script defer src="../assets/data/api-index.js"></script>
 <script defer src="../assets/js/site.js"></script>
+<script>window.__CLASS_REF_NAMES__=${JSON.stringify(CLASSES.map(c => c.name))};</script>
 <script defer src="../assets/js/api.js"></script>
 </body>
 </html>`;
 await write('api/index.html', fileifyLinks(apiPageHtml));
+
+// Class & Module Reference (dist/api/classes/)
+function renderClassCode(code, lang = 'cpp', title = 'C++') {
+  const highlighted = hljs.highlight(code, { language: lang }).value;
+  return `<div class="code-block"><div class="code-head"><span class="code-lang">${esc(title)}</span><button class="copy-btn" type="button" data-copy>${T.icon('copy', 'icon icon-sm')} Copy</button></div><pre><code class="hljs language-${esc(lang)}">${highlighted}</code></pre></div>`;
+}
+function classToMarkdown(cls) {
+  const lines = [
+    `# ${cls.name} — Unreal Engine 5.9 Class Reference`,
+    '',
+    `> ${cls.oneLiner}`,
+    '',
+    `- **Module:** \`${cls.module}\` (\`PublicDependencyModuleNames.Add("${cls.buildCs}");\`)`,
+    `- **Include:** \`#include "${cls.include}"\``,
+    `- **Category:** ${cls.category}`,
+    `- **Canonical URL:** ${SITE.siteUrl}/dist/api/classes/${cls.name}/`,
+    '',
+    '## Overview',
+    '',
+    cls.overview,
+    '',
+    `**When to use:** ${cls.whenToUse}`,
+    '',
+  ];
+  if (cls.properties?.length) {
+    lines.push('## Key Properties', '');
+    for (const p of cls.properties) lines.push(`- \`${p.name}\` (\`${p.type}\`): ${p.desc}`);
+    lines.push('');
+  }
+  if (cls.lifecycle?.length) {
+    lines.push('## Key Lifecycle Events', '');
+    for (const ev of cls.lifecycle) lines.push(`- \`${ev.name}\`: ${ev.desc}`);
+    lines.push('');
+  }
+  lines.push('## Core Functions', '');
+  for (const fn of cls.functions) {
+    lines.push(`### ${fn.name}`, '', `\`\`\`cpp
+${fn.signature}
+\`\`\``, '', fn.summary, '');
+    if (fn.params?.length) {
+      for (const [pn, pd] of fn.params) lines.push(`- \`${pn}\`: ${pd}`);
+      lines.push('');
+    }
+    if (fn.blueprint) lines.push(`**Blueprint node:** ${fn.blueprint}`, '');
+    if (fn.gotcha) lines.push(`**Gotcha:** ${fn.gotcha}`, '');
+    lines.push(`\`\`\`cpp
+${fn.snippet}
+\`\`\``, '');
+  }
+  return lines.join('\n');
+}
+
+const classRefIndexHtml = T.classRefIndexPage({ classes: CLASSES, modules: MODULES, categories: CLASS_CATEGORIES });
+await write('api/classes/index.html', fileifyLinks(classRefIndexHtml));
+for (const cls of CLASSES) {
+  const detailHtml = T.classRefDetailPage({ cls, classByName: CLASS_BY_NAME, renderCode: renderClassCode });
+  await write(`api/classes/${cls.name}/index.html`, fileifyLinks(detailHtml));
+  await write(`raw/classes/${cls.name}.md`, classToMarkdown(cls));
+}
 
 // learn page
 const learnCards = LEARNING_PATHS.map(p => `<section class="learn-card accent-${p.accent}" id="${p.id}" data-path="${p.id}">
@@ -693,6 +764,23 @@ searchPages.push({
   h: historyEntries.map(e => ({ l: 2, i: `update-${e.date}`, t: `${e.date} · ${e.title || 'Update'}` })),
   x: historyEntries.map(e => [e.date, e.title, e.summary, ...(e.changes || []).map(c => c.label || c.text || '')].filter(Boolean).join(' ')).join(' ').slice(0, 12000),
 });
+searchPages.push({
+  t: 'UE 5.9 Class & Module Reference', p: 'api/classes', u: 'api/classes/index.html', s: 'reference', st: 'Class Reference', a: 'cyan', i: 'braces',
+  d: `Unity/Godot-style plain-English guides for ${CLASSES.length} core Unreal Engine 5.9 classes and ${MODULES.length} major modules with game-style C++ snippets.`,
+  tags: ['classes', 'api', 'modules', 'c++', 'reference', 'snippets'], level: 'Beginner',
+  h: CLASSES.map(c => ({ l: 2, i: c.name, t: `${c.name} (${c.module})` })),
+  x: CLASSES.map(c => `${c.name} ${c.module} ${c.oneLiner}`).join(' ').slice(0, 12000),
+});
+for (const cls of CLASSES) {
+  searchPages.push({
+    t: `${cls.name} — Class Reference`, p: `api/classes/${cls.name}`, u: `api/classes/${cls.name}/index.html`, s: 'reference', st: `Class · ${cls.module}`, a: cls.accent, i: 'braces',
+    d: cls.oneLiner,
+    tags: [cls.name, cls.module, cls.category, 'class', 'c++', 'api'],
+    level: 'Reference',
+    h: cls.functions.map(fn => ({ l: 2, i: 'fn-' + fn.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''), t: fn.name })),
+    x: [cls.name, cls.module, cls.include, cls.oneLiner, cls.overview, cls.whenToUse, ...cls.functions.map(f => `${f.name} ${f.summary} ${f.blueprint || ''}`)].join(' ').slice(0, 12000),
+  });
+}
 const searchIndex = JSON.stringify({ pages: searchPages, api: apiData.top });
 await write('assets/js/search-index.js', `window.__SEARCH_INDEX__=${searchIndex};\n`);
 
@@ -743,6 +831,12 @@ for (const sec of SECTIONS) {
   llmsIndexLines.push('');
 }
 
+llmsIndexLines.push('## Class & Module Reference (Wave 1)', '');
+llmsIndexLines.push(`- [Class & Module Reference Index](${SITE_URL}/dist/api/classes/): ${CLASSES.length} core UE 5.9 classes with plain-English overviews and game-style C++ snippets`);
+for (const cls of CLASSES) {
+  llmsIndexLines.push(`- [${cls.name}](${SITE_URL}/dist/raw/classes/${cls.name}.md): ${cls.oneLiner}`);
+}
+llmsIndexLines.push('');
 const llmsTxt = llmsIndexLines.join('\n');
 const llmsFullTxt = llmsFullChunks.join('\n');
 await write('llms.txt', llmsTxt);
@@ -811,6 +905,8 @@ const sitemapEntries = [
   { loc: `${SITE_URL}/`, lastmod: latestUpdated },
   { loc: `${SITE_URL}/dist/history/`, lastmod: historyEntries[0]?.date || latestUpdated },
   { loc: `${SITE_URL}/dist/api/`, lastmod: latestUpdated },
+  { loc: `${SITE_URL}/dist/api/classes/`, lastmod: latestUpdated },
+  ...CLASSES.map(c => ({ loc: `${SITE_URL}/dist/api/classes/${c.name}/`, lastmod: latestUpdated })),
   { loc: `${SITE_URL}/dist/search/`, lastmod: latestUpdated },
   { loc: `${SITE_URL}/dist/learn/`, lastmod: latestUpdated },
   ...SECTIONS.flatMap(sec => (pagesBySection[sec.id] || []).map(p => ({ loc: `${SITE_URL}/dist/docs/${p.slug}/`, lastmod: /^\d{4}-\d{2}-\d{2}$/.test(String(p.updated)) ? p.updated : latestUpdated }))),

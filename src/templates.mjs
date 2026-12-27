@@ -163,7 +163,8 @@ export function footer({ prefix = './' }) {
     <div class="footer-col">
       <h4>Explore</h4>
       <ul>
-        <li><a href="${prefix}api/">API Explorer</a></li>
+        <li><a href="${prefix}api/classes/">Class &amp; Module Reference</a></li>
+        <li><a href="${prefix}api/">API Explorer (64k symbols)</a></li>
         <li><a href="${prefix}docs/editor/unreal-assistant-mcp/">Unreal Assistant &amp; MCP</a></li>
         <li><a href="${prefix}docs/rendering/lumen/">Lumen &amp; Nanite</a></li>
         <li><a href="${prefix}docs/gameplay/enhanced-input/">Enhanced Input</a></li>
@@ -454,13 +455,14 @@ ${topbar({ prefix: './', active: 'home', page: 'home' })}
         <h3>64,000+ engine symbols. Zero guesswork.</h3>
         <p>Search classes, structs, enums, and interfaces parsed from the UE 5.9 headers installed on this machine — with a curated tour of the classes you actually use first.</p>
         <div class="hero-actions" style="margin-top:0">
-          <a class="btn btn-primary" href="api/">${icon('search', 'icon')} Open API Explorer</a>
-          <a class="btn btn-outline" href="docs/reference/api-guide/">${icon('book-open', 'icon')} How to read the API</a>
+          <a class="btn btn-primary" href="api/classes/">${icon('book-open', 'icon')} Class &amp; Module Reference</a>
+          <a class="btn btn-outline" href="api/">${icon('search', 'icon')} Search 64k API Explorer</a>
+          <a class="btn btn-outline" href="docs/reference/understanding-engine-symbols/">${icon('layers', 'icon')} 64k Symbols Explained</a>
         </div>
         <div class="api-stats">
+          <div><b>35</b><span>friendly class guides</span></div>
           <div><b>64,355</b><span>indexed symbols</span></div>
-          <div><b>27</b><span>curated class tours</span></div>
-          <div><b>5.9.0</b><span>local header source</span></div>
+          <div><b>12</b><span>major modules</span></div>
         </div>
       </div>
       ${codeWindow('Interactable.h', codeHtml)}
@@ -598,3 +600,368 @@ export function reportModal() {
 }
 
 export function homeFooter() { return footer({ prefix: './' }); }
+
+
+// ---------- Class & Module Reference (dist/api/classes/) ----------
+export function classRefIndexPage({ classes, modules, categories }) {
+  const prefix = '../../';
+  const totalFns = classes.reduce((n, c) => n + c.functions.length, 0);
+  const modNames = Array.from(new Set(classes.map(c => c.module))).sort();
+  const classNameSet = new Set(classes.map(c => c.name));
+
+  const catPills = categories.map((cat, idx) => {
+    const count = cat.id === 'all' ? classes.length : classes.filter(c => c.categoryId === cat.id).length;
+    return `<button class="cref-pill${idx === 0 ? ' active' : ''}" type="button" data-cref-cat="${esc(cat.id)}">${esc(cat.label)} <span>${count}</span></button>`;
+  }).join('');
+
+  const cards = classes.map(c => {
+    const fnNames = c.functions.map(f => f.name).join(' ');
+    const searchBlob = `${c.name} ${c.module} ${c.category} ${c.oneLiner} ${fnNames}`.toLowerCase();
+    return `<a class="cref-card accent-${c.accent}" href="${esc(c.name)}/" data-cref-card data-cat="${esc(c.categoryId)}" data-mod="${esc(c.module)}" data-q="${esc(searchBlob)}">
+      <div class="cref-card-top">
+        <span class="cref-class-name">${esc(c.name)}</span>
+        <span class="cref-mod-badge">${esc(c.module)}</span>
+      </div>
+      <p class="cref-one-liner">${esc(c.oneLiner)}</p>
+      <div class="cref-card-foot">
+        <span class="cref-cat-tag">${esc(c.category)}</span>
+        <span class="cref-fn-count">${icon('code-2', 'icon icon-sm')} ${c.functions.length} functions</span>
+      </div>
+    </a>`;
+  }).join('\n');
+
+  const modCards = modules.map(m => {
+    const links = m.keyClasses.map(cn => {
+      if (classNameSet.has(cn)) {
+        return `<a class="cref-mod-link" href="${esc(cn)}/">${esc(cn)}</a>`;
+      }
+      return `<a class="cref-mod-link cref-mod-link-api" href="../#class=${encodeURIComponent(cn)}" title="View in 64k API Explorer">${esc(cn)}</a>`;
+    }).join('');
+    return `<article class="cref-mod-card accent-${m.accent}">
+      <div class="cref-mod-head">
+        <h3>${esc(m.name)}</h3>
+        <span class="cref-area-pill">${esc(m.area)}</span>
+      </div>
+      <p class="cref-mod-summary">${esc(m.summary)}</p>
+      <div class="cref-mod-build"><code>PublicDependencyModuleNames.Add("${esc(m.buildCs)}");</code></div>
+      <p class="cref-mod-when"><strong>When to add:</strong> ${esc(m.whenToAdd)}</p>
+      <div class="cref-mod-classes">${links}</div>
+    </article>`;
+  }).join('\n');
+
+  return `${head({
+    title: 'UE 5.9 Class & Module Reference',
+    description: 'Unity/Godot-style plain-English guides for the core Unreal Engine 5.9 C++ classes and modules — with verified signatures, parameter notes, Blueprint equivalents, and game-style C++ snippets.',
+    prefix,
+    page: 'api',
+    canonical: 'dist/api/classes/',
+  })}
+<body data-page="class-ref" data-root="${prefix}" class="no-sidebar">
+<a class="skip-link" href="#main">Skip to content</a>
+${topbar({ prefix, active: 'api', page: 'api' })}
+<div class="page-shell" style="padding-top:0">
+<main id="main" class="main">
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="eyebrow">${icon('book-open', 'icon icon-sm')} Class &amp; Module Reference · Wave 1</div>
+    <h1>Core UE 5.9 classes, explained like a game manual.</h1>
+    <p>Plain-English descriptions, when-to-use comparisons, verified <code>#include</code> paths, Blueprint node names, and game-style C++ code snippets for the classes you actually use every day.</p>
+    <div class="hero-actions" style="margin-top:16px">
+      <a class="btn btn-outline btn-sm" href="../">${icon('search', 'icon icon-sm')} Search all 64,355 symbols</a>
+      <a class="btn btn-outline btn-sm" href="../../docs/reference/understanding-engine-symbols/">${icon('layers', 'icon icon-sm')} What are the 64,000 engine symbols?</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><b>${classes.length}</b><span>core classes (Wave 1)</span></div>
+      <div class="hero-stat"><b>${totalFns}</b><span>documented functions &amp; snippets</span></div>
+      <div class="hero-stat"><b>${modules.length}</b><span>major UE 5.9 modules</span></div>
+      <div class="hero-stat"><b>5.9.0</b><span>verified local headers</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="page-wrap">
+  <div class="cref-toolbar">
+    <div class="cref-search-wrap">
+      ${icon('search', 'icon')}
+      <input class="cref-search" id="cref-search" data-cref-search type="search" placeholder="Filter classes or functions (e.g. AActor, LineTrace, SetTimer, FVector, EnhancedInput)…" autocomplete="off" spellcheck="false" aria-label="Filter core classes">
+    </div>
+    <select class="cref-select" id="cref-mod" data-cref-mod aria-label="Filter by module">
+      <option value="all">All modules</option>
+      ${modNames.map(m => `<option value="${esc(m)}">${esc(m)}</option>`).join('')}
+    </select>
+  </div>
+
+  <div class="cref-pills" role="tablist" aria-label="Filter classes by category">
+    ${catPills}
+  </div>
+
+  <div class="cref-count-bar">
+    <span id="cref-count">Showing ${classes.length} of ${classes.length} classes</span>
+    <a class="cref-inline-link" href="#modules">Jump to Major Modules (${modules.length}) ${icon('arrow-down', 'icon icon-sm')}</a>
+  </div>
+
+  <div class="cref-grid" id="cref-grid">
+${cards}
+  </div>
+  <div class="cref-empty" id="cref-empty" hidden>
+    <strong>No core classes match that filter.</strong>
+    <p>Try a shorter query, clear the category filter, or <a href="../">search all 64,355 engine symbols in the API Explorer</a>.</p>
+  </div>
+
+  <section class="cref-modules-section" id="modules">
+    <div class="cref-section-head">
+      <div>
+        <span class="kicker accent-violet">${icon('boxes', 'icon icon-sm')} Engine Architecture</span>
+        <h2>Major UE 5.9 Modules Overview</h2>
+        <p>Every Unreal C++ class lives in a module. Here are the 12 modules game programmers use most, what each one does, and the exact name to add in your <code>.Build.cs</code> file.</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="../../docs/reference/understanding-engine-symbols/">Read 64k Symbols Guide ${icon('arrow-right', 'icon icon-sm')}</a>
+    </div>
+    <div class="cref-mod-grid">
+${modCards}
+    </div>
+  </section>
+</div>
+</main>
+${footer({ prefix })}
+</div>
+${paletteAndLightbox({ prefix })}
+<script defer src="${prefix}assets/js/site.js"></script>
+<script>
+(function(){
+  const input = document.querySelector('[data-cref-search]');
+  const modSel = document.querySelector('[data-cref-mod]');
+  const pills = Array.from(document.querySelectorAll('[data-cref-cat]'));
+  const cards = Array.from(document.querySelectorAll('[data-cref-card]'));
+  const countEl = document.getElementById('cref-count');
+  const emptyEl = document.getElementById('cref-empty');
+  let activeCat = 'all';
+  function apply(){
+    const q = (input.value || '').trim().toLowerCase();
+    const mod = modSel.value || 'all';
+    let shown = 0;
+    for (const c of cards) {
+      const okCat = activeCat === 'all' || c.dataset.cat === activeCat;
+      const okMod = mod === 'all' || c.dataset.mod === mod;
+      const okQ = !q || (c.dataset.q || '').includes(q);
+      const vis = okCat && okMod && okQ;
+      c.hidden = !vis;
+      if (vis) shown++;
+    }
+    countEl.textContent = 'Showing ' + shown + ' of ' + cards.length + ' classes';
+    emptyEl.hidden = shown > 0;
+  }
+  input.addEventListener('input', apply);
+  modSel.addEventListener('change', apply);
+  for (const p of pills) {
+    p.addEventListener('click', () => {
+      activeCat = p.dataset.crefCat;
+      for (const x of pills) x.classList.toggle('active', x === p);
+      apply();
+    });
+  }
+})();
+</script>
+</body>
+</html>`;
+}
+
+export function classRefDetailPage({ cls, classByName, renderCode }) {
+  const prefix = '../../../';
+  const slugifyFn = (s) => 'fn-' + s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+
+  const inheritNodes = [...(cls.inherits || []), cls.name].map((name, idx, arr) => {
+    const isSelf = idx === arr.length - 1;
+    if (isSelf) return `<span class="cref-chain-self">${esc(name)}</span>`;
+    if (classByName.has(name)) return `<a class="cref-chain-link" href="../${esc(name)}/">${esc(name)}</a>`;
+    return `<a class="cref-chain-link cref-chain-api" href="../../#class=${encodeURIComponent(name)}">${esc(name)}</a>`;
+  }).join(` <span class="cref-chain-sep">→</span> `);
+
+  const childNodes = (cls.children || []).length
+    ? `<div class="cref-children"><span class="cref-meta-label">Documented subclasses:</span> ${cls.children.map(ch =>
+        classByName.has(ch)
+          ? `<a class="cref-chain-link" href="../${esc(ch)}/">${esc(ch)}</a>`
+          : `<a class="cref-chain-link cref-chain-api" href="../../#class=${encodeURIComponent(ch)}">${esc(ch)}</a>`
+      ).join(' ')}</div>`
+    : '';
+
+  const propsHtml = (cls.properties && cls.properties.length) ? `
+  <section class="cref-block" id="properties">
+    <h2>Key Properties</h2>
+    <div class="cref-prop-list">
+      ${cls.properties.map(p => `<div class="cref-prop-row">
+        <div class="cref-prop-head"><code>${esc(p.name)}</code> <span class="cref-prop-type">${esc(p.type)}</span></div>
+        <p>${esc(p.desc)}</p>
+      </div>`).join('')}
+    </div>
+  </section>` : '';
+
+  const lifecycleHtml = (cls.lifecycle && cls.lifecycle.length) ? `
+  <section class="cref-block" id="lifecycle">
+    <h2>Key Lifecycle Events</h2>
+    <div class="cref-prop-list">
+      ${cls.lifecycle.map(ev => `<div class="cref-prop-row">
+        <div class="cref-prop-head"><code>${esc(ev.name)}</code></div>
+        <p>${esc(ev.desc)}</p>
+      </div>`).join('')}
+    </div>
+  </section>` : '';
+
+  const functionsHtml = cls.functions.map(fn => {
+    const id = slugifyFn(fn.name);
+    const paramsHtml = (fn.params && fn.params.length) ? `
+      <div class="cref-fn-params">
+        <h4>Parameters</h4>
+        <ul>${fn.params.map(([pn, pd]) => `<li><code>${esc(pn)}</code> — ${esc(pd)}</li>`).join('')}</ul>
+      </div>` : '';
+    const bpHtml = fn.blueprint ? `<div class="cref-fn-bp">${icon('workflow', 'icon icon-sm')} <strong>Blueprint node:</strong> <span>${esc(fn.blueprint)}</span></div>` : '';
+    const gotchaHtml = fn.gotcha ? `<div class="cref-fn-gotcha">${icon('alert-triangle', 'icon icon-sm')} <div><strong>Gotcha:</strong> ${esc(fn.gotcha)}</div></div>` : '';
+    const codeHtml = renderCode(fn.snippet, 'cpp', fn.snippetTitle || fn.name);
+    return `<article class="cref-fn-card" id="${esc(id)}">
+      <div class="cref-fn-head">
+        <h3>${esc(fn.name)}</h3>
+        <a class="cref-fn-anchor" href="#${esc(id)}" aria-label="Link to ${esc(fn.name)}">#</a>
+      </div>
+      <div class="cref-fn-sig"><code>${esc(fn.signature)}</code></div>
+      <p class="cref-fn-summary">${esc(fn.summary)}</p>
+      ${paramsHtml}
+      ${bpHtml}
+      ${gotchaHtml}
+      <div class="cref-fn-code">${codeHtml}</div>
+    </article>`;
+  }).join('\n');
+
+  const relatedHtml = (cls.relatedGuides && cls.relatedGuides.length) ? `
+  <section class="cref-block" id="related">
+    <h2>Related UE 5.9 Guides</h2>
+    <div class="cref-related-links">
+      ${cls.relatedGuides.map(g => `<a class="cref-related-chip" href="${prefix}docs/${esc(g.slug)}/">${icon('book-open', 'icon icon-sm')} ${esc(g.title)}</a>`).join('')}
+      <a class="cref-related-chip" href="../../#class=${encodeURIComponent(cls.name)}">${icon('braces', 'icon icon-sm')} View ${esc(cls.name)} in 64k API Explorer</a>
+      <a class="cref-related-chip" href="${esc(cls.officialUrl)}" target="_blank" rel="noopener noreferrer">${icon('external-link', 'icon icon-sm')} Epic Official 5.9 API</a>
+    </div>
+  </section>` : '';
+
+  const tocItems = [
+    { id: 'overview', label: 'Overview & When to Use' },
+    ...(cls.properties?.length ? [{ id: 'properties', label: 'Key Properties' }] : []),
+    ...(cls.lifecycle?.length ? [{ id: 'lifecycle', label: 'Lifecycle Events' }] : []),
+    { id: 'functions', label: `Functions (${cls.functions.length})` },
+    ...cls.functions.map(fn => ({ id: slugifyFn(fn.name), label: fn.name, sub: true })),
+    ...(cls.relatedGuides?.length ? [{ id: 'related', label: 'Related Guides' }] : []),
+  ];
+
+  const tocHtml = `<ul class="toc-list">${tocItems.map(t => `<li class="${t.sub ? 'toc-h3' : 'toc-h2'}"><a href="#${esc(t.id)}">${esc(t.label)}</a></li>`).join('')}</ul>`;
+
+  return `${head({
+    title: `${cls.name} — UE 5.9 Class Reference`,
+    description: `${cls.name} (${cls.module}): ${cls.oneLiner} Plain-English overview, verified #include, Blueprint equivalents, and UE 5.9 C++ code snippets.`,
+    prefix,
+    page: 'api',
+    canonical: `dist/api/classes/${cls.name}/`,
+    ogType: 'article',
+  })}
+<body data-page="class-detail" data-root="${prefix}" class="no-sidebar">
+<a class="skip-link" href="#main">Skip to content</a>
+${topbar({ prefix, active: 'api', page: 'api' })}
+<div class="page-shell" style="padding-top:0">
+<main id="main" class="main">
+<div class="doc-layout cref-detail-layout">
+<article class="doc accent-${cls.accent}">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="${prefix}index.html">Docs</a>${icon('chevron-right', 'icon sep')}
+    <a href="../../">API Explorer</a>${icon('chevron-right', 'icon sep')}
+    <a href="../">Class Reference</a>${icon('chevron-right', 'icon sep')}
+    <span class="current">${esc(cls.name)}</span>
+  </nav>
+
+  <header class="doc-header">
+    <div class="doc-eyebrow">${icon('braces', 'icon icon-sm')} ${esc(cls.category)} · ${esc(cls.module)} Module</div>
+    <h1>${esc(cls.name)}</h1>
+    <p class="lead">${esc(cls.oneLiner)}</p>
+    <div class="doc-meta">
+      <span class="meta-pill">${esc(cls.kind)}</span>
+      <span>${icon('code-2', 'icon icon-sm')} ${cls.functions.length} documented functions</span>
+      <button class="copy-md-btn" type="button" data-copy-md="${prefix}raw/classes/${esc(cls.name)}.md" title="Copy this class reference as clean Markdown for AI tools">${icon('copy', 'icon icon-sm')} <span>Copy as Markdown</span></button>
+      <button class="copy-md-btn report-btn" type="button" data-report-open data-guide-title="${esc(cls.name)} Class Reference" data-guide-url="${SITE_ORIGIN}/dist/api/classes/${esc(cls.name)}/" title="Report outdated info or suggest an edit" aria-haspopup="dialog">${icon('message-square-warning', 'icon icon-sm')} <span>Report / Suggest</span></button>
+    </div>
+  </header>
+
+  <section class="cref-meta-strip" aria-label="Class metadata">
+    <div class="cref-meta-item">
+      <span class="cref-meta-label">Include Header</span>
+      <div class="cref-meta-code-row">
+        <code>#include "${esc(cls.include)}"</code>
+        <button class="cref-copy-mini" type="button" data-copy-text='#include "${esc(cls.include)}"'>Copy</button>
+      </div>
+    </div>
+    <div class="cref-meta-item">
+      <span class="cref-meta-label">Module (Build.cs)</span>
+      <div class="cref-meta-code-row">
+        <code>PublicDependencyModuleNames.Add("${esc(cls.buildCs)}");</code>
+        <button class="cref-copy-mini" type="button" data-copy-text='${esc(cls.buildCs)}'>Copy</button>
+      </div>
+    </div>
+    <div class="cref-meta-item cref-meta-wide">
+      <span class="cref-meta-label">Inheritance Chain</span>
+      <div class="cref-chain">${inheritNodes}</div>
+      ${childNodes}
+    </div>
+  </section>
+
+  <div class="prose" id="doc-content">
+    <section class="cref-block" id="overview">
+      <h2>Overview</h2>
+      <p>${esc(cls.overview)}</p>
+      <div class="cref-when-box">
+        <div class="cref-when-title">${icon('compass', 'icon icon-sm')} When to use ${esc(cls.name)} vs. sibling classes</div>
+        <p>${esc(cls.whenToUse)}</p>
+      </div>
+    </section>
+
+    ${propsHtml}
+    ${lifecycleHtml}
+
+    <section class="cref-block" id="functions">
+      <h2>Core Functions &amp; Game Snippets</h2>
+      ${functionsHtml}
+    </section>
+
+    ${relatedHtml}
+  </div>
+
+  <div class="doc-footer">
+    <div class="cref-back-row">
+      <a class="btn btn-outline btn-sm" href="../">${icon('arrow-left', 'icon icon-sm')} Back to Class &amp; Module Reference</a>
+      <a class="btn btn-outline btn-sm" href="../../#class=${encodeURIComponent(cls.name)}">${icon('search', 'icon icon-sm')} Open in 64k API Explorer</a>
+    </div>
+  </div>
+</article>
+
+<aside class="toc" aria-label="On this page">
+  <div class="toc-title">${icon('list', 'icon icon-sm')} On this page</div>
+  ${tocHtml}
+</aside>
+</div>
+</main>
+${footer({ prefix })}
+</div>
+${paletteAndLightbox({ prefix })}
+${reportModal()}
+<script defer src="${prefix}assets/js/site.js"></script>
+<script>
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-copy-text]');
+  if (!btn) return;
+  const txt = btn.getAttribute('data-copy-text') || '';
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.textContent = orig; }, 1200);
+    }).catch(() => {});
+  }
+});
+</script>
+</body>
+</html>`;
+}

@@ -16,7 +16,7 @@ const EXPECTED = {
   'audio-ui': ['audio','metasounds','umg-slate','viewmodel-commonui'],
   world: ['world-partition','landscape-foliage','pcg','instancing-large-worlds','virtual-production'],
   build: ['packaging','web-export','automation-testing','profiling-insights','debugging-troubleshooting','mobile-xr','localization','troubleshooting-matrix'],
-  reference: ['api-guide','shortcuts','console-commands-cvars','cvar-console-finder','glossary','sources-and-gaps','blueprint-node-reference','when-to-use-what'],
+  reference: ['api-guide','understanding-engine-symbols','shortcuts','console-commands-cvars','cvar-console-finder','glossary','sources-and-gaps','blueprint-node-reference','when-to-use-what'],
 };
 const errors = [], warnings = [];
 const mediaExists = (rel) => { if (fss.existsSync(`public/${rel}`)) return true; const ext = path.extname(rel); return ['.png', '.jpg', '.jpeg'].includes(ext.toLowerCase()) && fss.existsSync(`public/${rel.slice(0, -ext.length)}.webp`); };
@@ -147,7 +147,7 @@ if (fss.existsSync('dist/index.html')) {
       if (!xml.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">') || !xml.includes('</urlset>')) errors.push('sitemap.xml: missing urlset wrapper');
       const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
       const mods = [...xml.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(m => m[1]);
-      if (locs.length !== allSlugs.size + 5) errors.push(`sitemap.xml: ${locs.length} URLs, expected ${allSlugs.size + 5}`);
+      if (locs.length !== allSlugs.size + 41) errors.push(`sitemap.xml: ${locs.length} URLs, expected ${allSlugs.size + 41}`);
       if (mods.length !== locs.length || mods.some(d => !/^\d{4}-\d{2}-\d{2}$/.test(d))) errors.push('sitemap.xml: missing or invalid <lastmod> entries');
       for (const slug of allSlugs) if (!locs.includes(`https://toddriggins.github.io/unreal-5-9-docs/dist/docs/${slug}/`)) errors.push(`sitemap.xml: missing guide ${slug}`);
       for (const u of ['https://toddriggins.github.io/unreal-5-9-docs/', 'https://toddriggins.github.io/unreal-5-9-docs/dist/history/', 'https://toddriggins.github.io/unreal-5-9-docs/dist/api/', 'https://toddriggins.github.io/unreal-5-9-docs/dist/search/', 'https://toddriggins.github.io/unreal-5-9-docs/dist/learn/']) if (!locs.includes(u)) errors.push(`sitemap.xml: missing ${u}`);
@@ -202,7 +202,23 @@ if (fss.existsSync('dist/index.html')) {
     for (const slug of ['build/troubleshooting-matrix', 'reference/when-to-use-what']) if (!llms.includes(`/dist/raw/${slug}.md`)) errors.push(`llms.txt: missing ${slug}`);
     const searchJs2 = fss.readFileSync('dist/assets/js/search-index.js', 'utf8');
     for (const slug of ['build/troubleshooting-matrix', 'reference/when-to-use-what']) if (!searchJs2.includes(`"p":"${slug}"`)) errors.push(`search index: missing ${slug}`);
-    if (files.length !== 82) errors.push(`Expected 82 guides, found ${files.length}`);
+    if (files.length !== 83) errors.push(`Expected 83 guides, found ${files.length}`);
+    // Class & Module Reference validation
+    const { CLASSES: refClasses } = await import('../content/classes/index.mjs');
+    if (!fss.existsSync('dist/api/classes/index.html')) errors.push('Missing dist/api/classes/index.html');
+    else {
+      const idxHtml = await fs.readFile('dist/api/classes/index.html', 'utf8');
+      if (!idxHtml.includes('data-cref-search') || !idxHtml.includes('data-cref-cat="all"')) errors.push('Class Reference index missing search/filter controls');
+    }
+    let classPagesOk = 0;
+    for (const c of refClasses) {
+      const cp = `dist/api/classes/${c.name}/index.html`;
+      const rp = `dist/raw/classes/${c.name}.md`;
+      if (!fss.existsSync(cp)) errors.push(`Missing class page: ${cp}`);
+      else classPagesOk++;
+      if (!fss.existsSync(rp) || fss.statSync(rp).size < 100) errors.push(`Missing raw class markdown: ${rp}`);
+    }
+    console.log(`Class Reference: ${classPagesOk}/${refClasses.length} class pages + index + raw markdown verified`);
     console.log(`SEO/PWA: ${seoOk}/${allHtml.length} pages have canonical, OG/X, manifest tags; Report / Suggest on ${reportOk}/${docCount} guides; sitemap, robots, manifest, sw.js, icons checked`);
   }
 
