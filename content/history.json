@@ -4,10 +4,46 @@
     "title": "Two new hybrid & compilation guides + 8 Reflection/Interop Class References (328 total)",
     "summary": "Added Using C++ and Blueprints Together (Hybrid Workflow) and How C++ & Blueprints Compile Into a Build, expanded the Class & Module Reference to 328 classes with 8 core reflection/compilation classes, and linked both guides into Learning Paths and related docs.",
     "changes": [
-      "Added Using C++ and Blueprints Together (/docs/cpp/cpp-and-blueprints-together/) covering the C++ base to Blueprint child rule, TSubclassOf/TSoftClassPtr/UInterface, two-way calls (BlueprintCallable/Pure, BlueprintImplementableEvent, BlueprintNativeEvent + Parent), UMG BindWidget, reparenting, Core Redirects, and 2 Blueprint SVG node graphs.",
-      "Added How C++ & Blueprints Compile Into a Build (/docs/build/how-cpp-and-blueprints-compile/) with an inline theme-aware End-to-End Compilation Pipeline SVG diagram tracing UHT, UBT, modular Editor DLLs vs. monolithic executables, Kismet Blueprint bytecode, cooking, IoStore/Pak containers, and runtime Blueprint VM execution.",
-      "Added 8 Reflection, Compilation & Blueprint Interop Class Reference pages (328 total): UClass, UFunction, UBlueprintGeneratedClass, UInterface, UStruct, UEnum, UPackage, and UField.",
-      "Updated Learning Paths (now 69 steps across 5 tracks, keeping Tetris Tutorial at the end) and added cross-links across Reflection & UHT, Build Rules & Debugging, Blueprints Overview, and Packaging."
+      {
+        "slug": "cpp/cpp-and-blueprints-together",
+        "label": "Added Using C++ and Blueprints Together (/docs/cpp/cpp-and-blueprints-together/) covering the C++ base to Blueprint child rule, TSubclassOf/TSoftClassPtr/UInterface, two-way calls (BlueprintCallable/Pure, BlueprintImplementableEvent, BlueprintNativeEvent + Parent), UMG BindWidget, reparenting, Core Redirects, and 2 Blueprint SVG node graphs."
+      },
+      {
+        "slug": "build/how-cpp-and-blueprints-compile",
+        "label": "Added How C++ & Blueprints Compile Into a Build (/docs/build/how-cpp-and-blueprints-compile/) with an inline theme-aware End-to-End Compilation Pipeline SVG diagram tracing UHT, UBT, modular Editor DLLs vs. monolithic executables, Kismet Blueprint bytecode, cooking, IoStore/Pak containers, and runtime Blueprint VM execution."
+      },
+      {
+        "href": "api/classes/",
+        "title": "Class & Module Reference",
+        "label": "Added 8 Reflection, Compilation & Blueprint Interop Class Reference pages (328 total): UClass, UFunction, UBlueprintGeneratedClass, UInterface, UStruct, UEnum, UPackage, and UField."
+      },
+      {
+        "slug": "start/learning-paths",
+        "label": "Updated Learning Paths (now 69 steps across 5 tracks, keeping Tetris Tutorial at the end) and added cross-links across Reflection & UHT, Build Rules & Debugging, Blueprints Overview, and Packaging."
+      },
+      {
+        "href": "api/classes/UBlueprintGeneratedClass/",
+        "title": "UBlueprintGeneratedClass",
+        "label": "New class page for UBlueprintGeneratedClass, the generated class that stores a compiled Blueprint’s bytecode, alongside UClass, UFunction, UInterface, UStruct, UEnum, UPackage, and UField."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Using C++ and Blueprints Together (Hybrid Workflow)",
+        "url": "https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/cpp-and-blueprints-together/"
+      },
+      {
+        "title": "How C++ & Blueprints Compile Into a Build",
+        "url": "https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/how-cpp-and-blueprints-compile/"
+      },
+      {
+        "title": "Class & Module Reference (328 Classes)",
+        "url": "https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/"
+      },
+      {
+        "title": "Guided Learning Paths & Progress Tracker",
+        "url": "https://toddriggins.github.io/unreal-5-9-docs/dist/docs/start/learning-paths/"
+      }
     ]
   },
   {
@@ -15,13 +51,35 @@
     "title": "Learning Paths refreshed: Tetris Tutorial moved to the end, 4 original tracks updated, +14 Class References (320 total)",
     "summary": "Reordered Learning Paths so the four original tracks come first and the hands-on Tetris Tutorial (C++ & UMG GUI) sits last, then refreshed all four original tracks with newer guides and Class & Module Reference links, and added 14 class pages highlighted by those paths (320 classes total).",
     "changes": [
-      "Moved the new tutorial track to the end of Learning Paths (/docs/start/learning-paths/ and /learn/) and renamed it Tetris Tutorial (C++ & UMG GUI), with 8 steps focused only on building Tetris, from C++ project setup through the UMG GUI deep dive, Blueprint graphs, PIE testing, and packaging.",
-      "Zero to First Game: added When to Use What, Play In Editor & Debugging, the Troubleshooting Matrix, and the Class & Module Reference (14 steps).",
-      "Coming from Godot or Unity: added When to Use What, Enhanced Input, the Upgrade 5.8 to 5.9 Checklist, and the Class & Module Reference (13 steps).",
-      "Blueprint to C++: added C++ Style & Performance, Epic Online Services, Understanding Unreal's 64,000 Engine Symbols, the C++ API Guide, the Class & Module Reference, and the Troubleshooting Matrix (16 steps).",
-      "Graphics, Worlds & Performance: added Landscape & Foliage, Instancing & Large Worlds, the Troubleshooting Matrix, and the Class & Module Reference (14 steps).",
-      "Added 14 Learning Path Essentials class pages (320 total): UStaticMesh, USkeletalMesh, UKismetMaterialLibrary, UKismetRenderingLibrary, USubsystemBlueprintLibrary, ULevelStreaming, UFoliageType, UEnhancedInputUserSettings, UNetDriverEOS, USafeZone, UScaleBox, UVerticalBoxSlot, UHorizontalBoxSlot, and UUniformGridSlot.",
-      "Existing step IDs were kept, and new /learn/ steps were appended, so saved browser progress still lines up. The Learning Paths progress total is now 65 steps."
+      {
+        "slug": "start/learning-paths",
+        "label": "Moved the new tutorial track to the end of Learning Paths (/docs/start/learning-paths/ and /learn/) and renamed it Tetris Tutorial (C++ & UMG GUI), with 8 steps focused only on building Tetris, from C++ project setup through the UMG GUI deep dive, Blueprint graphs, PIE testing, and packaging."
+      },
+      {
+        "slug": "start/learning-paths",
+        "label": "Zero to First Game: added When to Use What, Play In Editor & Debugging, the Troubleshooting Matrix, and the Class & Module Reference (14 steps)."
+      },
+      {
+        "slug": "start/learning-paths",
+        "label": "Coming from Godot or Unity: added When to Use What, Enhanced Input, the Upgrade 5.8 to 5.9 Checklist, and the Class & Module Reference (13 steps)."
+      },
+      {
+        "slug": "start/learning-paths",
+        "label": "Blueprint to C++: added C++ Style & Performance, Epic Online Services, Understanding Unreal's 64,000 Engine Symbols, the C++ API Guide, the Class & Module Reference, and the Troubleshooting Matrix (16 steps)."
+      },
+      {
+        "slug": "start/learning-paths",
+        "label": "Graphics, Worlds & Performance: added Landscape & Foliage, Instancing & Large Worlds, the Troubleshooting Matrix, and the Class & Module Reference (14 steps)."
+      },
+      {
+        "href": "api/classes/",
+        "title": "Class & Module Reference",
+        "label": "Added 14 Learning Path Essentials class pages (320 total): UStaticMesh, USkeletalMesh, UKismetMaterialLibrary, UKismetRenderingLibrary, USubsystemBlueprintLibrary, ULevelStreaming, UFoliageType, UEnhancedInputUserSettings, UNetDriverEOS, USafeZone, UScaleBox, UVerticalBoxSlot, UHorizontalBoxSlot, and UUniformGridSlot."
+      },
+      {
+        "slug": "start/learning-paths",
+        "label": "Existing step IDs were kept, and new /learn/ steps were appended, so saved browser progress still lines up. The Learning Paths progress total is now 65 steps."
+      }
     ],
     "sources": [
       {
@@ -32,6 +90,12 @@
         "title": "Class & Module Reference (320 Classes)",
         "url": "https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/"
       }
+    ],
+    "links": [
+      {
+        "label": "Build Tetris (C++ & UMG)",
+        "href": "docs/tutorials/build-tetris-cpp-umg/"
+      }
     ]
   },
   {
@@ -39,10 +103,23 @@
     "title": "New Build-a-Game Tutorials Track: Build Tetris in UE 5.9 (C++ & UMG GUI) + 6 UMG Class References",
     "summary": "Launched the hands-on Build-a-Game Tutorials section and expanded Learning Paths with our first full mini-game walkthrough—Build Tetris in Unreal Engine 5.9—featuring complete C++ code, a deep UMG GUI walkthrough, Blueprint node graphs, and 6 new UMG Class & Module Reference pages (306 classes total).",
     "changes": [
-      "Added the new Build-a-Game Tutorials section and published Build Tetris in Unreal Engine 5.9 (C++ & UMG GUI) covering ATetrisBoard, UInstancedStaticMeshComponent, Enhanced Input, a step-by-step UMG GUI deep dive (Slots, Anchors, BindWidget, 4×4 UniformGridPanel Next Piece preview, and Input Modes), plus 2 Unreal Editor-style Blueprint SVG node graphs.",
-      "Expanded Learning Paths (/docs/start/learning-paths/ and /learn/) with the featured Hands-On Build-a-Game Tutorials track and roadmap of upcoming mini-game projects.",
-      "Added 6 new UMG layout & utility classes to the Class & Module Reference (306 total): UCanvasPanelSlot, UBorder, USizeBox, USpacer, UUniformGridPanel, and UWidgetBlueprintLibrary, with direct cross-links throughout the Tetris tutorial.",
-      "Automatic LLM support: the Tetris tutorial and all 6 new class pages are indexed in llms.txt, llms-full.txt, raw Markdown (Copy as Markdown), site search, and sitemap.xml."
+      {
+        "slug": "tutorials/build-tetris-cpp-umg",
+        "label": "Added the new Build-a-Game Tutorials section and published Build Tetris in Unreal Engine 5.9 (C++ & UMG GUI) covering ATetrisBoard, UInstancedStaticMeshComponent, Enhanced Input, a step-by-step UMG GUI deep dive (Slots, Anchors, BindWidget, 4×4 UniformGridPanel Next Piece preview, and Input Modes), plus 2 Unreal Editor-style Blueprint SVG node graphs."
+      },
+      {
+        "slug": "start/learning-paths",
+        "label": "Expanded Learning Paths (/docs/start/learning-paths/ and /learn/) with the featured Hands-On Build-a-Game Tutorials track and roadmap of upcoming mini-game projects."
+      },
+      {
+        "href": "api/classes/",
+        "title": "Class & Module Reference",
+        "label": "Added 6 new UMG layout & utility classes to the Class & Module Reference (306 total): UCanvasPanelSlot, UBorder, USizeBox, USpacer, UUniformGridPanel, and UWidgetBlueprintLibrary, with direct cross-links throughout the Tetris tutorial."
+      },
+      {
+        "slug": "tutorials/build-tetris-cpp-umg",
+        "label": "Automatic LLM support: the Tetris tutorial and all 6 new class pages are indexed in llms.txt, llms-full.txt, raw Markdown (Copy as Markdown), site search, and sitemap.xml."
+      }
     ],
     "sources": [
       {
@@ -73,6 +150,23 @@
         "label": "C++ API Explorer (64k symbols)",
         "href": "api/"
       }
+    ],
+    "changes": [
+      {
+        "href": "api/classes/",
+        "title": "Class & Module Reference",
+        "label": "Added 50 verified UE 5.9 class pages, reaching 300 dedicated class pages and 52 major module overviews, across Replays & Game Features, Mover & Camera Rigs, Slate Core, Materials & Post-Process, Audio Mixing & Localization, and Editor Subsystems & Data Validation."
+      },
+      {
+        "href": "api/classes/UMoverComponent/",
+        "title": "UMoverComponent",
+        "label": "New Mover class page for UMoverComponent, one of the Mover & Camera Rigs classes added in this update."
+      },
+      {
+        "href": "api/",
+        "title": "C++ API Explorer",
+        "label": "Added a top-level Browse Class & Module Reference link between Documentation and API Explorer, plus direct table-row, filter, and top-of-drawer cross-links from the 64k API Explorer back to every documented class."
+      }
     ]
   },
   {
@@ -82,9 +176,18 @@
     "summary": "Expanded the Unity/Godot-style Unreal Engine 5.9 Class & Module Reference from 200 to 250 dedicated class pages (+200 documented functions, 996 total) and 45 major module overviews across Combat/Damage & GAS Execution, Player Settings/Input & Haptics, Custom AI Tasks/Senses & Dynamic Nav, Inventory/Drag-and-Drop & Interactive UI, Modular Gameplay & Movement Bases, and Match Flow/Volumes/Cameras & Platforms.",
     "changes": [
       {
+        "href": "api/classes/",
+        "title": "Class & Module Reference",
         "label": "Added 50 verified UE 5.9 Wave 6 gameplay class pages across 6 new categories: Combat, Damage & GAS Execution (UDamageType, UAbilityTask, UAbilityTask_PlayMontageAndWait, UAbilityTask_WaitGameplayEvent, UGameplayCueManager, UGameplayCueNotify_Static, AGameplayCueNotify_Actor, FGameplayAbilitySpec, FGameplayEffectContextHandle), Player Settings, Input & Haptics (UGameUserSettings, UPlayerInput, UInputTrigger, UInputModifier, ULocalPlayer, UForceFeedbackEffect, ASpectatorPawn, UCheatManager), Custom AI Tasks, Senses & Dynamic Nav (UBTTaskNode, UBTDecorator, UBTService, UAISense_Sight, UAISense_Hearing, UAISense_Damage, UCrowdFollowingComponent, UNavigationInvokerComponent, UNavModifierComponent), Inventory, Drag-and-Drop & Interactive UI (UTileView, UDragDropOperation, UUserObjectListEntry, UWidgetAnimation, UCommonActivatableWidgetStack, UCheckBox, UEditableTextBox, UComboBoxString), Modular Gameplay & Movement Bases (UGameFrameworkComponentManager, UPawnComponent, UControllerComponent, UGameStateComponent, UMovementComponent, UNavMovementComponent, UPawnMovementComponent), and Match Flow, Volumes, Cameras & Platforms (AGameMode, AGameState, AWorldSettings, APhysicsVolume, APainCausingVolume, ATriggerVolume, ABlockingVolume, UCameraModifier, UInterpToMovementComponent)."
       },
       {
+        "href": "api/classes/UDamageType/",
+        "title": "UDamageType",
+        "label": "New Combat, Damage & GAS Execution class page for UDamageType, one of the 50 gameplay classes added in Wave 6."
+      },
+      {
+        "href": "api/",
+        "title": "C++ API Explorer",
         "label": "Added ModularGameplay to Major Modules (45 modules total) and cross-linked all 50 new gameplay classes into Engine, GameplayAbilities, EnhancedInput, AIModule, NavigationSystem, UMG, CommonUI, and ModularGameplay."
       }
     ],
@@ -106,9 +209,18 @@
     "summary": "Expanded the Unity/Godot-style Unreal Engine 5.9 Class & Module Reference from 150 to 200 dedicated class pages (+200 documented functions, 796 total) and from 35 to 44 major module overviews across Motion Matching & IK, HTTP/JSON/WebSockets & File I/O, Core C++ Objects & Math, Rendering/Capture/Clouds & Foliage, UMG Layout & Input Widgets, and Gameplay/Movement/Subsystems.",
     "changes": [
       {
+        "href": "api/classes/",
+        "title": "Class & Module Reference",
         "label": "Added 50 verified UE 5.9 Wave 5 class pages across 6 new categories: Motion Matching, IK & Animation Extras (UPoseSearchDatabase, UPoseSearchSchema, UMotionWarpingComponent, UIKRigDefinition, UIKRetargeter, UAnimNotify, UAnimNotifyState, UControlRig), HTTP, JSON, WebSockets & File I/O (IHttpRequest, IHttpResponse, FJsonObject, FJsonObjectConverter, IWebSocket, FFileHelper, FPaths, FConfigCacheIni), Core C++ Objects, Math & Utility Structs (UObject, TMap, FQuat, FLinearColor, FBox, FSoftObjectPath, FPrimaryAssetId, FGuid), Rendering, Materials, Capture & Foliage (USpotLightComponent, URectLightComponent, UVolumetricCloudComponent, USceneCaptureComponent2D, UTextureRenderTarget2D, UTexture2D, UMaterialParameterCollection, UHierarchicalInstancedStaticMeshComponent, AInstancedFoliageActor), UMG Layout, Lists & Input Widgets (UHorizontalBox, UOverlay, UImage, UScrollBox, UWidgetSwitcher, USlider, UWidgetComponent, UCommonInputSubsystem), and Gameplay, Movement, Subsystems & World Actors (ULocalPlayerSubsystem, UEngineSubsystem, UChildActorComponent, UFloatingPawnMovement, URotatingMovementComponent, ATriggerBox, APlayerStart, ULevelStreamingDynamic, UInputMappingContext)."
       },
       {
+        "href": "api/classes/UObject/",
+        "title": "UObject",
+        "label": "New Core C++ Objects class page for UObject, one of the 50 classes added in Wave 5."
+      },
+      {
+        "href": "api/",
+        "title": "C++ API Explorer",
         "label": "Expanded Major Modules overview from 35 to 44 modules (adding PoseSearch, MotionWarping, IKRig, HTTP, Json, JsonUtilities, WebSockets, Foliage, and CommonInput) with clickable links to all 200 documented classes."
       }
     ],

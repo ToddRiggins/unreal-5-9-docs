@@ -400,6 +400,53 @@ const monthShortOf = (key) => { const m = /^(\d{4})-(\d{2})$/.exec(key); return 
 const normSlug = (s) => String(s || '').replace(/^\/?(?:dist\/)?docs\//, '').replace(/\/index\.html$/, '').replace(/\/$/, '');
 const pageTitleBySlug = new Map(pages.map(p => [p.slug, p.navTitle || p.title]));
 const guideTitle = (slug) => pageTitleBySlug.get(slug) || slug.split('/').pop().replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+// News change items may be a plain string, { slug, label } (a docs guide), or { href, title, label } (any site path under dist/, e.g. api/classes/).
+const newsChangeText = (c) => typeof c === 'string' ? c : ((c && (c.label || c.text || c.title)) || '');
+const normSiteHref = (h) => {
+  let v = String(h || '').trim();
+  if (!v || /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(v)) return '';
+  v = v.replace(/^(?:\.\.\/)+/, '').replace(/^\/+/, '').replace(/^dist\//, '');
+  const [p] = v.split(/[?#]/);
+  if (p && !p.endsWith('/') && !/\.[a-z0-9]+$/i.test(p)) v = p + '/' + v.slice(p.length);
+  return v;
+};
+const siteHrefTitle = (href) => {
+  const clean = href.replace(/index\.html$/, '');
+  if (/^docs\//.test(clean)) { const slug = normSlug(clean); if (pageTitleBySlug.has(slug)) return guideTitle(slug); }
+  if (/^api\/classes\/?$/.test(clean)) return 'Class & Module Reference';
+  if (/^api\/?$/.test(clean)) return 'C++ API Explorer';
+  const m = /^api\/classes\/([^/]+)\/?$/.exec(clean);
+  if (m) return m[1];
+  if (/^learn\/?$/.test(clean)) return 'Learning Paths';
+  return clean.replace(/\/$/, '').split('/').pop().replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase()) || 'Open';
+};
+// Returns { path, title } (path relative to dist/) for a change item that links somewhere, else null.
+const newsChangeLink = (c) => {
+  if (!c || typeof c === 'string') return null;
+  if (c.slug) {
+    const slug = normSlug(c.slug);
+    if (pageTitleBySlug.has(slug)) return { path: `docs/${slug}/`, title: guideTitle(slug) };
+  }
+  if (c.href) {
+    const href = normSiteHref(c.href);
+    if (href) return { path: href, title: c.title || siteHrefTitle(href) };
+  }
+  return null;
+};
+// All link targets for a news entry: linked changes first, then optional e.links [{ label, href }].
+const newsEntryLinks = (e, changes) => {
+  const out = [];
+  const seen = new Set();
+  const add = (l) => { if (l && l.path && !seen.has(l.path)) { seen.add(l.path); out.push(l); } };
+  for (const c of changes) add(newsChangeLink(c));
+  for (const l of Array.isArray(e.links) ? e.links : []) {
+    if (!l || typeof l !== 'object') continue;
+    if (l.slug) { const slug = normSlug(l.slug); if (pageTitleBySlug.has(slug)) { add({ path: `docs/${slug}/`, title: l.label || guideTitle(slug) }); continue; } }
+    const href = normSiteHref(l.href);
+    if (href) add({ path: href, title: l.label || l.title || siteHrefTitle(href) });
+  }
+  return out;
+};
 // Anchors keep the original update-<date> scheme so existing links to history cards keep working.
 const newsItems = historyEntries.map((e, idx) => ({
   e, idx,
@@ -422,23 +469,14 @@ function buildNewsRail() {
   if (!newsItems.length || !latestMonth) return '';
   const cards = newsItems.slice(0, 5).map(({ e, idx, anchor, month, changes }) => {
     const accent = HISTORY_ACCENTS[idx % HISTORY_ACCENTS.length];
-    const primary = changes[0]?.slug ? normSlug(changes[0].slug) : '';
-    const headingHref = primary && pageTitleBySlug.has(primary) ? `docs/${primary}/` : `history/#${anchor}`;
-    const seen = new Set();
-    const guides = [];
-    for (const c of changes) {
-      if (!c.slug) continue;
-      const slug = normSlug(c.slug);
-      if (seen.has(slug) || !pageTitleBySlug.has(slug)) continue;
-      seen.add(slug);
-      guides.push(slug);
-    }
-    const CHIP_LIMIT = 3;
-    const chips = guides.slice(0, CHIP_LIMIT).map(slug => `<a class="news-chip" href="docs/${esc(slug)}/" title="${esc(guideTitle(slug))}">${esc(guideTitle(slug))}</a>`);
-    if (guides.length > CHIP_LIMIT) chips.push(`<a class="news-chip news-chip-more" href="history/#${anchor}">+${guides.length - CHIP_LIMIT} more</a>`);
+    const links = newsEntryLinks(e, changes);
+    const headingHref = links.length ? links[0].path : `history/#${anchor}`;
+    const CHIP_LIMIT = 4;
+    const chips = links.slice(0, CHIP_LIMIT).map(l => `<a class="news-chip" href="${esc(l.path)}" title="${esc(l.title)}">${esc(l.title)}</a>`);
+    if (links.length > CHIP_LIMIT) chips.push(`<a class="news-chip news-chip-more" href="history/#${anchor}">+${links.length - CHIP_LIMIT} more</a>`);
     return `<article class="news-card news-card-compact accent-${accent}" data-month="${esc(month)}">
       <div class="news-card-top"><a class="news-date" href="history/#${anchor}">${T.icon('calendar', 'icon icon-sm')} <time datetime="${esc(e.date)}">${esc(formatShortDate(e.date))}</time></a>${idx === 0 ? '<span class="news-new">New</span>' : ''}</div>
-      <h3 class="news-card-title"><a href="${headingHref}">${esc(e.title || 'Update')}</a></h3>
+      <h3 class="news-card-title"><a href="${esc(headingHref)}">${esc(e.title || 'Update')}</a></h3>
       ${e.summary ? `<p class="news-card-summary">${esc(e.summary)}</p>` : ''}
       ${chips.length ? `<div class="news-chips">${chips.join('')}</div>` : ''}
     </article>`;
@@ -660,18 +698,22 @@ for (const { e, idx, anchor, month, changes, sources } of newsItems) {
     newsArchiveCards.push(`<h2 class="news-month-heading" data-month-heading="${esc(month)}"><span>${esc(monthLabelOf(month))}</span><span class="news-month-count">${cardsWord(mc.count)}</span></h2>`);
     lastMonthShown = month;
   }
-  const primary = changes[0]?.slug ? normSlug(changes[0].slug) : '';
-  const titleHtml = primary && pageTitleBySlug.has(primary)
-    ? `<a href="../docs/${esc(primary)}/">${esc(e.title || 'Update')}</a>`
+  const entryLinks = newsEntryLinks(e, changes);
+  const titleHtml = entryLinks.length
+    ? `<a href="../${esc(entryLinks[0].path)}">${esc(e.title || 'Update')}</a>`
     : esc(e.title || 'Update');
+  const shownPaths = new Set();
   const changeItems = changes.map(c => {
-    const label = esc(c.label || c.text || '');
-    if (!label) return '';
-    const slug = c.slug ? normSlug(c.slug) : '';
-    return slug && pageTitleBySlug.has(slug)
-      ? `<li>${T.icon('file-pen-line', 'icon icon-sm')}<div><a class="news-change-link" href="../docs/${esc(slug)}/">${esc(guideTitle(slug))}</a><span class="news-change-text">${label}</span></div></li>`
+    const label = esc(newsChangeText(c));
+    const link = newsChangeLink(c);
+    if (link) shownPaths.add(link.path);
+    if (!label && !link) return '';
+    return link
+      ? `<li>${T.icon('file-pen-line', 'icon icon-sm')}<div><a class="news-change-link" href="../${esc(link.path)}">${esc(link.title)}</a>${label ? `<span class="news-change-text">${label}</span>` : ''}</div></li>`
       : `<li>${T.icon('circle-check', 'icon icon-sm')}<div><span class="news-change-text">${label}</span></div></li>`;
   }).filter(Boolean).join('\n        ');
+  const extraLinks = entryLinks.filter(l => !shownPaths.has(l.path));
+  const extraChips = extraLinks.length ? `<div class="news-chips">${extraLinks.map(l => `<a class="news-chip" href="../${esc(l.path)}" title="${esc(l.title)}">${esc(l.title)}</a>`).join('')}</div>` : '';
   const validSources = sources.filter(src => src && src.url);
   const sourceItems = validSources.map(src => `<li><a href="${esc(src.url)}" target="_blank" rel="noopener">${T.icon('external-link', 'icon icon-sm')}${esc(src.title || src.url)}</a></li>`).join('\n        ');
   newsArchiveCards.push(`<article class="news-card news-archive-card accent-${accent}" id="${anchor}" data-month="${esc(month)}">
@@ -681,6 +723,7 @@ for (const { e, idx, anchor, month, changes, sources } of newsItems) {
   </div>
   <h3 class="news-card-title">${titleHtml}</h3>
   ${e.summary ? `<p class="news-card-summary">${esc(e.summary)}</p>` : ''}
+  ${extraChips}
   ${changeItems ? `<div class="news-archive-changes"><h4 class="history-sub">${T.icon('list-checks', 'icon icon-sm')} New &amp; updated sections</h4>\n    <ul class="history-changes news-change-list">\n        ${changeItems}\n    </ul></div>` : ''}
   ${sourceItems ? `<details class="news-sources"><summary>${T.icon('book-open', 'icon icon-sm')} Official sources (${validSources.length})</summary>\n    <ul class="history-sources">\n        ${sourceItems}\n    </ul></details>` : ''}
 </article>`);
@@ -763,7 +806,7 @@ searchPages.push({
   t: 'News & Update Archive', p: 'history', u: 'history/index.html', s: 'history', st: 'Site', a: 'fuchsia', i: 'history',
   d: 'News cards and monthly archive of every update to the Unreal 5.9 Docs site, with links to changed guides and sources.', tags: ['news', 'history', 'archive', 'changelog', 'updates', 'update log'], level: '',
   h: historyEntries.map(e => ({ l: 2, i: `update-${e.date}`, t: `${e.date} · ${e.title || 'Update'}` })),
-  x: historyEntries.map(e => [e.date, e.title, e.summary, ...(e.changes || []).map(c => c.label || c.text || '')].filter(Boolean).join(' ')).join(' ').slice(0, 12000),
+  x: historyEntries.map(e => [e.date, e.title, e.summary, ...(e.changes || []).map(c => typeof c === 'string' ? c : ((c && (c.label || c.text)) || '')), ...(e.links || []).map(l => (l && l.label) || '')].filter(Boolean).join(' ')).join(' ').slice(0, 12000),
 });
 searchPages.push({
   t: 'UE 5.9 Class & Module Reference', p: 'api/classes', u: 'api/classes/index.html', s: 'reference', st: 'Class Reference', a: 'cyan', i: 'braces',
@@ -865,11 +908,11 @@ const rssItems = newsItems.map(({ e, anchor, changes }) => {
   const link = `${SITE_URL}/dist/history/#${anchor}`;
   const bullets = changes
     .map(c => {
-      const text = c.label || c.text || '';
-      const slug = c.slug ? normSlug(c.slug) : '';
-      return slug && pageTitleBySlug.has(slug)
-        ? `- ${guideTitle(slug)}: ${text}`
-        : `- ${text}`;
+      const text = newsChangeText(c);
+      const link = newsChangeLink(c);
+      return link
+        ? `- ${link.title}${text && text !== link.title ? `: ${text}` : ''}`
+        : (text ? `- ${text}` : '');
     })
     .filter(Boolean)
     .join('\n');
