@@ -1,6 +1,92 @@
 [
   {
     "date": "2026-12-28",
+    "title": "Class Reference Wave 10: 40 new classes for animation assets, audio & submixes, editor modules & platform I/O, and Online Services v2 (458 total)",
+    "summary": "Expanded the Class & Module Reference from 418 to 458 classes with four new categories: Animation Assets, Blend Spaces & Anim Nodes; Audio Assets, Submixes & MetaSounds; Editor Tooling, Modules & Platform I/O; and Online Services v2, Matchmaking & Platform Subsystems. Added OnlineServicesInterface, OnlineSubsystem, and PropertyEditor for 70 modules total. Candidates that were already documented, plus IFriends (friends are handled by UE::Online::ISocial in UE 5.9), were replaced with verified UE 5.9 classes in the same domain.",
+    "changes": [
+      {
+        "href": "api/classes/UBlendSpace1D/",
+        "title": "UBlendSpace1D",
+        "label": "Animation Assets, Blend Spaces & Anim Nodes (10): UBlendSpace1D, UAimOffsetBlendSpace, USkeleton, FAnimNode_Base, UAnimComposite, UPoseAsset, UMorphTarget, UAnimBoneCompressionSettings, UAnimCurveCompressionSettings, and UAnimStreamable. The compression settings and UAnimStreamable fill the slots of UBlendSpace, UAnimSequence, and UPhysicsAsset, which were already documented."
+      },
+      {
+        "href": "api/classes/USoundWave/",
+        "title": "USoundWave",
+        "label": "Audio Assets, Submixes & MetaSounds (10): USoundWave, USoundConcurrency, USoundEffectSubmixPreset, USoundEffectSourcePreset, UAudioBus, UReverbEffect, USoundNode, UDialogueWave, USoundWaveProcedural, and USoundSourceBus. These fill slots for USoundCue, USoundClass, USoundMix, USoundSubmix, USoundAttenuation, and UMetaSoundSource, which were already documented."
+      },
+      {
+        "href": "api/classes/FModuleManager/",
+        "title": "FModuleManager",
+        "label": "Editor Tooling, Modules & Platform I/O (10): UEditorUtilityBlueprint, IDetailCustomization, FModuleManager, IModuleInterface, FPlatformFileManager, IPlatformFile, FApp, FPlatformMisc, UEditorUtilitySubsystem, and AEditorUtilityActor. UEditorUtilitySubsystem and AEditorUtilityActor fill the slots of UEditorUtilityWidget and UAssetEditorSubsystem, which were already documented."
+      },
+      {
+        "href": "api/classes/ILobbies/",
+        "title": "ILobbies",
+        "label": "Online Services v2, Matchmaking & Platform Subsystems (10): IOnlineServices, IAuth, ILobbies, ISessions, IStats, IAchievements, ISocial, IPresence, UOnlineEngineInterface, and FOnlineSessionSettings. ISocial fills the IFriends slot because UE 5.9 Online Services v2 exposes friends through UE::Online::ISocial."
+      },
+      {
+        "href": "api/classes/",
+        "title": "Class & Module Reference",
+        "label": "Added 40 Wave 10 class pages (458 total) across four new categories, and added the OnlineServicesInterface, OnlineSubsystem, and PropertyEditor modules (70 modules)."
+      },
+      {
+        "href": "api/classes/USkeleton/",
+        "title": "USkeleton",
+        "label": "Skeleton, pose, morph target, and anim node pages: USkeleton, UPoseAsset, UMorphTarget, FAnimNode_Base, and UAnimComposite."
+      },
+      {
+        "href": "api/classes/USoundWaveProcedural/",
+        "title": "USoundWaveProcedural",
+        "label": "Runtime and routing audio: USoundWaveProcedural, UAudioBus, USoundSourceBus, UDialogueWave, and USoundConcurrency."
+      },
+      {
+        "href": "api/classes/IDetailCustomization/",
+        "title": "IDetailCustomization",
+        "label": "Details panel customization and editor utilities: IDetailCustomization (PropertyEditor), UEditorUtilityBlueprint, UEditorUtilitySubsystem, and AEditorUtilityActor."
+      },
+      {
+        "href": "api/classes/IOnlineServices/",
+        "title": "IOnlineServices",
+        "label": "Online Services v2 entry point and platform bridges: IOnlineServices, IAuth, ISessions, UOnlineEngineInterface, and FOnlineSessionSettings."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Class & Module Reference (458 Classes)",
+        "url": "https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/"
+      },
+      {
+        "title": "UBlendSpace1D — Class Reference",
+        "url": "https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UBlendSpace1D/"
+      },
+      {
+        "title": "USoundWave — Class Reference",
+        "url": "https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/USoundWave/"
+      },
+      {
+        "title": "FModuleManager — Class Reference",
+        "url": "https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FModuleManager/"
+      },
+      {
+        "title": "ILobbies — Class Reference",
+        "url": "https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/ILobbies/"
+      },
+      {
+        "title": "Epic API: IOnlineServices (UE 5.9)",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/OnlineServicesInterface/IOnlineServices?application_version=5.9"
+      },
+      {
+        "title": "Epic API: ISocial (UE 5.9)",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/OnlineServicesInterface/ISocial?application_version=5.9"
+      },
+      {
+        "title": "Epic API: FModuleManager (UE 5.9)",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Core/FModuleManager?application_version=5.9"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-28",
     "title": "2 new interactive UE 5.9 C++ developer tools: Specifier Finder & C++ / UHT / Linker Error Decoder (94 guides)",
     "summary": "Added two interactive, searchable UE 5.9 C++ developer tools matching the CVar Finder architecture: the UPROPERTY/UFUNCTION/UCLASS/USTRUCT/meta=(...) Specifier Finder (70 specifiers with gotchas and copyable C++ snippets) and the Unreal C++, UHT, Linker & Crash Error Decoder (36 high-frequency build and runtime errors with root causes and copyable fixes).",
     "changes": [

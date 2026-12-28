@@ -7,7 +7,7 @@ export const MODULES = [
     accent: 'blue',
     summary: 'The core gameplay runtime: actors, pawns, characters, components, world management, timers, cameras, physics constraints, World Partition, curves, animation, audio, lights, materials, save games, asset streaming, and networking.',
     whenToAdd: 'Included by default in every Unreal C++ project template.',
-    keyClasses: ['AActor', 'APawn', 'ACharacter', 'UWorld', 'UGameplayStatics', 'UAnimInstance', 'UAudioComponent', 'UAssetManager', 'USaveGame', 'UMaterialInstanceDynamic', 'ULightComponent', 'UWorldSubsystem', 'UNetDriver', 'APlayerCameraManager', 'AHUD', 'UPhysicsConstraintComponent', 'UPhysicsHandleComponent', 'URadialForceComponent', 'UPhysicsAsset', 'UWorldPartitionSubsystem', 'UWorldPartitionStreamingSourceComponent', 'UDataLayerManager', 'UCameraShakeBase', 'APostProcessVolume', 'UPrimaryDataAsset', 'UCurveFloat', 'UCurveTable', 'FStreamableManager', 'UNetConnection', 'UActorChannel', 'AGameSession', 'AGameNetworkManager', 'UNetPushModelHelpers', 'USplineComponent', 'USplineMeshComponent', 'UDecalComponent', 'UInstancedStaticMeshComponent', 'USoundSubmix', 'USoundAttenuation', 'UDirectionalLightComponent', 'UPointLightComponent', 'USkyLightComponent', 'USkyAtmosphereComponent', 'UExponentialHeightFogComponent', 'UTickableWorldSubsystem', 'UTimelineComponent', 'UAnimNotify', 'UAnimNotifyState', 'USpotLightComponent', 'URectLightComponent', 'UVolumetricCloudComponent', 'USceneCaptureComponent2D', 'UTextureRenderTarget2D', 'UTexture2D', 'UMaterialParameterCollection', 'UHierarchicalInstancedStaticMeshComponent', 'ULocalPlayerSubsystem', 'UEngineSubsystem', 'UChildActorComponent', 'UFloatingPawnMovement', 'URotatingMovementComponent', 'ATriggerBox', 'APlayerStart', 'ULevelStreamingDynamic', 'UDamageType', 'UGameUserSettings', 'UPlayerInput', 'ULocalPlayer', 'UForceFeedbackEffect', 'ASpectatorPawn', 'UCheatManager', 'UMovementComponent', 'UNavMovementComponent', 'UPawnMovementComponent', 'AGameMode', 'AGameState', 'AWorldSettings', 'APhysicsVolume', 'APainCausingVolume', 'ATriggerVolume', 'ABlockingVolume', 'UCameraModifier', 'UInterpToMovementComponent', 'FStreamableHandle', 'FUniqueNetIdRepl', 'UChannel', 'UChildConnection', 'FRepMovement', 'UPhysicalAnimationComponent', 'FCollisionQueryParams', 'UPhysicsThrusterComponent', 'FSceneViewExtensionBase', 'UCanvasRenderTarget2D', 'FTextureRenderTargetResource', 'UMaterialExpressionCustom', 'FPrimitiveSceneProxy'],
+    keyClasses: ['AActor', 'APawn', 'ACharacter', 'UWorld', 'UGameplayStatics', 'UAnimInstance', 'UAudioComponent', 'UAssetManager', 'USaveGame', 'UMaterialInstanceDynamic', 'ULightComponent', 'UWorldSubsystem', 'UNetDriver', 'APlayerCameraManager', 'AHUD', 'UPhysicsConstraintComponent', 'UPhysicsHandleComponent', 'URadialForceComponent', 'UPhysicsAsset', 'UWorldPartitionSubsystem', 'UWorldPartitionStreamingSourceComponent', 'UDataLayerManager', 'UCameraShakeBase', 'APostProcessVolume', 'UPrimaryDataAsset', 'UCurveFloat', 'UCurveTable', 'FStreamableManager', 'UNetConnection', 'UActorChannel', 'AGameSession', 'AGameNetworkManager', 'UNetPushModelHelpers', 'USplineComponent', 'USplineMeshComponent', 'UDecalComponent', 'UInstancedStaticMeshComponent', 'USoundSubmix', 'USoundAttenuation', 'UDirectionalLightComponent', 'UPointLightComponent', 'USkyLightComponent', 'USkyAtmosphereComponent', 'UExponentialHeightFogComponent', 'UTickableWorldSubsystem', 'UTimelineComponent', 'UAnimNotify', 'UAnimNotifyState', 'USpotLightComponent', 'URectLightComponent', 'UVolumetricCloudComponent', 'USceneCaptureComponent2D', 'UTextureRenderTarget2D', 'UTexture2D', 'UMaterialParameterCollection', 'UHierarchicalInstancedStaticMeshComponent', 'ULocalPlayerSubsystem', 'UEngineSubsystem', 'UChildActorComponent', 'UFloatingPawnMovement', 'URotatingMovementComponent', 'ATriggerBox', 'APlayerStart', 'ULevelStreamingDynamic', 'UDamageType', 'UGameUserSettings', 'UPlayerInput', 'ULocalPlayer', 'UForceFeedbackEffect', 'ASpectatorPawn', 'UCheatManager', 'UMovementComponent', 'UNavMovementComponent', 'UPawnMovementComponent', 'AGameMode', 'AGameState', 'AWorldSettings', 'APhysicsVolume', 'APainCausingVolume', 'ATriggerVolume', 'ABlockingVolume', 'UCameraModifier', 'UInterpToMovementComponent', 'FStreamableHandle', 'FUniqueNetIdRepl', 'UChannel', 'UChildConnection', 'FRepMovement', 'UPhysicalAnimationComponent', 'FCollisionQueryParams', 'UPhysicsThrusterComponent', 'FSceneViewExtensionBase', 'UCanvasRenderTarget2D', 'FTextureRenderTargetResource', 'UMaterialExpressionCustom', 'FPrimitiveSceneProxy', 'UBlendSpace1D', 'UAimOffsetBlendSpace', 'USkeleton', 'FAnimNode_Base', 'UAnimComposite', 'UPoseAsset', 'UMorphTarget', 'UAnimBoneCompressionSettings', 'UAnimCurveCompressionSettings', 'UAnimStreamable', 'USoundWave', 'USoundConcurrency', 'USoundEffectSubmixPreset', 'USoundEffectSourcePreset', 'UAudioBus', 'UReverbEffect', 'USoundNode', 'UDialogueWave', 'USoundWaveProcedural', 'USoundSourceBus', 'UOnlineEngineInterface'],
   },
   {
     name: 'Core',
@@ -16,7 +16,7 @@ export const MODULES = [
     accent: 'cyan',
     summary: 'Low-level C++ foundations: math types (FVector, FRotator, FTransform), containers (TArray, TMap, TSet), strings (FString, FName, FText), smart pointers, logging, and threading.',
     whenToAdd: 'Included by default in every Unreal C++ project template.',
-    keyClasses: ['FVector', 'FRotator', 'FTransform', 'TArray', 'FName', 'FText', 'TSharedPtr', 'FFileHelper', 'FPaths', 'FConfigCacheIni', 'TMap', 'FQuat', 'FLinearColor', 'FBox', 'FGuid', 'FTask', 'FRunnable', 'FRunnableThread', 'FCriticalSection', 'FScopeLock', 'FAsyncTask'],
+    keyClasses: ['FVector', 'FRotator', 'FTransform', 'TArray', 'FName', 'FText', 'TSharedPtr', 'FFileHelper', 'FPaths', 'FConfigCacheIni', 'TMap', 'FQuat', 'FLinearColor', 'FBox', 'FGuid', 'FTask', 'FRunnable', 'FRunnableThread', 'FCriticalSection', 'FScopeLock', 'FAsyncTask', 'FModuleManager', 'IModuleInterface', 'FPlatformFileManager', 'IPlatformFile', 'FApp', 'FPlatformMisc'],
   },
   {
     name: 'CoreUObject',
@@ -241,7 +241,7 @@ export const MODULES = [
     accent: 'pink',
     summary: 'Editor Utility Widgets and Blueprints for building dockable Unreal Editor tool panels using UMG Designer instead of hand-coded Slate.',
     whenToAdd: 'Add "Blutility" to your Editor-only module Build.cs when creating C++ UEditorUtilityWidget base classes.',
-    keyClasses: ['UEditorUtilityWidget'],
+    keyClasses: ['UEditorUtilityWidget', 'UEditorUtilityBlueprint', 'UEditorUtilitySubsystem', 'AEditorUtilityActor'],
   },
   {
     name: 'UnrealEd',
@@ -602,5 +602,33 @@ export const MODULES = [
     summary: 'XR base plugin: the head-mounted display function library and XR device visualization components for VR controller models.',
     whenToAdd: 'Enable the XR Base plugin and add "XRBase" to Build.cs when calling UHeadMountedDisplayFunctionLibrary from C++.',
     keyClasses: ['UHeadMountedDisplayFunctionLibrary', 'UXRDeviceVisualizationComponent'],
+  },
+
+  {
+    name: 'OnlineServicesInterface',
+    buildCs: 'OnlineServicesInterface',
+    area: 'Plugins',
+    accent: 'blue',
+    summary: 'Online Services v2 interfaces: UE::Online::IOnlineServices plus auth, lobbies, sessions, stats, achievements, social (friends), and presence.',
+    whenToAdd: 'Enable the Online Services plugin and add "OnlineServicesInterface" to Build.cs when calling UE::Online interfaces from C++.',
+    keyClasses: ['IOnlineServices', 'IAuth', 'ILobbies', 'ISessions', 'IStats', 'IAchievements', 'ISocial', 'IPresence'],
+  },
+  {
+    name: 'OnlineSubsystem',
+    buildCs: 'OnlineSubsystem',
+    area: 'Plugins',
+    accent: 'blue',
+    summary: 'The original Online Subsystem plugin, including session settings such as FOnlineSessionSettings used by platform online services.',
+    whenToAdd: 'Add "OnlineSubsystem" to Build.cs when using Online Subsystem session settings or IOnlineSubsystem directly.',
+    keyClasses: ['FOnlineSessionSettings'],
+  },
+  {
+    name: 'PropertyEditor',
+    buildCs: 'PropertyEditor',
+    area: 'Editor',
+    accent: 'pink',
+    summary: 'Editor Details panel framework, including IDetailCustomization for custom class layouts.',
+    whenToAdd: 'Add "PropertyEditor" to an Editor-only module Build.cs when implementing IDetailCustomization.',
+    keyClasses: ['IDetailCustomization'],
   },
 ];

@@ -1,4 +1,4 @@
-// Master Class & Module Reference Registry (Waves 1–9 plus Learning Path & Reflection Essentials — 418 Core UE 5.9 Classes)
+// Master Class & Module Reference Registry (Waves 1–10 plus Learning Path & Reflection Essentials — 458 Core UE 5.9 Classes)
 import { MODULES } from './modules.mjs';
 import { CORE_ACTORS } from './core-actors.mjs';
 import { COMPONENTS_BASE } from './components-base.mjs';
@@ -54,6 +54,10 @@ import { WAVE9_CHAOS_VEHICLES_PHYSICS } from './wave9-chaos-vehicles-physics.mjs
 import { WAVE9_SEQUENCER_MOVIE_RENDER_GRAPH } from './wave9-sequencer-movie-render-graph.mjs';
 import { WAVE9_RENDERING_RDG_SHADERS } from './wave9-rendering-rdg-shaders.mjs';
 import { WAVE9_LANDSCAPE_VOXEL_XR } from './wave9-landscape-voxel-xr.mjs';
+import { WAVE10_ANIMATION_ASSETS } from './wave10-animation-assets.mjs';
+import { WAVE10_AUDIO_SUBMIXES_METASOUNDS } from './wave10-audio-submixes-metasounds.mjs';
+import { WAVE10_EDITOR_MODULES_PLATFORM_IO } from './wave10-editor-modules-platform-io.mjs';
+import { WAVE10_ONLINE_SERVICES_V2 } from './wave10-online-services-v2.mjs';
 
 export { MODULES };
 
@@ -112,6 +116,10 @@ export const CLASS_CATEGORIES = [
   { id: 'wave9-sequencer-movie-render-graph', label: 'Sequencer & Movie Render Graph', accent: 'amber' },
   { id: 'wave9-rendering-rdg-shaders', label: 'Rendering, RDG & Custom Shaders', accent: 'violet' },
   { id: 'wave9-landscape-voxel-xr', label: 'Landscape, Voxel Geometry Script & XR', accent: 'emerald' },
+  { id: 'wave10-animation-assets', label: 'Animation Assets, Blend Spaces & Anim Nodes', accent: 'amber' },
+  { id: 'wave10-audio-submixes-metasounds', label: 'Audio Assets, Submixes & MetaSounds', accent: 'indigo' },
+  { id: 'wave10-editor-modules-platform-io', label: 'Editor Tooling, Modules & Platform I/O', accent: 'pink' },
+  { id: 'wave10-online-services-v2', label: 'Online Services v2, Matchmaking & Platform Subsystems', accent: 'blue' },
 ];
 
 export const CLASSES = [
@@ -169,6 +177,10 @@ export const CLASSES = [
   ...WAVE9_SEQUENCER_MOVIE_RENDER_GRAPH,
   ...WAVE9_RENDERING_RDG_SHADERS,
   ...WAVE9_LANDSCAPE_VOXEL_XR,
+  ...WAVE10_ANIMATION_ASSETS,
+  ...WAVE10_AUDIO_SUBMIXES_METASOUNDS,
+  ...WAVE10_EDITOR_MODULES_PLATFORM_IO,
+  ...WAVE10_ONLINE_SERVICES_V2,
 ];
 
 export const CLASS_BY_NAME = new Map(CLASSES.map((c) => [c.name, c]));

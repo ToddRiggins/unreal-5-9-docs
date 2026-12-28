@@ -141,7 +141,7 @@
 
 ## Class & Module Reference
 
-- [Class & Module Reference Index](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/): 418 core UE 5.9 classes with plain-English overviews and game-style C++ snippets
+- [Class & Module Reference Index](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/): 458 core UE 5.9 classes with plain-English overviews and game-style C++ snippets
 - [AActor](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/AActor.md): Base class for anything that can be placed in or spawned into a level.
 - [APawn](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/APawn.md): An Actor that can be possessed and controlled by a player or AI controller.
 - [ACharacter](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/ACharacter.md): A specialized Pawn with a capsule collider, skeletal mesh, and networked walking/jumping movement.
@@ -560,3 +560,43 @@
 - [UMotionControllerComponent](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/UMotionControllerComponent.md): Component that follows a VR motion controller or hand, so you can attach controller meshes, lasers, or grab logic to it.
 - [UXRDeviceVisualizationComponent](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/UXRDeviceVisualizationComponent.md): Static mesh component that displays the model of a tracked XR device, such as a VR controller.
 - [IXRTrackingSystem](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/IXRTrackingSystem.md): Low-level interface to the active XR tracking system: HMD pose, tracking origin, play area, and tracked devices.
+- [UBlendSpace1D](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/UBlendSpace1D.md): A blend space with a single axis, used to blend animations such as idle, walk, and run from one input value.
+- [UAimOffsetBlendSpace](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/UAimOffsetBlendSpace.md): A blend space that stores additive aim poses so a character can aim up, down, left, and right.
+- [USkeleton](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/USkeleton.md): The skeleton asset that stores the bone hierarchy, sockets, slots, and retargeting data shared by skeletal meshes and animations.
+- [FAnimNode_Base](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/FAnimNode_Base.md): Base struct for Anim Graph nodes. Custom animation nodes override its initialize, update, and evaluate functions.
+- [UAnimComposite](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/UAnimComposite.md): An animation asset that plays several animation segments back to back as one timeline.
+- [UPoseAsset](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/UPoseAsset.md): An animation asset that stores named poses, often used for facial poses and pose blending.
+- [UMorphTarget](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/UMorphTarget.md): Stores per-vertex deltas for one morph target, or blend shape, on a skeletal mesh, including LOD data.
+- [UAnimBoneCompressionSettings](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/UAnimBoneCompressionSettings.md): Asset that lists the bone compression codecs tried when compressing animation bone tracks.
+- [UAnimCurveCompressionSettings](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/UAnimCurveCompressionSettings.md): Asset that selects the codec used to compress animation curves, such as morph and material curves.
+- [UAnimStreamable](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/UAnimStreamable.md): An animation sequence that streams compressed chunks instead of keeping the whole animation resident.
+- [USoundWave](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/USoundWave.md): An imported audio asset that stores waveform data, duration, channels, looping, and subtitles.
+- [USoundConcurrency](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/USoundConcurrency.md): Settings asset that limits how many instances of a sound can play at once and what happens when the limit is reached.
+- [USoundEffectSubmixPreset](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/USoundEffectSubmixPreset.md): Base asset class for submix effect presets, such as effects applied to a whole submix.
+- [USoundEffectSourcePreset](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/USoundEffectSourcePreset.md): Base asset class for source effect presets applied to individual sound sources.
+- [UAudioBus](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/UAudioBus.md): An audio bus asset that carries a mixed audio signal so sources can send to it and other systems can read it.
+- [UReverbEffect](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/UReverbEffect.md): Asset that stores reverb parameters such as decay time, density, and diffusion.
+- [USoundNode](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/USoundNode.md): Base class of nodes inside a Sound Cue graph, such as wave players, mixers, and random nodes.
+- [UDialogueWave](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/UDialogueWave.md): Dialogue asset that maps spoken text and subtitles to sound waves for speaker and listener contexts.
+- [USoundWaveProcedural](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/USoundWaveProcedural.md): A sound wave whose PCM audio is queued at runtime instead of being imported from a file.
+- [USoundSourceBus](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/USoundSourceBus.md): A playable sound wave that outputs audio from an audio bus, so a bus can be played like a source.
+- [UEditorUtilityBlueprint](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/UEditorUtilityBlueprint.md): Blueprint asset type for editor utility Blueprints that run tools inside the Unreal Editor.
+- [IDetailCustomization](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/IDetailCustomization.md): Interface for a class that customizes how an object or struct appears in the editor Details panel.
+- [FModuleManager](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/FModuleManager.md): Singleton that loads, finds, and unloads Unreal modules.
+- [IModuleInterface](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/IModuleInterface.md): Interface every module implements. StartupModule and ShutdownModule run when the module loads and unloads.
+- [FPlatformFileManager](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/FPlatformFileManager.md): Singleton that owns the chain of IPlatformFile layers, including the physical file system and wrappers such as pak files.
+- [IPlatformFile](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/IPlatformFile.md): Low-level file system interface for checking, deleting, and creating files and directories.
+- [FApp](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/FApp.md): Static helpers for application state: project name, rendering availability, and frame timing.
+- [FPlatformMisc](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/FPlatformMisc.md): Platform alias for miscellaneous OS functions such as CPU info, core counts, and requesting application exit.
+- [UEditorUtilitySubsystem](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/UEditorUtilitySubsystem.md): Editor subsystem that spawns editor utility widget tabs and runs editor utility assets.
+- [AEditorUtilityActor](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/AEditorUtilityActor.md): Editor-only actor that can run editor utility logic and optionally receive editor input.
+- [IOnlineServices](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/IOnlineServices.md): Root Online Services v2 interface. It returns the auth, lobbies, sessions, stats, achievements, social, and presence interfaces.
+- [IAuth](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/IAuth.md): Online Services v2 interface for login, logout, and login-state checks.
+- [ILobbies](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/ILobbies.md): Online Services v2 interface for creating, finding, joining, and leaving lobbies.
+- [ISessions](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/ISessions.md): Online Services v2 interface for creating, finding, joining, and updating online sessions, including matchmaking.
+- [IStats](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/IStats.md): Online Services v2 interface for querying and updating player stats.
+- [IAchievements](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/IAchievements.md): Online Services v2 interface for querying achievement definitions and unlocking achievements.
+- [ISocial](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/ISocial.md): Online Services v2 interface for friends lists, friend invites, and blocked users.
+- [IPresence](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/IPresence.md): Online Services v2 interface for querying and updating a user's online presence.
+- [UOnlineEngineInterface](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/UOnlineEngineInterface.md): Engine bridge that lets runtime networking code reach online services for login state, sessions, and voice.
+- [FOnlineSessionSettings](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/FOnlineSessionSettings.md): Settings for an Online Subsystem session, including public slots, LAN, presence, invites, and custom settings.
