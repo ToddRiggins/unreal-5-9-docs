@@ -241,10 +241,20 @@
     "summary": "Expanded the Unity/Godot-style UE 5.9 Class & Module Reference from 110 to 150 dedicated class pages and 35 major modules, adding plain-English guides and game-style C++ snippets for Networking & Online, Splines/Decals/Dynamic Meshes, AI EQS & Smart Objects, MetaSounds/Quartz & Media, Core C++ Types & Smart Pointers, and Lighting/Sky & Subsystems.",
     "changes": [
       {
-        "label": "Added 40 Wave 4 class pages across 6 new categories: Networking & Online (UReplicationGraph, UNetConnection, UActorChannel, AGameSession, AGameNetworkManager, AOnlineBeaconHost, UNetPushModelHelpers), Splines/Decals/Dynamic Meshes (USplineComponent, USplineMeshComponent, UDecalComponent, UProceduralMeshComponent, UDynamicMeshComponent, UDynamicMesh, UInstancedStaticMeshComponent), AI EQS & Smart Objects (UEnvQueryManager, UEnvQuery, UEnvQueryInstanceBlueprintWrapper, USmartObjectSubsystem, USmartObjectComponent, ANavLinkProxy), MetaSounds/Quartz & Media (UMetaSoundSource, UQuartzSubsystem, UQuartzClockHandle, USoundSubmix, USoundAttenuation, UMediaPlayer, UMediaTexture), Core C++ Types (TArray, FName, FText, TSharedPtr, TSoftObjectPtr, TSubclassOf), and Lighting/Sky & Subsystems (UDirectionalLightComponent, UPointLightComponent, USkyLightComponent, USkyAtmosphereComponent, UExponentialHeightFogComponent, UTickableWorldSubsystem, UTimelineComponent)."
+        "label": "Added 40 Wave 4 class pages across 6 new categories: Networking & Online (UReplicationGraph, UNetConnection, UActorChannel, AGameSession, AGameNetworkManager, AOnlineBeaconHost, UNetPushModelHelpers), Splines/Decals/Dynamic Meshes (USplineComponent, USplineMeshComponent, UDecalComponent, UProceduralMeshComponent, UDynamicMeshComponent, UDynamicMesh, UInstancedStaticMeshComponent), AI EQS & Smart Objects (UEnvQueryManager, UEnvQuery, UEnvQueryInstanceBlueprintWrapper, USmartObjectSubsystem, USmartObjectComponent, ANavLinkProxy), MetaSounds/Quartz & Media (UMetaSoundSource, UQuartzSubsystem, UQuartzClockHandle, USoundSubmix, USoundAttenuation, UMediaPlayer, UMediaTexture), Core C++ Types (TArray, FName, FText, TSharedPtr, TSoftObjectPtr, TSubclassOf), and Lighting/Sky & Subsystems (UDirectionalLightComponent, UPointLightComponent, USkyLightComponent, USkyAtmosphereComponent, UExponentialHeightFogComponent, UTickableWorldSubsystem, UTimelineComponent).",
+        "href": "api/classes/",
+        "title": "Class & Module Reference"
       },
       {
-        "label": "Expanded Major Modules overview to 35 modules (adding ReplicationGraph, OnlineSubsystemUtils, ProceduralMeshComponent, GeometryFramework, SmartObjectsModule, MetasoundEngine, and MediaAssets) with clickable links to all 150 documented classes."
+        "label": "Expanded Major Modules overview to 35 modules (adding ReplicationGraph, OnlineSubsystemUtils, ProceduralMeshComponent, GeometryFramework, SmartObjectsModule, MetasoundEngine, and MediaAssets) with clickable links to all 150 documented classes.",
+        "href": "api/",
+        "title": "C++ API Explorer"
+      }
+    ],
+    "links": [
+      {
+        "label": "UReplicationGraph",
+        "href": "api/classes/UReplicationGraph/"
       }
     ]
   },
@@ -254,10 +264,14 @@
     "summary": "Expanded the Unity/Godot-style UE 5.9 Class & Module Reference from 71 to 110 dedicated class pages and 28 major modules, adding plain-English guides and game-style C++ snippets for Physics & Chaos, World Partition & PCG, Sequencer/Camera/Post-Process, Mass Entity & StateTree, CommonUI & Slate, and Assets/Curves/Editor Utilities.",
     "changes": [
       {
-        "label": "Added 39 Wave 3 class pages across 6 new categories: Physics & Chaos (UPhysicsConstraintComponent, UPhysicsHandleComponent, URadialForceComponent, UGeometryCollectionComponent, UPhysicalMaterial, UFieldSystemComponent, UPhysicsAsset), World Partition & PCG (UPCGComponent, UPCGGraph, UPCGBlueprintElement, UWorldPartitionSubsystem, UWorldPartitionStreamingSourceComponent, UDataLayerManager, ALandscape), Sequencer, Camera & Post-Process (ALevelSequenceActor, ULevelSequencePlayer, ULevelSequence, ACineCameraActor, UCineCameraComponent, UCameraShakeBase, APostProcessVolume), Mass Entity & Large-Scale Systems (UMassEntitySubsystem, UMassProcessor, UMassEntityConfigAsset, UMassAgentComponent, AMassSpawner, UStateTree), CommonUI, Slate & Widgets (UCommonActivatableWidget, UCommonButtonBase, UCommonUIActionRouterBase, UCanvasPanel, UVerticalBox, SCompoundWidget), and Assets, Curves & Editor Utilities (UPrimaryDataAsset, UCurveFloat, UCurveTable, FStreamableManager, UEditorUtilityWidget, UEditorAssetSubsystem)."
+        "label": "Added 39 Wave 3 class pages across 6 new categories: Physics & Chaos (UPhysicsConstraintComponent, UPhysicsHandleComponent, URadialForceComponent, UGeometryCollectionComponent, UPhysicalMaterial, UFieldSystemComponent, UPhysicsAsset), World Partition & PCG (UPCGComponent, UPCGGraph, UPCGBlueprintElement, UWorldPartitionSubsystem, UWorldPartitionStreamingSourceComponent, UDataLayerManager, ALandscape), Sequencer, Camera & Post-Process (ALevelSequenceActor, ULevelSequencePlayer, ULevelSequence, ACineCameraActor, UCineCameraComponent, UCameraShakeBase, APostProcessVolume), Mass Entity & Large-Scale Systems (UMassEntitySubsystem, UMassProcessor, UMassEntityConfigAsset, UMassAgentComponent, AMassSpawner, UStateTree), CommonUI, Slate & Widgets (UCommonActivatableWidget, UCommonButtonBase, UCommonUIActionRouterBase, UCanvasPanel, UVerticalBox, SCompoundWidget), and Assets, Curves & Editor Utilities (UPrimaryDataAsset, UCurveFloat, UCurveTable, FStreamableManager, UEditorUtilityWidget, UEditorAssetSubsystem).",
+        "href": "api/classes/",
+        "title": "Class & Module Reference"
       },
       {
-        "label": "Expanded Major Modules overview to 28 modules (adding PCG, Landscape, LevelSequence, CinematicCamera, CommonUI, SlateCore, MassEntity, MassSpawner, MassActors, StateTreeModule, GeometryCollectionEngine, FieldSystemEngine, Blutility, and UnrealEd) with clickable links to all 110 documented classes."
+        "label": "Expanded Major Modules overview to 28 modules (adding PCG, Landscape, LevelSequence, CinematicCamera, CommonUI, SlateCore, MassEntity, MassSpawner, MassActors, StateTreeModule, GeometryCollectionEngine, FieldSystemEngine, Blutility, and UnrealEd) with clickable links to all 110 documented classes.",
+        "href": "api/",
+        "title": "C++ API Explorer"
       }
     ],
     "sources": [
@@ -268,6 +282,12 @@
       {
         "title": "Unreal Engine Modules Overview",
         "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-modules?application_version=5.9"
+      }
+    ],
+    "links": [
+      {
+        "label": "UPhysicsConstraintComponent",
+        "href": "api/classes/UPhysicsConstraintComponent/"
       }
     ]
   },
@@ -277,10 +297,14 @@
     "summary": "Expanded the Unity/Godot-style UE 5.9 Class & Module Reference from 35 to 71 dedicated class pages and 14 major modules, adding full plain-English guides and game-style C++ snippets for UI/UMG, AI & Navigation, Animation, Audio & VFX, GAS & Gameplay Tags, and Systems/Rendering/Networking.",
     "changes": [
       {
-        "label": "Added 36 Wave 2 class pages across 6 new categories: UI & HUD (UUserWidget, UWidget, UButton, UTextBlock, UProgressBar, AHUD), AI & Navigation (AAIController, UBehaviorTreeComponent, UBlackboardComponent, UAIPerceptionComponent, UStateTreeComponent, UNavigationSystemV1), Animation (UAnimInstance, UAnimMontage, UAnimSequence, UBlendSpace, UControlRigComponent), Audio & VFX (UAudioComponent, USoundBase, USoundCue, UNiagaraComponent, UNiagaraSystem, UNiagaraFunctionLibrary), GAS & Gameplay Tags (UAbilitySystemComponent, UGameplayAbility, UGameplayEffect, UAttributeSet, FGameplayTag, FGameplayTagContainer), and Systems/Rendering/Net (UAssetManager, USaveGame, UMaterialInstanceDynamic, ULightComponent, UWorldSubsystem, UNetDriver, APlayerCameraManager)."
+        "label": "Added 36 Wave 2 class pages across 6 new categories: UI & HUD (UUserWidget, UWidget, UButton, UTextBlock, UProgressBar, AHUD), AI & Navigation (AAIController, UBehaviorTreeComponent, UBlackboardComponent, UAIPerceptionComponent, UStateTreeComponent, UNavigationSystemV1), Animation (UAnimInstance, UAnimMontage, UAnimSequence, UBlendSpace, UControlRigComponent), Audio & VFX (UAudioComponent, USoundBase, USoundCue, UNiagaraComponent, UNiagaraSystem, UNiagaraFunctionLibrary), GAS & Gameplay Tags (UAbilitySystemComponent, UGameplayAbility, UGameplayEffect, UAttributeSet, FGameplayTag, FGameplayTagContainer), and Systems/Rendering/Net (UAssetManager, USaveGame, UMaterialInstanceDynamic, ULightComponent, UWorldSubsystem, UNetDriver, APlayerCameraManager).",
+        "href": "api/classes/",
+        "title": "Class & Module Reference"
       },
       {
-        "label": "Expanded Major Modules overview to 14 modules (adding GameplayStateTreeModule and ControlRig) with clickable links to all 71 documented classes."
+        "label": "Expanded Major Modules overview to 14 modules (adding GameplayStateTreeModule and ControlRig) with clickable links to all 71 documented classes.",
+        "href": "api/",
+        "title": "C++ API Explorer"
       }
     ],
     "sources": [
@@ -291,6 +315,12 @@
       {
         "title": "Unreal Engine Modules Overview",
         "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-modules?application_version=5.9"
+      }
+    ],
+    "links": [
+      {
+        "label": "UUserWidget",
+        "href": "api/classes/UUserWidget/"
       }
     ]
   },
@@ -304,10 +334,14 @@
         "label": "New guide breaking down all 64,355 UE 5.9 indexed symbols by kind, engine area, domain, and top modules, with prefix rules and API Explorer search tips."
       },
       {
-        "label": "New Class & Module Reference (dist/api/classes/) with live search, category/module filters, 12 major module overviews, and 35 dedicated class pages with verified #include paths, inheritance links, Blueprint node equivalents, and C++ snippets."
+        "label": "New Class & Module Reference (dist/api/classes/) with live search, category/module filters, 12 major module overviews, and 35 dedicated class pages with verified #include paths, inheritance links, Blueprint node equivalents, and C++ snippets.",
+        "href": "api/classes/",
+        "title": "Class & Module Reference"
       },
       {
-        "label": "Wired Friendly Class Guide links directly into the 64k API Explorer table rows, symbol drawers, site search, sitemap.xml, and llms.txt."
+        "label": "Wired Friendly Class Guide links directly into the 64k API Explorer table rows, symbol drawers, site search, sitemap.xml, and llms.txt.",
+        "href": "api/",
+        "title": "C++ API Explorer"
       }
     ],
     "sources": [
@@ -392,7 +426,9 @@
         "label": "Report / Suggest button beside Copy as Markdown on every guide: a themed modal with Report Outdated Info (what is outdated + where the updated info is) and Suggest an Edit (what edit + why it is needed) modes that open a pre-filled public GitHub issue, plus matching GitHub issue forms"
       },
       {
-        "label": "SEO: auto-generated sitemap.xml and robots.txt, canonical URLs, and Open Graph / X preview tags on every page using a new 1200×630 social preview card"
+        "label": "SEO: auto-generated sitemap.xml and robots.txt, canonical URLs, and Open Graph / X preview tags on every page using a new 1200×630 social preview card",
+        "href": "index.html",
+        "title": "Home"
       },
       {
         "label": "Offline / installable docs (PWA): web app manifest, app icons, and a network-first service worker so online visitors always get the latest pages and styles while offline visitors can read cached pages"
@@ -431,10 +467,14 @@
         "label": "New Side-by-Side Blueprint ↔ C++ Pattern Cookbook pairing 6 UE5 Blueprint SVG diagrams with idiomatic UE 5.9 C++ (line traces, timers, delegates, Enhanced Input, Gameplay Tags, RepNotify & Server RPC)"
       },
       {
-        "label": "AI-ready llms.txt, llms-full.txt, and dist/raw/*.md exports generated on every build, plus a one-click Copy as Markdown button on every guide page"
+        "label": "AI-ready llms.txt, llms-full.txt, and dist/raw/*.md exports generated on every build, plus a one-click Copy as Markdown button on every guide page",
+        "href": "llms.txt",
+        "title": "llms.txt"
       },
       {
-        "label": "Auto-generated RSS 2.0 feed (feed.xml) from history.json with RSS autodiscovery in <head> and subscribe links in Latest News and the Update Archive"
+        "label": "Auto-generated RSS 2.0 feed (feed.xml) from history.json with RSS autodiscovery in <head> and subscribe links in Latest News and the Update Archive",
+        "href": "feed.xml",
+        "title": "RSS Feed"
       }
     ],
     "sources": [
@@ -454,13 +494,19 @@
     "summary": "Added a Latest News column to the right side of the front page showing the five newest updates as cards, each with its date, heading, short summary, and links to the guides it added or changed. The Update History page is now the News & Update Archive: a vertical list of news cards with a month dropdown that shows how many cards each month has, filters the list instantly, and keeps the chosen month in the page link so it can be shared. Both are generated from the same update log, so every future daily update appears automatically as the newest news card.",
     "changes": [
       {
-        "text": "Front page: right-side Latest News column with the 5 most recent news cards and a \"View all\" button for the latest month; the hero pill now shows the current guide count"
+        "text": "Front page: right-side Latest News column with the 5 most recent news cards and a \"View all\" button for the latest month; the hero pill now shows the current guide count",
+        "href": "index.html",
+        "title": "Home — Latest News"
       },
       {
-        "text": "News & Update Archive: the History page (same history/ address) now lists news cards with a Month archive dropdown, per-month card counts, an All months option, and shareable ?month= links"
+        "text": "News & Update Archive: the History page (same history/ address) now lists news cards with a Month archive dropdown, per-month card counts, an All months option, and shareable ?month= links",
+        "href": "history/",
+        "title": "News & Update Archive"
       },
       {
-        "text": "Navigation: the top bar, sidebar, and footer now label the page \"News & History\""
+        "text": "Navigation: the top bar, sidebar, and footer now label the page \"News & History\"",
+        "href": "history/",
+        "title": "News & Update Archive"
       }
     ]
   },
@@ -502,7 +548,9 @@
         "slug": "start/end-to-end-mini-game"
       },
       {
-        "text": "Site UX: lazy-loaded search-index.js on demand when opening search instead of eagerly on every page load, and added an Update history link to the footer bottom row for mobile navigation"
+        "text": "Site UX: lazy-loaded search-index.js on demand when opening search instead of eagerly on every page load, and added an Update history link to the footer bottom row for mobile navigation",
+        "href": "search/",
+        "title": "Search"
       }
     ],
     "sources": [
@@ -984,13 +1032,19 @@
         "slug": "start/overview"
       },
       {
-        "text": "Added the C++ API Explorer with 64,355 indexed symbols and 27 curated class tours"
+        "text": "Added the C++ API Explorer with 64,355 indexed symbols and 27 curated class tours",
+        "href": "api/",
+        "title": "C++ API Explorer"
       },
       {
-        "text": "Added 4 Learning Paths: New to Unreal, C++ Programmer, Rendering & Environments, and Animation, Audio & UI"
+        "text": "Added 4 Learning Paths: New to Unreal, C++ Programmer, Rendering & Environments, and Animation, Audio & UI",
+        "href": "learn/",
+        "title": "Learning Paths"
       },
       {
-        "text": "Added the Update History page and a History link in the site navigation"
+        "text": "Added the Update History page and a History link in the site navigation",
+        "href": "history/",
+        "title": "News & Update Archive"
       },
       {
         "text": "Fixed the GitHub Pages 404 page so missing URLs show the site's styled \"page not found\" page"

@@ -879,6 +879,8 @@ body.no-sidebar .sidebar { display: none; } body.no-sidebar .main { margin-left:
 .news-archive-card:target { border-color: var(--accent-border, var(--border-strong)); box-shadow: 0 0 0 3px var(--accent-soft, transparent); }
 .news-archive-card .news-card-title { font-size: 21px; margin-bottom: 8px; }
 .news-archive-card .news-card-summary { font-size: 14px; line-height: 1.65; max-width: 90ch; }
+.news-archive-card .news-chips { margin-top: 12px; }
+.news-archive-card .news-chips + .news-archive-changes { margin-top: 12px; }
 .news-archive-changes { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--border); }
 .news-change-list li > div { display: grid; gap: 1px; min-width: 0; }
 .news-change-link { font-weight: 700; color: var(--text) !important; }

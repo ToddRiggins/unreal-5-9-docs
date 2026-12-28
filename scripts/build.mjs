@@ -712,8 +712,12 @@ for (const { e, idx, anchor, month, changes, sources } of newsItems) {
       ? `<li>${T.icon('file-pen-line', 'icon icon-sm')}<div><a class="news-change-link" href="../${esc(link.path)}">${esc(link.title)}</a>${label ? `<span class="news-change-text">${label}</span>` : ''}</div></li>`
       : `<li>${T.icon('circle-check', 'icon icon-sm')}<div><span class="news-change-text">${label}</span></div></li>`;
   }).filter(Boolean).join('\n        ');
-  const extraLinks = entryLinks.filter(l => !shownPaths.has(l.path));
-  const extraChips = extraLinks.length ? `<div class="news-chips">${extraLinks.map(l => `<a class="news-chip" href="../${esc(l.path)}" title="${esc(l.title)}">${esc(l.title)}</a>`).join('')}</div>` : '';
+  // Same chip bar as the Home Page Latest News rail: every unique linked page for this entry,
+  // shown right under the summary. Cap at 8; the full list stays in "New & updated sections".
+  const ARCHIVE_CHIP_LIMIT = 8;
+  const archiveChips = entryLinks.slice(0, ARCHIVE_CHIP_LIMIT).map(l => `<a class="news-chip" href="../${esc(l.path)}" title="${esc(l.title)}">${esc(l.title)}</a>`);
+  if (entryLinks.length > ARCHIVE_CHIP_LIMIT) archiveChips.push(`<span class="news-chip news-chip-more">+${entryLinks.length - ARCHIVE_CHIP_LIMIT} more</span>`);
+  const extraChips = archiveChips.length ? `<div class="news-chips">${archiveChips.join('')}</div>` : '';
   const validSources = sources.filter(src => src && src.url);
   const sourceItems = validSources.map(src => `<li><a href="${esc(src.url)}" target="_blank" rel="noopener">${T.icon('external-link', 'icon icon-sm')}${esc(src.title || src.url)}</a></li>`).join('\n        ');
   newsArchiveCards.push(`<article class="news-card news-archive-card accent-${accent}" id="${anchor}" data-month="${esc(month)}">

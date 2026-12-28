@@ -87,8 +87,8 @@
       <pubDate>Sun, 27 Dec 2026 12:00:00 GMT</pubDate>
       <description>Expanded the Unity/Godot-style UE 5.9 Class &amp; Module Reference from 110 to 150 dedicated class pages and 35 major modules, adding plain-English guides and game-style C++ snippets for Networking &amp; Online, Splines/Decals/Dynamic Meshes, AI EQS &amp; Smart Objects, MetaSounds/Quartz &amp; Media, Core C++ Types &amp; Smart Pointers, and Lighting/Sky &amp; Subsystems.
 
-- Added 40 Wave 4 class pages across 6 new categories: Networking &amp; Online (UReplicationGraph, UNetConnection, UActorChannel, AGameSession, AGameNetworkManager, AOnlineBeaconHost, UNetPushModelHelpers), Splines/Decals/Dynamic Meshes (USplineComponent, USplineMeshComponent, UDecalComponent, UProceduralMeshComponent, UDynamicMeshComponent, UDynamicMesh, UInstancedStaticMeshComponent), AI EQS &amp; Smart Objects (UEnvQueryManager, UEnvQuery, UEnvQueryInstanceBlueprintWrapper, USmartObjectSubsystem, USmartObjectComponent, ANavLinkProxy), MetaSounds/Quartz &amp; Media (UMetaSoundSource, UQuartzSubsystem, UQuartzClockHandle, USoundSubmix, USoundAttenuation, UMediaPlayer, UMediaTexture), Core C++ Types (TArray, FName, FText, TSharedPtr, TSoftObjectPtr, TSubclassOf), and Lighting/Sky &amp; Subsystems (UDirectionalLightComponent, UPointLightComponent, USkyLightComponent, USkyAtmosphereComponent, UExponentialHeightFogComponent, UTickableWorldSubsystem, UTimelineComponent).
-- Expanded Major Modules overview to 35 modules (adding ReplicationGraph, OnlineSubsystemUtils, ProceduralMeshComponent, GeometryFramework, SmartObjectsModule, MetasoundEngine, and MediaAssets) with clickable links to all 150 documented classes.</description>
+- Class &amp; Module Reference: Added 40 Wave 4 class pages across 6 new categories: Networking &amp; Online (UReplicationGraph, UNetConnection, UActorChannel, AGameSession, AGameNetworkManager, AOnlineBeaconHost, UNetPushModelHelpers), Splines/Decals/Dynamic Meshes (USplineComponent, USplineMeshComponent, UDecalComponent, UProceduralMeshComponent, UDynamicMeshComponent, UDynamicMesh, UInstancedStaticMeshComponent), AI EQS &amp; Smart Objects (UEnvQueryManager, UEnvQuery, UEnvQueryInstanceBlueprintWrapper, USmartObjectSubsystem, USmartObjectComponent, ANavLinkProxy), MetaSounds/Quartz &amp; Media (UMetaSoundSource, UQuartzSubsystem, UQuartzClockHandle, USoundSubmix, USoundAttenuation, UMediaPlayer, UMediaTexture), Core C++ Types (TArray, FName, FText, TSharedPtr, TSoftObjectPtr, TSubclassOf), and Lighting/Sky &amp; Subsystems (UDirectionalLightComponent, UPointLightComponent, USkyLightComponent, USkyAtmosphereComponent, UExponentialHeightFogComponent, UTickableWorldSubsystem, UTimelineComponent).
+- C++ API Explorer: Expanded Major Modules overview to 35 modules (adding ReplicationGraph, OnlineSubsystemUtils, ProceduralMeshComponent, GeometryFramework, SmartObjectsModule, MetasoundEngine, and MediaAssets) with clickable links to all 150 documented classes.</description>
     </item>
     <item>
       <title>Class &amp; Module Reference Wave 3: +39 Classes (110 Core UE 5.9 Classes Total)</title>
@@ -97,8 +97,8 @@
       <pubDate>Sun, 27 Dec 2026 12:00:00 GMT</pubDate>
       <description>Expanded the Unity/Godot-style UE 5.9 Class &amp; Module Reference from 71 to 110 dedicated class pages and 28 major modules, adding plain-English guides and game-style C++ snippets for Physics &amp; Chaos, World Partition &amp; PCG, Sequencer/Camera/Post-Process, Mass Entity &amp; StateTree, CommonUI &amp; Slate, and Assets/Curves/Editor Utilities.
 
-- Added 39 Wave 3 class pages across 6 new categories: Physics &amp; Chaos (UPhysicsConstraintComponent, UPhysicsHandleComponent, URadialForceComponent, UGeometryCollectionComponent, UPhysicalMaterial, UFieldSystemComponent, UPhysicsAsset), World Partition &amp; PCG (UPCGComponent, UPCGGraph, UPCGBlueprintElement, UWorldPartitionSubsystem, UWorldPartitionStreamingSourceComponent, UDataLayerManager, ALandscape), Sequencer, Camera &amp; Post-Process (ALevelSequenceActor, ULevelSequencePlayer, ULevelSequence, ACineCameraActor, UCineCameraComponent, UCameraShakeBase, APostProcessVolume), Mass Entity &amp; Large-Scale Systems (UMassEntitySubsystem, UMassProcessor, UMassEntityConfigAsset, UMassAgentComponent, AMassSpawner, UStateTree), CommonUI, Slate &amp; Widgets (UCommonActivatableWidget, UCommonButtonBase, UCommonUIActionRouterBase, UCanvasPanel, UVerticalBox, SCompoundWidget), and Assets, Curves &amp; Editor Utilities (UPrimaryDataAsset, UCurveFloat, UCurveTable, FStreamableManager, UEditorUtilityWidget, UEditorAssetSubsystem).
-- Expanded Major Modules overview to 28 modules (adding PCG, Landscape, LevelSequence, CinematicCamera, CommonUI, SlateCore, MassEntity, MassSpawner, MassActors, StateTreeModule, GeometryCollectionEngine, FieldSystemEngine, Blutility, and UnrealEd) with clickable links to all 110 documented classes.</description>
+- Class &amp; Module Reference: Added 39 Wave 3 class pages across 6 new categories: Physics &amp; Chaos (UPhysicsConstraintComponent, UPhysicsHandleComponent, URadialForceComponent, UGeometryCollectionComponent, UPhysicalMaterial, UFieldSystemComponent, UPhysicsAsset), World Partition &amp; PCG (UPCGComponent, UPCGGraph, UPCGBlueprintElement, UWorldPartitionSubsystem, UWorldPartitionStreamingSourceComponent, UDataLayerManager, ALandscape), Sequencer, Camera &amp; Post-Process (ALevelSequenceActor, ULevelSequencePlayer, ULevelSequence, ACineCameraActor, UCineCameraComponent, UCameraShakeBase, APostProcessVolume), Mass Entity &amp; Large-Scale Systems (UMassEntitySubsystem, UMassProcessor, UMassEntityConfigAsset, UMassAgentComponent, AMassSpawner, UStateTree), CommonUI, Slate &amp; Widgets (UCommonActivatableWidget, UCommonButtonBase, UCommonUIActionRouterBase, UCanvasPanel, UVerticalBox, SCompoundWidget), and Assets, Curves &amp; Editor Utilities (UPrimaryDataAsset, UCurveFloat, UCurveTable, FStreamableManager, UEditorUtilityWidget, UEditorAssetSubsystem).
+- C++ API Explorer: Expanded Major Modules overview to 28 modules (adding PCG, Landscape, LevelSequence, CinematicCamera, CommonUI, SlateCore, MassEntity, MassSpawner, MassActors, StateTreeModule, GeometryCollectionEngine, FieldSystemEngine, Blutility, and UnrealEd) with clickable links to all 110 documented classes.</description>
     </item>
     <item>
       <title>Class &amp; Module Reference Wave 2: +36 Classes (71 Core UE 5.9 Classes Total)</title>
@@ -107,8 +107,8 @@
       <pubDate>Sun, 27 Dec 2026 12:00:00 GMT</pubDate>
       <description>Expanded the Unity/Godot-style UE 5.9 Class &amp; Module Reference from 35 to 71 dedicated class pages and 14 major modules, adding full plain-English guides and game-style C++ snippets for UI/UMG, AI &amp; Navigation, Animation, Audio &amp; VFX, GAS &amp; Gameplay Tags, and Systems/Rendering/Networking.
 
-- Added 36 Wave 2 class pages across 6 new categories: UI &amp; HUD (UUserWidget, UWidget, UButton, UTextBlock, UProgressBar, AHUD), AI &amp; Navigation (AAIController, UBehaviorTreeComponent, UBlackboardComponent, UAIPerceptionComponent, UStateTreeComponent, UNavigationSystemV1), Animation (UAnimInstance, UAnimMontage, UAnimSequence, UBlendSpace, UControlRigComponent), Audio &amp; VFX (UAudioComponent, USoundBase, USoundCue, UNiagaraComponent, UNiagaraSystem, UNiagaraFunctionLibrary), GAS &amp; Gameplay Tags (UAbilitySystemComponent, UGameplayAbility, UGameplayEffect, UAttributeSet, FGameplayTag, FGameplayTagContainer), and Systems/Rendering/Net (UAssetManager, USaveGame, UMaterialInstanceDynamic, ULightComponent, UWorldSubsystem, UNetDriver, APlayerCameraManager).
-- Expanded Major Modules overview to 14 modules (adding GameplayStateTreeModule and ControlRig) with clickable links to all 71 documented classes.</description>
+- Class &amp; Module Reference: Added 36 Wave 2 class pages across 6 new categories: UI &amp; HUD (UUserWidget, UWidget, UButton, UTextBlock, UProgressBar, AHUD), AI &amp; Navigation (AAIController, UBehaviorTreeComponent, UBlackboardComponent, UAIPerceptionComponent, UStateTreeComponent, UNavigationSystemV1), Animation (UAnimInstance, UAnimMontage, UAnimSequence, UBlendSpace, UControlRigComponent), Audio &amp; VFX (UAudioComponent, USoundBase, USoundCue, UNiagaraComponent, UNiagaraSystem, UNiagaraFunctionLibrary), GAS &amp; Gameplay Tags (UAbilitySystemComponent, UGameplayAbility, UGameplayEffect, UAttributeSet, FGameplayTag, FGameplayTagContainer), and Systems/Rendering/Net (UAssetManager, USaveGame, UMaterialInstanceDynamic, ULightComponent, UWorldSubsystem, UNetDriver, APlayerCameraManager).
+- C++ API Explorer: Expanded Major Modules overview to 14 modules (adding GameplayStateTreeModule and ControlRig) with clickable links to all 71 documented classes.</description>
     </item>
     <item>
       <title>Unity/Godot-Style Class &amp; Module Reference (Wave 1) + 64,000 Engine Symbols Guide</title>
@@ -118,8 +118,8 @@
       <description>Launched the friendly UE 5.9 Class &amp; Module Reference covering 35 core gameplay, component, framework, utility, input/data, and math classes (150 documented functions with game-style C++ snippets) plus 12 major module overviews and a new guide explaining Unreal&apos;s 64,355 indexed engine symbols.
 
 - Understanding Unreal&apos;s 64,000 Engine Symbols: New guide breaking down all 64,355 UE 5.9 indexed symbols by kind, engine area, domain, and top modules, with prefix rules and API Explorer search tips.
-- New Class &amp; Module Reference (dist/api/classes/) with live search, category/module filters, 12 major module overviews, and 35 dedicated class pages with verified #include paths, inheritance links, Blueprint node equivalents, and C++ snippets.
-- Wired Friendly Class Guide links directly into the 64k API Explorer table rows, symbol drawers, site search, sitemap.xml, and llms.txt.</description>
+- Class &amp; Module Reference: New Class &amp; Module Reference (dist/api/classes/) with live search, category/module filters, 12 major module overviews, and 35 dedicated class pages with verified #include paths, inheritance links, Blueprint node equivalents, and C++ snippets.
+- C++ API Explorer: Wired Friendly Class Guide links directly into the 64k API Explorer table rows, symbol drawers, site search, sitemap.xml, and llms.txt.</description>
     </item>
     <item>
       <title>Added Epic Online Services (EOS) &amp; Online Services Multiplayer Guide</title>
@@ -151,7 +151,7 @@
 - Troubleshooting Matrix: New interactive UE 5.9 Troubleshooting Matrix with 45 verified symptom → cause → fix entries, live search, 8 category filters, click-to-copy commands, and links to the related guides
 - When to Use What: New When to Use What decision guide comparing Lumen vs baked lighting, Nanite vs LODs, Blueprints vs C++ vs hybrid, StateTree vs Behavior Trees, GAS vs custom components, World Partition vs sublevels, MetaSounds vs Sound Cues, and Substrate vs legacy shading models
 - Report / Suggest button beside Copy as Markdown on every guide: a themed modal with Report Outdated Info (what is outdated + where the updated info is) and Suggest an Edit (what edit + why it is needed) modes that open a pre-filled public GitHub issue, plus matching GitHub issue forms
-- SEO: auto-generated sitemap.xml and robots.txt, canonical URLs, and Open Graph / X preview tags on every page using a new 1200×630 social preview card
+- Home: SEO: auto-generated sitemap.xml and robots.txt, canonical URLs, and Open Graph / X preview tags on every page using a new 1200×630 social preview card
 - Offline / installable docs (PWA): web app manifest, app icons, and a network-first service worker so online visitors always get the latest pages and styles while offline visitors can read cached pages</description>
     </item>
     <item>
@@ -165,8 +165,8 @@
 - 5.8 → 5.9 Checklist: New interactive UE 5.8 → 5.9 Upgrade &amp; Breaking Changes Checklist with browser-saved progress covering SDK/toolchain bumps, MegaLights &amp; Substrate shifts, C++ deprecations, and Python 3.13
 - Learning Paths: New Guided Learning Paths guide featuring 4 curated tracks (Zero to First Game, Coming from Godot/Unity, Blueprint to C++, Graphics &amp; Performance) with localStorage progress tracking
 - Blueprint ↔ C++ Cookbook: New Side-by-Side Blueprint ↔ C++ Pattern Cookbook pairing 6 UE5 Blueprint SVG diagrams with idiomatic UE 5.9 C++ (line traces, timers, delegates, Enhanced Input, Gameplay Tags, RepNotify &amp; Server RPC)
-- AI-ready llms.txt, llms-full.txt, and dist/raw/*.md exports generated on every build, plus a one-click Copy as Markdown button on every guide page
-- Auto-generated RSS 2.0 feed (feed.xml) from history.json with RSS autodiscovery in &lt;head&gt; and subscribe links in Latest News and the Update Archive</description>
+- llms.txt: AI-ready llms.txt, llms-full.txt, and dist/raw/*.md exports generated on every build, plus a one-click Copy as Markdown button on every guide page
+- RSS Feed: Auto-generated RSS 2.0 feed (feed.xml) from history.json with RSS autodiscovery in &lt;head&gt; and subscribe links in Latest News and the Update Archive</description>
     </item>
     <item>
       <title>New Front-Page Latest News Feed and Monthly News &amp; Archive</title>
@@ -175,9 +175,9 @@
       <pubDate>Sat, 26 Dec 2026 12:00:00 GMT</pubDate>
       <description>Added a Latest News column to the right side of the front page showing the five newest updates as cards, each with its date, heading, short summary, and links to the guides it added or changed. The Update History page is now the News &amp; Update Archive: a vertical list of news cards with a month dropdown that shows how many cards each month has, filters the list instantly, and keeps the chosen month in the page link so it can be shared. Both are generated from the same update log, so every future daily update appears automatically as the newest news card.
 
-- Front page: right-side Latest News column with the 5 most recent news cards and a &quot;View all&quot; button for the latest month; the hero pill now shows the current guide count
-- News &amp; Update Archive: the History page (same history/ address) now lists news cards with a Month archive dropdown, per-month card counts, an All months option, and shareable ?month= links
-- Navigation: the top bar, sidebar, and footer now label the page &quot;News &amp; History&quot;</description>
+- Home — Latest News: Front page: right-side Latest News column with the 5 most recent news cards and a &quot;View all&quot; button for the latest month; the hero pill now shows the current guide count
+- News &amp; Update Archive: News &amp; Update Archive: the History page (same history/ address) now lists news cards with a Month archive dropdown, per-month card counts, an All months option, and shareable ?month= links
+- News &amp; Update Archive: Navigation: the top bar, sidebar, and footer now label the page &quot;News &amp; History&quot;</description>
     </item>
     <item>
       <title>Added 8 New Unreal Engine 5.9 Guides, Lazy-Loaded Search &amp; Mobile History Link</title>
@@ -194,7 +194,7 @@
 - Localization &amp; Internationalization: Localization &amp; Internationalization: FText vs. FString/FName, String Tables, Localization Dashboard (.po/.locres), runtime culture switching, packaging settings, and pseudolocalization
 - Blueprint Node Quick Reference: Blueprint Node Quick Reference: scannable cheat sheet covering Flow Control, Timers &amp; Latent nodes, Actor lifecycle, Casting vs. Interfaces, Traces, Math, Arrays/Maps/Sets, and Debugging with 3 Blueprint diagrams
 - End-to-End Mini-Game: Blank Project to Packaged Build: End-to-End Mini-Game: Blank Project to Packaged Build: complete Coin Rush walkthrough tying together Enhanced Input, pickups with audio/VFX, GameMode countdown timer, UMG HUD, SaveGame high scores, and standalone Windows packaging with 4 Blueprint diagrams
-- Site UX: lazy-loaded search-index.js on demand when opening search instead of eagerly on every page load, and added an Update history link to the footer bottom row for mobile navigation</description>
+- Search: Site UX: lazy-loaded search-index.js on demand when opening search instead of eagerly on every page load, and added an Update history link to the footer bottom row for mobile navigation</description>
     </item>
     <item>
       <title>Documented UE 5.9 GaiA / Kimodo &amp; AnimGenOffline Setup, Hardware Placement, and MCP Scripting APIs</title>
@@ -346,9 +346,9 @@
       <description>Published the Unreal 5.9 Docs community field manual on GitHub Pages: 67 in-depth guides across 12 sections, a C++ API Explorer indexing 64,355 engine symbols, and 4 Learning Paths with progress tracking. Added this Update History page to log future changes.
 
 - Start Here: Unreal Engine 5.9: Published 67 guides across 12 sections (Getting Started, 5.9 Release, Editor, Blueprints, C++, Gameplay, Rendering &amp; VFX, Animation &amp; Film, Audio &amp; UI, World Building, Build &amp; Ship, Reference)
-- Added the C++ API Explorer with 64,355 indexed symbols and 27 curated class tours
-- Added 4 Learning Paths: New to Unreal, C++ Programmer, Rendering &amp; Environments, and Animation, Audio &amp; UI
-- Added the Update History page and a History link in the site navigation
+- C++ API Explorer: Added the C++ API Explorer with 64,355 indexed symbols and 27 curated class tours
+- Learning Paths: Added 4 Learning Paths: New to Unreal, C++ Programmer, Rendering &amp; Environments, and Animation, Audio &amp; UI
+- News &amp; Update Archive: Added the Update History page and a History link in the site navigation
 - Fixed the GitHub Pages 404 page so missing URLs show the site&apos;s styled &quot;page not found&quot; page</description>
     </item>
   </channel>
