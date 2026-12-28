@@ -72,7 +72,7 @@ export const SECTION_BY_ID = Object.fromEntries(SECTIONS.map(s => [s.id, s]));
 
 export const LEARNING_PATHS = [
   {
-    id: 'newcomer', title: 'New to Unreal', icon: 'compass', accent: 'cyan', duration: '2–3 weeks',
+    id: 'newcomer', title: 'Zero to First Game', icon: 'compass', accent: 'cyan', duration: '2–3 weeks',
     description: 'Go from installing 5.9 to a playable, packaged prototype. No prior Unreal experience assumed.',
     steps: [
       { label: 'Install UE 5.9 and set up your toolchain', href: 'docs/start/install-setup/' },

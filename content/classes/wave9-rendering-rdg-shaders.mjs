@@ -156,7 +156,7 @@ export const WAVE9_RENDERING_RDG_SHADERS = [
     ],
     "related": [
       "FRDGBuilder",
-      "FRDGBuffer",
+      "FRHICommandListImmediate",
       "FTextureRenderTargetResource"
     ]
   },
@@ -405,8 +405,7 @@ export const WAVE9_RENDERING_RDG_SHADERS = [
     ],
     "related": [
       "UTextureRenderTarget2D",
-      "FTextureRenderTargetResource",
-      "UCanvas"
+      "FTextureRenderTargetResource"
     ]
   },
   {
@@ -698,7 +697,7 @@ export const WAVE9_RENDERING_RDG_SHADERS = [
     ],
     "related": [
       "UMaterial",
-      "UMaterialExpression",
+      "UMaterialInstanceDynamic",
       "FGlobalShader"
     ]
   },

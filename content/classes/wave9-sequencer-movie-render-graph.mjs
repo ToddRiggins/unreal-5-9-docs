@@ -338,7 +338,7 @@ export const WAVE9_SEQUENCER_MOVIE_RENDER_GRAPH = [
     "related": [
       "UMovieSceneSection",
       "UMovieScene",
-      "UMovieSceneCameraCutTrack"
+      "UMovieSceneSequence"
     ]
   },
   {
@@ -436,7 +436,7 @@ export const WAVE9_SEQUENCER_MOVIE_RENDER_GRAPH = [
     "related": [
       "UMovieSceneTrack",
       "UMovieScene",
-      "UMovieSceneSubSection"
+      "UMovieSceneSequencePlayer"
     ]
   },
   {
@@ -586,8 +586,7 @@ export const WAVE9_SEQUENCER_MOVIE_RENDER_GRAPH = [
     "related": [
       "UMovieGraphConfig",
       "UMoviePipelineQueue",
-      "UMoviePipelineExecutorBase",
-      "UMovieGraphRenderLayerNode"
+      "UMoviePipelineExecutorBase"
     ]
   },
   {
@@ -662,7 +661,7 @@ export const WAVE9_SEQUENCER_MOVIE_RENDER_GRAPH = [
     "related": [
       "UMovieGraphPipeline",
       "UMoviePipelineQueue",
-      "UMovieGraphRenderLayerNode"
+      "UMoviePipelineExecutorBase"
     ]
   },
   {

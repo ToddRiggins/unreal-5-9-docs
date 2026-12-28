@@ -6,7 +6,7 @@ section: reference
 order: 7
 level: Intermediate
 tags: [decisions, architecture, lumen, nanite, blueprints, cpp, statetree, gas, world-partition, metasounds, substrate]
-updated: "2026-12-26"
+updated: "2026-12-28"
 official:
   - title: "Unreal Engine 5.9 Documentation"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-9-documentation?application_version=5.9"
@@ -231,3 +231,10 @@ Related guides: [Materials & Substrate](doc:rendering/materials) · [UE 5.8 to 5
 - [UE 5.9 Troubleshooting Matrix](doc:build/troubleshooting-matrix) — symptom → cause → fix lookup for common problems.
 - [Guided Learning Paths](doc:start/learning-paths) — curated tracks through these guides.
 - [UE 5.9 CVar & Console Command Finder](doc:reference/cvar-console-finder) — verified console variables for tuning each option.
+
+## More Decision Guides & Interactive Tools
+
+- **Runtime mesh generation (`UProceduralMeshComponent` vs `UDynamicMesh` / Geometry Script vs `UInstancedStaticMeshComponent`):** see [Procedural Mesh & Geometry Script](doc:rendering/procedural-mesh-geometry-script).
+- **UMG layout, `BindWidget`, and Input Modes:** see [UMG GUI Mastery](doc:audio-ui/umg-gui-mastery).
+- **Plugins vs C++ modules vs Game Features:** see [Plugins, Modules & Modular C++ Architecture](doc:cpp/plugins-modules-architecture).
+- **Macro specifiers & compiler/linker errors:** use the interactive [UE 5.9 Specifier Finder](doc:reference/specifier-finder) and [C++ / UHT / Linker Error Decoder](doc:build/cpp-error-decoder).

@@ -134,7 +134,6 @@ The free **Markerless Motion Capture** MetaHuman Animator plugin on Fab turns si
 
 - **Tilt correction** — corrects camera pitch and roll so performers stand upright, especially against texture-less backgrounds. Controlled by **Enable Tilt Correction** on the **MetaHuman Performance** asset, applies to mono footage, and is **on by default**.
 - **SMPL-FN performer skeleton** — replaces SMPL-X when processing onto the performer, closer to the captured motion with better-aligned finger joints. The default retargeter is `RTG_SMPLFN_MH`.
-- **Preview on UEFN characters** — set **Visualization Object** on the Performance asset to `MHA_UEFN_preview` to preview on the Fortnite skeleton without a custom retarget.
 
 Limits: one performer, a static camera, and Windows only. Earlier SMPL-X body solves onto the performer must be reprocessed, and SMPL-FN performer animation is in the performer's proportions and must be retargeted to a MetaHuman or other character. Body tracking requires the Markerless plugin; setting it without the plugin has no effect.
 

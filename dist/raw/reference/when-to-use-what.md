@@ -4,7 +4,7 @@
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/reference/when-to-use-what/
 Section: Reference
-Updated: 2026-12-26
+Updated: 2026-12-28
 
 Unreal Engine 5.9 often gives you two good ways to solve the same problem. This guide puts the eight most common architecture choices side by side, with a comparison table, **Choose X when / Choose Y when** guidance, and links to the guide that covers each option in depth. Every comparison is drawn from the verified guides in this manual.
 
@@ -221,3 +221,10 @@ Related guides: [Materials & Substrate](https://toddriggins.github.io/unreal-5-9
 - [UE 5.9 Troubleshooting Matrix](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/troubleshooting-matrix/) — symptom → cause → fix lookup for common problems.
 - [Guided Learning Paths](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/start/learning-paths/) — curated tracks through these guides.
 - [UE 5.9 CVar & Console Command Finder](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/reference/cvar-console-finder/) — verified console variables for tuning each option.
+
+## More Decision Guides & Interactive Tools
+
+- **Runtime mesh generation (`UProceduralMeshComponent` vs `UDynamicMesh` / Geometry Script vs `UInstancedStaticMeshComponent`):** see [Procedural Mesh & Geometry Script](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/rendering/procedural-mesh-geometry-script/).
+- **UMG layout, `BindWidget`, and Input Modes:** see [UMG GUI Mastery](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/audio-ui/umg-gui-mastery/).
+- **Plugins vs C++ modules vs Game Features:** see [Plugins, Modules & Modular C++ Architecture](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/plugins-modules-architecture/).
+- **Macro specifiers & compiler/linker errors:** use the interactive [UE 5.9 Specifier Finder](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/reference/specifier-finder/) and [C++ / UHT / Linker Error Decoder](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/cpp-error-decoder/).

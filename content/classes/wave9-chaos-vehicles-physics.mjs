@@ -66,7 +66,6 @@ export const WAVE9_CHAOS_VEHICLES_PHYSICS = [
     "related": [
       "UChaosWheeledVehicleMovementComponent",
       "UChaosVehicleWheel",
-      "UChaosVehicleMovementComponent",
       "APawn"
     ]
   },
@@ -178,7 +177,6 @@ export const WAVE9_CHAOS_VEHICLES_PHYSICS = [
     "related": [
       "AWheeledVehiclePawn",
       "UChaosVehicleWheel",
-      "UChaosVehicleMovementComponent",
       "UPawnMovementComponent"
     ]
   },
@@ -260,8 +258,7 @@ export const WAVE9_CHAOS_VEHICLES_PHYSICS = [
     ],
     "related": [
       "UChaosWheeledVehicleMovementComponent",
-      "AWheeledVehiclePawn",
-      "UChaosVehicleMovementComponent"
+      "AWheeledVehiclePawn"
     ]
   },
   {
@@ -551,7 +548,7 @@ export const WAVE9_CHAOS_VEHICLES_PHYSICS = [
     ],
     "related": [
       "FHitResult",
-      "FOverlapResult",
+      "UPrimitiveComponent",
       "UWorld"
     ]
   },
@@ -780,8 +777,7 @@ export const WAVE9_CHAOS_VEHICLES_PHYSICS = [
     ],
     "related": [
       "UGeometryCollectionComponent",
-      "URadialForceComponent",
-      "UPhysicsFieldComponent"
+      "URadialForceComponent"
     ]
   },
   {
@@ -854,7 +850,6 @@ export const WAVE9_CHAOS_VEHICLES_PHYSICS = [
     ],
     "related": [
       "URadialForceComponent",
-      "UPhysicsFieldComponent",
       "UPrimitiveComponent"
     ]
   }

@@ -381,7 +381,7 @@ export const WAVE9_LANDSCAPE_VOXEL_XR = [
     "related": [
       "UDynamicMesh",
       "UGeometryScriptLibrary_MeshVoxelFunctions",
-      "UGeometryScriptLibrary_MeshSubdivideFunctions"
+      "UGeometryScriptLibrary_MeshBasicEditFunctions"
     ]
   },
   {

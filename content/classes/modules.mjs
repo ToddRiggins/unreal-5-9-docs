@@ -97,7 +97,7 @@ export const MODULES = [
     accent: 'lime',
     summary: 'NavMesh generation, pathfinding queries, random reachable points, nav modifiers, and dynamic obstacle avoidance.',
     whenToAdd: 'Add "NavigationSystem" when calling UNavigationSystemV1 pathfinding or projection helpers in C++.',
-    keyClasses: ['UNavigationSystemV1', 'ANavMeshBoundsVolume', 'UNavModifierComponent', 'UNavigationInvokerComponent'],
+    keyClasses: ['UNavigationSystemV1', 'UNavModifierComponent', 'UNavigationInvokerComponent'],
   },
   {
     name: 'ControlRig',
@@ -124,7 +124,7 @@ export const MODULES = [
     accent: 'amber',
     summary: 'Hierarchical dot-separated labels (e.g. State.Combat.Stunned) stored in FGameplayTag and FGameplayTagContainer for clean, typo-proof state checks.',
     whenToAdd: 'Add "GameplayTags" whenever you store or query FGameplayTag / FGameplayTagContainer in C++.',
-    keyClasses: ['FGameplayTag', 'FGameplayTagContainer', 'IGameplayTagAssetInterface'],
+    keyClasses: ['FGameplayTag', 'FGameplayTagContainer'],
   },
   {
     name: 'Niagara',
@@ -621,6 +621,15 @@ export const MODULES = [
     summary: 'The original Online Subsystem plugin, including session settings such as FOnlineSessionSettings used by platform online services.',
     whenToAdd: 'Add "OnlineSubsystem" to Build.cs when using Online Subsystem session settings or IOnlineSubsystem directly.',
     keyClasses: ['FOnlineSessionSettings'],
+  },
+  {
+    name: 'SocketSubsystemEOS',
+    buildCs: 'SocketSubsystemEOS',
+    area: 'Plugins',
+    accent: 'cyan',
+    summary: 'Epic Online Services (EOS) peer-to-peer socket transport and UNetDriverEOS for routing UE 5.9 multiplayer connections through EOS relays without exposing public IP addresses.',
+    whenToAdd: 'Enable the Online Subsystem EOS plugin and add "SocketSubsystemEOS" to Build.cs when configuring or extending UNetDriverEOS.',
+    keyClasses: ['UNetDriverEOS'],
   },
   {
     name: 'PropertyEditor',

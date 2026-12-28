@@ -17,7 +17,7 @@ npm install        # install build dependencies (marked, gray-matter, cheerio, h
 npm run build      # generate dist/ and the root index.html entry point
 npm run dev        # build and serve at http://localhost:4173
 npm start          # serve an existing dist/ build at http://localhost:4173 (PORT to override)
-npm run validate   # check all 67 pages, local links, media, containers, and root index.html
+npm run validate   # check all 94 guides, 458 class pages, 71 modules, links, media, and root index.html
 ```
 
 On GitHub Pages the site is served at **https://toddriggins.github.io/unreal-5-9-docs/**; locally you can double-click the root `index.html` or run `npm run dev`.
@@ -33,10 +33,10 @@ On GitHub Pages the site is served at **https://toddriggins.github.io/unreal-5-9
 
 ## What is included
 
-- **67 in-depth guides** across 12 sections — editor, Blueprints, C++, gameplay, rendering, animation, audio/UI, world building, build/shipping, 5.9 release, getting started, and reference.
-- **C++ API Explorer** (`/api/`) indexing **64,355 classes, structs, enums, and interfaces** parsed from the local UE 5.9 headers, with source headers, module and area filters, deep links (`#class=AActor`), and **27 curated class tours**.
+- **94 in-depth guides** across 13 sections — getting started, build-a-game tutorials, 5.9 release, editor, Blueprints, C++, gameplay, rendering, animation, audio/UI, world building, build/shipping, and reference, plus **90 Blueprint SVG diagrams**.
+- **Class & Module Reference** (`/api/classes/`) with **458 handcrafted class pages across 71 modules** (headers, `Build.cs` dependencies, properties, methods, code snippets, and clickable related classes), paired with the **C++ API Explorer** (`/api/`) indexing **64,355 classes, structs, enums, and interfaces** parsed from UE 5.9 headers.
 - **Command palette** (`Ctrl/Cmd+K` or `/`) searching guides, section headings, curated docs, and 2,200 top C++ symbols, with Docs/API filters and keyboard navigation.
-- **Learning paths** (`/learn/`) with four guided routes and progress saved in `localStorage`.
+- **Learning paths** (`/learn/`) and **Interactive C++ Tools** — 5 guided tracks with `localStorage` progress, plus the interactive **Specifier Finder**, **C++ / UHT / Linker Error Decoder**, and **CVar & Console Command Finder**.
 - **Reading tools:** reading progress, table of contents with active-section tracking, mark-as-read state, code copy buttons, C++/Blueprint/Python tabs, callouts, image lightbox, and a print stylesheet.
 - **Search page** (`/search/?q=...`) across guide bodies, headings, and API symbols.
 - **Dark and light themes** with no flash of wrong theme on load.
@@ -59,7 +59,7 @@ On GitHub Pages the site is served at **https://toddriggins.github.io/unreal-5-9
 │  ├─ build.mjs                       # Static site generator
 │  ├─ serve.mjs                       # Local static server with clean URLs
 │  ├─ build-api-index.mjs             # Scans local UE 5.9 headers → research/api-index.json
-│  ├─ validate.mjs                    # Checks all 67 pages, links, media, containers, and the built site
+│  ├─ validate.mjs                    # Checks all guides, class pages, modules, links, media, and the built site
 │  ├─ optimize-media.py               # Prunes unused media and converts large screenshots to WebP
 │  └─ fetch-*.mjs                     # Research helpers that retrieved official docs, API URLs, and media
 ├─ public/

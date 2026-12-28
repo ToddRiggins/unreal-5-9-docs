@@ -27,10 +27,10 @@
 <script>try{var t=localStorage.getItem('ue59-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
 <link rel="preload" href="../../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/site.css?v=bf1a0702">
+<link rel="stylesheet" href="../../assets/css/site.css?v=bf7274b0">
 
 </head>
-<body data-search-v="3be798d6" data-page="api" data-root="../../">
+<body data-search-v="d11766eb" data-page="api" data-root="../../">
 <a class="skip-link" href="#main">Skip to content</a>
 <body data-page="class-ref" data-root="../../" class="no-sidebar">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -89,7 +89,7 @@
     <div class="hero-stats">
       <div class="hero-stat"><b>458</b><span>core classes</span></div>
       <div class="hero-stat"><b>1686</b><span>documented functions &amp; snippets</span></div>
-      <div class="hero-stat"><b>70</b><span>major UE 5.9 modules</span></div>
+      <div class="hero-stat"><b>71</b><span>major UE 5.9 modules</span></div>
       <div class="hero-stat"><b>5.9.0</b><span>verified local headers</span></div>
     </div>
   </div>
@@ -114,7 +114,7 @@
 
   <div class="cref-count-bar">
     <span id="cref-count">Showing 458 of 458 classes</span>
-    <a class="cref-inline-link" href="#modules">Jump to Major Modules (70) <svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14" />
+    <a class="cref-inline-link" href="#modules">Jump to Major Modules (71) <svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14" />
   <path d="m19 12-7 7-7-7" /></svg></a>
   </div>
 
@@ -6209,7 +6209,7 @@
       <p class="cref-mod-summary">NavMesh generation, pathfinding queries, random reachable points, nav modifiers, and dynamic obstacle avoidance.</p>
       <div class="cref-mod-build"><code>PublicDependencyModuleNames.Add("NavigationSystem");</code></div>
       <p class="cref-mod-when"><strong>When to add:</strong> Add &quot;NavigationSystem&quot; when calling UNavigationSystemV1 pathfinding or projection helpers in C++.</p>
-      <div class="cref-mod-classes"><a class="cref-mod-link" href="UNavigationSystemV1/index.html">UNavigationSystemV1</a><a class="cref-mod-link cref-mod-link-api" href="../index.html#class=ANavMeshBoundsVolume" title="View in 64k API Explorer">ANavMeshBoundsVolume</a><a class="cref-mod-link" href="UNavModifierComponent/index.html">UNavModifierComponent</a><a class="cref-mod-link" href="UNavigationInvokerComponent/index.html">UNavigationInvokerComponent</a></div>
+      <div class="cref-mod-classes"><a class="cref-mod-link" href="UNavigationSystemV1/index.html">UNavigationSystemV1</a><a class="cref-mod-link" href="UNavModifierComponent/index.html">UNavModifierComponent</a><a class="cref-mod-link" href="UNavigationInvokerComponent/index.html">UNavigationInvokerComponent</a></div>
     </article>
 <article class="cref-mod-card accent-violet">
       <div class="cref-mod-head">
@@ -6239,7 +6239,7 @@
       <p class="cref-mod-summary">Hierarchical dot-separated labels (e.g. State.Combat.Stunned) stored in FGameplayTag and FGameplayTagContainer for clean, typo-proof state checks.</p>
       <div class="cref-mod-build"><code>PublicDependencyModuleNames.Add("GameplayTags");</code></div>
       <p class="cref-mod-when"><strong>When to add:</strong> Add &quot;GameplayTags&quot; whenever you store or query FGameplayTag / FGameplayTagContainer in C++.</p>
-      <div class="cref-mod-classes"><a class="cref-mod-link" href="FGameplayTag/index.html">FGameplayTag</a><a class="cref-mod-link" href="FGameplayTagContainer/index.html">FGameplayTagContainer</a><a class="cref-mod-link cref-mod-link-api" href="../index.html#class=IGameplayTagAssetInterface" title="View in 64k API Explorer">IGameplayTagAssetInterface</a></div>
+      <div class="cref-mod-classes"><a class="cref-mod-link" href="FGameplayTag/index.html">FGameplayTag</a><a class="cref-mod-link" href="FGameplayTagContainer/index.html">FGameplayTagContainer</a></div>
     </article>
 <article class="cref-mod-card accent-pink">
       <div class="cref-mod-head">
@@ -6790,6 +6790,16 @@
       <div class="cref-mod-build"><code>PublicDependencyModuleNames.Add("OnlineSubsystem");</code></div>
       <p class="cref-mod-when"><strong>When to add:</strong> Add &quot;OnlineSubsystem&quot; to Build.cs when using Online Subsystem session settings or IOnlineSubsystem directly.</p>
       <div class="cref-mod-classes"><a class="cref-mod-link" href="FOnlineSessionSettings/index.html">FOnlineSessionSettings</a></div>
+    </article>
+<article class="cref-mod-card accent-cyan">
+      <div class="cref-mod-head">
+        <h3>SocketSubsystemEOS</h3>
+        <span class="cref-area-pill">Plugins</span>
+      </div>
+      <p class="cref-mod-summary">Epic Online Services (EOS) peer-to-peer socket transport and UNetDriverEOS for routing UE 5.9 multiplayer connections through EOS relays without exposing public IP addresses.</p>
+      <div class="cref-mod-build"><code>PublicDependencyModuleNames.Add("SocketSubsystemEOS");</code></div>
+      <p class="cref-mod-when"><strong>When to add:</strong> Enable the Online Subsystem EOS plugin and add &quot;SocketSubsystemEOS&quot; to Build.cs when configuring or extending UNetDriverEOS.</p>
+      <div class="cref-mod-classes"><a class="cref-mod-link" href="UNetDriverEOS/index.html">UNetDriverEOS</a></div>
     </article>
 <article class="cref-mod-card accent-pink">
       <div class="cref-mod-head">
