@@ -1,4 +1,4 @@
-// Master Class & Module Reference Registry (Waves 1–7 plus Learning Path & Reflection Essentials — 328 Core UE 5.9 Classes)
+// Master Class & Module Reference Registry (Waves 1–8 plus Learning Path & Reflection Essentials — 378 Core UE 5.9 Classes)
 import { MODULES } from './modules.mjs';
 import { CORE_ACTORS } from './core-actors.mjs';
 import { COMPONENTS_BASE } from './components-base.mjs';
@@ -45,6 +45,11 @@ import { AUDIO_INPUT_LOCALIZATION } from './audio-input-localization.mjs';
 import { EDITOR_ASSETS_VALIDATION } from './editor-assets-validation.mjs';
 import { LEARNING_PATH_ESSENTIALS } from './learning-path-essentials.mjs';
 import { REFLECTION_COMPILATION } from './reflection-compilation.mjs';
+import { WAVE8_PROCEDURAL_MESH } from './wave8-procedural-mesh.mjs';
+import { WAVE8_UMG_SLATE_POLISH } from './wave8-umg-slate-polish.mjs';
+import { WAVE8_ASYNC_THREADING_STREAMING } from './wave8-async-threading-streaming.mjs';
+import { WAVE8_MULTIPLAYER_IRIS } from './wave8-multiplayer-iris.mjs';
+import { WAVE8_STATETREE_PCG } from './wave8-statetree-pcg.mjs';
 
 export { MODULES };
 
@@ -94,6 +99,11 @@ export const CLASS_CATEGORIES = [
   { id: 'editor-assets-validation', label: 'Editor Subsystems, Asset Registry & Validation', accent: 'pink' },
   { id: 'learning-path-essentials', label: 'Learning Path Essentials', accent: 'emerald' },
   { id: 'reflection-compilation', label: 'Reflection, Compilation & Blueprint Interop', accent: 'indigo' },
+  { id: 'wave8-procedural-mesh', label: 'Procedural Mesh & Geometry Scripting', accent: 'emerald' },
+  { id: 'wave8-umg-slate-polish', label: 'UMG Polish & Custom Slate Widgets', accent: 'teal' },
+  { id: 'wave8-async-threading-streaming', label: 'C++ Async, Threading & Asset Streaming', accent: 'cyan' },
+  { id: 'wave8-multiplayer-iris', label: 'Multiplayer Deep-Dive & Iris Replication', accent: 'blue' },
+  { id: 'wave8-statetree-pcg', label: 'StateTree & PCG Deep-Dive', accent: 'indigo' },
 ];
 
 export const CLASSES = [
@@ -142,6 +152,11 @@ export const CLASSES = [
   ...EDITOR_ASSETS_VALIDATION,
   ...LEARNING_PATH_ESSENTIALS,
   ...REFLECTION_COMPILATION,
+  ...WAVE8_PROCEDURAL_MESH,
+  ...WAVE8_UMG_SLATE_POLISH,
+  ...WAVE8_ASYNC_THREADING_STREAMING,
+  ...WAVE8_MULTIPLAYER_IRIS,
+  ...WAVE8_STATETREE_PCG,
 ];
 
 export const CLASS_BY_NAME = new Map(CLASSES.map((c) => [c.name, c]));

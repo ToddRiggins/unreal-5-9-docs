@@ -361,7 +361,7 @@ ProcMesh->CreateMeshSection_LinearColor(0, Verts, Tris, Normals, UVs, Colors, Ta
         snippet: `ProcMesh->ClearAllMeshSections();`,
       },
     ],
-    related: ['UDynamicMeshComponent', 'UDynamicMesh', 'UStaticMeshComponent'],
+    related: ['UDynamicMeshComponent', 'UDynamicMesh', 'UStaticMeshComponent', 'UKismetProceduralMeshLibrary', 'UGeometryScriptLibrary_MeshPrimitiveFunctions'],
   },
   {
     name: 'UDynamicMeshComponent',
@@ -439,7 +439,7 @@ ProcMesh->CreateMeshSection_LinearColor(0, Verts, Tris, Normals, UVs, Colors, Ta
         snippet: `DynamicMeshComp->NotifyMeshUpdated();`,
       },
     ],
-    related: ['UDynamicMesh', 'UProceduralMeshComponent', 'UStaticMeshComponent'],
+    related: ['UDynamicMesh', 'UProceduralMeshComponent', 'UStaticMeshComponent', 'ADynamicMeshActor', 'FDynamicMesh3', 'UGeometryScriptLibrary_MeshBooleanFunctions'],
   },
   {
     name: 'UDynamicMesh',
@@ -525,7 +525,7 @@ DynMesh->ProcessMesh([&TriCount](const FDynamicMesh3& Mesh)
 }`,
       },
     ],
-    related: ['UDynamicMeshComponent', 'UProceduralMeshComponent'],
+    related: ['UDynamicMeshComponent', 'UProceduralMeshComponent', 'FDynamicMesh3', 'UDynamicMeshPool', 'UGeometryScriptLibrary_MeshBasicEditFunctions', 'FMeshDescription'],
   },
   {
     name: 'UInstancedStaticMeshComponent',

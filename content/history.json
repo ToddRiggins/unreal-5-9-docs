@@ -1,6 +1,82 @@
 [
   {
     "date": "2026-12-28",
+    "title": "Class Reference Wave 8: 50 new classes for procedural mesh, UMG/Slate polish, async & streaming, multiplayer & Iris, and StateTree & PCG (378 total)",
+    "summary": "Expanded the Class & Module Reference from 328 to 378 classes with five new categories: Procedural Mesh & Geometry Scripting, UMG Polish & Custom Slate Widgets, C++ Async, Threading & Asset Streaming, Multiplayer Deep-Dive & Iris Replication, and StateTree & PCG Deep-Dive. Added five newly represented modules (GeometryCore, GeometryScriptingCore, MeshDescription, NetCore, IrisCore) for 57 modules total.",
+    "changes": [
+      {
+        "href": "api/classes/",
+        "title": "Class & Module Reference",
+        "label": "Added 50 Wave 8 class pages (378 total) across five new categories, and added GeometryCore, GeometryScriptingCore, MeshDescription, NetCore, and IrisCore to the Major Modules list (57 modules)."
+      },
+      {
+        "href": "api/classes/FDynamicMesh3/",
+        "title": "FDynamicMesh3",
+        "label": "Procedural Mesh & Geometry Scripting (10): FDynamicMesh3, ADynamicMeshActor, UDynamicMeshPool, UKismetProceduralMeshLibrary, the Geometry Script primitive, boolean, basic edit, normals, and UV libraries, and FMeshDescription."
+      },
+      {
+        "href": "api/classes/URichTextBlock/",
+        "title": "URichTextBlock",
+        "label": "UMG Polish & Custom Slate Widgets (10): URichTextBlock, URetainerBox, UInvalidationBox, UMenuAnchor, UExpandableArea, UWidgetLayoutLibrary, SVerticalBox, SHorizontalBox, UBackgroundBlur, and FReply. SCompoundWidget, SLeafWidget, and STextBlock were already documented, so the two Slate layout boxes and UBackgroundBlur fill those slots."
+      },
+      {
+        "href": "api/classes/FInstancedStruct/",
+        "title": "FInstancedStruct",
+        "label": "C++ Async, Threading & Asset Streaming (10): FTask (UE::Tasks), FRunnable, FRunnableThread, FCriticalSection, FScopeLock, FAsyncTask, FStreamableHandle, FGCObject, TScriptInterface, and FInstancedStruct (in CoreUObject since UE 5.5)."
+      },
+      {
+        "href": "api/classes/FFastArraySerializer/",
+        "title": "FFastArraySerializer",
+        "label": "Multiplayer Deep-Dive & Iris Replication (10): FFastArraySerializer, FFastArraySerializerItem, FUniqueNetIdRepl, UReplicationSystem (Iris), FNetBitWriter, UChannel, UChildConnection, UNetReplicationGraphConnection, FRepMovement, and UIpNetDriver."
+      },
+      {
+        "href": "api/classes/UPCGPointData/",
+        "title": "UPCGPointData",
+        "label": "StateTree & PCG Deep-Dive (10): FStateTreeExecutionContext, FStateTreeTaskCommonBase, FStateTreeConditionCommonBase, FStateTreeEvaluatorCommonBase, UStateTreeAIComponent, UPCGData, UPCGPointData, UPCGSettings, UPCGMetadata, and UPCGSplineData. UStateTree was already documented, so FStateTreeExecutionContext takes its slot."
+      },
+      {
+        "href": "api/classes/UStateTree/",
+        "title": "UStateTree",
+        "label": "Cross-linked the existing UProceduralMeshComponent, UDynamicMeshComponent, and UDynamicMesh pages to the new procedural mesh and Geometry Scripting classes, and linked the existing UStateTree page from the new StateTree execution and node pages."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Class & Module Reference (378 Classes)",
+        "url": "https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/"
+      },
+      {
+        "title": "FDynamicMesh3 — Class Reference",
+        "url": "https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FDynamicMesh3/"
+      },
+      {
+        "title": "URichTextBlock — Class Reference",
+        "url": "https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/URichTextBlock/"
+      },
+      {
+        "title": "FInstancedStruct — Class Reference",
+        "url": "https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FInstancedStruct/"
+      },
+      {
+        "title": "FFastArraySerializer — Class Reference",
+        "url": "https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FFastArraySerializer/"
+      },
+      {
+        "title": "UPCGPointData — Class Reference",
+        "url": "https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UPCGPointData/"
+      },
+      {
+        "title": "Epic API: FInstancedStruct (UE 5.9)",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/CoreUObject/FInstancedStruct?application_version=5.9"
+      },
+      {
+        "title": "Epic API: FDynamicMesh3 (UE 5.9)",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/GeometryCore/FDynamicMesh3?application_version=5.9"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-28",
     "title": "Two new hybrid & compilation guides + 8 Reflection/Interop Class References (328 total)",
     "summary": "Added Using C++ and Blueprints Together (Hybrid Workflow) and How C++ & Blueprints Compile Into a Build, expanded the Class & Module Reference to 328 classes with 8 core reflection/compilation classes, and linked both guides into Learning Paths and related docs.",
     "changes": [

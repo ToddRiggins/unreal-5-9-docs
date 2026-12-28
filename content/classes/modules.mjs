@@ -1,4 +1,4 @@
-// Major Unreal Engine 5.9 Modules Overview (35 Major Modules)
+// Major Unreal Engine 5.9 Modules Overview (57 Major Modules)
 export const MODULES = [
   {
     name: 'Engine',
@@ -7,7 +7,7 @@ export const MODULES = [
     accent: 'blue',
     summary: 'The core gameplay runtime: actors, pawns, characters, components, world management, timers, cameras, physics constraints, World Partition, curves, animation, audio, lights, materials, save games, asset streaming, and networking.',
     whenToAdd: 'Included by default in every Unreal C++ project template.',
-    keyClasses: ['AActor', 'APawn', 'ACharacter', 'UWorld', 'UGameplayStatics', 'UAnimInstance', 'UAudioComponent', 'UAssetManager', 'USaveGame', 'UMaterialInstanceDynamic', 'ULightComponent', 'UWorldSubsystem', 'UNetDriver', 'APlayerCameraManager', 'AHUD', 'UPhysicsConstraintComponent', 'UPhysicsHandleComponent', 'URadialForceComponent', 'UPhysicsAsset', 'UWorldPartitionSubsystem', 'UWorldPartitionStreamingSourceComponent', 'UDataLayerManager', 'UCameraShakeBase', 'APostProcessVolume', 'UPrimaryDataAsset', 'UCurveFloat', 'UCurveTable', 'FStreamableManager', 'UNetConnection', 'UActorChannel', 'AGameSession', 'AGameNetworkManager', 'UNetPushModelHelpers', 'USplineComponent', 'USplineMeshComponent', 'UDecalComponent', 'UInstancedStaticMeshComponent', 'USoundSubmix', 'USoundAttenuation', 'UDirectionalLightComponent', 'UPointLightComponent', 'USkyLightComponent', 'USkyAtmosphereComponent', 'UExponentialHeightFogComponent', 'UTickableWorldSubsystem', 'UTimelineComponent', 'UAnimNotify', 'UAnimNotifyState', 'USpotLightComponent', 'URectLightComponent', 'UVolumetricCloudComponent', 'USceneCaptureComponent2D', 'UTextureRenderTarget2D', 'UTexture2D', 'UMaterialParameterCollection', 'UHierarchicalInstancedStaticMeshComponent', 'ULocalPlayerSubsystem', 'UEngineSubsystem', 'UChildActorComponent', 'UFloatingPawnMovement', 'URotatingMovementComponent', 'ATriggerBox', 'APlayerStart', 'ULevelStreamingDynamic', 'UDamageType', 'UGameUserSettings', 'UPlayerInput', 'ULocalPlayer', 'UForceFeedbackEffect', 'ASpectatorPawn', 'UCheatManager', 'UMovementComponent', 'UNavMovementComponent', 'UPawnMovementComponent', 'AGameMode', 'AGameState', 'AWorldSettings', 'APhysicsVolume', 'APainCausingVolume', 'ATriggerVolume', 'ABlockingVolume', 'UCameraModifier', 'UInterpToMovementComponent'],
+    keyClasses: ['AActor', 'APawn', 'ACharacter', 'UWorld', 'UGameplayStatics', 'UAnimInstance', 'UAudioComponent', 'UAssetManager', 'USaveGame', 'UMaterialInstanceDynamic', 'ULightComponent', 'UWorldSubsystem', 'UNetDriver', 'APlayerCameraManager', 'AHUD', 'UPhysicsConstraintComponent', 'UPhysicsHandleComponent', 'URadialForceComponent', 'UPhysicsAsset', 'UWorldPartitionSubsystem', 'UWorldPartitionStreamingSourceComponent', 'UDataLayerManager', 'UCameraShakeBase', 'APostProcessVolume', 'UPrimaryDataAsset', 'UCurveFloat', 'UCurveTable', 'FStreamableManager', 'UNetConnection', 'UActorChannel', 'AGameSession', 'AGameNetworkManager', 'UNetPushModelHelpers', 'USplineComponent', 'USplineMeshComponent', 'UDecalComponent', 'UInstancedStaticMeshComponent', 'USoundSubmix', 'USoundAttenuation', 'UDirectionalLightComponent', 'UPointLightComponent', 'USkyLightComponent', 'USkyAtmosphereComponent', 'UExponentialHeightFogComponent', 'UTickableWorldSubsystem', 'UTimelineComponent', 'UAnimNotify', 'UAnimNotifyState', 'USpotLightComponent', 'URectLightComponent', 'UVolumetricCloudComponent', 'USceneCaptureComponent2D', 'UTextureRenderTarget2D', 'UTexture2D', 'UMaterialParameterCollection', 'UHierarchicalInstancedStaticMeshComponent', 'ULocalPlayerSubsystem', 'UEngineSubsystem', 'UChildActorComponent', 'UFloatingPawnMovement', 'URotatingMovementComponent', 'ATriggerBox', 'APlayerStart', 'ULevelStreamingDynamic', 'UDamageType', 'UGameUserSettings', 'UPlayerInput', 'ULocalPlayer', 'UForceFeedbackEffect', 'ASpectatorPawn', 'UCheatManager', 'UMovementComponent', 'UNavMovementComponent', 'UPawnMovementComponent', 'AGameMode', 'AGameState', 'AWorldSettings', 'APhysicsVolume', 'APainCausingVolume', 'ATriggerVolume', 'ABlockingVolume', 'UCameraModifier', 'UInterpToMovementComponent', 'FStreamableHandle', 'FUniqueNetIdRepl', 'UChannel', 'UChildConnection', 'FRepMovement'],
   },
   {
     name: 'Core',
@@ -16,7 +16,7 @@ export const MODULES = [
     accent: 'cyan',
     summary: 'Low-level C++ foundations: math types (FVector, FRotator, FTransform), containers (TArray, TMap, TSet), strings (FString, FName, FText), smart pointers, logging, and threading.',
     whenToAdd: 'Included by default in every Unreal C++ project template.',
-    keyClasses: ['FVector', 'FRotator', 'FTransform', 'TArray', 'FName', 'FText', 'TSharedPtr', 'FFileHelper', 'FPaths', 'FConfigCacheIni', 'TMap', 'FQuat', 'FLinearColor', 'FBox', 'FGuid'],
+    keyClasses: ['FVector', 'FRotator', 'FTransform', 'TArray', 'FName', 'FText', 'TSharedPtr', 'FFileHelper', 'FPaths', 'FConfigCacheIni', 'TMap', 'FQuat', 'FLinearColor', 'FBox', 'FGuid', 'FTask', 'FRunnable', 'FRunnableThread', 'FCriticalSection', 'FScopeLock', 'FAsyncTask'],
   },
   {
     name: 'CoreUObject',
@@ -25,7 +25,7 @@ export const MODULES = [
     accent: 'violet',
     summary: "Unreal's reflection, garbage collection, and serialization layer: UObject, UClass, UPROPERTY/UFUNCTION reflection, soft object pointers, and asset loading.",
     whenToAdd: 'Included by default in every Unreal C++ project template.',
-    keyClasses: ['UObject', 'UClass', 'FSoftObjectPath', 'TSoftObjectPtr', 'TSubclassOf', 'UObject', 'FSoftObjectPath', 'FPrimaryAssetId'],
+    keyClasses: ['UObject', 'UClass', 'FSoftObjectPath', 'TSoftObjectPtr', 'TSubclassOf', 'UObject', 'FSoftObjectPath', 'FPrimaryAssetId', 'FGCObject', 'TScriptInterface', 'FInstancedStruct', 'FNetBitWriter'],
   },
   {
     name: 'EnhancedInput',
@@ -43,7 +43,7 @@ export const MODULES = [
     accent: 'teal',
     summary: 'Unreal Motion Graphics — the designer-friendly HUD and menu system built on top of Slate (UUserWidget, panels, buttons, text blocks, progress bars, animations).',
     whenToAdd: 'Add "UMG" (and usually "Slate", "SlateCore") when creating or driving widgets from C++.',
-    keyClasses: ['UUserWidget', 'UWidget', 'UButton', 'UTextBlock', 'UProgressBar', 'UCanvasPanel', 'UVerticalBox', 'UHorizontalBox', 'UOverlay', 'UImage', 'UScrollBox', 'UWidgetSwitcher', 'USlider', 'UWidgetComponent', 'UTileView', 'UDragDropOperation', 'UUserObjectListEntry', 'UWidgetAnimation', 'UCheckBox', 'UEditableTextBox', 'UComboBoxString'],
+    keyClasses: ['UUserWidget', 'UWidget', 'UButton', 'UTextBlock', 'UProgressBar', 'UCanvasPanel', 'UVerticalBox', 'UHorizontalBox', 'UOverlay', 'UImage', 'UScrollBox', 'UWidgetSwitcher', 'USlider', 'UWidgetComponent', 'UTileView', 'UDragDropOperation', 'UUserObjectListEntry', 'UWidgetAnimation', 'UCheckBox', 'UEditableTextBox', 'UComboBoxString', 'URichTextBlock', 'URetainerBox', 'UInvalidationBox', 'UMenuAnchor', 'UExpandableArea', 'UWidgetLayoutLibrary', 'UBackgroundBlur'],
   },
   {
     name: 'CommonUI',
@@ -61,7 +61,7 @@ export const MODULES = [
     accent: 'teal',
     summary: "Core C++ Slate widget primitives, layout geometry, styling, brushes, and input events powering both the Unreal Editor UI and UMG's rendering layer.",
     whenToAdd: 'Add "Slate" and "SlateCore" when authoring custom SCompoundWidget subclasses or Editor panels in C++.',
-    keyClasses: ['SCompoundWidget'],
+    keyClasses: ['SCompoundWidget', 'SVerticalBox', 'SHorizontalBox', 'FReply'],
   },
   {
     name: 'AIModule',
@@ -79,7 +79,7 @@ export const MODULES = [
     accent: 'orange',
     summary: "UE 5.9's actor/AI gameplay integration for StateTree, providing UStateTreeComponent and Gameplay schemas for NPCs and interactive actors.",
     whenToAdd: 'Enable the GameplayStateTree plugin and add "GameplayStateTreeModule" and "StateTreeModule" to Build.cs.',
-    keyClasses: ['UStateTreeComponent'],
+    keyClasses: ['UStateTreeComponent', 'UStateTreeAIComponent'],
   },
   {
     name: 'StateTreeModule',
@@ -88,7 +88,7 @@ export const MODULES = [
     accent: 'indigo',
     summary: 'Core compiled UStateTree asset, schemas, tasks, evaluators, conditions, and property bindings shared across Actor AI, Smart Objects, and Mass Entity crowds.',
     whenToAdd: 'Enable the StateTree plugin and add "StateTreeModule" to Build.cs.',
-    keyClasses: ['UStateTree'],
+    keyClasses: ['UStateTree', 'FStateTreeExecutionContext', 'FStateTreeTaskCommonBase', 'FStateTreeConditionCommonBase', 'FStateTreeEvaluatorCommonBase'],
   },
   {
     name: 'NavigationSystem',
@@ -169,7 +169,7 @@ export const MODULES = [
     accent: 'emerald',
     summary: 'Procedural Content Generation Framework — node-graph biome scattering, spline roads, hierarchical World Partition generation, GPU compute PCG, and custom Blueprint/C++ elements.',
     whenToAdd: 'Enable the PCG plugin and add "PCG" to Build.cs when triggering graphs or authoring custom PCG elements in C++.',
-    keyClasses: ['UPCGComponent', 'UPCGGraph', 'UPCGBlueprintElement'],
+    keyClasses: ['UPCGComponent', 'UPCGGraph', 'UPCGBlueprintElement', 'UPCGData', 'UPCGPointData', 'UPCGSettings', 'UPCGMetadata', 'UPCGSplineData'],
   },
   {
     name: 'Landscape',
@@ -259,7 +259,7 @@ export const MODULES = [
     accent: 'blue',
     summary: 'High-scale spatial replication driver replacing the default actor-list loop for large multiplayer worlds (50–200+ players) via grid and relevance graph nodes.',
     whenToAdd: 'Enable the ReplicationGraph plugin and add "ReplicationGraph" to Build.cs when implementing a custom UReplicationGraph subclass.',
-    keyClasses: ['UReplicationGraph'],
+    keyClasses: ['UReplicationGraph', 'UNetReplicationGraphConnection'],
   },
   {
     name: 'OnlineSubsystemUtils',
@@ -268,7 +268,7 @@ export const MODULES = [
     accent: 'blue',
     summary: 'Online Beacons (AOnlineBeaconHost/Client), party reservation hosts, Blueprint online session callbacks, and IP net-driver utilities.',
     whenToAdd: 'Add "OnlineSubsystemUtils" to Build.cs when using Online Beacons or Blueprint-exposed Online Subsystem helpers.',
-    keyClasses: ['AOnlineBeaconHost'],
+    keyClasses: ['AOnlineBeaconHost', 'UIpNetDriver'],
   },
   {
     name: 'ProceduralMeshComponent',
@@ -277,7 +277,7 @@ export const MODULES = [
     accent: 'emerald',
     summary: 'Runtime procedural geometry component that constructs renderable meshes and async Chaos collision directly from vertex, triangle, normal, and UV arrays.',
     whenToAdd: 'Enable the ProceduralMeshComponent plugin and add "ProceduralMeshComponent" to Build.cs.',
-    keyClasses: ['UProceduralMeshComponent'],
+    keyClasses: ['UProceduralMeshComponent', 'UKismetProceduralMeshLibrary'],
   },
   {
     name: 'GeometryFramework',
@@ -286,7 +286,7 @@ export const MODULES = [
     accent: 'emerald',
     summary: 'Modern UE 5 dynamic mesh runtime (UDynamicMesh, UDynamicMeshComponent) powering Geometry Script booleans, sculpting, remeshing, and runtime mesh edits.',
     whenToAdd: 'Add "GeometryFramework" (and "GeometryScriptingCore" for Geometry Script) to Build.cs.',
-    keyClasses: ['UDynamicMeshComponent', 'UDynamicMesh'],
+    keyClasses: ['UDynamicMeshComponent', 'UDynamicMesh', 'ADynamicMeshActor', 'UDynamicMeshPool'],
   },
   {
     name: 'SmartObjectsModule',
@@ -467,5 +467,50 @@ export const MODULES = [
     summary: 'Managed editor-lifetime singleton framework (UEditorSubsystem) for building Blueprint- and Python-accessible custom Unreal Editor tools.',
     whenToAdd: 'Add "EditorSubsystem" to your Editor-only module Build.cs when subclassing UEditorSubsystem.',
     keyClasses: ['UEditorSubsystem'],
+  },
+  {
+    name: 'GeometryCore',
+    buildCs: 'GeometryCore',
+    area: 'Runtime',
+    accent: 'emerald',
+    summary: 'Low-level geometry library: FDynamicMesh3 triangle meshes, spatial queries, mesh booleans, remeshing, and UV/normal algorithms used by Geometry Script and the Modeling tools.',
+    whenToAdd: 'Add "GeometryCore" to Build.cs when working directly with FDynamicMesh3 in C++.',
+    keyClasses: ['FDynamicMesh3'],
+  },
+  {
+    name: 'GeometryScriptingCore',
+    buildCs: 'GeometryScriptingCore',
+    area: 'Plugins',
+    accent: 'emerald',
+    summary: 'Geometry Script function libraries for generating, editing, boolean-cutting, and UV/normal processing of UDynamicMesh objects from Blueprints and C++.',
+    whenToAdd: 'Enable the Geometry Script plugin and add "GeometryScriptingCore" (plus "GeometryFramework") to Build.cs.',
+    keyClasses: ['UGeometryScriptLibrary_MeshPrimitiveFunctions', 'UGeometryScriptLibrary_MeshBooleanFunctions', 'UGeometryScriptLibrary_MeshBasicEditFunctions', 'UGeometryScriptLibrary_MeshNormalsFunctions', 'UGeometryScriptLibrary_MeshUVFunctions'],
+  },
+  {
+    name: 'MeshDescription',
+    buildCs: 'MeshDescription',
+    area: 'Runtime',
+    accent: 'emerald',
+    summary: 'Polygon mesh description format (FMeshDescription) used as the source mesh data of static meshes and by mesh importers.',
+    whenToAdd: 'Add "MeshDescription" (and "StaticMeshDescription" for FStaticMeshAttributes) to Build.cs when building or editing mesh descriptions.',
+    keyClasses: ['FMeshDescription'],
+  },
+  {
+    name: 'NetCore',
+    buildCs: 'NetCore',
+    area: 'Runtime',
+    accent: 'blue',
+    summary: 'Core networking utilities shared by replication systems, including FFastArraySerializer delta-replicated arrays.',
+    whenToAdd: 'Add "NetCore" to Build.cs when using FFastArraySerializer or NetCore serialization helpers.',
+    keyClasses: ['FFastArraySerializer', 'FFastArraySerializerItem'],
+  },
+  {
+    name: 'IrisCore',
+    buildCs: 'IrisCore',
+    area: 'Runtime',
+    accent: 'blue',
+    summary: 'Iris replication system (UReplicationSystem): scalable, filter- and priority-driven replication of networked objects.',
+    whenToAdd: 'Add "IrisCore" to Build.cs when calling the Iris replication system directly.',
+    keyClasses: ['UReplicationSystem'],
   },
 ];
