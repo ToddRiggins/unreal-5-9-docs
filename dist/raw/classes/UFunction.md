@@ -15,8 +15,8 @@ UFunction is how Unreal represents callable functions in the reflection system. 
 
 ## Key Properties
 
-- `undefined` (`undefined`): undefined
-- `undefined` (`undefined`): undefined
+- `FunctionFlags` (`EFunctionFlags`): Flags such as FUNC_BlueprintCallable, FUNC_Native, FUNC_BlueprintEvent, or FUNC_Net.
+- `NumParms` (`uint8`): Number of reflected parameters (including return value).
 
 ## Core Functions
 

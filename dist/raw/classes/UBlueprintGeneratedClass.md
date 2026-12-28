@@ -15,8 +15,8 @@ When you press Compile in the Blueprint Editor (or cook assets for a build), the
 
 ## Key Properties
 
-- `undefined` (`undefined`): undefined
-- `undefined` (`undefined`): undefined
+- `SimpleConstructionScript` (`TObjectPtr<USimpleConstructionScript>`): Template tree of components added in the Blueprint Components panel.
+- `InheritableComponentHandler` (`TObjectPtr<UInheritableComponentHandler>`): Stores overrides for components inherited from a parent Blueprint class.
 
 ## Core Functions
 

@@ -15,8 +15,8 @@ Every reflected C++ UCLASS and every compiled Blueprint has a single UClass obje
 
 ## Key Properties
 
-- `undefined` (`undefined`): undefined
-- `undefined` (`undefined`): undefined
+- `ClassFlags` (`EClassFlags`): Bitmask describing class traits such as Abstract, Config, Native, or Deprecated.
+- `ClassDefaultObject` (`TObjectPtr<UObject>`): The shared template instance holding default property values for this class.
 
 ## Core Functions
 

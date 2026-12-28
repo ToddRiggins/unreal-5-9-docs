@@ -15,8 +15,8 @@ export const REFLECTION_COMPILATION = [
     overview: 'Every reflected C++ UCLASS and every compiled Blueprint has a single UClass object in memory. UClass describes the class inheritance chain, its reflected properties and functions, and its Class Default Object (CDO)—the template instance that stores default property values. When you pass TSubclassOf<AActor> to SpawnActor or check IsA<APawn>(), you are working with UClass pointers.',
     whenToUse: 'Use UClass (and the type-safe wrapper TSubclassOf<T>) whenever C++ needs to spawn a Blueprint subclass, inspect default property values before spawning, or look up reflected functions and inheritance relationships at runtime.',
     properties: [
-      ['ClassFlags (EClassFlags)', 'Bitmask describing class traits such as Abstract, Config, Native, or Deprecated.'],
-      ['ClassDefaultObject (TObjectPtr<UObject>)', 'The shared template instance holding default property values for this class.'],
+      { name: 'ClassFlags', type: 'EClassFlags', desc: 'Bitmask describing class traits such as Abstract, Config, Native, or Deprecated.' },
+      { name: 'ClassDefaultObject', type: 'TObjectPtr<UObject>', desc: 'The shared template instance holding default property values for this class.' },
     ],
     lifecycle: [],
     functions: [
@@ -77,7 +77,8 @@ export const REFLECTION_COMPILATION = [
     UE_LOG(LogTemp, Log, TEXT("Hierarchy: %s"), *Cls->GetName());
 }`
       }
-    ]
+    ],
+    related: ['UFunction', 'UBlueprintGeneratedClass', 'UStruct', 'UField', 'UObject'],
   },
   {
     name: 'UFunction',
@@ -94,8 +95,8 @@ export const REFLECTION_COMPILATION = [
     overview: 'UFunction is how Unreal represents callable functions in the reflection system. For C++ UFUNCTIONs, UHT generates a native thunk pointer so the Blueprint VM can unpack parameters and call your compiled C++ code. For Blueprint functions and events, the Blueprint compiler stores executable VM bytecode directly inside the UFunction Script array.',
     whenToUse: 'Use UFunction when writing editor tools, reflection-driven systems, dynamic delegate bindings, or debugging how the Blueprint VM invokes native or scripted functions.',
     properties: [
-      ['FunctionFlags (EFunctionFlags)', 'Flags such as FUNC_BlueprintCallable, FUNC_Native, FUNC_BlueprintEvent, or FUNC_Net.'],
-      ['NumParms (uint8)', 'Number of reflected parameters (including return value).'],
+      { name: 'FunctionFlags', type: 'EFunctionFlags', desc: 'Flags such as FUNC_BlueprintCallable, FUNC_Native, FUNC_BlueprintEvent, or FUNC_Net.' },
+      { name: 'NumParms', type: 'uint8', desc: 'Number of reflected parameters (including return value).' },
     ],
     lifecycle: [],
     functions: [
@@ -157,7 +158,8 @@ export const REFLECTION_COMPILATION = [
     UE_LOG(LogTemp, Log, TEXT("Uses native C++ thunk: %d"), bHasNativeThunk);
 }`
       }
-    ]
+    ],
+    related: ['UClass', 'UStruct', 'UField'],
   },
   {
     name: 'UBlueprintGeneratedClass',
@@ -174,8 +176,8 @@ export const REFLECTION_COMPILATION = [
     overview: 'When you press Compile in the Blueprint Editor (or cook assets for a build), the Kismet/Blueprint compiler turns your visual node graph into a UBlueprintGeneratedClass. In a cooked game build, the editor-only UBlueprint asset and visual UEdGraph nodes are stripped away, leaving UBlueprintGeneratedClass as the lightweight runtime class that spawns actors, instantiates components via SimpleConstructionScript, and executes Blueprint bytecode.',
     whenToUse: 'Use UBlueprintGeneratedClass when inspecting whether a class came from a Blueprint, auditing cooked Blueprint assets, or understanding how Blueprint actors construct components at runtime.',
     properties: [
-      ['SimpleConstructionScript (TObjectPtr<USimpleConstructionScript>)', 'Template tree of components added in the Blueprint Components panel.'],
-      ['InheritableComponentHandler (TObjectPtr<UInheritableComponentHandler>)', 'Stores overrides for components inherited from a parent Blueprint class.'],
+      { name: 'SimpleConstructionScript', type: 'TObjectPtr<USimpleConstructionScript>', desc: 'Template tree of components added in the Blueprint Components panel.' },
+      { name: 'InheritableComponentHandler', type: 'TObjectPtr<UInheritableComponentHandler>', desc: 'Stores overrides for components inherited from a parent Blueprint class.' },
     ],
     lifecycle: [],
     functions: [
@@ -241,7 +243,8 @@ if (UBlueprintGeneratedClass* BPGC = Cast<UBlueprintGeneratedClass>(Actor->GetCl
 }
 #endif`
       }
-    ]
+    ],
+    related: ['UClass', 'UFunction', 'UStruct'],
   },
   {
     name: 'UInterface',
@@ -322,7 +325,8 @@ if (FocusedTarget.GetObject())
     IInteractable::Execute_OnInteract(FocusedTarget.GetObject(), this);
 }`
       }
-    ]
+    ],
+    related: ['UClass', 'TScriptInterface', 'UObject'],
   },
   {
     name: 'UStruct',
@@ -339,8 +343,8 @@ if (FocusedTarget.GetObject())
     overview: 'UStruct is the shared foundation behind every reflected composite type in Unreal: UClass (objects), UScriptStruct (USTRUCT value types), and UFunction (callable parameter frames). It stores the inheritance pointer (SuperStruct), byte size, and property descriptors that power serialization, Blueprint pin generation, Details panel editing, and garbage collection.',
     whenToUse: 'Use UStruct when iterating over reflected properties with TFieldIterator<FProperty>, writing generic serialization/inspection tools, or querying USTRUCT metadata.',
     properties: [
-      ['PropertiesSize (int32)', 'Total size in bytes of the reflected struct or class layout.'],
-      ['ChildProperties (FField*)', 'Head of the linked list of FProperty fields declared on this struct.'],
+      { name: 'PropertiesSize', type: 'int32', desc: 'Total size in bytes of the reflected struct or class layout.' },
+      { name: 'ChildProperties', type: 'FField*', desc: 'Head of the linked list of FProperty fields declared on this struct.' },
     ],
     lifecycle: [],
     functions: [
@@ -398,7 +402,8 @@ if (FocusedTarget.GetObject())
     UE_LOG(LogTemp, Log, TEXT("Field: %s (%s)"), *It->GetName(), *It->GetCPPType());
 }`
       }
-    ]
+    ],
+    related: ['UClass', 'UField', 'FInstancedStruct', 'UEnum'],
   },
   {
     name: 'UEnum',
@@ -467,7 +472,8 @@ for (int32 i = 0; i < EnumObj->NumEnums() - 1; ++i)
     UE_LOG(LogTemp, Log, TEXT("Slot %d: %s"), i, *EnumObj->GetNameStringByIndex(i));
 }`
       }
-    ]
+    ],
+    related: ['UField', 'UStruct'],
   },
   {
     name: 'UPackage',
@@ -536,7 +542,8 @@ WeaponData->MarkPackageDirty();`
     UE_LOG(LogTemp, Log, TEXT("%s is map: %d"), *Pkg->GetPathName(), Pkg->ContainsMap());
 }`
       }
-    ]
+    ],
+    related: ['UObject', 'UClass'],
   },
   {
     name: 'UField',
@@ -553,7 +560,7 @@ WeaponData->MarkPackageDirty();`
     overview: 'UField sits right above UStruct and UEnum in the CoreUObject reflection hierarchy. Every UCLASS, USTRUCT, UFUNCTION, and UENUM inherits from UField. In the editor, UField stores the key-value metadata parsed by UHT from meta = (...) specifiers, powering tooltips, Blueprint categories, and custom editor tooling.',
     whenToUse: 'Use UField in editor utilities, validation scripts, or reflection browsers when you need to read DisplayName, ToolTip, or custom UHT meta = (...) tags off a class, struct, function, or enum.',
     properties: [
-      ['Next (TObjectPtr<UField>)', 'Pointer to the next UField in a linked list of child fields (such as functions on a class).'],
+      { name: 'Next', type: 'TObjectPtr<UField>', desc: 'Pointer to the next UField in a linked list of child fields (such as functions on a class).' },
     ],
     lifecycle: [],
     functions: [
@@ -617,6 +624,7 @@ if (UFunction* Fn = MyClass->FindFunctionByName(TEXT("FireWeapon")))
 }
 #endif`
       }
-    ]
+    ],
+    related: ['UStruct', 'UEnum', 'UClass'],
   }
 ];

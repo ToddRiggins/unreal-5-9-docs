@@ -842,12 +842,26 @@ export function classRefDetailPage({ cls, classByName, renderCode }) {
     </div>
   </section>` : '';
 
+  // Related Classes: link c.related entries that have their own class reference page.
+  const relatedClassNames = [...new Set((cls.related || []).filter(n => typeof n === 'string' && n !== cls.name && classByName && classByName.has(n)))];
+  const relatedClassesHtml = relatedClassNames.length ? `
+  <section class="cref-block" id="related-classes">
+    <h2>Related Classes</h2>
+    <div class="cref-related-links">
+      ${relatedClassNames.map(n => {
+        const rc = classByName.get(n);
+        return `<a class="cref-related-chip cref-related-class-chip" href="../${esc(n)}/" title="${esc(rc.oneLiner || n)}">${icon('braces', 'icon icon-sm')} ${esc(n)} <span class="cref-related-class-module">${esc(rc.module || '')}</span></a>`;
+      }).join('')}
+    </div>
+  </section>` : '';
+
   const tocItems = [
     { id: 'overview', label: 'Overview & When to Use' },
     ...(cls.properties?.length ? [{ id: 'properties', label: 'Key Properties' }] : []),
     ...(cls.lifecycle?.length ? [{ id: 'lifecycle', label: 'Lifecycle Events' }] : []),
     { id: 'functions', label: `Functions (${cls.functions.length})` },
     ...cls.functions.map(fn => ({ id: slugifyFn(fn.name), label: fn.name, sub: true })),
+    ...(relatedClassNames.length ? [{ id: 'related-classes', label: 'Related Classes' }] : []),
     ...(cls.relatedGuides?.length ? [{ id: 'related', label: 'Related Guides' }] : []),
   ];
 
@@ -927,6 +941,7 @@ ${topbar({ prefix, active: 'classes', page: 'classes' })}
       ${functionsHtml}
     </section>
 
+    ${relatedClassesHtml}
     ${relatedHtml}
   </div>
 

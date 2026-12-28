@@ -1592,6 +1592,15 @@ html.report-open, html.report-open body { overflow: hidden; }
   font-size: 13.5px; font-weight: 600;
 }
 .cref-related-chip:hover { border-color: var(--cyan); color: var(--cyan); text-decoration: none; }
+.cref-related-class-chip { font-family: var(--font-mono, 'JetBrains Mono Variable', monospace); }
+.cref-related-class-module {
+  font-family: var(--font-sans, inherit); font-size: 11.5px; font-weight: 600;
+  padding: 2px 7px; border-radius: 999px; background: var(--surface-hover); color: var(--muted);
+  border: 1px solid var(--border);
+}
+:root[data-theme='light'] .cref-related-chip { background: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+:root[data-theme='light'] .cref-related-chip:hover { border-color: #0369a1; color: #0369a1; }
+:root[data-theme='light'] .cref-related-class-module { background: #e0f2fe; color: #0c4a6e; border-color: #bae6fd; }
 .cref-back-row { display: flex; flex-wrap: wrap; gap: 10px; }
 
 /* Light theme contrast overrides for Class Reference */

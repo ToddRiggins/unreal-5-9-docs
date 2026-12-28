@@ -15,8 +15,8 @@ UStruct is the shared foundation behind every reflected composite type in Unreal
 
 ## Key Properties
 
-- `undefined` (`undefined`): undefined
-- `undefined` (`undefined`): undefined
+- `PropertiesSize` (`int32`): Total size in bytes of the reflected struct or class layout.
+- `ChildProperties` (`FField*`): Head of the linked list of FProperty fields declared on this struct.
 
 ## Core Functions
 

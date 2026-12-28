@@ -15,7 +15,7 @@ UField sits right above UStruct and UEnum in the CoreUObject reflection hierarch
 
 ## Key Properties
 
-- `undefined` (`undefined`): undefined
+- `Next` (`TObjectPtr<UField>`): Pointer to the next UField in a linked list of child fields (such as functions on a class).
 
 ## Core Functions
 

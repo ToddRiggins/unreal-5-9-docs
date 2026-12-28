@@ -1,4 +1,4 @@
-// Master Class & Module Reference Registry (Waves 1–8 plus Learning Path & Reflection Essentials — 378 Core UE 5.9 Classes)
+// Master Class & Module Reference Registry (Waves 1–9 plus Learning Path & Reflection Essentials — 418 Core UE 5.9 Classes)
 import { MODULES } from './modules.mjs';
 import { CORE_ACTORS } from './core-actors.mjs';
 import { COMPONENTS_BASE } from './components-base.mjs';
@@ -50,6 +50,10 @@ import { WAVE8_UMG_SLATE_POLISH } from './wave8-umg-slate-polish.mjs';
 import { WAVE8_ASYNC_THREADING_STREAMING } from './wave8-async-threading-streaming.mjs';
 import { WAVE8_MULTIPLAYER_IRIS } from './wave8-multiplayer-iris.mjs';
 import { WAVE8_STATETREE_PCG } from './wave8-statetree-pcg.mjs';
+import { WAVE9_CHAOS_VEHICLES_PHYSICS } from './wave9-chaos-vehicles-physics.mjs';
+import { WAVE9_SEQUENCER_MOVIE_RENDER_GRAPH } from './wave9-sequencer-movie-render-graph.mjs';
+import { WAVE9_RENDERING_RDG_SHADERS } from './wave9-rendering-rdg-shaders.mjs';
+import { WAVE9_LANDSCAPE_VOXEL_XR } from './wave9-landscape-voxel-xr.mjs';
 
 export { MODULES };
 
@@ -104,6 +108,10 @@ export const CLASS_CATEGORIES = [
   { id: 'wave8-async-threading-streaming', label: 'C++ Async, Threading & Asset Streaming', accent: 'cyan' },
   { id: 'wave8-multiplayer-iris', label: 'Multiplayer Deep-Dive & Iris Replication', accent: 'blue' },
   { id: 'wave8-statetree-pcg', label: 'StateTree & PCG Deep-Dive', accent: 'indigo' },
+  { id: 'wave9-chaos-vehicles-physics', label: 'Chaos Vehicles, Cloth & Physics Control', accent: 'red' },
+  { id: 'wave9-sequencer-movie-render-graph', label: 'Sequencer & Movie Render Graph', accent: 'amber' },
+  { id: 'wave9-rendering-rdg-shaders', label: 'Rendering, RDG & Custom Shaders', accent: 'violet' },
+  { id: 'wave9-landscape-voxel-xr', label: 'Landscape, Voxel Geometry Script & XR', accent: 'emerald' },
 ];
 
 export const CLASSES = [
@@ -157,6 +165,10 @@ export const CLASSES = [
   ...WAVE8_ASYNC_THREADING_STREAMING,
   ...WAVE8_MULTIPLAYER_IRIS,
   ...WAVE8_STATETREE_PCG,
+  ...WAVE9_CHAOS_VEHICLES_PHYSICS,
+  ...WAVE9_SEQUENCER_MOVIE_RENDER_GRAPH,
+  ...WAVE9_RENDERING_RDG_SHADERS,
+  ...WAVE9_LANDSCAPE_VOXEL_XR,
 ];
 
 export const CLASS_BY_NAME = new Map(CLASSES.map((c) => [c.name, c]));

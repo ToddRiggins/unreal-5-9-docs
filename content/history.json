@@ -1,6 +1,101 @@
 [
   {
     "date": "2026-12-28",
+    "title": "Class Reference Wave 9: 40 new classes for Chaos vehicles, cloth & physics control, Sequencer & Movie Render Graph, rendering/RDG & shaders, and Landscape, voxel Geometry Script & XR (418 total)",
+    "summary": "Expanded the Class & Module Reference from 378 to 418 classes with four new categories: Chaos Vehicles, Cloth & Physics Control; Sequencer & Movie Render Graph; Rendering, RDG & Custom Shaders; and Landscape, Voxel Geometry Script & XR. Added ten newly represented modules (ChaosVehicles, PhysicsControl, ClothingSystemRuntimeInterface, ChaosCloth, MovieScene, MovieRenderPipelineCore, RenderCore, RHI, HeadMountedDisplay, XRBase) for 67 modules total. Also fixed blank property names on the reflection class pages and added clickable Related Classes links to every class page.",
+    "changes": [
+      {
+        "href": "api/classes/",
+        "title": "Class & Module Reference",
+        "label": "Added 40 Wave 9 class pages (418 total) across four new categories, and added ChaosVehicles, PhysicsControl, ClothingSystemRuntimeInterface, ChaosCloth, MovieScene, MovieRenderPipelineCore, RenderCore, RHI, HeadMountedDisplay, and XRBase to the Major Modules list (67 modules)."
+      },
+      {
+        "href": "api/classes/AWheeledVehiclePawn/",
+        "title": "AWheeledVehiclePawn",
+        "label": "Chaos Vehicles, Cloth & Physics Control (10): AWheeledVehiclePawn, UChaosWheeledVehicleMovementComponent, UChaosVehicleWheel, UPhysicsControlComponent, UPhysicalAnimationComponent, FCollisionQueryParams, UClothingAssetBase, UChaosClothingSimulationFactory, UChaosDestructionListener, and UPhysicsThrusterComponent (which fills the slot of URadialForceComponent, already documented)."
+      },
+      {
+        "href": "api/classes/UPhysicsControlComponent/",
+        "title": "UPhysicsControlComponent",
+        "label": "Physics Control and physical animation: UPhysicsControlComponent drives active ragdolls and hit reactions, and UPhysicalAnimationComponent blends animation with physics on skeletal meshes."
+      },
+      {
+        "href": "api/classes/UMovieGraphPipeline/",
+        "title": "UMovieGraphPipeline",
+        "label": "Sequencer & Movie Render Graph (10): UMovieScene, UMovieSceneSequence, UMovieSceneSequencePlayer, UMovieSceneTrack, UMovieSceneSection, UMovieSceneBindingOverrides, UMovieGraphPipeline, UMovieGraphConfig, UMoviePipelineQueue, and UMoviePipelineExecutorBase. UMovieSceneSequence fills the slot of UMovieRenderPipelineSubsystem, which is not a UE 5.9 class."
+      },
+      {
+        "href": "api/classes/UMovieScene/",
+        "title": "UMovieScene",
+        "label": "Sequencer timeline data: UMovieScene, its tracks and sections, the sequence player, and binding overrides for rebinding cutscene actors at runtime."
+      },
+      {
+        "href": "api/classes/FRDGBuilder/",
+        "title": "FRDGBuilder",
+        "label": "Rendering, RDG & Custom Shaders (10): FRDGBuilder, FRDGTexture, FGlobalShader, FSceneViewExtensionBase, UCanvasRenderTarget2D, FTextureRenderTargetResource, FVertexFactory, FRHICommandListImmediate, UMaterialExpressionCustom, and FPrimitiveSceneProxy. FRDGTexture fills the slot of UTickableWorldSubsystem, already documented."
+      },
+      {
+        "href": "api/classes/UGeometryScriptLibrary_MeshVoxelFunctions/",
+        "title": "UGeometryScriptLibrary_MeshVoxelFunctions",
+        "label": "Landscape, Voxel Geometry Script & XR (10): ALandscapeProxy, ULandscapeComponent, ULandscapeLayerInfoObject, UGeometryScriptLibrary_MeshVoxelFunctions, UGeometryScriptLibrary_RemeshingFunctions, UGeometryScriptLibrary_CollisionFunctions, UHeadMountedDisplayFunctionLibrary, UMotionControllerComponent, UXRDeviceVisualizationComponent, and IXRTrackingSystem. ALandscapeProxy fills the slot of ALandscape, already documented."
+      },
+      {
+        "href": "api/classes/UHeadMountedDisplayFunctionLibrary/",
+        "title": "UHeadMountedDisplayFunctionLibrary",
+        "label": "XR: UHeadMountedDisplayFunctionLibrary, UMotionControllerComponent, UXRDeviceVisualizationComponent, and IXRTrackingSystem for headset and controller tracking."
+      },
+      {
+        "href": "api/classes/UClass/",
+        "title": "UClass",
+        "label": "Fixed the reflection class pages (UClass, UFunction, UBlueprintGeneratedClass, UStruct, UField) so their Key Properties show names and types instead of blank labels."
+      },
+      {
+        "href": "api/classes/FDynamicMesh3/",
+        "title": "FDynamicMesh3",
+        "label": "Every class reference page now ends with a clickable Related Classes section linking to the other documented classes listed in its related list."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Class & Module Reference (418 Classes)",
+        "url": "https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/"
+      },
+      {
+        "title": "AWheeledVehiclePawn — Class Reference",
+        "url": "https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/AWheeledVehiclePawn/"
+      },
+      {
+        "title": "UMovieGraphPipeline — Class Reference",
+        "url": "https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UMovieGraphPipeline/"
+      },
+      {
+        "title": "FRDGBuilder — Class Reference",
+        "url": "https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FRDGBuilder/"
+      },
+      {
+        "title": "UGeometryScriptLibrary_MeshVoxelFunctions — Class Reference",
+        "url": "https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UGeometryScriptLibrary_MeshVoxelFunctions/"
+      },
+      {
+        "title": "UClass — Class Reference",
+        "url": "https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UClass/"
+      },
+      {
+        "title": "Epic API: AWheeledVehiclePawn (UE 5.9)",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/ChaosVehicles/AWheeledVehiclePawn?application_version=5.9"
+      },
+      {
+        "title": "Epic API: UMovieGraphPipeline (UE 5.9)",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/MovieRenderPipelineCore/UMovieGraphPipeline?application_version=5.9"
+      },
+      {
+        "title": "Epic API: FRDGBuilder (UE 5.9)",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/RenderCore/FRDGBuilder?application_version=5.9"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-28",
     "title": "Class Reference Wave 8: 50 new classes for procedural mesh, UMG/Slate polish, async & streaming, multiplayer & Iris, and StateTree & PCG (378 total)",
     "summary": "Expanded the Class & Module Reference from 328 to 378 classes with five new categories: Procedural Mesh & Geometry Scripting, UMG Polish & Custom Slate Widgets, C++ Async, Threading & Asset Streaming, Multiplayer Deep-Dive & Iris Replication, and StateTree & PCG Deep-Dive. Added five newly represented modules (GeometryCore, GeometryScriptingCore, MeshDescription, NetCore, IrisCore) for 57 modules total.",
     "changes": [
