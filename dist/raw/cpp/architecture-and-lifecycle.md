@@ -225,3 +225,5 @@ void AOrbSpawner::SpawnOrb()
 - `BeginDestroy` / `FinishDestroy`: non-gameplay resource cleanup only.
 
 Continue with [Strings, Containers & Memory](doc/cpp/strings-containers-memory) for ownership details, [Delegates, Interfaces & Subsystems](doc/cpp/delegates-interfaces) for event-driven alternatives to ticking, and [Gameplay Framework](doc/gameplay/framework) for how GameMode, GameState, PlayerController, and Pawn fit into the world.
+
+For larger projects, see [Plugins, Modules & Modular C++ Architecture](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/plugins-modules-architecture/) and [Garbage Collection, Smart Pointers & Crash Prevention](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/garbage-collection-crash-prevention/).

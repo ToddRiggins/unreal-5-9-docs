@@ -1,6 +1,6 @@
 # Unreal 5.9 Docs — Complete Documentation
 
-> Generated 2026-12-28 from 86 verified Unreal Engine 5.9 guides. Canonical site: https://toddriggins.github.io/unreal-5-9-docs/
+> Generated 2026-12-28 from 92 verified Unreal Engine 5.9 guides. Canonical site: https://toddriggins.github.io/unreal-5-9-docs/
 
 ---
 
@@ -7728,6 +7728,8 @@ void AOrbSpawner::SpawnOrb()
 
 Continue with [Strings, Containers & Memory](doc/cpp/strings-containers-memory) for ownership details, [Delegates, Interfaces & Subsystems](doc/cpp/delegates-interfaces) for event-driven alternatives to ticking, and [Gameplay Framework](doc/gameplay/framework) for how GameMode, GameState, PlayerController, and Pawn fit into the world.
 
+For larger projects, see [Plugins, Modules & Modular C++ Architecture](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/plugins-modules-architecture/) and [Garbage Collection, Smart Pointers & Crash Prevention](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/garbage-collection-crash-prevention/).
+
 
 # Strings, Containers & Memory
 
@@ -7969,6 +7971,8 @@ Allocation checklist:
 - Reserve, reuse, and measure.
 
 Next, see [C++ Style & Performance](doc/cpp/performance-style) for how these choices affect frame time, and [UObject, AActor, Components & Lifecycle](doc/cpp/architecture-and-lifecycle) for when objects become reachable and when they are collected.
+
+For deeper lifetime and threading safety, see [Garbage Collection, Smart Pointers & Crash Prevention](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/garbage-collection-crash-prevention/) and [Async Loading, Asset Streaming & Multithreading in C++](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/async-loading-multithreading/).
 
 
 # Delegates, Interfaces & Subsystems
@@ -9789,6 +9793,557 @@ Knowing when to press **Live Coding (`Ctrl+Alt+F11`)** versus closing Unreal Edi
 - [Reflection: UCLASS, UPROPERTY, UFUNCTION & UHT](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/reflection-and-macros/) — full specifier reference and UHT header rules.
 - [Delegates, Interfaces & Subsystems](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/delegates-interfaces/) — deep dive on multicast delegates, native vs. dynamic bindings, and subsystems.
 - [Side-by-Side Blueprint ↔ C++ Pattern Cookbook](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/blueprint-cpp-cookbook/) — compare equivalent gameplay patterns in Blueprint vs. C++.
+
+
+# Plugins, Modules & Modular C++ Architecture in UE 5.9
+
+> How to structure UE 5.9 C++ projects into Runtime/Editor modules, reusable Plugins, Build.cs dependencies, DLL exports, and GameFeatures without circular dependencies.
+
+Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/plugins-modules-architecture/
+Section: C++ Programming
+Updated: 2026-12-28
+
+Small Unreal Engine projects start with a single C++ module (`Source/MyGame`). As your game grows—or when you want to share a voxel library, inventory system, or custom editor tool across projects—splitting your code into **Modules**, **Plugins**, and **Game Features** keeps compile times fast, enforces clean boundaries, and prevents editor-only code from breaking packaged builds.
+
+## 1. Modules vs Plugins vs Game Features
+
+| Layer | Where It Lives | What It Contains | When to Use It |
+| --- | --- | --- | --- |
+| **C++ Module** | `Source/<ModuleName>/` | One `<ModuleName>.Build.cs`, `Public/` & `Private/` C++ code | Separating Runtime vs Editor code, isolating subsystems (e.g., `MyGameCore`, `MyGameUI`, `MyGameEditor`) |
+| **Plugin** | `Plugins/<PluginName>/` | One `.uplugin` descriptor, 0+ C++ modules, optional `Content/` folder | Reusable code/assets shared across projects or cleanly toggled on/off |
+| **Game Feature Plugin** | `Plugins/GameFeatures/<Feature>/` | A plugin loaded/activated dynamically at runtime via [UGameFeatureAction](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UGameFeatureAction/) | DLC, seasonal modes, or modular gameplay packs that inject components/UI without editing base classes |
+
+---
+
+## 2. Anatomy of a C++ Module
+
+Every C++ module has three required pieces:
+
+1. **`Source/MyModule/MyModule.Build.cs`** — tells Unreal Build Tool (UBT) which dependencies to compile and link against.
+2. **`Source/MyModule/Public/MyModule.h` & `Private/MyModule.cpp`** — registers the module with `IMPLEMENT_MODULE` (or `IMPLEMENT_PRIMARY_GAME_MODULE` for your main game module).
+3. **Registration in `.uproject` (or `.uplugin`) and `*.Target.cs`** — tells the engine when to load the module.
+
+### `Build.cs`: Public vs Private Dependencies
+
+```csharp
+// Source/MyInventory/MyInventory.Build.cs
+using UnrealBuildTool;
+
+public class MyInventory : ModuleRules
+{
+    public MyInventory(ReadOnlyTargetRules Target) : base(Target)
+    {
+        PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
+
+        // Types referenced in your Public/ headers go here
+        PublicDependencyModuleNames.AddRange(new string[] {
+            "Core",
+            "CoreUObject",
+            "Engine"
+        });
+
+        // Types used ONLY inside Private/ .cpp files go here
+        PrivateDependencyModuleNames.AddRange(new string[] {
+            "GameplayTags",
+            "UMG",
+            "Slate",
+            "SlateCore"
+        });
+    }
+}
+```
+
+:::tip Keep `PublicDependencyModuleNames` lean
+Anything you put in `PublicDependencyModuleNames` leaks its include paths to every downstream module that depends on yours, slowing down builds and encouraging tight coupling. Use forward declarations (`class UDataAsset;`) in `Public/` headers and keep implementation dependencies in `PrivateDependencyModuleNames`.
+:::
+
+### Module Entry Point (`IModuleInterface`)
+
+```cpp
+// Source/MyInventory/Private/MyInventoryModule.cpp
+#include "Modules/ModuleManager.h"
+
+class FMyInventoryModule : public IModuleInterface
+{
+public:
+    virtual void StartupModule() override
+    {
+        // Register custom delegates, console commands, or editor extensions here
+    }
+
+    virtual void ShutdownModule() override
+    {
+        // Clean up anything registered in StartupModule
+    }
+};
+
+IMPLEMENT_MODULE(FMyInventoryModule, MyInventory)
+```
+
+### DLL Exports: The `MYMODULE_API` Macro
+
+In Editor builds, every module compiles to its own DLL (`.dll` / `.so` / `.dylib`). If another module calls a function or subclasses a class from `MyInventory`, that class or function **must** be exported with `MYINVENTORY_API`:
+
+```cpp
+UCLASS()
+class MYINVENTORY_API UInventoryComponent : public UActorComponent
+{
+    GENERATED_BODY()
+public:
+    void AddItem(FName ItemId, int32 Count);
+};
+```
+
+Forgetting `MYINVENTORY_API` is the #1 cause of `LNK2019: unresolved external symbol` when splitting code into a second module.
+
+---
+
+## 3. Runtime vs Editor Modules (Stopping Packaged Build Crashes)
+
+Never depend on `UnrealEd`, `AssetTools`, or `Blutility` inside a **Runtime** module—packaged games do not ship the Editor, so packaging will fail. Instead, put editor tooling (custom Details panels, Asset Actions, thumbnail renderers) into a dedicated **Editor** module in your `.uproject`:
+
+```json
+{
+  "FileVersion": 3,
+  "EngineAssociation": "5.9",
+  "Modules": [
+    {
+      "Name": "MyGame",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    },
+    {
+      "Name": "MyGameEditor",
+      "Type": "Editor",
+      "LoadingPhase": "PostEngineInit"
+    }
+  ]
+}
+```
+
+Then add `"MyGameEditor"` only to `MyGameEditor.Target.cs` (not `MyGame.Target.cs`):
+
+```csharp
+// Source/MyGameEditor.Target.cs
+ExtraModuleNames.AddRange(new string[] { "MyGame", "MyGameEditor" });
+```
+
+---
+
+## 4. Breaking Circular Dependencies
+
+UBT forbids module A depending on module B while B depends on A. Use these three Unreal patterns to keep your dependency graph a clean DAG (directed acyclic graph):
+
+1. **Shared Core / Types Module:** Put shared structs, enums, Gameplay Tags, and `UInterface` contracts in a leaf module (`MyGameCore`) that both `MyInventory` and `MyUI` depend on.
+2. **Subsystems instead of `GameMode` / `GameInstance` casts:** Put cross-system services in a [UWorldSubsystem](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UWorldSubsystem/), [UGameInstanceSubsystem](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UGameInstanceSubsystem/), [ULocalPlayerSubsystem](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/ULocalPlayerSubsystem/), or [UEngineSubsystem](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UEngineSubsystem/) so modules never need to include your project's `AMyGameMode` header.
+3. **Delegates & Interfaces:** Fire multicast delegates on [UActorComponent](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UActorComponent/) or subsystem classes so UI modules listen without gameplay modules knowing UI exists.
+
+---
+
+## 5. Creating a Reusable Game Plugin (`.uplugin`)
+
+Use **Edit → Plugins → + Add** (choose **Blank** or **Blueprint Library**) to scaffold a plugin under `Plugins/MyVoxelKit/`. Its `.uplugin` descriptor looks like this:
+
+```json
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "1.0",
+  "FriendlyName": "My Voxel Kit",
+  "Description": "Reusable runtime voxel chunk meshing and serialization.",
+  "Category": "Gameplay",
+  "CanContainContent": true,
+  "Modules": [
+    {
+      "Name": "MyVoxelKit",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    },
+    {
+      "Name": "MyVoxelKitEditor",
+      "Type": "Editor",
+      "LoadingPhase": "PostEngineInit"
+    }
+  ],
+  "Plugins": [
+    {
+      "Name": "GeometryScripting",
+      "Enabled": true
+    }
+  ]
+}
+```
+
+- Set `"CanContainContent": true` if the plugin ships materials, meshes, or Widget Blueprints under `Plugins/MyVoxelKit/Content/`.
+- List any plugins your plugin depends on in the `"Plugins"` array so Unreal enables them automatically when you drop the plugin into a new project.
+
+---
+
+## 6. Modular Gameplay & `GameFeatures`
+
+When you want features to **inject** components, input mappings, or abilities into existing characters without editing the base character class, use the **ModularGameplay** and **GameFeatures** plugins:
+
+1. Call `UGameFrameworkComponentManager::AddGameFrameworkComponentReceiver(this)` in your base Pawn or PlayerController (in `PreInitializeComponents`, and `RemoveGameFrameworkComponentReceiver` in `EndPlay`).
+2. Author modular components inheriting from [UPawnComponent](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UPawnComponent/) or [UControllerComponent](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UControllerComponent/).
+3. Register a [UGameFrameworkComponentManager](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UGameFrameworkComponentManager/) component request—or add a `UGameFeatureAction_AddComponents` ([UGameFeatureAction](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UGameFeatureAction/)) inside a Game Feature Data asset—to attach those components automatically whenever matching actors spawn.
+
+```cpp
+#include "Components/GameFrameworkComponentManager.h"
+
+void AMyBaseCharacter::PreInitializeComponents()
+{
+    Super::PreInitializeComponents();
+    UGameFrameworkComponentManager::AddGameFrameworkComponentReceiver(this);
+}
+
+void AMyBaseCharacter::EndPlay(const EEndPlayReason::Type EndPlayReason)
+{
+    UGameFrameworkComponentManager::RemoveGameFrameworkComponentReceiver(this);
+    Super::EndPlay(EndPlayReason);
+}
+```
+
+## Where to go next
+
+- [Build, UBT, Live Coding & Debugging](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/build-debugging/) — fixing linker errors, UHT issues, and Live Coding limits.
+- [Delegates, Interfaces & Subsystems](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/delegates-interfaces/) — decoupled communication across modules.
+- [UObject, AActor, Components & Lifecycle](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/architecture-and-lifecycle/) — initialization order for [UGameInstance](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UGameInstance/) and components.
+
+
+# Async Loading, Asset Streaming & Multithreading in C++
+
+> Prevent Game Thread hitches in UE 5.9 C++: TSoftObjectPtr, UAssetManager, FStreamableManager, UE::Tasks::Launch, FRunnable, FCriticalSection, and UObject thread-safety rules.
+
+Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/async-loading-multithreading/
+Section: C++ Programming
+Updated: 2026-12-28
+
+Two silent killers of frame rate in Unreal Engine C++ projects are **synchronous asset loading** (a hard pointer chain loading 400 MB of textures the moment a character spawns) and **heavy CPU work on the Game Thread** (procedural chunk generation, pathfinding batches, or file parsing stalling a 16.6 ms frame). UE 5.9 gives you clean, modern tools for both: soft references + [FStreamableManager](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FStreamableManager/) for streaming assets, and `UE::Tasks::Launch` for parallel C++ work.
+
+Every class below links directly to its [Class & Module Reference](../../../api/classes/index.html) page.
+
+## 1. Hard Pointers vs Soft References
+
+When you declare `UPROPERTY(EditDefaultsOnly) TObjectPtr<UStaticMesh> WeaponMesh;`, Unreal loads `WeaponMesh` (and every material and texture it references) **synchronously** the instant the owning Blueprint or Data Asset loads. If a weapon database holds 50 weapons with hard pointers, all 50 load into RAM at startup.
+
+Switch to **soft references** whenever an asset is optional, level-specific, or loaded on demand:
+
+| Type | What It Stores | Loads Automatically? | How to Load |
+| --- | --- | --- | --- |
+| `TObjectPtr<UStaticMesh>` | Direct in-memory pointer | **Yes** (hard reference) | Already loaded |
+| [TSoftObjectPtr](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/TSoftObjectPtr/)`<UStaticMesh>` | [FSoftObjectPath](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FSoftObjectPath/) + weak pointer cache | **No** | `RequestAsyncLoad` (or `LoadSynchronous` only during loading screens) |
+| `TSoftClassPtr<AActor>` | Path to a Blueprint/C++ class | **No** | `RequestAsyncLoad` → `.Get()` returns `UClass*` |
+| [FSoftObjectPath](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FSoftObjectPath/) | Raw asset path string | **No** | Pass array of paths to [FStreamableManager](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FStreamableManager/) |
+
+---
+
+## 2. Async Asset Loading with `UAssetManager` & `FStreamableManager`
+
+Never call `.LoadSynchronous()` during active gameplay—it blocks the Game Thread on disk I/O. Instead, grab [UAssetManager](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UAssetManager/)`::GetStreamableManager()` and call `RequestAsyncLoad`.
+
+:::warning Hold the `FStreamableHandle`!
+If you discard the `TSharedPtr<`[FStreamableHandle](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FStreamableHandle/)`>` returned by `RequestAsyncLoad`, the loaded asset is no longer referenced by the streamer and **can be garbage-collected on the very next GC pass**. Store the handle as a member variable until you no longer need the asset, then call `Handle->ReleaseHandle()` (or reset the `TSharedPtr`).
+:::
+
+```cpp
+// WeaponLoaderComponent.h
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Components/ActorComponent.h"
+#include "Engine/StreamableManager.h"
+#include "WeaponLoaderComponent.generated.h"
+
+class UStaticMesh;
+
+UCLASS(ClassGroup=(Custom), meta=(BlueprintSpawnableComponent))
+class MYGAME_API UWeaponLoaderComponent : public UActorComponent
+{
+    GENERATED_BODY()
+
+public:
+    UPROPERTY(EditDefaultsOnly, Category = "Weapon")
+    TSoftObjectPtr<UStaticMesh> PendingWeaponMesh;
+
+    void LoadWeaponAsync();
+    void UnloadWeapon();
+
+protected:
+    virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
+
+private:
+    TSharedPtr<FStreamableHandle> ActiveLoadHandle;
+    void OnWeaponMeshLoaded();
+};
+```
+
+```cpp
+// WeaponLoaderComponent.cpp
+#include "WeaponLoaderComponent.h"
+#include "Engine/AssetManager.h"
+#include "Engine/StaticMesh.h"
+
+void UWeaponLoaderComponent::LoadWeaponAsync()
+{
+    if (PendingWeaponMesh.IsNull())
+    {
+        return;
+    }
+
+    // Fast path: already resident in memory
+    if (UStaticMesh* AlreadyLoaded = PendingWeaponMesh.Get())
+    {
+        OnWeaponMeshLoaded();
+        return;
+    }
+
+    FStreamableManager& Streamable = UAssetManager::GetStreamableManager();
+    TWeakObjectPtr<UWeaponLoaderComponent> WeakThis(this);
+
+    ActiveLoadHandle = Streamable.RequestAsyncLoad(
+        PendingWeaponMesh.ToSoftObjectPath(),
+        FStreamableDelegate::CreateLambda([WeakThis]()
+        {
+            if (UWeaponLoaderComponent* StrongThis = WeakThis.Get())
+            {
+                StrongThis->OnWeaponMeshLoaded();
+            }
+        }),
+        FStreamableManager::AsyncLoadHighPriority);
+}
+
+void UWeaponLoaderComponent::OnWeaponMeshLoaded()
+{
+    if (UStaticMesh* Mesh = PendingWeaponMesh.Get())
+    {
+        // Safe: RequestAsyncLoad callbacks always run on the Game Thread
+        UE_LOG(LogTemp, Log, TEXT("Loaded weapon mesh: %s"), *Mesh->GetName());
+    }
+}
+
+void UWeaponLoaderComponent::UnloadWeapon()
+{
+    if (ActiveLoadHandle.IsValid())
+    {
+        ActiveLoadHandle->ReleaseHandle();
+        ActiveLoadHandle.Reset();
+    }
+}
+
+void UWeaponLoaderComponent::EndPlay(const EEndPlayReason::Type EndPlayReason)
+{
+    UnloadWeapon();
+    Super::EndPlay(EndPlayReason);
+}
+```
+
+For large item/level catalogs, subclass [UPrimaryDataAsset](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UPrimaryDataAsset/) and register it in **Project Settings → Game → Asset Manager** so `UAssetManager::LoadPrimaryAsset` can stream bundles (e.g., `UI` icons vs `InGame` meshes) independently.
+
+---
+
+## 3. Modern Multithreading with `UE::Tasks::Launch`
+
+In UE 5.9, **`UE::Tasks`** ([FTask](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FTask/)) is the preferred way to run parallel CPU work—lighter and cleaner than legacy TaskGraph boilerplate.
+
+### Pattern: Compute Off-Thread, Apply on the Game Thread
+
+```cpp
+#include "Tasks/Task.h"
+#include "Async/Async.h"
+
+struct FVoxelChunkResult
+{
+    TArray<FVector> Vertices;
+    TArray<int32> Triangles;
+};
+
+void AChunkActor::GenerateChunkAsync(int32 Seed)
+{
+    TWeakObjectPtr<AChunkActor> WeakThis(this);
+
+    // 1. Launch pure C++ math on a background worker thread
+    UE::Tasks::FTask BuildTask = UE::Tasks::Launch(
+        UE_SOURCE_LOCATION,
+        [WeakThis, Seed]()
+        {
+            FVoxelChunkResult Result;
+            // Heavy CPU work using plain C++ types ONLY (no UObjects!)
+            BuildVoxelGeometry(Seed, Result.Vertices, Result.Triangles);
+
+            // 2. Marshal finished data safely back to the Game Thread
+            AsyncTask(ENamedThreads::GameThread,
+                [WeakThis, MovedResult = MoveTemp(Result)]() mutable
+                {
+                    if (AChunkActor* StrongThis = WeakThis.Get())
+                    {
+                        StrongThis->ApplyMeshOnGameThread(MovedResult);
+                    }
+                });
+        },
+        UE::Tasks::ETaskPriority::BackgroundNormal);
+}
+```
+
+### Chaining Dependent Tasks (Prerequisites)
+
+Pass one or more `UE::Tasks::FTask` handles as prerequisites so a second stage starts automatically when the first completes—with zero manual thread blocking:
+
+```cpp
+UE::Tasks::FTask NoiseTask = UE::Tasks::Launch(UE_SOURCE_LOCATION, [&NoiseData]() {
+    GenerateHeightfield(NoiseData);
+});
+
+UE::Tasks::FTask MeshTask = UE::Tasks::Launch(
+    UE_SOURCE_LOCATION,
+    [&NoiseData, &MeshData]() { BuildMeshFromHeightfield(NoiseData, MeshData); },
+    UE::Tasks::Prerequisites(NoiseTask));
+```
+
+---
+
+## 4. When to Use `FRunnable`, `FAsyncTask`, and Locks
+
+| Primitive | Best For | Notes |
+| --- | --- | --- |
+| `UE::Tasks::Launch` ([FTask](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FTask/)) | Short/medium jobs, chunk meshing, parallel pipelines, task graphs | **Default choice in UE 5.9**; uses Unreal's work-stealing thread pool |
+| [FAsyncTask](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FAsyncTask/)`<T>` | Self-contained `FNonAbandonableTask` jobs with `StartBackgroundTask()` | Simple wrapper for legacy/long-running pool jobs |
+| [FRunnable](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FRunnable/) + [FRunnableThread](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FRunnableThread/) | Dedicated long-lived background threads (custom socket listener, hardware I/O) | Always implement `Stop()` and join/clean up the thread on shutdown |
+| [FCriticalSection](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FCriticalSection/) + [FScopeLock](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FScopeLock/) | Protecting shared non-UObject data accessed by two threads | Keep critical sections tiny; prefer passing ownership via `MoveTemp` or `TQueue` instead of sharing mutable state |
+
+```cpp
+FCriticalSection CacheMutex;
+TMap<FIntVector, FVoxelChunkResult> CompletedChunks;
+
+void StoreCompletedChunk(FIntVector Coord, FVoxelChunkResult&& Data)
+{
+    FScopeLock Lock(&CacheMutex);
+    CompletedChunks.Add(Coord, MoveTemp(Data));
+}
+```
+
+---
+
+## 5. The Strict `UObject` Thread-Safety Rules
+
+Unreal's Garbage Collector and gameplay systems assume `UObject` state belongs to the Game Thread. Breaking these rules causes intermittent crashes that are notoriously hard to reproduce:
+
+- **Never** call `NewObject`, `SpawnActor`, `Destroy`, or `AddToRoot` from a worker thread.
+- **Never** modify `AActor` transforms, `UActorComponent` state, `UProceduralMeshComponent` sections, or UMG widgets from a worker thread.
+- **Never** capture raw `this` or raw `UObject*` pointers inside an async lambda—capture `TWeakObjectPtr<UMyClass>` and validate it on the Game Thread via `WeakThis.Get()` (or `IsValid()`).
+- **Copy plain C++ data in, move plain C++ data out:** Extract `FVector`, `FTransform`, `TArray`, or plain structs on the Game Thread before launching the task, and marshal results back with `AsyncTask(ENamedThreads::GameThread, ...)`.
+
+## Where to go next
+
+- [Garbage Collection, Smart Pointers & Crash Prevention](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/garbage-collection-crash-prevention/) — keeping objects alive safely across async boundaries.
+- [Procedural Mesh & Geometry Script](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/rendering/procedural-mesh-geometry-script/) — applying off-thread mesh buffers to runtime components.
+- [Profiling & Unreal Insights](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/profiling-insights/) — measuring Game Thread stalls and worker thread utilization.
+
+
+# Garbage Collection, Smart Pointers & Crash Prevention
+
+> Master UE 5.9 memory safety: UObject mark-and-sweep GC, UPROPERTY roots, TObjectPtr, TWeakObjectPtr, TSharedPtr, FGCObject, IsValid(), and the top 10 Unreal C++ crash fixes.
+
+Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/garbage-collection-crash-prevention/
+Section: C++ Programming
+Updated: 2026-12-28
+
+Most "mysterious" Unreal Engine C++ crashes—access violations 60 seconds after pressing Play, crashes inside constructors, or delegates firing on destroyed actors—come down to how Unreal's [UObject](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UObject/) Garbage Collector (GC) and reflection system manage lifetimes. Once you know which pointer type to use and how GC traces reachability, those crashes disappear.
+
+Every class below links directly to its [Class & Module Reference](../../../api/classes/index.html) page.
+
+## 1. How Unreal's `UObject` Garbage Collector Works
+
+Every ~60 seconds (configurable in **Project Settings → Engine → Garbage Collection**), Unreal runs a **mark-and-sweep** pass:
+
+1. Start from **GC Roots** (the `GEngine`, active [UWorld](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UWorld/), `UGameInstance`, objects marked `AddToRoot()`, and references reported by [FGCObject](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FGCObject/)).
+2. Walk every **`UPROPERTY()`** pointer, `TArray`, `TMap`, and `TSet` on every reachable [UObject](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UObject/).
+3. Destroy anything that wasn't reached and automatically zero out tracked `UPROPERTY()` references to destroyed actors.
+
+:::danger The 60-Second Dangling Pointer Bug
+If you store a `UObject*` or `TObjectPtr<UUserWidget>` on a class **without `UPROPERTY()`**, the GC cannot see your reference. Everything appears to work for 30–60 seconds—until the next GC sweep deletes the object out from under you and your next dereference crashes with an Access Violation!
+:::
+
+---
+
+## 2. Which Pointer Should I Use?
+
+Unreal has **two completely separate memory worlds**: `UObject`-derived types (managed by GC) and plain C++ structs/classes (managed by RAII smart pointers). **Never put a `UObject` inside a `TSharedPtr` or `TUniquePtr`.**
+
+| Pointer Type | For `UObject`? | Keeps Alive? | When to Use |
+| --- | --- | --- | --- |
+| `UPROPERTY() TObjectPtr<T>` | **Yes** | **Yes** (strong GC ref) | Default member variable on any `UObject` / `AActor` / `UActorComponent` (UE 5.9 standard) |
+| `TWeakObjectPtr<T>` | **Yes** | No (auto-nulls on GC/Destroy) | Non-owning caches, target references, async lambdas, timer/delegate captures |
+| `TStrongObjectPtr<T>` | **Yes** | **Yes** (GC root) | Short-lived ownership from non-`UObject` C++ code (release before shutdown!) |
+| [TScriptInterface](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/TScriptInterface/)`<IMyInterface>` | **Yes** | **Yes** (with `UPROPERTY()`) | Storing references to actors/objects implementing a `UInterface` |
+| [TSharedPtr](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/TSharedPtr/)`<FMyStruct>` / `TSharedRef<T>` | **No** (plain C++ only) | **Yes** (ref-counted) | Shared non-`UObject` data, Slate widgets (`SWidget`), `FStreamableHandle` |
+| `TUniquePtr<FMyStruct>` | **No** (plain C++ only) | **Yes** (single owner) | Exclusive ownership of plain C++ helper objects (replaces raw `new`/`delete`) |
+| [FInstancedStruct](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FInstancedStruct/) | Structs (any `USTRUCT`) | **Yes** (with `UPROPERTY()`) | Polymorphic value-type structs without allocating `UObject` heap overhead |
+
+### Keeping `UObject`s Alive from Plain C++ (`FGCObject`)
+
+If a non-`UObject` C++ class (such as a custom subsystem helper or editor tool) needs to hold `UObject` pointers safely, inherit from [FGCObject](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FGCObject/):
+
+```cpp
+#include "UObject/GCObject.h"
+
+class FVoxelMaterialCache : public FGCObject
+{
+public:
+    TObjectPtr<UMaterialInterface> DefaultMaterial = nullptr;
+
+    virtual void AddReferencedObjects(FReferenceCollector& Collector) override
+    {
+        Collector.AddReferencedObject(DefaultMaterial);
+    }
+
+    virtual FString GetReferencerName() const override
+    {
+        return TEXT("FVoxelMaterialCache");
+    }
+};
+```
+
+---
+
+## 3. `IsValid(Ptr)` vs `Ptr != nullptr`
+
+Calling `Actor->Destroy()` does **not** immediately free memory—it marks the [AActor](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/AActor/) as PendingKill / Garbage until the next GC pass. During that window:
+
+- `Ptr != nullptr` is still **`true`**!
+- **`IsValid(Ptr)`** checks both non-null **and** that the object is not marked for garbage collection or unreachable.
+
+Always use `IsValid(TargetActor)` (or `if (AActor* Target = WeakTarget.Get())`) before touching cached actors or components.
+
+---
+
+## 4. Top 10 Unreal C++ Crash Patterns & Exact Fixes
+
+| # | Crash / Symptom | Root Cause | Exact Fix |
+| --- | --- | --- | --- |
+| **1** | Crash at Editor startup when opening project | Accessing `GetWorld()`, `GetGameInstance()`, or spawning actors inside a C++ **constructor** (runs on the Class Default Object / CDO before any world exists) | Restrict constructors to defaults and `CreateDefaultSubobject`. Move world logic to `BeginPlay()`. |
+| **2** | Random Access Violation ~60s after Play | Raw `UObject*` or `TObjectPtr<T>` member missing `UPROPERTY()` | Add `UPROPERTY()` (or use `TWeakObjectPtr<T>` if non-owning). |
+| **3** | Crash calling `CreateDefaultSubobject` at runtime | `CreateDefaultSubobject` is constructor-only | Use `NewObject<UMyComponent>(this)` + `RegisterComponent()` at runtime. |
+| **4** | Crash inside a Timer or Delegate callback | Owning actor was destroyed while a [FTimerManager](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FTimerManager/) lambda or delegate was still bound | Capture `TWeakObjectPtr<UMyClass>` in lambdas, and call `GetWorldTimerManager().ClearAllTimersForObject(this)` in `EndPlay`. |
+| **5** | `check()` crash on `CastChecked<T>` | Assuming an actor/component is always one subtype when another Blueprint or null arrives | Use `if (AMyHero* Hero = Cast<AMyHero>(OtherActor))` whenever the type isn't guaranteed. |
+| **6** | Null `PlayerController` / `HUD` in Multiplayer | Calling `GetFirstPlayerController()` on a Dedicated Server or accessing HUD from a simulated proxy | Guard UI/camera code with `IsLocallyControlled()` and `!IsRunningDedicatedServer()`. |
+| **7** | `BeginPlay` reads null reference to another actor | Actor `BeginPlay` execution order across a level is not guaranteed | Use delegates, subsystems, or lazy-initialize on first use rather than assuming Actor A ran `BeginPlay` before Actor B. |
+| **8** | `TArray` index out-of-bounds assert | Indexing `Items[Idx]` without bounds check or removing while iterating forward | Check `Items.IsValidIndex(Idx)`, and iterate backward (`for (int32 i = Items.Num() - 1; i >= 0; --i)`) when calling `RemoveAt`. |
+| **9** | Crash after renaming/reordering `UPROPERTY` with Live Coding | Live Coding cannot safely patch header reflection layout changes ([UClass](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UClass/) memory layout mismatch) | Close the Editor and do a clean C++ build in your IDE whenever you add/remove/reorder `UPROPERTY` or `UFUNCTION` declarations. |
+| **10** | Intermittent crash in GC or Slate from background thread | Creating or mutating a `UObject` inside a worker thread | Keep worker threads on plain C++ structs and marshal back with `AsyncTask(ENamedThreads::GameThread, ...)`. |
+
+---
+
+## 5. Defensive Checks: `check` vs `ensure` vs `if`
+
+- **`if (!IsValid(Ptr)) return;`** — Recoverable runtime condition (optional asset, target died mid-frame).
+- **`if (!ensureMsgf(IsValid(Ptr), TEXT("Missing WeaponMesh on %s"), *GetName())) return;`** — Logs a callstack + breaks in the debugger **once** in Development builds without crashing the Editor, while still recovering cleanly.
+- **`check(Ptr != nullptr);`** — Hard invariant; intentionally halts execution immediately when continuing would corrupt state.
+
+## Where to go next
+
+- [Strings, Containers & Memory](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/strings-containers-memory/) — `TArray`, `TMap`, `TSet`, and allocation habits.
+- [Async Loading, Asset Streaming & Multithreading in C++](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/async-loading-multithreading/) — safe weak-pointer captures across threads.
+- [Build, UBT, Live Coding & Debugging](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/build-debugging/) — symbol debugging and diagnosing crash logs.
 
 
 ---
@@ -12128,6 +12683,7 @@ PropMesh->SetPhysicsLinearVelocity(FVector(300.f, 0.f, 0.f));
 - [Multiplayer & Networking](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/networking/) for running hit/overlap gameplay only on the server.
 - [AI, Behavior Trees & Navigation](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/ai-navigation/) for navigation queries and navigation collision (NavMesh) built from the same world geometry.
 - [Rendering & VFX](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/rendering/overview/) for how collision and visibility channels affect camera traces and rendering.
+- [Chaos Vehicles & Physics Destruction](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/chaos-vehicles-destruction/) — drivable vehicles, Geometry Collections, Field Systems, and Physics Control.
 
 
 # AI, Behavior Trees & Navigation
@@ -13826,6 +14382,226 @@ When deciding where a new feature belongs in a UE 5.9 project, use this rule of 
 - [Enhanced Input](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/enhanced-input/) and [Networking & Multiplayer](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/networking/)
 
 
+# Chaos Vehicles & Physics Destruction in UE 5.9
+
+> Build drivable vehicles and destructible environments in UE 5.9: AWheeledVehiclePawn, Chaos wheels & suspension, Geometry Collections, Field Systems, and Physics Control.
+
+Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/chaos-vehicles-destruction/
+Section: Gameplay Systems
+Updated: 2026-12-28
+
+Unreal Engine 5.9's **Chaos** physics solver powers far more than rigid-body collisions: it ships a dedicated **Chaos Vehicles** simulation, **Chaos Destruction** (fractured Geometry Collections driven by Field Systems), and **Physics Control** for responsive active ragdolls and hit reactions.
+
+Every Unreal Engine class below links to its [Class & Module Reference](../../../api/classes/index.html) page.
+
+## 1. Module & Plugin Setup
+
+Enable the plugins you need in **Edit → Plugins**:
+- **ChaosVehiclesPlugin** (for wheeled vehicles)
+- **ChaosEditor / Fracture** (for fracturing static meshes into Geometry Collections in the Editor)
+- **PhysicsControl** (for active ragdolls & spring-driven physical animation)
+
+Add the corresponding modules to `YourProject.Build.cs`:
+
+```csharp
+PublicDependencyModuleNames.AddRange(new string[] {
+    "Core",
+    "CoreUObject",
+    "Engine",
+    "EnhancedInput",
+    "ChaosVehicles",      // AWheeledVehiclePawn, UChaosWheeledVehicleMovementComponent, UChaosVehicleWheel
+    "GeometryCollectionEngine", // UGeometryCollectionComponent, UChaosDestructionListener
+    "FieldSystemEngine",  // UFieldSystemComponent
+    "PhysicsControl"      // UPhysicsControlComponent
+});
+```
+
+---
+
+## 2. Setting Up a Drivable Chaos Vehicle
+
+A Chaos vehicle consists of three cooperating classes:
+
+| Class | Role |
+| --- | --- |
+| [AWheeledVehiclePawn](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/AWheeledVehiclePawn/) | Base pawn owning the vehicle Skeletal Mesh and movement component |
+| [UChaosWheeledVehicleMovementComponent](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UChaosWheeledVehicleMovementComponent/) | Engine torque curve, transmission/gears, differential, aerodynamics, and wheel array |
+| [UChaosVehicleWheel](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UChaosVehicleWheel/) | Per-wheel config (Front vs Rear Blueprints): radius, width, suspension max raise/drop, friction multiplier, steering/handbrake flags |
+
+### Key Rigging & Tuning Rules
+1. **Skeletal Mesh Orientation:** Vehicle chassis must face **+X** with **+Z** up, and each wheel bone's pivot must sit at the exact center of the wheel with zeroed rotation.
+2. **Physics Asset:** Give the chassis a clean convex hull box (raised slightly off the ground so it doesn't scrape), and set wheel bodies to **Kinematic** or disable wheel-vs-chassis self-collision—Chaos Vehicles casts its own wheel suspension sweeps.
+3. **Front vs Rear Wheel Classes:** Create two [UChaosVehicleWheel](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UChaosVehicleWheel/) subclasses:
+   - `BP_Wheel_Front`: `bAffectedBySteering = true`, `MaxSteerAngle = 45.f`, `bAffectedByHandbrake = false`.
+   - `BP_Wheel_Rear`: `bAffectedBySteering = false`, `bAffectedByHandbrake = true`, `bAffectedByEngine = true` (for RWD) or both (for AWD).
+
+### Wiring Enhanced Input in C++
+
+```cpp
+// SportsCarPawn.h
+#pragma once
+
+#include "CoreMinimal.h"
+#include "WheeledVehiclePawn.h"
+#include "InputActionValue.h"
+#include "SportsCarPawn.generated.h"
+
+class UInputAction;
+
+UCLASS()
+class MYGAME_API ASportsCarPawn : public AWheeledVehiclePawn
+{
+    GENERATED_BODY()
+
+protected:
+    virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
+
+    UPROPERTY(EditDefaultsOnly, Category = "Input")
+    TObjectPtr<UInputAction> ThrottleAction;
+
+    UPROPERTY(EditDefaultsOnly, Category = "Input")
+    TObjectPtr<UInputAction> BrakeAction;
+
+    UPROPERTY(EditDefaultsOnly, Category = "Input")
+    TObjectPtr<UInputAction> SteerAction;
+
+    UPROPERTY(EditDefaultsOnly, Category = "Input")
+    TObjectPtr<UInputAction> HandbrakeAction;
+
+private:
+    void OnThrottle(const FInputActionValue& Value);
+    void OnBrake(const FInputActionValue& Value);
+    void OnSteer(const FInputActionValue& Value);
+    void OnHandbrake(const FInputActionValue& Value);
+};
+```
+
+```cpp
+// SportsCarPawn.cpp
+#include "SportsCarPawn.h"
+#include "ChaosWheeledVehicleMovementComponent.h"
+#include "EnhancedInputComponent.h"
+
+void ASportsCarPawn::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
+{
+    Super::SetupPlayerInputComponent(PlayerInputComponent);
+
+    if (UEnhancedInputComponent* EIC = Cast<UEnhancedInputComponent>(PlayerInputComponent))
+    {
+        EIC->BindAction(ThrottleAction, ETriggerEvent::Triggered, this, &ASportsCarPawn::OnThrottle);
+        EIC->BindAction(ThrottleAction, ETriggerEvent::Completed, this, &ASportsCarPawn::OnThrottle);
+        EIC->BindAction(BrakeAction, ETriggerEvent::Triggered, this, &ASportsCarPawn::OnBrake);
+        EIC->BindAction(BrakeAction, ETriggerEvent::Completed, this, &ASportsCarPawn::OnBrake);
+        EIC->BindAction(SteerAction, ETriggerEvent::Triggered, this, &ASportsCarPawn::OnSteer);
+        EIC->BindAction(SteerAction, ETriggerEvent::Completed, this, &ASportsCarPawn::OnSteer);
+        EIC->BindAction(HandbrakeAction, ETriggerEvent::Started, this, &ASportsCarPawn::OnHandbrake);
+        EIC->BindAction(HandbrakeAction, ETriggerEvent::Completed, this, &ASportsCarPawn::OnHandbrake);
+    }
+}
+
+void ASportsCarPawn::OnThrottle(const FInputActionValue& Value)
+{
+    if (auto* MoveComp = Cast<UChaosWheeledVehicleMovementComponent>(GetVehicleMovementComponent()))
+    {
+        MoveComp->SetThrottleInput(Value.Get<float>());
+    }
+}
+
+void ASportsCarPawn::OnBrake(const FInputActionValue& Value)
+{
+    if (auto* MoveComp = Cast<UChaosWheeledVehicleMovementComponent>(GetVehicleMovementComponent()))
+    {
+        MoveComp->SetBrakeInput(Value.Get<float>());
+    }
+}
+
+void ASportsCarPawn::OnSteer(const FInputActionValue& Value)
+{
+    if (auto* MoveComp = Cast<UChaosWheeledVehicleMovementComponent>(GetVehicleMovementComponent()))
+    {
+        MoveComp->SetSteeringInput(Value.Get<float>());
+    }
+}
+
+void ASportsCarPawn::OnHandbrake(const FInputActionValue& Value)
+{
+    if (auto* MoveComp = Cast<UChaosWheeledVehicleMovementComponent>(GetVehicleMovementComponent()))
+    {
+        MoveComp->SetHandbrakeInput(Value.Get<bool>());
+    }
+}
+```
+
+:::tip Debugging Chaos Vehicles in PIE
+Open the console (`~`) and run `showdebug VEHICLE` to overlay live wheel suspension rays, tire slip angles, RPM, gear, and torque curves right on the viewport.
+:::
+
+---
+
+## 3. Chaos Destruction: Geometry Collections & Field Systems
+
+Chaos Destruction turns ordinary static meshes into fractured, multi-level destructible assets:
+
+1. **Fracture in the Editor:** Select a Static Mesh in the level, open **Fracture Mode** (`Shift + 6`), click **New** to create a `UGeometryCollection` asset, and apply **Uniform Voronoi** (or Clustered/Planar) fracturing.
+2. **Spawn & Simulate:** Place the asset in your level (or attach a [UGeometryCollectionComponent](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UGeometryCollectionComponent/) in C++). Configure **Damage Threshold** per cluster level so small bumps don't shatter the whole wall.
+3. **Trigger Destruction with Field Systems:** Instead of manually pushing chunks, apply a transient **Strain Field** (to break bonds) + **Radial Impulse** via [UFieldSystemComponent](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UFieldSystemComponent/):
+
+```cpp
+#include "Field/FieldSystemComponent.h"
+#include "Field/FieldSystemNodes.h"
+
+void TriggerExplosionField(UFieldSystemComponent* FieldComp, const FVector& ImpactPoint, float Radius)
+{
+    if (!FieldComp) return;
+
+    // 1. Apply External Strain to break Geometry Collection cluster bonds
+    URadialFalloff* StrainFalloff = NewObject<URadialFalloff>(FieldComp);
+    StrainFalloff->SetRadialFalloff(
+        500000.f, 0.f, 1.f, 0.f, Radius, ImpactPoint, EFieldFalloffType::Field_FallOff_Linear);
+    FieldComp->ApplyPhysicsField(true, EFieldPhysicsType::Field_ExternalClusterStrain, nullptr, StrainFalloff);
+
+    // 2. Push fractured pieces outward
+    URadialVector* OutwardImpulse = NewObject<URadialVector>(FieldComp);
+    OutwardImpulse->SetRadialVector(1200.f, ImpactPoint);
+    FieldComp->ApplyPhysicsField(true, EFieldPhysicsType::Field_LinearVelocity, nullptr, OutwardImpulse);
+}
+```
+
+4. **React to Break Events:** Attach a [UChaosDestructionListener](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UChaosDestructionListener/) (or bind `OnChaosBreakEvent` on [UGeometryCollectionComponent](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UGeometryCollectionComponent/)) to spawn Niagara dust/debris VFX and impact audio at the exact fracture locations.
+
+---
+
+## 4. Active Physics: `UPhysicsControlComponent` & `UPhysicalAnimationComponent`
+
+For characters and articulated props that react dynamically to explosions, melee hits, or vehicle collisions without going full limp ragdoll:
+
+- **[UPhysicsControlComponent](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UPhysicsControlComponent/):** Modern UE 5.9 spring-damper control framework. Lets you drive specific bone sets (arms, torso, head) toward animation targets in world space or parent-bone space, tune linear/angular strength per limb, and smoothly blend into/out of hit reactions.
+- **[UPhysicalAnimationComponent](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UPhysicalAnimationComponent/):** Lightweight profile-based physical blending on a Skeletal Mesh below a chosen bone (e.g., `ApplyPhysicalAnimationProfileBelow(TEXT("spine_01"), ...)`).
+- **Supporting Physics Building Blocks:** Use [UPhysicsConstraintComponent](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UPhysicsConstraintComponent/) for hinges/doors/ropes, [UPhysicsThrusterComponent](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UPhysicsThrusterComponent/) for rockets/hovercraft impulses, and [FCollisionQueryParams](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FCollisionQueryParams/) for custom suspension or impact line traces against [UPrimitiveComponent](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UPrimitiveComponent/).
+
+
+### Suspension, Torque Curve & Differential Quick Tuning
+
+Most "floaty" or "uncontrollable" Chaos vehicles come down to four settings on [UChaosWheeledVehicleMovementComponent](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UChaosWheeledVehicleMovementComponent/) and [UChaosVehicleWheel](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UChaosVehicleWheel/):
+
+- **Center of Mass (`COMNudge`):** Lower the Z value slightly (e.g., `(0, 0, -25)`) so the car resists rolling over during hard corners without inflating tire friction artificially.
+- **Engine Torque Curve:** Give the curve meaningful low-end torque (1000–2500 RPM) so the vehicle accelerates crisply from a standstill, tapering near `MaxRPM` to make gear shifts feel distinct.
+- **Differential Type:** Choose **Rear Wheel Drive** for drifting/oversteer, **Front Wheel Drive** for stable understeer, or **All Wheel Drive** (`FrontRearSplit = 0.5`) for off-road grip.
+- **Suspension Spring Rate & Damping:** Match `SpringRate` to chassis mass (heavier trucks need higher stiffness) and keep `SuspensionDampingRatio` around `0.4–0.6` so wheels settle after landing jumps instead of bouncing endlessly.
+
+### Chaos Destruction Performance & Sleeping Tips
+
+- **Enable Debris Removal / Sleeping:** On [UGeometryCollectionComponent](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UGeometryCollectionComponent/), enable **Removal on Sleep** or configure **Sleep Threshold** so settled rubble stops consuming Chaos solver time after a few seconds.
+- **Use Anchor Fields for Foundations:** Place an `FS_AnchorField` (a [UFieldSystemComponent](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UFieldSystemComponent/) setting `Field_DynamicState` to Static) around the base of destructible buildings so walls stay grounded until hit rather than collapsing under their own weight on `BeginPlay`.
+- **Keep Fracture Levels Practical:** Two to three cluster levels (whole wall → large chunks → small bricks) give dramatic progressive destruction without spawning thousands of tiny convex hulls on a single explosion.
+
+## Where to go next
+
+- [Physics & Collision](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/physics-collision/) — collision channels, traces, and Chaos fundamentals.
+- [Enhanced Input in 5.9](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/enhanced-input/) — input mapping contexts, triggers, and modifiers for vehicles.
+- [Skeletal Meshes & Physics Assets](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/animation/skeletal-mesh/) — authoring clean Physics Assets for vehicles and characters.
+
+
 ---
 
 # Section: Rendering & VFX
@@ -13951,6 +14727,7 @@ Practical limits apply to every feature: instance counts, triangles per mesh, ma
 - [Lumen Global Illumination & Reflections](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/rendering/lumen/) — methods, settings, post-process overrides, and 5.9 changes.
 - [Nanite Virtualized Geometry](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/rendering/nanite/) — enabling Nanite, supported content, displacement, tessellation, and Dynamic Wind.
 - [Lighting, Atmosphere & Post Process](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/rendering/lighting-postprocess/) — light types, mobility, shadows, sky lighting, and color grading.
+- [Procedural Mesh & Geometry Script](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/rendering/procedural-mesh-geometry-script/) — runtime mesh generation with `UProceduralMeshComponent`, `UDynamicMesh`, and Geometry Script.
 
 
 # Lumen Global Illumination & Reflections
@@ -15205,6 +15982,290 @@ Enable **Enable Simulation** per hair group in the Groom Asset Editor (under **P
 - [Skeletal Meshes & Physics Assets](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/animation/skeletal-mesh/) — Authoring clean collision capsules for cloth and hair.
 - [Niagara Visual Effects](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/rendering/niagara/) — Driving dust and debris particles from Chaos Destruction break events.
 - [Control Rig, Modular Rigs & MetaHuman](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/animation/control-rig-metahuman/) — MetaHuman grooms and character rigging in 5.9.
+
+
+# Procedural Mesh & Geometry Script in UE 5.9
+
+> Complete UE 5.9 C++ and Blueprint guide to runtime mesh generation: comparing UProceduralMeshComponent, UDynamicMesh / FDynamicMesh3, Geometry Script, and Instanced Static Meshes.
+
+Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/rendering/procedural-mesh-geometry-script/
+Section: Rendering & VFX
+Updated: 2026-12-28
+
+Unreal Engine 5.9 gives you four distinct ways to generate or assemble geometry at runtime—from raw vertex buffers in C++ to high-level CSG booleans, voxel remeshing, and instanced block rendering. Picking the right tool up front saves days of rewriting collision, normals, and memory management later.
+
+Every Unreal Engine class below links directly to its [Class & Module Reference](../../../api/classes/index.html) page with headers, `Build.cs` modules, and signatures.
+
+## 1. Choosing the Right Runtime Geometry Tool
+
+| Approach | Core Classes | Best For | Collision & Performance Notes |
+| --- | --- | --- | --- |
+| **Raw Vertex/Index Buffers** | [UProceduralMeshComponent](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UProceduralMeshComponent/), [UKismetProceduralMeshLibrary](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UKismetProceduralMeshLibrary/) | Voxel chunks, custom heightfields, simple runtime quads/ribbons where you already compute exact vertices & triangles | Fast to build from flat `TArray` buffers; supports async Chaos cooking (`bUseAsyncCooking = true`). No built-in booleans or remeshing. |
+| **Editable Half-Edge Mesh** | [UDynamicMeshComponent](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UDynamicMeshComponent/), [UDynamicMesh](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UDynamicMesh/), [FDynamicMesh3](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FDynamicMesh3/), [ADynamicMeshActor](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/ADynamicMeshActor/) | Sculpting, CSG carving, runtime destruction, procedural props, mesh deformation, and editor/runtime tools | Stores rich topology & attribute overlays (UVs, normals, vertex colors, material IDs). Fast partial updates and full Geometry Script support. |
+| **Geometry Script Libraries** | [UGeometryScriptLibrary_MeshPrimitiveFunctions](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UGeometryScriptLibrary_MeshPrimitiveFunctions/), [UGeometryScriptLibrary_MeshBooleanFunctions](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UGeometryScriptLibrary_MeshBooleanFunctions/), [UGeometryScriptLibrary_MeshVoxelFunctions](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UGeometryScriptLibrary_MeshVoxelFunctions/) | High-level procedural modeling (primitives, booleans, voxelizing, remeshing, UV projection, convex collision) from Blueprints or C++ | Operates directly on [UDynamicMesh](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UDynamicMesh/). Pair with [UDynamicMeshPool](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UDynamicMeshPool/) to avoid GC spikes during rebuilds. |
+| **Instanced Static Meshes** | [UInstancedStaticMeshComponent](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UInstancedStaticMeshComponent/), [UHierarchicalInstancedStaticMeshComponent](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UHierarchicalInstancedStaticMeshComponent/) | Thousands of repeated rigid shapes (cubes, foliage, modular tiles, debris) sharing one `UStaticMesh` | Lowest draw calls and Nanite-friendly; not suited for welded/face-culled smooth or greedy-meshed surfaces. |
+| **Asset Authoring Pipeline** | [FMeshDescription](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FMeshDescription/) | Baking procedural geometry into a real `UStaticMesh` asset (with LODs, Nanite, and lightmap UVs) | Standard interchange format for `UStaticMesh::BuildFromMeshDescriptions`, primarily used in Editor tools and import pipelines. |
+
+:::tip Rule of thumb for voxel & procedural worlds
+If you are writing a greedy-meshed or face-culled voxel chunk generator from scratch, **[UProceduralMeshComponent](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UProceduralMeshComponent/)** gives you direct control over flat vertex/index arrays with minimal overhead, while **[UDynamicMeshComponent](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UDynamicMeshComponent/)** + **[FDynamicMesh3](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FDynamicMesh3/)** shines when you also want booleans, smoothing, voxel SDF remeshing, or runtime UV/normal tools without writing your own geometry kernel.
+:::
+
+---
+
+## 2. Module & Plugin Setup (`Build.cs`)
+
+Enable the **Geometry Script** plugin in **Edit → Plugins** (or in your `.uproject` file) if you use `GeometryScriptingCore`. Then add only the modules you actually need in `YourProject.Build.cs`:
+
+```cpp
+PublicDependencyModuleNames.AddRange(new string[] {
+    "Core",
+    "CoreUObject",
+    "Engine",
+    "ProceduralMeshComponent", // UProceduralMeshComponent, UKismetProceduralMeshLibrary
+    "GeometryCore",            // FDynamicMesh3
+    "GeometryFramework",       // UDynamicMesh, UDynamicMeshComponent, ADynamicMeshActor, UDynamicMeshPool
+    "GeometryScriptingCore",   // UGeometryScriptLibrary_*
+    "MeshDescription"          // FMeshDescription (when building UStaticMesh assets)
+});
+```
+
+---
+
+## 3. Building a Mesh with `UProceduralMeshComponent` (C++)
+
+[UProceduralMeshComponent](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UProceduralMeshComponent/) organizes geometry into numbered **sections** (one material slot per section). Triangles use **counter-clockwise winding when viewed from the front** in Unreal's left-handed Z-up coordinate system—if a face looks invisible from the outside, swap the second and third indices of its triangle.
+
+```cpp
+// ProceduralQuadActor.h
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/Actor.h"
+#include "ProceduralMeshComponent.h"
+#include "ProceduralQuadActor.generated.h"
+
+UCLASS()
+class MYGAME_API AProceduralQuadActor : public AActor
+{
+    GENERATED_BODY()
+
+public:
+    AProceduralQuadActor();
+
+    UFUNCTION(BlueprintCallable, Category = "Procedural")
+    void BuildChunkQuad(float Width = 200.f, float Height = 200.f);
+
+protected:
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Procedural")
+    TObjectPtr<UProceduralMeshComponent> ProcMesh;
+};
+```
+
+```cpp
+// ProceduralQuadActor.cpp
+#include "ProceduralQuadActor.h"
+#include "KismetProceduralMeshLibrary.h"
+
+AProceduralQuadActor::AProceduralQuadActor()
+{
+    PrimaryActorTick.bCanEverTick = false;
+
+    ProcMesh = CreateDefaultSubobject<UProceduralMeshComponent>(TEXT("ProcMesh"));
+    SetRootComponent(ProcMesh);
+
+    // Cook Chaos triangle collision off the Game Thread to prevent hitches
+    ProcMesh->bUseAsyncCooking = true;
+}
+
+void AProceduralQuadActor::BuildChunkQuad(float Width, float Height)
+{
+    const float HalfW = Width * 0.5f;
+
+    TArray<FVector> Vertices = {
+        FVector(0.f, -HalfW, 0.f),
+        FVector(0.f,  HalfW, 0.f),
+        FVector(0.f,  HalfW, Height),
+        FVector(0.f, -HalfW, Height)
+    };
+
+    // Front-facing triangles pointing along +X
+    TArray<int32> Triangles = { 0, 2, 1, 0, 3, 2 };
+
+    TArray<FVector2D> UVs = {
+        FVector2D(0.f, 1.f),
+        FVector2D(1.f, 1.f),
+        FVector2D(1.f, 0.f),
+        FVector2D(0.f, 0.f)
+    };
+
+    TArray<FLinearColor> VertexColors = {
+        FLinearColor::White,
+        FLinearColor::White,
+        FLinearColor(0.2f, 0.8f, 1.f, 1.f),
+        FLinearColor(0.2f, 0.8f, 1.f, 1.f)
+    };
+
+    TArray<FVector> Normals;
+    TArray<FProcMeshTangent> Tangents;
+    // Automatically compute smooth normals & tangents from vertex positions and UVs
+    UKismetProceduralMeshLibrary::CalculateTangentsForMesh(
+        Vertices, Triangles, UVs, Normals, Tangents);
+
+    constexpr int32 SectionIndex = 0;
+    constexpr bool bCreateCollision = true;
+    ProcMesh->CreateMeshSection_LinearColor(
+        SectionIndex, Vertices, Triangles, Normals, UVs,
+        VertexColors, Tangents, bCreateCollision);
+}
+```
+
+:::warning Updating vs recreating sections
+Use `UpdateMeshSection_LinearColor` when vertex positions/normals/colors change **without** changing the vertex count or triangle topology—it skips reallocating GPU index buffers and is much faster than calling `CreateMeshSection_LinearColor` every frame.
+:::
+
+[UKismetProceduralMeshLibrary](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UKismetProceduralMeshLibrary/) also includes `CopyProceduralMeshFromStaticMeshComponent` (remember to enable **Allow CPU Access** on the source `UStaticMesh`), `SliceProceduralMesh` for cutting meshes along a plane, and `GenerateBoxMesh`.
+
+---
+
+## 4. Direct Mesh Editing with `UDynamicMesh` & `FDynamicMesh3`
+
+[UDynamicMeshComponent](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UDynamicMeshComponent/) wraps a [UDynamicMesh](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UDynamicMesh/) object, which in turn owns an [FDynamicMesh3](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FDynamicMesh3/). You mutate the underlying geometry through `EditMesh` so the component automatically marks its render proxy and collision dirty when your lambda finishes.
+
+```cpp
+#include "Components/DynamicMeshComponent.h"
+#include "UDynamicMesh.h"
+#include "DynamicMesh/DynamicMesh3.h"
+#include "DynamicMesh/DynamicMeshAttributeSet.h"
+
+void BuildDynamicPyramid(UDynamicMeshComponent* DynComp, float Size, float Height)
+{
+    if (!DynComp || !DynComp->GetDynamicMesh())
+    {
+        return;
+    }
+
+    DynComp->GetDynamicMesh()->EditMesh([Size, Height](UE::Geometry::FDynamicMesh3& Mesh)
+    {
+        Mesh.Clear();
+        Mesh.EnableAttributes();
+        Mesh.EnableVertexColors(FVector3f::One());
+
+        const double H = Size * 0.5;
+        const int32 V0 = Mesh.AppendVertex(FVector3d(-H, -H, 0.0));
+        const int32 V1 = Mesh.AppendVertex(FVector3d( H, -H, 0.0));
+        const int32 V2 = Mesh.AppendVertex(FVector3d( H,  H, 0.0));
+        const int32 V3 = Mesh.AppendVertex(FVector3d(-H,  H, 0.0));
+        const int32 Apex = Mesh.AppendVertex(FVector3d(0.0, 0.0, Height));
+
+        // Base + 4 side faces
+        Mesh.AppendTriangle(V0, V1, V2);
+        Mesh.AppendTriangle(V0, V2, V3);
+        Mesh.AppendTriangle(V0, Apex, V1);
+        Mesh.AppendTriangle(V1, Apex, V2);
+        Mesh.AppendTriangle(V2, Apex, V3);
+        Mesh.AppendTriangle(V3, Apex, V0);
+    }, EDynamicMeshChangeType::GeneralEdit, EDynamicMeshAttributeChangeFlags::Unknown, false);
+
+    // Enable complex-as-simple or simple collision updates as needed
+    DynComp->SetComplexAsSimpleCollisionEnabled(true, true);
+}
+```
+
+### Avoiding GC Churn with `UDynamicMeshPool`
+
+If you rebuild procedural meshes interactively (sliders, brushes, or CSG operations), never `NewObject<UDynamicMesh>()` every tick. Use [UDynamicMeshPool](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UDynamicMeshPool/) (or subclass [ADynamicMeshActor](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/ADynamicMeshActor/), which already owns a `ComputeMeshPool`):
+
+```cpp
+UDynamicMesh* TempCutter = MeshPool->RequestMesh();
+// ... run Geometry Script operations on TempCutter ...
+MeshPool->ReturnMesh(TempCutter);
+// Or call MeshPool->ReturnAllMeshes() at the end of a rebuild pass
+```
+
+---
+
+## 5. High-Level Modeling with Geometry Script
+
+Geometry Script exposes dozens of battle-tested mesh algorithms as static functions callable from both Blueprints and C++. Every library takes a target [UDynamicMesh](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UDynamicMesh/) and returns it for chaining:
+
+| Library Class | What It Does |
+| --- | --- |
+| [UGeometryScriptLibrary_MeshPrimitiveFunctions](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UGeometryScriptLibrary_MeshPrimitiveFunctions/) | Append boxes, spheres, cylinders, cones, capsules, grids, revolved/swept polygons |
+| [UGeometryScriptLibrary_MeshBooleanFunctions](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UGeometryScriptLibrary_MeshBooleanFunctions/) | CSG Union, Subtract, Intersect, and Plane Cut between two `UDynamicMesh` objects |
+| [UGeometryScriptLibrary_MeshBasicEditFunctions](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UGeometryScriptLibrary_MeshBasicEditFunctions/) | Append/merge meshes, discard attributes, delete triangles, flip orientation |
+| [UGeometryScriptLibrary_MeshNormalsFunctions](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UGeometryScriptLibrary_MeshNormalsFunctions/) | Compute split/smooth normals, flip normals, recompute tangents |
+| [UGeometryScriptLibrary_MeshUVFunctions](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UGeometryScriptLibrary_MeshUVFunctions/) | Box/planar/cylinder UV projection, auto-unwrap, UV transforms |
+| [UGeometryScriptLibrary_MeshVoxelFunctions](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UGeometryScriptLibrary_MeshVoxelFunctions/) | Solidify/voxelize meshes into watertight SDFs and morphological offset/smooth |
+| [UGeometryScriptLibrary_RemeshingFunctions](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UGeometryScriptLibrary_RemeshingFunctions/) | Uniform remeshing and triangle simplification for clean topology |
+| [UGeometryScriptLibrary_CollisionFunctions](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UGeometryScriptLibrary_CollisionFunctions/) | Generate simple convex hulls / boxes / spheres from a `UDynamicMesh` for Chaos |
+
+### C++ Example: Boolean Carve + Normals + Box UVs + Collision
+
+```cpp
+#include "GeometryScript/MeshPrimitiveFunctions.h"
+#include "GeometryScript/MeshBooleanFunctions.h"
+#include "GeometryScript/MeshNormalsFunctions.h"
+#include "GeometryScript/MeshUVFunctions.h"
+#include "GeometryScript/MeshCollisionFunctions.h"
+#include "UDynamicMesh.h"
+#include "Components/DynamicMeshComponent.h"
+
+void BuildCarvedBlock(UDynamicMeshComponent* TargetComp, UDynamicMeshPool* Pool)
+{
+    UDynamicMesh* TargetMesh = TargetComp->GetDynamicMesh();
+    UDynamicMesh* CutterMesh = Pool->RequestMesh();
+
+    TargetMesh->Reset();
+    CutterMesh->Reset();
+
+    FGeometryScriptPrimitiveOptions PrimOpts;
+    UGeometryScriptLibrary_MeshPrimitiveFunctions::AppendBox(
+        TargetMesh, PrimOpts, FTransform::Identity, 200.f, 200.f, 200.f);
+
+    UGeometryScriptLibrary_MeshPrimitiveFunctions::AppendSphereBox(
+        CutterMesh, PrimOpts, FTransform(FVector(0.f, 0.f, 100.f)), 110.f);
+
+    FGeometryScriptMeshBooleanOptions BoolOpts;
+    UGeometryScriptLibrary_MeshBooleanFunctions::ApplyMeshBoolean(
+        TargetMesh, FTransform::Identity,
+        CutterMesh, FTransform::Identity,
+        EGeometryScriptBooleanOperation::Subtract,
+        BoolOpts);
+
+    // Recompute crisp split normals and world-scale box UVs
+    UGeometryScriptLibrary_MeshNormalsFunctions::ComputeSplitNormals(
+        TargetMesh, FGeometryScriptSplitNormalsOptions(), FGeometryScriptCalculateNormalsOptions());
+
+    UGeometryScriptLibrary_MeshUVFunctions::SetMeshUVsFromBoxProjection(
+        TargetMesh, 0, FTransform(FRotator::ZeroRotator, FVector::ZeroVector, FVector(100.f)),
+        FGeometryScriptMeshSelection());
+
+    // Generate simple collision so the carved block can simulate physics
+    UGeometryScriptLibrary_CollisionFunctions::SetDynamicMeshCollisionFromMesh(
+        TargetMesh, TargetComp, FGeometryScriptCollisionFromMeshOptions());
+
+    Pool->ReturnMesh(CutterMesh);
+}
+```
+
+---
+
+## 6. Baking to `UStaticMesh` via `FMeshDescription`
+
+When procedural geometry only needs to be generated once (or in an Editor tool) and you want **Nanite**, **Lumen surface cache cards**, and **Static Mesh LODs**, convert your procedural data into an [FMeshDescription](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FMeshDescription/) and call `UStaticMesh::BuildFromMeshDescriptions`. For runtime-only worlds, keep geometry in [UProceduralMeshComponent](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UProceduralMeshComponent/) or [UDynamicMeshComponent](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UDynamicMeshComponent/) and chunk it into spatial cells (for example, 16×16×16 or 32×32×32 voxels per component) so only edited chunks rebuild.
+
+## 7. Performance Checklist for Runtime Mesh Generation
+
+- **Batch by chunk, never per-voxel actor:** One actor per cube destroys frame rate; combine faces into a chunk mesh or use [UInstancedStaticMeshComponent](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UInstancedStaticMeshComponent/).
+- **Cull hidden interior faces:** In voxel grids, skip any face whose neighbor cell is opaque—this routinely cuts triangle counts by 80–95%.
+- **Generate mesh data off the Game Thread:** Build your `TArray<FVector>` / `FDynamicMesh3` inside a `UE::Tasks::Launch` worker task, then hand the finished buffers back to the Game Thread via `AsyncTask(ENamedThreads::GameThread, ...)` to upload to the component.
+- **Keep collision simple:** Prefer `bUseAsyncCooking = true` on `UProceduralMeshComponent`, or generate coarse simple collision / separate collision meshes instead of cooking complex per-triangle collision every frame.
+
+## Where to go next
+
+- [Async Loading, Asset Streaming & Multithreading in C++](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/async-loading-multithreading/) — offload chunk generation onto worker threads safely.
+- [Instancing & Large Worlds](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/world/instancing-large-worlds/) — scaling millions of repeated meshes with ISM/HISM and Nanite.
+- [Physics & Collision](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/physics-collision/) — simple vs complex collision and Chaos performance tuning.
 
 
 ---
@@ -16973,6 +18034,7 @@ Common UI also does not support simultaneous mouse navigation and gamepad-style 
 - [UMG ViewModel & In-World Widgets in 5.9](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/audio-ui/viewmodel-commonui/) — MVVM bindings, in-world widget compositing, and the 5.9 Common UI input routing beta.
 - [Hands-On: Build a HUD with UMG & Blueprints](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/blueprints/hands-on-hud/) — extended HUD tutorial.
 - [Enhanced Input in 5.9](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/enhanced-input/) — input actions and mapping contexts for UI and gameplay.
+- [UMG GUI Mastery: Slots, Anchors, BindWidget & Input Modes](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/audio-ui/umg-gui-mastery/) — practical C++ guide to Slots, Anchors, DPI scaling, Input Modes, and fixing unclickable widgets.
 
 
 # UMG ViewModel & In-World Widgets in 5.9
@@ -17211,6 +18273,395 @@ The 5.9 release notes mark viewmodels and in-world widgets **Experimental** and 
 - [UMG, Slate & Common UI](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/audio-ui/umg-slate/) — Widget Blueprints, panels, invalidation, Slate C++, and Common UI basics.
 - [Hands-On: Build a HUD with UMG & Blueprints](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/blueprints/hands-on-hud/) — build and bind a HUD end to end.
 - [Enhanced Input in 5.9](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/enhanced-input/) — input modes, mapping contexts, and input actions used by Common UI routing.
+
+
+# UMG GUI Mastery: Slots, Anchors, BindWidget & Input Modes
+
+> Practical UE 5.9 UMG guide for C++ developers: the Parent Owns the Slot rule, Anchors & DPI scaling, BindWidget, Input Modes, gamepad focus, performance, and troubleshooting.
+
+Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/audio-ui/umg-gui-mastery/
+Section: Audio & UI
+Updated: 2026-12-28
+
+If you come from C++ or web/desktop UI frameworks, Unreal Motion Graphics (UMG) can feel backwards until one mental model clicks: **a widget does not know its own position or layout rules—its parent container owns that via a Slot object.** Once you master Slots, Anchors, `BindWidget`, and Input Modes, UMG becomes predictable and fast to drive from C++.
+
+Every Unreal Engine class below links to its [Class & Module Reference](../../../api/classes/index.html) page.
+
+## 1. The Golden Rule: The Parent Owns the Slot
+
+Every [UWidget](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UWidget/) placed inside a container (`UPanelWidget` subclass) gets a **Slot** object whose type depends on the **parent**, not the child:
+
+| Parent Container | Slot Class Created on Each Child | What the Slot Controls |
+| --- | --- | --- |
+| [UCanvasPanel](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UCanvasPanel/) | [UCanvasPanelSlot](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UCanvasPanelSlot/) | Anchors, Offsets/Position, Size, Alignment, AutoSize, ZOrder |
+| [UVerticalBox](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UVerticalBox/) | [UVerticalBoxSlot](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UVerticalBoxSlot/) | Padding, Size Rule (`Auto` vs `Fill`), Horizontal/Vertical Alignment |
+| [UHorizontalBox](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UHorizontalBox/) | [UHorizontalBoxSlot](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UHorizontalBoxSlot/) | Padding, Size Rule (`Auto` vs `Fill`), Horizontal/Vertical Alignment |
+| [UUniformGridPanel](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UUniformGridPanel/) | [UUniformGridSlot](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UUniformGridSlot/) | Row, Column, Horizontal/Vertical Alignment |
+| [UOverlay](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UOverlay/) | `UOverlaySlot` | Padding, Horizontal/Vertical Alignment (stacks children on top of each other) |
+| [USizeBox](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/USizeBox/) | `USizeBoxSlot` | Single child constrained by `WidthOverride` / `HeightOverride` / Min & Max |
+
+In C++, you position or size a child by reading its slot (or using [UWidgetLayoutLibrary](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UWidgetLayoutLibrary/)):
+
+```cpp
+#include "Blueprint/WidgetLayoutLibrary.h"
+#include "Components/CanvasPanelSlot.h"
+#include "Components/VerticalBoxSlot.h"
+
+void PositionHudBadge(UWidget* BadgeWidget)
+{
+    if (UCanvasPanelSlot* CanvasSlot = UWidgetLayoutLibrary::SlotAsCanvasSlot(BadgeWidget))
+    {
+        // Pin to top-right corner with 24px margin
+        CanvasSlot->SetAnchors(FAnchors(1.f, 0.f, 1.f, 0.f));
+        CanvasSlot->SetAlignment(FVector2D(1.f, 0.f));
+        CanvasSlot->SetPosition(FVector2D(-24.f, 24.f));
+        CanvasSlot->SetAutoSize(true);
+    }
+}
+```
+
+:::tip Avoid Canvas Panels everywhere
+Use [UCanvasPanel](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UCanvasPanel/) only for the root HUD layer or free-floating overlays. For menus, lists, and cards, nest [UOverlay](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UOverlay/), [UVerticalBox](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UVerticalBox/), [UHorizontalBox](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UHorizontalBox/), and [UUniformGridPanel](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UUniformGridPanel/)—they automatically adapt to different aspect ratios and localized text lengths without manual math.
+:::
+
+---
+
+## 2. Anchors, Alignment, Safe Zones & DPI Scaling
+
+- **Anchors** (`Minimum` and `Maximum` in `0..1` normalized parent space) define *which point or rectangle* of the parent the child follows when the viewport resizes:
+  - **Point anchor** (`Min == Max`, e.g., `(0.5, 0.5)` center): the child keeps a fixed pixel size and stays glued to that relative point.
+  - **Stretch anchor** (`Min != Max`, e.g., `(0, 0)` to `(1, 1)` full screen): `Position` / `Size` turn into **Left, Top, Right, Bottom margins**.
+- **Alignment** (`0..1`) is the child's **pivot point**: `(0, 0)` is top-left, `(0.5, 0.5)` is dead center, `(1, 0)` is top-right. When anchoring to the right edge (`Anchor = 1, 0`), set `Alignment = (1, 0)` so the widget grows inward instead of hanging off-screen.
+- **DPI Scaling:** Unreal scales all UMG coordinates using the **DPI Scale Rule** in **Project Settings → Engine → User Interface** (default design resolution is 1920×1080 at scale `1.0`). Wrap aspect-sensitive art in a [UScaleBox](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UScaleBox/) and wrap edge-pinned HUD elements in a [USafeZone](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/USafeZone/) for TV overscan and mobile notches.
+
+---
+
+## 3. The C++ `BindWidget` Workflow
+
+Instead of putting gameplay logic inside Widget Blueprints, create a C++ [UUserWidget](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UUserWidget/) subclass, declare your controls with `meta = (BindWidget)`, and reparent your Widget Blueprint (`WBP_PauseMenu`) to that C++ class.
+
+```cpp
+// PauseMenuWidget.h
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Blueprint/UserWidget.h"
+#include "PauseMenuWidget.generated.h"
+
+class UButton;
+class UTextBlock;
+class URichTextBlock;
+
+UCLASS(Abstract)
+class MYGAME_API UPauseMenuWidget : public UUserWidget
+{
+    GENERATED_BODY()
+
+protected:
+    virtual void NativeOnInitialized() override;
+    virtual void NativeConstruct() override;
+    virtual FReply NativeOnKeyDown(const FGeometry& InGeometry, const FKeyEvent& InKeyEvent) override;
+
+    // MUST exist in WBP_PauseMenu with the exact same name & compatible type
+    UPROPERTY(meta = (BindWidget))
+    TObjectPtr<UButton> ResumeButton;
+
+    UPROPERTY(meta = (BindWidget))
+    TObjectPtr<UTextBlock> TitleText;
+
+    // Optional: nullptr if designer omits it, does not break Blueprint compile
+    UPROPERTY(meta = (BindWidgetOptional))
+    TObjectPtr<URichTextBlock> HintText;
+
+private:
+    UFUNCTION()
+    void HandleResumeClicked();
+};
+```
+
+```cpp
+// PauseMenuWidget.cpp
+#include "PauseMenuWidget.h"
+#include "Components/Button.h"
+#include "Components/TextBlock.h"
+#include "Components/RichTextBlock.h"
+
+void UPauseMenuWidget::NativeOnInitialized()
+{
+    Super::NativeOnInitialized();
+
+    // Bind button delegates once here (runs once per widget instance)
+    if (ResumeButton)
+    {
+        ResumeButton->OnClicked.AddDynamic(this, &UPauseMenuWidget::HandleResumeClicked);
+    }
+}
+
+void UPauseMenuWidget::NativeConstruct()
+{
+    Super::NativeConstruct();
+
+    // Runs every time the widget is added to viewport
+    if (TitleText)
+    {
+        TitleText->SetText(NSLOCTEXT("PauseMenu", "Title", "PAUSED"));
+    }
+    if (ResumeButton)
+    {
+        ResumeButton->SetKeyboardFocus();
+    }
+}
+
+FReply UPauseMenuWidget::NativeOnKeyDown(const FGeometry& InGeometry, const FKeyEvent& InKeyEvent)
+{
+    if (InKeyEvent.GetKey() == EKeys::Escape || InKeyEvent.GetKey() == EKeys::Gamepad_FaceButton_Right)
+    {
+        HandleResumeClicked();
+        return FReply::Handled();
+    }
+    return Super::NativeOnKeyDown(InGeometry, InKeyEvent);
+}
+
+void UPauseMenuWidget::HandleResumeClicked()
+{
+    RemoveFromParent();
+}
+```
+
+:::important `NativeOnInitialized` vs `NativeConstruct`
+Bind `OnClicked` delegates in **`NativeOnInitialized`** (called once when the widget is created), not `NativeConstruct` (called every time the widget is added to the viewport). Binding in `NativeConstruct` without unbinding in `NativeDestruct` causes duplicate callbacks when a menu is reopened.
+:::
+
+---
+
+## 4. Input Modes, Mouse Cursor & Focus
+
+When you show a menu, [APlayerController](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/APlayerController/) must switch its **Input Mode**—otherwise mouse clicks keep rotating the camera or keyboard presses never reach the UI.
+
+| Mode Struct | Blueprint Helper ([UWidgetBlueprintLibrary](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UWidgetBlueprintLibrary/)) | Gameplay Input | UI Clicks & Focus | Typical Use |
+| --- | --- | --- | --- | --- |
+| `FInputModeGameOnly` | `Set Input Mode Game Only` | Yes | No | Active 3D gameplay / FPS |
+| `FInputModeUIOnly` | `Set Input Mode UI Only` | Blocked | Yes | Fullscreen main menu, modal dialog |
+| `FInputModeGameAndUI` | `Set Input Mode Game And UI` | Yes | Yes | Inventory, pause toggle (ESC), RTS/tactics HUD |
+
+```cpp
+void AMyPlayerController::OpenPauseMenu(TSubclassOf<UUserWidget> MenuClass)
+{
+    if (!MenuClass) return;
+
+    ActiveMenu = CreateWidget<UUserWidget>(this, MenuClass);
+    if (!ActiveMenu) return;
+
+    ActiveMenu->AddToViewport(10); // Higher ZOrder sits above HUD (0)
+
+    FInputModeGameAndUI Mode;
+    Mode.SetWidgetToFocus(ActiveMenu->TakeWidget());
+    Mode.SetLockMouseToViewportBehavior(EMouseLockMode::DoNotLock);
+    Mode.SetHideCursorDuringCapture(false);
+    SetInputMode(Mode);
+    SetShowMouseCursor(true);
+}
+
+void AMyPlayerController::ClosePauseMenu()
+{
+    if (ActiveMenu)
+    {
+        ActiveMenu->RemoveFromParent();
+        ActiveMenu = nullptr;
+    }
+
+    SetInputMode(FInputModeGameOnly());
+    SetShowMouseCursor(false);
+}
+```
+
+```blueprint
+{
+  "id": "umg-open-menu-input-mode",
+  "graph": "Event Graph",
+  "gapX": 52,
+  "rowGap": 36,
+  "title": "Opening a Pause Menu in PlayerController: Create Widget, Store ActiveMenu, Add to Viewport, Set Input Mode Game And UI, and Show Mouse Cursor",
+  "caption": "Standard UMG menu opening flow: create the widget with Owning Player, store it in ActiveMenu so GC keeps it alive, add it to the viewport, focus it with Set Input Mode Game And UI, and reveal the mouse cursor.",
+  "nodes": [
+    {
+      "id": "ev",
+      "type": "event",
+      "title": "OpenPauseMenu",
+      "col": 0,
+      "row": 0,
+      "outputs": [
+        "exec"
+      ]
+    },
+    {
+      "id": "pc1",
+      "type": "pure",
+      "title": "Get Player Controller",
+      "col": 0,
+      "row": 1,
+      "outputs": [
+        "object:PC"
+      ]
+    },
+    {
+      "id": "create",
+      "type": "function",
+      "title": "Create Widget",
+      "col": 1,
+      "row": 0,
+      "inputs": [
+        "exec",
+        "class:Class=WBP_PauseMenu",
+        "object:Owning Player"
+      ],
+      "outputs": [
+        "exec",
+        "object:Widget"
+      ]
+    },
+    {
+      "id": "setref",
+      "type": "set",
+      "col": 2,
+      "row": 0,
+      "inputs": [
+        "exec",
+        "object:ActiveMenu"
+      ],
+      "outputs": [
+        "exec",
+        "object"
+      ]
+    },
+    {
+      "id": "add",
+      "type": "function",
+      "title": "Add to Viewport",
+      "col": 3,
+      "row": 0,
+      "inputs": [
+        "exec",
+        "object:Target",
+        "int:ZOrder=10"
+      ],
+      "outputs": [
+        "exec"
+      ]
+    },
+    {
+      "id": "getref",
+      "type": "variable",
+      "title": "ActiveMenu",
+      "col": 3,
+      "row": 1,
+      "outputs": [
+        "object"
+      ]
+    },
+    {
+      "id": "pc2",
+      "type": "pure",
+      "title": "Get Player Controller",
+      "col": 3,
+      "row": 1,
+      "outputs": [
+        "object:PC"
+      ]
+    },
+    {
+      "id": "mode",
+      "type": "function",
+      "title": "Set Input Mode Game And UI",
+      "col": 4,
+      "row": 0,
+      "inputs": [
+        "exec",
+        "object:Player Controller",
+        "object:In Widget to Focus"
+      ],
+      "outputs": [
+        "exec"
+      ]
+    },
+    {
+      "id": "pc3",
+      "type": "pure",
+      "title": "Get Player Controller",
+      "col": 4,
+      "row": 1,
+      "outputs": [
+        "object:PC"
+      ]
+    },
+    {
+      "id": "cursor",
+      "type": "set",
+      "col": 5,
+      "row": 0,
+      "inputs": [
+        "exec",
+        "object:Target",
+        "bool:Show Mouse Cursor=true"
+      ],
+      "outputs": [
+        "exec",
+        "bool"
+      ]
+    }
+  ],
+  "links": [
+    "ev -> create",
+    "pc1.pc -> create.owningplayer",
+    "create -> setref",
+    "create.widget -> setref.activemenu",
+    "setref -> add",
+    "setref.out -> add.target",
+    "add -> mode",
+    "pc2.pc -> mode.playercontroller",
+    "getref.out -> mode.inwidgettofocus",
+    "mode -> cursor",
+    "pc3.pc -> cursor.target"
+  ]
+}
+```
+
+### Focus & Gamepad Navigation Checklist
+- Set **`SetIsFocusable(true)`** on your root menu [UUserWidget](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UUserWidget/) if you override `NativeOnKeyDown` (returning [FReply](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FReply/)`::Handled()` to consume the key).
+- Call `SetKeyboardFocus()` on the first [UButton](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UButton/) inside `NativeConstruct` so gamepad D-pad/stick navigation works immediately without clicking first.
+- For multi-screen console/PC menus with a back-button stack, adopt CommonUI's [UCommonActivatableWidget](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UCommonActivatableWidget/) (covered in [UMG ViewModel & CommonUI](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/audio-ui/viewmodel-commonui/)).
+
+---
+
+## 5. Polish & Performance Widgets
+
+- **Push data instead of Blueprint Property Bindings:** Blueprint `GetText` / `GetPercent` bindings run **every single frame**. Update [UTextBlock](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UTextBlock/), [UProgressBar](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UProgressBar/), and [UImage](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UImage/) only when values change via C++ delegates or UMG ViewModel.
+- **[URichTextBlock](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/URichTextBlock/):** Inline colored text, bold spans, and inline icons using a DataTable style set (`<Bold>Press</> <Icon id="KeyE"/>`).
+- **[UInvalidationBox](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UInvalidationBox/):** Caches Slate vertex geometry for mostly-static HUD panels so they don't re-layout every frame.
+- **[URetainerBox](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/URetainerBox/):** Renders a subtree to a texture for curved HUD shaders or throttled update rates (e.g., 15 Hz minimap), trading VRAM for lower per-frame cost.
+- **[UBackgroundBlur](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UBackgroundBlur/)**, **[UMenuAnchor](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UMenuAnchor/)** (tooltips/context menus), and **[UExpandableArea](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UExpandableArea/)** (collapsible settings sections) cover common desktop/game UI patterns without custom [SCompoundWidget](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/SCompoundWidget/) Slate code.
+
+---
+
+## 6. Diagnostic Checklist: "Why Isn't My Widget Showing or Clickable?"
+
+1. **Not on screen at all:**
+   - Did you call `AddToViewport()` (or `AddToPlayerScreen()` for split-screen)?
+   - Is your widget's root visibility `Collapsed` or `Hidden`, or `RenderOpacity == 0`?
+   - Is the widget anchored off-screen (e.g., `Anchor (1, 0)` with `Alignment (0, 0)` pushes it right past the viewport edge)?
+   - Did `CreateWidget` return `nullptr` because the `TSubclassOf<UUserWidget>` property wasn't assigned in the Blueprint Details panel?
+2. **Visible, but buttons ignore mouse clicks:**
+   - **Invisible blocker above it:** Another fullscreen [UCanvasPanel](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UCanvasPanel/) or [UImage](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UImage/) at a higher `ZOrder` has Visibility set to `Visible` instead of **`Not Hit-Testable (Self Only)`** (`ESlateVisibility::SelfHitTestInvisible`).
+   - **Wrong Input Mode:** Still in `FInputModeGameOnly`, or `bShowMouseCursor` is `false`.
+   - **Child widget is `HitTestInvisible`:** Check the [UButton](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UButton/) and its parent containers—if a parent is `HitTestInvisible` (Self & All Children), no child can receive clicks.
+3. **`BindWidget` compile error:**
+   - The widget name in the Designer Hierarchy must match the C++ variable name **character-for-character**, and its class must match (or inherit from) the C++ pointer type.
+
+## Where to go next
+
+- [UI with UMG & Slate](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/audio-ui/umg-slate/) — Slate architecture, accessibility, and Widget Reflector debugging.
+- [UMG ViewModel & CommonUI in 5.9](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/audio-ui/viewmodel-commonui/) — MVVM data bindings and CommonUI input routing.
+- [Using C++ and Blueprints Together](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/cpp-and-blueprints-together/) — hybrid C++ base + Blueprint child patterns.
 
 
 ---

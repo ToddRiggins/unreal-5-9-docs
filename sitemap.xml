@@ -1829,6 +1829,18 @@
     <lastmod>2026-12-28</lastmod>
   </url>
   <url>
+    <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/plugins-modules-architecture/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/async-loading-multithreading/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/garbage-collection-crash-prevention/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/framework/</loc>
     <lastmod>2026-12-17</lastmod>
   </url>
@@ -1877,6 +1889,10 @@
     <lastmod>2026-12-26</lastmod>
   </url>
   <url>
+    <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/chaos-vehicles-destruction/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/rendering/overview/</loc>
     <lastmod>2026-12-17</lastmod>
   </url>
@@ -1913,6 +1929,10 @@
     <lastmod>2026-12-26</lastmod>
   </url>
   <url>
+    <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/rendering/procedural-mesh-geometry-script/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/animation/overview/</loc>
     <lastmod>2026-12-17</lastmod>
   </url>
@@ -1947,6 +1967,10 @@
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/audio-ui/viewmodel-commonui/</loc>
     <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/audio-ui/umg-gui-mastery/</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/world/world-partition/</loc>

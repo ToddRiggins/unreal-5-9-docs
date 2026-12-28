@@ -56,6 +56,9 @@
 - [Build Rules, Modules & Debugging](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/cpp/build-debugging.md): Learn how .uproject, Target.cs, and Build.cs files define modules, how to build with Live Coding or UBT, and how to debug UE 5.9 C++ with logs and breakpoints.
 - [C++ Style & Performance](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/cpp/performance-style.md): Apply Epic's C++ naming and formatting conventions, choose the right reference types, avoid Tick and per-frame allocations, and profile UE 5.9 code with Insights and trace scopes.
 - [Using C++ and Blueprints Together (Hybrid Workflow)](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/cpp/cpp-and-blueprints-together.md): Practical UE 5.9 guide to combining C++ and Blueprints: C++ base to Blueprint child inheritance, two-way calls, safe UPROPERTY exposure, UMG BindWidget, reparenting, and Core Redirects.
+- [Plugins, Modules & Modular C++ Architecture in UE 5.9](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/cpp/plugins-modules-architecture.md): How to structure UE 5.9 C++ projects into Runtime/Editor modules, reusable Plugins, Build.cs dependencies, DLL exports, and GameFeatures without circular dependencies.
+- [Async Loading, Asset Streaming & Multithreading in C++](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/cpp/async-loading-multithreading.md): Prevent Game Thread hitches in UE 5.9 C++: TSoftObjectPtr, UAssetManager, FStreamableManager, UE::Tasks::Launch, FRunnable, FCriticalSection, and UObject thread-safety rules.
+- [Garbage Collection, Smart Pointers & Crash Prevention](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/cpp/garbage-collection-crash-prevention.md): Master UE 5.9 memory safety: UObject mark-and-sweep GC, UPROPERTY roots, TObjectPtr, TWeakObjectPtr, TSharedPtr, FGCObject, IsValid(), and the top 10 Unreal C++ crash fixes.
 
 ## Gameplay Systems
 
@@ -71,6 +74,7 @@
 - [Data Assets, Data Tables & Asset Manager](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/gameplay/data-assets-tables.md): Build data-driven Unreal Engine 5.9 games with UDataAsset, UPrimaryDataAsset, UDataTable, soft references, Asset Bundles, and async loading via UAssetManager.
 - [Cameras & Cine Camera](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/gameplay/cameras-cine-camera.md): Master cameras in Unreal Engine 5.9: UCameraComponent, USpringArmComponent, APlayerCameraManager view targets and blends, Camera Modifiers, Camera Shakes, and UCineCameraComponent.
 - [Side-by-Side Blueprint ↔ C++ Pattern Cookbook](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/gameplay/blueprint-cpp-cookbook.md): Six everyday UE 5.9 gameplay patterns—line traces, timers, delegates, Enhanced Input, Gameplay Tags, and replication—comparing Blueprint graphs beside UE 5.9 C++.
+- [Chaos Vehicles & Physics Destruction in UE 5.9](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/gameplay/chaos-vehicles-destruction.md): Build drivable vehicles and destructible environments in UE 5.9: AWheeledVehiclePawn, Chaos wheels & suspension, Geometry Collections, Field Systems, and Physics Control.
 
 ## Rendering & VFX
 
@@ -83,6 +87,7 @@
 - [Gaussian Splats in 5.9](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/rendering/gaussian-splats.md): Experimental Gaussian Splats in Unreal Engine 5.9: enable the plugin, import PLY and SPZ files, place splats, rendering behavior, Niagara integration, and limitations.
 - [Web Export & the WebGPU Renderer](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/rendering/web-rendering.md): Unreal Engine 5.9 experimental web export: WebAssembly and WebGPU, mobile deferred and mobile forward tiers, BC vs ASTC textures, project settings, packaging, and rendering caveats.
 - [Chaos Destruction, Cloth & Groom (Hair)](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/rendering/chaos-cloth-groom.md): Simulate destructible Geometry Collections with Chaos Destruction, author garments with Chaos Cloth and Dataflow, and render strand-based hair and fur with Groom in Unreal Engine 5.9.
+- [Procedural Mesh & Geometry Script in UE 5.9](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/rendering/procedural-mesh-geometry-script.md): Complete UE 5.9 C++ and Blueprint guide to runtime mesh generation: comparing UProceduralMeshComponent, UDynamicMesh / FDynamicMesh3, Geometry Script, and Instanced Static Meshes.
 
 ## Animation & Film
 
@@ -98,6 +103,7 @@
 - [MetaSounds](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/audio-ui/metasounds.md): Author sample-accurate procedural audio in UE 5.9 with MetaSounds: DSP graphs, Wave Players, triggers, Graph Inputs, presets, Builder API, and performance tips.
 - [UMG, Slate & Common UI](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/audio-ui/umg-slate.md): Build UE 5.9 interfaces with UMG Widget Blueprints, Slate C++, invalidation and DPI scaling — plus Common UI input routing, C++ subclasses, and performance tips.
 - [UMG ViewModel & In-World Widgets in 5.9](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/audio-ui/viewmodel-commonui.md): Use UMG Viewmodel (MVVM) bindings, 5.9 in-world widget compositing with depth and velocity, and the Common UI input routing beta in Unreal Engine 5.9.
+- [UMG GUI Mastery: Slots, Anchors, BindWidget & Input Modes](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/audio-ui/umg-gui-mastery.md): Practical UE 5.9 UMG guide for C++ developers: the Parent Owns the Slot rule, Anchors & DPI scaling, BindWidget, Input Modes, gamepad focus, performance, and troubleshooting.
 
 ## World Building
 

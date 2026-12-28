@@ -272,3 +272,4 @@ PropMesh->SetPhysicsLinearVelocity(FVector(300.f, 0.f, 0.f));
 - [Multiplayer & Networking](doc:gameplay/networking) for running hit/overlap gameplay only on the server.
 - [AI, Behavior Trees & Navigation](doc:gameplay/ai-navigation) for navigation queries and navigation collision (NavMesh) built from the same world geometry.
 - [Rendering & VFX](doc:rendering/overview) for how collision and visibility channels affect camera traces and rendering.
+- [Chaos Vehicles & Physics Destruction](doc:gameplay/chaos-vehicles-destruction) — drivable vehicles, Geometry Collections, Field Systems, and Physics Control.

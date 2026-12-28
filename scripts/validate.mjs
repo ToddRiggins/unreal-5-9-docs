@@ -10,11 +10,11 @@ const EXPECTED = {
   release: ['whats-new-5-9','release-notes','migration-5-8-to-5-9','upgrade-5-8-to-5-9'],
   editor: ['content-browser-assets','actors-levels-outliner','play-in-editor','python-scripting','unreal-assistant-mcp','unreal-canvas','lore-version-control','asset-import-modeling'],
   blueprints: ['overview','language-fundamentals','advanced-patterns','hands-on-hud','hands-on-interaction'],
-  cpp: ['getting-started','reflection-and-macros','architecture-and-lifecycle','strings-containers-memory','delegates-interfaces','cookbook','build-debugging','performance-style','cpp-and-blueprints-together'],
-  gameplay: ['framework','enhanced-input','ability-system','save-load','networking','epic-online-services','physics-collision','ai-navigation','state-tree-mass','data-assets-tables','cameras-cine-camera','blueprint-cpp-cookbook'],
-  rendering: ['overview','lumen','nanite','materials','lighting-postprocess','niagara','gaussian-splats','web-rendering','chaos-cloth-groom'],
+  cpp: ['getting-started','reflection-and-macros','architecture-and-lifecycle','strings-containers-memory','delegates-interfaces','cookbook','build-debugging','performance-style','cpp-and-blueprints-together','plugins-modules-architecture','async-loading-multithreading','garbage-collection-crash-prevention'],
+  gameplay: ['framework','enhanced-input','ability-system','save-load','networking','epic-online-services','physics-collision','ai-navigation','state-tree-mass','data-assets-tables','cameras-cine-camera','blueprint-cpp-cookbook','chaos-vehicles-destruction'],
+  rendering: ['overview','lumen','nanite','materials','lighting-postprocess','niagara','gaussian-splats','web-rendering','chaos-cloth-groom','procedural-mesh-geometry-script'],
   animation: ['overview','animation-blueprints','sequencer','control-rig-metahuman','skeletal-mesh'],
-  'audio-ui': ['audio','metasounds','umg-slate','viewmodel-commonui'],
+  'audio-ui': ['audio','metasounds','umg-slate','viewmodel-commonui','umg-gui-mastery'],
   world: ['world-partition','landscape-foliage','pcg','instancing-large-worlds','virtual-production'],
   build: ['packaging','web-export','automation-testing','profiling-insights','debugging-troubleshooting','mobile-xr','localization','troubleshooting-matrix','how-cpp-and-blueprints-compile'],
   reference: ['api-guide','understanding-engine-symbols','shortcuts','console-commands-cvars','cvar-console-finder','glossary','sources-and-gaps','blueprint-node-reference','when-to-use-what'],
@@ -204,7 +204,7 @@ if (fss.existsSync('dist/index.html')) {
     for (const slug of ['build/troubleshooting-matrix', 'reference/when-to-use-what']) if (!llms.includes(`/dist/raw/${slug}.md`)) errors.push(`llms.txt: missing ${slug}`);
     const searchJs2 = fss.readFileSync('dist/assets/js/search-index.js', 'utf8');
     for (const slug of ['build/troubleshooting-matrix', 'reference/when-to-use-what']) if (!searchJs2.includes(`"p":"${slug}"`)) errors.push(`search index: missing ${slug}`);
-    if (files.length !== 86) errors.push(`Expected 86 guides, found ${files.length}`);
+    if (files.length !== 92) errors.push(`Expected 92 guides, found ${files.length}`);
     // Class & Module Reference validation
     const { CLASSES: refClasses } = await import('../content/classes/index.mjs');
     if (!fss.existsSync('dist/api/classes/index.html')) errors.push('Missing dist/api/classes/index.html');

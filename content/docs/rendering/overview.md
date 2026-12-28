@@ -128,3 +128,4 @@ Practical limits apply to every feature: instance counts, triangles per mesh, ma
 - [Lumen Global Illumination & Reflections](doc:rendering/lumen) — methods, settings, post-process overrides, and 5.9 changes.
 - [Nanite Virtualized Geometry](doc:rendering/nanite) — enabling Nanite, supported content, displacement, tessellation, and Dynamic Wind.
 - [Lighting, Atmosphere & Post Process](doc:rendering/lighting-postprocess) — light types, mobility, shadows, sky lighting, and color grading.
+- [Procedural Mesh & Geometry Script](doc:rendering/procedural-mesh-geometry-script) — runtime mesh generation with `UProceduralMeshComponent`, `UDynamicMesh`, and Geometry Script.

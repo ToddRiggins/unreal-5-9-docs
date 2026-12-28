@@ -238,3 +238,5 @@ Allocation checklist:
 - Reserve, reuse, and measure.
 
 Next, see [C++ Style & Performance](doc/cpp/performance-style) for how these choices affect frame time, and [UObject, AActor, Components & Lifecycle](doc/cpp/architecture-and-lifecycle) for when objects become reachable and when they are collected.
+
+For deeper lifetime and threading safety, see [Garbage Collection, Smart Pointers & Crash Prevention](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/garbage-collection-crash-prevention/) and [Async Loading, Asset Streaming & Multithreading in C++](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/async-loading-multithreading/).

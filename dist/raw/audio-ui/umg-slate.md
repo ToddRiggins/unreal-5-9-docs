@@ -289,3 +289,4 @@ Common UI also does not support simultaneous mouse navigation and gamepad-style 
 - [UMG ViewModel & In-World Widgets in 5.9](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/audio-ui/viewmodel-commonui/) — MVVM bindings, in-world widget compositing, and the 5.9 Common UI input routing beta.
 - [Hands-On: Build a HUD with UMG & Blueprints](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/blueprints/hands-on-hud/) — extended HUD tutorial.
 - [Enhanced Input in 5.9](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/enhanced-input/) — input actions and mapping contexts for UI and gameplay.
+- [UMG GUI Mastery: Slots, Anchors, BindWidget & Input Modes](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/audio-ui/umg-gui-mastery/) — practical C++ guide to Slots, Anchors, DPI scaling, Input Modes, and fixing unclickable widgets.
