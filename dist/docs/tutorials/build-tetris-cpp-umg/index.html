@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="../../../assets/css/site.css?v=62f81f4b">
 
 </head>
-<body data-search-v="41815fea" data-page="doc" data-root="../../../">
+<body data-search-v="406d0fcc" data-page="doc" data-root="../../../">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar">
   <div class="topbar-inner">
@@ -364,12 +364,12 @@
     <p class="lead">Step-by-step Unreal Engine 5.9 tutorial: build a complete playable Tetris game in C++ with Enhanced Input, Instanced Static Meshes, a deep UMG GUI walkthrough, and Blueprint equivalents.</p>
     <div class="doc-meta">
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
-  <path d="M12 6v6l4 2" /></svg> 25 min read</span>
+  <path d="M12 6v6l4 2" /></svg> 30 min read</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 5,466 words</span>
+  <path d="M16 17H8" /></svg> 6,380 words</span>
       <span class="meta-pill">Beginner–Intermediate</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
@@ -763,6 +763,14 @@ Content/Tetris/
     <span class="hljs-built_in">UFUNCTION</span>(BlueprintCallable, Category = <span class="hljs-string">"Tetris|Gameplay"</span>)
     <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">SoftDropStep</span><span class="hljs-params">()</span></span>;
 
+    <span class="hljs-comment">/** Call with true when the soft-drop key is pressed and false when it is released. */</span>
+    <span class="hljs-built_in">UFUNCTION</span>(BlueprintCallable, Category = <span class="hljs-string">"Tetris"</span>)
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">SetSoftDropping</span><span class="hljs-params">(<span class="hljs-type">bool</span> bEnabled)</span></span>;
+
+    <span class="hljs-comment">/** Seconds per row while soft drop is held (frame-rate independent). */</span>
+    <span class="hljs-built_in">UPROPERTY</span>(EditDefaultsOnly, Category = <span class="hljs-string">"Tetris"</span>)
+    <span class="hljs-type">float</span> SoftDropInterval = <span class="hljs-number">0.045f</span>;
+
     <span class="hljs-built_in">UFUNCTION</span>(BlueprintCallable, Category = <span class="hljs-string">"Tetris|Gameplay"</span>)
     <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">HardDrop</span><span class="hljs-params">()</span></span>;
 
@@ -772,8 +780,12 @@ Content/Tetris/
     <span class="hljs-built_in">UFUNCTION</span>(BlueprintPure, Category = <span class="hljs-string">"Tetris|Gameplay"</span>)
     <span class="hljs-function">int32 <span class="hljs-title">GetScore</span><span class="hljs-params">()</span> <span class="hljs-type">const</span> </span>{ <span class="hljs-keyword">return</span> Score; }
 
-    <span class="hljs-built_in">UFUNCTION</span>(BlueprintPure, Category = <span class="hljs-string">"Tetris|Gameplay"</span>)
-    <span class="hljs-function">int32 <span class="hljs-title">GetLevel</span><span class="hljs-params">()</span> <span class="hljs-type">const</span> </span>{ <span class="hljs-keyword">return</span> Level; }
+    <span class="hljs-comment">// Do NOT name this getter GetLevel(): AActor already declares a UFUNCTION GetLevel()</span>
+    <span class="hljs-comment">// that returns ULevel*, and Unreal Header Tool rejects a same-named UFUNCTION in a subclass</span>
+    <span class="hljs-comment">// ("Override of UFUNCTION 'GetLevel' in parent 'AActor' cannot have a UFUNCTION() declaration").</span>
+    <span class="hljs-comment">// The DisplayName meta keeps the friendly "Get Level" label in Blueprint graphs.</span>
+    <span class="hljs-built_in">UFUNCTION</span>(BlueprintPure, Category = <span class="hljs-string">"Tetris"</span>, meta = (DisplayName = <span class="hljs-string">"Get Level"</span>))
+    <span class="hljs-function">int32 <span class="hljs-title">GetTetrisLevel</span><span class="hljs-params">()</span> <span class="hljs-type">const</span> </span>{ <span class="hljs-keyword">return</span> Level; }
 
     <span class="hljs-built_in">UFUNCTION</span>(BlueprintPure, Category = <span class="hljs-string">"Tetris|Gameplay"</span>)
     <span class="hljs-function">int32 <span class="hljs-title">GetLinesCleared</span><span class="hljs-params">()</span> <span class="hljs-type">const</span> </span>{ <span class="hljs-keyword">return</span> LinesCleared; }
@@ -799,6 +811,9 @@ Content/Tetris/
     int32 Level        = <span class="hljs-number">1</span>;
     int32 LinesCleared = <span class="hljs-number">0</span>;
     <span class="hljs-type">float</span> DropTimer    = <span class="hljs-number">0.f</span>;
+
+    <span class="hljs-type">bool</span> bSoftDropping        = <span class="hljs-literal">false</span>;
+    <span class="hljs-type">float</span> SoftDropAccumulator = <span class="hljs-number">0.f</span>;
 
     TArray&lt;ETetrominoType&gt; PieceBag;
 
@@ -850,6 +865,21 @@ ATetrisBoard::<span class="hljs-built_in">ATetrisBoard</span>()
         <span class="hljs-keyword">return</span>;
     }
 
+    <span class="hljs-comment">// Held soft drop: step down on a fixed time interval, not once per frame.</span>
+    <span class="hljs-keyword">if</span> (bSoftDropping)
+    {
+        SoftDropAccumulator += DeltaSeconds;
+        <span class="hljs-keyword">while</span> (SoftDropAccumulator &gt;= SoftDropInterval)
+        {
+            <span class="hljs-built_in">SoftDropStep</span>();
+            SoftDropAccumulator -= SoftDropInterval;
+            <span class="hljs-keyword">if</span> (MatchState != ETetrisMatchState::Playing || !bSoftDropping)
+            {
+                <span class="hljs-keyword">break</span>; <span class="hljs-comment">// The piece locked into Game Over, or soft drop was released</span>
+            }
+        }
+    }
+
     DropTimer += DeltaSeconds;
     <span class="hljs-type">const</span> <span class="hljs-type">float</span> Interval = <span class="hljs-built_in">GetDropInterval</span>();
     <span class="hljs-keyword">if</span> (DropTimer &gt;= Interval)
@@ -868,6 +898,8 @@ ATetrisBoard::<span class="hljs-built_in">ATetrisBoard</span>()
     Level        = <span class="hljs-number">1</span>;
     LinesCleared = <span class="hljs-number">0</span>;
     DropTimer    = <span class="hljs-number">0.f</span>;
+    bSoftDropping       = <span class="hljs-literal">false</span>;
+    SoftDropAccumulator = <span class="hljs-number">0.f</span>;
 
     NextPiece = <span class="hljs-built_in">DrawNextFromBag</span>();
     OnScoreChanged.<span class="hljs-built_in">Broadcast</span>(Score, Level, LinesCleared);
@@ -935,6 +967,18 @@ ATetrisBoard::<span class="hljs-built_in">ATetrisBoard</span>()
     <span class="hljs-keyword">else</span>
     {
         <span class="hljs-built_in">LockActivePiece</span>();
+    }
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">ATetrisBoard::SetSoftDropping</span><span class="hljs-params">(<span class="hljs-type">bool</span> bEnabled)</span>
+</span>{
+    bSoftDropping       = bEnabled;
+    SoftDropAccumulator = <span class="hljs-number">0.f</span>;
+
+    <span class="hljs-comment">// Step once immediately on press so a quick tap of S / Down still feels crisp.</span>
+    <span class="hljs-keyword">if</span> (bEnabled &amp;&amp; MatchState == ETetrisMatchState::Playing)
+    {
+        <span class="hljs-built_in">SoftDropStep</span>();
     }
 }
 
@@ -1094,7 +1138,8 @@ ATetrisBoard::<span class="hljs-built_in">ATetrisBoard</span>()
     }
     <span class="hljs-keyword">for</span> (int32 Col = <span class="hljs-number">0</span>; Col &lt; BoardWidth; ++Col)
     {
-        <span class="hljs-built_in">AddBorderCell</span>(Col, <span class="hljs-number">-1</span>);
+        <span class="hljs-built_in">AddBorderCell</span>(Col, <span class="hljs-number">-1</span>);          <span class="hljs-comment">// bottom bar</span>
+        <span class="hljs-built_in">AddBorderCell</span>(Col, BoardHeight); <span class="hljs-comment">// top bar (closes the top of the well)</span>
     }
 }
 
@@ -1146,13 +1191,28 @@ ATetrisBoard::<span class="hljs-built_in">ATetrisBoard</span>()
     <span class="hljs-keyword">if</span> (MatchState != NewState)
     {
         MatchState = NewState;
+        <span class="hljs-keyword">if</span> (MatchState == ETetrisMatchState::GameOver)
+        {
+            bSoftDropping       = <span class="hljs-literal">false</span>;
+            SoftDropAccumulator = <span class="hljs-number">0.f</span>;
+        }
         OnStateChanged.<span class="hljs-built_in">Broadcast</span>(MatchState);
     }
 }</code></pre></div>
 <h3 id="step-3-4-one-minute-block-material-and-fixed-camera-setup"><a class="heading-anchor" href="#step-3-4-one-minute-block-material-and-fixed-camera-setup" aria-label="Link to Step 3.4 — One-Minute Block Material &amp; Fixed Camera Setup">#</a>Step 3.4 — One-Minute Block Material &amp; Fixed Camera Setup</h3>
 <ol>
-<li><strong>Block Material (<code>Content/Tetris/Materials/M_TetrisBlock</code>):</strong> Create a Material, drop in three <strong>PerInstanceCustomData</strong> nodes (Indices <code>0</code>, <code>1</code>, <code>2</code>), combine them with <strong>MakeFloat3</strong>, plug into <strong>Base Color</strong>, and set <strong>Roughness = 0.28</strong>. Assign <code>Engine/BasicShapes/Cube</code> and <code>M_TetrisBlock</code> to both <code>BlockInstances</code> and <code>FrameInstances</code> on your <code>ATetrisBoard</code> in the level.</li>
+<li><strong>Block Material (<code>Content/Tetris/Materials/M_TetrisBlock</code>):</strong> Create a Material, right-click in the graph and add a <strong>PerInstanceCustomData3Vector</strong> node, set its <strong>Data Index</strong> to <code>0</code>, and plug its output—the <code>(R, G, B)</code> float3 stored in custom data floats <code>0</code>, <code>1</code>, and <code>2</code>—directly into <strong>Base Color</strong>. Set <strong>Roughness = 0.28</strong>.<ul>
+<li><em>Equivalent alternative:</em> add three <strong>PerInstanceCustomData</strong> nodes (Data Index <code>0</code>, <code>1</code>, <code>2</code>) and combine them with two <strong>AppendVector</strong> nodes: <code>DataIndex 0</code> + <code>DataIndex 1</code> → first <strong>AppendVector</strong> (R, G), then that result + <code>DataIndex 2</code> → second <strong>AppendVector</strong> (R, G, B) → <strong>Base Color</strong>. (There is no <code>MakeFloat3</code> node in the UE 5.9 Material Editor.)</li>
+<li><strong>Usage flag:</strong> In the Material's <strong>Details</strong> panel, make sure <strong>Usage → Used with Instanced Static Meshes</strong> (<code>bUsedWithInstancedStaticMeshes</code>) is enabled (<a href="../../../api/classes/UMaterial/index.html">UMaterial</a>). The editor normally turns this on automatically when you assign the material to an Instanced Static Mesh component by hand, but materials created or assigned by script must set it explicitly, or the instanced blocks fail to render with that material.</li>
+<li>Assign <code>Engine/BasicShapes/Cube</code> and <code>M_TetrisBlock</code> to both <code>BlockInstances</code> and <code>FrameInstances</code> on your <code>ATetrisBoard</code> in the level.</li>
+</ul>
+</li>
 <li><strong>Fixed Camera (<a href="../../../api/classes/ACameraActor/index.html">ACameraActor</a>):</strong> Place an <code>ACameraActor</code> in <code>L_Tetris</code> at <code>Location = (-2400, 450, 950)</code>, <code>Rotation = (0, 0, 0)</code> (looking straight down <code>+X</code> at the centered 10×20 well). Give it the Actor Tag <code>TetrisCamera</code> so our PlayerController snaps to it automatically with <code>SetViewTarget()</code>.</li>
+<li><strong>Lighting (don't skip this on a Blank project!):</strong> A <strong>Blank</strong> project's <strong>Empty</strong> level contains <strong>no light actors</strong>, and <code>M_TetrisBlock</code> uses the default <strong>Lit</strong> shading model, so without a light every block renders <strong>black</strong>. From <strong>Place Actors → Lights</strong>, drag one <strong>Directional Light</strong> into <code>L_Tetris</code>, name it <code>KeyLight</code>, and set <strong>Rotation</strong> to Pitch <code>-40°</code>, Yaw <code>15°</code> and <strong>Intensity</strong> to <code>5.0</code> (<a href="../../../api/classes/UDirectionalLightComponent/index.html">UDirectionalLightComponent</a>).<ul>
+<li>One key directional light is enough. Adding a second directional light makes the editor warn that multiple directional lights are competing unless you configure <strong>Forward Shading Priority</strong> (<code>ForwardShadingPriority</code>).</li>
+<li><em>Alternative:</em> leave the level unlit and switch <code>M_TetrisBlock</code>'s <strong>Shading Model</strong> to <strong>Unlit</strong>, plugging the <code>(R, G, B)</code> color into <strong>Emissive Color</strong> instead of Base Color. Unlit blocks keep their flat, bright puzzle colors regardless of scene lighting.</li>
+</ul>
+</li>
 </ol>
 <h2 id="4-enhanced-input-and-game-flow-atetrisplayercontroller-and-atetrisgame"><a class="heading-anchor" href="#4-enhanced-input-and-game-flow-atetrisplayercontroller-and-atetrisgame" aria-label="Link to 4. Enhanced Input &amp; Game Flow (ATetrisPlayerController &amp; ATetrisGameMode)">#</a>4. Enhanced Input &amp; Game Flow (<code>ATetrisPlayerController</code> &amp; <code>ATetrisGameMode</code>)</h2>
 <p>In Unreal Engine 5.9, <strong>Enhanced Input</strong> replaces legacy Action/Axis bindings. Create six small <a href="../../../api/classes/UInputAction/index.html">UInputAction</a> assets (all <strong>Digital (bool)</strong>):</p>
@@ -1165,6 +1225,9 @@ ATetrisBoard::<span class="hljs-built_in">ATetrisBoard</span>()
 <li><code>IA_Pause</code> (Escape / P)</li>
 </ul>
 <p>Group them inside one <a href="../../../api/classes/UInputMappingContext/index.html">UInputMappingContext</a> named <code>IMC_Tetris</code>.</p>
+<blockquote>
+<p><strong>PIE note — <code>Escape</code> stops Play In Editor:</strong> In the Unreal Editor, <code>Escape</code> is the default shortcut that <strong>stops PIE</strong> while the game viewport has keyboard focus, so pressing <code>Escape</code> to pause may simply end your play session. Test pausing with <strong><code>P</code></strong> during PIE. Packaged builds have no editor shortcut, so <code>Escape</code> pauses normally there.</p>
+</blockquote>
 <h3 id="atetrisgamemode"><a class="heading-anchor" href="#atetrisgamemode" aria-label="Link to ATetrisGameMode">#</a><code>ATetrisGameMode</code></h3>
 <div class="code-block"><div class="cb-head"><span class="cb-lang">C++</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-cpp"><span class="hljs-comment">// Source/Tetris59/TetrisGameMode.h</span>
 <span class="hljs-meta">#<span class="hljs-keyword">pragma</span> once</span>
@@ -1244,7 +1307,8 @@ ATetrisGameMode::<span class="hljs-built_in">ATetrisGameMode</span>()
     <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">HandleMoveLeft</span><span class="hljs-params">()</span></span>;
     <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">HandleMoveRight</span><span class="hljs-params">()</span></span>;
     <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">HandleRotate</span><span class="hljs-params">()</span></span>;
-    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">HandleSoftDrop</span><span class="hljs-params">()</span></span>;
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">HandleSoftDropStarted</span><span class="hljs-params">()</span></span>;
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">HandleSoftDropEnded</span><span class="hljs-params">()</span></span>;
     <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">HandleHardDrop</span><span class="hljs-params">()</span></span>;
     <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">HandleTogglePause</span><span class="hljs-params">()</span></span>;
 
@@ -1309,7 +1373,7 @@ ATetrisGameMode::<span class="hljs-built_in">ATetrisGameMode</span>()
         <span class="hljs-keyword">if</span> (MenuWidget)
         {
             MenuWidget-&gt;<span class="hljs-built_in">AddToViewport</span>(<span class="hljs-number">10</span>);
-            MenuWidget-&gt;<span class="hljs-built_in">InitializeMenu</span>(<span class="hljs-keyword">this</span>, Board);
+            MenuWidget-&gt;<span class="hljs-built_in">InitializeMenu</span>(<span class="hljs-keyword">this</span>);
         }
     }
 
@@ -1324,7 +1388,13 @@ ATetrisGameMode::<span class="hljs-built_in">ATetrisGameMode</span>()
         <span class="hljs-keyword">if</span> (IA_MoveLeft)  EIC-&gt;<span class="hljs-built_in">BindAction</span>(IA_MoveLeft,  ETriggerEvent::Started,   <span class="hljs-keyword">this</span>, &amp;ATetrisPlayerController::HandleMoveLeft);
         <span class="hljs-keyword">if</span> (IA_MoveRight) EIC-&gt;<span class="hljs-built_in">BindAction</span>(IA_MoveRight, ETriggerEvent::Started,   <span class="hljs-keyword">this</span>, &amp;ATetrisPlayerController::HandleMoveRight);
         <span class="hljs-keyword">if</span> (IA_Rotate)    EIC-&gt;<span class="hljs-built_in">BindAction</span>(IA_Rotate,    ETriggerEvent::Started,   <span class="hljs-keyword">this</span>, &amp;ATetrisPlayerController::HandleRotate);
-        <span class="hljs-keyword">if</span> (IA_SoftDrop)  EIC-&gt;<span class="hljs-built_in">BindAction</span>(IA_SoftDrop,  ETriggerEvent::Triggered, <span class="hljs-keyword">this</span>, &amp;ATetrisPlayerController::HandleSoftDrop);
+        <span class="hljs-comment">// Soft drop: Started fires once on press, Completed/Canceled fire once on release.</span>
+        <span class="hljs-keyword">if</span> (IA_SoftDrop)
+        {
+            EIC-&gt;<span class="hljs-built_in">BindAction</span>(IA_SoftDrop, ETriggerEvent::Started,   <span class="hljs-keyword">this</span>, &amp;ATetrisPlayerController::HandleSoftDropStarted);
+            EIC-&gt;<span class="hljs-built_in">BindAction</span>(IA_SoftDrop, ETriggerEvent::Completed, <span class="hljs-keyword">this</span>, &amp;ATetrisPlayerController::HandleSoftDropEnded);
+            EIC-&gt;<span class="hljs-built_in">BindAction</span>(IA_SoftDrop, ETriggerEvent::Canceled,  <span class="hljs-keyword">this</span>, &amp;ATetrisPlayerController::HandleSoftDropEnded);
+        }
         <span class="hljs-keyword">if</span> (IA_HardDrop)  EIC-&gt;<span class="hljs-built_in">BindAction</span>(IA_HardDrop,  ETriggerEvent::Started,   <span class="hljs-keyword">this</span>, &amp;ATetrisPlayerController::HandleHardDrop);
         <span class="hljs-keyword">if</span> (IA_Pause)     EIC-&gt;<span class="hljs-built_in">BindAction</span>(IA_Pause,     ETriggerEvent::Started,   <span class="hljs-keyword">this</span>, &amp;ATetrisPlayerController::HandleTogglePause);
     }
@@ -1333,7 +1403,8 @@ ATetrisGameMode::<span class="hljs-built_in">ATetrisGameMode</span>()
 <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">ATetrisPlayerController::HandleMoveLeft</span><span class="hljs-params">()</span>  </span>{ <span class="hljs-keyword">if</span> (Board) Board-&gt;<span class="hljs-built_in">TryMoveHorizontal</span>(<span class="hljs-number">-1</span>); }
 <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">ATetrisPlayerController::HandleMoveRight</span><span class="hljs-params">()</span> </span>{ <span class="hljs-keyword">if</span> (Board) Board-&gt;<span class="hljs-built_in">TryMoveHorizontal</span>(<span class="hljs-number">1</span>); }
 <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">ATetrisPlayerController::HandleRotate</span><span class="hljs-params">()</span>    </span>{ <span class="hljs-keyword">if</span> (Board) Board-&gt;<span class="hljs-built_in">TryRotateClockwise</span>(); }
-<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">ATetrisPlayerController::HandleSoftDrop</span><span class="hljs-params">()</span>  </span>{ <span class="hljs-keyword">if</span> (Board) Board-&gt;<span class="hljs-built_in">SoftDropStep</span>(); }
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">ATetrisPlayerController::HandleSoftDropStarted</span><span class="hljs-params">()</span> </span>{ <span class="hljs-keyword">if</span> (Board) Board-&gt;<span class="hljs-built_in">SetSoftDropping</span>(<span class="hljs-literal">true</span>); }
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">ATetrisPlayerController::HandleSoftDropEnded</span><span class="hljs-params">()</span>   </span>{ <span class="hljs-keyword">if</span> (Board) Board-&gt;<span class="hljs-built_in">SetSoftDropping</span>(<span class="hljs-literal">false</span>); }
 <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">ATetrisPlayerController::HandleHardDrop</span><span class="hljs-params">()</span>  </span>{ <span class="hljs-keyword">if</span> (Board) Board-&gt;<span class="hljs-built_in">HardDrop</span>(); }
 
 <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">ATetrisPlayerController::HandleTogglePause</span><span class="hljs-params">()</span>
@@ -1389,6 +1460,9 @@ ATetrisGameMode::<span class="hljs-built_in">ATetrisGameMode</span>()
     }
     <span class="hljs-built_in">SetShowMouseCursor</span>(<span class="hljs-literal">true</span>);
 }</code></pre></div>
+<blockquote>
+<p><strong>Why not bind <code>IA_SoftDrop</code> to <code>ETriggerEvent::Triggered</code>?</strong> Enhanced Input fires <strong>Triggered once per frame</strong> while a key is held. If each Triggered event called <code>SoftDropStep()</code>, the piece would fall at <em>FPS rows per second</em>: about 60 rows/s at 60 fps, about 240 rows/s at 240 Hz, and hundreds of rows in a fraction of a second with an uncapped frame rate. Binding <strong>Started</strong> (pressed) and <strong>Completed / Canceled</strong> (released) only flips <code>ATetrisBoard</code>'s <code>bSoftDropping</code> flag, and <code>ATetrisBoard::Tick()</code> then steps the piece down once every <code>SoftDropInterval</code> (0.045 s) of real time. The soft-drop speed is therefore identical at 30 fps, 60 fps, 240 Hz, or uncapped, and a quick tap still drops one row immediately.</p>
+</blockquote>
 <h2 id="5-mastering-unreal-s-umg-gui-deep-dive"><a class="heading-anchor" href="#5-mastering-unreal-s-umg-gui-deep-dive" aria-label="Link to 5. Mastering Unreal's UMG GUI (Deep Dive)">#</a>5. Mastering Unreal's UMG GUI (Deep Dive)</h2>
 <p>If Unreal's UI system has felt confusing or fragile compared to HTML/CSS or Godot Control nodes, this section fixes the mental model for good. Once you understand <strong>four core rules</strong>, UMG becomes fast, predictable, and clean.</p>
 <h3 id="5-1-how-umg-actually-thinks-4-rules-that-unlock-everything"><a class="heading-anchor" href="#5-1-how-umg-actually-thinks-4-rules-that-unlock-everything" aria-label="Link to 5.1 How UMG Actually Thinks (4 Rules That Unlock Everything)">#</a>5.1 How UMG Actually Thinks (4 Rules That Unlock Everything)</h3>
@@ -1470,7 +1544,7 @@ In CSS, you put <code>margin</code> or <code>flex-grow</code> on the element its
 <li>Add a <strong>Spacer</strong> (<code>0 × 18</code>), a <code>"NEXT PIECE"</code> label, and a <strong>Size Box</strong> (<code>Width Override = 136</code>, <code>Height Override = 136</code>) containing a <strong>Uniform Grid Panel</strong> named <strong><code>NextPieceGrid</code></strong> with <strong>Slot Padding = 2</strong>.</li>
 </ul>
 </li>
-<li><strong>Verify <code>Is Variable</code>:</strong> Select each <code>BindWidget</code> widget (<code>ScoreText</code>, <code>LevelText</code>, <code>LinesText</code>, <code>NextPieceGrid</code>) and ensure the <strong>Is Variable</strong> checkbox at the top of the Details panel is ticked. Click <strong>Compile</strong>—if a name is misspelled, UMG immediately tells you which <code>BindWidget</code> property is missing!</li>
+<li><strong>Verify the widget names:</strong> Select each <code>BindWidget</code> widget (<code>ScoreText</code>, <code>LevelText</code>, <code>LinesText</code>, <code>NextPieceGrid</code>) and confirm its name at the top of the Details panel matches the C++ property exactly. <code>BindWidget</code> matches by <strong>Widget Name</strong> in the WidgetTree, so checking <strong>Is Variable</strong> is optional—you only need it if you also want to reference that widget inside the Widget Blueprint's own graphs. Click <strong>Compile</strong>—if a name is misspelled, UMG immediately tells you which <code>BindWidget</code> property is missing!</li>
 <li>Repeat for <code>WBP_TetrisMenu</code> (parent class <code>TetrisMenuWidget</code>): add the full-screen stretch <code>UBorder</code> backdrop (Anchors preset = <strong>Full Screen</strong>, all Offsets = <code>0</code>), then a centered modal <code>UBorder</code> (Anchors = <strong>Center</strong>, Alignment = <code>0.5, 0.5</code>, <strong>Size To Content</strong> = true), and name the texts and buttons <code>MenuTitleText</code>, <code>FinalScoreText</code>, <code>PlayButton</code>, <code>ResumeButton</code>, <code>RestartButton</code>, and <code>QuitButton</code>. Give each button a child <code>UTextBlock</code> with clear labels (<em>Play</em>, <em>Resume</em>, <em>Restart</em>, <em>Quit</em>).</li>
 </ol>
 <h3 id="5-4-complete-c-widget-code-utetrishudwidget-and-utetrismenuwidget"><a class="heading-anchor" href="#5-4-complete-c-widget-code-utetrishudwidget-and-utetrismenuwidget" aria-label="Link to 5.4 Complete C++ Widget Code (UTetrisHUDWidget &amp; UTetrisMenuWidget)">#</a>5.4 Complete C++ Widget Code (<code>UTetrisHUDWidget</code> &amp; <code>UTetrisMenuWidget</code>)</h3>
@@ -1538,7 +1612,7 @@ In CSS, you put <code>margin</code> or <code>flex-grow</code> on the element its
     InBoard-&gt;OnScoreChanged.<span class="hljs-built_in">AddDynamic</span>(<span class="hljs-keyword">this</span>, &amp;UTetrisHUDWidget::HandleScoreChanged);
     InBoard-&gt;OnNextPieceChanged.<span class="hljs-built_in">AddDynamic</span>(<span class="hljs-keyword">this</span>, &amp;UTetrisHUDWidget::HandleNextPieceChanged);
 
-    <span class="hljs-built_in">HandleScoreChanged</span>(InBoard-&gt;<span class="hljs-built_in">GetScore</span>(), InBoard-&gt;<span class="hljs-built_in">GetLevel</span>(), InBoard-&gt;<span class="hljs-built_in">GetLinesCleared</span>());
+    <span class="hljs-built_in">HandleScoreChanged</span>(InBoard-&gt;<span class="hljs-built_in">GetScore</span>(), InBoard-&gt;<span class="hljs-built_in">GetTetrisLevel</span>(), InBoard-&gt;<span class="hljs-built_in">GetLinesCleared</span>());
     <span class="hljs-built_in">HandleNextPieceChanged</span>(InBoard-&gt;<span class="hljs-built_in">GetNextPiece</span>());
 }
 
@@ -1609,7 +1683,6 @@ In CSS, you put <code>margin</code> or <code>flex-grow</code> on the element its
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">UTextBlock</span>;
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">UButton</span>;
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">ATetrisPlayerController</span>;
-<span class="hljs-keyword">class</span> <span class="hljs-title class_">ATetrisBoard</span>;
 
 <span class="hljs-built_in">UCLASS</span>()
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">TETRIS59_API</span> UTetrisMenuWidget : <span class="hljs-keyword">public</span> UUserWidget
@@ -1617,7 +1690,7 @@ In CSS, you put <code>margin</code> or <code>flex-grow</code> on the element its
     <span class="hljs-built_in">GENERATED_BODY</span>()
 
 <span class="hljs-keyword">public</span>:
-    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">InitializeMenu</span><span class="hljs-params">(ATetrisPlayerController* InController, ATetrisBoard* InBoard)</span></span>;
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">InitializeMenu</span><span class="hljs-params">(ATetrisPlayerController* InController)</span></span>;
     <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">RefreshForState</span><span class="hljs-params">(ETetrisMatchState State, int32 FinalScore)</span></span>;
 
 <span class="hljs-keyword">protected</span>:
@@ -1655,7 +1728,7 @@ In CSS, you put <code>margin</code> or <code>flex-grow</code> on the element its
     <span class="hljs-keyword">if</span> (QuitButton)    QuitButton-&gt;OnClicked.<span class="hljs-built_in">AddDynamic</span>(<span class="hljs-keyword">this</span>, &amp;UTetrisMenuWidget::OnQuitClicked);
 }
 
-<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">UTetrisMenuWidget::InitializeMenu</span><span class="hljs-params">(ATetrisPlayerController* InController, ATetrisBoard* InBoard)</span>
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">UTetrisMenuWidget::InitializeMenu</span><span class="hljs-params">(ATetrisPlayerController* InController)</span>
 </span>{
     Controller = InController;
 }
@@ -1736,7 +1809,7 @@ In CSS, you put <code>margin</code> or <code>flex-grow</code> on the element its
 <h2 id="6-blueprint-equivalents-and-visual-node-graphs"><a class="heading-anchor" href="#6-blueprint-equivalents-and-visual-node-graphs" aria-label="Link to 6. Blueprint Equivalents &amp; Visual Node Graphs">#</a>6. Blueprint Equivalents &amp; Visual Node Graphs</h2>
 <p>Because we marked <code>ATetrisBoard</code>'s gameplay functions as <code>BlueprintCallable</code> and its events as <code>BlueprintAssignable</code>, you can also wire up input or HUD updates directly in <strong>Blueprints</strong> (or use a hybrid workflow where C++ runs the grid logic and Blueprints handle polish like animations and sounds).</p>
 <h3 id="6-1-enhanced-input-tetris-actions-in-blueprints"><a class="heading-anchor" href="#6-1-enhanced-input-tetris-actions-in-blueprints" aria-label="Link to 6.1 Enhanced Input → Tetris Actions in Blueprints">#</a>6.1 Enhanced Input → Tetris Actions in Blueprints</h3>
-<figure class="figure bp-figure" data-graph="Event Graph (BP_TetrisPlayerController)"><img class="bp-diagram" src="../../../assets/blueprints/tutorials-build-tetris-cpp-umg-tetris-bp-input.svg" alt="Enhanced Input actions IA_MoveLeft, IA_Rotate, and IA_HardDrop calling BlueprintCallable C++ methods on ATetrisBoard" width="646" height="698" loading="lazy" decoding="async"><figcaption>Enhanced Input Blueprint equivalent: each Started pin calls the corresponding BlueprintCallable function on your cached ATetrisBoard reference.</figcaption></figure>
+<figure class="figure bp-figure" data-graph="Event Graph (BP_TetrisPlayerController)"><img class="bp-diagram" src="../../../assets/blueprints/tutorials-build-tetris-cpp-umg-tetris-bp-input.svg" alt="Enhanced Input actions IA_MoveLeft, IA_Rotate, and IA_HardDrop calling BlueprintCallable C++ methods on ATetrisBoard" width="646" height="698" loading="lazy" decoding="async"><figcaption>Enhanced Input Blueprint equivalent: each Started pin calls the corresponding BlueprintCallable function on your cached ATetrisBoard reference. For IA_SoftDrop, call Set Soft Dropping (true) from Started and Set Soft Dropping (false) from Completed and Canceled—do not call Soft Drop Step from Triggered, which fires every frame and makes soft drop speed depend on frame rate.</figcaption></figure>
 <h3 id="6-2-creating-and-binding-wbp-tetrishud-in-blueprints"><a class="heading-anchor" href="#6-2-creating-and-binding-wbp-tetrishud-in-blueprints" aria-label="Link to 6.2 Creating &amp; Binding WBP_TetrisHUD in Blueprints">#</a>6.2 Creating &amp; Binding <code>WBP_TetrisHUD</code> in Blueprints</h3>
 <figure class="figure bp-figure" data-graph="Event Graph (HUD Setup &amp; Score Binding)"><img class="bp-diagram" src="../../../assets/blueprints/tutorials-build-tetris-cpp-umg-tetris-bp-umg-hud.svg" alt="Event BeginPlay creates WBP_TetrisHUD, adds it to viewport, and binds OnScoreChanged to update ScoreText" width="1238" height="502" loading="lazy" decoding="async"><figcaption>Blueprint UMG workflow: Create Widget -&gt; Add to Viewport -&gt; Bind Event to OnScoreChanged -&gt; Set Text on ScoreText.</figcaption></figure>
 <h2 id="7-pie-testing-common-umg-pitfalls-and-next-steps"><a class="heading-anchor" href="#7-pie-testing-common-umg-pitfalls-and-next-steps" aria-label="Link to 7. PIE Testing, Common UMG Pitfalls &amp; Next Steps">#</a>7. PIE Testing, Common UMG Pitfalls &amp; Next Steps</h2>
@@ -1745,7 +1818,8 @@ In CSS, you put <code>margin</code> or <code>flex-grow</code> on the element its
 <li>Create a Blueprint subclass <code>BP_TetrisPlayerController</code> (parent <code>ATetrisPlayerController</code>) and assign <code>IMC_Tetris</code>, all 6 <code>IA_*</code> assets, <code>WBP_TetrisHUD</code>, and <code>WBP_TetrisMenu</code> in <strong>Class Defaults</strong>.</li>
 <li>Create <code>BP_TetrisGameMode</code> (parent <code>ATetrisGameMode</code>), set <strong>Player Controller Class = <code>BP_TetrisPlayerController</code></strong>, and assign it under <strong>World Settings → GameMode Override</strong> in <code>L_Tetris</code>.</li>
 <li>Place one <code>ATetrisBoard</code> at <code>(0, 0, 0)</code> and one tagged <code>ACameraActor</code> (<code>TetrisCamera</code>) at <code>(-2400, 450, 950)</code>.</li>
-<li>Hit <strong>Play (Alt+P)</strong>: you should see the centered <strong>TETRIS 5.9</strong> Title overlay over the framed well. Click <strong>Play</strong> → cursor hides → arrows/WASD move and rotate pieces → clearing lines updates Score, Level, Lines, and the 4×4 Next Piece grid live!</li>
+<li>Place one <strong>Directional Light</strong> (<code>KeyLight</code>) with Rotation Pitch <code>-40°</code>, Yaw <code>15°</code> and Intensity <code>5.0</code>—a Blank project's Empty level has no lighting, so without it the Lit blocks render black. (Alternatively, set <code>M_TetrisBlock</code>'s Shading Model to <strong>Unlit</strong>.) One directional light is enough.</li>
+<li>Hit <strong>Play (Alt+P)</strong>: you should see the centered <strong>TETRIS 5.9</strong> Title overlay over the framed well. Click <strong>Play</strong> → cursor hides → arrows/WASD move and rotate pieces → clearing lines updates Score, Level, Lines, and the 4×4 Next Piece grid live! Hold <strong>S / Down</strong> to soft drop at a steady speed, and pause with <strong><code>P</code></strong>—in the editor, <code>Escape</code> stops PIE by default, though packaged builds handle <code>Escape</code> normally.</li>
 </ol>
 <h3 id="common-umg-pitfalls-and-instant-fixes"><a class="heading-anchor" href="#common-umg-pitfalls-and-instant-fixes" aria-label="Link to Common UMG Pitfalls &amp; Instant Fixes">#</a>Common UMG Pitfalls &amp; Instant Fixes</h3>
 <div class="table-wrap"><table>
@@ -1758,8 +1832,18 @@ In CSS, you put <code>margin</code> or <code>flex-grow</code> on the element its
 </thead>
 <tbody><tr>
 <td><strong>Widget Blueprint fails to compile with <code>BindWidget</code> error</strong></td>
-<td>A widget in the Designer is missing, has a typo, or isn't marked <strong>Is Variable</strong>.</td>
-<td>Match the exact C++ property name (<code>ScoreText</code>, <code>NextPieceGrid</code>, etc.) and tick <strong>Is Variable</strong> in the Details panel.</td>
+<td>A widget in the Designer is missing or its name has a typo. <code>BindWidget</code> matches by <strong>Widget Name</strong>; <strong>Is Variable</strong> is not required.</td>
+<td>Match the exact C++ property name (<code>ScoreText</code>, <code>NextPieceGrid</code>, etc.). Tick <strong>Is Variable</strong> only if you also reference the widget in Blueprint graphs.</td>
+</tr>
+<tr>
+<td><strong>Blocks render completely black in PIE</strong></td>
+<td>A Blank project's Empty level has no lights, and <code>M_TetrisBlock</code> is Lit.</td>
+<td>Add one <strong>Directional Light</strong> (<code>KeyLight</code>, Pitch <code>-40°</code>, Yaw <code>15°</code>, Intensity <code>5.0</code>), or set the material's Shading Model to <strong>Unlit</strong> and use <strong>Emissive Color</strong>.</td>
+</tr>
+<tr>
+<td><strong>Holding S / Down drops far too fast (or faster at higher FPS)</strong></td>
+<td><code>IA_SoftDrop</code> is bound to <code>ETriggerEvent::Triggered</code>, which fires once per frame.</td>
+<td>Bind <code>Started</code> to <code>SetSoftDropping(true)</code> and <code>Completed</code>/<code>Canceled</code> to <code>SetSoftDropping(false)</code>, and let <code>ATetrisBoard::Tick()</code> step every <code>SoftDropInterval</code>.</td>
 </tr>
 <tr>
 <td><strong>Linker error <code>LNK2019</code> on <code>UTextBlock</code> / <code>UButton</code></strong></td>

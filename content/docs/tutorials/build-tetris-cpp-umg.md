@@ -316,6 +316,14 @@ public:
     UFUNCTION(BlueprintCallable, Category = "Tetris|Gameplay")
     void SoftDropStep();
 
+    /** Call with true when the soft-drop key is pressed and false when it is released. */
+    UFUNCTION(BlueprintCallable, Category = "Tetris")
+    void SetSoftDropping(bool bEnabled);
+
+    /** Seconds per row while soft drop is held (frame-rate independent). */
+    UPROPERTY(EditDefaultsOnly, Category = "Tetris")
+    float SoftDropInterval = 0.045f;
+
     UFUNCTION(BlueprintCallable, Category = "Tetris|Gameplay")
     void HardDrop();
 
@@ -325,8 +333,12 @@ public:
     UFUNCTION(BlueprintPure, Category = "Tetris|Gameplay")
     int32 GetScore() const { return Score; }
 
-    UFUNCTION(BlueprintPure, Category = "Tetris|Gameplay")
-    int32 GetLevel() const { return Level; }
+    // Do NOT name this getter GetLevel(): AActor already declares a UFUNCTION GetLevel()
+    // that returns ULevel*, and Unreal Header Tool rejects a same-named UFUNCTION in a subclass
+    // ("Override of UFUNCTION 'GetLevel' in parent 'AActor' cannot have a UFUNCTION() declaration").
+    // The DisplayName meta keeps the friendly "Get Level" label in Blueprint graphs.
+    UFUNCTION(BlueprintPure, Category = "Tetris", meta = (DisplayName = "Get Level"))
+    int32 GetTetrisLevel() const { return Level; }
 
     UFUNCTION(BlueprintPure, Category = "Tetris|Gameplay")
     int32 GetLinesCleared() const { return LinesCleared; }
@@ -352,6 +364,9 @@ private:
     int32 Level        = 1;
     int32 LinesCleared = 0;
     float DropTimer    = 0.f;
+
+    bool bSoftDropping        = false;
+    float SoftDropAccumulator = 0.f;
 
     TArray<ETetrominoType> PieceBag;
 
@@ -407,6 +422,21 @@ void ATetrisBoard::Tick(float DeltaSeconds)
         return;
     }
 
+    // Held soft drop: step down on a fixed time interval, not once per frame.
+    if (bSoftDropping)
+    {
+        SoftDropAccumulator += DeltaSeconds;
+        while (SoftDropAccumulator >= SoftDropInterval)
+        {
+            SoftDropStep();
+            SoftDropAccumulator -= SoftDropInterval;
+            if (MatchState != ETetrisMatchState::Playing || !bSoftDropping)
+            {
+                break; // The piece locked into Game Over, or soft drop was released
+            }
+        }
+    }
+
     DropTimer += DeltaSeconds;
     const float Interval = GetDropInterval();
     if (DropTimer >= Interval)
@@ -425,6 +455,8 @@ void ATetrisBoard::StartNewGame()
     Level        = 1;
     LinesCleared = 0;
     DropTimer    = 0.f;
+    bSoftDropping       = false;
+    SoftDropAccumulator = 0.f;
 
     NextPiece = DrawNextFromBag();
     OnScoreChanged.Broadcast(Score, Level, LinesCleared);
@@ -492,6 +524,18 @@ void ATetrisBoard::SoftDropStep()
     else
     {
         LockActivePiece();
+    }
+}
+
+void ATetrisBoard::SetSoftDropping(bool bEnabled)
+{
+    bSoftDropping       = bEnabled;
+    SoftDropAccumulator = 0.f;
+
+    // Step once immediately on press so a quick tap of S / Down still feels crisp.
+    if (bEnabled && MatchState == ETetrisMatchState::Playing)
+    {
+        SoftDropStep();
     }
 }
 
@@ -651,7 +695,8 @@ void ATetrisBoard::BuildFrame()
     }
     for (int32 Col = 0; Col < BoardWidth; ++Col)
     {
-        AddBorderCell(Col, -1);
+        AddBorderCell(Col, -1);          // bottom bar
+        AddBorderCell(Col, BoardHeight); // top bar (closes the top of the well)
     }
 }
 
@@ -703,6 +748,11 @@ void ATetrisBoard::SetMatchState(ETetrisMatchState NewState)
     if (MatchState != NewState)
     {
         MatchState = NewState;
+        if (MatchState == ETetrisMatchState::GameOver)
+        {
+            bSoftDropping       = false;
+            SoftDropAccumulator = 0.f;
+        }
         OnStateChanged.Broadcast(MatchState);
     }
 }
@@ -710,8 +760,14 @@ void ATetrisBoard::SetMatchState(ETetrisMatchState NewState)
 
 ### Step 3.4 — One-Minute Block Material & Fixed Camera Setup
 
-1. **Block Material (`Content/Tetris/Materials/M_TetrisBlock`):** Create a Material, drop in three **PerInstanceCustomData** nodes (Indices `0`, `1`, `2`), combine them with **MakeFloat3**, plug into **Base Color**, and set **Roughness = 0.28**. Assign `Engine/BasicShapes/Cube` and `M_TetrisBlock` to both `BlockInstances` and `FrameInstances` on your `ATetrisBoard` in the level.
+1. **Block Material (`Content/Tetris/Materials/M_TetrisBlock`):** Create a Material, right-click in the graph and add a **PerInstanceCustomData3Vector** node, set its **Data Index** to `0`, and plug its output—the `(R, G, B)` float3 stored in custom data floats `0`, `1`, and `2`—directly into **Base Color**. Set **Roughness = 0.28**.
+   - *Equivalent alternative:* add three **PerInstanceCustomData** nodes (Data Index `0`, `1`, `2`) and combine them with two **AppendVector** nodes: `DataIndex 0` + `DataIndex 1` → first **AppendVector** (R, G), then that result + `DataIndex 2` → second **AppendVector** (R, G, B) → **Base Color**. (There is no `MakeFloat3` node in the UE 5.9 Material Editor.)
+   - **Usage flag:** In the Material's **Details** panel, make sure **Usage → Used with Instanced Static Meshes** (`bUsedWithInstancedStaticMeshes`) is enabled ([UMaterial](../../../api/classes/UMaterial/index.html)). The editor normally turns this on automatically when you assign the material to an Instanced Static Mesh component by hand, but materials created or assigned by script must set it explicitly, or the instanced blocks fail to render with that material.
+   - Assign `Engine/BasicShapes/Cube` and `M_TetrisBlock` to both `BlockInstances` and `FrameInstances` on your `ATetrisBoard` in the level.
 2. **Fixed Camera ([ACameraActor](../../../api/classes/ACameraActor/index.html)):** Place an `ACameraActor` in `L_Tetris` at `Location = (-2400, 450, 950)`, `Rotation = (0, 0, 0)` (looking straight down `+X` at the centered 10×20 well). Give it the Actor Tag `TetrisCamera` so our PlayerController snaps to it automatically with `SetViewTarget()`.
+3. **Lighting (don't skip this on a Blank project!):** A **Blank** project's **Empty** level contains **no light actors**, and `M_TetrisBlock` uses the default **Lit** shading model, so without a light every block renders **black**. From **Place Actors → Lights**, drag one **Directional Light** into `L_Tetris`, name it `KeyLight`, and set **Rotation** to Pitch `-40°`, Yaw `15°` and **Intensity** to `5.0` ([UDirectionalLightComponent](../../../api/classes/UDirectionalLightComponent/index.html)).
+   - One key directional light is enough. Adding a second directional light makes the editor warn that multiple directional lights are competing unless you configure **Forward Shading Priority** (`ForwardShadingPriority`).
+   - *Alternative:* leave the level unlit and switch `M_TetrisBlock`'s **Shading Model** to **Unlit**, plugging the `(R, G, B)` color into **Emissive Color** instead of Base Color. Unlit blocks keep their flat, bright puzzle colors regardless of scene lighting.
 
 ## 4. Enhanced Input & Game Flow (`ATetrisPlayerController` & `ATetrisGameMode`)
 
@@ -724,6 +780,8 @@ In Unreal Engine 5.9, **Enhanced Input** replaces legacy Action/Axis bindings. C
 - `IA_Pause` (Escape / P)
 
 Group them inside one [UInputMappingContext](../../../api/classes/UInputMappingContext/index.html) named `IMC_Tetris`.
+
+> **PIE note — `Escape` stops Play In Editor:** In the Unreal Editor, `Escape` is the default shortcut that **stops PIE** while the game viewport has keyboard focus, so pressing `Escape` to pause may simply end your play session. Test pausing with **`P`** during PIE. Packaged builds have no editor shortcut, so `Escape` pauses normally there.
 
 ### `ATetrisGameMode`
 
@@ -811,7 +869,8 @@ private:
     void HandleMoveLeft();
     void HandleMoveRight();
     void HandleRotate();
-    void HandleSoftDrop();
+    void HandleSoftDropStarted();
+    void HandleSoftDropEnded();
     void HandleHardDrop();
     void HandleTogglePause();
 
@@ -879,7 +938,7 @@ void ATetrisPlayerController::BeginPlay()
         if (MenuWidget)
         {
             MenuWidget->AddToViewport(10);
-            MenuWidget->InitializeMenu(this, Board);
+            MenuWidget->InitializeMenu(this);
         }
     }
 
@@ -894,7 +953,13 @@ void ATetrisPlayerController::SetupInputComponent()
         if (IA_MoveLeft)  EIC->BindAction(IA_MoveLeft,  ETriggerEvent::Started,   this, &ATetrisPlayerController::HandleMoveLeft);
         if (IA_MoveRight) EIC->BindAction(IA_MoveRight, ETriggerEvent::Started,   this, &ATetrisPlayerController::HandleMoveRight);
         if (IA_Rotate)    EIC->BindAction(IA_Rotate,    ETriggerEvent::Started,   this, &ATetrisPlayerController::HandleRotate);
-        if (IA_SoftDrop)  EIC->BindAction(IA_SoftDrop,  ETriggerEvent::Triggered, this, &ATetrisPlayerController::HandleSoftDrop);
+        // Soft drop: Started fires once on press, Completed/Canceled fire once on release.
+        if (IA_SoftDrop)
+        {
+            EIC->BindAction(IA_SoftDrop, ETriggerEvent::Started,   this, &ATetrisPlayerController::HandleSoftDropStarted);
+            EIC->BindAction(IA_SoftDrop, ETriggerEvent::Completed, this, &ATetrisPlayerController::HandleSoftDropEnded);
+            EIC->BindAction(IA_SoftDrop, ETriggerEvent::Canceled,  this, &ATetrisPlayerController::HandleSoftDropEnded);
+        }
         if (IA_HardDrop)  EIC->BindAction(IA_HardDrop,  ETriggerEvent::Started,   this, &ATetrisPlayerController::HandleHardDrop);
         if (IA_Pause)     EIC->BindAction(IA_Pause,     ETriggerEvent::Started,   this, &ATetrisPlayerController::HandleTogglePause);
     }
@@ -903,7 +968,8 @@ void ATetrisPlayerController::SetupInputComponent()
 void ATetrisPlayerController::HandleMoveLeft()  { if (Board) Board->TryMoveHorizontal(-1); }
 void ATetrisPlayerController::HandleMoveRight() { if (Board) Board->TryMoveHorizontal(1); }
 void ATetrisPlayerController::HandleRotate()    { if (Board) Board->TryRotateClockwise(); }
-void ATetrisPlayerController::HandleSoftDrop()  { if (Board) Board->SoftDropStep(); }
+void ATetrisPlayerController::HandleSoftDropStarted() { if (Board) Board->SetSoftDropping(true); }
+void ATetrisPlayerController::HandleSoftDropEnded()   { if (Board) Board->SetSoftDropping(false); }
 void ATetrisPlayerController::HandleHardDrop()  { if (Board) Board->HardDrop(); }
 
 void ATetrisPlayerController::HandleTogglePause()
@@ -960,6 +1026,8 @@ void ATetrisPlayerController::ApplyMenuInputMode(bool bAllowGameKeysForUnpause)
     SetShowMouseCursor(true);
 }
 ```
+
+> **Why not bind `IA_SoftDrop` to `ETriggerEvent::Triggered`?** Enhanced Input fires **Triggered once per frame** while a key is held. If each Triggered event called `SoftDropStep()`, the piece would fall at *FPS rows per second*: about 60 rows/s at 60 fps, about 240 rows/s at 240 Hz, and hundreds of rows in a fraction of a second with an uncapped frame rate. Binding **Started** (pressed) and **Completed / Canceled** (released) only flips `ATetrisBoard`'s `bSoftDropping` flag, and `ATetrisBoard::Tick()` then steps the piece down once every `SoftDropInterval` (0.045 s) of real time. The soft-drop speed is therefore identical at 30 fps, 60 fps, 240 Hz, or uncapped, and a quick tap still drops one row immediately.
 
 ## 5. Mastering Unreal's UMG GUI (Deep Dive)
 
@@ -1045,7 +1113,7 @@ Follow this exact sequence in the Unreal Engine 5.9 Editor—this is the **C++ B
    - Drop a **Size Box** (`Min Desired Width = 230`) → **Vertical Box** inside the Border.
    - Add three **Horizontal Box** rows for Score, Level, and Lines. Inside each row: a static label `TextBlock`, a **Spacer** with Slot Size = **Fill**, and a value `TextBlock` named **exactly** `ScoreText`, `LevelText`, and `LinesText`.
    - Add a **Spacer** (`0 × 18`), a `"NEXT PIECE"` label, and a **Size Box** (`Width Override = 136`, `Height Override = 136`) containing a **Uniform Grid Panel** named **`NextPieceGrid`** with **Slot Padding = 2**.
-4. **Verify `Is Variable`:** Select each `BindWidget` widget (`ScoreText`, `LevelText`, `LinesText`, `NextPieceGrid`) and ensure the **Is Variable** checkbox at the top of the Details panel is ticked. Click **Compile**—if a name is misspelled, UMG immediately tells you which `BindWidget` property is missing!
+4. **Verify the widget names:** Select each `BindWidget` widget (`ScoreText`, `LevelText`, `LinesText`, `NextPieceGrid`) and confirm its name at the top of the Details panel matches the C++ property exactly. `BindWidget` matches by **Widget Name** in the WidgetTree, so checking **Is Variable** is optional—you only need it if you also want to reference that widget inside the Widget Blueprint's own graphs. Click **Compile**—if a name is misspelled, UMG immediately tells you which `BindWidget` property is missing!
 5. Repeat for `WBP_TetrisMenu` (parent class `TetrisMenuWidget`): add the full-screen stretch `UBorder` backdrop (Anchors preset = **Full Screen**, all Offsets = `0`), then a centered modal `UBorder` (Anchors = **Center**, Alignment = `0.5, 0.5`, **Size To Content** = true), and name the texts and buttons `MenuTitleText`, `FinalScoreText`, `PlayButton`, `ResumeButton`, `RestartButton`, and `QuitButton`. Give each button a child `UTextBlock` with clear labels (*Play*, *Resume*, *Restart*, *Quit*).
 
 ### 5.4 Complete C++ Widget Code (`UTetrisHUDWidget` & `UTetrisMenuWidget`)
@@ -1120,7 +1188,7 @@ void UTetrisHUDWidget::BindToBoard(ATetrisBoard* InBoard)
     InBoard->OnScoreChanged.AddDynamic(this, &UTetrisHUDWidget::HandleScoreChanged);
     InBoard->OnNextPieceChanged.AddDynamic(this, &UTetrisHUDWidget::HandleNextPieceChanged);
 
-    HandleScoreChanged(InBoard->GetScore(), InBoard->GetLevel(), InBoard->GetLinesCleared());
+    HandleScoreChanged(InBoard->GetScore(), InBoard->GetTetrisLevel(), InBoard->GetLinesCleared());
     HandleNextPieceChanged(InBoard->GetNextPiece());
 }
 
@@ -1195,7 +1263,6 @@ void UTetrisHUDWidget::HandleNextPieceChanged(ETetrominoType NextPiece)
 class UTextBlock;
 class UButton;
 class ATetrisPlayerController;
-class ATetrisBoard;
 
 UCLASS()
 class TETRIS59_API UTetrisMenuWidget : public UUserWidget
@@ -1203,7 +1270,7 @@ class TETRIS59_API UTetrisMenuWidget : public UUserWidget
     GENERATED_BODY()
 
 public:
-    void InitializeMenu(ATetrisPlayerController* InController, ATetrisBoard* InBoard);
+    void InitializeMenu(ATetrisPlayerController* InController);
     void RefreshForState(ETetrisMatchState State, int32 FinalScore);
 
 protected:
@@ -1244,7 +1311,7 @@ void UTetrisMenuWidget::NativeConstruct()
     if (QuitButton)    QuitButton->OnClicked.AddDynamic(this, &UTetrisMenuWidget::OnQuitClicked);
 }
 
-void UTetrisMenuWidget::InitializeMenu(ATetrisPlayerController* InController, ATetrisBoard* InBoard)
+void UTetrisMenuWidget::InitializeMenu(ATetrisPlayerController* InController)
 {
     Controller = InController;
 }
@@ -1316,7 +1383,7 @@ Because we marked `ATetrisBoard`'s gameplay functions as `BlueprintCallable` and
   "gapX": 62,
   "rowGap": 34,
   "title": "Enhanced Input actions IA_MoveLeft, IA_Rotate, and IA_HardDrop calling BlueprintCallable C++ methods on ATetrisBoard",
-  "caption": "Enhanced Input Blueprint equivalent: each Started pin calls the corresponding BlueprintCallable function on your cached ATetrisBoard reference.",
+  "caption": "Enhanced Input Blueprint equivalent: each Started pin calls the corresponding BlueprintCallable function on your cached ATetrisBoard reference. For IA_SoftDrop, call Set Soft Dropping (true) from Started and Set Soft Dropping (false) from Completed and Canceled—do not call Soft Drop Step from Triggered, which fires every frame and makes soft drop speed depend on frame rate.",
   "nodes": [
     {"id":"ml","type":"event","title":"EnhancedInputAction IA_MoveLeft","col":0,"row":0,"outputs":["exec:Started"]},
     {"id":"getb1","type":"get","title":"BoardRef","col":0,"row":1,"outputs":["actor:BoardRef"]},
@@ -1378,13 +1445,16 @@ Because we marked `ATetrisBoard`'s gameplay functions as `BlueprintCallable` and
 1. Create a Blueprint subclass `BP_TetrisPlayerController` (parent `ATetrisPlayerController`) and assign `IMC_Tetris`, all 6 `IA_*` assets, `WBP_TetrisHUD`, and `WBP_TetrisMenu` in **Class Defaults**.
 2. Create `BP_TetrisGameMode` (parent `ATetrisGameMode`), set **Player Controller Class = `BP_TetrisPlayerController`**, and assign it under **World Settings → GameMode Override** in `L_Tetris`.
 3. Place one `ATetrisBoard` at `(0, 0, 0)` and one tagged `ACameraActor` (`TetrisCamera`) at `(-2400, 450, 950)`.
-4. Hit **Play (Alt+P)**: you should see the centered **TETRIS 5.9** Title overlay over the framed well. Click **Play** → cursor hides → arrows/WASD move and rotate pieces → clearing lines updates Score, Level, Lines, and the 4×4 Next Piece grid live!
+4. Place one **Directional Light** (`KeyLight`) with Rotation Pitch `-40°`, Yaw `15°` and Intensity `5.0`—a Blank project's Empty level has no lighting, so without it the Lit blocks render black. (Alternatively, set `M_TetrisBlock`'s Shading Model to **Unlit**.) One directional light is enough.
+5. Hit **Play (Alt+P)**: you should see the centered **TETRIS 5.9** Title overlay over the framed well. Click **Play** → cursor hides → arrows/WASD move and rotate pieces → clearing lines updates Score, Level, Lines, and the 4×4 Next Piece grid live! Hold **S / Down** to soft drop at a steady speed, and pause with **`P`**—in the editor, `Escape` stops PIE by default, though packaged builds handle `Escape` normally.
 
 ### Common UMG Pitfalls & Instant Fixes
 
 | Symptom | Root Cause | Fix |
 | --- | --- | --- |
-| **Widget Blueprint fails to compile with `BindWidget` error** | A widget in the Designer is missing, has a typo, or isn't marked **Is Variable**. | Match the exact C++ property name (`ScoreText`, `NextPieceGrid`, etc.) and tick **Is Variable** in the Details panel. |
+| **Widget Blueprint fails to compile with `BindWidget` error** | A widget in the Designer is missing or its name has a typo. `BindWidget` matches by **Widget Name**; **Is Variable** is not required. | Match the exact C++ property name (`ScoreText`, `NextPieceGrid`, etc.). Tick **Is Variable** only if you also reference the widget in Blueprint graphs. |
+| **Blocks render completely black in PIE** | A Blank project's Empty level has no lights, and `M_TetrisBlock` is Lit. | Add one **Directional Light** (`KeyLight`, Pitch `-40°`, Yaw `15°`, Intensity `5.0`), or set the material's Shading Model to **Unlit** and use **Emissive Color**. |
+| **Holding S / Down drops far too fast (or faster at higher FPS)** | `IA_SoftDrop` is bound to `ETriggerEvent::Triggered`, which fires once per frame. | Bind `Started` to `SetSoftDropping(true)` and `Completed`/`Canceled` to `SetSoftDropping(false)`, and let `ATetrisBoard::Tick()` step every `SoftDropInterval`. |
 | **Linker error `LNK2019` on `UTextBlock` / `UButton`** | `"UMG"`, `"Slate"`, or `"SlateCore"` missing from `.Build.cs`. | Add all three to `PublicDependencyModuleNames` in `Tetris59.Build.cs` and regenerate project files. |
 | **Arrow keys don't work after clicking Play/Resume** | Slate kept keyboard focus on the `UButton` you just clicked. | Call `UWidgetBlueprintLibrary::SetInputMode_GameOnly(this, true)` **and** `SetFocusToGameViewport()` right after closing the menu. |
 | **HUD drifts off-screen on 1440p / 4K or narrow windows** | HUD Border is still pinned to the default Top-Left anchor `(0,0)`. | Set the Border's [UCanvasPanelSlot](../../../api/classes/UCanvasPanelSlot/index.html) **Anchors** to Top-Right `(1,0)` and **Alignment** to `(1,0)`. |
