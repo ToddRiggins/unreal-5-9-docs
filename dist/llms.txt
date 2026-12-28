@@ -13,7 +13,7 @@
 - [Unreal Editor Tour & Viewport Controls](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/start/editor-tour.md): A guided tour of the Unreal Editor 5.9 interface — menus, toolbars, viewport, Content Drawer, Outliner, Details, modes — plus verified navigation and transform controls.
 - [Create Your First 5.9 Project](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/start/first-project.md): Go from the Unreal Project Browser to a running, editable, and packageable game: choose a template, learn the project folders, place an actor, and hit Play.
 - [End-to-End Mini-Game: Blank Project to Packaged Build](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/start/end-to-end-mini-game.md): Build a complete 3D Coin Rush mini-game in Unreal Engine 5.9 from blank project to packaged Windows build—covering Enhanced Input, pickups, audio/VFX, UMG HUD, and SaveGame.
-- [Guided Learning Paths & Progress Tracker](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/start/learning-paths.md): Five curated Unreal Engine 5.9 learning tracks—including Hands-On Build-a-Game Tutorials (C++ & UMG), Zero to First Game, Godot/Unity, Blueprint to C++, and Graphics—with saved progress.
+- [Guided Learning Paths & Progress Tracker](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/start/learning-paths.md): Five curated Unreal Engine 5.9 learning tracks—Zero to First Game, Godot/Unity, Blueprint to C++, and Graphics—plus the hands-on Tetris Tutorial (C++ & UMG GUI), with saved progress.
 
 ## Build-a-Game Tutorials
 

@@ -72,16 +72,6 @@ export const SECTION_BY_ID = Object.fromEntries(SECTIONS.map(s => [s.id, s]));
 
 export const LEARNING_PATHS = [
   {
-    id: 'build-a-game', title: 'Build-a-Game Tutorials', icon: 'blocks', accent: 'emerald', duration: 'Project-based',
-    description: 'Learn Unreal Engine 5.9 by shipping complete, playable mini-games from blank project to packaged build—C++ first, with UMG GUI deep dives and Blueprint equivalents.',
-    steps: [
-      { label: 'End-to-End Blueprint Mini-Game (Warm-Up)', href: 'docs/start/end-to-end-mini-game/' },
-      { label: 'Build Tetris in UE 5.9 (C++ & UMG GUI)', href: 'docs/tutorials/build-tetris-cpp-umg/' },
-      { label: 'UMG & Slate UI Foundations', href: 'docs/audio-ui/umg-slate/' },
-      { label: 'Package & Ship Your Game Build', href: 'docs/build/packaging/' },
-    ],
-  },
-  {
     id: 'newcomer', title: 'New to Unreal', icon: 'compass', accent: 'cyan', duration: '2–3 weeks',
     description: 'Go from installing 5.9 to a playable, packaged prototype. No prior Unreal experience assumed.',
     steps: [
@@ -134,6 +124,20 @@ export const LEARNING_PATHS = [
       { label: 'MetaSounds and the Audio Mixer', href: 'docs/audio-ui/metasounds/' },
       { label: 'UMG, Slate, and Common UI', href: 'docs/audio-ui/umg-slate/' },
       { label: 'UMG ViewModel and in-world widgets', href: 'docs/audio-ui/viewmodel-commonui/' },
+    ],
+  },
+  {
+    id: 'tetris-tutorial', title: 'Tetris Tutorial (C++ & UMG GUI)', icon: 'blocks', accent: 'emerald', duration: 'Project-based',
+    description: 'Build a complete, playable Tetris game in UE 5.9 from a blank C++ project to a packaged build, with a deep UMG GUI walkthrough and Blueprint node graphs.',
+    steps: [
+      { label: 'Set up the Tetris C++ project', href: 'docs/tutorials/build-tetris-cpp-umg/#1-project-setup-and-build-cs' },
+      { label: 'Plan the Tetris architecture', href: 'docs/tutorials/build-tetris-cpp-umg/#2-architecture-overview' },
+      { label: 'Build the playfield & tetromino logic in C++', href: 'docs/tutorials/build-tetris-cpp-umg/#3-the-playfield-and-tetromino-logic-in-c-atetrisboard' },
+      { label: 'Add Enhanced Input & Tetris game flow', href: 'docs/tutorials/build-tetris-cpp-umg/#4-enhanced-input-and-game-flow-atetrisplayercontroller-and-atetrisgame' },
+      { label: 'Build the Tetris HUD & menus in UMG', href: 'docs/tutorials/build-tetris-cpp-umg/#5-mastering-unreal-s-umg-gui-deep-dive' },
+      { label: 'Recreate Tetris input & HUD setup in Blueprints', href: 'docs/tutorials/build-tetris-cpp-umg/#6-blueprint-equivalents-and-visual-node-graphs' },
+      { label: 'Play-test Tetris & fix common UMG pitfalls', href: 'docs/tutorials/build-tetris-cpp-umg/#7-pie-testing-common-umg-pitfalls-and-next-steps' },
+      { label: 'Package & ship your Tetris build', href: 'docs/build/packaging/' },
     ],
   },
 ];

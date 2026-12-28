@@ -1388,7 +1388,7 @@ Because we marked `ATetrisBoard`'s gameplay functions as `BlueprintCallable` and
 
 ### Related Guides
 
-- [Guided Learning Paths & Progress Tracker](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/start/learning-paths/) — track your progress across the Build-a-Game track
+- [Guided Learning Paths & Progress Tracker](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/start/learning-paths/) — track your progress on the Tetris Tutorial
 - [UMG & Slate UI Foundations](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/audio-ui/umg-slate/) — deeper dive into Slate brushes, DPI curves, and performance
 - [Enhanced Input System](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/enhanced-input/) — triggers, modifiers, chorded actions, and remapping
 - [Packaging & Shipping Your Game](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/packaging/) — export a standalone executable of your Tetris build

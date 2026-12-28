@@ -636,7 +636,7 @@ ${T.topbar({ prefix: '../', active: 'learn', page: 'learn' })}
 <section class="page-hero"><div class="page-hero-inner">
   <div class="eyebrow">${T.icon('route', 'icon icon-sm')} Learning paths</div>
   <h1>Pick a route. Track every step.</h1>
-  <p>${LEARNING_PATHS.length} guided sequences through the manual—including hands-on Build-a-Game projects. Check off steps as you finish them — progress is stored locally in this browser.</p>
+  <p>${LEARNING_PATHS.length} guided sequences through the manual—including the hands-on Tetris tutorial. Check off steps as you finish them — progress is stored locally in this browser.</p>
   <div class="hero-stats"><div class="hero-stat"><b>${LEARNING_PATHS.length}</b><span>learning paths</span></div><div class="hero-stat"><b>${LEARNING_PATHS.reduce((n, p) => n + p.steps.length, 0)}</b><span>curated steps</span></div><div class="hero-stat"><b>2–4 wks</b><span>typical pace per path</span></div></div>
 </div></section>
 <div class="page-wrap"><div class="learn-grid">${learnCards}</div></div>
