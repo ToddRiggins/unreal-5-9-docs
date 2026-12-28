@@ -450,10 +450,12 @@
     const btn = e.target.closest('[data-copy-text]');
     if (!btn) return;
     const text = btn.getAttribute('data-copy-text') || '';
+    const origLabel = btn.dataset.origLabel || btn.textContent || 'Copy';
+    btn.dataset.origLabel = origLabel;
     const done = () => {
       btn.classList.add('copied');
       btn.textContent = 'Copied!';
-      setTimeout(() => { btn.classList.remove('copied'); btn.textContent = 'Copy'; }, 1500);
+      setTimeout(() => { btn.classList.remove('copied'); btn.textContent = origLabel; }, 1500);
     };
     copyToClipboard(text, done);
   });
@@ -741,5 +743,81 @@
   if (!location.pathname.startsWith(base)) return;
   window.addEventListener('load', () => {
     navigator.serviceWorker.register(base + 'sw.js', { scope: base, updateViaCache: 'none' }).catch(() => {});
+  });
+})();
+
+/* ---------- Specifier Finder (search + Macro pills + Topic pills) ---------- */
+(() => {
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  $$('[data-spec-finder]').forEach((root) => {
+    const input = root.querySelector('[data-spec-search]');
+    const macroPills = $$('[data-spec-macro]', root);
+    const tagPills = $$('[data-spec-tag]', root);
+    const cards = $$('.spec-card', root);
+    const countEl = root.querySelector('[data-spec-count]');
+    const emptyEl = root.querySelector('[data-spec-empty]');
+    let activeMacro = 'All';
+    let activeTag = 'All';
+    const apply = () => {
+      const terms = (input?.value || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
+      let visible = 0;
+      cards.forEach((card) => {
+        const macroOk = activeMacro === 'All' || card.dataset.macro === activeMacro;
+        const tagOk = activeTag === 'All' || card.dataset.tag === activeTag;
+        const hay = card.dataset.search || '';
+        const qOk = terms.every((t) => hay.includes(t));
+        const show = macroOk && tagOk && qOk;
+        card.hidden = !show;
+        if (show) visible++;
+      });
+      if (countEl) countEl.innerHTML = 'Showing <strong>' + visible + '</strong> of ' + cards.length + ' specifiers';
+      if (emptyEl) emptyEl.hidden = visible > 0;
+    };
+    macroPills.forEach((p) => p.addEventListener('click', () => {
+      activeMacro = p.dataset.specMacro || 'All';
+      macroPills.forEach((x) => { x.classList.toggle('active', x === p); x.setAttribute('aria-pressed', x === p ? 'true' : 'false'); });
+      apply();
+    }));
+    tagPills.forEach((p) => p.addEventListener('click', () => {
+      activeTag = p.dataset.specTag || 'All';
+      tagPills.forEach((x) => { x.classList.toggle('active', x === p); x.setAttribute('aria-pressed', x === p ? 'true' : 'false'); });
+      apply();
+    }));
+    if (input) input.addEventListener('input', apply);
+    apply();
+  });
+})();
+
+/* ---------- Unreal C++ / UHT / Linker Error Decoder ---------- */
+(() => {
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  $$('[data-err-decoder]').forEach((root) => {
+    const input = root.querySelector('[data-err-search]');
+    const pills = $$('[data-err-stage]', root);
+    const cards = $$('.err-card', root);
+    const countEl = root.querySelector('[data-err-count]');
+    const emptyEl = root.querySelector('[data-err-empty]');
+    let activeStage = 'All';
+    const apply = () => {
+      const terms = (input?.value || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
+      let visible = 0;
+      cards.forEach((card) => {
+        const stageOk = activeStage === 'All' || card.dataset.stage === activeStage;
+        const hay = card.dataset.search || '';
+        const qOk = terms.every((t) => hay.includes(t));
+        const show = stageOk && qOk;
+        card.hidden = !show;
+        if (show) visible++;
+      });
+      if (countEl) countEl.innerHTML = 'Showing <strong>' + visible + '</strong> of ' + cards.length + ' errors';
+      if (emptyEl) emptyEl.hidden = visible > 0;
+    };
+    pills.forEach((p) => p.addEventListener('click', () => {
+      activeStage = p.dataset.errStage || 'All';
+      pills.forEach((x) => { x.classList.toggle('active', x === p); x.setAttribute('aria-pressed', x === p ? 'true' : 'false'); });
+      apply();
+    }));
+    if (input) input.addEventListener('input', apply);
+    apply();
   });
 })();

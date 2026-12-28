@@ -1,6 +1,31 @@
 [
   {
     "date": "2026-12-28",
+    "title": "2 new interactive UE 5.9 C++ developer tools: Specifier Finder & C++ / UHT / Linker Error Decoder (94 guides)",
+    "summary": "Added two interactive, searchable UE 5.9 C++ developer tools matching the CVar Finder architecture: the UPROPERTY/UFUNCTION/UCLASS/USTRUCT/meta=(...) Specifier Finder (70 specifiers with gotchas and copyable C++ snippets) and the Unreal C++, UHT, Linker & Crash Error Decoder (36 high-frequency build and runtime errors with root causes and copyable fixes).",
+    "changes": [
+      {
+        "slug": "reference/specifier-finder",
+        "label": "UE 5.9 Specifier Finder — interactive search & filter across 70 verified UPROPERTY, UFUNCTION, UCLASS, USTRUCT/UENUM, and meta=(...) specifiers with gotchas and one-click copyable C++ snippets."
+      },
+      {
+        "slug": "build/cpp-error-decoder",
+        "label": "Unreal C++, UHT, Linker & Crash Error Decoder — decode 36 high-frequency UE 5.9 errors across UHT, UBT/Linker (LNK2019/LNK2001/LNK2005), C++ Compile, Runtime Crashes, and UMG/Blueprints with exact copyable fixes."
+      }
+    ],
+    "sources": [
+      {
+        "title": "UE 5.9 Specifier Finder",
+        "url": "https://toddriggins.github.io/unreal-5-9-docs/dist/docs/reference/specifier-finder/"
+      },
+      {
+        "title": "UE 5.9 C++ / UHT / Linker Error Decoder",
+        "url": "https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/cpp-error-decoder/"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-28",
     "title": "6 new UE 5.9 deep-dive guides: Procedural Mesh & Geometry Script, UMG GUI Mastery, Modular C++ Plugins, Async & Multithreading, GC & Crash Prevention, and Chaos Vehicles & Destruction (92 guides)",
     "summary": "Expanded the documentation library from 86 to 92 standalone Unreal Engine 5.9 guides with six practical C++ and gameplay deep-dives covering runtime procedural meshes, UMG Slots/Anchors/BindWidget/Input Modes, modular plugin architecture, async streaming & UE::Tasks multithreading, UObject garbage collection & top 10 crash fixes, and Chaos vehicles & destruction.",
     "changes": [

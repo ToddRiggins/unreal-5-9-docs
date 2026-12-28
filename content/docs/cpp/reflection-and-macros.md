@@ -395,3 +395,5 @@ UHT runs before the C++ compiler. Fix UHT errors first; compiler errors often di
 - RPCs need a replicated actor and correct ownership; a `Server` RPC on an unowned actor is dropped.
 
 Continue to [Using C++ and Blueprints Together](doc:cpp/cpp-and-blueprints-together), [How C++ & Blueprints Compile Into a Build](doc:build/how-cpp-and-blueprints-compile), [UObject, AActor, Components & Lifecycle](doc/cpp/architecture-and-lifecycle), and [Delegates, Interfaces & Subsystems](doc/cpp/delegates-interfaces). The [C++ API Guide & API Explorer](doc/reference/api-guide) shows how to look up exact 5.9 signatures and headers.
+- [UE 5.9 Specifier Finder](doc:reference/specifier-finder) — interactive search and copyable C++ snippets for 70 `UPROPERTY`, `UFUNCTION`, `UCLASS`, `USTRUCT`, and `meta=(...)` specifiers.
+- [Unreal C++, UHT & Linker Error Decoder](doc:build/cpp-error-decoder) — interactive lookup for 36 common UHT, `LNK2019`, C++ compile, runtime crash, and UMG errors with copyable fixes.

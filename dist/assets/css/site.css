@@ -1643,3 +1643,147 @@ html.report-open, html.report-open body { overflow: hidden; }
 :root[data-theme='light'] .cref-fn-gotcha .icon {
   color: #b91c1c;
 }
+
+/* ==========================================================================
+   Interactive C++ Developer Tools: Specifier Finder & Error Decoder
+   ========================================================================== */
+
+.spec-filter-group {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+  margin-bottom: 10px;
+}
+.spec-filter-group .cvar-pills { margin-bottom: 0; }
+.spec-filter-label {
+  font-size: 11px; font-weight: 750; text-transform: uppercase; letter-spacing: .07em;
+  color: var(--muted); min-width: 52px;
+}
+
+.spec-list, .err-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 14px; }
+
+.spec-card, .err-card {
+  min-width: 0; max-width: 100%; overflow: hidden;
+  border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface); padding: 15px 17px;
+  transition: border-color .14s var(--ease);
+}
+.spec-card[hidden], .err-card[hidden] { display: none !important; }
+.spec-card:hover, .err-card:hover { border-color: var(--border-strong); }
+
+.spec-card-head, .err-card-head {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  margin-bottom: 9px;
+}
+.spec-card-head .cvar-copy-btn, .err-card-head .cvar-copy-btn { margin-left: auto; }
+
+.prose .spec-name, .prose .err-code {
+  font-family: var(--font-mono); font-size: 13.5px; font-weight: 700;
+  color: var(--cyan); background: var(--surface-2);
+  padding: 3px 8px; border-radius: 6px; border: 1px solid var(--border);
+  word-break: break-word;
+}
+.prose .err-code { color: var(--rose, #fb7185); }
+
+.spec-macro-badge, .err-stage-badge {
+  display: inline-block; padding: 2px 9px; border-radius: 999px;
+  font-size: 11px; font-weight: 750; white-space: nowrap;
+  border: 1px solid transparent;
+}
+.spec-macro-uproperty, .err-stage-uht {
+  background: color-mix(in srgb, var(--cyan) 15%, transparent);
+  color: var(--cyan); border-color: color-mix(in srgb, var(--cyan) 34%, transparent);
+}
+.spec-macro-ufunction, .err-stage-ubt {
+  background: color-mix(in srgb, var(--indigo) 16%, transparent);
+  color: var(--indigo); border-color: color-mix(in srgb, var(--indigo) 34%, transparent);
+}
+.spec-macro-uclass, .err-stage-cpp {
+  background: color-mix(in srgb, var(--emerald) 15%, transparent);
+  color: var(--emerald); border-color: color-mix(in srgb, var(--emerald) 34%, transparent);
+}
+.spec-macro-ustruct, .err-stage-umg {
+  background: color-mix(in srgb, var(--violet, #a78bfa) 16%, transparent);
+  color: var(--violet, #a78bfa); border-color: color-mix(in srgb, var(--violet, #a78bfa) 34%, transparent);
+}
+.spec-macro-meta, .err-stage-runtime {
+  background: color-mix(in srgb, var(--amber) 15%, transparent);
+  color: var(--amber); border-color: color-mix(in srgb, var(--amber) 36%, transparent);
+}
+
+.spec-tag-chip {
+  display: inline-block; padding: 2px 8px; border-radius: 999px;
+  font-size: 11px; font-weight: 600; white-space: nowrap;
+  background: var(--surface-2); color: var(--text-2); border: 1px solid var(--border);
+}
+
+.prose .spec-desc {
+  margin: 0 0 9px; font-size: 14px; line-height: 1.55; color: var(--text);
+}
+
+.spec-gotcha {
+  display: flex; align-items: baseline; gap: 8px;
+  padding: 8px 11px; border-radius: 8px; margin-bottom: 10px;
+  font-size: 13px; line-height: 1.5; color: var(--text-2);
+  background: color-mix(in srgb, var(--amber) 9%, var(--surface-2));
+  border: 1px solid color-mix(in srgb, var(--amber) 28%, transparent);
+}
+.spec-gotcha-label {
+  flex: none; font-size: 10.5px; font-weight: 800; text-transform: uppercase;
+  letter-spacing: .06em; color: var(--amber);
+}
+
+.prose .spec-snippet, .prose .err-fix-code {
+  margin: 0; padding: 11px 13px; border-radius: 8px;
+  background: var(--surface-2); border: 1px solid var(--border);
+  overflow-x: auto; font-size: 12.5px; line-height: 1.5;
+}
+.prose .err-fix-code { margin-top: 10px; }
+.prose .spec-snippet code, .prose .err-fix-code code {
+  font-family: var(--font-mono); color: var(--text); background: transparent; padding: 0;
+}
+
+.prose .err-title {
+  margin: 0 0 8px; font-family: var(--font-display); font-size: 16px;
+  font-weight: 700; line-height: 1.35; color: var(--text);
+}
+.err-msg {
+  margin-bottom: 10px; padding: 7px 11px; border-radius: 7px;
+  background: color-mix(in srgb, var(--rose, #fb7185) 10%, var(--surface-2));
+  border: 1px solid color-mix(in srgb, var(--rose, #fb7185) 30%, transparent);
+  overflow-x: auto;
+}
+.prose .err-msg code {
+  font-family: var(--font-mono); font-size: 12px; color: var(--rose, #fda4af);
+  background: transparent; padding: 0;
+}
+.err-card-foot { margin-top: 9px; }
+.err-card .ts-row { grid-template-columns: 128px minmax(0, 1fr); }
+
+/* High-contrast light-theme overrides for Specifier Finder & Error Decoder */
+:root[data-theme='light'] .spec-card,
+:root[data-theme='light'] .err-card { background: #ffffff; border-color: rgba(15, 23, 42, .14); }
+:root[data-theme='light'] .prose .spec-name { background: #eef2f8; color: #0e7490; border-color: rgba(15, 23, 42, .14); }
+:root[data-theme='light'] .prose .err-code { background: #fff1f2; color: #be123c; border-color: #fecdd3; }
+:root[data-theme='light'] .spec-macro-uproperty,
+:root[data-theme='light'] .err-stage-uht { background: #e0f2fe; color: #0369a1; border-color: #7dd3fc; }
+:root[data-theme='light'] .spec-macro-ufunction,
+:root[data-theme='light'] .err-stage-ubt { background: #e0e7ff; color: #3730a3; border-color: #a5b4fc; }
+:root[data-theme='light'] .spec-macro-uclass,
+:root[data-theme='light'] .err-stage-cpp { background: #d1fae5; color: #065f46; border-color: #6ee7b7; }
+:root[data-theme='light'] .spec-macro-ustruct,
+:root[data-theme='light'] .err-stage-umg { background: #ede9fe; color: #5b21b6; border-color: #c4b5fd; }
+:root[data-theme='light'] .spec-macro-meta,
+:root[data-theme='light'] .err-stage-runtime { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+:root[data-theme='light'] .spec-tag-chip { background: #f1f5f9; color: #334155; border-color: rgba(15, 23, 42, .14); }
+:root[data-theme='light'] .spec-gotcha { background: #fffbeb; color: #451a03; border-color: #fcd34d; }
+:root[data-theme='light'] .spec-gotcha-label { color: #b45309; }
+:root[data-theme='light'] .prose .spec-snippet,
+:root[data-theme='light'] .prose .err-fix-code { background: #f8fafc; border-color: rgba(15, 23, 42, .14); }
+:root[data-theme='light'] .prose .spec-snippet code,
+:root[data-theme='light'] .prose .err-fix-code code { color: #0f172a; }
+:root[data-theme='light'] .err-msg { background: #fff1f2; border-color: #fecdd3; }
+:root[data-theme='light'] .prose .err-msg code { color: #9f1239; }
+:root[data-theme='light'] .spec-filter-label { color: #3d4a66; }
+
+@media (max-width: 640px) {
+  .spec-card-head .cvar-copy-btn, .err-card-head .cvar-copy-btn { margin-left: 0; }
+}

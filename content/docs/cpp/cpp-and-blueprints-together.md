@@ -448,3 +448,5 @@ Knowing when to press **Live Coding (`Ctrl+Alt+F11`)** versus closing Unreal Edi
 - [Reflection: UCLASS, UPROPERTY, UFUNCTION & UHT](doc:cpp/reflection-and-macros) — full specifier reference and UHT header rules.
 - [Delegates, Interfaces & Subsystems](doc:cpp/delegates-interfaces) — deep dive on multicast delegates, native vs. dynamic bindings, and subsystems.
 - [Side-by-Side Blueprint ↔ C++ Pattern Cookbook](doc:gameplay/blueprint-cpp-cookbook) — compare equivalent gameplay patterns in Blueprint vs. C++.
+- [UE 5.9 Specifier Finder](doc:reference/specifier-finder) — interactive search and copyable C++ snippets for 70 `UPROPERTY`, `UFUNCTION`, `UCLASS`, `USTRUCT`, and `meta=(...)` specifiers.
+- [Unreal C++, UHT & Linker Error Decoder](doc:build/cpp-error-decoder) — interactive lookup for 36 common UHT, `LNK2019`, C++ compile, runtime crash, and UMG errors with copyable fixes.

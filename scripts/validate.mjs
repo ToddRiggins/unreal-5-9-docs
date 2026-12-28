@@ -16,8 +16,8 @@ const EXPECTED = {
   animation: ['overview','animation-blueprints','sequencer','control-rig-metahuman','skeletal-mesh'],
   'audio-ui': ['audio','metasounds','umg-slate','viewmodel-commonui','umg-gui-mastery'],
   world: ['world-partition','landscape-foliage','pcg','instancing-large-worlds','virtual-production'],
-  build: ['packaging','web-export','automation-testing','profiling-insights','debugging-troubleshooting','mobile-xr','localization','troubleshooting-matrix','how-cpp-and-blueprints-compile'],
-  reference: ['api-guide','understanding-engine-symbols','shortcuts','console-commands-cvars','cvar-console-finder','glossary','sources-and-gaps','blueprint-node-reference','when-to-use-what'],
+  build: ['packaging','web-export','automation-testing','profiling-insights','debugging-troubleshooting','mobile-xr','localization','troubleshooting-matrix','how-cpp-and-blueprints-compile','cpp-error-decoder'],
+  reference: ['api-guide','understanding-engine-symbols','shortcuts','console-commands-cvars','cvar-console-finder','specifier-finder','glossary','sources-and-gaps','blueprint-node-reference','when-to-use-what'],
 };
 const errors = [], warnings = [];
 const mediaExists = (rel) => { if (fss.existsSync(`public/${rel}`)) return true; const ext = path.extname(rel); return ['.png', '.jpg', '.jpeg'].includes(ext.toLowerCase()) && fss.existsSync(`public/${rel.slice(0, -ext.length)}.webp`); };
@@ -201,10 +201,10 @@ if (fss.existsSync('dist/index.html')) {
       for (const c of ['All', 'Rendering &amp; Lumen', 'Nanite', 'Shaders &amp; PSO', 'Packaging &amp; Builds', 'Networking &amp; Replication', 'Physics &amp; Chaos', 'Blueprints &amp; C++', 'Editor &amp; Assets']) if (!html.includes(`data-ts-filter="${c}"`)) errors.push(`troubleshooting matrix: missing category pill ${c}`);
     }
     const llms = fss.existsSync('llms.txt') ? await fs.readFile('llms.txt', 'utf8') : '';
-    for (const slug of ['build/troubleshooting-matrix', 'reference/when-to-use-what']) if (!llms.includes(`/dist/raw/${slug}.md`)) errors.push(`llms.txt: missing ${slug}`);
+    for (const slug of ['build/troubleshooting-matrix', 'reference/when-to-use-what', 'reference/specifier-finder', 'build/cpp-error-decoder']) if (!llms.includes(`/dist/raw/${slug}.md`)) errors.push(`llms.txt: missing ${slug}`);
     const searchJs2 = fss.readFileSync('dist/assets/js/search-index.js', 'utf8');
-    for (const slug of ['build/troubleshooting-matrix', 'reference/when-to-use-what']) if (!searchJs2.includes(`"p":"${slug}"`)) errors.push(`search index: missing ${slug}`);
-    if (files.length !== 92) errors.push(`Expected 92 guides, found ${files.length}`);
+    for (const slug of ['build/troubleshooting-matrix', 'reference/when-to-use-what', 'reference/specifier-finder', 'build/cpp-error-decoder']) if (!searchJs2.includes(`"p":"${slug}"`)) errors.push(`search index: missing ${slug}`);
+    if (files.length !== 94) errors.push(`Expected 94 guides, found ${files.length}`);
     // Class & Module Reference validation
     const { CLASSES: refClasses } = await import('../content/classes/index.mjs');
     if (!fss.existsSync('dist/api/classes/index.html')) errors.push('Missing dist/api/classes/index.html');

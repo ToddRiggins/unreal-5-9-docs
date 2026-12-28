@@ -424,3 +424,5 @@ Spotted a symptom that belongs here? Use the **Report / Suggest** button at the 
 - [Profiling with Unreal Insights](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/profiling-insights/) — diagnosing slow frames and hitches.
 - [UE 5.9 CVar & Console Command Finder](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/reference/cvar-console-finder/) — searchable list of verified console variables and stat commands.
 - [When to Use What: UE 5.9 Decision Guide](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/reference/when-to-use-what/) — compare architecture options before problems start.
+- [UE 5.9 Specifier Finder](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/reference/specifier-finder/) — interactive search and copyable C++ snippets for 70 `UPROPERTY`, `UFUNCTION`, `UCLASS`, `USTRUCT`, and `meta=(...)` specifiers.
+- [Unreal C++, UHT & Linker Error Decoder](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/cpp-error-decoder/) — interactive lookup for 36 common UHT, `LNK2019`, C++ compile, runtime crash, and UMG errors with copyable fixes.

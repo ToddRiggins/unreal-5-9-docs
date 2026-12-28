@@ -1,0 +1,1647 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UE 5.9 Unreal C++, UHT, Linker &amp; Crash Error Decoder — Unreal 5.9 Docs</title>
+<meta name="description" content="Interactive UE 5.9 decoder for the most common Unreal Header Tool (UHT), UBT/Linker (LNK2019/LNK2001), C++ compiler, runtime crash, and UMG/Blueprint errors with root causes and copyable fixes.">
+<meta name="theme-color" content="#060916">
+<link rel="canonical" href="https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/cpp-error-decoder/">
+<meta property="og:site_name" content="Unreal 5.9 Docs">
+<meta property="og:type" content="article">
+<meta property="og:title" content="UE 5.9 Unreal C++, UHT, Linker &amp; Crash Error Decoder — Unreal 5.9 Docs">
+<meta property="og:description" content="Interactive UE 5.9 decoder for the most common Unreal Header Tool (UHT), UBT/Linker (LNK2019/LNK2001), C++ compiler, runtime crash, and UMG/Blueprint errors with root causes and copyable fixes.">
+<meta property="og:url" content="https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/cpp-error-decoder/">
+<meta property="og:image" content="https://toddriggins.github.io/unreal-5-9-docs/dist/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Unreal Engine 5.9 Docs — a clean, searchable field manual">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="UE 5.9 Unreal C++, UHT, Linker &amp; Crash Error Decoder — Unreal 5.9 Docs">
+<meta name="twitter:description" content="Interactive UE 5.9 decoder for the most common Unreal Header Tool (UHT), UBT/Linker (LNK2019/LNK2001), C++ compiler, runtime crash, and UMG/Blueprint errors with root causes and copyable fixes.">
+<meta name="twitter:image" content="https://toddriggins.github.io/unreal-5-9-docs/dist/assets/img/og-card.png">
+<link rel="manifest" href="/unreal-5-9-docs/manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../../assets/img/icon-192.png">
+<link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+<link rel="alternate" type="application/rss+xml" title="Unreal Engine 5.9 Docs — News &amp; Updates" href="/unreal-5-9-docs/feed.xml">
+<script>try{var t=localStorage.getItem('ue59-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="preload" href="../../../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/site.css?v=bf1a0702">
+
+</head>
+<body data-search-v="bf29726f" data-page="doc" data-root="../../../">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn nav-toggle" id="nav-toggle" aria-label="Open documentation navigation" aria-controls="sidebar" aria-expanded="false"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" /></svg></button>
+    <a class="brand" href="../../../index.html" aria-label="Unreal 5.9 Docs home">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.5v8.2C5 16.6 7.9 20 12 20s7-3.4 7-7.3V4.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M9.2 8.2v4.4c0 1.6.9 2.7 2.3 3.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".72"/><circle cx="18.4" cy="5.1" r="1.7" fill="currentColor"/></svg></span>
+      <span class="brand-text">Unreal 5.9 <small>Docs</small></span>
+    </a>
+    <span class="version-pill" title="Version 5.9.0, released December 10, 2026"><span class="dot"></span>v5.9.0 · Dec 10, 2026</span>
+    <nav class="top-links" aria-label="Primary">
+      <a class="top-link active" href="../../../index.html">Documentation</a>
+      <a class="top-link" href="../../../api/classes/index.html">Browse Class &amp; Module Reference</a>
+      <a class="top-link" href="../../../api/index.html">API Explorer</a>
+      <a class="top-link" href="../../../learn/index.html">Learning Paths</a>
+      <a class="top-link" href="../../../docs/release/whats-new-5-9/index.html">What's New</a>
+      <a class="top-link" href="../../../history/index.html">News &amp; History</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-trigger" type="button" data-search-open aria-label="Search documentation and API">
+        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg><span>Search docs, API…</span><kbd>Ctrl K</kbd>
+      </button>
+      <button class="icon-btn theme-toggle" type="button" id="theme-toggle" aria-label="Toggle color theme" title="Toggle dark / light theme">
+        <svg class="icon icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" /></svg><svg class="icon icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page-shell" style="padding-top:0">
+<div class="app-layout">
+<aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+  <div class="sidebar-head">
+    <span class="sidebar-title">Documentation</span>
+    <button class="icon-btn sidebar-close" id="sidebar-close" aria-label="Close navigation"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></svg></button>
+  </div>
+  <div class="sidebar-search">
+    <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg>
+    <input class="sidebar-filter" id="sidebar-filter" type="search" placeholder="Filter 94 guides…" aria-label="Filter navigation" autocomplete="off">
+  </div>
+  <nav aria-label="Guides">
+    <details class="nav-section accent-cyan" data-nav-section="start" open>
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+  <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" />
+  <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" />
+  <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" /></svg></span>
+        <span class="nav-label">Getting Started</span>
+        <span class="nav-count">6</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/start/overview/index.html" data-slug="start/overview">Start Here: Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/start/install-setup/index.html" data-slug="start/install-setup">Install &amp; Set Up Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/start/editor-tour/index.html" data-slug="start/editor-tour">Unreal Editor Tour &amp; Viewport Controls<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/start/first-project/index.html" data-slug="start/first-project">Create Your First 5.9 Project<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/start/end-to-end-mini-game/index.html" data-slug="start/end-to-end-mini-game">End-to-End Mini-Game: Blank Project to Packaged Build<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/start/learning-paths/index.html" data-slug="start/learning-paths">Learning Paths<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-emerald" data-nav-section="tutorials">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2" />
+  <rect x="14" y="2" width="8" height="8" rx="1" /></svg></span>
+        <span class="nav-label">Build-a-Game Tutorials</span>
+        <span class="nav-count">1</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/tutorials/build-tetris-cpp-umg/index.html" data-slug="tutorials/build-tetris-cpp-umg">Build Tetris (C++ &amp; UMG)<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-fuchsia" data-nav-section="release">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" /></svg></span>
+        <span class="nav-label">5.9 Release</span>
+        <span class="nav-count">4</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/release/whats-new-5-9/index.html" data-slug="release/whats-new-5-9">What's New in Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/release/release-notes/index.html" data-slug="release/release-notes">Unreal Engine 5.9 Release Notes Digest<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/release/migration-5-8-to-5-9/index.html" data-slug="release/migration-5-8-to-5-9">Migrating to 5.9: Upgrade Checklist &amp; Breaking Changes<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/release/upgrade-5-8-to-5-9/index.html" data-slug="release/upgrade-5-8-to-5-9">5.8 → 5.9 Checklist<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-violet" data-nav-section="editor">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1" />
+  <rect width="7" height="5" x="14" y="3" rx="1" />
+  <rect width="7" height="9" x="14" y="12" rx="1" />
+  <rect width="7" height="5" x="3" y="16" rx="1" /></svg></span>
+        <span class="nav-label">Unreal Editor</span>
+        <span class="nav-count">8</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/editor/content-browser-assets/index.html" data-slug="editor/content-browser-assets">Content Browser &amp; Asset Management<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/actors-levels-outliner/index.html" data-slug="editor/actors-levels-outliner">Actors, Levels &amp; the Outliner<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/play-in-editor/index.html" data-slug="editor/play-in-editor">Play In Editor, Simulation &amp; Debugging<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/python-scripting/index.html" data-slug="editor/python-scripting">Editor Automation with Python<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/unreal-assistant-mcp/index.html" data-slug="editor/unreal-assistant-mcp">Unreal Assistant &amp; Unreal MCP<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/unreal-canvas/index.html" data-slug="editor/unreal-canvas">Unreal Canvas<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/lore-version-control/index.html" data-slug="editor/lore-version-control">Lore Version Control &amp; Workflow<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/asset-import-modeling/index.html" data-slug="editor/asset-import-modeling">3D Asset Import &amp; In-Editor Modeling Tools<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-amber" data-nav-section="blueprints">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2" />
+  <path d="M7 11v4a2 2 0 0 0 2 2h4" />
+  <rect width="8" height="8" x="13" y="13" rx="2" /></svg></span>
+        <span class="nav-label">Blueprints</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/blueprints/overview/index.html" data-slug="blueprints/overview">Blueprints Overview &amp; Editor<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/language-fundamentals/index.html" data-slug="blueprints/language-fundamentals">Blueprint Language Fundamentals<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/advanced-patterns/index.html" data-slug="blueprints/advanced-patterns">Advanced Blueprint Patterns<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/hands-on-hud/index.html" data-slug="blueprints/hands-on-hud">Hands-On: Build a HUD with UMG &amp; Blueprints<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/hands-on-interaction/index.html" data-slug="blueprints/hands-on-interaction">Hands-On: A Reusable Interaction System<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-blue" data-nav-section="cpp">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1" />
+  <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1" /></svg></span>
+        <span class="nav-label">C++ Programming</span>
+        <span class="nav-count">12</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/cpp/getting-started/index.html" data-slug="cpp/getting-started">C++ Getting Started in UE 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/reflection-and-macros/index.html" data-slug="cpp/reflection-and-macros">Reflection: UCLASS, UPROPERTY, UFUNCTION &amp; UHT<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/architecture-and-lifecycle/index.html" data-slug="cpp/architecture-and-lifecycle">UObject, AActor, Components &amp; Lifecycle<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/strings-containers-memory/index.html" data-slug="cpp/strings-containers-memory">Strings, Containers &amp; Memory<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/delegates-interfaces/index.html" data-slug="cpp/delegates-interfaces">Delegates, Interfaces &amp; Subsystems<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/cookbook/index.html" data-slug="cpp/cookbook">C++ Cookbook: Recipes for Gameplay<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/build-debugging/index.html" data-slug="cpp/build-debugging">Build Rules, Modules &amp; Debugging<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/performance-style/index.html" data-slug="cpp/performance-style">C++ Style &amp; Performance<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/cpp-and-blueprints-together/index.html" data-slug="cpp/cpp-and-blueprints-together">C++ &amp; Blueprints Together<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/plugins-modules-architecture/index.html" data-slug="cpp/plugins-modules-architecture">Plugins &amp; Modular C++<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/async-loading-multithreading/index.html" data-slug="cpp/async-loading-multithreading">Async Loading &amp; Multithreading<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/garbage-collection-crash-prevention/index.html" data-slug="cpp/garbage-collection-crash-prevention">GC, Smart Pointers &amp; Crashes<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-emerald" data-nav-section="gameplay">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11" />
+  <line x1="8" x2="8" y1="9" y2="13" />
+  <line x1="15" x2="15.01" y1="12" y2="12" />
+  <line x1="18" x2="18.01" y1="10" y2="10" />
+  <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5" /></svg></span>
+        <span class="nav-label">Gameplay Systems</span>
+        <span class="nav-count">13</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/gameplay/framework/index.html" data-slug="gameplay/framework">Gameplay Framework<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/enhanced-input/index.html" data-slug="gameplay/enhanced-input">Enhanced Input in 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/ability-system/index.html" data-slug="gameplay/ability-system">Gameplay Ability System (GAS)<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/save-load/index.html" data-slug="gameplay/save-load">Saving &amp; Loading<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/networking/index.html" data-slug="gameplay/networking">Multiplayer &amp; Networking<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/epic-online-services/index.html" data-slug="gameplay/epic-online-services">Epic Online Services (EOS)<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/physics-collision/index.html" data-slug="gameplay/physics-collision">Physics &amp; Collision<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/ai-navigation/index.html" data-slug="gameplay/ai-navigation">AI, Behavior Trees &amp; Navigation<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/state-tree-mass/index.html" data-slug="gameplay/state-tree-mass">StateTree, Mass &amp; Mass Characters<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/data-assets-tables/index.html" data-slug="gameplay/data-assets-tables">Data Assets, Data Tables &amp; Asset Manager<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/cameras-cine-camera/index.html" data-slug="gameplay/cameras-cine-camera">Cameras &amp; Cine Camera<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/blueprint-cpp-cookbook/index.html" data-slug="gameplay/blueprint-cpp-cookbook">Blueprint ↔ C++ Cookbook<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/chaos-vehicles-destruction/index.html" data-slug="gameplay/chaos-vehicles-destruction">Chaos Vehicles &amp; Destruction<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-pink" data-nav-section="rendering">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m14.31 8 5.74 9.94" />
+  <path d="M9.69 8h11.48" />
+  <path d="m7.38 12 5.74-9.94" />
+  <path d="M9.69 16 3.95 6.06" />
+  <path d="M14.31 16H2.83" />
+  <path d="m16.62 12-5.74 9.94" /></svg></span>
+        <span class="nav-label">Rendering &amp; VFX</span>
+        <span class="nav-count">10</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/rendering/overview/index.html" data-slug="rendering/overview">How Unreal Engine 5.9 Renders a Frame<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/lumen/index.html" data-slug="rendering/lumen">Lumen Global Illumination &amp; Reflections<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/nanite/index.html" data-slug="rendering/nanite">Nanite Virtualized Geometry<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/materials/index.html" data-slug="rendering/materials">Materials &amp; Substrate<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/lighting-postprocess/index.html" data-slug="rendering/lighting-postprocess">Lighting, Atmosphere &amp; Post Process<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/niagara/index.html" data-slug="rendering/niagara">Niagara Visual Effects<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/gaussian-splats/index.html" data-slug="rendering/gaussian-splats">Gaussian Splats in 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/web-rendering/index.html" data-slug="rendering/web-rendering">Web Export &amp; the WebGPU Renderer<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/chaos-cloth-groom/index.html" data-slug="rendering/chaos-cloth-groom">Chaos Destruction, Cloth &amp; Groom (Hair)<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/procedural-mesh-geometry-script/index.html" data-slug="rendering/procedural-mesh-geometry-script">Procedural Mesh &amp; Geometry Script<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-orange" data-nav-section="animation">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.296 3.464 3.02 3.956" />
+  <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z" />
+  <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+  <path d="m6.18 5.276 3.1 3.899" /></svg></span>
+        <span class="nav-label">Animation &amp; Film</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/animation/overview/index.html" data-slug="animation/overview">Animation Pipeline Overview<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/animation-blueprints/index.html" data-slug="animation/animation-blueprints">Animation Blueprints &amp; State Machines<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/sequencer/index.html" data-slug="animation/sequencer">Sequencer &amp; Cinematics<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/control-rig-metahuman/index.html" data-slug="animation/control-rig-metahuman">Control Rig, MetaHuman &amp; GaiA<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/skeletal-mesh/index.html" data-slug="animation/skeletal-mesh">Skeletal Mesh Pipeline &amp; 5.9 Updates<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-teal" data-nav-section="audio-ui">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10v3" />
+  <path d="M6 6v11" />
+  <path d="M10 3v18" />
+  <path d="M14 8v7" />
+  <path d="M18 5v13" />
+  <path d="M22 10v3" /></svg></span>
+        <span class="nav-label">Audio &amp; UI</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/audio-ui/audio/index.html" data-slug="audio-ui/audio">Audio Mixer, Cues &amp; Modulation<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/audio-ui/metasounds/index.html" data-slug="audio-ui/metasounds">MetaSounds<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/audio-ui/umg-slate/index.html" data-slug="audio-ui/umg-slate">UMG, Slate &amp; Common UI<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/audio-ui/viewmodel-commonui/index.html" data-slug="audio-ui/viewmodel-commonui">UMG ViewModel &amp; In-World Widgets in 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/audio-ui/umg-gui-mastery/index.html" data-slug="audio-ui/umg-gui-mastery">UMG GUI Mastery<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-lime" data-nav-section="world">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.557 12.585 3.161 3.1a1 1 0 0 0 1.475-.082l1.835-2.248a1 1 0 0 1 1.49-.068l1.407 1.438a1 1 0 0 0 1.347.076l3.821-3.114" />
+  <path d="M9.895 2.553a1 1 0 0 0-1.777-.021l-.06.135-6 17A1 1 0 0 0 3.001 21h18a1 1 0 0 0 .941-1.336l-5-14a1 1 0 0 0-1.717-.296l-1.208 1.993a1 1 0 0 1-1.752-.067z" /></svg></span>
+        <span class="nav-label">World Building</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/world/world-partition/index.html" data-slug="world/world-partition">World Partition, Streaming &amp; Data Layers<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/landscape-foliage/index.html" data-slug="world/landscape-foliage">Landscape &amp; Foliage<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/pcg/index.html" data-slug="world/pcg">Procedural Content Generation (PCG)<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/instancing-large-worlds/index.html" data-slug="world/instancing-large-worlds">Instancing &amp; Large Worlds<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/virtual-production/index.html" data-slug="world/virtual-production">Virtual Production &amp; Movie Render Graph<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-red" data-nav-section="build" open>
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V12" />
+  <path d="m16 17 2 2 4-4" />
+  <path d="M21 11.127V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.32-.753" />
+  <path d="M3.29 7 12 12l8.71-5" />
+  <path d="m7.5 4.27 8.997 5.148" /></svg></span>
+        <span class="nav-label">Build &amp; Ship</span>
+        <span class="nav-count">10</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/build/packaging/index.html" data-slug="build/packaging">Packaging, Cooking &amp; Shipping<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/web-export/index.html" data-slug="build/web-export">Packaging for WebAssembly<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/automation-testing/index.html" data-slug="build/automation-testing">Automation &amp; Testing<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/profiling-insights/index.html" data-slug="build/profiling-insights">Profiling with Unreal Insights<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/debugging-troubleshooting/index.html" data-slug="build/debugging-troubleshooting">Debugging &amp; Common Errors<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/mobile-xr/index.html" data-slug="build/mobile-xr">Mobile &amp; XR (OpenXR) Development<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/localization/index.html" data-slug="build/localization">Localization &amp; Internationalization<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/troubleshooting-matrix/index.html" data-slug="build/troubleshooting-matrix">Troubleshooting Matrix<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/how-cpp-and-blueprints-compile/index.html" data-slug="build/how-cpp-and-blueprints-compile">How C++ &amp; Blueprints Compile<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link active" href="../../../docs/build/cpp-error-decoder/index.html" data-slug="build/cpp-error-decoder">C++ Error Decoder<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-indigo" data-nav-section="reference">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1" />
+  <path d="M7 3v18" />
+  <path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z" /></svg></span>
+        <span class="nav-label">Reference</span>
+        <span class="nav-count">10</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/reference/api-guide/index.html" data-slug="reference/api-guide">C++ API Guide &amp; API Explorer<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/shortcuts/index.html" data-slug="reference/shortcuts">Keyboard Shortcuts for Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/understanding-engine-symbols/index.html" data-slug="reference/understanding-engine-symbols">Understanding Unreal's 64,000 Engine Symbols<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/console-commands-cvars/index.html" data-slug="reference/console-commands-cvars">Console Commands &amp; CVars for UE 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/cvar-console-finder/index.html" data-slug="reference/cvar-console-finder">CVar &amp; Command Finder<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/glossary/index.html" data-slug="reference/glossary">Unreal Engine 5.9 Glossary<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/sources-and-gaps/index.html" data-slug="reference/sources-and-gaps">Sources, Methodology &amp; Coverage Gaps<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/specifier-finder/index.html" data-slug="reference/specifier-finder">Specifier Finder<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/blueprint-node-reference/index.html" data-slug="reference/blueprint-node-reference">Blueprint Node Quick Reference<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/when-to-use-what/index.html" data-slug="reference/when-to-use-what">When to Use What<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+  </nav>
+  <div class="sidebar-foot">
+    <strong>Unreal Engine 5.9.0</strong>
+    <p>Released December 10, 2026. Built from Epic’s 5.9 docs, release notes, and the locally installed engine.</p>
+    <a href="../../../docs/reference/sources-and-gaps/index.html">Sources &amp; coverage gaps <svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a>
+    <a class="sidebar-foot-history" href="../../../history/index.html"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18h-5" />
+  <path d="M18 14h-8" />
+  <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2" />
+  <rect width="8" height="4" x="10" y="6" rx="1" /></svg> News &amp; update history</a>
+  </div>
+</aside>
+<div class="sidebar-scrim" id="sidebar-scrim"></div>
+<div class="docs-main">
+<div class="reading-progress"><span id="reading-progress-bar"></span></div>
+<div class="doc-layout">
+<article class="doc accent-red" data-slug="build/cpp-error-decoder">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../../index.html">Docs</a><svg class="icon sep" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+    <a href="../../../docs/build/packaging/index.html">Build &amp; Ship</a><svg class="icon sep" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+    <span class="current">UE 5.9 Unreal C++, UHT, Linker &amp; Crash Error Decoder</span>
+  </nav>
+  <header class="doc-header">
+    <div class="doc-eyebrow"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V12" />
+  <path d="m16 17 2 2 4-4" />
+  <path d="M21 11.127V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.32-.753" />
+  <path d="M3.29 7 12 12l8.71-5" />
+  <path d="m7.5 4.27 8.997 5.148" /></svg> Build &amp; Ship · Interactive</div>
+    <h1>UE 5.9 Unreal C++, UHT, Linker &amp; Crash Error Decoder</h1>
+    <p class="lead">Interactive UE 5.9 decoder for the most common Unreal Header Tool (UHT), UBT/Linker (LNK2019/LNK2001), C++ compiler, runtime crash, and UMG/Blueprint errors with root causes and copyable fixes.</p>
+    <div class="doc-meta">
+      <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" /></svg> 20 min read</span>
+      <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" /></svg> 4,371 words</span>
+      <span class="meta-pill">Intermediate</span>
+      <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
+  <path d="M16 2v3" />
+  <rect x="3" y="3" width="18" height="18" rx="2" />
+  <path d="M3 9h18" /></svg> Updated 2026-12-28</span>
+      <button class="copy-md-btn" type="button" data-copy-md="../../../raw/build/cpp-error-decoder.md" title="Copy this guide as clean Markdown for AI tools"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg> <span>Copy as Markdown</span></button>
+      <button class="copy-md-btn report-btn" type="button" data-report-open data-guide-title="UE 5.9 Unreal C++, UHT, Linker &amp; Crash Error Decoder" data-guide-url="https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/cpp-error-decoder/" title="Report outdated info or suggest an edit for this guide" aria-haspopup="dialog"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" />
+  <path d="M12 15h.01" />
+  <path d="M12 7v4" /></svg> <span>Report / Suggest</span></button>
+      <button class="read-state-btn" type="button" data-mark-read="build/cpp-error-decoder"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" /></svg> <span>Mark as read</span></button>
+    </div>
+  </header>
+  <div class="prose" id="doc-content">
+<p>Paste an error code (<code>LNK2019</code>, <code>C2027</code>, <code>C4458</code>), a compiler phrase (<code>Unrecognized type</code>, <code>IsInGameThread</code>, <code>BindWidget</code>, <code>REINST_</code>), or a symptom (<code>60 seconds</code>, <code>0x00000000</code>, <code>not clickable</code>) to decode <strong>36 of the most common Unreal Engine 5.9 C++, UHT, Linker, Runtime, and UMG errors</strong>—complete with root cause and copyable C++ / <code>Build.cs</code> fixes.</p>
+<div class="interactive-tool err-decoder" data-err-decoder="">
+  <div class="tool-toolbar">
+    <div class="tool-search-wrap">
+      <input type="search" class="tool-search" data-err-search="" placeholder="Paste error code or symptom (e.g. LNK2019, generated.h, C2027, IsInGameThread, BindWidget, 60s)…" aria-label="Search Unreal C++ errors and crashes" autocomplete="off">
+    </div>
+    <div class="tool-count" data-err-count="" aria-live="polite">Showing <strong>36</strong> of 36 errors</div>
+  </div>
+  <div class="cvar-pills" role="group" aria-label="Filter by build or runtime stage">
+      <button type="button" class="cvar-pill active" data-err-stage="All" aria-pressed="true">All <span class="cvar-pill-count">36</span></button>
+      <button type="button" class="cvar-pill" data-err-stage="UHT (Header Tool)" aria-pressed="false">UHT (Header Tool) <span class="cvar-pill-count">8</span></button>
+      <button type="button" class="cvar-pill" data-err-stage="UBT &amp; Linker" aria-pressed="false">UBT &amp; Linker <span class="cvar-pill-count">7</span></button>
+      <button type="button" class="cvar-pill" data-err-stage="C++ Compile" aria-pressed="false">C++ Compile <span class="cvar-pill-count">7</span></button>
+      <button type="button" class="cvar-pill" data-err-stage="Runtime &amp; Crashes" aria-pressed="false">Runtime &amp; Crashes <span class="cvar-pill-count">8</span></button>
+      <button type="button" class="cvar-pill" data-err-stage="UMG &amp; Blueprints" aria-pressed="false">UMG &amp; Blueprints <span class="cvar-pill-count">6</span></button>
+  </div>
+  <div class="err-list" data-err-list="">
+<article class="err-card" data-stage="UHT (Header Tool)" data-search="uht · unrecognized type uht (header tool) unrecognized type 'u...' — type must be a uclass, ustruct, uenum, or global delegate error : unrecognized type 'uwidgetcomponent' - type must be a uclass, ustruct, uenum, or global delegate unreal header tool parsed a uproperty or ufunction signature that references a type it cannot resolve, either because the type is not forward-declared/included, has a typo, or lacks the u/a/f/e prefix expected by uht. forward-declare pointer types (class uwidgetcomponent;) above your uclass, or #include the defining header for value types (ustruct/uenum) and ensure the owning module is listed in build.cs. // in myactor.h (before uclass): class uwidgetcomponent; // forward declaration for pointer uproperty uclass() class mygame_api amyactor : public aactor { generated_body() protected: uproperty(visibleanywhere) tobjectptr<uwidgetcomponent> healthbarwidget; };">
+<div class="err-card-head">
+<span class="ts-num">#01</span>
+<code class="err-code">UHT · Unrecognized type</code>
+<span class="err-stage-badge err-stage-uht">UHT (Header Tool)</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="// In MyActor.h (before UCLASS):
+class UWidgetComponent; // forward declaration for pointer UPROPERTY
+
+UCLASS()
+class MYGAME_API AMyActor : public AActor
+{
+    GENERATED_BODY()
+protected:
+    UPROPERTY(VisibleAnywhere)
+    TObjectPtr<UWidgetComponent> HealthBarWidget;
+};" aria-label="Copy fix for Unrecognized type 'U...' — type must be a UCLASS, USTRUCT, UENUM, or global delegate">Copy fix</button>
+</div>
+<div class="err-title">Unrecognized type 'U...' — type must be a UCLASS, USTRUCT, UENUM, or global delegate</div>
+<div class="err-msg"><code>error : Unrecognized type 'UWidgetComponent' - type must be a UCLASS, USTRUCT, UENUM, or global delegate</code></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Why it happens</dt><dd>Unreal Header Tool parsed a UPROPERTY or UFUNCTION signature that references a type it cannot resolve, either because the type is not forward-declared/included, has a typo, or lacks the U/A/F/E prefix expected by UHT.</dd></div>
+<div class="ts-row ts-fix"><dt>Exact fix</dt><dd>Forward-declare pointer types (class UWidgetComponent;) above your UCLASS, or #include the defining header for value types (USTRUCT/UENUM) and ensure the owning module is listed in Build.cs.</dd></div>
+</dl>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">Text</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-plaintext">// In MyActor.h (before UCLASS):
+class UWidgetComponent; // forward declaration for pointer UPROPERTY
+
+UCLASS()
+class MYGAME_API AMyActor : public AActor
+{
+    GENERATED_BODY()
+protected:
+    UPROPERTY(VisibleAnywhere)
+    TObjectPtr&lt;UWidgetComponent&gt; HealthBarWidget;
+};</code></pre></div>
+<div class="err-card-foot"><a class="ts-guide-link" href="../../cpp/reflection-and-macros/index.html">Reflection, Macros &amp; UHT →</a></div>
+</article>
+<article class="err-card" data-stage="UHT (Header Tool)" data-search="uht · generated.h uht (header tool) missing '#include &quot;*.generated.h&quot;' or .generated.h is not the last include error : expected myactor.generated.h to be the last header included uht requires every header containing a uclass, ustruct, uenum, or uinterface to include its matching filename.generated.h as the very last #include directive at the top of the file. move #include &quot;myactor.generated.h&quot; below all other #include lines in the header, and verify the filename matches the header name with exact casing. #pragma once #include &quot;coreminimal.h&quot; #include &quot;gameframework/actor.h&quot; #include &quot;myactor.generated.h&quot; // must be the final #include">
+<div class="err-card-head">
+<span class="ts-num">#02</span>
+<code class="err-code">UHT · generated.h</code>
+<span class="err-stage-badge err-stage-uht">UHT (Header Tool)</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="#pragma once
+
+#include &quot;CoreMinimal.h&quot;
+#include &quot;GameFramework/Actor.h&quot;
+#include &quot;MyActor.generated.h&quot; // MUST be the final #include" aria-label="Copy fix for Missing '#include &quot;*.generated.h&quot;' or .generated.h is not the last include">Copy fix</button>
+</div>
+<div class="err-title">Missing '#include "*.generated.h"' or .generated.h is not the last include</div>
+<div class="err-msg"><code>error : Expected MyActor.generated.h to be the last header included</code></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Why it happens</dt><dd>UHT requires every header containing a UCLASS, USTRUCT, UENUM, or UINTERFACE to include its matching FileName.generated.h as the very last #include directive at the top of the file.</dd></div>
+<div class="ts-row ts-fix"><dt>Exact fix</dt><dd>Move #include "MyActor.generated.h" below all other #include lines in the header, and verify the filename matches the header name with exact casing.</dd></div>
+</dl>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">Text</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-plaintext">#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/Actor.h"
+#include "MyActor.generated.h" // MUST be the final #include</code></pre></div>
+<div class="err-card-foot"><a class="ts-guide-link" href="../../build/how-cpp-and-blueprints-compile/index.html">How C++ &amp; Blueprints Compile →</a></div>
+</article>
+<article class="err-card" data-stage="UHT (Header Tool)" data-search="uht · uproperty pointer uht (header tool) cannot declare a uproperty pointer to a non-uobject or unsupported type error : inappropriate '*' on variable of type 'fvector', cannot have an exposed pointer to this type uproperty pointers are only supported for uobject-derived classes (via tobjectptr<t> or t*). raw pointers to ustructs, primitives, or non-uobject c++ classes cannot be reflected by uht. store ustructs and primitives by value (fvector, fmystruct), use tobjectptr<umyobject> for uobjects, or remove uproperty() and use tsharedptr<fmycpptype> for pure c++ heap types. // good: ustruct by value, uobject via tobjectptr uproperty(editanywhere, blueprintreadwrite) fvector targetlocation = fvector::zerovector; uproperty(visibleanywhere) tobjectptr<ustaticmeshcomponent> meshcomp; // pure c++ heap type (no uproperty): tsharedptr<fmynativedata> nativecache;">
+<div class="err-card-head">
+<span class="ts-num">#03</span>
+<code class="err-code">UHT · UPROPERTY pointer</code>
+<span class="err-stage-badge err-stage-uht">UHT (Header Tool)</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="// Good: USTRUCT by value, UObject via TObjectPtr
+UPROPERTY(EditAnywhere, BlueprintReadWrite)
+FVector TargetLocation = FVector::ZeroVector;
+
+UPROPERTY(VisibleAnywhere)
+TObjectPtr<UStaticMeshComponent> MeshComp;
+
+// Pure C++ heap type (no UPROPERTY):
+TSharedPtr<FMyNativeData> NativeCache;" aria-label="Copy fix for Cannot declare a UPROPERTY pointer to a non-UObject or unsupported type">Copy fix</button>
+</div>
+<div class="err-title">Cannot declare a UPROPERTY pointer to a non-UObject or unsupported type</div>
+<div class="err-msg"><code>error : Inappropriate '*' on variable of type 'FVector', cannot have an exposed pointer to this type</code></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Why it happens</dt><dd>UPROPERTY pointers are only supported for UObject-derived classes (via TObjectPtr&lt;T&gt; or T*). Raw pointers to USTRUCTs, primitives, or non-UObject C++ classes cannot be reflected by UHT.</dd></div>
+<div class="ts-row ts-fix"><dt>Exact fix</dt><dd>Store USTRUCTs and primitives by value (FVector, FMyStruct), use TObjectPtr&lt;UMyObject&gt; for UObjects, or remove UPROPERTY() and use TSharedPtr&lt;FMyCppType&gt; for pure C++ heap types.</dd></div>
+</dl>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">Text</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-plaintext">// Good: USTRUCT by value, UObject via TObjectPtr
+UPROPERTY(EditAnywhere, BlueprintReadWrite)
+FVector TargetLocation = FVector::ZeroVector;
+
+UPROPERTY(VisibleAnywhere)
+TObjectPtr&lt;UStaticMeshComponent&gt; MeshComp;
+
+// Pure C++ heap type (no UPROPERTY):
+TSharedPtr&lt;FMyNativeData&gt; NativeCache;</code></pre></div>
+<div class="err-card-foot"><a class="ts-guide-link" href="../../cpp/garbage-collection-crash-prevention/index.html">Garbage Collection &amp; Smart Pointers →</a></div>
+</article>
+<article class="err-card" data-stage="UHT (Header Tool)" data-search="uht · base collision uht (header tool) function already exists in base class (e.g. aactor::getlevel() or uobject::getname()) error : 'getlevel': function already exists in base class 'aactor' uht forbids declaring a ufunction with the same name as an existing ufunction in any ancestor class—even if the c++ parameter list differs—because blueprint reflection does not support function overloading. rename your ufunction to a domain-specific name (e.g., getplayerlevel() or getcharacterlevel()) or override the base virtual function properly if that was intended. // avoid colliding with aactor::getlevel(): ufunction(blueprintpure, category = &quot;progression&quot;) int32 getcharacterlevel() const { return characterlevel; }">
+<div class="err-card-head">
+<span class="ts-num">#04</span>
+<code class="err-code">UHT · Base collision</code>
+<span class="err-stage-badge err-stage-uht">UHT (Header Tool)</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="// Avoid colliding with AActor::GetLevel():
+UFUNCTION(BlueprintPure, Category = &quot;Progression&quot;)
+int32 GetCharacterLevel() const { return CharacterLevel; }" aria-label="Copy fix for Function already exists in base class (e.g. AActor::GetLevel() or UObject::GetName())">Copy fix</button>
+</div>
+<div class="err-title">Function already exists in base class (e.g. AActor::GetLevel() or UObject::GetName())</div>
+<div class="err-msg"><code>error : 'GetLevel': Function already exists in base class 'AActor'</code></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Why it happens</dt><dd>UHT forbids declaring a UFUNCTION with the same name as an existing UFUNCTION in any ancestor class—even if the C++ parameter list differs—because Blueprint reflection does not support function overloading.</dd></div>
+<div class="ts-row ts-fix"><dt>Exact fix</dt><dd>Rename your UFUNCTION to a domain-specific name (e.g., GetPlayerLevel() or GetCharacterLevel()) or override the base virtual function properly if that was intended.</dd></div>
+</dl>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">Text</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-plaintext">// Avoid colliding with AActor::GetLevel():
+UFUNCTION(BlueprintPure, Category = "Progression")
+int32 GetCharacterLevel() const { return CharacterLevel; }</code></pre></div>
+<div class="err-card-foot"><a class="ts-guide-link" href="../../cpp/reflection-and-macros/index.html">Reflection, Macros &amp; UHT →</a></div>
+</article>
+<article class="err-card" data-stage="UHT (Header Tool)" data-search="uht · _implementation uht (header tool) blueprintnativeevent or server/client rpc missing '_implementation' definition error lnk2001 / uht: unresolved external symbol oninteract_implementation uht auto-generates the thunk body for blueprintnativeevent and server/client/netmulticast rpcs, which calls functionname_implementation(...) in your .cpp file. writing functionname(...) directly causes a duplicate-definition or unresolved-symbol error. keep the ufunction declaration clean in the header, and define classname::functionname_implementation(...) (plus _validate if using withvalidation) in the .cpp file. // in .h: ufunction(blueprintnativeevent, blueprintcallable, category = &quot;interaction&quot;) void oninteract(aactor* instigatoractor); // in .cpp: void amydoor::oninteract_implementation(aactor* instigatoractor) { opendoor(); }">
+<div class="err-card-head">
+<span class="ts-num">#05</span>
+<code class="err-code">UHT · _Implementation</code>
+<span class="err-stage-badge err-stage-uht">UHT (Header Tool)</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="// In .h:
+UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = &quot;Interaction&quot;)
+void OnInteract(AActor* InstigatorActor);
+
+// In .cpp:
+void AMyDoor::OnInteract_Implementation(AActor* InstigatorActor)
+{
+    OpenDoor();
+}" aria-label="Copy fix for BlueprintNativeEvent or Server/Client RPC missing '_Implementation' definition">Copy fix</button>
+</div>
+<div class="err-title">BlueprintNativeEvent or Server/Client RPC missing '_Implementation' definition</div>
+<div class="err-msg"><code>error LNK2001 / UHT: unresolved external symbol OnInteract_Implementation</code></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Why it happens</dt><dd>UHT auto-generates the thunk body for BlueprintNativeEvent and Server/Client/NetMulticast RPCs, which calls FunctionName_Implementation(...) in your .cpp file. Writing FunctionName(...) directly causes a duplicate-definition or unresolved-symbol error.</dd></div>
+<div class="ts-row ts-fix"><dt>Exact fix</dt><dd>Keep the UFUNCTION declaration clean in the header, and define ClassName::FunctionName_Implementation(...) (plus _Validate if using WithValidation) in the .cpp file.</dd></div>
+</dl>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">Text</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-plaintext">// In .h:
+UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "Interaction")
+void OnInteract(AActor* InstigatorActor);
+
+// In .cpp:
+void AMyDoor::OnInteract_Implementation(AActor* InstigatorActor)
+{
+    OpenDoor();
+}</code></pre></div>
+<div class="err-card-foot"><a class="ts-guide-link" href="../../reference/specifier-finder/index.html">Specifier Finder →</a></div>
+</article>
+<article class="err-card" data-stage="UHT (Header Tool)" data-search="uht · uinterface pair uht (header tool) uinterface missing matching 'u...' reflection class and 'i...' c++ interface pair error : uinterface 'umyinteractable' must have a matching 'imyinteractable' class unreal interfaces require two classes with matching names: an empty uclass-like reflection wrapper prefixed with 'u' (uinterface + generated_body) and the actual c++ interface prefixed with 'i' (generated_body). declare both umyinterface (inheriting from uinterface) and imyinterface in the same header, and call blueprintnativeevent methods through imyinterface::execute_myfunc(obj, ...). uinterface(minimalapi, blueprintable) class uinteractable : public uinterface { generated_body() }; class mygame_api iinteractable { generated_body() public: ufunction(blueprintnativeevent, blueprintcallable, category = &quot;interaction&quot;) void interact(aactor* instigatoractor); };">
+<div class="err-card-head">
+<span class="ts-num">#06</span>
+<code class="err-code">UHT · UINTERFACE pair</code>
+<span class="err-stage-badge err-stage-uht">UHT (Header Tool)</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="UINTERFACE(MinimalAPI, Blueprintable)
+class UInteractable : public UInterface
+{
+    GENERATED_BODY()
+};
+
+class MYGAME_API IInteractable
+{
+    GENERATED_BODY()
+public:
+    UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = &quot;Interaction&quot;)
+    void Interact(AActor* InstigatorActor);
+};" aria-label="Copy fix for UINTERFACE missing matching 'U...' reflection class and 'I...' C++ interface pair">Copy fix</button>
+</div>
+<div class="err-title">UINTERFACE missing matching 'U...' reflection class and 'I...' C++ interface pair</div>
+<div class="err-msg"><code>error : UInterface 'UMyInteractable' must have a matching 'IMyInteractable' class</code></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Why it happens</dt><dd>Unreal interfaces require TWO classes with matching names: an empty UCLASS-like reflection wrapper prefixed with 'U' (UINTERFACE + GENERATED_BODY) and the actual C++ interface prefixed with 'I' (GENERATED_BODY).</dd></div>
+<div class="ts-row ts-fix"><dt>Exact fix</dt><dd>Declare both UMyInterface (inheriting from UInterface) and IMyInterface in the same header, and call BlueprintNativeEvent methods through IMyInterface::Execute_MyFunc(Obj, ...).</dd></div>
+</dl>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">Text</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-plaintext">UINTERFACE(MinimalAPI, Blueprintable)
+class UInteractable : public UInterface
+{
+    GENERATED_BODY()
+};
+
+class MYGAME_API IInteractable
+{
+    GENERATED_BODY()
+public:
+    UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "Interaction")
+    void Interact(AActor* InstigatorActor);
+};</code></pre></div>
+<div class="err-card-foot"><a class="ts-guide-link" href="../../cpp/delegates-interfaces/index.html">Delegates &amp; Interfaces →</a></div>
+</article>
+<article class="err-card" data-stage="UHT (Header Tool)" data-search="uht · missing generated_body uht (header tool) missing generated_body() or uclass / ustruct / uenum macro error : expected a generated_body() at the start of class 'amyactor' every uclass, ustruct, and uinterface must place generated_body() as the first line inside its class/struct body so uht can inject reflection metadata, constructors, and super typedefs. add generated_body() right after the opening brace of your uclass/ustruct, and make sure there is no trailing semicolon on uclass() or uproperty() macros. uclass() // no semicolon here! class mygame_api amyactor : public aactor { generated_body() public: amyactor(); };">
+<div class="err-card-head">
+<span class="ts-num">#07</span>
+<code class="err-code">UHT · Missing GENERATED_BODY</code>
+<span class="err-stage-badge err-stage-uht">UHT (Header Tool)</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="UCLASS() // NO semicolon here!
+class MYGAME_API AMyActor : public AActor
+{
+    GENERATED_BODY()
+public:
+    AMyActor();
+};" aria-label="Copy fix for Missing GENERATED_BODY() or UCLASS / USTRUCT / UENUM macro">Copy fix</button>
+</div>
+<div class="err-title">Missing GENERATED_BODY() or UCLASS / USTRUCT / UENUM macro</div>
+<div class="err-msg"><code>error : Expected a GENERATED_BODY() at the start of class 'AMyActor'</code></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Why it happens</dt><dd>Every UCLASS, USTRUCT, and UINTERFACE must place GENERATED_BODY() as the first line inside its class/struct body so UHT can inject reflection metadata, constructors, and Super typedefs.</dd></div>
+<div class="ts-row ts-fix"><dt>Exact fix</dt><dd>Add GENERATED_BODY() right after the opening brace of your UCLASS/USTRUCT, and make sure there is no trailing semicolon on UCLASS() or UPROPERTY() macros.</dd></div>
+</dl>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">Text</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-plaintext">UCLASS() // NO semicolon here!
+class MYGAME_API AMyActor : public AActor
+{
+    GENERATED_BODY()
+public:
+    AMyActor();
+};</code></pre></div>
+<div class="err-card-foot"><a class="ts-guide-link" href="../../cpp/reflection-and-macros/index.html">Reflection, Macros &amp; UHT →</a></div>
+</article>
+<article class="err-card" data-stage="UHT (Header Tool)" data-search="uht · unsupported bp type uht (header tool) cannot expose nested tarray<tarray<...>> or unsupported integer type (uint32/int8) to blueprint error : nested containers are not supported / type 'uint32' is not supported by blueprint unreal's blueprint reflection vm supports bool, uint8, int32, int64, float, double, fstring, fname, ftext, ustruct, uenum(uint8), and single-level tarray/tset/tmap—not nested containers or uint32/int16. wrap the inner tarray inside a ustruct(blueprinttype) for 2d arrays, and use int32 or uint8 instead of uint32/int16 for blueprint-exposed properties. ustruct(blueprinttype) struct fgridrow { generated_body() uproperty(editanywhere, blueprintreadwrite) tarray<int32> cells; }; uproperty(editanywhere, blueprintreadwrite) tarray<fgridrow> gridrows; // 2d array via wrapper struct">
+<div class="err-card-head">
+<span class="ts-num">#08</span>
+<code class="err-code">UHT · Unsupported BP type</code>
+<span class="err-stage-badge err-stage-uht">UHT (Header Tool)</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="USTRUCT(BlueprintType)
+struct FGridRow
+{
+    GENERATED_BODY()
+    UPROPERTY(EditAnywhere, BlueprintReadWrite)
+    TArray<int32> Cells;
+};
+
+UPROPERTY(EditAnywhere, BlueprintReadWrite)
+TArray<FGridRow> GridRows; // 2D array via wrapper struct" aria-label="Copy fix for Cannot expose nested TArray<TArray<...>> or unsupported integer type (uint32/int8) to Blueprint">Copy fix</button>
+</div>
+<div class="err-title">Cannot expose nested TArray&lt;TArray&lt;...&gt;&gt; or unsupported integer type (uint32/int8) to Blueprint</div>
+<div class="err-msg"><code>error : Nested containers are not supported / Type 'uint32' is not supported by blueprint</code></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Why it happens</dt><dd>Unreal's Blueprint reflection VM supports bool, uint8, int32, int64, float, double, FString, FName, FText, USTRUCT, UENUM(uint8), and single-level TArray/TSet/TMap—NOT nested containers or uint32/int16.</dd></div>
+<div class="ts-row ts-fix"><dt>Exact fix</dt><dd>Wrap the inner TArray inside a USTRUCT(BlueprintType) for 2D arrays, and use int32 or uint8 instead of uint32/int16 for Blueprint-exposed properties.</dd></div>
+</dl>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">Text</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-plaintext">USTRUCT(BlueprintType)
+struct FGridRow
+{
+    GENERATED_BODY()
+    UPROPERTY(EditAnywhere, BlueprintReadWrite)
+    TArray&lt;int32&gt; Cells;
+};
+
+UPROPERTY(EditAnywhere, BlueprintReadWrite)
+TArray&lt;FGridRow&gt; GridRows; // 2D array via wrapper struct</code></pre></div>
+<div class="err-card-foot"><a class="ts-guide-link" href="../../cpp/strings-containers-memory/index.html">Strings, Containers &amp; Memory →</a></div>
+</article>
+<article class="err-card" data-stage="UBT &amp; Linker" data-search="lnk2019 · missing module ubt &amp; linker lnk2019: unresolved external symbol — missing module in build.cs error lnk2019: unresolved external symbol &quot;__declspec(dllimport) public: static class uclass * __cdecl uuserwidget::staticclass(void)&quot; you included a header from another unreal module (such as umg, enhancedinput, niagara, aimodule, gameplaytags, slate, or proceduralmeshcomponent), so c++ compiled, but the linker cannot find its compiled symbols because the module is missing from yourproject.build.cs. add the owning module name to publicdependencymodulenames or privatedependencymodulenames in source/yourproject/yourproject.build.cs, then regenerate project files and rebuild. // in source/mygame/mygame.build.cs: publicdependencymodulenames.addrange(new string[] { &quot;core&quot;, &quot;coreuobject&quot;, &quot;engine&quot;, &quot;inputcore&quot;, &quot;enhancedinput&quot;, &quot;umg&quot;, &quot;slate&quot;, &quot;slatecore&quot;, &quot;aimodule&quot;, &quot;niagara&quot;, &quot;gameplaytags&quot; });">
+<div class="err-card-head">
+<span class="ts-num">#09</span>
+<code class="err-code">LNK2019 · Missing module</code>
+<span class="err-stage-badge err-stage-ubt">UBT &amp; Linker</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="// In Source/MyGame/MyGame.Build.cs:
+PublicDependencyModuleNames.AddRange(new string[] {
+    &quot;Core&quot;, &quot;CoreUObject&quot;, &quot;Engine&quot;, &quot;InputCore&quot;,
+    &quot;EnhancedInput&quot;, &quot;UMG&quot;, &quot;Slate&quot;, &quot;SlateCore&quot;,
+    &quot;AIModule&quot;, &quot;Niagara&quot;, &quot;GameplayTags&quot;
+});" aria-label="Copy fix for LNK2019: unresolved external symbol — missing module in Build.cs">Copy fix</button>
+</div>
+<div class="err-title">LNK2019: unresolved external symbol — missing module in Build.cs</div>
+<div class="err-msg"><code>error LNK2019: unresolved external symbol "__declspec(dllimport) public: static class UClass * __cdecl UUserWidget::StaticClass(void)"</code></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Why it happens</dt><dd>You included a header from another Unreal module (such as UMG, EnhancedInput, Niagara, AIModule, GameplayTags, Slate, or ProceduralMeshComponent), so C++ compiled, but the linker cannot find its compiled symbols because the module is missing from YourProject.Build.cs.</dd></div>
+<div class="ts-row ts-fix"><dt>Exact fix</dt><dd>Add the owning module name to PublicDependencyModuleNames or PrivateDependencyModuleNames in Source/YourProject/YourProject.Build.cs, then regenerate project files and rebuild.</dd></div>
+</dl>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">Text</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-plaintext">// In Source/MyGame/MyGame.Build.cs:
+PublicDependencyModuleNames.AddRange(new string[] {
+    "Core", "CoreUObject", "Engine", "InputCore",
+    "EnhancedInput", "UMG", "Slate", "SlateCore",
+    "AIModule", "Niagara", "GameplayTags"
+});</code></pre></div>
+<div class="err-card-foot"><a class="ts-guide-link" href="../../cpp/plugins-modules-architecture/index.html">Plugins, Modules &amp; Build.cs →</a></div>
+</article>
+<article class="err-card" data-stage="UBT &amp; Linker" data-search="lnk2019 · missing *_api ubt &amp; linker lnk2019: unresolved external symbol — missing mymodule_api dll export macro error lnk2019: unresolved external symbol &quot;public: void __cdecl umypluginhelper::dowork(void)&quot; referenced in function ... in modular/editor builds, each unreal module compiles into its own dll. classes and functions without the module's mymodule_api macro are hidden inside that dll and cannot be linked from another module. add yourmodule_api (matching the uppercase module folder name) before the class name or specific public methods that other modules call. // inside module &quot;mycoreplugin&quot;: uclass() class mycoreplugin_api umypluginhelper : public uobject { generated_body() public: void dowork(); // now exported across dll boundaries };">
+<div class="err-card-head">
+<span class="ts-num">#10</span>
+<code class="err-code">LNK2019 · Missing *_API</code>
+<span class="err-stage-badge err-stage-ubt">UBT &amp; Linker</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="// Inside module &quot;MyCorePlugin&quot;:
+UCLASS()
+class MYCOREPLUGIN_API UMyPluginHelper : public UObject
+{
+    GENERATED_BODY()
+public:
+    void DoWork(); // now exported across DLL boundaries
+};" aria-label="Copy fix for LNK2019: unresolved external symbol — missing MYMODULE_API DLL export macro">Copy fix</button>
+</div>
+<div class="err-title">LNK2019: unresolved external symbol — missing MYMODULE_API DLL export macro</div>
+<div class="err-msg"><code>error LNK2019: unresolved external symbol "public: void __cdecl UMyPluginHelper::DoWork(void)" referenced in function ...</code></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Why it happens</dt><dd>In modular/editor builds, each Unreal module compiles into its own DLL. Classes and functions without the module's MYMODULE_API macro are hidden inside that DLL and cannot be linked from another module.</dd></div>
+<div class="ts-row ts-fix"><dt>Exact fix</dt><dd>Add YOURMODULE_API (matching the uppercase module folder name) before the class name or specific public methods that other modules call.</dd></div>
+</dl>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">Text</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-plaintext">// Inside module "MyCorePlugin":
+UCLASS()
+class MYCOREPLUGIN_API UMyPluginHelper : public UObject
+{
+    GENERATED_BODY()
+public:
+    void DoWork(); // now exported across DLL boundaries
+};</code></pre></div>
+<div class="err-card-foot"><a class="ts-guide-link" href="../../cpp/plugins-modules-architecture/index.html">Plugins, Modules &amp; Build.cs →</a></div>
+</article>
+<article class="err-card" data-stage="UBT &amp; Linker" data-search="lnk2001 · missing vtable ubt &amp; linker lnk2001: unresolved external symbol on virtual method or stale intermediate files error lnk2001: unresolved external symbol &quot;public: virtual void __cdecl amyactor::tick(float)&quot; a virtual function (or constructor/destructor) was declared in the .h header without a body in the .cpp file, or a file was renamed/moved leaving stale .obj / .generated.cpp files in intermediate/. verify every declared method has a matching classname::methodname definition in the .cpp file. if you renamed or deleted headers, close the editor, delete binaries/ and intermediate/, regenerate project files, and rebuild. // in .h: virtual void tick(float deltatime) override; // in .cpp (must match exact signature &amp; constness): void amyactor::tick(float deltatime) { super::tick(deltatime); }">
+<div class="err-card-head">
+<span class="ts-num">#11</span>
+<code class="err-code">LNK2001 · Missing vtable</code>
+<span class="err-stage-badge err-stage-ubt">UBT &amp; Linker</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="// In .h:
+virtual void Tick(float DeltaTime) override;
+
+// In .cpp (must match exact signature &amp; constness):
+void AMyActor::Tick(float DeltaTime)
+{
+    Super::Tick(DeltaTime);
+}" aria-label="Copy fix for LNK2001: unresolved external symbol on virtual method or stale Intermediate files">Copy fix</button>
+</div>
+<div class="err-title">LNK2001: unresolved external symbol on virtual method or stale Intermediate files</div>
+<div class="err-msg"><code>error LNK2001: unresolved external symbol "public: virtual void __cdecl AMyActor::Tick(float)"</code></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Why it happens</dt><dd>A virtual function (or constructor/destructor) was declared in the .h header without a body in the .cpp file, or a file was renamed/moved leaving stale .obj / .generated.cpp files in Intermediate/.</dd></div>
+<div class="ts-row ts-fix"><dt>Exact fix</dt><dd>Verify every declared method has a matching ClassName::MethodName definition in the .cpp file. If you renamed or deleted headers, close the Editor, delete Binaries/ and Intermediate/, regenerate project files, and rebuild.</dd></div>
+</dl>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">Text</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-plaintext">// In .h:
+virtual void Tick(float DeltaTime) override;
+
+// In .cpp (must match exact signature &amp; constness):
+void AMyActor::Tick(float DeltaTime)
+{
+    Super::Tick(DeltaTime);
+}</code></pre></div>
+<div class="err-card-foot"><a class="ts-guide-link" href="../../cpp/build-debugging/index.html">C++ Build Rules &amp; Debugging →</a></div>
+</article>
+<article class="err-card" data-stage="UBT &amp; Linker" data-search="lnk2005 · duplicate symbol ubt &amp; linker lnk2005: symbol already defined in *.obj (non-inline definition in header) error lnk2005: &quot;float computefalloff(float)&quot; already defined in myactor.cpp.obj a free function or non-const global variable was defined directly inside a .h file without inline (or static/constexpr), causing every .cpp that includes that header to emit a duplicate symbol. mark header-defined helper functions inline (or constexpr), use inline variables (c++17+), or move the definition into a single .cpp file. // in mymathhelpers.h: inline float computefalloff(float distance, float maxrange) { return fmath::clamp(1.0f - (distance / fmath::max(maxrange, 1.0f)), 0.0f, 1.0f); }">
+<div class="err-card-head">
+<span class="ts-num">#12</span>
+<code class="err-code">LNK2005 · Duplicate symbol</code>
+<span class="err-stage-badge err-stage-ubt">UBT &amp; Linker</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="// In MyMathHelpers.h:
+inline float ComputeFalloff(float Distance, float MaxRange)
+{
+    return FMath::Clamp(1.0f - (Distance / FMath::Max(MaxRange, 1.0f)), 0.0f, 1.0f);
+}" aria-label="Copy fix for LNK2005: symbol already defined in *.obj (non-inline definition in header)">Copy fix</button>
+</div>
+<div class="err-title">LNK2005: symbol already defined in *.obj (non-inline definition in header)</div>
+<div class="err-msg"><code>error LNK2005: "float ComputeFalloff(float)" already defined in MyActor.cpp.obj</code></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Why it happens</dt><dd>A free function or non-const global variable was defined directly inside a .h file without inline (or static/constexpr), causing every .cpp that includes that header to emit a duplicate symbol.</dd></div>
+<div class="ts-row ts-fix"><dt>Exact fix</dt><dd>Mark header-defined helper functions inline (or constexpr), use inline variables (C++17+), or move the definition into a single .cpp file.</dd></div>
+</dl>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">Text</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-plaintext">// In MyMathHelpers.h:
+inline float ComputeFalloff(float Distance, float MaxRange)
+{
+    return FMath::Clamp(1.0f - (Distance / FMath::Max(MaxRange, 1.0f)), 0.0f, 1.0f);
+}</code></pre></div>
+<div class="err-card-foot"><a class="ts-guide-link" href="../../cpp/build-debugging/index.html">C++ Build Rules &amp; Debugging →</a></div>
+</article>
+<article class="err-card" data-stage="UBT &amp; Linker" data-search="ubt · missing plugin ubt &amp; linker unable to find plugin or module referenced by build.cs error : could not find definition for module 'geometryscriptingcore', (referenced via target -> mygame.build.cs) the module lives inside a plugin that is not enabled in yourproject.uproject (or not listed under plugins in your plugin's .uplugin descriptor). enable the plugin in edit → plugins (or add it to the &quot;plugins&quot; array in yourproject.uproject / yourplugin.uplugin), then regenerate project files. // in yourproject.uproject (inside &quot;plugins&quot; array): { &quot;name&quot;: &quot;geometryscripting&quot;, &quot;enabled&quot;: true }">
+<div class="err-card-head">
+<span class="ts-num">#13</span>
+<code class="err-code">UBT · Missing plugin</code>
+<span class="err-stage-badge err-stage-ubt">UBT &amp; Linker</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="// In YourProject.uproject (inside &quot;Plugins&quot; array):
+{
+  &quot;Name&quot;: &quot;GeometryScripting&quot;,
+  &quot;Enabled&quot;: true
+}" aria-label="Copy fix for Unable to find plugin or module referenced by Build.cs">Copy fix</button>
+</div>
+<div class="err-title">Unable to find plugin or module referenced by Build.cs</div>
+<div class="err-msg"><code>error : Could not find definition for module 'GeometryScriptingCore', (referenced via Target -&gt; MyGame.Build.cs)</code></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Why it happens</dt><dd>The module lives inside a plugin that is not enabled in YourProject.uproject (or not listed under Plugins in your plugin's .uplugin descriptor).</dd></div>
+<div class="ts-row ts-fix"><dt>Exact fix</dt><dd>Enable the plugin in Edit → Plugins (or add it to the "Plugins" array in YourProject.uproject / YourPlugin.uplugin), then regenerate project files.</dd></div>
+</dl>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">Text</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-plaintext">// In YourProject.uproject (inside "Plugins" array):
+{
+  "Name": "GeometryScripting",
+  "Enabled": true
+}</code></pre></div>
+<div class="err-card-foot"><a class="ts-guide-link" href="../../cpp/plugins-modules-architecture/index.html">Plugins, Modules &amp; Build.cs →</a></div>
+</article>
+<article class="err-card" data-stage="UBT &amp; Linker" data-search="ubt · ue 5.9 buildsettings ubt &amp; linker buildsettingsversion / includeorderversion warnings or errors in ue 5.9 warning : project uses older buildsettingsversion / engineincludeorderversion; update to v8 and unreal5_9 projects upgraded from ue 5.4–5.8 keep older target.cs settings that trigger deprecation warnings or header-order mismatches under unreal engine 5.9. update both yourproject.target.cs and yourprojecteditor.target.cs to use buildsettingsversion.v8 and engineincludeorderversion.unreal5_9. // in source/mygameeditor.target.cs: public class mygameeditortarget : targetrules { public mygameeditortarget(targetinfo target) : base(target) { type = targettype.editor; defaultbuildsettings = buildsettingsversion.v8; includeorderversion = engineincludeorderversion.unreal5_9; extramodulenames.add(&quot;mygame&quot;); } }">
+<div class="err-card-head">
+<span class="ts-num">#14</span>
+<code class="err-code">UBT · UE 5.9 BuildSettings</code>
+<span class="err-stage-badge err-stage-ubt">UBT &amp; Linker</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="// In Source/MyGameEditor.Target.cs:
+public class MyGameEditorTarget : TargetRules
+{
+    public MyGameEditorTarget(TargetInfo Target) : base(Target)
+    {
+        Type = TargetType.Editor;
+        DefaultBuildSettings = BuildSettingsVersion.V8;
+        IncludeOrderVersion = EngineIncludeOrderVersion.Unreal5_9;
+        ExtraModuleNames.Add(&quot;MyGame&quot;);
+    }
+}" aria-label="Copy fix for BuildSettingsVersion / IncludeOrderVersion warnings or errors in UE 5.9">Copy fix</button>
+</div>
+<div class="err-title">BuildSettingsVersion / IncludeOrderVersion warnings or errors in UE 5.9</div>
+<div class="err-msg"><code>warning : Project uses older BuildSettingsVersion / EngineIncludeOrderVersion; update to V8 and Unreal5_9</code></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Why it happens</dt><dd>Projects upgraded from UE 5.4–5.8 keep older Target.cs settings that trigger deprecation warnings or header-order mismatches under Unreal Engine 5.9.</dd></div>
+<div class="ts-row ts-fix"><dt>Exact fix</dt><dd>Update both YourProject.Target.cs and YourProjectEditor.Target.cs to use BuildSettingsVersion.V8 and EngineIncludeOrderVersion.Unreal5_9.</dd></div>
+</dl>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">Text</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-plaintext">// In Source/MyGameEditor.Target.cs:
+public class MyGameEditorTarget : TargetRules
+{
+    public MyGameEditorTarget(TargetInfo Target) : base(Target)
+    {
+        Type = TargetType.Editor;
+        DefaultBuildSettings = BuildSettingsVersion.V8;
+        IncludeOrderVersion = EngineIncludeOrderVersion.Unreal5_9;
+        ExtraModuleNames.Add("MyGame");
+    }
+}</code></pre></div>
+<div class="err-card-foot"><a class="ts-guide-link" href="../../release/migration-5-8-to-5-9/index.html">Migrating from UE 5.8 to 5.9 →</a></div>
+</article>
+<article class="err-card" data-stage="UBT &amp; Linker" data-search="live coding · header change ubt &amp; linker live coding fails or corrupts blueprints after changing uproperty / ufunction / class layout live coding: unable to patch object layout / blueprint properties reset after live coding live coding (ctrl+alt+f11) can only safely patch c++ function bodies (.cpp). adding, removing, or reordering uproperty/ufunction declarations, changing base classes, or editing build.cs changes memory layout and uht reflection tables. close unreal editor completely whenever you edit .h reflection macros or build.cs, compile from visual studio / rider (development editor), and relaunch the editor. // safe for live coding (ctrl+alt+f11): // - editing logic inside .cpp function bodies // - tweaking local variables or ue_log statements // must close editor &amp; rebuild from ide: // - adding/removing uproperty, ufunction, uclass, ustruct // - changing constructor createdefaultsubobject calls or build.cs">
+<div class="err-card-head">
+<span class="ts-num">#15</span>
+<code class="err-code">Live Coding · Header change</code>
+<span class="err-stage-badge err-stage-ubt">UBT &amp; Linker</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="// Safe for Live Coding (Ctrl+Alt+F11):
+//   - Editing logic inside .cpp function bodies
+//   - Tweaking local variables or UE_LOG statements
+
+// MUST close Editor &amp; rebuild from IDE:
+//   - Adding/removing UPROPERTY, UFUNCTION, UCLASS, USTRUCT
+//   - Changing constructor CreateDefaultSubobject calls or Build.cs" aria-label="Copy fix for Live Coding fails or corrupts Blueprints after changing UPROPERTY / UFUNCTION / class layout">Copy fix</button>
+</div>
+<div class="err-title">Live Coding fails or corrupts Blueprints after changing UPROPERTY / UFUNCTION / class layout</div>
+<div class="err-msg"><code>Live Coding: Unable to patch object layout / Blueprint properties reset after Live Coding</code></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Why it happens</dt><dd>Live Coding (Ctrl+Alt+F11) can only safely patch C++ function bodies (.cpp). Adding, removing, or reordering UPROPERTY/UFUNCTION declarations, changing base classes, or editing Build.cs changes memory layout and UHT reflection tables.</dd></div>
+<div class="ts-row ts-fix"><dt>Exact fix</dt><dd>Close Unreal Editor completely whenever you edit .h reflection macros or Build.cs, compile from Visual Studio / Rider (Development Editor), and relaunch the Editor.</dd></div>
+</dl>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">Text</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-plaintext">// Safe for Live Coding (Ctrl+Alt+F11):
+//   - Editing logic inside .cpp function bodies
+//   - Tweaking local variables or UE_LOG statements
+
+// MUST close Editor &amp; rebuild from IDE:
+//   - Adding/removing UPROPERTY, UFUNCTION, UCLASS, USTRUCT
+//   - Changing constructor CreateDefaultSubobject calls or Build.cs</code></pre></div>
+<div class="err-card-foot"><a class="ts-guide-link" href="../../build/how-cpp-and-blueprints-compile/index.html">How C++ &amp; Blueprints Compile →</a></div>
+</article>
+<article class="err-card" data-stage="C++ Compile" data-search="c2027 · incomplete type c++ compile c2027 / c2079: use of undefined type (incomplete type from forward declaration) error c2027: use of undefined type 'ustaticmeshcomponent' the class was forward-declared in your header (class ustaticmeshcomponent;), which is valid for storing a pointer, but your .cpp file called a method on it or used createdefaultsubobject without #including its full header. keep the lightweight forward declaration in the .h file, and #include the concrete header (e.g., #include &quot;components/staticmeshcomponent.h&quot;) at the top of your .cpp file. // in myactor.cpp: #include &quot;myactor.h&quot; #include &quot;components/staticmeshcomponent.h&quot; // full type needed to call methods amyactor::amyactor() { meshcomp = createdefaultsubobject<ustaticmeshcomponent>(text(&quot;meshcomp&quot;)); }">
+<div class="err-card-head">
+<span class="ts-num">#16</span>
+<code class="err-code">C2027 · Incomplete type</code>
+<span class="err-stage-badge err-stage-cpp">C++ Compile</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="// In MyActor.cpp:
+#include &quot;MyActor.h&quot;
+#include &quot;Components/StaticMeshComponent.h&quot; // full type needed to call methods
+
+AMyActor::AMyActor()
+{
+    MeshComp = CreateDefaultSubobject<UStaticMeshComponent>(TEXT(&quot;MeshComp&quot;));
+}" aria-label="Copy fix for C2027 / C2079: Use of undefined type (Incomplete type from forward declaration)">Copy fix</button>
+</div>
+<div class="err-title">C2027 / C2079: Use of undefined type (Incomplete type from forward declaration)</div>
+<div class="err-msg"><code>error C2027: use of undefined type 'UStaticMeshComponent'</code></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Why it happens</dt><dd>The class was forward-declared in your header (class UStaticMeshComponent;), which is valid for storing a pointer, but your .cpp file called a method on it or used CreateDefaultSubobject without #including its full header.</dd></div>
+<div class="ts-row ts-fix"><dt>Exact fix</dt><dd>Keep the lightweight forward declaration in the .h file, and #include the concrete header (e.g., #include "Components/StaticMeshComponent.h") at the top of your .cpp file.</dd></div>
+</dl>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">Text</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-plaintext">// In MyActor.cpp:
+#include "MyActor.h"
+#include "Components/StaticMeshComponent.h" // full type needed to call methods
+
+AMyActor::AMyActor()
+{
+    MeshComp = CreateDefaultSubobject&lt;UStaticMeshComponent&gt;(TEXT("MeshComp"));
+}</code></pre></div>
+<div class="err-card-foot"><a class="ts-guide-link" href="../../cpp/build-debugging/index.html">C++ Build Rules &amp; Debugging →</a></div>
+</article>
+<article class="err-card" data-stage="C++ Compile" data-search="c++ · tobjectptr mismatch c++ compile tobjectptr<t> conversion, const, or container mismatch error c2664: cannot convert argument 1 from 'tarray<tobjectptr<aactor>>' to 'const tarray<aactor*>&amp;' in ue 5.9 headers, member uobject pointers use tobjectptr<t>. single tobjectptr<t> converts implicitly to t*, but tarray<tobjectptr<t>> does not implicitly convert to tarray<t*>, and ternary expressions (? :) can fail type deduction. use .get() when passing a single tobjectptr<t> to a ternary or template, and use objectptrdecay(myarray) when passing tarray<tobjectptr<t>> to an engine api expecting const tarray<t*>&amp;. // single pointer in ternary or template: aactor* chosen = buseprimary ? primarytarget.get() : secondarytarget.get(); // tarray<tobjectptr<aactor>> -> const tarray<aactor*>&amp;: fcollisionqueryparams params; params.addignoredactors(objectptrdecay(ignoredactors));">
+<div class="err-card-head">
+<span class="ts-num">#17</span>
+<code class="err-code">C++ · TObjectPtr mismatch</code>
+<span class="err-stage-badge err-stage-cpp">C++ Compile</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="// Single pointer in ternary or template:
+AActor* Chosen = bUsePrimary ? PrimaryTarget.Get() : SecondaryTarget.Get();
+
+// TArray<TObjectPtr<AActor>> -> const TArray<AActor*>&amp;:
+FCollisionQueryParams Params;
+Params.AddIgnoredActors(ObjectPtrDecay(IgnoredActors));" aria-label="Copy fix for TObjectPtr<T> conversion, const, or container mismatch">Copy fix</button>
+</div>
+<div class="err-title">TObjectPtr&lt;T&gt; conversion, const, or container mismatch</div>
+<div class="err-msg"><code>error C2664: cannot convert argument 1 from 'TArray&lt;TObjectPtr&lt;AActor&gt;&gt;' to 'const TArray&lt;AActor*&gt;&amp;'</code></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Why it happens</dt><dd>In UE 5.9 headers, member UObject pointers use TObjectPtr&lt;T&gt;. Single TObjectPtr&lt;T&gt; converts implicitly to T*, but TArray&lt;TObjectPtr&lt;T&gt;&gt; does NOT implicitly convert to TArray&lt;T*&gt;, and ternary expressions (? :) can fail type deduction.</dd></div>
+<div class="ts-row ts-fix"><dt>Exact fix</dt><dd>Use .Get() when passing a single TObjectPtr&lt;T&gt; to a ternary or template, and use ObjectPtrDecay(MyArray) when passing TArray&lt;TObjectPtr&lt;T&gt;&gt; to an engine API expecting const TArray&lt;T*&gt;&amp;.</dd></div>
+</dl>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">Text</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-plaintext">// Single pointer in ternary or template:
+AActor* Chosen = bUsePrimary ? PrimaryTarget.Get() : SecondaryTarget.Get();
+
+// TArray&lt;TObjectPtr&lt;AActor&gt;&gt; -&gt; const TArray&lt;AActor*&gt;&amp;:
+FCollisionQueryParams Params;
+Params.AddIgnoredActors(ObjectPtrDecay(IgnoredActors));</code></pre></div>
+<div class="err-card-foot"><a class="ts-guide-link" href="../../cpp/garbage-collection-crash-prevention/index.html">Garbage Collection &amp; Smart Pointers →</a></div>
+</article>
+<article class="err-card" data-stage="C++ Compile" data-search="c++ · string conversions c++ compile ftext vs fstring vs fname conversion errors error c2664: cannot convert argument 1 from 'fstring' to 'const ftext &amp;' unreal intentionally separates fname (case-insensitive hashed id), fstring (mutable general string), and ftext (localized ui text) so you don't accidentally mix unlocalized debug strings with player-facing ui. use the explicit conversion helpers: ftext::fromstring(str), fname(*str), name.tostring(), text.tostring(), and *str when passing fstring to ue_log &quot;%s&quot;. fstring str = text(&quot;score: 42&quot;); ftext uitext = ftext::fromstring(str); // fstring -> ftext fname idname = fname(*str); // fstring -> fname fstring back = uitext.tostring(); // ftext -> fstring ue_log(logtemp, log, text(&quot;value: %s&quot;), *str); // note the * for %s!">
+<div class="err-card-head">
+<span class="ts-num">#18</span>
+<code class="err-code">C++ · String conversions</code>
+<span class="err-stage-badge err-stage-cpp">C++ Compile</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="FString Str = TEXT(&quot;Score: 42&quot;);
+FText   UiText = FText::FromString(Str);       // FString -> FText
+FName   IdName = FName(*Str);                  // FString -> FName
+FString Back   = UiText.ToString();            // FText   -> FString
+UE_LOG(LogTemp, Log, TEXT(&quot;Value: %s&quot;), *Str); // Note the * for %s!" aria-label="Copy fix for FText vs FString vs FName conversion errors">Copy fix</button>
+</div>
+<div class="err-title">FText vs FString vs FName conversion errors</div>
+<div class="err-msg"><code>error C2664: cannot convert argument 1 from 'FString' to 'const FText &amp;'</code></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Why it happens</dt><dd>Unreal intentionally separates FName (case-insensitive hashed ID), FString (mutable general string), and FText (localized UI text) so you don't accidentally mix unlocalized debug strings with player-facing UI.</dd></div>
+<div class="ts-row ts-fix"><dt>Exact fix</dt><dd>Use the explicit conversion helpers: FText::FromString(Str), FName(*Str), Name.ToString(), Text.ToString(), and *Str when passing FString to UE_LOG "%s".</dd></div>
+</dl>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">Text</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-plaintext">FString Str = TEXT("Score: 42");
+FText   UiText = FText::FromString(Str);       // FString -&gt; FText
+FName   IdName = FName(*Str);                  // FString -&gt; FName
+FString Back   = UiText.ToString();            // FText   -&gt; FString
+UE_LOG(LogTemp, Log, TEXT("Value: %s"), *Str); // Note the * for %s!</code></pre></div>
+<div class="err-card-foot"><a class="ts-guide-link" href="../../cpp/strings-containers-memory/index.html">Strings, Containers &amp; Memory →</a></div>
+</article>
+<article class="err-card" data-stage="C++ Compile" data-search="c++ · loctext / text() c++ compile text() / loctext macro errors (loctext_namespace undefined or narrow char literal) error c2065: 'loctext_namespace': undeclared identifier loctext(&quot;key&quot;, &quot;text&quot;) requires #define loctext_namespace &quot;...&quot; earlier in the .cpp file (and #undef loctext_namespace at the bottom). passing plain &quot;string&quot; instead of text(&quot;string&quot;) to unreal apis also fails under utf-16 tchar. use nsloctext(&quot;mynamespace&quot;, &quot;key&quot;, &quot;text&quot;) for one-off localized literals, or wrap the .cpp file with #define/#undef loctext_namespace. always wrap tchar literals in text(&quot;...&quot;). #define loctext_namespace &quot;mygamehud&quot; ftext title = loctext(&quot;pausetitle&quot;, &quot;game paused&quot;); // or without defining a namespace: ftext hint = nsloctext(&quot;mygamehud&quot;, &quot;resumehint&quot;, &quot;press esc to resume&quot;); #undef loctext_namespace">
+<div class="err-card-head">
+<span class="ts-num">#19</span>
+<code class="err-code">C++ · LOCTEXT / TEXT()</code>
+<span class="err-stage-badge err-stage-cpp">C++ Compile</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="#define LOCTEXT_NAMESPACE &quot;MyGameHUD&quot;
+
+FText Title = LOCTEXT(&quot;PauseTitle&quot;, &quot;Game Paused&quot;);
+// Or without defining a namespace:
+FText Hint  = NSLOCTEXT(&quot;MyGameHUD&quot;, &quot;ResumeHint&quot;, &quot;Press Esc to resume&quot;);
+
+#undef LOCTEXT_NAMESPACE" aria-label="Copy fix for TEXT() / LOCTEXT macro errors (LOCTEXT_NAMESPACE undefined or narrow char literal)">Copy fix</button>
+</div>
+<div class="err-title">TEXT() / LOCTEXT macro errors (LOCTEXT_NAMESPACE undefined or narrow char literal)</div>
+<div class="err-msg"><code>error C2065: 'LOCTEXT_NAMESPACE': undeclared identifier</code></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Why it happens</dt><dd>LOCTEXT("Key", "Text") requires #define LOCTEXT_NAMESPACE "..." earlier in the .cpp file (and #undef LOCTEXT_NAMESPACE at the bottom). Passing plain "string" instead of TEXT("string") to Unreal APIs also fails under UTF-16 TCHAR.</dd></div>
+<div class="ts-row ts-fix"><dt>Exact fix</dt><dd>Use NSLOCTEXT("MyNamespace", "Key", "Text") for one-off localized literals, or wrap the .cpp file with #define/#undef LOCTEXT_NAMESPACE. Always wrap TCHAR literals in TEXT("...").</dd></div>
+</dl>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">Text</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-plaintext">#define LOCTEXT_NAMESPACE "MyGameHUD"
+
+FText Title = LOCTEXT("PauseTitle", "Game Paused");
+// Or without defining a namespace:
+FText Hint  = NSLOCTEXT("MyGameHUD", "ResumeHint", "Press Esc to resume");
+
+#undef LOCTEXT_NAMESPACE</code></pre></div>
+<div class="err-card-foot"><a class="ts-guide-link" href="../../build/localization/index.html">Localization &amp; Internationalization →</a></div>
+</article>
+<article class="err-card" data-stage="C++ Compile" data-search="c++ · createdefaultsubobject c++ compile createdefaultsubobject<t> template or argument errors error c2660: 'uobject::createdefaultsubobject': function does not take 0 arguments createdefaultsubobject<t>(text(&quot;uniquename&quot;)) requires a unique fname argument, the full class header of t included in the .cpp, and must only be called inside a uobject/aactor constructor. include t's header in the .cpp, pass a unique text(&quot;...&quot;) name per component on that actor, and attach scene components with setupattachment(rootcomponent). #include &quot;components/spherecomponent.h&quot; amypickup::amypickup() { collisionsphere = createdefaultsubobject<uspherecomponent>(text(&quot;collisionsphere&quot;)); rootcomponent = collisionsphere; meshcomp = createdefaultsubobject<ustaticmeshcomponent>(text(&quot;meshcomp&quot;)); meshcomp->setupattachment(rootcomponent); }">
+<div class="err-card-head">
+<span class="ts-num">#20</span>
+<code class="err-code">C++ · CreateDefaultSubobject</code>
+<span class="err-stage-badge err-stage-cpp">C++ Compile</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="#include &quot;Components/SphereComponent.h&quot;
+
+AMyPickup::AMyPickup()
+{
+    CollisionSphere = CreateDefaultSubobject<USphereComponent>(TEXT(&quot;CollisionSphere&quot;));
+    RootComponent = CollisionSphere;
+
+    MeshComp = CreateDefaultSubobject<UStaticMeshComponent>(TEXT(&quot;MeshComp&quot;));
+    MeshComp->SetupAttachment(RootComponent);
+}" aria-label="Copy fix for CreateDefaultSubobject<T> template or argument errors">Copy fix</button>
+</div>
+<div class="err-title">CreateDefaultSubobject&lt;T&gt; template or argument errors</div>
+<div class="err-msg"><code>error C2660: 'UObject::CreateDefaultSubobject': function does not take 0 arguments</code></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Why it happens</dt><dd>CreateDefaultSubobject&lt;T&gt;(TEXT("UniqueName")) requires a unique FName argument, the full class header of T included in the .cpp, and must only be called inside a UObject/AActor constructor.</dd></div>
+<div class="ts-row ts-fix"><dt>Exact fix</dt><dd>Include T's header in the .cpp, pass a unique TEXT("...") name per component on that Actor, and attach scene components with SetupAttachment(RootComponent).</dd></div>
+</dl>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">Text</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-plaintext">#include "Components/SphereComponent.h"
+
+AMyPickup::AMyPickup()
+{
+    CollisionSphere = CreateDefaultSubobject&lt;USphereComponent&gt;(TEXT("CollisionSphere"));
+    RootComponent = CollisionSphere;
+
+    MeshComp = CreateDefaultSubobject&lt;UStaticMeshComponent&gt;(TEXT("MeshComp"));
+    MeshComp-&gt;SetupAttachment(RootComponent);
+}</code></pre></div>
+<div class="err-card-foot"><a class="ts-guide-link" href="../../cpp/architecture-and-lifecycle/index.html">Actor &amp; Component Lifecycle →</a></div>
+</article>
+<article class="err-card" data-stage="C++ Compile" data-search="c4458 · variable shadowing c++ compile c4458: declaration of '...' hides class member (treated as error by ubt) error c4458: declaration of 'health' hides class member unreal build tool enables strict shadowing warnings as errors by default. naming a function parameter or local variable the same as a member variable triggers c4458. prefix function parameters with 'in' or 'new' (e.g., inhealth, newspeed) following epic's c++ coding standard. // in .h / .cpp: void amycharacter::sethealth(float newhealth) // not 'float health' { health = fmath::clamp(newhealth, 0.0f, maxhealth); }">
+<div class="err-card-head">
+<span class="ts-num">#21</span>
+<code class="err-code">C4458 · Variable shadowing</code>
+<span class="err-stage-badge err-stage-cpp">C++ Compile</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="// In .h / .cpp:
+void AMyCharacter::SetHealth(float NewHealth) // NOT 'float Health'
+{
+    Health = FMath::Clamp(NewHealth, 0.0f, MaxHealth);
+}" aria-label="Copy fix for C4458: Declaration of '...' hides class member (treated as error by UBT)">Copy fix</button>
+</div>
+<div class="err-title">C4458: Declaration of '...' hides class member (treated as error by UBT)</div>
+<div class="err-msg"><code>error C4458: declaration of 'Health' hides class member</code></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Why it happens</dt><dd>Unreal Build Tool enables strict shadowing warnings as errors by default. Naming a function parameter or local variable the same as a member variable triggers C4458.</dd></div>
+<div class="ts-row ts-fix"><dt>Exact fix</dt><dd>Prefix function parameters with 'In' or 'New' (e.g., InHealth, NewSpeed) following Epic's C++ coding standard.</dd></div>
+</dl>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">Text</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-plaintext">// In .h / .cpp:
+void AMyCharacter::SetHealth(float NewHealth) // NOT 'float Health'
+{
+    Health = FMath::Clamp(NewHealth, 0.0f, MaxHealth);
+}</code></pre></div>
+<div class="err-card-foot"><a class="ts-guide-link" href="../../cpp/performance-style/index.html">C++ Performance &amp; Coding Style →</a></div>
+</article>
+<article class="err-card" data-stage="C++ Compile" data-search="iwyu · missing header c++ compile missing engine/coreminimal header under ue 5.9 iwyu strict include order error c2039: 'getworldtimermanager' is not a member of 'uworld' (or undeclared identifier 'ftimerhandle') with engineincludeorderversion.unreal5_9, unreal enforces include-what-you-use (iwyu) and no longer transitively pulls in engine/world.h, timermanager.h, or kismet/gameplaystatics.h. include the exact header that defines the symbol directly in your .cpp file (such as engine/world.h, timermanager.h, or kismet/gameplaystatics.h). // common ue 5.9 iwyu headers in .cpp files: #include &quot;engine/world.h&quot; #include &quot;timermanager.h&quot; #include &quot;kismet/gameplaystatics.h&quot; #include &quot;engine/engine.h&quot;">
+<div class="err-card-head">
+<span class="ts-num">#22</span>
+<code class="err-code">IWYU · Missing header</code>
+<span class="err-stage-badge err-stage-cpp">C++ Compile</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="// Common UE 5.9 IWYU headers in .cpp files:
+#include &quot;Engine/World.h&quot;
+#include &quot;TimerManager.h&quot;
+#include &quot;Kismet/GameplayStatics.h&quot;
+#include &quot;Engine/Engine.h&quot;" aria-label="Copy fix for Missing Engine/CoreMinimal header under UE 5.9 IWYU strict include order">Copy fix</button>
+</div>
+<div class="err-title">Missing Engine/CoreMinimal header under UE 5.9 IWYU strict include order</div>
+<div class="err-msg"><code>error C2039: 'GetWorldTimerManager' is not a member of 'UWorld' (or undeclared identifier 'FTimerHandle')</code></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Why it happens</dt><dd>With EngineIncludeOrderVersion.Unreal5_9, Unreal enforces Include-What-You-Use (IWYU) and no longer transitively pulls in Engine/World.h, TimerManager.h, or Kismet/GameplayStatics.h.</dd></div>
+<div class="ts-row ts-fix"><dt>Exact fix</dt><dd>Include the exact header that defines the symbol directly in your .cpp file (such as Engine/World.h, TimerManager.h, or Kismet/GameplayStatics.h).</dd></div>
+</dl>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">Text</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-plaintext">// Common UE 5.9 IWYU headers in .cpp files:
+#include "Engine/World.h"
+#include "TimerManager.h"
+#include "Kismet/GameplayStatics.h"
+#include "Engine/Engine.h"</code></pre></div>
+<div class="err-card-foot"><a class="ts-guide-link" href="../../cpp/build-debugging/index.html">C++ Build Rules &amp; Debugging →</a></div>
+</article>
+<article class="err-card" data-stage="Runtime &amp; Crashes" data-search="crash · null getworld() in cdo runtime &amp; crashes access violation (0x00000000) — calling getworld() or gameplaystatics in constructor unhandled exception: exception_access_violation reading address 0x0000000000000000 (in amyactor::amyactor) unreal constructs the class default object (cdo) at engine startup before any uworld exists. calling getworld(), getgameinstance(), spawning actors, or binding world timers inside a constructor dereferences a null uworld*. keep constructors strictly for default values and createdefaultsubobject. move all getworld(), subsystem lookups, timers, and gameplay initialization into beginplay(). void amyactor::beginplay() { super::beginplay(); if (uworld* world = getworld()) { world->gettimermanager().settimer(ticktimer, this, &amp;amyactor::onpulse, 1.0f, true); } }">
+<div class="err-card-head">
+<span class="ts-num">#23</span>
+<code class="err-code">CRASH · Null GetWorld() in CDO</code>
+<span class="err-stage-badge err-stage-runtime">Runtime &amp; Crashes</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="void AMyActor::BeginPlay()
+{
+    Super::BeginPlay();
+
+    if (UWorld* World = GetWorld())
+    {
+        World->GetTimerManager().SetTimer(TickTimer, this, &amp;AMyActor::OnPulse, 1.0f, true);
+    }
+}" aria-label="Copy fix for Access violation (0x00000000) — calling GetWorld() or GameplayStatics in constructor">Copy fix</button>
+</div>
+<div class="err-title">Access violation (0x00000000) — calling GetWorld() or GameplayStatics in constructor</div>
+<div class="err-msg"><code>Unhandled Exception: EXCEPTION_ACCESS_VIOLATION reading address 0x0000000000000000 (in AMyActor::AMyActor)</code></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Why it happens</dt><dd>Unreal constructs the Class Default Object (CDO) at engine startup before any UWorld exists. Calling GetWorld(), GetGameInstance(), spawning actors, or binding world timers inside a constructor dereferences a null UWorld*.</dd></div>
+<div class="ts-row ts-fix"><dt>Exact fix</dt><dd>Keep constructors strictly for default values and CreateDefaultSubobject. Move all GetWorld(), subsystem lookups, timers, and gameplay initialization into BeginPlay().</dd></div>
+</dl>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">Text</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-plaintext">void AMyActor::BeginPlay()
+{
+    Super::BeginPlay();
+
+    if (UWorld* World = GetWorld())
+    {
+        World-&gt;GetTimerManager().SetTimer(TickTimer, this, &amp;AMyActor::OnPulse, 1.0f, true);
+    }
+}</code></pre></div>
+<div class="err-card-foot"><a class="ts-guide-link" href="../../cpp/architecture-and-lifecycle/index.html">Actor &amp; Component Lifecycle →</a></div>
+</article>
+<article class="err-card" data-stage="Runtime &amp; Crashes" data-search="assert · isingamethread() runtime &amp; crashes assertion failed: isingamethread() — touching uobjects or umg off the game thread assertion failed: isingamethread() [file:...\asyncloading.cpp] spawning actors, mutating uobject/component state, calling blueprint events, or updating umg widgets from a background ue::tasks worker or frunnable thread violates unreal's thread-affinity rules. do pure math/mesh/data work on the worker thread using plain c++ types, then marshal results back to the game thread via asynctask(enamedthreads::gamethread, ...). ue::tasks::launch(ue_source_location, [weakthis = tweakobjectptr<amyactor>(this)]() { // 1. heavy pure-c++ work off the game thread fmymeshdata builtdata = generatechunkdata(); // 2. apply to uobject / component back on the game thread asynctask(enamedthreads::gamethread, [weakthis, data = movetemp(builtdata)]() { if (amyactor* self = weakthis.get()) { self->applymeshdata(data); } }); });">
+<div class="err-card-head">
+<span class="ts-num">#24</span>
+<code class="err-code">ASSERT · IsInGameThread()</code>
+<span class="err-stage-badge err-stage-runtime">Runtime &amp; Crashes</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="UE::Tasks::Launch(UE_SOURCE_LOCATION, [WeakThis = TWeakObjectPtr<AMyActor>(this)]()
+{
+    // 1. Heavy pure-C++ work off the Game Thread
+    FMyMeshData BuiltData = GenerateChunkData();
+
+    // 2. Apply to UObject / Component back on the Game Thread
+    AsyncTask(ENamedThreads::GameThread, [WeakThis, Data = MoveTemp(BuiltData)]()
+    {
+        if (AMyActor* Self = WeakThis.Get())
+        {
+            Self->ApplyMeshData(Data);
+        }
+    });
+});" aria-label="Copy fix for Assertion failed: IsInGameThread() — touching UObjects or UMG off the Game Thread">Copy fix</button>
+</div>
+<div class="err-title">Assertion failed: IsInGameThread() — touching UObjects or UMG off the Game Thread</div>
+<div class="err-msg"><code>Assertion failed: IsInGameThread() [File:...\AsyncLoading.cpp]</code></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Why it happens</dt><dd>Spawning Actors, mutating UObject/Component state, calling Blueprint events, or updating UMG widgets from a background UE::Tasks worker or FRunnable thread violates Unreal's thread-affinity rules.</dd></div>
+<div class="ts-row ts-fix"><dt>Exact fix</dt><dd>Do pure math/mesh/data work on the worker thread using plain C++ types, then marshal results back to the Game Thread via AsyncTask(ENamedThreads::GameThread, ...).</dd></div>
+</dl>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">Text</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-plaintext">UE::Tasks::Launch(UE_SOURCE_LOCATION, [WeakThis = TWeakObjectPtr&lt;AMyActor&gt;(this)]()
+{
+    // 1. Heavy pure-C++ work off the Game Thread
+    FMyMeshData BuiltData = GenerateChunkData();
+
+    // 2. Apply to UObject / Component back on the Game Thread
+    AsyncTask(ENamedThreads::GameThread, [WeakThis, Data = MoveTemp(BuiltData)]()
+    {
+        if (AMyActor* Self = WeakThis.Get())
+        {
+            Self-&gt;ApplyMeshData(Data);
+        }
+    });
+});</code></pre></div>
+<div class="err-card-foot"><a class="ts-guide-link" href="../../cpp/async-loading-multithreading/index.html">Async Loading &amp; Multithreading →</a></div>
+</article>
+<article class="err-card" data-stage="Runtime &amp; Crashes" data-search="crash · gc ~60s crash runtime &amp; crashes dangling uobject* crash ~60 seconds after spawn (missing uproperty()) exception_access_violation / invalid uobject pointer after garbage collection pass unreal runs mark-and-sweep garbage collection roughly every 60 seconds. any uobject created with newobject<t>() or createwidget<t>() stored in a raw pointer without uproperty() is invisible to gc and gets destroyed out from under you. annotate every uobject* / tobjectptr<t> member variable (and tarray<tobjectptr<t>>) with uproperty(), or inherit from fgcobject for non-uobject c++ classes. // gc now tracks this object for the lifetime of the owning actor/widget: uproperty() tobjectptr<umyinventorydata> inventorydata; // for non-owning observers, use tweakobjectptr: tweakobjectptr<aactor> observedtarget;">
+<div class="err-card-head">
+<span class="ts-num">#25</span>
+<code class="err-code">CRASH · GC ~60s crash</code>
+<span class="err-stage-badge err-stage-runtime">Runtime &amp; Crashes</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="// GC now tracks this object for the lifetime of the owning Actor/Widget:
+UPROPERTY()
+TObjectPtr<UMyInventoryData> InventoryData;
+
+// For non-owning observers, use TWeakObjectPtr:
+TWeakObjectPtr<AActor> ObservedTarget;" aria-label="Copy fix for Dangling UObject* crash ~60 seconds after spawn (missing UPROPERTY())">Copy fix</button>
+</div>
+<div class="err-title">Dangling UObject* crash ~60 seconds after spawn (missing UPROPERTY())</div>
+<div class="err-msg"><code>EXCEPTION_ACCESS_VIOLATION / Invalid UObject pointer after Garbage Collection pass</code></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Why it happens</dt><dd>Unreal runs mark-and-sweep Garbage Collection roughly every 60 seconds. Any UObject created with NewObject&lt;T&gt;() or CreateWidget&lt;T&gt;() stored in a raw pointer without UPROPERTY() is invisible to GC and gets destroyed out from under you.</dd></div>
+<div class="ts-row ts-fix"><dt>Exact fix</dt><dd>Annotate every UObject* / TObjectPtr&lt;T&gt; member variable (and TArray&lt;TObjectPtr&lt;T&gt;&gt;) with UPROPERTY(), or inherit from FGCObject for non-UObject C++ classes.</dd></div>
+</dl>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">Text</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-plaintext">// GC now tracks this object for the lifetime of the owning Actor/Widget:
+UPROPERTY()
+TObjectPtr&lt;UMyInventoryData&gt; InventoryData;
+
+// For non-owning observers, use TWeakObjectPtr:
+TWeakObjectPtr&lt;AActor&gt; ObservedTarget;</code></pre></div>
+<div class="err-card-foot"><a class="ts-guide-link" href="../../cpp/garbage-collection-crash-prevention/index.html">Garbage Collection &amp; Crash Prevention →</a></div>
+</article>
+<article class="err-card" data-stage="Runtime &amp; Crashes" data-search="fatal · subobject outside ctor runtime &amp; crashes fatal error: createdefaultsubobject called outside of constructor fatal error: newobject with empty name can't be used to create default subobjects / createdefaultsubobject only valid in constructor createdefaultsubobject<t>() is strictly for class construction (cdo/archetype setup). calling it in beginplay(), tick(), or a runtime function triggers an immediate fatal assertion. at runtime, create components with newobject<t>(this), attach them with attachtocomponent(), and call registercomponent() so unreal adds them to the world. ustaticmeshcomponent* newmesh = newobject<ustaticmeshcomponent>(this); newmesh->setstaticmesh(dynamicasset); newmesh->attachtocomponent(rootcomponent, fattachmenttransformrules::keeprelativetransform); newmesh->registercomponent(); // required for runtime-created components!">
+<div class="err-card-head">
+<span class="ts-num">#26</span>
+<code class="err-code">FATAL · Subobject outside ctor</code>
+<span class="err-stage-badge err-stage-runtime">Runtime &amp; Crashes</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="UStaticMeshComponent* NewMesh = NewObject<UStaticMeshComponent>(this);
+NewMesh->SetStaticMesh(DynamicAsset);
+NewMesh->AttachToComponent(RootComponent, FAttachmentTransformRules::KeepRelativeTransform);
+NewMesh->RegisterComponent(); // REQUIRED for runtime-created components!" aria-label="Copy fix for Fatal error: CreateDefaultSubobject called outside of constructor">Copy fix</button>
+</div>
+<div class="err-title">Fatal error: CreateDefaultSubobject called outside of constructor</div>
+<div class="err-msg"><code>Fatal error: NewObject with empty name can't be used to create default subobjects / CreateDefaultSubobject only valid in constructor</code></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Why it happens</dt><dd>CreateDefaultSubobject&lt;T&gt;() is strictly for class construction (CDO/Archetype setup). Calling it in BeginPlay(), Tick(), or a runtime function triggers an immediate fatal assertion.</dd></div>
+<div class="ts-row ts-fix"><dt>Exact fix</dt><dd>At runtime, create components with NewObject&lt;T&gt;(this), attach them with AttachToComponent(), and call RegisterComponent() so Unreal adds them to the world.</dd></div>
+</dl>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">Text</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-plaintext">UStaticMeshComponent* NewMesh = NewObject&lt;UStaticMeshComponent&gt;(this);
+NewMesh-&gt;SetStaticMesh(DynamicAsset);
+NewMesh-&gt;AttachToComponent(RootComponent, FAttachmentTransformRules::KeepRelativeTransform);
+NewMesh-&gt;RegisterComponent(); // REQUIRED for runtime-created components!</code></pre></div>
+<div class="err-card-foot"><a class="ts-guide-link" href="../../cpp/architecture-and-lifecycle/index.html">Actor &amp; Component Lifecycle →</a></div>
+</article>
+<article class="err-card" data-stage="Runtime &amp; Crashes" data-search="crash · adddynamic delegate runtime &amp; crashes adddynamic delegate crash, signature mismatch, or duplicate binding assertion failed: !isalreadybound(...) / ufunction required for adddynamic dynamic delegates (oncomponentbeginoverlap, onclicked) require the callback to be marked ufunction() with the exact parameter list. binding in onconstruction or beginplay twice without unbinding triggers an already-bound check. mark the handler ufunction(), match the delegate's exact signature, bind in beginplay (or nativeconstruct for umg), and use adduniquedynamic (or removedynamic in endplay/nativedestruct). // in .h: ufunction() void handleoverlap(uprimitivecomponent* overlappedcomp, aactor* otheractor, uprimitivecomponent* othercomp, int32 otherbodyindex, bool bfromsweep, const fhitresult&amp; sweepresult); // in .cpp (beginplay): triggerbox->oncomponentbeginoverlap.adduniquedynamic(this, &amp;amyactor::handleoverlap);">
+<div class="err-card-head">
+<span class="ts-num">#27</span>
+<code class="err-code">CRASH · AddDynamic delegate</code>
+<span class="err-stage-badge err-stage-runtime">Runtime &amp; Crashes</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="// In .h:
+UFUNCTION()
+void HandleOverlap(UPrimitiveComponent* OverlappedComp, AActor* OtherActor,
+    UPrimitiveComponent* OtherComp, int32 OtherBodyIndex,
+    bool bFromSweep, const FHitResult&amp; SweepResult);
+
+// In .cpp (BeginPlay):
+TriggerBox->OnComponentBeginOverlap.AddUniqueDynamic(this, &amp;AMyActor::HandleOverlap);" aria-label="Copy fix for AddDynamic delegate crash, signature mismatch, or duplicate binding">Copy fix</button>
+</div>
+<div class="err-title">AddDynamic delegate crash, signature mismatch, or duplicate binding</div>
+<div class="err-msg"><code>Assertion failed: !IsAlreadyBound(...) / UFUNCTION required for AddDynamic</code></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Why it happens</dt><dd>Dynamic delegates (OnComponentBeginOverlap, OnClicked) require the callback to be marked UFUNCTION() with the exact parameter list. Binding in OnConstruction or BeginPlay twice without unbinding triggers an already-bound check.</dd></div>
+<div class="ts-row ts-fix"><dt>Exact fix</dt><dd>Mark the handler UFUNCTION(), match the delegate's exact signature, bind in BeginPlay (or NativeConstruct for UMG), and use AddUniqueDynamic (or RemoveDynamic in EndPlay/NativeDestruct).</dd></div>
+</dl>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">Text</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-plaintext">// In .h:
+UFUNCTION()
+void HandleOverlap(UPrimitiveComponent* OverlappedComp, AActor* OtherActor,
+    UPrimitiveComponent* OtherComp, int32 OtherBodyIndex,
+    bool bFromSweep, const FHitResult&amp; SweepResult);
+
+// In .cpp (BeginPlay):
+TriggerBox-&gt;OnComponentBeginOverlap.AddUniqueDynamic(this, &amp;AMyActor::HandleOverlap);</code></pre></div>
+<div class="err-card-foot"><a class="ts-guide-link" href="../../cpp/delegates-interfaces/index.html">Delegates &amp; Interfaces →</a></div>
+</article>
+<article class="err-card" data-stage="Runtime &amp; Crashes" data-search="assert · check() vs ensure() runtime &amp; crashes assertion / ensure condition failed — choosing check() vs ensure() vs ensuremsgf() ensure condition failed: weaponmesh != nullptr [file:...\myweapon.cpp] [line:42] check() hard-crashes the editor/game immediately on failure, whereas ensure() logs a callstack once and lets execution continue so you can handle the error gracefully. use if (!ensuremsgf(ptr != nullptr, text(&quot;...&quot;))) { return; } for recoverable designer/data mistakes, and reserve check() only for unrecoverable invariants. never put side effects inside check()/ensure() because they compile out in shipping! // safe in editor and shipping (no side effects inside ensure): if (!ensuremsgf(isvalid(weapondata), text(&quot;%s is missing weapondata asset&quot;), *getname())) { return; }">
+<div class="err-card-head">
+<span class="ts-num">#28</span>
+<code class="err-code">ASSERT · check() vs ensure()</code>
+<span class="err-stage-badge err-stage-runtime">Runtime &amp; Crashes</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="// Safe in Editor AND Shipping (no side effects inside ensure):
+if (!ensureMsgf(IsValid(WeaponData), TEXT(&quot;%s is missing WeaponData asset&quot;), *GetName()))
+{
+    return;
+}" aria-label="Copy fix for Assertion / Ensure condition failed — choosing check() vs ensure() vs ensureMsgf()">Copy fix</button>
+</div>
+<div class="err-title">Assertion / Ensure condition failed — choosing check() vs ensure() vs ensureMsgf()</div>
+<div class="err-msg"><code>Ensure condition failed: WeaponMesh != nullptr [File:...\MyWeapon.cpp] [Line:42]</code></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Why it happens</dt><dd>check() hard-crashes the Editor/game immediately on failure, whereas ensure() logs a callstack once and lets execution continue so you can handle the error gracefully.</dd></div>
+<div class="ts-row ts-fix"><dt>Exact fix</dt><dd>Use if (!ensureMsgf(Ptr != nullptr, TEXT("..."))) { return; } for recoverable designer/data mistakes, and reserve check() only for unrecoverable invariants. Never put side effects inside check()/ensure() because they compile out in Shipping!</dd></div>
+</dl>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">Text</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-plaintext">// Safe in Editor AND Shipping (no side effects inside ensure):
+if (!ensureMsgf(IsValid(WeaponData), TEXT("%s is missing WeaponData asset"), *GetName()))
+{
+    return;
+}</code></pre></div>
+<div class="err-card-foot"><a class="ts-guide-link" href="../../build/debugging-troubleshooting/index.html">Debugging &amp; Common Errors →</a></div>
+</article>
+<article class="err-card" data-stage="Runtime &amp; Crashes" data-search="runtime · accessed none / isvalid runtime &amp; crashes accessed none or pending-kill actor crash (ptr != nullptr vs isvalid(ptr)) blueprint runtime error: &quot;accessed none trying to read property targetactor&quot; after destroy() is called on an aactor, its c++ pointer remains non-null until the next gc sweep. checking if (targetactor != nullptr) still passes on a destroyed/pending-kill actor! always use isvalid(targetactor) in c++ (which checks both non-null and not pendingkill/garbage) instead of a bare nullptr check. // always prefer isvalid() for uobjects and aactors: if (isvalid(targetactor)) { const fvector targetloc = targetactor->getactorlocation(); aimat(targetloc); }">
+<div class="err-card-head">
+<span class="ts-num">#29</span>
+<code class="err-code">RUNTIME · Accessed None / IsValid</code>
+<span class="err-stage-badge err-stage-runtime">Runtime &amp; Crashes</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="// Always prefer IsValid() for UObjects and AActors:
+if (IsValid(TargetActor))
+{
+    const FVector TargetLoc = TargetActor->GetActorLocation();
+    AimAt(TargetLoc);
+}" aria-label="Copy fix for Accessed None or pending-kill Actor crash (Ptr != nullptr vs IsValid(Ptr))">Copy fix</button>
+</div>
+<div class="err-title">Accessed None or pending-kill Actor crash (Ptr != nullptr vs IsValid(Ptr))</div>
+<div class="err-msg"><code>Blueprint Runtime Error: "Accessed None trying to read property TargetActor"</code></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Why it happens</dt><dd>After Destroy() is called on an AActor, its C++ pointer remains non-null until the next GC sweep. Checking if (TargetActor != nullptr) still passes on a destroyed/pending-kill Actor!</dd></div>
+<div class="ts-row ts-fix"><dt>Exact fix</dt><dd>Always use IsValid(TargetActor) in C++ (which checks both non-null and not PendingKill/Garbage) instead of a bare nullptr check.</dd></div>
+</dl>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">Text</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-plaintext">// Always prefer IsValid() for UObjects and AActors:
+if (IsValid(TargetActor))
+{
+    const FVector TargetLoc = TargetActor-&gt;GetActorLocation();
+    AimAt(TargetLoc);
+}</code></pre></div>
+<div class="err-card-foot"><a class="ts-guide-link" href="../../cpp/garbage-collection-crash-prevention/index.html">Garbage Collection &amp; Crash Prevention →</a></div>
+</article>
+<article class="err-card" data-stage="Runtime &amp; Crashes" data-search="crash · tarray bounds runtime &amp; crashes array index out of bounds or mutating tarray during range-for iteration assertion failed: (index >= 0) &amp; (index < arraynum) [array index out of bounds: 5 from an array of size 5] accessing myarray[i] without checking myarray.isvalidindex(i), or calling add()/remove() on a tarray inside a range-based for loop (which invalidates iterators and triggers checkinvariants). validate indices with isvalidindex(i), and remove elements safely using removeallswap / removeall or a reverse index loop (for (int32 i = arr.num() - 1; i >= 0; --i)). // safe index check: if (inventory.isvalidindex(slotindex)) { useitem(inventory[slotindex]); } // safe removal while iterating: activeprojectiles.removeallswap([](const tobjectptr<aactor>&amp; proj) { return !isvalid(proj); });">
+<div class="err-card-head">
+<span class="ts-num">#30</span>
+<code class="err-code">CRASH · TArray bounds</code>
+<span class="err-stage-badge err-stage-runtime">Runtime &amp; Crashes</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="// Safe index check:
+if (Inventory.IsValidIndex(SlotIndex))
+{
+    UseItem(Inventory[SlotIndex]);
+}
+
+// Safe removal while iterating:
+ActiveProjectiles.RemoveAllSwap([](const TObjectPtr<AActor>&amp; Proj)
+{
+    return !IsValid(Proj);
+});" aria-label="Copy fix for Array index out of bounds or mutating TArray during range-for iteration">Copy fix</button>
+</div>
+<div class="err-title">Array index out of bounds or mutating TArray during range-for iteration</div>
+<div class="err-msg"><code>Assertion failed: (Index &gt;= 0) &amp; (Index &lt; ArrayNum) [Array index out of bounds: 5 from an array of size 5]</code></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Why it happens</dt><dd>Accessing MyArray[i] without checking MyArray.IsValidIndex(i), or calling Add()/Remove() on a TArray inside a range-based for loop (which invalidates iterators and triggers CheckInvariants).</dd></div>
+<div class="ts-row ts-fix"><dt>Exact fix</dt><dd>Validate indices with IsValidIndex(i), and remove elements safely using RemoveAllSwap / RemoveAll or a reverse index loop (for (int32 i = Arr.Num() - 1; i &gt;= 0; --i)).</dd></div>
+</dl>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">Text</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-plaintext">// Safe index check:
+if (Inventory.IsValidIndex(SlotIndex))
+{
+    UseItem(Inventory[SlotIndex]);
+}
+
+// Safe removal while iterating:
+ActiveProjectiles.RemoveAllSwap([](const TObjectPtr&lt;AActor&gt;&amp; Proj)
+{
+    return !IsValid(Proj);
+});</code></pre></div>
+<div class="err-card-foot"><a class="ts-guide-link" href="../../cpp/strings-containers-memory/index.html">Strings, Containers &amp; Memory →</a></div>
+</article>
+<article class="err-card" data-stage="UMG &amp; Blueprints" data-search="umg · bindwidget mismatch umg &amp; blueprints bindwidget blueprint compile error — widget name or type mismatch error: a required widget binding &quot;scoretext&quot; of type textblock was not found a c++ uuserwidget declared uproperty(meta=(bindwidget)) tobjectptr<utextblock> scoretext, and the child widget blueprint either lacks a widget named exactly 'scoretext' or uses a different widget class (e.g., urichtextblock). open the widget blueprint designer, rename the widget to match the c++ variable name character-for-character, ensure its class matches (or switch the c++ binding to bindwidgetoptional if optional), and recompile the blueprint. // in myhudwidget.h: uproperty(meta = (bindwidget)) tobjectptr<utextblock> scoretext; // must exist &amp; be textblock in wbp uproperty(meta = (bindwidgetoptional)) tobjectptr<utextblock> combobadgetext; // optional in wbp; null-check in c++">
+<div class="err-card-head">
+<span class="ts-num">#31</span>
+<code class="err-code">UMG · BindWidget mismatch</code>
+<span class="err-stage-badge err-stage-umg">UMG &amp; Blueprints</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="// In MyHUDWidget.h:
+UPROPERTY(meta = (BindWidget))
+TObjectPtr<UTextBlock> ScoreText;         // Must exist &amp; be TextBlock in WBP
+
+UPROPERTY(meta = (BindWidgetOptional))
+TObjectPtr<UTextBlock> ComboBadgeText;    // Optional in WBP; null-check in C++" aria-label="Copy fix for BindWidget Blueprint compile error — widget name or type mismatch">Copy fix</button>
+</div>
+<div class="err-title">BindWidget Blueprint compile error — widget name or type mismatch</div>
+<div class="err-msg"><code>Error: A required widget binding "ScoreText" of type TextBlock was not found</code></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Why it happens</dt><dd>A C++ UUserWidget declared UPROPERTY(meta=(BindWidget)) TObjectPtr&lt;UTextBlock&gt; ScoreText, and the child Widget Blueprint either lacks a widget named exactly 'ScoreText' or uses a different widget class (e.g., URichTextBlock).</dd></div>
+<div class="ts-row ts-fix"><dt>Exact fix</dt><dd>Open the Widget Blueprint Designer, rename the widget to match the C++ variable name character-for-character, ensure its class matches (or switch the C++ binding to BindWidgetOptional if optional), and recompile the Blueprint.</dd></div>
+</dl>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">Text</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-plaintext">// In MyHUDWidget.h:
+UPROPERTY(meta = (BindWidget))
+TObjectPtr&lt;UTextBlock&gt; ScoreText;         // Must exist &amp; be TextBlock in WBP
+
+UPROPERTY(meta = (BindWidgetOptional))
+TObjectPtr&lt;UTextBlock&gt; ComboBadgeText;    // Optional in WBP; null-check in C++</code></pre></div>
+<div class="err-card-foot"><a class="ts-guide-link" href="../../audio-ui/umg-gui-mastery/index.html">UMG GUI Mastery →</a></div>
+</article>
+<article class="err-card" data-stage="UMG &amp; Blueprints" data-search="umg · input mode stuck umg &amp; blueprints widget not clickable, or mouse cursor stays hidden / trapped after opening menu clicks pass through ui to the viewport, or camera stays locked after closing pause menu addtoviewport() draws a widget on screen, but does not switch the playercontroller's input mode or show the mouse cursor. conversely, forgetting to restore finputmodegameonly leaves the player stuck in ui mode. set finputmodegameandui (or finputmodeuionly) + pc->setshowmousecursor(true) when opening a menu, and restore finputmodegameonly + pc->setshowmousecursor(false) when closing it. // opening a menu in c++: if (aplayercontroller* pc = getowningplayer()) { finputmodegameandui mode; mode.setwidgettofocus(takewidget()); mode.setlockmousetoviewportbehavior(emouselockmode::donotlock); pc->setinputmode(mode); pc->setshowmousecursor(true); } // closing the menu: // pc->setinputmode(finputmodegameonly()); // pc->setshowmousecursor(false);">
+<div class="err-card-head">
+<span class="ts-num">#32</span>
+<code class="err-code">UMG · Input Mode stuck</code>
+<span class="err-stage-badge err-stage-umg">UMG &amp; Blueprints</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="// Opening a menu in C++:
+if (APlayerController* PC = GetOwningPlayer())
+{
+    FInputModeGameAndUI Mode;
+    Mode.SetWidgetToFocus(TakeWidget());
+    Mode.SetLockMouseToViewportBehavior(EMouseLockMode::DoNotLock);
+    PC->SetInputMode(Mode);
+    PC->SetShowMouseCursor(true);
+}
+
+// Closing the menu:
+// PC->SetInputMode(FInputModeGameOnly());
+// PC->SetShowMouseCursor(false);" aria-label="Copy fix for Widget not clickable, or mouse cursor stays hidden / trapped after opening menu">Copy fix</button>
+</div>
+<div class="err-title">Widget not clickable, or mouse cursor stays hidden / trapped after opening menu</div>
+<div class="err-msg"><code>Clicks pass through UI to the viewport, or camera stays locked after closing pause menu</code></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Why it happens</dt><dd>AddToViewport() draws a widget on screen, but does NOT switch the PlayerController's Input Mode or show the mouse cursor. Conversely, forgetting to restore FInputModeGameOnly leaves the player stuck in UI mode.</dd></div>
+<div class="ts-row ts-fix"><dt>Exact fix</dt><dd>Set FInputModeGameAndUI (or FInputModeUIOnly) + PC-&gt;SetShowMouseCursor(true) when opening a menu, and restore FInputModeGameOnly + PC-&gt;SetShowMouseCursor(false) when closing it.</dd></div>
+</dl>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">Text</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-plaintext">// Opening a menu in C++:
+if (APlayerController* PC = GetOwningPlayer())
+{
+    FInputModeGameAndUI Mode;
+    Mode.SetWidgetToFocus(TakeWidget());
+    Mode.SetLockMouseToViewportBehavior(EMouseLockMode::DoNotLock);
+    PC-&gt;SetInputMode(Mode);
+    PC-&gt;SetShowMouseCursor(true);
+}
+
+// Closing the menu:
+// PC-&gt;SetInputMode(FInputModeGameOnly());
+// PC-&gt;SetShowMouseCursor(false);</code></pre></div>
+<div class="err-card-foot"><a class="ts-guide-link" href="../../audio-ui/umg-gui-mastery/index.html">UMG GUI Mastery →</a></div>
+</article>
+<article class="err-card" data-stage="UMG &amp; Blueprints" data-search="bp · reinst_ corruption umg &amp; blueprints hot reload / live coding reinst_ blueprint corruption error: cannot cast 'bp_player_c' to 'reinst_mycharacter_c_0' / blueprint pins disconnected a blueprint was saved while pointing at a transient reinst_ class created by live coding or hot reload after a header change. close the editor without saving corrupted assets, delete binaries/ and intermediate/, do a clean development editor build from your ide, reopen the editor, and run file → refresh all nodes + compile &amp; save on affected blueprints. # clean rebuild steps (run with unreal editor closed): # 1. delete binaries/ and intermediate/ in your project folder # 2. right-click yourproject.uproject -> generate visual studio project files # 3. build &quot;development editor&quot; in visual studio / rider # 4. reopen editor -> compile &amp; save affected blueprints">
+<div class="err-card-head">
+<span class="ts-num">#33</span>
+<code class="err-code">BP · REINST_ corruption</code>
+<span class="err-stage-badge err-stage-umg">UMG &amp; Blueprints</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="# Clean rebuild steps (run with Unreal Editor CLOSED):
+# 1. Delete Binaries/ and Intermediate/ in your project folder
+# 2. Right-click YourProject.uproject -> Generate Visual Studio project files
+# 3. Build &quot;Development Editor&quot; in Visual Studio / Rider
+# 4. Reopen Editor -> Compile &amp; Save affected Blueprints" aria-label="Copy fix for Hot Reload / Live Coding REINST_ Blueprint corruption">Copy fix</button>
+</div>
+<div class="err-title">Hot Reload / Live Coding REINST_ Blueprint corruption</div>
+<div class="err-msg"><code>Error: Cannot cast 'BP_Player_C' to 'REINST_MyCharacter_C_0' / Blueprint pins disconnected</code></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Why it happens</dt><dd>A Blueprint was saved while pointing at a transient REINST_ class created by Live Coding or Hot Reload after a header change.</dd></div>
+<div class="ts-row ts-fix"><dt>Exact fix</dt><dd>Close the Editor without saving corrupted assets, delete Binaries/ and Intermediate/, do a clean Development Editor build from your IDE, reopen the Editor, and run File → Refresh All Nodes + Compile &amp; Save on affected Blueprints.</dd></div>
+</dl>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">Text</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-plaintext"># Clean rebuild steps (run with Unreal Editor CLOSED):
+# 1. Delete Binaries/ and Intermediate/ in your project folder
+# 2. Right-click YourProject.uproject -&gt; Generate Visual Studio project files
+# 3. Build "Development Editor" in Visual Studio / Rider
+# 4. Reopen Editor -&gt; Compile &amp; Save affected Blueprints</code></pre></div>
+<div class="err-card-foot"><a class="ts-guide-link" href="../../build/how-cpp-and-blueprints-compile/index.html">How C++ &amp; Blueprints Compile →</a></div>
+</article>
+<article class="err-card" data-stage="UMG &amp; Blueprints" data-search="ini · core redirect umg &amp; blueprints blueprint parent class or property lost after renaming a c++ class, struct, or property warning: failed to load '/script/mygame.oldclassname': can't find file / blueprint has invalid parent class serialized .uasset files store the exact /script/modulename.classname path of their c++ parent and properties. renaming a c++ class or moving it to another module breaks those asset references unless redirected. add a [coreredirects] entry in config/defaultengine.ini mapping the old c++ name to the new name, open and re-save affected blueprints, and keep the redirect until all assets are resaved. ; in config/defaultengine.ini: [coreredirects] +classredirects=(oldname=&quot;/script/mygame.oldenemyactor&quot;,newname=&quot;/script/mygame.enemycharacterbase&quot;) +propertyredirects=(oldname=&quot;enemycharacterbase.hp&quot;,newname=&quot;enemycharacterbase.maxhealth&quot;)">
+<div class="err-card-head">
+<span class="ts-num">#34</span>
+<code class="err-code">INI · Core Redirect</code>
+<span class="err-stage-badge err-stage-umg">UMG &amp; Blueprints</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="; In Config/DefaultEngine.ini:
+[CoreRedirects]
++ClassRedirects=(OldName=&quot;/Script/MyGame.OldEnemyActor&quot;,NewName=&quot;/Script/MyGame.EnemyCharacterBase&quot;)
++PropertyRedirects=(OldName=&quot;EnemyCharacterBase.HP&quot;,NewName=&quot;EnemyCharacterBase.MaxHealth&quot;)" aria-label="Copy fix for Blueprint parent class or property lost after renaming a C++ class, struct, or property">Copy fix</button>
+</div>
+<div class="err-title">Blueprint parent class or property lost after renaming a C++ class, struct, or property</div>
+<div class="err-msg"><code>Warning: Failed to load '/Script/MyGame.OldClassName': Can't find file / Blueprint has invalid parent class</code></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Why it happens</dt><dd>Serialized .uasset files store the exact /Script/ModuleName.ClassName path of their C++ parent and properties. Renaming a C++ class or moving it to another module breaks those asset references unless redirected.</dd></div>
+<div class="ts-row ts-fix"><dt>Exact fix</dt><dd>Add a [CoreRedirects] entry in Config/DefaultEngine.ini mapping the old C++ name to the new name, open and re-save affected Blueprints, and keep the redirect until all assets are resaved.</dd></div>
+</dl>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">Text</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-plaintext">; In Config/DefaultEngine.ini:
+[CoreRedirects]
++ClassRedirects=(OldName="/Script/MyGame.OldEnemyActor",NewName="/Script/MyGame.EnemyCharacterBase")
++PropertyRedirects=(OldName="EnemyCharacterBase.HP",NewName="EnemyCharacterBase.MaxHealth")</code></pre></div>
+<div class="err-card-foot"><a class="ts-guide-link" href="../../cpp/cpp-and-blueprints-together/index.html">C++ &amp; Blueprints Together →</a></div>
+</article>
+<article class="err-card" data-stage="UMG &amp; Blueprints" data-search="bp · hidden c++ symbol umg &amp; blueprints blueprint cannot see c++ class, function, or property in context menu function or variable does not appear in blueprint search / my blueprint panel a c++ member is either missing blueprintcallable/blueprintpure (for functions), missing blueprintreadwrite/blueprintreadonly (for properties), missing blueprinttype/blueprintable on the uclass/ustruct, or is private without meta=(allowprivateaccess=&quot;true&quot;). add the appropriate blueprint specifier and a category=&quot;...&quot; string, close the editor, and rebuild from your ide so uht regenerates reflection metadata. uclass(blueprintable, blueprinttype) class mygame_api amyinteractable : public aactor { generated_body() public: uproperty(editanywhere, blueprintreadwrite, category = &quot;interaction&quot;) bool bislocked = false; ufunction(blueprintcallable, category = &quot;interaction&quot;) void unlock(); };">
+<div class="err-card-head">
+<span class="ts-num">#35</span>
+<code class="err-code">BP · Hidden C++ symbol</code>
+<span class="err-stage-badge err-stage-umg">UMG &amp; Blueprints</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="UCLASS(Blueprintable, BlueprintType)
+class MYGAME_API AMyInteractable : public AActor
+{
+    GENERATED_BODY()
+public:
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = &quot;Interaction&quot;)
+    bool bIsLocked = false;
+
+    UFUNCTION(BlueprintCallable, Category = &quot;Interaction&quot;)
+    void Unlock();
+};" aria-label="Copy fix for Blueprint cannot see C++ class, function, or property in context menu">Copy fix</button>
+</div>
+<div class="err-title">Blueprint cannot see C++ class, function, or property in context menu</div>
+<div class="err-msg"><code>Function or variable does not appear in Blueprint search / My Blueprint panel</code></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Why it happens</dt><dd>A C++ member is either missing BlueprintCallable/BlueprintPure (for functions), missing BlueprintReadWrite/BlueprintReadOnly (for properties), missing BlueprintType/Blueprintable on the UCLASS/USTRUCT, or is private without meta=(AllowPrivateAccess="true").</dd></div>
+<div class="ts-row ts-fix"><dt>Exact fix</dt><dd>Add the appropriate Blueprint specifier and a Category="..." string, close the Editor, and rebuild from your IDE so UHT regenerates reflection metadata.</dd></div>
+</dl>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">Text</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-plaintext">UCLASS(Blueprintable, BlueprintType)
+class MYGAME_API AMyInteractable : public AActor
+{
+    GENERATED_BODY()
+public:
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Interaction")
+    bool bIsLocked = false;
+
+    UFUNCTION(BlueprintCallable, Category = "Interaction")
+    void Unlock();
+};</code></pre></div>
+<div class="err-card-foot"><a class="ts-guide-link" href="../../reference/specifier-finder/index.html">Specifier Finder →</a></div>
+</article>
+<article class="err-card" data-stage="UMG &amp; Blueprints" data-search="umg · invisible / 0x0 widget umg &amp; blueprints umg widget is invisible, clipped to 0x0, or ignores layout anchors widget created via createwidget<t>() never appears on screen or collapses to zero size either addtoviewport() was never called, the widget's visibility is collapsed/hidden, or its parent panel slot (e.g., canvaspanelslot size or horizontalbox fill/auto rule) collapses it to 0×0. call addtoviewport() on the created widget, verify visibility is visible or selfhittestinvisible, and inspect the live hierarchy with widget reflector (tools → debug → widget reflector) to check desired size and slot geometry. if (aplayercontroller* pc = getworld()->getfirstplayercontroller()) { hudwidget = createwidget<umyhudwidget>(pc, hudwidgetclass); if (hudwidget) { hudwidget->addtoviewport(0); // zorder = 0 hudwidget->setvisibility(eslatevisibility::selfhittestinvisible); } }">
+<div class="err-card-head">
+<span class="ts-num">#36</span>
+<code class="err-code">UMG · Invisible / 0x0 widget</code>
+<span class="err-stage-badge err-stage-umg">UMG &amp; Blueprints</span>
+<button type="button" class="cvar-copy-btn" data-copy-text="if (APlayerController* PC = GetWorld()->GetFirstPlayerController())
+{
+    HUDWidget = CreateWidget<UMyHUDWidget>(PC, HUDWidgetClass);
+    if (HUDWidget)
+    {
+        HUDWidget->AddToViewport(0); // ZOrder = 0
+        HUDWidget->SetVisibility(ESlateVisibility::SelfHitTestInvisible);
+    }
+}" aria-label="Copy fix for UMG widget is invisible, clipped to 0x0, or ignores layout anchors">Copy fix</button>
+</div>
+<div class="err-title">UMG widget is invisible, clipped to 0x0, or ignores layout anchors</div>
+<div class="err-msg"><code>Widget created via CreateWidget&lt;T&gt;() never appears on screen or collapses to zero size</code></div>
+<dl class="ts-details">
+<div class="ts-row ts-cause"><dt>Why it happens</dt><dd>Either AddToViewport() was never called, the widget's Visibility is Collapsed/Hidden, or its parent panel Slot (e.g., CanvasPanelSlot size or HorizontalBox Fill/Auto rule) collapses it to 0×0.</dd></div>
+<div class="ts-row ts-fix"><dt>Exact fix</dt><dd>Call AddToViewport() on the created widget, verify Visibility is Visible or SelfHitTestInvisible, and inspect the live hierarchy with Widget Reflector (Tools → Debug → Widget Reflector) to check Desired Size and Slot geometry.</dd></div>
+</dl>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">Text</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-plaintext">if (APlayerController* PC = GetWorld()-&gt;GetFirstPlayerController())
+{
+    HUDWidget = CreateWidget&lt;UMyHUDWidget&gt;(PC, HUDWidgetClass);
+    if (HUDWidget)
+    {
+        HUDWidget-&gt;AddToViewport(0); // ZOrder = 0
+        HUDWidget-&gt;SetVisibility(ESlateVisibility::SelfHitTestInvisible);
+    }
+}</code></pre></div>
+<div class="err-card-foot"><a class="ts-guide-link" href="../../audio-ui/umg-gui-mastery/index.html">UMG GUI Mastery →</a></div>
+</article>
+  </div>
+  <div class="tool-empty" data-err-empty="" hidden="">No decoded errors matched your query. Try searching a shorter keyword (like <code>LNK2019</code>, <code>UPROPERTY</code>, or <code>GetWorld</code>) or switching the stage filter back to <strong>All</strong>.</div>
+</div><h2 id="fast-4-step-triage-which-tool-actually-failed"><a class="heading-anchor" href="#fast-4-step-triage-which-tool-actually-failed" aria-label="Link to Fast 4-Step Triage: Which Tool Actually Failed?">#</a>Fast 4-Step Triage: Which Tool Actually Failed?</h2>
+<p>Reading the <strong>first</strong> error in your Output Log tells you which stage failed—ignore the cascade of follow-up errors underneath:</p>
+<ol>
+<li><strong>UHT (<code>UnrealHeaderTool</code>) failed:</strong> The error mentions <code>UCLASS</code>, <code>UPROPERTY</code>, <code>UFUNCTION</code>, <code>.generated.h</code>, or <code>Unrecognized type</code>. Fix your header macros first—the C++ compiler hasn't even run yet.</li>
+<li><strong>C++ Compiler (<code>C2027</code>, <code>C2664</code>, <code>C4458</code>) failed:</strong> Missing <code>#include</code> in <code>.cpp</code>, <code>TObjectPtr</code> / <code>FText</code> conversion mismatch, or parameter shadowing.</li>
+<li><strong>Linker (<code>LNK2019</code>, <code>LNK2001</code>, <code>LNK2005</code>) failed:</strong> Code compiled, but a module is missing from <code>Build.cs</code>, a class lacks <code>YOURMODULE_API</code>, or a declared function has no <code>.cpp</code> definition.</li>
+<li><strong>Runtime Crash / Ensure:</strong> Check the top 3 frames of the callstack in <code>Saved/Crashes/</code>—most UE C++ crashes are a null <code>GetWorld()</code> in a constructor, a missing <code>UPROPERTY()</code> GC root, an off-Game-Thread UObject call, or a pending-kill <code>AActor</code> checked with <code>!= nullptr</code> instead of <code>IsValid()</code>.</li>
+</ol>
+<h2 id="where-to-go-next"><a class="heading-anchor" href="#where-to-go-next" aria-label="Link to Where to go next">#</a>Where to go next</h2>
+<ul>
+<li><a href="../../../docs/build/how-cpp-and-blueprints-compile/index.html">How C++ &amp; Blueprints Compile Into a Build</a> — full UHT → UBT → Linker → Live Coding pipeline explained.</li>
+<li><a href="../../../docs/build/debugging-troubleshooting/index.html">Debugging &amp; Common Errors</a> — logs, <code>Saved/Crashes</code>, PDB symbols, and Visual Studio / Rider debugging.</li>
+<li><a href="../../../docs/build/troubleshooting-matrix/index.html">UE 5.9 Troubleshooting Matrix</a> — visual, rendering, Lumen, Nanite, packaging, and networking symptom lookup.</li>
+<li><a href="../../../docs/reference/specifier-finder/index.html">UE 5.9 Specifier Finder</a> — interactive lookup for <code>UPROPERTY</code>, <code>UFUNCTION</code>, <code>UCLASS</code>, <code>USTRUCT</code>, and <code>meta=(...)</code> specifiers.</li>
+</ul>
+
+  </div>
+  <div class="doc-footer">
+    <div class="doc-tags"><span class="label">Tags</span><span class="tag-chip">cpp</span><span class="tag-chip">uht</span><span class="tag-chip">ubt</span><span class="tag-chip">linker</span><span class="tag-chip">lnk2019</span><span class="tag-chip">errors</span><span class="tag-chip">crashes</span><span class="tag-chip">debugging</span><span class="tag-chip">umg</span><span class="tag-chip">build</span><span class="tag-chip">reference</span></div>
+    <div class="source-box"><h4><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg> Official sources for this guide</h4><ul><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-header-tool?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Unreal Header Tool (UHT) in Unreal Engine 5.9 — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-build-tool-in-unreal-engine?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Unreal Build Tool (UBT) in Unreal Engine 5.9 — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/debugging-how-to-debug-unreal-engine?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Debugging in Unreal Engine 5.9 — Epic Developer Community</a></li></ul></div>
+    <nav class="prev-next" aria-label="Previous and next guide">
+    <a class="pn-card prev" href="../../../docs/build/how-cpp-and-blueprints-compile/index.html"><span class="pn-label"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" /></svg> Previous</span><strong>How C++ &amp; Blueprints Compile Into a Build</strong></a>
+    <a class="pn-card next" href="../../../docs/reference/api-guide/index.html"><span class="pn-label">Next <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg></span><strong>C++ API Guide &amp; API Explorer</strong></a>
+  </nav>
+  </div>
+</article>
+<aside class="toc" aria-label="On this page">
+  <div class="toc-title"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01" />
+  <path d="M3 12h.01" />
+  <path d="M3 19h.01" />
+  <path d="M8 5h13" />
+  <path d="M8 12h13" />
+  <path d="M8 19h13" /></svg> On this page</div>
+  <ul class="toc-list"><li class="toc-h2"><a href="#fast-4-step-triage-which-tool-actually-failed" data-toc-link="fast-4-step-triage-which-tool-actually-failed">Fast 4-Step Triage: Which Tool Actually Failed?</a></li><li class="toc-h2"><a href="#where-to-go-next" data-toc-link="where-to-go-next">Where to go next</a></li></ul>
+  <div class="toc-progress">
+    <strong>Reading progress</strong>
+    <span id="toc-progress-label">0%</span>
+    <div class="bar"><i id="toc-progress-bar"></i></div>
+  </div>
+</aside>
+</div>
+</div>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.5v8.2C5 16.6 7.9 20 12 20s7-3.4 7-7.3V4.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M9.2 8.2v4.4c0 1.6.9 2.7 2.3 3.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".72"/><circle cx="18.4" cy="5.1" r="1.7" fill="currentColor"/></svg></span><span class="brand-text">Unreal 5.9 <small>Docs</small></span></a>
+      <p>A clean, colorful, searchable field manual for Unreal Engine 5.9 — editor, Blueprints, C++, rendering, animation, audio, UI, world building, and shipping.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Learn</h4>
+      <ul>
+        <li><a href="../../../docs/start/overview/index.html">Start here</a></li>
+        <li><a href="../../../learn/index.html">Learning paths</a></li>
+        <li><a href="../../../docs/release/whats-new-5-9/index.html">What’s new in 5.9</a></li>
+        <li><a href="../../../docs/blueprints/overview/index.html">Blueprints</a></li>
+        <li><a href="../../../docs/cpp/getting-started/index.html">C++ programming</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="../../../api/classes/index.html">Class &amp; Module Reference</a></li>
+        <li><a href="../../../api/index.html">API Explorer (64k symbols)</a></li>
+        <li><a href="../../../docs/editor/unreal-assistant-mcp/index.html">Unreal Assistant &amp; MCP</a></li>
+        <li><a href="../../../docs/rendering/lumen/index.html">Lumen &amp; Nanite</a></li>
+        <li><a href="../../../docs/gameplay/enhanced-input/index.html">Enhanced Input</a></li>
+        <li><a href="../../../docs/build/packaging/index.html">Packaging &amp; shipping</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Reference</h4>
+      <ul>
+        <li><a href="../../../docs/reference/shortcuts/index.html">Shortcuts</a></li>
+        <li><a href="../../../docs/reference/cvar-console-finder/index.html">CVar &amp; Command Finder</a></li>
+        <li><a href="../../../docs/reference/console-commands-cvars/index.html">Console commands</a></li>
+        <li><a href="../../../docs/reference/glossary/index.html">Glossary</a></li>
+        <li><a href="../../../docs/reference/sources-and-gaps/index.html">Sources &amp; gaps</a></li>
+        <li><a href="../../../history/index.html">News &amp; update history</a></li>
+        <li><a href="../../../search/index.html">Search</a></li>
+        <li><a href="../../../llms.txt">llms.txt (AI index)</a> · <a href="../../../llms-full.txt">Full</a></li>
+        <li><a href="../../../feed.xml">RSS Feed</a></li>
+        <li><a href="https://github.com/ToddRiggins/unreal-5-9-docs" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>Unofficial community documentation for Unreal Engine 5.9. Unreal Engine is a trademark of Epic Games, Inc. Not affiliated with or endorsed by Epic Games.</p>
+    <p>Version 5.9.0 · Built December 2026 · <a href="../../../history/index.html">News &amp; history</a> · <a href="../../../feed.xml">RSS</a> · <a href="../../../llms.txt">llms.txt</a> · <a href="../../../llms-full.txt">llms-full.txt</a> · <a href="https://github.com/ToddRiggins/unreal-5-9-docs" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+  </div>
+</footer>
+</div>
+<div class="palette-overlay" id="palette-overlay" role="dialog" aria-modal="true" aria-label="Search documentation">
+  <div class="palette" role="combobox" aria-expanded="true" aria-haspopup="listbox">
+    <div class="palette-input-row">
+      <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg>
+      <input class="palette-input" id="palette-input" type="text" placeholder="Search guides, headings, C++ classes…" autocomplete="off" spellcheck="false" aria-controls="palette-results" aria-label="Search query">
+      <kbd class="palette-esc">Esc</kbd>
+    </div>
+    <div class="palette-filters" role="tablist" aria-label="Filter results">
+      <button class="pf-btn active" data-palette-filter="all" role="tab" aria-selected="true">All</button>
+      <button class="pf-btn" data-palette-filter="docs" role="tab" aria-selected="false">Guides</button>
+      <button class="pf-btn" data-palette-filter="api" role="tab" aria-selected="false">API <span class="pf-count">64k</span></button>
+      <span class="palette-hint">↑↓ navigate · ↵ open · Ctrl K</span>
+    </div>
+    <div class="palette-results" id="palette-results" role="listbox"></div>
+    <div class="palette-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> select</span><span><kbd>↵</kbd> open</span><span><kbd>Esc</kbd> close</span>
+      <span class="spacer"></span>
+      <a href="../../../search/index.html" style="color:inherit">Open full search page →</a>
+    </div>
+  </div>
+</div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+  <button class="lb-close" type="button" id="lightbox-close" aria-label="Close image preview"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></svg></button>
+  <img alt="">
+</div>
+<div class="report-overlay" id="report-overlay" hidden>
+  <div class="report-modal" role="dialog" aria-modal="true" aria-labelledby="report-title" aria-describedby="report-guide">
+    <div class="report-head">
+      <div>
+        <h2 id="report-title">Report outdated info or suggest an edit</h2>
+        <p class="report-guide" id="report-guide">Guide: <strong data-report-guide-title></strong></p>
+      </div>
+      <button class="report-close" type="button" data-report-close aria-label="Close dialog"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></svg></button>
+    </div>
+    <div class="report-tabs" role="tablist" aria-label="Report type">
+      <button class="report-tab active" type="button" role="tab" id="report-tab-outdated" aria-selected="true" aria-controls="report-panel-outdated" data-report-mode="outdated"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528" /></svg> Report Outdated Info</button>
+      <button class="report-tab" type="button" role="tab" id="report-tab-edit" aria-selected="false" aria-controls="report-panel-edit" data-report-mode="edit" tabindex="-1"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 21h8" />
+  <path d="m15 5 4 4" />
+  <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /></svg> Suggest an Edit</button>
+    </div>
+    <form class="report-form" data-report-form novalidate>
+      <div class="report-panel" role="tabpanel" id="report-panel-outdated" aria-labelledby="report-tab-outdated" data-report-panel="outdated">
+        <label class="report-label" for="report-outdated-what">What info on this page is outdated? <span class="report-req" aria-hidden="true">*</span></label>
+        <textarea class="report-input" id="report-outdated-what" data-report-field="outdatedWhat" rows="3" required aria-required="true" aria-describedby="report-err-outdatedWhat" placeholder="Quote or describe the outdated text and where it appears on the page."></textarea>
+        <p class="report-error" id="report-err-outdatedWhat" data-report-error="outdatedWhat" hidden>Please describe what info on this page is outdated.</p>
+        <label class="report-label" for="report-outdated-where">Where is the updated info located? (URL or official source) <span class="report-req" aria-hidden="true">*</span></label>
+        <textarea class="report-input" id="report-outdated-where" data-report-field="outdatedWhere" rows="2" required aria-required="true" aria-describedby="report-err-outdatedWhere" placeholder="Paste a URL, or name the official source (for example, the UE 5.9 release notes section)."></textarea>
+        <p class="report-error" id="report-err-outdatedWhere" data-report-error="outdatedWhere" hidden>Please say where the updated info is located.</p>
+      </div>
+      <div class="report-panel" role="tabpanel" id="report-panel-edit" aria-labelledby="report-tab-edit" data-report-panel="edit" hidden>
+        <label class="report-label" for="report-edit-what">What edit are you suggesting? <span class="report-req" aria-hidden="true">*</span></label>
+        <textarea class="report-input" id="report-edit-what" data-report-field="editWhat" rows="3" required aria-required="true" aria-describedby="report-err-editWhat" placeholder="Describe the change, and include the suggested wording if you have it."></textarea>
+        <p class="report-error" id="report-err-editWhat" data-report-error="editWhat" hidden>Please describe the edit you are suggesting.</p>
+        <label class="report-label" for="report-edit-why">Why is this edit needed? <span class="report-req" aria-hidden="true">*</span></label>
+        <textarea class="report-input" id="report-edit-why" data-report-field="editWhy" rows="2" required aria-required="true" aria-describedby="report-err-editWhy" placeholder="Explain why the edit is needed (for example, it is unclear, incorrect, or missing a step)."></textarea>
+        <p class="report-error" id="report-err-editWhy" data-report-error="editWhy" hidden>Please explain why this edit is needed.</p>
+      </div>
+      <p class="report-note"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> <span>Submitting opens a pre-filled GitHub issue in a new tab. Issues are public on the <a href="https://github.com/ToddRiggins/unreal-5-9-docs/issues" target="_blank" rel="noopener noreferrer">GitHub repository</a>, and posting one requires a GitHub account.</span></p>
+      <div class="report-actions">
+        <button class="report-cancel" type="button" data-report-close>Cancel</button>
+        <button class="report-submit" type="submit" data-report-submit><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> <span>Continue to GitHub Issue</span></button>
+      </div>
+    </form>
+  </div>
+</div>
+<script defer src="../../../assets/js/site.js?v=9d3a4b9b"></script>
+</body>
+</html>

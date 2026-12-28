@@ -238,3 +238,5 @@ If you see older Unreal Engine 4 tutorials mentioning **Blueprint Nativization**
 - [Build Rules, Modules & Debugging](doc:cpp/build-debugging) — configuring `.Target.cs`, `.Build.cs`, module dependencies, and native debuggers.
 - [Reflection: UCLASS, UPROPERTY, UFUNCTION & UHT](doc:cpp/reflection-and-macros) — deep dive on UHT macros and generated reflection headers.
 - [Packaging, Cooking & Shipping](doc:build/packaging) — cooking flags, build configurations, platform targets, and shipping checklists.
+- [UE 5.9 Specifier Finder](doc:reference/specifier-finder) — interactive search and copyable C++ snippets for 70 `UPROPERTY`, `UFUNCTION`, `UCLASS`, `USTRUCT`, and `meta=(...)` specifiers.
+- [Unreal C++, UHT & Linker Error Decoder](doc:build/cpp-error-decoder) — interactive lookup for 36 common UHT, `LNK2019`, C++ compile, runtime crash, and UMG errors with copyable fixes.

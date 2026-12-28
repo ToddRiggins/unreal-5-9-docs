@@ -205,3 +205,5 @@ Unreal Engine 5.9 uses **PSO Precaching** (enabled by default where `GRHISupport
 - [Packaging, Cooking & Shipping](doc:build/packaging) — build configurations, packaging logs, shipping with symbols and crash reporting.
 - [Profiling with Unreal Insights](doc:build/profiling-insights) — diagnose slow frames and memory growth instead of crashes.
 - [C++ Build Rules, Modules & Debugging](doc:cpp/build-debugging) — module dependencies, compile errors, and IDE setup in depth.
+- [UE 5.9 Specifier Finder](doc:reference/specifier-finder) — interactive search and copyable C++ snippets for 70 `UPROPERTY`, `UFUNCTION`, `UCLASS`, `USTRUCT`, and `meta=(...)` specifiers.
+- [Unreal C++, UHT & Linker Error Decoder](doc:build/cpp-error-decoder) — interactive lookup for 36 common UHT, `LNK2019`, C++ compile, runtime crash, and UMG errors with copyable fixes.

@@ -438,3 +438,5 @@ Knowing when to press **Live Coding (`Ctrl+Alt+F11`)** versus closing Unreal Edi
 - [Reflection: UCLASS, UPROPERTY, UFUNCTION & UHT](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/reflection-and-macros/) — full specifier reference and UHT header rules.
 - [Delegates, Interfaces & Subsystems](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/delegates-interfaces/) — deep dive on multicast delegates, native vs. dynamic bindings, and subsystems.
 - [Side-by-Side Blueprint ↔ C++ Pattern Cookbook](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/blueprint-cpp-cookbook/) — compare equivalent gameplay patterns in Blueprint vs. C++.
+- [UE 5.9 Specifier Finder](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/reference/specifier-finder/) — interactive search and copyable C++ snippets for 70 `UPROPERTY`, `UFUNCTION`, `UCLASS`, `USTRUCT`, and `meta=(...)` specifiers.
+- [Unreal C++, UHT & Linker Error Decoder](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/cpp-error-decoder/) — interactive lookup for 36 common UHT, `LNK2019`, C++ compile, runtime crash, and UMG errors with copyable fixes.
