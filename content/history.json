@@ -1,6 +1,31 @@
 [
   {
     "date": "2026-12-27",
+    "title": "New Build-a-Game Tutorials Track: Build Tetris in UE 5.9 (C++ & UMG GUI) + 6 UMG Class References",
+    "summary": "Launched the hands-on Build-a-Game Tutorials section and expanded Learning Paths with our first full mini-game walkthrough—Build Tetris in Unreal Engine 5.9—featuring complete C++ code, a deep UMG GUI walkthrough, Blueprint node graphs, and 6 new UMG Class & Module Reference pages (306 classes total).",
+    "changes": [
+      "Added the new Build-a-Game Tutorials section and published Build Tetris in Unreal Engine 5.9 (C++ & UMG GUI) covering ATetrisBoard, UInstancedStaticMeshComponent, Enhanced Input, a step-by-step UMG GUI deep dive (Slots, Anchors, BindWidget, 4×4 UniformGridPanel Next Piece preview, and Input Modes), plus 2 Unreal Editor-style Blueprint SVG node graphs.",
+      "Expanded Learning Paths (/docs/start/learning-paths/ and /learn/) with the featured Hands-On Build-a-Game Tutorials track and roadmap of upcoming mini-game projects.",
+      "Added 6 new UMG layout & utility classes to the Class & Module Reference (306 total): UCanvasPanelSlot, UBorder, USizeBox, USpacer, UUniformGridPanel, and UWidgetBlueprintLibrary, with direct cross-links throughout the Tetris tutorial.",
+      "Automatic LLM support: the Tetris tutorial and all 6 new class pages are indexed in llms.txt, llms-full.txt, raw Markdown (Copy as Markdown), site search, and sitemap.xml."
+    ],
+    "sources": [
+      {
+        "title": "Build Tetris in Unreal Engine 5.9 (C++ & UMG GUI)",
+        "url": "https://toddriggins.github.io/unreal-5-9-docs/dist/docs/tutorials/build-tetris-cpp-umg/"
+      },
+      {
+        "title": "Guided Learning Paths & Progress Tracker",
+        "url": "https://toddriggins.github.io/unreal-5-9-docs/dist/docs/start/learning-paths/"
+      },
+      {
+        "title": "Class & Module Reference (306 Classes)",
+        "url": "https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-27",
     "tag": "Wave 7",
     "title": "Class & Module Reference hits 300 classes + top-nav & API Explorer cross-links",
     "summary": "Added 50 more verified UE 5.9 classes (reaching 300 dedicated class pages and 52 major module overviews) across Replays & Game Features, Mover & Camera Rigs, Slate Core, Materials & Post-Process, Audio Mixing & Localization, and Editor Subsystems & Data Validation. Added a top-level Browse Class & Module Reference link between Documentation and API Explorer, plus direct table-row, filter, and top-of-drawer cross-links from the 64k API Explorer back to every documented class.",

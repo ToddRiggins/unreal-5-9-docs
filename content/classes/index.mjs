@@ -1,4 +1,4 @@
-// Master Class & Module Reference Registry (Waves 1–7 — 300 Core UE 5.9 Classes)
+// Master Class & Module Reference Registry (Waves 1–7 — 306 Core UE 5.9 Classes)
 import { MODULES } from './modules.mjs';
 import { CORE_ACTORS } from './core-actors.mjs';
 import { COMPONENTS_BASE } from './components-base.mjs';

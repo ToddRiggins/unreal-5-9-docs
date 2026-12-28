@@ -5,7 +5,7 @@ export const SITE = {
   description: 'A clean, colorful, searchable field manual for Unreal Engine 5.9: the editor, Blueprints, C++, rendering, animation, audio, UI, world building, shipping, and the 5.9 release.',
   version: '5.9.0',
   releaseDate: '2026-12-10',
-  updated: '2026-12-26',
+  updated: '2026-12-27',
   base: process.env.BASE_PATH || './',
   basePath: '/unreal-5-9-docs/',
   siteUrl: 'https://toddriggins.github.io/unreal-5-9-docs',
@@ -17,6 +17,10 @@ export const SECTIONS = [
   {
     id: 'start', title: 'Getting Started', short: 'Start', icon: 'rocket', accent: 'cyan', order: 1,
     description: 'Install 5.9, learn the editor, build your first project, and pick a learning path.',
+  },
+  {
+    id: 'tutorials', title: 'Build-a-Game Tutorials', short: 'Tutorials', icon: 'blocks', accent: 'emerald', order: 2,
+    description: 'Complete hands-on Unreal Engine 5.9 mini-games built from scratch in C++ and Blueprints, with deep UMG GUI walkthroughs.',
   },
   {
     id: 'release', title: '5.9 Release', short: '5.9 Release', icon: 'sparkles', accent: 'fuchsia', order: 2,
@@ -67,6 +71,16 @@ export const SECTIONS = [
 export const SECTION_BY_ID = Object.fromEntries(SECTIONS.map(s => [s.id, s]));
 
 export const LEARNING_PATHS = [
+  {
+    id: 'build-a-game', title: 'Build-a-Game Tutorials', icon: 'blocks', accent: 'emerald', duration: 'Project-based',
+    description: 'Learn Unreal Engine 5.9 by shipping complete, playable mini-games from blank project to packaged build—C++ first, with UMG GUI deep dives and Blueprint equivalents.',
+    steps: [
+      { label: 'End-to-End Blueprint Mini-Game (Warm-Up)', href: 'docs/start/end-to-end-mini-game/' },
+      { label: 'Build Tetris in UE 5.9 (C++ & UMG GUI)', href: 'docs/tutorials/build-tetris-cpp-umg/' },
+      { label: 'UMG & Slate UI Foundations', href: 'docs/audio-ui/umg-slate/' },
+      { label: 'Package & Ship Your Game Build', href: 'docs/build/packaging/' },
+    ],
+  },
   {
     id: 'newcomer', title: 'New to Unreal', icon: 'compass', accent: 'cyan', duration: '2–3 weeks',
     description: 'Go from installing 5.9 to a playable, packaged prototype. No prior Unreal experience assumed.',

@@ -781,6 +781,30 @@
     <lastmod>2026-12-27</lastmod>
   </url>
   <url>
+    <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UCanvasPanelSlot/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UBorder/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/USizeBox/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/USpacer/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UUniformGridPanel/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UWidgetBlueprintLibrary/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/ULocalPlayerSubsystem/</loc>
     <lastmod>2026-12-27</lastmod>
   </url>
@@ -1246,7 +1270,11 @@
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/start/learning-paths/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/tutorials/build-tetris-cpp-umg/</loc>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/release/whats-new-5-9/</loc>

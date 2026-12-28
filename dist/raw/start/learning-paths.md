@@ -1,10 +1,10 @@
 # Guided Learning Paths & Progress Tracker
 
-> Four curated Unreal Engine 5.9 learning tracks—Zero to First Game, Coming from Godot or Unity, Blueprint to C++, and Graphics, Worlds & Performance—with browser-saved checkboxes and progress bars.
+> Five curated Unreal Engine 5.9 learning tracks—including Hands-On Build-a-Game Tutorials (C++ & UMG), Zero to First Game, Godot/Unity, Blueprint to C++, and Graphics—with saved progress.
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/start/learning-paths/
 Section: Getting Started
-Updated: 2026-12-26
+Updated: 2026-12-27
 
 Unreal Engine 5.9 covers everything from visual scripting and C++ gameplay architecture to Lumen, Nanite, and large-world streaming. Rather than reading guides in alphabetical order, pick the track below that matches your background and goal. Check off each step as you finish it—your completion state is stored locally in your browser via `localStorage`, so you can return anytime and pick up right where you left off.
 
@@ -12,15 +12,83 @@ Unreal Engine 5.9 covers everything from visual scripting and C++ gameplay archi
   <div class="progress-banner">
     <div class="progress-meta">
       <div class="progress-title">Overall Learning Progress</div>
-      <div class="progress-stats" data-lp-summary><strong>0</strong> / 39 steps completed (0%)</div>
+      <div class="progress-stats" data-lp-summary><strong>0</strong> / 43 steps completed (0%)</div>
     </div>
-    <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="39" aria-valuenow="0" data-lp-bar-wrap>
+    <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="43" aria-valuenow="0" data-lp-bar-wrap>
       <div class="progress-fill" data-lp-bar style="width:0%"></div>
     </div>
     <div class="progress-actions">
       <button type="button" class="tool-reset-btn" data-lp-reset>Reset Progress</button>
     </div>
   </div>
+  <section class="lp-track accent-emerald" data-lp-track-card="build-a-game-tutorials">
+    <div class="lp-track-head">
+      <div>
+        <div class="lp-track-meta">
+          <span class="lp-audience">Hands-On Projects · C++ &amp; Blueprints</span>
+          <span class="lp-duration">Project-based</span>
+        </div>
+        <h3>Build-a-Game Tutorials Track (Featured)</h3>
+        <p class="lp-track-intro">Learn Unreal Engine 5.9 by building complete, playable mini-games from a blank project to a packaged build. Each tutorial leads with clean UE 5.9 C++, includes a deep UMG GUI walkthrough and Blueprint equivalents, and links directly into our 306-class reference.</p>
+      </div>
+      <div class="lp-track-progress">
+        <span class="lp-track-count" data-lp-track-count="build-a-game-tutorials">0 / 4 completed</span>
+        <div class="progress-track sm"><div class="progress-fill" data-lp-track-bar="build-a-game-tutorials" style="width:0%"></div></div>
+      </div>
+    </div>
+    <div class="lp-steps">
+      <div class="lp-step" data-lp-step="b1">
+        <label class="lp-check-wrap">
+          <input type="checkbox" class="lp-box" data-lp-id="b1" data-lp-track="build-a-game-tutorials">
+          <span class="lp-check" aria-hidden="true"></span>
+          <span class="lp-num">01</span>
+        </label>
+        <div class="lp-step-body">
+          <a class="lp-step-link" href="../../tutorials/build-tetris-cpp-umg/index.html">Build Tetris in Unreal Engine 5.9 (C++ &amp; UMG GUI)</a>
+          <p class="lp-step-desc">Complete 10×20 puzzle game in C++ with Instanced Static Meshes, Enhanced Input, a full UMG GUI deep dive (Canvas Slots, Anchors, BindWidget, 4×4 Next Piece grid, Input Modes), and Blueprint node graphs.</p>
+        </div>
+      </div>
+      <div class="lp-step" data-lp-step="b2">
+        <label class="lp-check-wrap">
+          <input type="checkbox" class="lp-box" data-lp-id="b2" data-lp-track="build-a-game-tutorials">
+          <span class="lp-check" aria-hidden="true"></span>
+          <span class="lp-num">02</span>
+        </label>
+        <div class="lp-step-body">
+          <a class="lp-step-link" href="../../start/end-to-end-mini-game/index.html">End-to-End Blueprint Mini-Game (Warm-Up)</a>
+          <p class="lp-step-desc">Compare the C++ workflow against a fast Blueprint-first collectible mini-game with triggers, timers, and HUD counters.</p>
+        </div>
+      </div>
+      <div class="lp-step" data-lp-step="b3">
+        <label class="lp-check-wrap">
+          <input type="checkbox" class="lp-box" data-lp-id="b3" data-lp-track="build-a-game-tutorials">
+          <span class="lp-check" aria-hidden="true"></span>
+          <span class="lp-num">03</span>
+        </label>
+        <div class="lp-step-body">
+          <a class="lp-step-link" href="../../audio-ui/umg-slate/index.html">UMG &amp; Slate UI Foundations</a>
+          <p class="lp-step-desc">Reinforce UMG layout panels, DPI scaling, Slate brushes, and Common UI patterns after building your Tetris HUD and menus.</p>
+        </div>
+      </div>
+      <div class="lp-step" data-lp-step="b4">
+        <label class="lp-check-wrap">
+          <input type="checkbox" class="lp-box" data-lp-id="b4" data-lp-track="build-a-game-tutorials">
+          <span class="lp-check" aria-hidden="true"></span>
+          <span class="lp-num">04</span>
+        </label>
+        <div class="lp-step-body">
+          <a class="lp-step-link" href="../../build/packaging/index.html">Package &amp; Ship Your Mini-Game</a>
+          <p class="lp-step-desc">Cook content, configure default maps, and export a standalone Windows/Linux/macOS build you can share.</p>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:14px;padding:12px 14px;border-radius:10px;border:1px dashed var(--border);background:var(--surface-2);font-size:13px;color:var(--text-2);">
+      <strong style="color:var(--text);">Planned Next Projects in This Track:</strong>
+      <strong>Top-Down Twin-Stick Shooter</strong> (projectile pooling, AI spawners, damage components &amp; MetaSounds) ·
+      <strong>3D Platformer</strong> (<code>UMoverComponent</code> / <code>UCharacterMovementComponent</code>, checkpoints &amp; moving platforms) ·
+      <strong>Simple Co-op Multiplayer Arena</strong> (replicated actors, RPCs, GameState scoring &amp; lobby flow).
+    </div>
+  </section>
   <section class="lp-track accent-cyan" data-lp-track-card="zero-to-first-game">
     <div class="lp-track-head">
       <div>
@@ -525,6 +593,8 @@ Unreal Engine 5.9 covers everything from visual scripting and C++ gameplay archi
 </div>
 
 ## How to Pick the Right Track
+
+- **Want to learn by shipping complete mini-games?** Start with the **Build-a-Game Tutorials Track** and [Build Tetris in Unreal Engine 5.9 (C++ & UMG GUI)](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/tutorials/build-tetris-cpp-umg/). You will see how C++ gameplay logic, Enhanced Input, Instanced Static Meshes, and Unreal's UMG GUI fit together in one complete project—with Blueprint node graphs alongside it.
 
 - **New to game engines or new to Unreal?** Start with **Zero to First Game**. It avoids C++ compiler setup on day one and gets you shipping a playable Blueprint mini-game quickly so the editor feels familiar before you dive deeper.
 - **Experienced in Godot or Unity?** Choose **Coming from Godot or Unity**. It skips generic game-dev basics and focuses immediately on the concepts that differ most in Unreal: the Gameplay Framework (`GameMode` vs. `PlayerController` vs. `Pawn`), `.uasset` packaging, Data Assets, and Chaos collision channels.

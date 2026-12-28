@@ -6,6 +6,7 @@ import * as cheerio from 'cheerio';
 
 const EXPECTED = {
   start: ['overview','install-setup','editor-tour','first-project','end-to-end-mini-game','learning-paths'],
+  tutorials: ['build-tetris-cpp-umg'],
   release: ['whats-new-5-9','release-notes','migration-5-8-to-5-9','upgrade-5-8-to-5-9'],
   editor: ['content-browser-assets','actors-levels-outliner','play-in-editor','python-scripting','unreal-assistant-mcp','unreal-canvas','lore-version-control','asset-import-modeling'],
   blueprints: ['overview','language-fundamentals','advanced-patterns','hands-on-hud','hands-on-interaction'],
@@ -203,7 +204,7 @@ if (fss.existsSync('dist/index.html')) {
     for (const slug of ['build/troubleshooting-matrix', 'reference/when-to-use-what']) if (!llms.includes(`/dist/raw/${slug}.md`)) errors.push(`llms.txt: missing ${slug}`);
     const searchJs2 = fss.readFileSync('dist/assets/js/search-index.js', 'utf8');
     for (const slug of ['build/troubleshooting-matrix', 'reference/when-to-use-what']) if (!searchJs2.includes(`"p":"${slug}"`)) errors.push(`search index: missing ${slug}`);
-    if (files.length !== 83) errors.push(`Expected 83 guides, found ${files.length}`);
+    if (files.length !== 84) errors.push(`Expected 84 guides, found ${files.length}`);
     // Class & Module Reference validation
     const { CLASSES: refClasses } = await import('../content/classes/index.mjs');
     if (!fss.existsSync('dist/api/classes/index.html')) errors.push('Missing dist/api/classes/index.html');

@@ -636,8 +636,8 @@ ${T.topbar({ prefix: '../', active: 'learn', page: 'learn' })}
 <section class="page-hero"><div class="page-hero-inner">
   <div class="eyebrow">${T.icon('route', 'icon icon-sm')} Learning paths</div>
   <h1>Pick a route. Track every step.</h1>
-  <p>Four guided sequences through the manual. Check off steps as you finish them — progress is stored locally in this browser.</p>
-  <div class="hero-stats"><div class="hero-stat"><b>4</b><span>learning paths</span></div><div class="hero-stat"><b>${LEARNING_PATHS.reduce((n, p) => n + p.steps.length, 0)}</b><span>curated steps</span></div><div class="hero-stat"><b>2–4 wks</b><span>typical pace per path</span></div></div>
+  <p>${LEARNING_PATHS.length} guided sequences through the manual—including hands-on Build-a-Game projects. Check off steps as you finish them — progress is stored locally in this browser.</p>
+  <div class="hero-stats"><div class="hero-stat"><b>${LEARNING_PATHS.length}</b><span>learning paths</span></div><div class="hero-stat"><b>${LEARNING_PATHS.reduce((n, p) => n + p.steps.length, 0)}</b><span>curated steps</span></div><div class="hero-stat"><b>2–4 wks</b><span>typical pace per path</span></div></div>
 </div></section>
 <div class="page-wrap"><div class="learn-grid">${learnCards}</div></div>
 ${T.footer({ prefix: '../' })}
@@ -796,6 +796,7 @@ function cleanRawMarkdown(page) {
   let body = page.body.trim();
   // Convert doc:sec/slug links to canonical URLs
   body = body.replace(/\]\(doc:([a-z0-9-]+\/[a-z0-9-]+)(#[^)]+)?\)/g, (_, s, hash = '') => `](${SITE_URL}/dist/docs/${s}/${hash})`);
+  body = body.replace(/\]\((?:\.\.\/)+api\/classes\/([A-Za-z0-9_]+)\/(?:index\.html)?(#[^)]+)?\)/g, (_, c, hash = '') => `](${SITE_URL}/dist/api/classes/${c}/${hash})`);
   const header = `# ${page.title}\n\n${page.description ? `> ${page.description}\n\n` : ''}Canonical URL: ${SITE_URL}/dist/docs/${page.slug}/\nSection: ${SECTION_BY_ID[page.section]?.title || page.section}\nUpdated: ${page.updated}\n\n`;
   return header + body + '\n';
 }
@@ -832,7 +833,7 @@ for (const sec of SECTIONS) {
   llmsIndexLines.push('');
 }
 
-llmsIndexLines.push('## Class & Module Reference (Wave 1)', '');
+llmsIndexLines.push('## Class & Module Reference', '');
 llmsIndexLines.push(`- [Class & Module Reference Index](${SITE_URL}/dist/api/classes/): ${CLASSES.length} core UE 5.9 classes with plain-English overviews and game-style C++ snippets`);
 for (const cls of CLASSES) {
   llmsIndexLines.push(`- [${cls.name}](${SITE_URL}/dist/raw/classes/${cls.name}.md): ${cls.oneLiner}`);

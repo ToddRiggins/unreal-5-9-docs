@@ -1,4 +1,4 @@
-// Wave 5 — UMG Layout, Lists & Input Widgets (8 classes)
+// Wave 5+ — UMG Layout, Lists & Input Widgets (14 classes)
 export const UMG_WIDGETS_EXTRA = [
   {
     "name": "UHorizontalBox",
@@ -695,6 +695,605 @@ export const UMG_WIDGETS_EXTRA = [
         "gotcha": "Clean way to toggle mouse-only hover hints or touch virtual joysticks.",
         "snippetTitle": "Show touch virtual controls only when Touch input is active",
         "snippet": "const bool bTouch = InputSub->IsInputMethodActive(ECommonInputType::Touch);\nTouchControlsOverlay->SetVisibility(bTouch ? ESlateVisibility::SelfHitTestInvisible : ESlateVisibility::Collapsed);"
+      }
+    ]
+  },
+  {
+    "name": "UCanvasPanelSlot",
+    "category": "UMG Layout, Lists & Input Widgets",
+    "categoryId": "umg-widgets-extra",
+    "accent": "teal",
+    "module": "UMG",
+    "buildCs": "UMG",
+    "include": "Components/CanvasPanelSlot.h",
+    "kind": "UPanelSlot class",
+    "inherits": [
+      "UPanelSlot",
+      "UVisual",
+      "UObject"
+    ],
+    "children": [],
+    "oneLiner": "Layout slot for any widget inside a UCanvasPanel—controls Anchors, Alignment, Position, Size, AutoSize, and ZOrder.",
+    "overview": "In UMG, widgets do not store their own screen coordinates—their parent panel's Slot does. Whenever you place a widget inside a UCanvasPanel, Unreal creates a UCanvasPanelSlot that defines where the widget pins to the viewport (Anchors), which point on the widget sits at that pin (Alignment), its pixel offset (Position), dimensions (Size), and draw order (ZOrder).",
+    "whenToUse": "Use UCanvasPanelSlot whenever you need to reposition, resize, re-anchor, or change the Z-order of a HUD element inside a UCanvasPanel at runtime.",
+    "properties": [
+      {
+        "name": "LayoutData",
+        "type": "FAnchorData",
+        "desc": "Combined offsets, anchors, and alignment struct for the slot."
+      },
+      {
+        "name": "bAutoSize",
+        "type": "bool",
+        "desc": "When true, the slot sizes itself automatically to the child widget's desired size."
+      },
+      {
+        "name": "ZOrder",
+        "type": "int32",
+        "desc": "Higher values render on top of sibling widgets in the same UCanvasPanel."
+      }
+    ],
+    "lifecycle": [],
+    "functions": [
+      {
+        "name": "SetAnchors",
+        "signature": "void SetAnchors(FAnchors InAnchors)",
+        "summary": "Sets the minimum and maximum normalized anchor points (0..1) relative to the parent Canvas Panel.",
+        "params": [
+          [
+            "InAnchors",
+            "Normalized anchor range: FAnchors(0.5f, 0.5f) pins to center; FAnchors(1.f, 0.f) pins to top-right."
+          ]
+        ],
+        "blueprint": "Set Anchors",
+        "gotcha": "If Min and Max anchors differ (stretch anchor), Position/Size act as Left/Top/Right/Bottom margin offsets instead of X/Y/Width/Height.",
+        "snippetTitle": "Pin a score card to the top-right corner of the screen",
+        "snippet": "if (UCanvasPanelSlot* CardSlot = Cast<UCanvasPanelSlot>(ScoreCardBorder->Slot))\n{\n    CardSlot->SetAnchors(FAnchors(1.f, 0.f));\n    CardSlot->SetAlignment(FVector2D(1.f, 0.f));\n    CardSlot->SetPosition(FVector2D(-24.f, 24.f));\n    CardSlot->SetAutoSize(true);\n}"
+      },
+      {
+        "name": "SetAlignment",
+        "signature": "void SetAlignment(FVector2D InAlignment)",
+        "summary": "Sets the pivot point on the widget (0,0 = top-left, 0.5,0.5 = center, 1,0 = top-right) that lines up with its Position.",
+        "params": [
+          [
+            "InAlignment",
+            "Normalized pivot vector on the child widget."
+          ]
+        ],
+        "blueprint": "Set Alignment",
+        "gotcha": "Centering a modal requires BOTH Anchors(0.5, 0.5) AND Alignment(0.5, 0.5)—forgetting Alignment shifts the modal down and to the right.",
+        "snippetTitle": "Center a pause menu card perfectly in the viewport",
+        "snippet": "if (UCanvasPanelSlot* ModalSlot = Cast<UCanvasPanelSlot>(PauseCard->Slot))\n{\n    ModalSlot->SetAnchors(FAnchors(0.5f, 0.5f));\n    ModalSlot->SetAlignment(FVector2D(0.5f, 0.5f));\n    ModalSlot->SetPosition(FVector2D::ZeroVector);\n}"
+      },
+      {
+        "name": "SetPosition",
+        "signature": "void SetPosition(FVector2D InPosition)",
+        "summary": "Moves the widget's pixel offset relative to its anchor point.",
+        "params": [
+          [
+            "InPosition",
+            "X/Y offset in Slate units (DPI-scaled pixels)."
+          ]
+        ],
+        "blueprint": "Set Position",
+        "gotcha": "For frequent per-frame animations (like floating damage numbers), prefer SetRenderTranslation() on the widget instead of mutating Canvas Slot layout every tick.",
+        "snippetTitle": "Slide a notification banner into place at the top center",
+        "snippet": "if (UCanvasPanelSlot* BannerSlot = Cast<UCanvasPanelSlot>(BannerWidget->Slot))\n{\n    BannerSlot->SetPosition(FVector2D(0.f, 32.f));\n}"
+      },
+      {
+        "name": "SetZOrder",
+        "signature": "void SetZOrder(int32 InZOrder)",
+        "summary": "Changes the draw layer order of this widget relative to sibling widgets in the same Canvas Panel.",
+        "params": [
+          [
+            "InZOrder",
+            "Integer draw priority; higher renders in front."
+          ]
+        ],
+        "blueprint": "Set ZOrder",
+        "gotcha": "ZOrder only compares siblings inside the same UCanvasPanel—it does not cross into other panels or separate viewport widgets.",
+        "snippetTitle": "Bring a Game Over overlay above all HUD panels",
+        "snippet": "if (UCanvasPanelSlot* OverlaySlot = Cast<UCanvasPanelSlot>(GameOverOverlay->Slot))\n{\n    OverlaySlot->SetZOrder(100);\n}"
+      }
+    ]
+  },
+  {
+    "name": "UBorder",
+    "category": "UMG Layout, Lists & Input Widgets",
+    "categoryId": "umg-widgets-extra",
+    "accent": "teal",
+    "module": "UMG",
+    "buildCs": "UMG",
+    "include": "Components/Border.h",
+    "kind": "UContentWidget class",
+    "inherits": [
+      "UContentWidget",
+      "UPanelWidget",
+      "UWidget",
+      "UVisual",
+      "UObject"
+    ],
+    "children": [],
+    "oneLiner": "Single-child styled container that draws a tinted background brush and inner padding around HUD cards, banners, and modal panels.",
+    "overview": "UBorder wraps one child widget (often a UVerticalBox or UHorizontalBox) and paints a configurable FSlateBrush background behind it—solid color, rounded box, 9-slice frame, or texture—along with inner padding and content tinting. It is the workhorse building block for dark translucent HUD cards, full-screen dimmed modal backdrops, and highlighted selection frames.",
+    "whenToUse": "Use UBorder whenever you need a styled card background, inner padding around a box layout, or a full-screen translucent backdrop behind a pause or game-over menu.",
+    "properties": [
+      {
+        "name": "BrushColor",
+        "type": "FLinearColor",
+        "desc": "Tint color multiplied onto the background brush."
+      },
+      {
+        "name": "Padding",
+        "type": "FMargin",
+        "desc": "Inner spacing between the border edge and its child widget."
+      },
+      {
+        "name": "ContentColorAndOpacity",
+        "type": "FLinearColor",
+        "desc": "Color and alpha multiplier applied to the child widget inside the border."
+      }
+    ],
+    "lifecycle": [],
+    "functions": [
+      {
+        "name": "SetBrushColor",
+        "signature": "void SetBrushColor(FLinearColor InBrushColor)",
+        "summary": "Updates the background tint color of the border at runtime.",
+        "params": [
+          [
+            "InBrushColor",
+            "Linear RGBA color for the background brush."
+          ]
+        ],
+        "blueprint": "Set Brush Color",
+        "gotcha": "SetBrushColor multiplies against the Background brush's own tint—if the brush image is black or alpha 0, changing BrushColor won't make it visible.",
+        "snippetTitle": "Flash the score card border gold when the player clears a Tetris (4 lines)",
+        "snippet": "ScoreCardBorder->SetBrushColor(bIsTetrisClear\n    ? FLinearColor(0.95f, 0.72f, 0.12f, 0.92f)\n    : FLinearColor(0.06f, 0.08f, 0.14f, 0.85f));"
+      },
+      {
+        "name": "SetPadding",
+        "signature": "void SetPadding(FMargin InPadding)",
+        "summary": "Sets the inner margin between the border's background edges and its child widget.",
+        "params": [
+          [
+            "InPadding",
+            "FMargin(Uniform), FMargin(Horiz, Vert), or FMargin(Left, Top, Right, Bottom)."
+          ]
+        ],
+        "blueprint": "Set Padding",
+        "gotcha": "Padding lives on the UBorder itself, whereas outer spacing from siblings lives on the UBorder's parent Slot.",
+        "snippetTitle": "Apply clean 20px horizontal and 16px vertical card padding",
+        "snippet": "HudCardBorder->SetPadding(FMargin(20.f, 16.f));"
+      },
+      {
+        "name": "SetContentColorAndOpacity",
+        "signature": "void SetContentColorAndOpacity(FLinearColor InContentColorAndOpacity)",
+        "summary": "Tints or fades the child content inside the border without altering the border background itself.",
+        "params": [
+          [
+            "InContentColorAndOpacity",
+            "Linear RGBA multiplier applied to child widgets."
+          ]
+        ],
+        "blueprint": "Set Content Color and Opacity",
+        "gotcha": "To fade both the border and its children together, call SetRenderOpacity() on the UBorder instead.",
+        "snippetTitle": "Dim HUD text slightly while the game is paused",
+        "snippet": "HudCardBorder->SetContentColorAndOpacity(bPaused\n    ? FLinearColor(1.f, 1.f, 1.f, 0.45f)\n    : FLinearColor::White);"
+      },
+      {
+        "name": "SetBrushFromTexture",
+        "signature": "void SetBrushFromTexture(UTexture2D* Texture)",
+        "summary": "Assigns a Texture2D as the border's background image at runtime.",
+        "params": [
+          [
+            "Texture",
+            "Texture asset to render behind the child widget."
+          ]
+        ],
+        "blueprint": "Set Brush from Texture",
+        "gotcha": "For rounded corners without stretching artifacts, configure a Rounded Box or 9-slice Box draw-as mode in the FSlateBrush.",
+        "snippetTitle": "Swap a framed panel's background texture based on game mode",
+        "snippet": "if (ModeFrameTexture)\n{\n    PanelBorder->SetBrushFromTexture(ModeFrameTexture);\n}"
+      }
+    ]
+  },
+  {
+    "name": "USizeBox",
+    "category": "UMG Layout, Lists & Input Widgets",
+    "categoryId": "umg-widgets-extra",
+    "accent": "teal",
+    "module": "UMG",
+    "buildCs": "UMG",
+    "include": "Components/SizeBox.h",
+    "kind": "UContentWidget class",
+    "inherits": [
+      "UContentWidget",
+      "UPanelWidget",
+      "UWidget",
+      "UVisual",
+      "UObject"
+    ],
+    "children": [],
+    "oneLiner": "Single-child layout wrapper that enforces exact, minimum, or maximum width and height on its child widget.",
+    "overview": "Because UMG boxes (`UVerticalBox`, `UHorizontalBox`) normally size children to fit their text or stretch to fill leftover space, `USizeBox` is how you lock down exact dimensions—like a 140×140 Next Piece preview square, a uniform 240×48 menu button, or a minimum-width score column that never jitters when numbers grow from 90 to 10,000.",
+    "whenToUse": "Wrap any widget in a USizeBox when you need a fixed pixel width/height, a minimum size to prevent layout jitter, or a maximum width cap.",
+    "properties": [
+      {
+        "name": "WidthOverride",
+        "type": "float",
+        "desc": "Exact desired width in Slate units when bOverride_WidthOverride is enabled."
+      },
+      {
+        "name": "HeightOverride",
+        "type": "float",
+        "desc": "Exact desired height in Slate units when bOverride_HeightOverride is enabled."
+      },
+      {
+        "name": "MinDesiredWidth",
+        "type": "float",
+        "desc": "Lower bound on width so short labels never collapse a column."
+      }
+    ],
+    "lifecycle": [],
+    "functions": [
+      {
+        "name": "SetWidthOverride",
+        "signature": "void SetWidthOverride(float InWidthOverride)",
+        "summary": "Enables and sets an exact desired width for the Size Box and its child.",
+        "params": [
+          [
+            "InWidthOverride",
+            "Width in Slate units (DPI-scaled pixels)."
+          ]
+        ],
+        "blueprint": "Set Width Override",
+        "gotcha": "If the parent panel's slot is set to Fill or Stretch alignment, the parent may still expand the Size Box beyond WidthOverride—use Auto sizing and Left/Center/Right alignment to honor exact dimensions.",
+        "snippetTitle": "Lock a Next Piece preview container to a crisp 144×144 square",
+        "snippet": "PreviewSizeBox->SetWidthOverride(144.f);\nPreviewSizeBox->SetHeightOverride(144.f);"
+      },
+      {
+        "name": "SetHeightOverride",
+        "signature": "void SetHeightOverride(float InHeightOverride)",
+        "summary": "Enables and sets an exact desired height for the Size Box and its child.",
+        "params": [
+          [
+            "InHeightOverride",
+            "Height in Slate units."
+          ]
+        ],
+        "blueprint": "Set Height Override",
+        "gotcha": "Combine with VAlign_Center on a child UTextBlock inside a UButton to get uniform, clean 48px-tall menu buttons.",
+        "snippetTitle": "Enforce uniform 48px height on a menu button wrapper",
+        "snippet": "PlayButtonSizeBox->SetHeightOverride(48.f);"
+      },
+      {
+        "name": "SetMinDesiredWidth",
+        "signature": "void SetMinDesiredWidth(float InMinDesiredWidth)",
+        "summary": "Sets a minimum width floor so dynamic text (like scores or timers) never causes sibling UI to shift.",
+        "params": [
+          [
+            "InMinDesiredWidth",
+            "Minimum width in Slate units."
+          ]
+        ],
+        "blueprint": "Set Min Desired Width",
+        "gotcha": "Great for score readouts: the card starts wide enough for 6-digit scores and only expands if the number exceeds the floor.",
+        "snippetTitle": "Prevent the HUD card from resizing as the score climbs",
+        "snippet": "ScorePanelSizeBox->SetMinDesiredWidth(220.f);"
+      },
+      {
+        "name": "ClearWidthOverride",
+        "signature": "void ClearWidthOverride()",
+        "summary": "Removes the forced width override so the child returns to its natural desired width.",
+        "params": [],
+        "blueprint": "Clear Width Override",
+        "gotcha": "Calling ClearWidthOverride() resets bOverride_WidthOverride to false rather than setting width to 0.",
+        "snippetTitle": "Let a localized button expand naturally for longer language strings",
+        "snippet": "ConfirmButtonSizeBox->ClearWidthOverride();"
+      }
+    ]
+  },
+  {
+    "name": "USpacer",
+    "category": "UMG Layout, Lists & Input Widgets",
+    "categoryId": "umg-widgets-extra",
+    "accent": "teal",
+    "module": "UMG",
+    "buildCs": "UMG",
+    "include": "Components/Spacer.h",
+    "kind": "UWidget class",
+    "inherits": [
+      "UWidget",
+      "UVisual",
+      "UObject"
+    ],
+    "children": [],
+    "oneLiner": "Ultra-lightweight invisible widget that inserts fixed or flexible empty space between siblings in box layouts.",
+    "overview": "USpacer renders nothing and takes zero draw calls—its sole job is occupying layout space inside a `UVerticalBox` or `UHorizontalBox`. Give it a fixed `Size` (like `0 × 16`) for clean vertical breathing room between HUD sections, or set its slot size rule to `Fill` to push a right-aligned value all the way to the opposite edge of a row (just like CSS flexbox `justify-content: space-between`).",
+    "whenToUse": "Use USpacer inside UVerticalBox and UHorizontalBox layouts to create clean gaps or push left/right labels to opposite edges without nesting extra Canvas Panels.",
+    "properties": [
+      {
+        "name": "Size",
+        "type": "FVector2D",
+        "desc": "Fixed X/Y space reserved by the spacer when its parent slot uses Auto sizing."
+      }
+    ],
+    "lifecycle": [],
+    "functions": [
+      {
+        "name": "SetSize",
+        "signature": "void SetSize(FVector2D InSize)",
+        "summary": "Sets the fixed width and height of the invisible spacer in Slate units.",
+        "params": [
+          [
+            "InSize",
+            "Desired X/Y dimensions of the empty gap."
+          ]
+        ],
+        "blueprint": "Set Size",
+        "gotcha": "In a UVerticalBox, only the Y value matters for Auto spacing; in a UHorizontalBox, only X matters—unless you set the slot to Fill, which ignores Size and eats remaining space.",
+        "snippetTitle": "Add a 20px vertical gap between the score readout and Next Piece preview",
+        "snippet": "SectionSpacer->SetSize(FVector2D(0.f, 20.f));"
+      },
+      {
+        "name": "SetVisibility",
+        "signature": "virtual void SetVisibility(ESlateVisibility InVisibility)",
+        "summary": "Shows or collapses the spacer; Collapsed removes its reserved space completely.",
+        "params": [
+          [
+            "InVisibility",
+            "Collapsed removes the gap; Hidden keeps the gap; SelfHitTestInvisible is normal."
+          ]
+        ],
+        "blueprint": "Set Visibility",
+        "gotcha": "Always keep Spacers set to HitTestInvisible or SelfHitTestInvisible (never Visible) so they never accidentally block mouse clicks.",
+        "snippetTitle": "Collapse a spacer when the optional bonus panel below it is hidden",
+        "snippet": "BonusSpacer->SetVisibility(bShowBonus ? ESlateVisibility::HitTestInvisible : ESlateVisibility::Collapsed);"
+      },
+      {
+        "name": "GetDesiredSize",
+        "signature": "FVector2D GetDesiredSize() const",
+        "summary": "Returns the computed layout size of the spacer after the current Slate layout pass.",
+        "params": [],
+        "blueprint": "Get Desired Size",
+        "gotcha": "Desired size is only valid after Slate has run at least one layout pre-pass (not immediately inside NativeConstruct).",
+        "snippetTitle": "Inspect the spacer's current reserved gap in Slate units",
+        "snippet": "const FVector2D CurrentGap = SectionSpacer->GetDesiredSize();"
+      }
+    ]
+  },
+  {
+    "name": "UUniformGridPanel",
+    "category": "UMG Layout, Lists & Input Widgets",
+    "categoryId": "umg-widgets-extra",
+    "accent": "teal",
+    "module": "UMG",
+    "buildCs": "UMG",
+    "include": "Components/UniformGridPanel.h",
+    "kind": "UPanelWidget class",
+    "inherits": [
+      "UPanelWidget",
+      "UWidget",
+      "UVisual",
+      "UObject"
+    ],
+    "children": [],
+    "oneLiner": "Grid layout container where every row and column automatically shares the exact same cell size—ideal for Tetris previews, inventories, and tile boards.",
+    "overview": "Unlike `UGridPanel` (where each row and column can have a different size), `UUniformGridPanel` guarantees that every cell has identical width and height, with uniform padding between cells. It is the cleanest, fastest way to build a 4×4 Tetris Next Piece preview grid, a backpack inventory matrix, or a level-select tile screen in UMG.",
+    "whenToUse": "Use UUniformGridPanel whenever every cell in your grid should be identically sized—such as a 4×4 Tetromino preview, an inventory grid, or a character-select roster.",
+    "properties": [
+      {
+        "name": "SlotPadding",
+        "type": "FMargin",
+        "desc": "Uniform margin applied around every cell in the grid."
+      },
+      {
+        "name": "MinDesiredSlotWidth",
+        "type": "float",
+        "desc": "Minimum width for every column cell."
+      },
+      {
+        "name": "MinDesiredSlotHeight",
+        "type": "float",
+        "desc": "Minimum height for every row cell."
+      }
+    ],
+    "lifecycle": [],
+    "functions": [
+      {
+        "name": "AddChildToUniformGrid",
+        "signature": "UUniformGridSlot* AddChildToUniformGrid(UWidget* Content, int32 InRow = 0, int32 InColumn = 0)",
+        "summary": "Places a child widget at the specified zero-based (Row, Column) coordinate and returns its UUniformGridSlot.",
+        "params": [
+          [
+            "Content",
+            "Child widget to place in the cell."
+          ],
+          [
+            "InRow",
+            "Zero-based row index (top to bottom)."
+          ],
+          [
+            "InColumn",
+            "Zero-based column index (left to right)."
+          ]
+        ],
+        "blueprint": "Add Child to Uniform Grid",
+        "gotcha": "Set both HorizontalAlignment(HAlign_Fill) and VerticalAlignment(VAlign_Fill) on the returned slot so UImage cells fill their square completely.",
+        "snippetTitle": "Build a 4×4 Next Piece preview grid of UImage tiles in NativeConstruct",
+        "snippet": "NextPieceGrid->ClearChildren();\nPreviewCells.Reset();\nfor (int32 Row = 0; Row < 4; ++Row)\n{\n    for (int32 Col = 0; Col < 4; ++Col)\n    {\n        UImage* Cell = WidgetTree->ConstructWidget<UImage>(UImage::StaticClass());\n        if (UUniformGridSlot* GridSlot = NextPieceGrid->AddChildToUniformGrid(Cell, Row, Col))\n        {\n            GridSlot->SetHorizontalAlignment(HAlign_Fill);\n            GridSlot->SetVerticalAlignment(VAlign_Fill);\n        }\n        PreviewCells.Add(Cell);\n    }\n}"
+      },
+      {
+        "name": "SetSlotPadding",
+        "signature": "void SetSlotPadding(FMargin InSlotPadding)",
+        "summary": "Sets the uniform gap margin applied around every cell in the grid.",
+        "params": [
+          [
+            "InSlotPadding",
+            "Margin in Slate units between adjacent grid cells."
+          ]
+        ],
+        "blueprint": "Set Slot Padding",
+        "gotcha": "A 2px SlotPadding creates crisp 4px gutters between adjacent colored tiles without needing per-cell borders.",
+        "snippetTitle": "Add crisp 2px gutters between Tetris preview tiles",
+        "snippet": "NextPieceGrid->SetSlotPadding(FMargin(2.f));"
+      },
+      {
+        "name": "SetMinDesiredSlotWidth",
+        "signature": "void SetMinDesiredSlotWidth(float InMinDesiredSlotWidth)",
+        "summary": "Sets the minimum pixel width enforced on every column in the uniform grid.",
+        "params": [
+          [
+            "InMinDesiredSlotWidth",
+            "Minimum cell width in Slate units."
+          ]
+        ],
+        "blueprint": "Set Min Desired Slot Width",
+        "gotcha": "Set both MinDesiredSlotWidth and MinDesiredSlotHeight to the same value (e.g. 28.f) to keep preview tiles perfectly square.",
+        "snippetTitle": "Keep every Next Piece preview cell at least 28×28 Slate units",
+        "snippet": "NextPieceGrid->SetMinDesiredSlotWidth(28.f);\nNextPieceGrid->SetMinDesiredSlotHeight(28.f);"
+      },
+      {
+        "name": "SetMinDesiredSlotHeight",
+        "signature": "void SetMinDesiredSlotHeight(float InMinDesiredSlotHeight)",
+        "summary": "Sets the minimum pixel height enforced on every row in the uniform grid.",
+        "params": [
+          [
+            "InMinDesiredSlotHeight",
+            "Minimum cell height in Slate units."
+          ]
+        ],
+        "blueprint": "Set Min Desired Slot Height",
+        "gotcha": "Always pair with SetMinDesiredSlotWidth when displaying square icons or puzzle blocks.",
+        "snippetTitle": "Resize inventory grid cells for compact vs. large UI scale",
+        "snippet": "InventoryGrid->SetMinDesiredSlotHeight(bCompactMode ? 48.f : 64.f);"
+      }
+    ]
+  },
+  {
+    "name": "UWidgetBlueprintLibrary",
+    "category": "UMG Layout, Lists & Input Widgets",
+    "categoryId": "umg-widgets-extra",
+    "accent": "teal",
+    "module": "UMG",
+    "buildCs": "UMG",
+    "include": "Blueprint/WidgetBlueprintLibrary.h",
+    "kind": "UBlueprintFunctionLibrary class",
+    "inherits": [
+      "UBlueprintFunctionLibrary",
+      "UObject"
+    ],
+    "children": [],
+    "oneLiner": "Static UMG utility library for switching UI/Game input modes, querying active viewport widgets, and restoring keyboard focus.",
+    "overview": "UWidgetBlueprintLibrary exposes static helper functions shared by both Blueprints and C++ for common UMG plumbing—especially switching cleanly between `UI Only`, `Game Only`, and `Game And UI` input modes, locating active `UUserWidget` instances by class, and resetting focus back to the game viewport so keyboard controls never get stuck on a clicked button.",
+    "whenToUse": "Use UWidgetBlueprintLibrary whenever you open/close menus, switch between mouse-driven UI and gameplay controls, or need to find existing viewport widgets cleanly.",
+    "properties": [],
+    "lifecycle": [],
+    "functions": [
+      {
+        "name": "SetInputMode_UIOnlyEx",
+        "signature": "static void SetInputMode_UIOnlyEx(APlayerController* PlayerController, UWidget* InWidgetToFocus = nullptr, EMouseLockMode InMouseLockMode = EMouseLockMode::DoNotLock, bool bFlushInput = false)",
+        "summary": "Routes all keyboard and mouse input exclusively to UMG UI widgets (ideal for Title, Pause, and Game Over menus).",
+        "params": [
+          [
+            "PlayerController",
+            "Target local player controller."
+          ],
+          [
+            "InWidgetToFocus",
+            "Optional widget (such as a Play/Resume button) to receive immediate focus."
+          ],
+          [
+            "InMouseLockMode",
+            "Mouse viewport lock behavior."
+          ],
+          [
+            "bFlushInput",
+            "If true, clears any held gameplay keys so movement doesn't stick."
+          ]
+        ],
+        "blueprint": "Set Input Mode UI Only",
+        "gotcha": "Remember to also call PlayerController->SetShowMouseCursor(true) so the player can see their cursor, and note that Enhanced Input actions won't fire in pure UIOnly mode (override NativeOnKeyDown on your menu widget if you want Esc to unpause).",
+        "snippetTitle": "Switch to mouse-driven UI mode when opening the Pause or Game Over menu",
+        "snippet": "UWidgetBlueprintLibrary::SetInputMode_UIOnlyEx(this, MenuWidget->GetPrimaryButton(), EMouseLockMode::DoNotLock, true);\nSetShowMouseCursor(true);"
+      },
+      {
+        "name": "SetInputMode_GameOnly",
+        "signature": "static void SetInputMode_GameOnly(APlayerController* PlayerController, bool bFlushInput = false)",
+        "summary": "Returns full keyboard and mouse control to gameplay and clears UI widget focus.",
+        "params": [
+          [
+            "PlayerController",
+            "Target local player controller."
+          ],
+          [
+            "bFlushInput",
+            "If true, flushes buffered keys during the transition."
+          ]
+        ],
+        "blueprint": "Set Input Mode Game Only",
+        "gotcha": "Always pair with SetShowMouseCursor(false) and SetFocusToGameViewport() if a button was just clicked so arrow keys/WASD work immediately without requiring an extra viewport click!",
+        "snippetTitle": "Return crisp keyboard control to Tetris gameplay when Play or Resume is clicked",
+        "snippet": "UWidgetBlueprintLibrary::SetInputMode_GameOnly(this, true);\nUWidgetBlueprintLibrary::SetFocusToGameViewport();\nSetShowMouseCursor(false);"
+      },
+      {
+        "name": "SetInputMode_GameAndUIEx",
+        "signature": "static void SetInputMode_GameAndUIEx(APlayerController* PlayerController, UWidget* InWidgetToFocus = nullptr, EMouseLockMode InMouseLockMode = EMouseLockMode::DoNotLock, bool bHideCursorDuringCapture = true, bool bFlushInput = false)",
+        "summary": "Allows both gameplay input (such as Enhanced Input Pause/Move keys) and clickable UMG buttons to work simultaneously.",
+        "params": [
+          [
+            "PlayerController",
+            "Target local player controller."
+          ],
+          [
+            "InWidgetToFocus",
+            "Optional widget to focus initially."
+          ],
+          [
+            "InMouseLockMode",
+            "Mouse viewport lock behavior."
+          ],
+          [
+            "bHideCursorDuringCapture",
+            "Whether dragging hides the cursor."
+          ],
+          [
+            "bFlushInput",
+            "Whether to clear held keys."
+          ]
+        ],
+        "blueprint": "Set Input Mode Game And UI",
+        "gotcha": "Ideal for pause overlays where you want BOTH clicking Resume with the mouse AND pressing Esc/P via Enhanced Input to unpause!",
+        "snippetTitle": "Keep Esc/P pause toggle working while the pause menu buttons are clickable",
+        "snippet": "UWidgetBlueprintLibrary::SetInputMode_GameAndUIEx(this, MenuWidget, EMouseLockMode::DoNotLock, false);\nSetShowMouseCursor(true);"
+      },
+      {
+        "name": "GetAllWidgetsOfClass",
+        "signature": "static void GetAllWidgetsOfClass(UObject* WorldContextObject, TArray<UUserWidget*>& FoundWidgets, TSubclassOf<UUserWidget> WidgetClass, bool TopLevelOnly = true)",
+        "summary": "Finds all active UUserWidget instances of a given class in the current world.",
+        "params": [
+          [
+            "WorldContextObject",
+            "Any UObject in the world (such as this)."
+          ],
+          [
+            "FoundWidgets",
+            "Output array populated with matching widgets."
+          ],
+          [
+            "WidgetClass",
+            "Widget class to search for."
+          ],
+          [
+            "TopLevelOnly",
+            "True to search only viewport-root widgets (faster)."
+          ]
+        ],
+        "blueprint": "Get All Widgets Of Class",
+        "gotcha": "Don't call this every Tick—cache your widget pointers on your PlayerController or HUD instead, and use GetAllWidgetsOfClass only for debugging or one-off cleanup.",
+        "snippetTitle": "Remove any stale pause menus before restarting a match",
+        "snippet": "TArray<UUserWidget*> Menus;\nUWidgetBlueprintLibrary::GetAllWidgetsOfClass(this, Menus, UTetrisMenuWidget::StaticClass(), true);\nfor (UUserWidget* Menu : Menus)\n{\n    Menu->RemoveFromParent();\n}"
       }
     ]
   }
