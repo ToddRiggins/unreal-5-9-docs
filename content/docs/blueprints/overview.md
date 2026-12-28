@@ -266,4 +266,6 @@ Epic has announced that Unreal Engine 6 will not include Blueprints or the Actor
 
 - [Blueprint Language Fundamentals](doc:blueprints/language-fundamentals) — wires, variables, flow control, casting, interfaces, and dispatchers.
 - [Hands-On: Build a HUD with UMG & Blueprints](doc:blueprints/hands-on-hud) — put Widget Blueprints to work.
+- [Using C++ and Blueprints Together (Hybrid Workflow)](doc:cpp/cpp-and-blueprints-together) — practical C++ base → Blueprint child patterns, two-way calls, UMG `BindWidget`, and Core Redirects.
+- [How C++ & Blueprints Compile Into a Build](doc:build/how-cpp-and-blueprints-compile) — how Blueprint graphs compile into VM bytecode, get stripped during cooking, and call into native C++.
 - [Play In Editor, Simulation & Debugging](doc:editor/play-in-editor) — the testing workflow referenced above.

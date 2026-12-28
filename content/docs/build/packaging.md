@@ -183,4 +183,4 @@ Because **Project > Description** fields are informational and do not automatica
 | Output much larger than expected | Debug files shipped, non-Shipping config, excess content | Build Shipping, archive with `-nodebuginfo`, audit references and compression. |
 | "Packaging Failed" popup | Real error is in the log | Open **Show Output Log** or **Message Log > Packaging Results** and read from the first error. |
 
-A package is only the last step of verification—run your automated smoke tests against it. Continue with [Automation & Testing](doc:build/automation-testing), [Packaging for WebAssembly](doc:build/web-export), and [Debugging & Common Errors](doc:build/debugging-troubleshooting).
+A package is only the last step of verification—run your automated smoke tests against it. Continue with [How C++ & Blueprints Compile Into a Build](doc:build/how-cpp-and-blueprints-compile), [Automation & Testing](doc:build/automation-testing), [Packaging for WebAssembly](doc:build/web-export), and [Debugging & Common Errors](doc:build/debugging-troubleshooting).

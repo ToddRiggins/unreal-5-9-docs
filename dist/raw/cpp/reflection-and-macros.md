@@ -387,4 +387,4 @@ UHT runs before the C++ compiler. Fix UHT errors first; compiler errors often di
 - `BlueprintImplementableEvent` has no C++ implementation; `BlueprintNativeEvent` needs a C++ `_Implementation`.
 - RPCs need a replicated actor and correct ownership; a `Server` RPC on an unowned actor is dropped.
 
-Continue to [UObject, AActor, Components & Lifecycle](doc/cpp/architecture-and-lifecycle) and [Delegates, Interfaces & Subsystems](doc/cpp/delegates-interfaces). The [C++ API Guide & API Explorer](doc/reference/api-guide) shows how to look up exact 5.9 signatures and headers.
+Continue to [Using C++ and Blueprints Together](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/cpp-and-blueprints-together/), [How C++ & Blueprints Compile Into a Build](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/how-cpp-and-blueprints-compile/), [UObject, AActor, Components & Lifecycle](doc/cpp/architecture-and-lifecycle), and [Delegates, Interfaces & Subsystems](doc/cpp/delegates-interfaces). The [C++ API Guide & API Explorer](doc/reference/api-guide) shows how to look up exact 5.9 signatures and headers.

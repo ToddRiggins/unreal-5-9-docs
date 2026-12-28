@@ -1,4 +1,4 @@
-// Master Class & Module Reference Registry (Waves 1–7 plus Learning Path Essentials — 320 Core UE 5.9 Classes)
+// Master Class & Module Reference Registry (Waves 1–7 plus Learning Path & Reflection Essentials — 328 Core UE 5.9 Classes)
 import { MODULES } from './modules.mjs';
 import { CORE_ACTORS } from './core-actors.mjs';
 import { COMPONENTS_BASE } from './components-base.mjs';
@@ -44,6 +44,7 @@ import { RENDERING_MATERIALS_EXTRA } from './rendering-materials-extra.mjs';
 import { AUDIO_INPUT_LOCALIZATION } from './audio-input-localization.mjs';
 import { EDITOR_ASSETS_VALIDATION } from './editor-assets-validation.mjs';
 import { LEARNING_PATH_ESSENTIALS } from './learning-path-essentials.mjs';
+import { REFLECTION_COMPILATION } from './reflection-compilation.mjs';
 
 export { MODULES };
 
@@ -92,6 +93,7 @@ export const CLASS_CATEGORIES = [
   { id: 'audio-input-localization', label: 'Audio Mixing, Localization & Core Utilities', accent: 'indigo' },
   { id: 'editor-assets-validation', label: 'Editor Subsystems, Asset Registry & Validation', accent: 'pink' },
   { id: 'learning-path-essentials', label: 'Learning Path Essentials', accent: 'emerald' },
+  { id: 'reflection-compilation', label: 'Reflection, Compilation & Blueprint Interop', accent: 'indigo' },
 ];
 
 export const CLASSES = [
@@ -139,6 +141,7 @@ export const CLASSES = [
   ...AUDIO_INPUT_LOCALIZATION,
   ...EDITOR_ASSETS_VALIDATION,
   ...LEARNING_PATH_ESSENTIALS,
+  ...REFLECTION_COMPILATION,
 ];
 
 export const CLASS_BY_NAME = new Map(CLASSES.map((c) => [c.name, c]));

@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How C++ &amp; Blueprints Compile Into a Build — Unreal 5.9 Docs</title>
+<meta name="description" content="End-to-end UE 5.9 guide showing how C++ (UHT, UBT, DLLs vs monolithic exe) and Blueprints (Kismet compiler, UBlueprintGeneratedClass bytecode, cooking, IoStore) compile into a shipped game.">
+<meta name="theme-color" content="#060916">
+<link rel="canonical" href="https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/how-cpp-and-blueprints-compile/">
+<meta property="og:site_name" content="Unreal 5.9 Docs">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How C++ &amp; Blueprints Compile Into a Build — Unreal 5.9 Docs">
+<meta property="og:description" content="End-to-end UE 5.9 guide showing how C++ (UHT, UBT, DLLs vs monolithic exe) and Blueprints (Kismet compiler, UBlueprintGeneratedClass bytecode, cooking, IoStore) compile into a shipped game.">
+<meta property="og:url" content="https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/how-cpp-and-blueprints-compile/">
+<meta property="og:image" content="https://toddriggins.github.io/unreal-5-9-docs/dist/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Unreal Engine 5.9 Docs — a clean, searchable field manual">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How C++ &amp; Blueprints Compile Into a Build — Unreal 5.9 Docs">
+<meta name="twitter:description" content="End-to-end UE 5.9 guide showing how C++ (UHT, UBT, DLLs vs monolithic exe) and Blueprints (Kismet compiler, UBlueprintGeneratedClass bytecode, cooking, IoStore) compile into a shipped game.">
+<meta name="twitter:image" content="https://toddriggins.github.io/unreal-5-9-docs/dist/assets/img/og-card.png">
+<link rel="manifest" href="/unreal-5-9-docs/manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../../assets/img/icon-192.png">
+<link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+<link rel="alternate" type="application/rss+xml" title="Unreal Engine 5.9 Docs — News &amp; Updates" href="/unreal-5-9-docs/feed.xml">
+<script>try{var t=localStorage.getItem('ue59-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="preload" href="../../../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/site.css?v=62f81f4b">
+
+</head>
+<body data-search-v="203f7d3a" data-page="doc" data-root="../../../">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn nav-toggle" id="nav-toggle" aria-label="Open documentation navigation" aria-controls="sidebar" aria-expanded="false"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" /></svg></button>
+    <a class="brand" href="../../../index.html" aria-label="Unreal 5.9 Docs home">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.5v8.2C5 16.6 7.9 20 12 20s7-3.4 7-7.3V4.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M9.2 8.2v4.4c0 1.6.9 2.7 2.3 3.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".72"/><circle cx="18.4" cy="5.1" r="1.7" fill="currentColor"/></svg></span>
+      <span class="brand-text">Unreal 5.9 <small>Docs</small></span>
+    </a>
+    <span class="version-pill" title="Version 5.9.0, released December 10, 2026"><span class="dot"></span>v5.9.0 · Dec 10, 2026</span>
+    <nav class="top-links" aria-label="Primary">
+      <a class="top-link active" href="../../../index.html">Documentation</a>
+      <a class="top-link" href="../../../api/classes/index.html">Browse Class &amp; Module Reference</a>
+      <a class="top-link" href="../../../api/index.html">API Explorer</a>
+      <a class="top-link" href="../../../learn/index.html">Learning Paths</a>
+      <a class="top-link" href="../../../docs/release/whats-new-5-9/index.html">What's New</a>
+      <a class="top-link" href="../../../history/index.html">News &amp; History</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-trigger" type="button" data-search-open aria-label="Search documentation and API">
+        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg><span>Search docs, API…</span><kbd>Ctrl K</kbd>
+      </button>
+      <button class="icon-btn theme-toggle" type="button" id="theme-toggle" aria-label="Toggle color theme" title="Toggle dark / light theme">
+        <svg class="icon icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" /></svg><svg class="icon icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page-shell" style="padding-top:0">
+<div class="app-layout">
+<aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+  <div class="sidebar-head">
+    <span class="sidebar-title">Documentation</span>
+    <button class="icon-btn sidebar-close" id="sidebar-close" aria-label="Close navigation"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></svg></button>
+  </div>
+  <div class="sidebar-search">
+    <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg>
+    <input class="sidebar-filter" id="sidebar-filter" type="search" placeholder="Filter 86 guides…" aria-label="Filter navigation" autocomplete="off">
+  </div>
+  <nav aria-label="Guides">
+    <details class="nav-section accent-cyan" data-nav-section="start" open>
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+  <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" />
+  <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" />
+  <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" /></svg></span>
+        <span class="nav-label">Getting Started</span>
+        <span class="nav-count">6</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/start/overview/index.html" data-slug="start/overview">Start Here: Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/start/install-setup/index.html" data-slug="start/install-setup">Install &amp; Set Up Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/start/editor-tour/index.html" data-slug="start/editor-tour">Unreal Editor Tour &amp; Viewport Controls<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/start/first-project/index.html" data-slug="start/first-project">Create Your First 5.9 Project<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/start/end-to-end-mini-game/index.html" data-slug="start/end-to-end-mini-game">End-to-End Mini-Game: Blank Project to Packaged Build<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/start/learning-paths/index.html" data-slug="start/learning-paths">Learning Paths<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-emerald" data-nav-section="tutorials">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2" />
+  <rect x="14" y="2" width="8" height="8" rx="1" /></svg></span>
+        <span class="nav-label">Build-a-Game Tutorials</span>
+        <span class="nav-count">1</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/tutorials/build-tetris-cpp-umg/index.html" data-slug="tutorials/build-tetris-cpp-umg">Build Tetris (C++ &amp; UMG)<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-fuchsia" data-nav-section="release">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" /></svg></span>
+        <span class="nav-label">5.9 Release</span>
+        <span class="nav-count">4</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/release/whats-new-5-9/index.html" data-slug="release/whats-new-5-9">What's New in Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/release/release-notes/index.html" data-slug="release/release-notes">Unreal Engine 5.9 Release Notes Digest<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/release/migration-5-8-to-5-9/index.html" data-slug="release/migration-5-8-to-5-9">Migrating to 5.9: Upgrade Checklist &amp; Breaking Changes<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/release/upgrade-5-8-to-5-9/index.html" data-slug="release/upgrade-5-8-to-5-9">5.8 → 5.9 Checklist<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-violet" data-nav-section="editor">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1" />
+  <rect width="7" height="5" x="14" y="3" rx="1" />
+  <rect width="7" height="9" x="14" y="12" rx="1" />
+  <rect width="7" height="5" x="3" y="16" rx="1" /></svg></span>
+        <span class="nav-label">Unreal Editor</span>
+        <span class="nav-count">8</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/editor/content-browser-assets/index.html" data-slug="editor/content-browser-assets">Content Browser &amp; Asset Management<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/actors-levels-outliner/index.html" data-slug="editor/actors-levels-outliner">Actors, Levels &amp; the Outliner<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/play-in-editor/index.html" data-slug="editor/play-in-editor">Play In Editor, Simulation &amp; Debugging<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/python-scripting/index.html" data-slug="editor/python-scripting">Editor Automation with Python<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/unreal-assistant-mcp/index.html" data-slug="editor/unreal-assistant-mcp">Unreal Assistant &amp; Unreal MCP<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/unreal-canvas/index.html" data-slug="editor/unreal-canvas">Unreal Canvas<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/lore-version-control/index.html" data-slug="editor/lore-version-control">Lore Version Control &amp; Workflow<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/editor/asset-import-modeling/index.html" data-slug="editor/asset-import-modeling">3D Asset Import &amp; In-Editor Modeling Tools<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-amber" data-nav-section="blueprints">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2" />
+  <path d="M7 11v4a2 2 0 0 0 2 2h4" />
+  <rect width="8" height="8" x="13" y="13" rx="2" /></svg></span>
+        <span class="nav-label">Blueprints</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/blueprints/overview/index.html" data-slug="blueprints/overview">Blueprints Overview &amp; Editor<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/language-fundamentals/index.html" data-slug="blueprints/language-fundamentals">Blueprint Language Fundamentals<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/advanced-patterns/index.html" data-slug="blueprints/advanced-patterns">Advanced Blueprint Patterns<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/hands-on-hud/index.html" data-slug="blueprints/hands-on-hud">Hands-On: Build a HUD with UMG &amp; Blueprints<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/blueprints/hands-on-interaction/index.html" data-slug="blueprints/hands-on-interaction">Hands-On: A Reusable Interaction System<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-blue" data-nav-section="cpp">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1" />
+  <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1" /></svg></span>
+        <span class="nav-label">C++ Programming</span>
+        <span class="nav-count">9</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/cpp/getting-started/index.html" data-slug="cpp/getting-started">C++ Getting Started in UE 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/reflection-and-macros/index.html" data-slug="cpp/reflection-and-macros">Reflection: UCLASS, UPROPERTY, UFUNCTION &amp; UHT<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/architecture-and-lifecycle/index.html" data-slug="cpp/architecture-and-lifecycle">UObject, AActor, Components &amp; Lifecycle<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/strings-containers-memory/index.html" data-slug="cpp/strings-containers-memory">Strings, Containers &amp; Memory<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/delegates-interfaces/index.html" data-slug="cpp/delegates-interfaces">Delegates, Interfaces &amp; Subsystems<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/cookbook/index.html" data-slug="cpp/cookbook">C++ Cookbook: Recipes for Gameplay<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/build-debugging/index.html" data-slug="cpp/build-debugging">Build Rules, Modules &amp; Debugging<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/performance-style/index.html" data-slug="cpp/performance-style">C++ Style &amp; Performance<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/cpp/cpp-and-blueprints-together/index.html" data-slug="cpp/cpp-and-blueprints-together">C++ &amp; Blueprints Together<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-emerald" data-nav-section="gameplay">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11" />
+  <line x1="8" x2="8" y1="9" y2="13" />
+  <line x1="15" x2="15.01" y1="12" y2="12" />
+  <line x1="18" x2="18.01" y1="10" y2="10" />
+  <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5" /></svg></span>
+        <span class="nav-label">Gameplay Systems</span>
+        <span class="nav-count">12</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/gameplay/framework/index.html" data-slug="gameplay/framework">Gameplay Framework<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/enhanced-input/index.html" data-slug="gameplay/enhanced-input">Enhanced Input in 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/ability-system/index.html" data-slug="gameplay/ability-system">Gameplay Ability System (GAS)<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/save-load/index.html" data-slug="gameplay/save-load">Saving &amp; Loading<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/networking/index.html" data-slug="gameplay/networking">Multiplayer &amp; Networking<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/epic-online-services/index.html" data-slug="gameplay/epic-online-services">Epic Online Services (EOS)<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/physics-collision/index.html" data-slug="gameplay/physics-collision">Physics &amp; Collision<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/ai-navigation/index.html" data-slug="gameplay/ai-navigation">AI, Behavior Trees &amp; Navigation<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/state-tree-mass/index.html" data-slug="gameplay/state-tree-mass">StateTree, Mass &amp; Mass Characters<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/data-assets-tables/index.html" data-slug="gameplay/data-assets-tables">Data Assets, Data Tables &amp; Asset Manager<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/cameras-cine-camera/index.html" data-slug="gameplay/cameras-cine-camera">Cameras &amp; Cine Camera<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/blueprint-cpp-cookbook/index.html" data-slug="gameplay/blueprint-cpp-cookbook">Blueprint ↔ C++ Cookbook<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-pink" data-nav-section="rendering">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m14.31 8 5.74 9.94" />
+  <path d="M9.69 8h11.48" />
+  <path d="m7.38 12 5.74-9.94" />
+  <path d="M9.69 16 3.95 6.06" />
+  <path d="M14.31 16H2.83" />
+  <path d="m16.62 12-5.74 9.94" /></svg></span>
+        <span class="nav-label">Rendering &amp; VFX</span>
+        <span class="nav-count">9</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/rendering/overview/index.html" data-slug="rendering/overview">How Unreal Engine 5.9 Renders a Frame<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/lumen/index.html" data-slug="rendering/lumen">Lumen Global Illumination &amp; Reflections<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/nanite/index.html" data-slug="rendering/nanite">Nanite Virtualized Geometry<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/materials/index.html" data-slug="rendering/materials">Materials &amp; Substrate<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/lighting-postprocess/index.html" data-slug="rendering/lighting-postprocess">Lighting, Atmosphere &amp; Post Process<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/niagara/index.html" data-slug="rendering/niagara">Niagara Visual Effects<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/gaussian-splats/index.html" data-slug="rendering/gaussian-splats">Gaussian Splats in 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/web-rendering/index.html" data-slug="rendering/web-rendering">Web Export &amp; the WebGPU Renderer<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/rendering/chaos-cloth-groom/index.html" data-slug="rendering/chaos-cloth-groom">Chaos Destruction, Cloth &amp; Groom (Hair)<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-orange" data-nav-section="animation">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.296 3.464 3.02 3.956" />
+  <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z" />
+  <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+  <path d="m6.18 5.276 3.1 3.899" /></svg></span>
+        <span class="nav-label">Animation &amp; Film</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/animation/overview/index.html" data-slug="animation/overview">Animation Pipeline Overview<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/animation-blueprints/index.html" data-slug="animation/animation-blueprints">Animation Blueprints &amp; State Machines<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/sequencer/index.html" data-slug="animation/sequencer">Sequencer &amp; Cinematics<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/control-rig-metahuman/index.html" data-slug="animation/control-rig-metahuman">Control Rig, MetaHuman &amp; GaiA<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/animation/skeletal-mesh/index.html" data-slug="animation/skeletal-mesh">Skeletal Mesh Pipeline &amp; 5.9 Updates<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-teal" data-nav-section="audio-ui">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10v3" />
+  <path d="M6 6v11" />
+  <path d="M10 3v18" />
+  <path d="M14 8v7" />
+  <path d="M18 5v13" />
+  <path d="M22 10v3" /></svg></span>
+        <span class="nav-label">Audio &amp; UI</span>
+        <span class="nav-count">4</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/audio-ui/audio/index.html" data-slug="audio-ui/audio">Audio Mixer, Cues &amp; Modulation<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/audio-ui/metasounds/index.html" data-slug="audio-ui/metasounds">MetaSounds<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/audio-ui/umg-slate/index.html" data-slug="audio-ui/umg-slate">UMG, Slate &amp; Common UI<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/audio-ui/viewmodel-commonui/index.html" data-slug="audio-ui/viewmodel-commonui">UMG ViewModel &amp; In-World Widgets in 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-lime" data-nav-section="world">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.557 12.585 3.161 3.1a1 1 0 0 0 1.475-.082l1.835-2.248a1 1 0 0 1 1.49-.068l1.407 1.438a1 1 0 0 0 1.347.076l3.821-3.114" />
+  <path d="M9.895 2.553a1 1 0 0 0-1.777-.021l-.06.135-6 17A1 1 0 0 0 3.001 21h18a1 1 0 0 0 .941-1.336l-5-14a1 1 0 0 0-1.717-.296l-1.208 1.993a1 1 0 0 1-1.752-.067z" /></svg></span>
+        <span class="nav-label">World Building</span>
+        <span class="nav-count">5</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/world/world-partition/index.html" data-slug="world/world-partition">World Partition, Streaming &amp; Data Layers<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/landscape-foliage/index.html" data-slug="world/landscape-foliage">Landscape &amp; Foliage<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/pcg/index.html" data-slug="world/pcg">Procedural Content Generation (PCG)<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/instancing-large-worlds/index.html" data-slug="world/instancing-large-worlds">Instancing &amp; Large Worlds<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/world/virtual-production/index.html" data-slug="world/virtual-production">Virtual Production &amp; Movie Render Graph<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-red" data-nav-section="build" open>
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V12" />
+  <path d="m16 17 2 2 4-4" />
+  <path d="M21 11.127V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.32-.753" />
+  <path d="M3.29 7 12 12l8.71-5" />
+  <path d="m7.5 4.27 8.997 5.148" /></svg></span>
+        <span class="nav-label">Build &amp; Ship</span>
+        <span class="nav-count">9</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/build/packaging/index.html" data-slug="build/packaging">Packaging, Cooking &amp; Shipping<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/web-export/index.html" data-slug="build/web-export">Packaging for WebAssembly<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/automation-testing/index.html" data-slug="build/automation-testing">Automation &amp; Testing<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/profiling-insights/index.html" data-slug="build/profiling-insights">Profiling with Unreal Insights<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/debugging-troubleshooting/index.html" data-slug="build/debugging-troubleshooting">Debugging &amp; Common Errors<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/mobile-xr/index.html" data-slug="build/mobile-xr">Mobile &amp; XR (OpenXR) Development<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/localization/index.html" data-slug="build/localization">Localization &amp; Internationalization<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/troubleshooting-matrix/index.html" data-slug="build/troubleshooting-matrix">Troubleshooting Matrix<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link active" href="../../../docs/build/how-cpp-and-blueprints-compile/index.html" data-slug="build/how-cpp-and-blueprints-compile">How C++ &amp; Blueprints Compile<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+<details class="nav-section accent-indigo" data-nav-section="reference">
+      <summary>
+        <span class="nav-ico"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1" />
+  <path d="M7 3v18" />
+  <path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z" /></svg></span>
+        <span class="nav-label">Reference</span>
+        <span class="nav-count">9</span>
+        <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </summary>
+      <ul class="nav-pages">
+        <li><a class="nav-link" href="../../../docs/reference/api-guide/index.html" data-slug="reference/api-guide">C++ API Guide &amp; API Explorer<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/shortcuts/index.html" data-slug="reference/shortcuts">Keyboard Shortcuts for Unreal Engine 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/understanding-engine-symbols/index.html" data-slug="reference/understanding-engine-symbols">Understanding Unreal's 64,000 Engine Symbols<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/console-commands-cvars/index.html" data-slug="reference/console-commands-cvars">Console Commands &amp; CVars for UE 5.9<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/cvar-console-finder/index.html" data-slug="reference/cvar-console-finder">CVar &amp; Command Finder<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/glossary/index.html" data-slug="reference/glossary">Unreal Engine 5.9 Glossary<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/sources-and-gaps/index.html" data-slug="reference/sources-and-gaps">Sources, Methodology &amp; Coverage Gaps<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/blueprint-node-reference/index.html" data-slug="reference/blueprint-node-reference">Blueprint Node Quick Reference<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/reference/when-to-use-what/index.html" data-slug="reference/when-to-use-what">When to Use What<span class="read-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </details>
+  </nav>
+  <div class="sidebar-foot">
+    <strong>Unreal Engine 5.9.0</strong>
+    <p>Released December 10, 2026. Built from Epic’s 5.9 docs, release notes, and the locally installed engine.</p>
+    <a href="../../../docs/reference/sources-and-gaps/index.html">Sources &amp; coverage gaps <svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a>
+    <a class="sidebar-foot-history" href="../../../history/index.html"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18h-5" />
+  <path d="M18 14h-8" />
+  <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2" />
+  <rect width="8" height="4" x="10" y="6" rx="1" /></svg> News &amp; update history</a>
+  </div>
+</aside>
+<div class="sidebar-scrim" id="sidebar-scrim"></div>
+<div class="docs-main">
+<div class="reading-progress"><span id="reading-progress-bar"></span></div>
+<div class="doc-layout">
+<article class="doc accent-red" data-slug="build/how-cpp-and-blueprints-compile">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../../index.html">Docs</a><svg class="icon sep" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+    <a href="../../../docs/build/packaging/index.html">Build &amp; Ship</a><svg class="icon sep" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+    <span class="current">How C++ &amp; Blueprints Compile Into a Build</span>
+  </nav>
+  <header class="doc-header">
+    <div class="doc-eyebrow"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V12" />
+  <path d="m16 17 2 2 4-4" />
+  <path d="M21 11.127V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.32-.753" />
+  <path d="M3.29 7 12 12l8.71-5" />
+  <path d="m7.5 4.27 8.997 5.148" /></svg> Build &amp; Ship</div>
+    <h1>How C++ &amp; Blueprints Compile Into a Build</h1>
+    <p class="lead">End-to-end UE 5.9 guide showing how C++ (UHT, UBT, DLLs vs monolithic exe) and Blueprints (Kismet compiler, UBlueprintGeneratedClass bytecode, cooking, IoStore) compile into a shipped game.</p>
+    <div class="doc-meta">
+      <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" /></svg> 7 min read</span>
+      <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" /></svg> 1,551 words</span>
+      <span class="meta-pill">Intermediate</span>
+      <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
+  <path d="M16 2v3" />
+  <rect x="3" y="3" width="18" height="18" rx="2" />
+  <path d="M3 9h18" /></svg> Updated 2026-12-28</span>
+      <button class="copy-md-btn" type="button" data-copy-md="../../../raw/build/how-cpp-and-blueprints-compile.md" title="Copy this guide as clean Markdown for AI tools"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg> <span>Copy as Markdown</span></button>
+      <button class="copy-md-btn report-btn" type="button" data-report-open data-guide-title="How C++ &amp; Blueprints Compile Into a Build" data-guide-url="https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/how-cpp-and-blueprints-compile/" title="Report outdated info or suggest an edit for this guide" aria-haspopup="dialog"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" />
+  <path d="M12 15h.01" />
+  <path d="M12 7v4" /></svg> <span>Report / Suggest</span></button>
+      <button class="read-state-btn" type="button" data-mark-read="build/how-cpp-and-blueprints-compile"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" /></svg> <span>Mark as read</span></button>
+    </div>
+  </header>
+  <div class="prose" id="doc-content">
+<p>When you press <strong>Compile</strong> in Unreal Editor or <strong>Package Project</strong>, two very different compilation pipelines work together to produce your playable game: a <strong>native C++ pipeline</strong> (UHT + UBT + your platform C++ compiler) and a <strong>Blueprint bytecode pipeline</strong> (the Blueprint/Kismet compiler + Cooking + IoStore/Pak packaging). Understanding how both tracks work—and where they meet at runtime—makes build errors, Live Coding limits, and performance profiling immediately clear.</p>
+<p>Every Unreal Engine reflection and runtime class mentioned below links straight to its <a href="../../../api/classes/index.html">Class &amp; Module Reference</a> page.</p>
+<h2 id="classes-used-in-this-guide"><a class="heading-anchor" href="#classes-used-in-this-guide" aria-label="Link to Classes Used in This Guide">#</a>Classes Used in This Guide</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Unreal Engine Class</th>
+<th>Module</th>
+<th>Role in the Compilation Pipeline</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Root Object</strong></td>
+<td><a href="../../../api/classes/UObject/index.html">UObject</a></td>
+<td><code>CoreUObject</code></td>
+<td>Base class providing <code>ProcessEvent</code> and <code>ProcessInternal</code> for the Blueprint VM</td>
+</tr>
+<tr>
+<td><strong>Runtime Class</strong></td>
+<td><a href="../../../api/classes/UClass/index.html">UClass</a></td>
+<td><code>CoreUObject</code></td>
+<td>Reflection metadata + Class Default Object (CDO) generated for every C++ <code>UCLASS</code></td>
+</tr>
+<tr>
+<td><strong>Compiled Blueprint</strong></td>
+<td><a href="../../../api/classes/UBlueprintGeneratedClass/index.html">UBlueprintGeneratedClass</a></td>
+<td><code>Engine</code></td>
+<td>Runtime <code>UClass</code> emitted by the Blueprint compiler containing VM bytecode</td>
+</tr>
+<tr>
+<td><strong>Callable Function</strong></td>
+<td><a href="../../../api/classes/UFunction/index.html">UFunction</a></td>
+<td><code>CoreUObject</code></td>
+<td>Holds either a UHT-generated native C++ thunk or a Blueprint bytecode <code>Script</code> array</td>
+</tr>
+<tr>
+<td><strong>Struct &amp; Property Base</strong></td>
+<td><a href="../../../api/classes/UStruct/index.html">UStruct</a></td>
+<td><code>CoreUObject</code></td>
+<td>Owns reflected <code>FProperty</code> layouts used for serialization and Blueprint pins</td>
+</tr>
+<tr>
+<td><strong>Metadata Base</strong></td>
+<td><a href="../../../api/classes/UField/index.html">UField</a></td>
+<td><code>CoreUObject</code></td>
+<td>Stores UHT editor metadata (<code>DisplayName</code>, <code>ToolTip</code>) that is stripped during cooking</td>
+</tr>
+<tr>
+<td><strong>Asset Container</strong></td>
+<td><a href="../../../api/classes/UPackage/index.html">UPackage</a></td>
+<td><code>CoreUObject</code></td>
+<td>Represents a <code>.uasset</code>/<code>.umap</code> file on disk or a compiled <code>/Script/&lt;Module&gt;</code> C++ module</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="end-to-end-compilation-pipeline"><a class="heading-anchor" href="#end-to-end-compilation-pipeline" aria-label="Link to End-to-End Compilation Pipeline">#</a>End-to-End Compilation Pipeline</h2>
+<p>Both tracks run in parallel during development and converge in your final packaged build folder—native machine code in your executable, and cooked Blueprint bytecode + assets in your <code>.pak</code> / IoStore (<code>.ucas</code> + <code>.utoc</code>) containers:</p>
+<figure class="diagram-card" style="margin:1.5rem 0;padding:1rem;border-radius:14px;background:var(--surface);border:1px solid var(--border-strong);overflow-x:auto;">
+<svg viewBox="0 0 980 442" width="100%" role="img" aria-label="Unreal Engine 5.9 C++ and Blueprint end-to-end compilation pipeline diagram" style="display:block;min-width:720px;height:auto;font-family:var(--font-sans);">
+  <defs>
+    <marker id="pipe-arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--blue)"></path>
+    </marker>
+    <marker id="pipe-arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--amber)"></path>
+    </marker>
+    <marker id="pipe-arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--emerald)"></path>
+    </marker>
+  </defs>  <!-- Track A Header -->
+  <rect x="14" y="14" width="952" height="148" rx="12" fill="var(--surface-2)" stroke="var(--blue)" stroke-opacity="0.45" stroke-width="1.5"></rect>
+  <text x="30" y="38" fill="var(--blue)" font-size="13" font-weight="700" letter-spacing="0.04em">TRACK A — C++ NATIVE COMPILATION PIPELINE</text>  <!-- A1: Source -->
+  <rect x="30" y="52" width="150" height="92" rx="9" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2"></rect>
+  <text x="105" y="76" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">.h / .cpp Source</text>
+  <text x="105" y="96" text-anchor="middle" fill="var(--muted)" font-size="11">UCLASS / UPROPERTY</text>
+  <text x="105" y="112" text-anchor="middle" fill="var(--muted)" font-size="11">UFUNCTION macros</text>
+  <text x="105" y="128" text-anchor="middle" fill="var(--muted)" font-size="11">.Build.cs / .Target.cs</text>  <!-- A2: UHT -->
+  <line x1="180" y1="98" x2="214" y2="98" stroke="var(--blue)" stroke-width="2" marker-end="url(#pipe-arrow-blue)"></line>
+  <rect x="218" y="52" width="170" height="92" rx="9" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.4"></rect>
+  <text x="303" y="76" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">UnrealHeaderTool</text>
+  <text x="303" y="96" text-anchor="middle" fill="var(--muted)" font-size="11">Emits *.generated.h</text>
+  <text x="303" y="112" text-anchor="middle" fill="var(--muted)" font-size="11">&amp; *.gen.cpp reflection</text>
+  <text x="303" y="128" text-anchor="middle" fill="var(--muted)" font-size="11">+ BP VM thunks</text>  <!-- A3: UBT + Compiler -->
+  <line x1="388" y1="98" x2="422" y2="98" stroke="var(--blue)" stroke-width="2" marker-end="url(#pipe-arrow-blue)"></line>
+  <rect x="426" y="52" width="180" height="92" rx="9" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.4"></rect>
+  <text x="516" y="76" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">UBT + C++ Compiler</text>
+  <text x="516" y="96" text-anchor="middle" fill="var(--muted)" font-size="11">MSVC / Clang / Xcode</text>
+  <text x="516" y="112" text-anchor="middle" fill="var(--muted)" font-size="11">Resolves modules</text>
+  <text x="516" y="128" text-anchor="middle" fill="var(--muted)" font-size="11">&amp; links native code</text>  <!-- A4: Outputs -->
+  <line x1="606" y1="98" x2="640" y2="98" stroke="var(--blue)" stroke-width="2" marker-end="url(#pipe-arrow-blue)"></line>
+  <rect x="644" y="52" width="284" height="92" rx="9" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.6"></rect>
+  <text x="786" y="76" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">Native Machine Code</text>
+  <text x="786" y="97" text-anchor="middle" fill="var(--text-2)" font-size="11.5">Editor: Modular per-module DLLs / .so</text>
+  <text x="786" y="114" text-anchor="middle" fill="var(--text-2)" font-size="11.5">Packaged: Monolithic MyGame.exe</text>
+  <text x="786" y="131" text-anchor="middle" fill="var(--muted)" font-size="11">Registers /Script/MyGame UClass table</text>  <!-- Track B Header -->
+  <rect x="14" y="178" width="952" height="148" rx="12" fill="var(--surface-2)" stroke="var(--amber)" stroke-opacity="0.45" stroke-width="1.5"></rect>
+  <text x="30" y="202" fill="var(--amber)" font-size="13" font-weight="700" letter-spacing="0.04em">TRACK B — BLUEPRINT BYTECODE &amp; COOKING PIPELINE</text>  <!-- B1: uasset -->
+  <rect x="30" y="216" width="150" height="92" rx="9" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2"></rect>
+  <text x="105" y="240" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">Blueprint .uasset</text>
+  <text x="105" y="260" text-anchor="middle" fill="var(--muted)" font-size="11">Visual UEdGraph nodes</text>
+  <text x="105" y="276" text-anchor="middle" fill="var(--muted)" font-size="11">Wires, pins, comments</text>
+  <text x="105" y="292" text-anchor="middle" fill="var(--muted)" font-size="11">Component hierarchy</text>  <!-- B2: Kismet Compiler -->
+  <line x1="180" y1="262" x2="214" y2="262" stroke="var(--amber)" stroke-width="2" marker-end="url(#pipe-arrow-amber)"></line>
+  <rect x="218" y="216" width="170" height="92" rx="9" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.4"></rect>
+  <text x="303" y="240" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">Blueprint Compiler</text>
+  <text x="303" y="260" text-anchor="middle" fill="var(--muted)" font-size="11">Validates pins &amp; types</text>
+  <text x="303" y="276" text-anchor="middle" fill="var(--muted)" font-size="11">Builds UBlueprint-</text>
+  <text x="303" y="292" text-anchor="middle" fill="var(--muted)" font-size="11">GeneratedClass + VM ops</text>  <!-- B3: Cooking -->
+  <line x1="388" y1="262" x2="422" y2="262" stroke="var(--amber)" stroke-width="2" marker-end="url(#pipe-arrow-amber)"></line>
+  <rect x="426" y="216" width="180" height="92" rx="9" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.4"></rect>
+  <text x="516" y="240" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">Cooking (-run=Cook)</text>
+  <text x="516" y="260" text-anchor="middle" fill="var(--muted)" font-size="11">Strips UEdGraph nodes,</text>
+  <text x="516" y="276" text-anchor="middle" fill="var(--muted)" font-size="11">comments &amp; editor data</text>
+  <text x="516" y="292" text-anchor="middle" fill="var(--muted)" font-size="11">Keeps bytecode + CDO</text>  <!-- B4: Pak / IoStore -->
+  <line x1="606" y1="262" x2="640" y2="262" stroke="var(--amber)" stroke-width="2" marker-end="url(#pipe-arrow-amber)"></line>
+  <rect x="644" y="216" width="284" height="92" rx="9" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.6"></rect>
+  <text x="786" y="240" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">Cooked Containers</text>
+  <text x="786" y="261" text-anchor="middle" fill="var(--text-2)" font-size="11.5">IoStore (.ucas / .utoc) + .pak files</text>
+  <text x="786" y="278" text-anchor="middle" fill="var(--text-2)" font-size="11.5">Platform-ready assets &amp; BP bytecode</text>
+  <text x="786" y="295" text-anchor="middle" fill="var(--muted)" font-size="11">Loaded via Zen Storage / FPackageName</text>  <!-- Runtime convergence -->
+  <path d="M 928 98 L 948 98 L 948 342" fill="none" stroke="var(--emerald)" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#pipe-arrow-emerald)"></path>
+  <line x1="786" y1="308" x2="786" y2="342" stroke="var(--emerald)" stroke-width="2" marker-end="url(#pipe-arrow-emerald)"></line>  <rect x="14" y="346" width="952" height="82" rx="12" fill="var(--surface-2)" stroke="var(--emerald)" stroke-width="1.6"></rect>
+  <text x="34" y="371" fill="var(--emerald)" font-size="13" font-weight="700" letter-spacing="0.04em">PACKAGED GAME RUNTIME</text>
+  <text x="34" y="394" fill="var(--text)" font-size="12.5">Cooked <tspan font-weight="700">UBlueprintGeneratedClass</tspan> inherits directly from native C++ <tspan font-weight="700">UClass</tspan> in the unified reflection hierarchy.</text>
+  <text x="34" y="414" fill="var(--text-2)" font-size="12">Blueprint VM (<tspan font-family="var(--font-mono)" font-size="11.5">UObject::ProcessInternal</tspan>) executes bytecode &amp; invokes native C++ <tspan font-weight="700">UFUNCTION</tspan>s via UHT thunks.</text>
+</svg>
+<figcaption style="margin-top:0.65rem;font-size:0.86rem;color:var(--muted);text-align:center;">Track A compiles C++ into native machine code; Track B compiles Blueprint graphs into stripped VM bytecode. Both converge inside the packaged runtime.</figcaption>
+</figure><hr>
+<h2 id="1-track-a-how-c-compiles"><a class="heading-anchor" href="#1-track-a-how-c-compiles" aria-label="Link to 1. Track A — How C++ Compiles">#</a>1. Track A — How C++ Compiles</h2>
+<p>Standard C++ does not have built-in runtime reflection, garbage collection metadata, or Blueprint integration. Unreal Engine adds a two-stage frontend—<strong>UnrealHeaderTool (UHT)</strong> and <strong>UnrealBuildTool (UBT)</strong>—in front of your native compiler (MSVC on Windows, Clang on Linux/consoles, Xcode Clang on macOS).</p>
+<h3 id="step-1-unrealheadertool-uht-generates-reflection-code"><a class="heading-anchor" href="#step-1-unrealheadertool-uht-generates-reflection-code" aria-label="Link to Step 1: UnrealHeaderTool (UHT) Generates Reflection Code">#</a>Step 1: UnrealHeaderTool (UHT) Generates Reflection Code</h3>
+<p>Before your C++ compiler touches a single <code>.cpp</code> file, UBT runs <strong>UnrealHeaderTool</strong> over every header containing <code>UCLASS()</code>, <code>USTRUCT()</code>, <code>UENUM()</code>, <code>UPROPERTY()</code>, <code>UFUNCTION()</code>, or <code>UINTERFACE()</code>. For each header (such as <code>HealthComponent.h</code>), UHT writes two generated files into <code>Intermediate/Build/.../Inc/&lt;Module&gt;/</code>:</p>
+<ol>
+<li><strong><code>HealthComponent.generated.h</code></strong> — Expands <code>GENERATED_BODY()</code> with constructors, <code>StaticClass()</code>, serialization helpers, and <code>DECLARE_FUNCTION(execMyFunc)</code> declarations. That is why <code>#include "HealthComponent.generated.h"</code> must always be the <strong>last</strong> <code>#include</code> in your header.</li>
+<li><strong><code>HealthComponent.gen.cpp</code></strong> — Registers your <a href="../../../api/classes/UClass/index.html">UClass</a>, <a href="../../../api/classes/UFunction/index.html">UFunction</a>, and <a href="../../../api/classes/UStruct/index.html">UStruct</a> descriptors into the <code>/Script/&lt;ModuleName&gt;</code> <a href="../../../api/classes/UPackage/index.html">UPackage</a>, and emits <strong>Blueprint VM thunks</strong> (<code>DEFINE_FUNCTION</code>) that unpack Blueprint parameters off the VM stack and invoke your native C++ function.</li>
+</ol>
+<h3 id="step-2-unrealbuildtool-ubt-orchestrates-modules-and-native-compilation"><a class="heading-anchor" href="#step-2-unrealbuildtool-ubt-orchestrates-modules-and-native-compilation" aria-label="Link to Step 2: UnrealBuildTool (UBT) Orchestrates Modules &amp; Native Compilation">#</a>Step 2: UnrealBuildTool (UBT) Orchestrates Modules &amp; Native Compilation</h3>
+<p>Next, <strong>UnrealBuildTool</strong> reads three configuration layers:</p>
+<ul>
+<li><strong><code>MyGame.uproject</code></strong> — Lists your project's game modules and enabled plugins.</li>
+<li><strong><code>Source/MyGameEditor.Target.cs</code></strong> vs. <strong><code>Source/MyGame.Target.cs</code></strong> — Chooses whether to build an <strong>Editor</strong> target (modular, includes editor tools) or a <strong>Game</strong> target (standalone runtime, no editor code).</li>
+<li><strong><code>Source/MyGame/MyGame.Build.cs</code></strong> — Declares <code>PublicDependencyModuleNames</code> and <code>PrivateDependencyModuleNames</code> (such as <code>Core</code>, <code>Engine</code>, <code>EnhancedInput</code>, <code>UMG</code>) so UBT wires up include paths and linker inputs automatically.</li>
+</ul>
+<p>UBT then invokes your platform C++ compiler (using Unity/Adaptive Unity builds and Precompiled Headers for speed) to compile both your <code>.cpp</code> files and UHT's <code>*.gen.cpp</code> files into object files.</p>
+<h3 id="step-3-editor-dlls-vs-packaged-monolithic-executable"><a class="heading-anchor" href="#step-3-editor-dlls-vs-packaged-monolithic-executable" aria-label="Link to Step 3: Editor DLLs vs. Packaged Monolithic Executable">#</a>Step 3: Editor DLLs vs. Packaged Monolithic Executable</h3>
+<p>The exact same C++ code links differently depending on the target:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Target</th>
+<th>Build Type</th>
+<th>Output Binaries</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Development Editor</strong></td>
+<td>Modular (<code>bUseMonolithic = false</code>)</td>
+<td>Per-module DLLs / <code>.so</code> / <code>.dylib</code> (e.g., <code>UnrealEditor-MyGame.dll</code>)</td>
+<td>Fast incremental relinking; <strong>Live Coding</strong> (<code>Ctrl+Alt+F11</code>) can hot-patch changed functions into a tiny patch DLL while the editor stays open</td>
+</tr>
+<tr>
+<td><strong>Development / Shipping Game</strong></td>
+<td>Monolithic (<code>bUseMonolithic = true</code>)</td>
+<td>Single native executable (e.g., <code>MyGame.exe</code>)</td>
+<td>Engine, plugins, and game C++ are statically linked into one binary for maximum inlining, faster startup, and smaller footprint (Shipping also strips debug logs, assertions, and console cheats)</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="2-track-b-how-blueprints-compile-into-a-build"><a class="heading-anchor" href="#2-track-b-how-blueprints-compile-into-a-build" aria-label="Link to 2. Track B — How Blueprints Compile Into a Build">#</a>2. Track B — How Blueprints Compile Into a Build</h2>
+<p>Blueprints are <strong>not</strong> interpreted by walking visual boxes and wires at runtime, and they are <strong>not</strong> compiled to native CPU machine code. Instead, Blueprints compile into <strong>compact virtual-machine bytecode</strong> stored inside a <a href="../../../api/classes/UBlueprintGeneratedClass/index.html">UBlueprintGeneratedClass</a>.</p>
+<h3 id="step-1-visual-graph-in-the-editor-uasset"><a class="heading-anchor" href="#step-1-visual-graph-in-the-editor-uasset" aria-label="Link to Step 1: Visual Graph in the Editor (.uasset)">#</a>Step 1: Visual Graph in the Editor (<code>.uasset</code>)</h3>
+<p>While you work in Unreal Editor, a Blueprint <code>.uasset</code> stores two layers:</p>
+<ul>
+<li><strong>Editor graph data (<code>UBlueprint</code> / <code>UEdGraph</code>)</strong>: Every visual node, x/y coordinate, pin connection, comment box, reroute node, and breakpoint.</li>
+<li><strong>Compiled runtime class (<a href="../../../api/classes/UBlueprintGeneratedClass/index.html">UBlueprintGeneratedClass</a>)</strong>: Updated every time you click <strong>Compile (<code>F7</code>)</strong>.</li>
+</ul>
+<h3 id="step-2-the-blueprint-kismet-compiler-emits-bytecode"><a class="heading-anchor" href="#step-2-the-blueprint-kismet-compiler-emits-bytecode" aria-label="Link to Step 2: The Blueprint (Kismet) Compiler Emits Bytecode">#</a>Step 2: The Blueprint (Kismet) Compiler Emits Bytecode</h3>
+<p>When you click <strong>Compile</strong> (or when the Cooker compiles a Blueprint automatically), Unreal's <strong>Kismet Compiler</strong> runs through a structured pipeline:</p>
+<ol>
+<li><strong>Structural pass</strong>: Merges variables, components (<code>SimpleConstructionScript</code>), and parent C++ inheritance into the <a href="../../../api/classes/UBlueprintGeneratedClass/index.html">UBlueprintGeneratedClass</a> layout.</li>
+<li><strong>Validation &amp; node expansion</strong>: Verifies pin types, expands macros and collapsed graphs, and converts high-level nodes into linear intermediate statements.</li>
+<li><strong>Bytecode emission</strong>: Serializes each Event Graph and Blueprint Function into a <code>TArray&lt;uint8&gt; Script</code> bytecode buffer inside its <a href="../../../api/classes/UFunction/index.html">UFunction</a> (using opcodes like <code>EX_CallMath</code>, <code>EX_JumpIfNot</code>, <code>EX_LocalVariable</code>, and <code>EX_FinalFunction</code>).</li>
+<li><strong>CDO rebuild</strong>: Reconstructs the <strong>Class Default Object (CDO)</strong> with your designer-edited default property values.</li>
+</ol>
+<h3 id="step-3-cooking-strips-the-visual-editor-graph"><a class="heading-anchor" href="#step-3-cooking-strips-the-visual-editor-graph" aria-label="Link to Step 3: Cooking Strips the Visual Editor Graph">#</a>Step 3: Cooking Strips the Visual Editor Graph</h3>
+<p>During <strong>Package Project</strong>, Unreal Automation Tool (UAT) launches the cooker:</p>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">Shell</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-bash">UnrealEditor-Cmd.exe MyGame.uproject <span class="hljs-attr">-run</span>=Cook <span class="hljs-attr">-targetplatform</span>=Windows</code></pre></div>
+<p>Cooking does three critical things to Blueprints:</p>
+<ul>
+<li><strong>Recompiles</strong> any stale Blueprints so bytecode matches the latest C++ headers.</li>
+<li><strong>Strips all editor-only data</strong> (<code>WITH_EDITORONLY_DATA</code>): the visual <code>UEdGraph</code> nodes, wire positions, comments, node tooltips on <a href="../../../api/classes/UField/index.html">UField</a>, and editor debug maps are <strong>completely removed</strong>.</li>
+<li><strong>Serializes runtime-only assets</strong> into <code>Saved/Cooked/&lt;Platform&gt;/</code>, leaving only the compiled <a href="../../../api/classes/UBlueprintGeneratedClass/index.html">UBlueprintGeneratedClass</a>, its <a href="../../../api/classes/UFunction/index.html">UFunction</a> bytecode arrays, component templates, and CDO defaults.</li>
+</ul>
+<h3 id="step-4-packaging-into-pak-and-iostore-ucas-utoc"><a class="heading-anchor" href="#step-4-packaging-into-pak-and-iostore-ucas-utoc" aria-label="Link to Step 4: Packaging into .pak and IoStore (.ucas / .utoc)">#</a>Step 4: Packaging into <code>.pak</code> and IoStore (<code>.ucas</code> / <code>.utoc</code>)</h3>
+<p>Finally, UAT stages your monolithic game executable alongside your cooked content packed into <strong>IoStore containers</strong> (<code>.ucas</code> bulk data + <code>.utoc</code> table of contents, built via Unreal's Zen Storage pipeline) and legacy <code>.pak</code> files for non-asset files. IoStore eliminates per-file OS seeks and lets the engine stream cooked Blueprint classes directly into memory.</p>
+<hr>
+<h2 id="3-how-c-and-blueprints-meet-at-runtime"><a class="heading-anchor" href="#3-how-c-and-blueprints-meet-at-runtime" aria-label="Link to 3. How C++ and Blueprints Meet at Runtime">#</a>3. How C++ and Blueprints Meet at Runtime</h2>
+<p>At runtime inside your packaged game, there is no "wall" between C++ and Blueprints—they share the exact same <a href="../../../api/classes/UObject/index.html">UObject</a> / <a href="../../../api/classes/UClass/index.html">UClass</a> reflection hierarchy:</p>
+<ol>
+<li><strong>Unified inheritance</strong>: Your cooked <code>BP_HeroCharacter_C</code> (<a href="../../../api/classes/UBlueprintGeneratedClass/index.html">UBlueprintGeneratedClass</a>) has <code>GetSuperClass() == AHeroCharacter::StaticClass()</code>. When you call <code>GetWorld()-&gt;SpawnActor&lt;AHeroCharacter&gt;(BPClass)</code>, Unreal allocates one C++ object with extra room appended for Blueprint variables, constructs C++ <code>CreateDefaultSubobject</code> components first, then runs the Blueprint <code>SimpleConstructionScript</code> for Blueprint-added components.</li>
+<li><strong>The Blueprint Virtual Machine</strong>: When a Blueprint event or function runs, Unreal enters <code>UObject::ProcessInternal</code>, creates an <code>FFrame</code> instruction pointer over the <a href="../../../api/classes/UFunction/index.html">UFunction</a>'s <code>Script</code> byte array, and steps through opcodes.</li>
+<li><strong>Crossing into C++</strong>: Whenever Blueprint bytecode hits a C++ <code>UFUNCTION(BlueprintCallable)</code> node, the VM calls the UHT-generated native thunk (<code>DEFINE_FUNCTION</code>), which pops arguments off the <code>FFrame</code> and calls your compiled native C++ method directly at full CPU speed.</li>
+<li><strong>Performance rule of thumb</strong>: A single Blueprint → C++ call is cheap (typically tens to hundreds of nanoseconds), so event-driven Blueprints (input, UI, damage hooks, level triggers) are virtually free. Where Blueprint VM overhead shows up is <strong>tight per-frame loops</strong> (iterating thousands of grid cells, particles, or pathfinding nodes in Blueprint <code>ForEachLoop</code> every Tick). Move the loop itself into a single C++ <code>UFUNCTION</code> and call it once from Blueprint.</li>
+</ol>
+<h3 id="note-on-blueprint-nativization"><a class="heading-anchor" href="#note-on-blueprint-nativization" aria-label="Link to Note on Blueprint Nativization">#</a>Note on Blueprint Nativization</h3>
+<p>If you see older Unreal Engine 4 tutorials mentioning <strong>Blueprint Nativization</strong> (automatically transpiling Blueprints into C++ during packaging), note that <strong>Blueprint Nativization was retired in Unreal Engine 5</strong>. In UE 5.9, Blueprints always execute on the Blueprint VM, and the official, cleaner workflow is writing hot paths in native C++ and keeping Blueprints for high-level orchestration, assets, and iteration.</p>
+<hr>
+<h2 id="4-quick-build-mental-model-what-runs-when-you-click"><a class="heading-anchor" href="#4-quick-build-mental-model-what-runs-when-you-click" aria-label="Link to 4. Quick Build Mental Model: What Runs When You Click…?">#</a>4. Quick Build Mental Model: What Runs When You Click…?</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Shortcut / Menu</th>
+<th>What Actually Runs</th>
+<th>Outputs Updated</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Blueprint Compile</strong></td>
+<td><code>F7</code> in Blueprint Editor</td>
+<td>Kismet / Blueprint Compiler</td>
+<td><code>UBlueprintGeneratedClass</code> bytecode &amp; CDO in memory (saved into <code>.uasset</code> on Save)</td>
+</tr>
+<tr>
+<td><strong>Live Coding</strong></td>
+<td><code>Ctrl+Alt+F11</code> in Editor</td>
+<td>UBT incremental compile + Live Coding patcher</td>
+<td>Hot-patch DLL for changed <code>.cpp</code> bodies (does <strong>not</strong> safely apply UHT header changes)</td>
+</tr>
+<tr>
+<td><strong>IDE Build (Editor)</strong></td>
+<td><code>Ctrl+Shift+B</code> (VS / Rider)</td>
+<td>UHT (if headers changed) → UBT → MSVC/Clang</td>
+<td>Modular <code>UnrealEditor-&lt;Module&gt;.dll</code> / <code>.so</code> binaries</td>
+</tr>
+<tr>
+<td><strong>Package Project</strong></td>
+<td><strong>Platforms → Package Project</strong></td>
+<td>UHT → UBT (monolithic Game <code>.exe</code>) → Cooker (<code>-run=Cook</code>) → IoStore/Pak staging</td>
+<td>Standalone distributable folder (<code>MyGame.exe</code> + <code>.ucas</code>/<code>.utoc</code>/<code>.pak</code>)</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="see-also"><a class="heading-anchor" href="#see-also" aria-label="Link to See Also">#</a>See Also</h2>
+<ul>
+<li><a href="../../../docs/cpp/cpp-and-blueprints-together/index.html">Using C++ and Blueprints Together (Hybrid Workflow)</a> — practical day-to-day patterns for inheritance, two-way calls, UMG <code>BindWidget</code>, and Core Redirects.</li>
+<li><a href="../../../docs/cpp/build-debugging/index.html">Build Rules, Modules &amp; Debugging</a> — configuring <code>.Target.cs</code>, <code>.Build.cs</code>, module dependencies, and native debuggers.</li>
+<li><a href="../../../docs/cpp/reflection-and-macros/index.html">Reflection: UCLASS, UPROPERTY, UFUNCTION &amp; UHT</a> — deep dive on UHT macros and generated reflection headers.</li>
+<li><a href="../../../docs/build/packaging/index.html">Packaging, Cooking &amp; Shipping</a> — cooking flags, build configurations, platform targets, and shipping checklists.</li>
+</ul>
+
+  </div>
+  <div class="doc-footer">
+    <div class="doc-tags"><span class="label">Tags</span><span class="tag-chip">build</span><span class="tag-chip">compilation</span><span class="tag-chip">uht</span><span class="tag-chip">ubt</span><span class="tag-chip">blueprints</span><span class="tag-chip">bytecode</span><span class="tag-chip">cooking</span><span class="tag-chip">packaging</span><span class="tag-chip">iostore</span><span class="tag-chip">reflection</span><span class="tag-chip">vm</span></div>
+    <div class="source-box"><h4><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg> Official sources for this guide</h4><ul><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-build-tool-in-unreal-engine?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Unreal Build Tool (UBT) in Unreal Engine — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-header-tool-in-unreal-engine?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Unreal Header Tool (UHT) in Unreal Engine — Epic Developer Community</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/packaging-unreal-engine-projects?application_version=5.9" target="_blank" rel="noopener"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> Packaging Unreal Engine Projects — Epic Developer Community</a></li></ul></div>
+    <nav class="prev-next" aria-label="Previous and next guide">
+    <a class="pn-card prev" href="../../../docs/build/troubleshooting-matrix/index.html"><span class="pn-label"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" /></svg> Previous</span><strong>UE 5.9 Troubleshooting Matrix (Symptom → Cause → Fix)</strong></a>
+    <a class="pn-card next" href="../../../docs/reference/api-guide/index.html"><span class="pn-label">Next <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg></span><strong>C++ API Guide &amp; API Explorer</strong></a>
+  </nav>
+  </div>
+</article>
+<aside class="toc" aria-label="On this page">
+  <div class="toc-title"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01" />
+  <path d="M3 12h.01" />
+  <path d="M3 19h.01" />
+  <path d="M8 5h13" />
+  <path d="M8 12h13" />
+  <path d="M8 19h13" /></svg> On this page</div>
+  <ul class="toc-list"><li class="toc-h2"><a href="#classes-used-in-this-guide" data-toc-link="classes-used-in-this-guide">Classes Used in This Guide</a></li><li class="toc-h2"><a href="#end-to-end-compilation-pipeline" data-toc-link="end-to-end-compilation-pipeline">End-to-End Compilation Pipeline</a></li><li class="toc-h2"><a href="#1-track-a-how-c-compiles" data-toc-link="1-track-a-how-c-compiles">1. Track A — How C++ Compiles</a></li><li class="toc-h3"><a href="#step-1-unrealheadertool-uht-generates-reflection-code" data-toc-link="step-1-unrealheadertool-uht-generates-reflection-code">Step 1: UnrealHeaderTool (UHT) Generates Reflection Code</a></li><li class="toc-h3"><a href="#step-2-unrealbuildtool-ubt-orchestrates-modules-and-native-compilation" data-toc-link="step-2-unrealbuildtool-ubt-orchestrates-modules-and-native-compilation">Step 2: UnrealBuildTool (UBT) Orchestrates Modules &amp; Native Compilation</a></li><li class="toc-h3"><a href="#step-3-editor-dlls-vs-packaged-monolithic-executable" data-toc-link="step-3-editor-dlls-vs-packaged-monolithic-executable">Step 3: Editor DLLs vs. Packaged Monolithic Executable</a></li><li class="toc-h2"><a href="#2-track-b-how-blueprints-compile-into-a-build" data-toc-link="2-track-b-how-blueprints-compile-into-a-build">2. Track B — How Blueprints Compile Into a Build</a></li><li class="toc-h3"><a href="#step-1-visual-graph-in-the-editor-uasset" data-toc-link="step-1-visual-graph-in-the-editor-uasset">Step 1: Visual Graph in the Editor (.uasset)</a></li><li class="toc-h3"><a href="#step-2-the-blueprint-kismet-compiler-emits-bytecode" data-toc-link="step-2-the-blueprint-kismet-compiler-emits-bytecode">Step 2: The Blueprint (Kismet) Compiler Emits Bytecode</a></li><li class="toc-h3"><a href="#step-3-cooking-strips-the-visual-editor-graph" data-toc-link="step-3-cooking-strips-the-visual-editor-graph">Step 3: Cooking Strips the Visual Editor Graph</a></li><li class="toc-h3"><a href="#step-4-packaging-into-pak-and-iostore-ucas-utoc" data-toc-link="step-4-packaging-into-pak-and-iostore-ucas-utoc">Step 4: Packaging into .pak and IoStore (.ucas / .utoc)</a></li><li class="toc-h2"><a href="#3-how-c-and-blueprints-meet-at-runtime" data-toc-link="3-how-c-and-blueprints-meet-at-runtime">3. How C++ and Blueprints Meet at Runtime</a></li><li class="toc-h3"><a href="#note-on-blueprint-nativization" data-toc-link="note-on-blueprint-nativization">Note on Blueprint Nativization</a></li><li class="toc-h2"><a href="#4-quick-build-mental-model-what-runs-when-you-click" data-toc-link="4-quick-build-mental-model-what-runs-when-you-click">4. Quick Build Mental Model: What Runs When You Click…?</a></li><li class="toc-h2"><a href="#see-also" data-toc-link="see-also">See Also</a></li></ul>
+  <div class="toc-progress">
+    <strong>Reading progress</strong>
+    <span id="toc-progress-label">0%</span>
+    <div class="bar"><i id="toc-progress-bar"></i></div>
+  </div>
+</aside>
+</div>
+</div>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.5v8.2C5 16.6 7.9 20 12 20s7-3.4 7-7.3V4.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M9.2 8.2v4.4c0 1.6.9 2.7 2.3 3.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".72"/><circle cx="18.4" cy="5.1" r="1.7" fill="currentColor"/></svg></span><span class="brand-text">Unreal 5.9 <small>Docs</small></span></a>
+      <p>A clean, colorful, searchable field manual for Unreal Engine 5.9 — editor, Blueprints, C++, rendering, animation, audio, UI, world building, and shipping.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Learn</h4>
+      <ul>
+        <li><a href="../../../docs/start/overview/index.html">Start here</a></li>
+        <li><a href="../../../learn/index.html">Learning paths</a></li>
+        <li><a href="../../../docs/release/whats-new-5-9/index.html">What’s new in 5.9</a></li>
+        <li><a href="../../../docs/blueprints/overview/index.html">Blueprints</a></li>
+        <li><a href="../../../docs/cpp/getting-started/index.html">C++ programming</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="../../../api/classes/index.html">Class &amp; Module Reference</a></li>
+        <li><a href="../../../api/index.html">API Explorer (64k symbols)</a></li>
+        <li><a href="../../../docs/editor/unreal-assistant-mcp/index.html">Unreal Assistant &amp; MCP</a></li>
+        <li><a href="../../../docs/rendering/lumen/index.html">Lumen &amp; Nanite</a></li>
+        <li><a href="../../../docs/gameplay/enhanced-input/index.html">Enhanced Input</a></li>
+        <li><a href="../../../docs/build/packaging/index.html">Packaging &amp; shipping</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Reference</h4>
+      <ul>
+        <li><a href="../../../docs/reference/shortcuts/index.html">Shortcuts</a></li>
+        <li><a href="../../../docs/reference/cvar-console-finder/index.html">CVar &amp; Command Finder</a></li>
+        <li><a href="../../../docs/reference/console-commands-cvars/index.html">Console commands</a></li>
+        <li><a href="../../../docs/reference/glossary/index.html">Glossary</a></li>
+        <li><a href="../../../docs/reference/sources-and-gaps/index.html">Sources &amp; gaps</a></li>
+        <li><a href="../../../history/index.html">News &amp; update history</a></li>
+        <li><a href="../../../search/index.html">Search</a></li>
+        <li><a href="../../../llms.txt">llms.txt (AI index)</a> · <a href="../../../llms-full.txt">Full</a></li>
+        <li><a href="../../../feed.xml">RSS Feed</a></li>
+        <li><a href="https://github.com/ToddRiggins/unreal-5-9-docs" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>Unofficial community documentation for Unreal Engine 5.9. Unreal Engine is a trademark of Epic Games, Inc. Not affiliated with or endorsed by Epic Games.</p>
+    <p>Version 5.9.0 · Built December 2026 · <a href="../../../history/index.html">News &amp; history</a> · <a href="../../../feed.xml">RSS</a> · <a href="../../../llms.txt">llms.txt</a> · <a href="../../../llms-full.txt">llms-full.txt</a> · <a href="https://github.com/ToddRiggins/unreal-5-9-docs" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+  </div>
+</footer>
+</div>
+<div class="palette-overlay" id="palette-overlay" role="dialog" aria-modal="true" aria-label="Search documentation">
+  <div class="palette" role="combobox" aria-expanded="true" aria-haspopup="listbox">
+    <div class="palette-input-row">
+      <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg>
+      <input class="palette-input" id="palette-input" type="text" placeholder="Search guides, headings, C++ classes…" autocomplete="off" spellcheck="false" aria-controls="palette-results" aria-label="Search query">
+      <kbd class="palette-esc">Esc</kbd>
+    </div>
+    <div class="palette-filters" role="tablist" aria-label="Filter results">
+      <button class="pf-btn active" data-palette-filter="all" role="tab" aria-selected="true">All</button>
+      <button class="pf-btn" data-palette-filter="docs" role="tab" aria-selected="false">Guides</button>
+      <button class="pf-btn" data-palette-filter="api" role="tab" aria-selected="false">API <span class="pf-count">64k</span></button>
+      <span class="palette-hint">↑↓ navigate · ↵ open · Ctrl K</span>
+    </div>
+    <div class="palette-results" id="palette-results" role="listbox"></div>
+    <div class="palette-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> select</span><span><kbd>↵</kbd> open</span><span><kbd>Esc</kbd> close</span>
+      <span class="spacer"></span>
+      <a href="../../../search/index.html" style="color:inherit">Open full search page →</a>
+    </div>
+  </div>
+</div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+  <button class="lb-close" type="button" id="lightbox-close" aria-label="Close image preview"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></svg></button>
+  <img alt="">
+</div>
+<div class="report-overlay" id="report-overlay" hidden>
+  <div class="report-modal" role="dialog" aria-modal="true" aria-labelledby="report-title" aria-describedby="report-guide">
+    <div class="report-head">
+      <div>
+        <h2 id="report-title">Report outdated info or suggest an edit</h2>
+        <p class="report-guide" id="report-guide">Guide: <strong data-report-guide-title></strong></p>
+      </div>
+      <button class="report-close" type="button" data-report-close aria-label="Close dialog"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></svg></button>
+    </div>
+    <div class="report-tabs" role="tablist" aria-label="Report type">
+      <button class="report-tab active" type="button" role="tab" id="report-tab-outdated" aria-selected="true" aria-controls="report-panel-outdated" data-report-mode="outdated"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528" /></svg> Report Outdated Info</button>
+      <button class="report-tab" type="button" role="tab" id="report-tab-edit" aria-selected="false" aria-controls="report-panel-edit" data-report-mode="edit" tabindex="-1"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 21h8" />
+  <path d="m15 5 4 4" />
+  <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /></svg> Suggest an Edit</button>
+    </div>
+    <form class="report-form" data-report-form novalidate>
+      <div class="report-panel" role="tabpanel" id="report-panel-outdated" aria-labelledby="report-tab-outdated" data-report-panel="outdated">
+        <label class="report-label" for="report-outdated-what">What info on this page is outdated? <span class="report-req" aria-hidden="true">*</span></label>
+        <textarea class="report-input" id="report-outdated-what" data-report-field="outdatedWhat" rows="3" required aria-required="true" aria-describedby="report-err-outdatedWhat" placeholder="Quote or describe the outdated text and where it appears on the page."></textarea>
+        <p class="report-error" id="report-err-outdatedWhat" data-report-error="outdatedWhat" hidden>Please describe what info on this page is outdated.</p>
+        <label class="report-label" for="report-outdated-where">Where is the updated info located? (URL or official source) <span class="report-req" aria-hidden="true">*</span></label>
+        <textarea class="report-input" id="report-outdated-where" data-report-field="outdatedWhere" rows="2" required aria-required="true" aria-describedby="report-err-outdatedWhere" placeholder="Paste a URL, or name the official source (for example, the UE 5.9 release notes section)."></textarea>
+        <p class="report-error" id="report-err-outdatedWhere" data-report-error="outdatedWhere" hidden>Please say where the updated info is located.</p>
+      </div>
+      <div class="report-panel" role="tabpanel" id="report-panel-edit" aria-labelledby="report-tab-edit" data-report-panel="edit" hidden>
+        <label class="report-label" for="report-edit-what">What edit are you suggesting? <span class="report-req" aria-hidden="true">*</span></label>
+        <textarea class="report-input" id="report-edit-what" data-report-field="editWhat" rows="3" required aria-required="true" aria-describedby="report-err-editWhat" placeholder="Describe the change, and include the suggested wording if you have it."></textarea>
+        <p class="report-error" id="report-err-editWhat" data-report-error="editWhat" hidden>Please describe the edit you are suggesting.</p>
+        <label class="report-label" for="report-edit-why">Why is this edit needed? <span class="report-req" aria-hidden="true">*</span></label>
+        <textarea class="report-input" id="report-edit-why" data-report-field="editWhy" rows="2" required aria-required="true" aria-describedby="report-err-editWhy" placeholder="Explain why the edit is needed (for example, it is unclear, incorrect, or missing a step)."></textarea>
+        <p class="report-error" id="report-err-editWhy" data-report-error="editWhy" hidden>Please explain why this edit is needed.</p>
+      </div>
+      <p class="report-note"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> <span>Submitting opens a pre-filled GitHub issue in a new tab. Issues are public on the <a href="https://github.com/ToddRiggins/unreal-5-9-docs/issues" target="_blank" rel="noopener noreferrer">GitHub repository</a>, and posting one requires a GitHub account.</span></p>
+      <div class="report-actions">
+        <button class="report-cancel" type="button" data-report-close>Cancel</button>
+        <button class="report-submit" type="submit" data-report-submit><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg> <span>Continue to GitHub Issue</span></button>
+      </div>
+    </form>
+  </div>
+</div>
+<script defer src="../../../assets/js/site.js?v=a096f80f"></script>
+</body>
+</html>

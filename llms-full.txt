@@ -1,6 +1,6 @@
 # Unreal 5.9 Docs — Complete Documentation
 
-> Generated 2026-12-27 from 84 verified Unreal Engine 5.9 guides. Canonical site: https://toddriggins.github.io/unreal-5-9-docs/
+> Generated 2026-12-28 from 86 verified Unreal Engine 5.9 guides. Canonical site: https://toddriggins.github.io/unreal-5-9-docs/
 
 ---
 
@@ -974,7 +974,7 @@ Before sending your build folder to friends, test it on a machine without Unreal
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/start/learning-paths/
 Section: Getting Started
-Updated: 2026-12-27
+Updated: 2026-12-28
 
 Unreal Engine 5.9 covers everything from visual scripting and C++ gameplay architecture to Lumen, Nanite, and large-world streaming. Rather than reading guides in alphabetical order, pick the track below that matches your background and goal. Check off each step as you finish it—your completion state is stored locally in your browser via `localStorage`, so you can return anytime and pick up right where you left off.
 
@@ -982,9 +982,9 @@ Unreal Engine 5.9 covers everything from visual scripting and C++ gameplay archi
   <div class="progress-banner">
     <div class="progress-meta">
       <div class="progress-title">Overall Learning Progress</div>
-      <div class="progress-stats" data-lp-summary><strong>0</strong> / 65 steps completed (0%)</div>
+      <div class="progress-stats" data-lp-summary><strong>0</strong> / 69 steps completed (0%)</div>
     </div>
-    <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="65" aria-valuenow="0" data-lp-bar-wrap>
+    <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="69" aria-valuenow="0" data-lp-bar-wrap>
       <div class="progress-fill" data-lp-bar style="width:0%"></div>
     </div>
     <div class="progress-actions">
@@ -1002,7 +1002,7 @@ Unreal Engine 5.9 covers everything from visual scripting and C++ gameplay archi
         <p class="lp-track-intro">Start from a clean install of Unreal Engine 5.9 and build your way to a playable, packaged mini-game using the editor, Blueprints, Enhanced Input, and UMG.</p>
       </div>
       <div class="lp-track-progress">
-        <span class="lp-track-count" data-lp-track-count="zero-to-first-game">0 / 14 completed</span>
+        <span class="lp-track-count" data-lp-track-count="zero-to-first-game">0 / 15 completed</span>
         <div class="progress-track sm"><div class="progress-fill" data-lp-track-bar="zero-to-first-game" style="width:0%"></div></div>
       </div>
     </div>
@@ -1128,11 +1128,22 @@ Unreal Engine 5.9 covers everything from visual scripting and C++ gameplay archi
           <p class="lp-step-desc">Tie gameplay loop, win/loss state, audio, and UI together into a complete playable slice.</p>
         </div>
       </div>
+      <div class="lp-step" data-lp-step="z15">
+        <label class="lp-check-wrap">
+          <input type="checkbox" class="lp-box" data-lp-id="z15" data-lp-track="zero-to-first-game">
+          <span class="lp-check" aria-hidden="true"></span>
+          <span class="lp-num">12</span>
+        </label>
+        <div class="lp-step-body">
+          <a class="lp-step-link" href="../../build/how-cpp-and-blueprints-compile/index.html">How C++ &amp; Blueprints Compile Into a Build</a>
+          <p class="lp-step-desc">See how Blueprints compile to VM bytecode, how C++ compiles via UHT/UBT, and how cooking turns both into a game.</p>
+        </div>
+      </div>
       <div class="lp-step" data-lp-step="z10">
         <label class="lp-check-wrap">
           <input type="checkbox" class="lp-box" data-lp-id="z10" data-lp-track="zero-to-first-game">
           <span class="lp-check" aria-hidden="true"></span>
-          <span class="lp-num">12</span>
+          <span class="lp-num">13</span>
         </label>
         <div class="lp-step-body">
           <a class="lp-step-link" href="../../build/packaging/index.html">Packaging &amp; Shipping</a>
@@ -1143,7 +1154,7 @@ Unreal Engine 5.9 covers everything from visual scripting and C++ gameplay archi
         <label class="lp-check-wrap">
           <input type="checkbox" class="lp-box" data-lp-id="z13" data-lp-track="zero-to-first-game">
           <span class="lp-check" aria-hidden="true"></span>
-          <span class="lp-num">13</span>
+          <span class="lp-num">14</span>
         </label>
         <div class="lp-step-body">
           <a class="lp-step-link" href="../../build/troubleshooting-matrix/index.html">Troubleshooting Matrix</a>
@@ -1154,7 +1165,7 @@ Unreal Engine 5.9 covers everything from visual scripting and C++ gameplay archi
         <label class="lp-check-wrap">
           <input type="checkbox" class="lp-box" data-lp-id="z14" data-lp-track="zero-to-first-game">
           <span class="lp-check" aria-hidden="true"></span>
-          <span class="lp-num">14</span>
+          <span class="lp-num">15</span>
         </label>
         <div class="lp-step-body">
           <a class="lp-step-link" href="../../../api/classes/index.html">Class &amp; Module Reference</a>
@@ -1174,7 +1185,7 @@ Unreal Engine 5.9 covers everything from visual scripting and C++ gameplay archi
         <p class="lp-track-intro">Translate your mental model from Godot Nodes/Scenes or Unity GameObjects/Prefabs to Unreal's Actor/Component hierarchy, Gameplay Framework, and asset pipeline.</p>
       </div>
       <div class="lp-track-progress">
-        <span class="lp-track-count" data-lp-track-count="godot-unity-switchers">0 / 13 completed</span>
+        <span class="lp-track-count" data-lp-track-count="godot-unity-switchers">0 / 14 completed</span>
         <div class="progress-track sm"><div class="progress-fill" data-lp-track-bar="godot-unity-switchers" style="width:0%"></div></div>
       </div>
     </div>
@@ -1300,11 +1311,22 @@ Unreal Engine 5.9 covers everything from visual scripting and C++ gameplay archi
           <p class="lp-step-desc">See everyday gameplay patterns side by side in Blueprint and C++.</p>
         </div>
       </div>
+      <div class="lp-step" data-lp-step="g14">
+        <label class="lp-check-wrap">
+          <input type="checkbox" class="lp-box" data-lp-id="g14" data-lp-track="godot-unity-switchers">
+          <span class="lp-check" aria-hidden="true"></span>
+          <span class="lp-num">12</span>
+        </label>
+        <div class="lp-step-body">
+          <a class="lp-step-link" href="../../cpp/cpp-and-blueprints-together/index.html">Using C++ and Blueprints Together (Hybrid Workflow)</a>
+          <p class="lp-step-desc">Master the C++ base to Blueprint child rule, two-way calls, UMG BindWidget, reparenting, and Core Redirects.</p>
+        </div>
+      </div>
       <div class="lp-step" data-lp-step="g12">
         <label class="lp-check-wrap">
           <input type="checkbox" class="lp-box" data-lp-id="g12" data-lp-track="godot-unity-switchers">
           <span class="lp-check" aria-hidden="true"></span>
-          <span class="lp-num">12</span>
+          <span class="lp-num">13</span>
         </label>
         <div class="lp-step-body">
           <a class="lp-step-link" href="../../release/upgrade-5-8-to-5-9/index.html">Upgrade 5.8 → 5.9 Checklist</a>
@@ -1315,7 +1337,7 @@ Unreal Engine 5.9 covers everything from visual scripting and C++ gameplay archi
         <label class="lp-check-wrap">
           <input type="checkbox" class="lp-box" data-lp-id="g13" data-lp-track="godot-unity-switchers">
           <span class="lp-check" aria-hidden="true"></span>
-          <span class="lp-num">13</span>
+          <span class="lp-num">14</span>
         </label>
         <div class="lp-step-body">
           <a class="lp-step-link" href="../../../api/classes/index.html">Class &amp; Module Reference</a>
@@ -1335,7 +1357,7 @@ Unreal Engine 5.9 covers everything from visual scripting and C++ gameplay archi
         <p class="lp-track-intro">Transition from visual scripting into idiomatic Unreal C++—learning UHT reflection macros, garbage-collected memory, delegates, GAS, and multiplayer replication.</p>
       </div>
       <div class="lp-track-progress">
-        <span class="lp-track-count" data-lp-track-count="blueprint-to-cpp">0 / 16 completed</span>
+        <span class="lp-track-count" data-lp-track-count="blueprint-to-cpp">0 / 18 completed</span>
         <div class="progress-track sm"><div class="progress-fill" data-lp-track-bar="blueprint-to-cpp" style="width:0%"></div></div>
       </div>
     </div>
@@ -1395,11 +1417,22 @@ Unreal Engine 5.9 covers everything from visual scripting and C++ gameplay archi
           <p class="lp-step-desc">Decouple systems with dynamic multicast delegates and UInterface contracts.</p>
         </div>
       </div>
+      <div class="lp-step" data-lp-step="c17">
+        <label class="lp-check-wrap">
+          <input type="checkbox" class="lp-box" data-lp-id="c17" data-lp-track="blueprint-to-cpp">
+          <span class="lp-check" aria-hidden="true"></span>
+          <span class="lp-num">06</span>
+        </label>
+        <div class="lp-step-body">
+          <a class="lp-step-link" href="../../cpp/cpp-and-blueprints-together/index.html">Using C++ and Blueprints Together (Hybrid Workflow)</a>
+          <p class="lp-step-desc">Bridge C++ base classes and Blueprint child classes with TSubclassOf, BlueprintNativeEvent, delegates, BindWidget, and Core Redirects.</p>
+        </div>
+      </div>
       <div class="lp-step" data-lp-step="c6">
         <label class="lp-check-wrap">
           <input type="checkbox" class="lp-box" data-lp-id="c6" data-lp-track="blueprint-to-cpp">
           <span class="lp-check" aria-hidden="true"></span>
-          <span class="lp-num">06</span>
+          <span class="lp-num">07</span>
         </label>
         <div class="lp-step-body">
           <a class="lp-step-link" href="../../gameplay/blueprint-cpp-cookbook/index.html">Blueprint ↔ C++ Pattern Cookbook</a>
@@ -1410,7 +1443,7 @@ Unreal Engine 5.9 covers everything from visual scripting and C++ gameplay archi
         <label class="lp-check-wrap">
           <input type="checkbox" class="lp-box" data-lp-id="c7" data-lp-track="blueprint-to-cpp">
           <span class="lp-check" aria-hidden="true"></span>
-          <span class="lp-num">07</span>
+          <span class="lp-num">08</span>
         </label>
         <div class="lp-step-body">
           <a class="lp-step-link" href="../../cpp/cookbook/index.html">Unreal C++ Cookbook</a>
@@ -1421,7 +1454,7 @@ Unreal Engine 5.9 covers everything from visual scripting and C++ gameplay archi
         <label class="lp-check-wrap">
           <input type="checkbox" class="lp-box" data-lp-id="c8" data-lp-track="blueprint-to-cpp">
           <span class="lp-check" aria-hidden="true"></span>
-          <span class="lp-num">08</span>
+          <span class="lp-num">09</span>
         </label>
         <div class="lp-step-body">
           <a class="lp-step-link" href="../../gameplay/networking/index.html">Networking &amp; Multiplayer</a>
@@ -1432,7 +1465,7 @@ Unreal Engine 5.9 covers everything from visual scripting and C++ gameplay archi
         <label class="lp-check-wrap">
           <input type="checkbox" class="lp-box" data-lp-id="c9" data-lp-track="blueprint-to-cpp">
           <span class="lp-check" aria-hidden="true"></span>
-          <span class="lp-num">09</span>
+          <span class="lp-num">10</span>
         </label>
         <div class="lp-step-body">
           <a class="lp-step-link" href="../../gameplay/ability-system/index.html">Gameplay Ability System (GAS)</a>
@@ -1443,18 +1476,29 @@ Unreal Engine 5.9 covers everything from visual scripting and C++ gameplay archi
         <label class="lp-check-wrap">
           <input type="checkbox" class="lp-box" data-lp-id="c10" data-lp-track="blueprint-to-cpp">
           <span class="lp-check" aria-hidden="true"></span>
-          <span class="lp-num">10</span>
+          <span class="lp-num">11</span>
         </label>
         <div class="lp-step-body">
           <a class="lp-step-link" href="../../cpp/build-debugging/index.html">Build &amp; Debugging C++</a>
           <p class="lp-step-desc">Configure Build.cs modules, debug crashes, and inspect symbols with Unreal Insights.</p>
         </div>
       </div>
+      <div class="lp-step" data-lp-step="c18">
+        <label class="lp-check-wrap">
+          <input type="checkbox" class="lp-box" data-lp-id="c18" data-lp-track="blueprint-to-cpp">
+          <span class="lp-check" aria-hidden="true"></span>
+          <span class="lp-num">12</span>
+        </label>
+        <div class="lp-step-body">
+          <a class="lp-step-link" href="../../build/how-cpp-and-blueprints-compile/index.html">How C++ &amp; Blueprints Compile Into a Build</a>
+          <p class="lp-step-desc">Trace UHT, UBT, modular Editor DLLs vs. monolithic executables, Blueprint bytecode, cooking, and IoStore runtime execution.</p>
+        </div>
+      </div>
       <div class="lp-step" data-lp-step="c11">
         <label class="lp-check-wrap">
           <input type="checkbox" class="lp-box" data-lp-id="c11" data-lp-track="blueprint-to-cpp">
           <span class="lp-check" aria-hidden="true"></span>
-          <span class="lp-num">11</span>
+          <span class="lp-num">13</span>
         </label>
         <div class="lp-step-body">
           <a class="lp-step-link" href="../../cpp/performance-style/index.html">C++ Style &amp; Performance</a>
@@ -1465,7 +1509,7 @@ Unreal Engine 5.9 covers everything from visual scripting and C++ gameplay archi
         <label class="lp-check-wrap">
           <input type="checkbox" class="lp-box" data-lp-id="c12" data-lp-track="blueprint-to-cpp">
           <span class="lp-check" aria-hidden="true"></span>
-          <span class="lp-num">12</span>
+          <span class="lp-num">14</span>
         </label>
         <div class="lp-step-body">
           <a class="lp-step-link" href="../../gameplay/epic-online-services/index.html">Epic Online Services (EOS) &amp; Online Services</a>
@@ -1476,7 +1520,7 @@ Unreal Engine 5.9 covers everything from visual scripting and C++ gameplay archi
         <label class="lp-check-wrap">
           <input type="checkbox" class="lp-box" data-lp-id="c13" data-lp-track="blueprint-to-cpp">
           <span class="lp-check" aria-hidden="true"></span>
-          <span class="lp-num">13</span>
+          <span class="lp-num">15</span>
         </label>
         <div class="lp-step-body">
           <a class="lp-step-link" href="../../reference/understanding-engine-symbols/index.html">Understanding Unreal's 64,000 Engine Symbols</a>
@@ -1487,7 +1531,7 @@ Unreal Engine 5.9 covers everything from visual scripting and C++ gameplay archi
         <label class="lp-check-wrap">
           <input type="checkbox" class="lp-box" data-lp-id="c14" data-lp-track="blueprint-to-cpp">
           <span class="lp-check" aria-hidden="true"></span>
-          <span class="lp-num">14</span>
+          <span class="lp-num">16</span>
         </label>
         <div class="lp-step-body">
           <a class="lp-step-link" href="../../reference/api-guide/index.html">C++ API Guide &amp; API Explorer</a>
@@ -1498,7 +1542,7 @@ Unreal Engine 5.9 covers everything from visual scripting and C++ gameplay archi
         <label class="lp-check-wrap">
           <input type="checkbox" class="lp-box" data-lp-id="c15" data-lp-track="blueprint-to-cpp">
           <span class="lp-check" aria-hidden="true"></span>
-          <span class="lp-num">15</span>
+          <span class="lp-num">17</span>
         </label>
         <div class="lp-step-body">
           <a class="lp-step-link" href="../../../api/classes/index.html">Class &amp; Module Reference</a>
@@ -1509,7 +1553,7 @@ Unreal Engine 5.9 covers everything from visual scripting and C++ gameplay archi
         <label class="lp-check-wrap">
           <input type="checkbox" class="lp-box" data-lp-id="c16" data-lp-track="blueprint-to-cpp">
           <span class="lp-check" aria-hidden="true"></span>
-          <span class="lp-num">16</span>
+          <span class="lp-num">18</span>
         </label>
         <div class="lp-step-body">
           <a class="lp-step-link" href="../../build/troubleshooting-matrix/index.html">Troubleshooting Matrix</a>
@@ -5382,6 +5426,8 @@ Epic has announced that Unreal Engine 6 will not include Blueprints or the Actor
 
 - [Blueprint Language Fundamentals](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/blueprints/language-fundamentals/) — wires, variables, flow control, casting, interfaces, and dispatchers.
 - [Hands-On: Build a HUD with UMG & Blueprints](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/blueprints/hands-on-hud/) — put Widget Blueprints to work.
+- [Using C++ and Blueprints Together (Hybrid Workflow)](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/cpp-and-blueprints-together/) — practical C++ base → Blueprint child patterns, two-way calls, UMG `BindWidget`, and Core Redirects.
+- [How C++ & Blueprints Compile Into a Build](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/how-cpp-and-blueprints-compile/) — how Blueprint graphs compile into VM bytecode, get stripped during cooking, and call into native C++.
 - [Play In Editor, Simulation & Debugging](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/editor/play-in-editor/) — the testing workflow referenced above.
 
 
@@ -7451,7 +7497,7 @@ UHT runs before the C++ compiler. Fix UHT errors first; compiler errors often di
 - `BlueprintImplementableEvent` has no C++ implementation; `BlueprintNativeEvent` needs a C++ `_Implementation`.
 - RPCs need a replicated actor and correct ownership; a `Server` RPC on an unowned actor is dropped.
 
-Continue to [UObject, AActor, Components & Lifecycle](doc/cpp/architecture-and-lifecycle) and [Delegates, Interfaces & Subsystems](doc/cpp/delegates-interfaces). The [C++ API Guide & API Explorer](doc/reference/api-guide) shows how to look up exact 5.9 signatures and headers.
+Continue to [Using C++ and Blueprints Together](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/cpp-and-blueprints-together/), [How C++ & Blueprints Compile Into a Build](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/how-cpp-and-blueprints-compile/), [UObject, AActor, Components & Lifecycle](doc/cpp/architecture-and-lifecycle), and [Delegates, Interfaces & Subsystems](doc/cpp/delegates-interfaces). The [C++ API Guide & API Explorer](doc/reference/api-guide) shows how to look up exact 5.9 signatures and headers.
 
 
 # UObject, AActor, Components & Lifecycle
@@ -9146,7 +9192,7 @@ Fix the **first** error in the build output: UHT errors cascade, and one missing
 - Close the editor for reflected, module, plugin, and `Build.cs` changes.
 - Use a named `LogMyGame` category and `Saved/Logs/MyGame.log`; attach the native debugger to `UnrealEditor.exe`.
 
-Continue with [C++ Cookbook: Recipes for Gameplay](doc/cpp/cookbook), [C++ Style & Performance](doc/cpp/performance-style), and [Debugging & Common Errors](doc/build/debugging-troubleshooting).
+Continue with [How C++ & Blueprints Compile Into a Build](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/how-cpp-and-blueprints-compile/), [Using C++ and Blueprints Together](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/cpp-and-blueprints-together/), [C++ Cookbook: Recipes for Gameplay](doc/cpp/cookbook), [C++ Style & Performance](doc/cpp/performance-style), and [Debugging & Common Errors](doc/build/debugging-troubleshooting).
 
 
 # C++ Style & Performance
@@ -9301,6 +9347,448 @@ void UPathfinder::RebuildGrid()
 - Profile before and after every optimization.
 
 Review [Strings, Containers & Memory](doc/cpp/strings-containers-memory) for container and ownership details, [UObject, AActor, Components & Lifecycle](doc/cpp/architecture-and-lifecycle) for ticking costs, and [Unreal Insights](doc/build/profiling-insights) when you are ready to capture a trace.
+
+
+# Using C++ and Blueprints Together (Hybrid Workflow)
+
+> Practical UE 5.9 guide to combining C++ and Blueprints: C++ base to Blueprint child inheritance, two-way calls, safe UPROPERTY exposure, UMG BindWidget, reparenting, and Core Redirects.
+
+Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/cpp-and-blueprints-together/
+Section: C++ Programming
+Updated: 2026-12-28
+
+Unreal Engine 5.9 is designed to be used as a **hybrid engine**: C++ handles core systems, math, data structures, and performance-critical loops, while Blueprints handle asset wiring, level scripting, visual feedback, and rapid designer tuning. You get the best of both worlds when C++ defines the **contract and heavy lifting** and Blueprints act as **lightweight subclasses and event consumers**.
+
+Every Unreal Engine class referenced below links directly to its [Class & Module Reference](../../../api/classes/index.html) page so you can look up signatures, gotchas, and extra snippets as you go.
+
+## Classes Used in This Guide
+
+| Role | Unreal Engine Class | Module | How It Bridges C++ & Blueprints |
+| --- | --- | --- | --- |
+| **Actor Base** | [AActor](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/AActor/) | `Engine` | Native C++ gameplay base that Blueprint child classes inherit from |
+| **Reusable Logic** | [UActorComponent](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UActorComponent/) | `Engine` | Modular C++ component (like health or inventory) attached to any Blueprint actor |
+| **Static Helpers** | [UBlueprintFunctionLibrary](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UBlueprintFunctionLibrary/) | `Engine` | Exposes global C++ static helper functions as Blueprint nodes everywhere |
+| **Class Descriptor** | [UClass](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UClass/) | `CoreUObject` | Runtime type referenced by `TSubclassOf<T>` when C++ spawns Blueprint subclasses |
+| **Compiled Blueprint** | [UBlueprintGeneratedClass](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UBlueprintGeneratedClass/) | `Engine` | Runtime `UClass` produced when a Blueprint compiles |
+| **Cross-Hierarchy Contract** | [UInterface](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UInterface/) | `CoreUObject` | Lets C++ call methods on Blueprint-only actors without hard casts |
+| **Data Containers** | [UDataAsset](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UDataAsset/) / [UPrimaryDataAsset](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UPrimaryDataAsset/) | `Engine` | Designer-editable asset records created in the Content Browser and read by C++ |
+| **UI Base** | [UUserWidget](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UUserWidget/) | `UMG` | C++ widget base bound to Blueprint Designer layouts via `BindWidget` |
+| **Reflected Enum** | [UEnum](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UEnum/) | `CoreUObject` | `UENUM(BlueprintType)` metadata shared by C++ switch logic and Blueprint pins |
+
+---
+
+## 1. The Golden Inheritance Rule: C++ Base → Blueprint Child
+
+The single most important rule in Unreal's hybrid workflow is **one-way inheritance**:
+
+- **Blueprints can inherit from C++ classes** (for example, `BP_HeroCharacter` inherits from `AHeroCharacter`).
+- **C++ cannot `#include` or inherit from a Blueprint asset.** Blueprints are content assets (`.uasset`) compiled by the editor, whereas C++ is compiled into native machine code before any content assets are loaded.
+
+Because C++ cannot name `BP_Fireball` directly in source code, Unreal gives you four clean patterns so C++ can still spawn, configure, and talk to Blueprint assets without brittle hardcoded paths:
+
+| Pattern | Type to Use in C++ | Best For |
+| --- | --- | --- |
+| **Hard class reference** | `TSubclassOf<AProjectileBase>` | Spawning a Blueprint subclass assigned by a designer in the Details panel |
+| **Lazy / async class reference** | `TSoftClassPtr<AProjectileBase>` | Large Blueprint classes (bosses, levels, heavy VFX) loaded on demand via `FStreamableManager` |
+| **Designer-authored data** | `TObjectPtr<UWeaponDataAsset>` | Shared tuning stats, icons, and meshes in a [UDataAsset](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UDataAsset/) or [UPrimaryDataAsset](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UPrimaryDataAsset/) |
+| **Decoupled contract** | [UInterface](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UInterface/) + `IInteractable::Execute_...` | Talking to any Blueprint actor that implements an interface, even if it does not share a C++ parent |
+
+### Spawning a Blueprint Subclass from C++
+
+Expose a `TSubclassOf<T>` property (backed by [UClass](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UClass/)) on your C++ base class, assign your Blueprint child class (`BP_Fireball`) in the Blueprint Defaults panel, and spawn it cleanly in C++:
+
+```cpp
+// HeroCharacter.h
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/Character.h"
+#include "HeroCharacter.generated.h"
+
+class AProjectileBase;
+class UWeaponDataAsset;
+
+UCLASS()
+class MYGAME_API AHeroCharacter : public ACharacter
+{
+    GENERATED_BODY()
+
+public:
+    /** Assigned in BP_HeroCharacter Defaults (e.g., BP_Fireball). */
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Combat")
+    TSubclassOf<AProjectileBase> ProjectileClass;
+
+    /** Soft reference for heavy Blueprints loaded on demand. */
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Combat")
+    TSoftClassPtr<AProjectileBase> UltimateProjectileClass;
+
+    /** Designer-tuned Data Asset shared across weapons. */
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Combat")
+    TObjectPtr<UWeaponDataAsset> DefaultWeaponData;
+
+    UFUNCTION(BlueprintCallable, Category = "Combat")
+    AProjectileBase* FireProjectile();
+};
+```
+
+```cpp
+// HeroCharacter.cpp
+#include "HeroCharacter.h"
+#include "ProjectileBase.h"
+
+AProjectileBase* AHeroCharacter::FireProjectile()
+{
+    if (!ProjectileClass || !GetWorld())
+    {
+        return nullptr;
+    }
+
+    FActorSpawnParameters Params;
+    Params.Owner = this;
+    Params.Instigator = this;
+
+    const FVector SpawnLoc = GetActorLocation() + GetActorForwardVector() * 100.f;
+    return GetWorld()->SpawnActor<AProjectileBase>(ProjectileClass, SpawnLoc, GetActorRotation(), Params);
+}
+```
+
+### Talking to Blueprint-Only Actors via `UInterface`
+
+When C++ needs to trigger behavior on an actor that might be **pure Blueprint** (such as a lever, chest, or door), define a [UInterface](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UInterface/) in C++ and invoke it with the generated `Execute_` helper:
+
+```cpp
+// Interactable.h
+#pragma once
+
+#include "CoreMinimal.h"
+#include "UObject/Interface.h"
+#include "Interactable.generated.h"
+
+UINTERFACE(MinimalAPI, BlueprintType)
+class UInteractable : public UInterface
+{
+    GENERATED_BODY()
+};
+
+class MYGAME_API IInteractable
+{
+    GENERATED_BODY()
+
+public:
+    /** Implementable in C++ (_Implementation) OR in any Blueprint via Class Settings -> Interfaces. */
+    UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "Interaction")
+    void OnInteract(APawn* InstigatorPawn);
+};
+```
+
+```cpp
+// Calling from C++ (works for BOTH C++ and Blueprint-only implementers!)
+if (HitActor && HitActor->Implements<UInteractable>())
+{
+    IInteractable::Execute_OnInteract(HitActor, this);
+}
+```
+
+> **Important:** Never use `Cast<IInteractable>(HitActor)` if Blueprints are allowed to implement the interface—`Cast` returns `nullptr` for Blueprint-only implementations. Always check `Implements<UInteractable>()` and call `IInteractable::Execute_OnInteract(...)`.
+
+---
+
+## 2. Calling in Both Directions
+
+Once your C++ base class and Blueprint child class are wired together, you have three clean ways to pass control between them.
+
+### Blueprint → C++ (`BlueprintCallable`, `BlueprintPure`, `UBlueprintFunctionLibrary`)
+
+- **`BlueprintCallable`**: Adds an execution pin (white arrow). Use for actions that mutate state, spawn actors, or trigger side effects.
+- **`BlueprintPure`**: No execution pin—evaluated on demand when another node reads its output. Keep pure functions **fast and side-effect-free**, because Blueprint may evaluate them once per connected output wire.
+- **[UBlueprintFunctionLibrary](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UBlueprintFunctionLibrary/)**: A class of `static` `UFUNCTION`s available as global nodes in every Blueprint graph in your project.
+
+```cpp
+// MyGameBlueprintLibrary.h
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Kismet/BlueprintFunctionLibrary.h"
+#include "MyGameBlueprintLibrary.generated.h"
+
+UCLASS()
+class MYGAME_API UMyGameBlueprintLibrary : public UBlueprintFunctionLibrary
+{
+    GENERATED_BODY()
+
+public:
+    /** Pure math helper—no execution pin, safe to call from any Blueprint. */
+    UFUNCTION(BlueprintPure, Category = "MyGame|Math")
+    static float ComputeCritDamage(float BaseDamage, float CritMultiplier, bool bIsCrit);
+};
+```
+
+### C++ → Blueprint (`BlueprintImplementableEvent` vs. `BlueprintNativeEvent`)
+
+When C++ owns the core gameplay trigger (for example, taking damage or finishing a reload) and wants Blueprints to play VFX, sounds, camera shakes, or custom overrides:
+
+- **`BlueprintImplementableEvent`**: Declared in C++ with **no C++ body**. If a Blueprint does not implement the event, calling it from C++ is a harmless no-op.
+- **`BlueprintNativeEvent`**: Declared in C++ with a **default C++ fallback** named `<FunctionName>_Implementation`. A Blueprint child can override the event completely, or call **`Parent: <FunctionName>`** to run the C++ default and add Blueprint polish on top.
+
+```cpp
+// HealthComponent.h
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Components/ActorComponent.h"
+#include "HealthComponent.generated.h"
+
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_ThreeParams(
+    FOnHealthChangedSignature,
+    float, NewHealth,
+    float, MaxHealth,
+    float, Delta
+);
+
+UCLASS(ClassGroup=(Custom), meta=(BlueprintSpawnableComponent))
+class MYGAME_API UHealthComponent : public UActorComponent
+{
+    GENERATED_BODY()
+
+public:
+    /** Blueprints can bind to this event from any Event Graph or UMG Widget. */
+    UPROPERTY(BlueprintAssignable, Category = "Health|Events")
+    FOnHealthChangedSignature OnHealthChanged;
+
+    /** Blueprint-only polish hook (no C++ body required). */
+    UFUNCTION(BlueprintImplementableEvent, Category = "Health|Events")
+    void OnDeathEffects();
+
+    /** C++ provides default behavior in OnDamaged_Implementation; Blueprint can override and call Parent. */
+    UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "Health")
+    void OnDamaged(float DamageAmount, AActor* DamageCauser);
+    virtual void OnDamaged_Implementation(float DamageAmount, AActor* DamageCauser);
+
+private:
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Health", meta = (AllowPrivateAccess = "true", ClampMin = "1.0"))
+    float MaxHealth = 100.f;
+
+    UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Health", meta = (AllowPrivateAccess = "true"))
+    float CurrentHealth = 100.f;
+};
+```
+
+```cpp
+// HealthComponent.cpp
+#include "HealthComponent.h"
+
+void UHealthComponent::OnDamaged_Implementation(float DamageAmount, AActor* DamageCauser)
+{
+    if (DamageAmount <= 0.f || CurrentHealth <= 0.f)
+    {
+        return;
+    }
+
+    const float OldHealth = CurrentHealth;
+    CurrentHealth = FMath::Clamp(CurrentHealth - DamageAmount, 0.f, MaxHealth);
+    OnHealthChanged.Broadcast(CurrentHealth, MaxHealth, CurrentHealth - OldHealth);
+
+    if (CurrentHealth <= 0.f)
+    {
+        OnDeathEffects(); // Calls Blueprint event if implemented
+    }
+}
+```
+
+### Blueprint Diagram: Overriding a C++ `BlueprintNativeEvent` with `Parent`
+
+In a Blueprint subclass of a C++ actor (or component), right-click the event name under **My Blueprint → Functions → Override**, implement your Blueprint visuals, and right-click the event node → **Add Call to Parent Function** so the C++ `_Implementation` still runs:
+
+```blueprint
+{
+  "id": "cpp-bp-native-event-override",
+  "graph": "Event Graph (BP_HeroCharacter)",
+  "gapX": 64,
+  "rowGap": 34,
+  "title": "Overriding a C++ BlueprintNativeEvent (OnDamaged) in a Blueprint child class and calling Parent: OnDamaged",
+  "caption": "Blueprint child class overriding the C++ BlueprintNativeEvent OnDamaged: Parent: OnDamaged runs the native C++ OnDamaged_Implementation first, then Blueprint spawns hit VFX and plays a sound.",
+  "nodes": [
+    {"id":"ev","type":"event","title":"Event OnDamaged","subtitle":"Override of C++ BlueprintNativeEvent","col":0,"row":0,"outputs":["exec","float:Damage Amount","actor:Damage Causer"]},
+    {"id":"parent","type":"function","title":"Parent: OnDamaged","subtitle":"Calls C++ OnDamaged_Implementation","col":1,"row":0,"inputs":["exec","float:Damage Amount","actor:Damage Causer"],"outputs":["exec"]},
+    {"id":"loc","type":"pure","title":"Get Actor Location","col":1,"row":1,"outputs":["vector:Return Value"]},
+    {"id":"vfx","type":"function","title":"Spawn System at Location","subtitle":"Niagara Hit Spark","col":2,"row":0,"inputs":["exec","object:System Template=NS_HitSpark","vector:Location"],"outputs":["exec"]},
+    {"id":"sfx","type":"function","title":"Play Sound 2D","subtitle":"Hit Feedback SFX","col":3,"row":0,"inputs":["exec","object:Sound=MS_HitImpact"],"outputs":["exec"]}
+  ],
+  "links": [
+    "ev -> parent",
+    "ev.damageamount -> parent.damageamount",
+    "ev.damagecauser -> parent.damagecauser",
+    "parent -> vfx",
+    "loc.returnvalue -> vfx.location",
+    "vfx -> sfx"
+  ],
+  "comments": [
+    {"title": "1. Run C++ Core Logic via Parent Call", "nodes": ["ev", "parent"], "color": "#2563eb"},
+    {"title": "2. Layer Blueprint VFX & Audio Polish", "nodes": ["vfx", "sfx"], "color": "#d97706"}
+  ]
+}
+```
+
+### Decoupled Events: `BlueprintAssignable` Multicast Delegates
+
+When a UMG HUD widget, audio manager, or level trigger wants to react to a C++ state change without C++ knowing who is listening, declare a `DECLARE_DYNAMIC_MULTICAST_DELEGATE_*` and expose it with `UPROPERTY(BlueprintAssignable)`. Any Blueprint can bind a Custom Event to it cleanly:
+
+```blueprint
+{
+  "id": "cpp-bp-delegate-bind",
+  "graph": "Event Graph (WBP_PlayerHUD)",
+  "gapX": 62,
+  "rowGap": 74,
+  "title": "Binding a C++ BlueprintAssignable dynamic multicast delegate (OnHealthChanged) in a UMG Widget Blueprint",
+  "caption": "Event Construct grabs the player's UHealthComponent and binds a Blueprint Custom Event to the C++ BlueprintAssignable delegate OnHealthChanged, updating the health bar only when health actually changes (zero per-frame Tick polling).",
+  "nodes": [
+    {"id":"cons","type":"event","title":"Event Construct","col":1,"row":0,"outputs":["exec"]},
+    {"id":"pawn","type":"pure","title":"Get Owning Player Pawn","col":0,"row":1,"outputs":["actor:Return Value"]},
+    {"id":"comp","type":"pure","title":"Get Component","subtitle":"UHealthComponent","col":1,"row":1,"inputs":["actor:Target","class:Class=HealthComp"],"outputs":["component:Return"]},
+    {"id":"bind","type":"function","title":"Bind Event to OnHealthChanged","subtitle":"C++ BlueprintAssignable Delegate","col":2,"row":0,"inputs":["exec","component:Target","delegate:Event"],"outputs":["exec"]},
+    {"id":"ce","type":"event","title":"HandleHealthChanged","subtitle":"Custom Event","col":1,"row":2,"outputs":["exec","delegate:Output Delegate","float:New Health","float:Max Health","float:Delta"]},
+    {"id":"div","type":"pure","title":"Divide (float)","col":2,"row":3,"inputs":["float:A","float:B"],"outputs":["float:Return Value"]},
+    {"id":"bar","type":"function","title":"Set Percent","subtitle":"HealthProgressBar","col":3,"row":2,"inputs":["exec","float:In Percent"],"outputs":["exec"]}
+  ],
+  "links": [
+    "cons -> bind",
+    "pawn.returnvalue -> comp.target",
+    "comp.return -> bind.target",
+    "ce.outputdelegate -> bind.event",
+    "ce -> bar",
+    "ce.newhealth -> div.a",
+    "ce.maxhealth -> div.b",
+    "div.returnvalue -> bar.inpercent"
+  ],
+  "comments": [
+    {"title": "Subscribe Once on Widget Construct", "nodes": ["cons", "pawn", "comp", "bind"], "color": "#059669"},
+    {"title": "Event-Driven UI Update (No Tick)", "nodes": ["ce", "div", "bar"], "color": "#7c3aed"}
+  ]
+}
+```
+
+---
+
+## 3. Exposing Data & Tuning Safely
+
+Good hybrid architecture keeps C++ invariants protected while giving designers clean sliders, dropdowns, and checkboxes in the Details panel.
+
+### Property Specifier Cheat Sheet
+
+| Specifier Combination | Where You Can Edit It | Blueprint Graph Access | Typical Use |
+| --- | --- | --- | --- |
+| `EditDefaultsOnly, BlueprintReadOnly` | Blueprint Class Defaults only | Read-only (Get node) | Tuning constants (`MaxHealth`, `ProjectileClass`, `MoveSpeed`) |
+| `EditInstanceOnly, BlueprintReadOnly` | Placed instances in a level only | Read-only | Per-level links (target door, patrol spline, trigger tag) |
+| `EditAnywhere, BlueprintReadWrite` | Class Defaults & level instances | Get & Set nodes | Prototyping or designer-driven mutable settings |
+| `VisibleAnywhere, BlueprintReadOnly` | Visible (grayed out) in Details | Read-only | Subobject component pointers (`TObjectPtr<UStaticMeshComponent>`) |
+| `meta = (AllowPrivateAccess = "true")` | Any of the above on `private:` fields | Keeps C++ encapsulation | Exposing private C++ fields to Blueprints without making them `public:` |
+
+### Sharing Custom Structs and Enums (`USTRUCT` & `UENUM`)
+
+Mark structs and enums with `BlueprintType` so designers can build arrays, DataTables, and Switch nodes directly from your C++ types (backed by [UStruct](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UStruct/) and [UEnum](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UEnum/)):
+
+```cpp
+UENUM(BlueprintType)
+enum class EElementType : uint8
+{
+    Physical UMETA(DisplayName = "Physical"),
+    Fire     UMETA(DisplayName = "Fire"),
+    Frost    UMETA(DisplayName = "Frost"),
+    Shock    UMETA(DisplayName = "Shock")
+};
+
+USTRUCT(BlueprintType)
+struct FDamagePacket
+{
+    GENERATED_BODY()
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
+    float Amount = 10.f;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
+    EElementType Element = EElementType::Physical;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
+    bool bCanCrit = true;
+};
+```
+
+### Binding UMG Designer Widgets to C++ (`BindWidget`)
+
+For UI, the cleanest hybrid pattern is a C++ [UUserWidget](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UUserWidget/) base class paired with a Widget Blueprint child (`WBP_PlayerHUD`). Designers arrange layout, fonts, and animations in the UMG Designer; C++ binds directly to named widgets with `meta = (BindWidget)`:
+
+```cpp
+#include "Blueprint/UserWidget.h"
+#include "Components/ProgressBar.h"
+#include "Components/TextBlock.h"
+
+UCLASS()
+class MYGAME_API UPlayerHUDWidget : public UUserWidget
+{
+    GENERATED_BODY()
+
+public:
+    UFUNCTION(BlueprintCallable, Category = "HUD")
+    void UpdateHealth(float Current, float Max);
+
+protected:
+    /** Must match a ProgressBar named "HealthBar" in WBP_PlayerHUD. */
+    UPROPERTY(meta = (BindWidget))
+    TObjectPtr<UProgressBar> HealthBar;
+
+    /** Optional widget—compiles cleanly even if a variant HUD omits it. */
+    UPROPERTY(meta = (BindWidgetOptional))
+    TObjectPtr<UTextBlock> HealthLabel;
+};
+```
+
+---
+
+## 4. Reparenting, Core Redirects & Iteration Workflow
+
+### Reparenting an Existing Blueprint onto a New C++ Class
+
+You do not have to start in C++ on day one. A very common UE 5.9 workflow is prototyping an actor in Blueprints and later moving its heavy logic into C++:
+
+1. Create a C++ class inheriting from the Blueprint's current parent (for example, `AActor` or `ACharacter`).
+2. Add your C++ `UPROPERTY`s and `UFUNCTION`s, close the editor, and compile from your IDE.
+3. Open your Blueprint in Unreal Editor, click **Class Settings** on the toolbar, and change **Parent Class** to your new C++ class.
+4. Compile and save the Blueprint, then delete any duplicate Blueprint variables/functions now provided by C++.
+
+### Preventing Broken Blueprints with `[CoreRedirects]`
+
+If you rename a C++ class, `UPROPERTY`, `UFUNCTION`, or `UENUM` that Blueprints already reference, those Blueprints will show compiler errors or lose serialized default values unless you add a **Core Redirect** in `Config/DefaultEngine.ini`. Core Redirects tell Unreal's asset loader how to remap old [UPackage](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UPackage/) and reflection paths automatically:
+
+```ini
+; Config/DefaultEngine.ini
+[CoreRedirects]
++ClassRedirects=(OldName="/Script/MyGame.AEnemyGrunt",NewName="/Script/MyGame.AEnemyCharacter")
++PropertyRedirects=(OldName="/Script/MyGame.UHealthComponent.HP",NewName="/Script/MyGame.UHealthComponent.CurrentHealth")
++FunctionRedirects=(OldName="/Script/MyGame.UHealthComponent.Hurt",NewName="/Script/MyGame.UHealthComponent.OnDamaged")
++EnumRedirects=(OldName="/Script/MyGame.EDamageKind",NewName="/Script/MyGame.EElementType")
+```
+
+Once all Blueprints have been opened and resaved with the new names (or resaved via the `ResavePackages` commandlet), you can remove temporary redirects.
+
+### Live Coding vs. Full IDE Rebuild
+
+Knowing when to press **Live Coding (`Ctrl+Alt+F11`)** versus closing Unreal Editor and building from Visual Studio / Rider saves hours of subtle bugs:
+
+| Change You Made | Safe with Live Coding? | Why |
+| --- | --- | --- |
+| Editing logic inside an existing `.cpp` function body | **Yes** | Patching function instructions does not change reflected object memory layout |
+| Adding/removing `UPROPERTY`, `UFUNCTION`, or `UCLASS` | **Close editor & build in IDE** | UHT changes reflected class layout and CDO serialization; Live Coding patches can confuse Blueprints |
+| Adding a new `.h`/`.cpp` class or changing `.Build.cs` | **Close editor & build in IDE** | Module tables and generated headers must be freshly compiled and linked |
+| Editing Blueprint nodes or default values | **Press Compile (`F7`) in BP Editor** | Recompiles the [UBlueprintGeneratedClass](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UBlueprintGeneratedClass/) immediately |
+
+---
+
+## See Also
+
+- [How C++ & Blueprints Compile Into a Build](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/how-cpp-and-blueprints-compile/) — trace both pipelines from source files to `.exe` and `.pak`/IoStore.
+- [Reflection: UCLASS, UPROPERTY, UFUNCTION & UHT](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/reflection-and-macros/) — full specifier reference and UHT header rules.
+- [Delegates, Interfaces & Subsystems](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/delegates-interfaces/) — deep dive on multicast delegates, native vs. dynamic bindings, and subsystems.
+- [Side-by-Side Blueprint ↔ C++ Pattern Cookbook](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/blueprint-cpp-cookbook/) — compare equivalent gameplay patterns in Blueprint vs. C++.
 
 
 ---
@@ -17870,7 +18358,7 @@ Because **Project > Description** fields are informational and do not automatica
 | Output much larger than expected | Debug files shipped, non-Shipping config, excess content | Build Shipping, archive with `-nodebuginfo`, audit references and compression. |
 | "Packaging Failed" popup | Real error is in the log | Open **Show Output Log** or **Message Log > Packaging Results** and read from the first error. |
 
-A package is only the last step of verification—run your automated smoke tests against it. Continue with [Automation & Testing](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/automation-testing/), [Packaging for WebAssembly](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/web-export/), and [Debugging & Common Errors](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/debugging-troubleshooting/).
+A package is only the last step of verification—run your automated smoke tests against it. Continue with [How C++ & Blueprints Compile Into a Build](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/how-cpp-and-blueprints-compile/), [Automation & Testing](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/automation-testing/), [Packaging for WebAssembly](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/web-export/), and [Debugging & Common Errors](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/debugging-troubleshooting/).
 
 
 # Packaging for WebAssembly
@@ -19298,6 +19786,238 @@ Spotted a symptom that belongs here? Use the **Report / Suggest** button at the 
 - [Profiling with Unreal Insights](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/profiling-insights/) — diagnosing slow frames and hitches.
 - [UE 5.9 CVar & Console Command Finder](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/reference/cvar-console-finder/) — searchable list of verified console variables and stat commands.
 - [When to Use What: UE 5.9 Decision Guide](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/reference/when-to-use-what/) — compare architecture options before problems start.
+
+
+# How C++ & Blueprints Compile Into a Build
+
+> End-to-end UE 5.9 guide showing how C++ (UHT, UBT, DLLs vs monolithic exe) and Blueprints (Kismet compiler, UBlueprintGeneratedClass bytecode, cooking, IoStore) compile into a shipped game.
+
+Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/how-cpp-and-blueprints-compile/
+Section: Build & Ship
+Updated: 2026-12-28
+
+When you press **Compile** in Unreal Editor or **Package Project**, two very different compilation pipelines work together to produce your playable game: a **native C++ pipeline** (UHT + UBT + your platform C++ compiler) and a **Blueprint bytecode pipeline** (the Blueprint/Kismet compiler + Cooking + IoStore/Pak packaging). Understanding how both tracks work—and where they meet at runtime—makes build errors, Live Coding limits, and performance profiling immediately clear.
+
+Every Unreal Engine reflection and runtime class mentioned below links straight to its [Class & Module Reference](../../../api/classes/index.html) page.
+
+## Classes Used in This Guide
+
+| Role | Unreal Engine Class | Module | Role in the Compilation Pipeline |
+| --- | --- | --- | --- |
+| **Root Object** | [UObject](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UObject/) | `CoreUObject` | Base class providing `ProcessEvent` and `ProcessInternal` for the Blueprint VM |
+| **Runtime Class** | [UClass](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UClass/) | `CoreUObject` | Reflection metadata + Class Default Object (CDO) generated for every C++ `UCLASS` |
+| **Compiled Blueprint** | [UBlueprintGeneratedClass](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UBlueprintGeneratedClass/) | `Engine` | Runtime `UClass` emitted by the Blueprint compiler containing VM bytecode |
+| **Callable Function** | [UFunction](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UFunction/) | `CoreUObject` | Holds either a UHT-generated native C++ thunk or a Blueprint bytecode `Script` array |
+| **Struct & Property Base** | [UStruct](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UStruct/) | `CoreUObject` | Owns reflected `FProperty` layouts used for serialization and Blueprint pins |
+| **Metadata Base** | [UField](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UField/) | `CoreUObject` | Stores UHT editor metadata (`DisplayName`, `ToolTip`) that is stripped during cooking |
+| **Asset Container** | [UPackage](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UPackage/) | `CoreUObject` | Represents a `.uasset`/`.umap` file on disk or a compiled `/Script/<Module>` C++ module |
+
+---
+
+## End-to-End Compilation Pipeline
+
+Both tracks run in parallel during development and converge in your final packaged build folder—native machine code in your executable, and cooked Blueprint bytecode + assets in your `.pak` / IoStore (`.ucas` + `.utoc`) containers:
+
+<figure class="diagram-card" style="margin:1.5rem 0;padding:1rem;border-radius:14px;background:var(--surface);border:1px solid var(--border-strong);overflow-x:auto;">
+<svg viewBox="0 0 980 442" width="100%" role="img" aria-label="Unreal Engine 5.9 C++ and Blueprint end-to-end compilation pipeline diagram" style="display:block;min-width:720px;height:auto;font-family:var(--font-sans);">
+  <defs>
+    <marker id="pipe-arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--blue)"/>
+    </marker>
+    <marker id="pipe-arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--amber)"/>
+    </marker>
+    <marker id="pipe-arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--emerald)"/>
+    </marker>
+  </defs>
+
+  <!-- Track A Header -->
+  <rect x="14" y="14" width="952" height="148" rx="12" fill="var(--surface-2)" stroke="var(--blue)" stroke-opacity="0.45" stroke-width="1.5"/>
+  <text x="30" y="38" fill="var(--blue)" font-size="13" font-weight="700" letter-spacing="0.04em">TRACK A — C++ NATIVE COMPILATION PIPELINE</text>
+
+  <!-- A1: Source -->
+  <rect x="30" y="52" width="150" height="92" rx="9" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2"/>
+  <text x="105" y="76" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">.h / .cpp Source</text>
+  <text x="105" y="96" text-anchor="middle" fill="var(--muted)" font-size="11">UCLASS / UPROPERTY</text>
+  <text x="105" y="112" text-anchor="middle" fill="var(--muted)" font-size="11">UFUNCTION macros</text>
+  <text x="105" y="128" text-anchor="middle" fill="var(--muted)" font-size="11">.Build.cs / .Target.cs</text>
+
+  <!-- A2: UHT -->
+  <line x1="180" y1="98" x2="214" y2="98" stroke="var(--blue)" stroke-width="2" marker-end="url(#pipe-arrow-blue)"/>
+  <rect x="218" y="52" width="170" height="92" rx="9" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.4"/>
+  <text x="303" y="76" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">UnrealHeaderTool</text>
+  <text x="303" y="96" text-anchor="middle" fill="var(--muted)" font-size="11">Emits *.generated.h</text>
+  <text x="303" y="112" text-anchor="middle" fill="var(--muted)" font-size="11">&amp; *.gen.cpp reflection</text>
+  <text x="303" y="128" text-anchor="middle" fill="var(--muted)" font-size="11">+ BP VM thunks</text>
+
+  <!-- A3: UBT + Compiler -->
+  <line x1="388" y1="98" x2="422" y2="98" stroke="var(--blue)" stroke-width="2" marker-end="url(#pipe-arrow-blue)"/>
+  <rect x="426" y="52" width="180" height="92" rx="9" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.4"/>
+  <text x="516" y="76" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">UBT + C++ Compiler</text>
+  <text x="516" y="96" text-anchor="middle" fill="var(--muted)" font-size="11">MSVC / Clang / Xcode</text>
+  <text x="516" y="112" text-anchor="middle" fill="var(--muted)" font-size="11">Resolves modules</text>
+  <text x="516" y="128" text-anchor="middle" fill="var(--muted)" font-size="11">&amp; links native code</text>
+
+  <!-- A4: Outputs -->
+  <line x1="606" y1="98" x2="640" y2="98" stroke="var(--blue)" stroke-width="2" marker-end="url(#pipe-arrow-blue)"/>
+  <rect x="644" y="52" width="284" height="92" rx="9" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.6"/>
+  <text x="786" y="76" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">Native Machine Code</text>
+  <text x="786" y="97" text-anchor="middle" fill="var(--text-2)" font-size="11.5">Editor: Modular per-module DLLs / .so</text>
+  <text x="786" y="114" text-anchor="middle" fill="var(--text-2)" font-size="11.5">Packaged: Monolithic MyGame.exe</text>
+  <text x="786" y="131" text-anchor="middle" fill="var(--muted)" font-size="11">Registers /Script/MyGame UClass table</text>
+
+  <!-- Track B Header -->
+  <rect x="14" y="178" width="952" height="148" rx="12" fill="var(--surface-2)" stroke="var(--amber)" stroke-opacity="0.45" stroke-width="1.5"/>
+  <text x="30" y="202" fill="var(--amber)" font-size="13" font-weight="700" letter-spacing="0.04em">TRACK B — BLUEPRINT BYTECODE &amp; COOKING PIPELINE</text>
+
+  <!-- B1: uasset -->
+  <rect x="30" y="216" width="150" height="92" rx="9" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2"/>
+  <text x="105" y="240" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">Blueprint .uasset</text>
+  <text x="105" y="260" text-anchor="middle" fill="var(--muted)" font-size="11">Visual UEdGraph nodes</text>
+  <text x="105" y="276" text-anchor="middle" fill="var(--muted)" font-size="11">Wires, pins, comments</text>
+  <text x="105" y="292" text-anchor="middle" fill="var(--muted)" font-size="11">Component hierarchy</text>
+
+  <!-- B2: Kismet Compiler -->
+  <line x1="180" y1="262" x2="214" y2="262" stroke="var(--amber)" stroke-width="2" marker-end="url(#pipe-arrow-amber)"/>
+  <rect x="218" y="216" width="170" height="92" rx="9" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.4"/>
+  <text x="303" y="240" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">Blueprint Compiler</text>
+  <text x="303" y="260" text-anchor="middle" fill="var(--muted)" font-size="11">Validates pins &amp; types</text>
+  <text x="303" y="276" text-anchor="middle" fill="var(--muted)" font-size="11">Builds UBlueprint-</text>
+  <text x="303" y="292" text-anchor="middle" fill="var(--muted)" font-size="11">GeneratedClass + VM ops</text>
+
+  <!-- B3: Cooking -->
+  <line x1="388" y1="262" x2="422" y2="262" stroke="var(--amber)" stroke-width="2" marker-end="url(#pipe-arrow-amber)"/>
+  <rect x="426" y="216" width="180" height="92" rx="9" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.4"/>
+  <text x="516" y="240" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">Cooking (-run=Cook)</text>
+  <text x="516" y="260" text-anchor="middle" fill="var(--muted)" font-size="11">Strips UEdGraph nodes,</text>
+  <text x="516" y="276" text-anchor="middle" fill="var(--muted)" font-size="11">comments &amp; editor data</text>
+  <text x="516" y="292" text-anchor="middle" fill="var(--muted)" font-size="11">Keeps bytecode + CDO</text>
+
+  <!-- B4: Pak / IoStore -->
+  <line x1="606" y1="262" x2="640" y2="262" stroke="var(--amber)" stroke-width="2" marker-end="url(#pipe-arrow-amber)"/>
+  <rect x="644" y="216" width="284" height="92" rx="9" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.6"/>
+  <text x="786" y="240" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">Cooked Containers</text>
+  <text x="786" y="261" text-anchor="middle" fill="var(--text-2)" font-size="11.5">IoStore (.ucas / .utoc) + .pak files</text>
+  <text x="786" y="278" text-anchor="middle" fill="var(--text-2)" font-size="11.5">Platform-ready assets &amp; BP bytecode</text>
+  <text x="786" y="295" text-anchor="middle" fill="var(--muted)" font-size="11">Loaded via Zen Storage / FPackageName</text>
+
+  <!-- Runtime convergence -->
+  <path d="M 928 98 L 948 98 L 948 342" fill="none" stroke="var(--emerald)" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#pipe-arrow-emerald)"/>
+  <line x1="786" y1="308" x2="786" y2="342" stroke="var(--emerald)" stroke-width="2" marker-end="url(#pipe-arrow-emerald)"/>
+
+  <rect x="14" y="346" width="952" height="82" rx="12" fill="var(--surface-2)" stroke="var(--emerald)" stroke-width="1.6"/>
+  <text x="34" y="371" fill="var(--emerald)" font-size="13" font-weight="700" letter-spacing="0.04em">PACKAGED GAME RUNTIME</text>
+  <text x="34" y="394" fill="var(--text)" font-size="12.5">Cooked <tspan font-weight="700">UBlueprintGeneratedClass</tspan> inherits directly from native C++ <tspan font-weight="700">UClass</tspan> in the unified reflection hierarchy.</text>
+  <text x="34" y="414" fill="var(--text-2)" font-size="12">Blueprint VM (<tspan font-family="var(--font-mono)" font-size="11.5">UObject::ProcessInternal</tspan>) executes bytecode &amp; invokes native C++ <tspan font-weight="700">UFUNCTION</tspan>s via UHT thunks.</text>
+</svg>
+<figcaption style="margin-top:0.65rem;font-size:0.86rem;color:var(--muted);text-align:center;">Track A compiles C++ into native machine code; Track B compiles Blueprint graphs into stripped VM bytecode. Both converge inside the packaged runtime.</figcaption>
+</figure>
+
+---
+
+## 1. Track A — How C++ Compiles
+
+Standard C++ does not have built-in runtime reflection, garbage collection metadata, or Blueprint integration. Unreal Engine adds a two-stage frontend—**UnrealHeaderTool (UHT)** and **UnrealBuildTool (UBT)**—in front of your native compiler (MSVC on Windows, Clang on Linux/consoles, Xcode Clang on macOS).
+
+### Step 1: UnrealHeaderTool (UHT) Generates Reflection Code
+
+Before your C++ compiler touches a single `.cpp` file, UBT runs **UnrealHeaderTool** over every header containing `UCLASS()`, `USTRUCT()`, `UENUM()`, `UPROPERTY()`, `UFUNCTION()`, or `UINTERFACE()`. For each header (such as `HealthComponent.h`), UHT writes two generated files into `Intermediate/Build/.../Inc/<Module>/`:
+
+1. **`HealthComponent.generated.h`** — Expands `GENERATED_BODY()` with constructors, `StaticClass()`, serialization helpers, and `DECLARE_FUNCTION(execMyFunc)` declarations. That is why `#include "HealthComponent.generated.h"` must always be the **last** `#include` in your header.
+2. **`HealthComponent.gen.cpp`** — Registers your [UClass](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UClass/), [UFunction](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UFunction/), and [UStruct](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UStruct/) descriptors into the `/Script/<ModuleName>` [UPackage](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UPackage/), and emits **Blueprint VM thunks** (`DEFINE_FUNCTION`) that unpack Blueprint parameters off the VM stack and invoke your native C++ function.
+
+### Step 2: UnrealBuildTool (UBT) Orchestrates Modules & Native Compilation
+
+Next, **UnrealBuildTool** reads three configuration layers:
+
+- **`MyGame.uproject`** — Lists your project's game modules and enabled plugins.
+- **`Source/MyGameEditor.Target.cs`** vs. **`Source/MyGame.Target.cs`** — Chooses whether to build an **Editor** target (modular, includes editor tools) or a **Game** target (standalone runtime, no editor code).
+- **`Source/MyGame/MyGame.Build.cs`** — Declares `PublicDependencyModuleNames` and `PrivateDependencyModuleNames` (such as `Core`, `Engine`, `EnhancedInput`, `UMG`) so UBT wires up include paths and linker inputs automatically.
+
+UBT then invokes your platform C++ compiler (using Unity/Adaptive Unity builds and Precompiled Headers for speed) to compile both your `.cpp` files and UHT's `*.gen.cpp` files into object files.
+
+### Step 3: Editor DLLs vs. Packaged Monolithic Executable
+
+The exact same C++ code links differently depending on the target:
+
+| Target | Build Type | Output Binaries | Why |
+| --- | --- | --- | --- |
+| **Development Editor** | Modular (`bUseMonolithic = false`) | Per-module DLLs / `.so` / `.dylib` (e.g., `UnrealEditor-MyGame.dll`) | Fast incremental relinking; **Live Coding** (`Ctrl+Alt+F11`) can hot-patch changed functions into a tiny patch DLL while the editor stays open |
+| **Development / Shipping Game** | Monolithic (`bUseMonolithic = true`) | Single native executable (e.g., `MyGame.exe`) | Engine, plugins, and game C++ are statically linked into one binary for maximum inlining, faster startup, and smaller footprint (Shipping also strips debug logs, assertions, and console cheats) |
+
+---
+
+## 2. Track B — How Blueprints Compile Into a Build
+
+Blueprints are **not** interpreted by walking visual boxes and wires at runtime, and they are **not** compiled to native CPU machine code. Instead, Blueprints compile into **compact virtual-machine bytecode** stored inside a [UBlueprintGeneratedClass](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UBlueprintGeneratedClass/).
+
+### Step 1: Visual Graph in the Editor (`.uasset`)
+
+While you work in Unreal Editor, a Blueprint `.uasset` stores two layers:
+- **Editor graph data (`UBlueprint` / `UEdGraph`)**: Every visual node, x/y coordinate, pin connection, comment box, reroute node, and breakpoint.
+- **Compiled runtime class ([UBlueprintGeneratedClass](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UBlueprintGeneratedClass/))**: Updated every time you click **Compile (`F7`)**.
+
+### Step 2: The Blueprint (Kismet) Compiler Emits Bytecode
+
+When you click **Compile** (or when the Cooker compiles a Blueprint automatically), Unreal's **Kismet Compiler** runs through a structured pipeline:
+
+1. **Structural pass**: Merges variables, components (`SimpleConstructionScript`), and parent C++ inheritance into the [UBlueprintGeneratedClass](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UBlueprintGeneratedClass/) layout.
+2. **Validation & node expansion**: Verifies pin types, expands macros and collapsed graphs, and converts high-level nodes into linear intermediate statements.
+3. **Bytecode emission**: Serializes each Event Graph and Blueprint Function into a `TArray<uint8> Script` bytecode buffer inside its [UFunction](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UFunction/) (using opcodes like `EX_CallMath`, `EX_JumpIfNot`, `EX_LocalVariable`, and `EX_FinalFunction`).
+4. **CDO rebuild**: Reconstructs the **Class Default Object (CDO)** with your designer-edited default property values.
+
+### Step 3: Cooking Strips the Visual Editor Graph
+
+During **Package Project**, Unreal Automation Tool (UAT) launches the cooker:
+
+```bash
+UnrealEditor-Cmd.exe MyGame.uproject -run=Cook -targetplatform=Windows
+```
+
+Cooking does three critical things to Blueprints:
+- **Recompiles** any stale Blueprints so bytecode matches the latest C++ headers.
+- **Strips all editor-only data** (`WITH_EDITORONLY_DATA`): the visual `UEdGraph` nodes, wire positions, comments, node tooltips on [UField](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UField/), and editor debug maps are **completely removed**.
+- **Serializes runtime-only assets** into `Saved/Cooked/<Platform>/`, leaving only the compiled [UBlueprintGeneratedClass](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UBlueprintGeneratedClass/), its [UFunction](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UFunction/) bytecode arrays, component templates, and CDO defaults.
+
+### Step 4: Packaging into `.pak` and IoStore (`.ucas` / `.utoc`)
+
+Finally, UAT stages your monolithic game executable alongside your cooked content packed into **IoStore containers** (`.ucas` bulk data + `.utoc` table of contents, built via Unreal's Zen Storage pipeline) and legacy `.pak` files for non-asset files. IoStore eliminates per-file OS seeks and lets the engine stream cooked Blueprint classes directly into memory.
+
+---
+
+## 3. How C++ and Blueprints Meet at Runtime
+
+At runtime inside your packaged game, there is no "wall" between C++ and Blueprints—they share the exact same [UObject](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UObject/) / [UClass](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UClass/) reflection hierarchy:
+
+1. **Unified inheritance**: Your cooked `BP_HeroCharacter_C` ([UBlueprintGeneratedClass](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UBlueprintGeneratedClass/)) has `GetSuperClass() == AHeroCharacter::StaticClass()`. When you call `GetWorld()->SpawnActor<AHeroCharacter>(BPClass)`, Unreal allocates one C++ object with extra room appended for Blueprint variables, constructs C++ `CreateDefaultSubobject` components first, then runs the Blueprint `SimpleConstructionScript` for Blueprint-added components.
+2. **The Blueprint Virtual Machine**: When a Blueprint event or function runs, Unreal enters `UObject::ProcessInternal`, creates an `FFrame` instruction pointer over the [UFunction](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UFunction/)'s `Script` byte array, and steps through opcodes.
+3. **Crossing into C++**: Whenever Blueprint bytecode hits a C++ `UFUNCTION(BlueprintCallable)` node, the VM calls the UHT-generated native thunk (`DEFINE_FUNCTION`), which pops arguments off the `FFrame` and calls your compiled native C++ method directly at full CPU speed.
+4. **Performance rule of thumb**: A single Blueprint → C++ call is cheap (typically tens to hundreds of nanoseconds), so event-driven Blueprints (input, UI, damage hooks, level triggers) are virtually free. Where Blueprint VM overhead shows up is **tight per-frame loops** (iterating thousands of grid cells, particles, or pathfinding nodes in Blueprint `ForEachLoop` every Tick). Move the loop itself into a single C++ `UFUNCTION` and call it once from Blueprint.
+
+### Note on Blueprint Nativization
+
+If you see older Unreal Engine 4 tutorials mentioning **Blueprint Nativization** (automatically transpiling Blueprints into C++ during packaging), note that **Blueprint Nativization was retired in Unreal Engine 5**. In UE 5.9, Blueprints always execute on the Blueprint VM, and the official, cleaner workflow is writing hot paths in native C++ and keeping Blueprints for high-level orchestration, assets, and iteration.
+
+---
+
+## 4. Quick Build Mental Model: What Runs When You Click…?
+
+| Action | Shortcut / Menu | What Actually Runs | Outputs Updated |
+| --- | --- | --- | --- |
+| **Blueprint Compile** | `F7` in Blueprint Editor | Kismet / Blueprint Compiler | `UBlueprintGeneratedClass` bytecode & CDO in memory (saved into `.uasset` on Save) |
+| **Live Coding** | `Ctrl+Alt+F11` in Editor | UBT incremental compile + Live Coding patcher | Hot-patch DLL for changed `.cpp` bodies (does **not** safely apply UHT header changes) |
+| **IDE Build (Editor)** | `Ctrl+Shift+B` (VS / Rider) | UHT (if headers changed) → UBT → MSVC/Clang | Modular `UnrealEditor-<Module>.dll` / `.so` binaries |
+| **Package Project** | **Platforms → Package Project** | UHT → UBT (monolithic Game `.exe`) → Cooker (`-run=Cook`) → IoStore/Pak staging | Standalone distributable folder (`MyGame.exe` + `.ucas`/`.utoc`/`.pak`) |
+
+---
+
+## See Also
+
+- [Using C++ and Blueprints Together (Hybrid Workflow)](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/cpp-and-blueprints-together/) — practical day-to-day patterns for inheritance, two-way calls, UMG `BindWidget`, and Core Redirects.
+- [Build Rules, Modules & Debugging](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/build-debugging/) — configuring `.Target.cs`, `.Build.cs`, module dependencies, and native debuggers.
+- [Reflection: UCLASS, UPROPERTY, UFUNCTION & UHT](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/reflection-and-macros/) — deep dive on UHT macros and generated reflection headers.
+- [Packaging, Cooking & Shipping](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/packaging/) — cooking flags, build configurations, platform targets, and shipping checklists.
 
 
 ---

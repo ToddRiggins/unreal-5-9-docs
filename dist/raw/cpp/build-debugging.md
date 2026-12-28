@@ -215,4 +215,4 @@ Fix the **first** error in the build output: UHT errors cascade, and one missing
 - Close the editor for reflected, module, plugin, and `Build.cs` changes.
 - Use a named `LogMyGame` category and `Saved/Logs/MyGame.log`; attach the native debugger to `UnrealEditor.exe`.
 
-Continue with [C++ Cookbook: Recipes for Gameplay](doc/cpp/cookbook), [C++ Style & Performance](doc/cpp/performance-style), and [Debugging & Common Errors](doc/build/debugging-troubleshooting).
+Continue with [How C++ & Blueprints Compile Into a Build](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/how-cpp-and-blueprints-compile/), [Using C++ and Blueprints Together](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/cpp-and-blueprints-together/), [C++ Cookbook: Recipes for Gameplay](doc/cpp/cookbook), [C++ Style & Performance](doc/cpp/performance-style), and [Debugging & Common Errors](doc/build/debugging-troubleshooting).

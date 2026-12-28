@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-28",
+    "title": "Two new hybrid & compilation guides + 8 Reflection/Interop Class References (328 total)",
+    "summary": "Added Using C++ and Blueprints Together (Hybrid Workflow) and How C++ & Blueprints Compile Into a Build, expanded the Class & Module Reference to 328 classes with 8 core reflection/compilation classes, and linked both guides into Learning Paths and related docs.",
+    "changes": [
+      "Added Using C++ and Blueprints Together (/docs/cpp/cpp-and-blueprints-together/) covering the C++ base to Blueprint child rule, TSubclassOf/TSoftClassPtr/UInterface, two-way calls (BlueprintCallable/Pure, BlueprintImplementableEvent, BlueprintNativeEvent + Parent), UMG BindWidget, reparenting, Core Redirects, and 2 Blueprint SVG node graphs.",
+      "Added How C++ & Blueprints Compile Into a Build (/docs/build/how-cpp-and-blueprints-compile/) with an inline theme-aware End-to-End Compilation Pipeline SVG diagram tracing UHT, UBT, modular Editor DLLs vs. monolithic executables, Kismet Blueprint bytecode, cooking, IoStore/Pak containers, and runtime Blueprint VM execution.",
+      "Added 8 Reflection, Compilation & Blueprint Interop Class Reference pages (328 total): UClass, UFunction, UBlueprintGeneratedClass, UInterface, UStruct, UEnum, UPackage, and UField.",
+      "Updated Learning Paths (now 69 steps across 5 tracks, keeping Tetris Tutorial at the end) and added cross-links across Reflection & UHT, Build Rules & Debugging, Blueprints Overview, and Packaging."
+    ]
+  },
+  {
     "date": "2026-12-27",
     "title": "Learning Paths refreshed: Tetris Tutorial moved to the end, 4 original tracks updated, +14 Class References (320 total)",
     "summary": "Reordered Learning Paths so the four original tracks come first and the hands-on Tetris Tutorial (C++ & UMG GUI) sits last, then refreshed all four original tracks with newer guides and Class & Module Reference links, and added 14 class pages highlighted by those paths (320 classes total).",

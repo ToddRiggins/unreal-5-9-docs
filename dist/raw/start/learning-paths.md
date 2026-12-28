@@ -4,7 +4,7 @@
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/start/learning-paths/
 Section: Getting Started
-Updated: 2026-12-27
+Updated: 2026-12-28
 
 Unreal Engine 5.9 covers everything from visual scripting and C++ gameplay architecture to Lumen, Nanite, and large-world streaming. Rather than reading guides in alphabetical order, pick the track below that matches your background and goal. Check off each step as you finish it—your completion state is stored locally in your browser via `localStorage`, so you can return anytime and pick up right where you left off.
 
@@ -12,9 +12,9 @@ Unreal Engine 5.9 covers everything from visual scripting and C++ gameplay archi
   <div class="progress-banner">
     <div class="progress-meta">
       <div class="progress-title">Overall Learning Progress</div>
-      <div class="progress-stats" data-lp-summary><strong>0</strong> / 65 steps completed (0%)</div>
+      <div class="progress-stats" data-lp-summary><strong>0</strong> / 69 steps completed (0%)</div>
     </div>
-    <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="65" aria-valuenow="0" data-lp-bar-wrap>
+    <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="69" aria-valuenow="0" data-lp-bar-wrap>
       <div class="progress-fill" data-lp-bar style="width:0%"></div>
     </div>
     <div class="progress-actions">
@@ -32,7 +32,7 @@ Unreal Engine 5.9 covers everything from visual scripting and C++ gameplay archi
         <p class="lp-track-intro">Start from a clean install of Unreal Engine 5.9 and build your way to a playable, packaged mini-game using the editor, Blueprints, Enhanced Input, and UMG.</p>
       </div>
       <div class="lp-track-progress">
-        <span class="lp-track-count" data-lp-track-count="zero-to-first-game">0 / 14 completed</span>
+        <span class="lp-track-count" data-lp-track-count="zero-to-first-game">0 / 15 completed</span>
         <div class="progress-track sm"><div class="progress-fill" data-lp-track-bar="zero-to-first-game" style="width:0%"></div></div>
       </div>
     </div>
@@ -158,11 +158,22 @@ Unreal Engine 5.9 covers everything from visual scripting and C++ gameplay archi
           <p class="lp-step-desc">Tie gameplay loop, win/loss state, audio, and UI together into a complete playable slice.</p>
         </div>
       </div>
+      <div class="lp-step" data-lp-step="z15">
+        <label class="lp-check-wrap">
+          <input type="checkbox" class="lp-box" data-lp-id="z15" data-lp-track="zero-to-first-game">
+          <span class="lp-check" aria-hidden="true"></span>
+          <span class="lp-num">12</span>
+        </label>
+        <div class="lp-step-body">
+          <a class="lp-step-link" href="../../build/how-cpp-and-blueprints-compile/index.html">How C++ &amp; Blueprints Compile Into a Build</a>
+          <p class="lp-step-desc">See how Blueprints compile to VM bytecode, how C++ compiles via UHT/UBT, and how cooking turns both into a game.</p>
+        </div>
+      </div>
       <div class="lp-step" data-lp-step="z10">
         <label class="lp-check-wrap">
           <input type="checkbox" class="lp-box" data-lp-id="z10" data-lp-track="zero-to-first-game">
           <span class="lp-check" aria-hidden="true"></span>
-          <span class="lp-num">12</span>
+          <span class="lp-num">13</span>
         </label>
         <div class="lp-step-body">
           <a class="lp-step-link" href="../../build/packaging/index.html">Packaging &amp; Shipping</a>
@@ -173,7 +184,7 @@ Unreal Engine 5.9 covers everything from visual scripting and C++ gameplay archi
         <label class="lp-check-wrap">
           <input type="checkbox" class="lp-box" data-lp-id="z13" data-lp-track="zero-to-first-game">
           <span class="lp-check" aria-hidden="true"></span>
-          <span class="lp-num">13</span>
+          <span class="lp-num">14</span>
         </label>
         <div class="lp-step-body">
           <a class="lp-step-link" href="../../build/troubleshooting-matrix/index.html">Troubleshooting Matrix</a>
@@ -184,7 +195,7 @@ Unreal Engine 5.9 covers everything from visual scripting and C++ gameplay archi
         <label class="lp-check-wrap">
           <input type="checkbox" class="lp-box" data-lp-id="z14" data-lp-track="zero-to-first-game">
           <span class="lp-check" aria-hidden="true"></span>
-          <span class="lp-num">14</span>
+          <span class="lp-num">15</span>
         </label>
         <div class="lp-step-body">
           <a class="lp-step-link" href="../../../api/classes/index.html">Class &amp; Module Reference</a>
@@ -204,7 +215,7 @@ Unreal Engine 5.9 covers everything from visual scripting and C++ gameplay archi
         <p class="lp-track-intro">Translate your mental model from Godot Nodes/Scenes or Unity GameObjects/Prefabs to Unreal's Actor/Component hierarchy, Gameplay Framework, and asset pipeline.</p>
       </div>
       <div class="lp-track-progress">
-        <span class="lp-track-count" data-lp-track-count="godot-unity-switchers">0 / 13 completed</span>
+        <span class="lp-track-count" data-lp-track-count="godot-unity-switchers">0 / 14 completed</span>
         <div class="progress-track sm"><div class="progress-fill" data-lp-track-bar="godot-unity-switchers" style="width:0%"></div></div>
       </div>
     </div>
@@ -330,11 +341,22 @@ Unreal Engine 5.9 covers everything from visual scripting and C++ gameplay archi
           <p class="lp-step-desc">See everyday gameplay patterns side by side in Blueprint and C++.</p>
         </div>
       </div>
+      <div class="lp-step" data-lp-step="g14">
+        <label class="lp-check-wrap">
+          <input type="checkbox" class="lp-box" data-lp-id="g14" data-lp-track="godot-unity-switchers">
+          <span class="lp-check" aria-hidden="true"></span>
+          <span class="lp-num">12</span>
+        </label>
+        <div class="lp-step-body">
+          <a class="lp-step-link" href="../../cpp/cpp-and-blueprints-together/index.html">Using C++ and Blueprints Together (Hybrid Workflow)</a>
+          <p class="lp-step-desc">Master the C++ base to Blueprint child rule, two-way calls, UMG BindWidget, reparenting, and Core Redirects.</p>
+        </div>
+      </div>
       <div class="lp-step" data-lp-step="g12">
         <label class="lp-check-wrap">
           <input type="checkbox" class="lp-box" data-lp-id="g12" data-lp-track="godot-unity-switchers">
           <span class="lp-check" aria-hidden="true"></span>
-          <span class="lp-num">12</span>
+          <span class="lp-num">13</span>
         </label>
         <div class="lp-step-body">
           <a class="lp-step-link" href="../../release/upgrade-5-8-to-5-9/index.html">Upgrade 5.8 → 5.9 Checklist</a>
@@ -345,7 +367,7 @@ Unreal Engine 5.9 covers everything from visual scripting and C++ gameplay archi
         <label class="lp-check-wrap">
           <input type="checkbox" class="lp-box" data-lp-id="g13" data-lp-track="godot-unity-switchers">
           <span class="lp-check" aria-hidden="true"></span>
-          <span class="lp-num">13</span>
+          <span class="lp-num">14</span>
         </label>
         <div class="lp-step-body">
           <a class="lp-step-link" href="../../../api/classes/index.html">Class &amp; Module Reference</a>
@@ -365,7 +387,7 @@ Unreal Engine 5.9 covers everything from visual scripting and C++ gameplay archi
         <p class="lp-track-intro">Transition from visual scripting into idiomatic Unreal C++—learning UHT reflection macros, garbage-collected memory, delegates, GAS, and multiplayer replication.</p>
       </div>
       <div class="lp-track-progress">
-        <span class="lp-track-count" data-lp-track-count="blueprint-to-cpp">0 / 16 completed</span>
+        <span class="lp-track-count" data-lp-track-count="blueprint-to-cpp">0 / 18 completed</span>
         <div class="progress-track sm"><div class="progress-fill" data-lp-track-bar="blueprint-to-cpp" style="width:0%"></div></div>
       </div>
     </div>
@@ -425,11 +447,22 @@ Unreal Engine 5.9 covers everything from visual scripting and C++ gameplay archi
           <p class="lp-step-desc">Decouple systems with dynamic multicast delegates and UInterface contracts.</p>
         </div>
       </div>
+      <div class="lp-step" data-lp-step="c17">
+        <label class="lp-check-wrap">
+          <input type="checkbox" class="lp-box" data-lp-id="c17" data-lp-track="blueprint-to-cpp">
+          <span class="lp-check" aria-hidden="true"></span>
+          <span class="lp-num">06</span>
+        </label>
+        <div class="lp-step-body">
+          <a class="lp-step-link" href="../../cpp/cpp-and-blueprints-together/index.html">Using C++ and Blueprints Together (Hybrid Workflow)</a>
+          <p class="lp-step-desc">Bridge C++ base classes and Blueprint child classes with TSubclassOf, BlueprintNativeEvent, delegates, BindWidget, and Core Redirects.</p>
+        </div>
+      </div>
       <div class="lp-step" data-lp-step="c6">
         <label class="lp-check-wrap">
           <input type="checkbox" class="lp-box" data-lp-id="c6" data-lp-track="blueprint-to-cpp">
           <span class="lp-check" aria-hidden="true"></span>
-          <span class="lp-num">06</span>
+          <span class="lp-num">07</span>
         </label>
         <div class="lp-step-body">
           <a class="lp-step-link" href="../../gameplay/blueprint-cpp-cookbook/index.html">Blueprint ↔ C++ Pattern Cookbook</a>
@@ -440,7 +473,7 @@ Unreal Engine 5.9 covers everything from visual scripting and C++ gameplay archi
         <label class="lp-check-wrap">
           <input type="checkbox" class="lp-box" data-lp-id="c7" data-lp-track="blueprint-to-cpp">
           <span class="lp-check" aria-hidden="true"></span>
-          <span class="lp-num">07</span>
+          <span class="lp-num">08</span>
         </label>
         <div class="lp-step-body">
           <a class="lp-step-link" href="../../cpp/cookbook/index.html">Unreal C++ Cookbook</a>
@@ -451,7 +484,7 @@ Unreal Engine 5.9 covers everything from visual scripting and C++ gameplay archi
         <label class="lp-check-wrap">
           <input type="checkbox" class="lp-box" data-lp-id="c8" data-lp-track="blueprint-to-cpp">
           <span class="lp-check" aria-hidden="true"></span>
-          <span class="lp-num">08</span>
+          <span class="lp-num">09</span>
         </label>
         <div class="lp-step-body">
           <a class="lp-step-link" href="../../gameplay/networking/index.html">Networking &amp; Multiplayer</a>
@@ -462,7 +495,7 @@ Unreal Engine 5.9 covers everything from visual scripting and C++ gameplay archi
         <label class="lp-check-wrap">
           <input type="checkbox" class="lp-box" data-lp-id="c9" data-lp-track="blueprint-to-cpp">
           <span class="lp-check" aria-hidden="true"></span>
-          <span class="lp-num">09</span>
+          <span class="lp-num">10</span>
         </label>
         <div class="lp-step-body">
           <a class="lp-step-link" href="../../gameplay/ability-system/index.html">Gameplay Ability System (GAS)</a>
@@ -473,18 +506,29 @@ Unreal Engine 5.9 covers everything from visual scripting and C++ gameplay archi
         <label class="lp-check-wrap">
           <input type="checkbox" class="lp-box" data-lp-id="c10" data-lp-track="blueprint-to-cpp">
           <span class="lp-check" aria-hidden="true"></span>
-          <span class="lp-num">10</span>
+          <span class="lp-num">11</span>
         </label>
         <div class="lp-step-body">
           <a class="lp-step-link" href="../../cpp/build-debugging/index.html">Build &amp; Debugging C++</a>
           <p class="lp-step-desc">Configure Build.cs modules, debug crashes, and inspect symbols with Unreal Insights.</p>
         </div>
       </div>
+      <div class="lp-step" data-lp-step="c18">
+        <label class="lp-check-wrap">
+          <input type="checkbox" class="lp-box" data-lp-id="c18" data-lp-track="blueprint-to-cpp">
+          <span class="lp-check" aria-hidden="true"></span>
+          <span class="lp-num">12</span>
+        </label>
+        <div class="lp-step-body">
+          <a class="lp-step-link" href="../../build/how-cpp-and-blueprints-compile/index.html">How C++ &amp; Blueprints Compile Into a Build</a>
+          <p class="lp-step-desc">Trace UHT, UBT, modular Editor DLLs vs. monolithic executables, Blueprint bytecode, cooking, and IoStore runtime execution.</p>
+        </div>
+      </div>
       <div class="lp-step" data-lp-step="c11">
         <label class="lp-check-wrap">
           <input type="checkbox" class="lp-box" data-lp-id="c11" data-lp-track="blueprint-to-cpp">
           <span class="lp-check" aria-hidden="true"></span>
-          <span class="lp-num">11</span>
+          <span class="lp-num">13</span>
         </label>
         <div class="lp-step-body">
           <a class="lp-step-link" href="../../cpp/performance-style/index.html">C++ Style &amp; Performance</a>
@@ -495,7 +539,7 @@ Unreal Engine 5.9 covers everything from visual scripting and C++ gameplay archi
         <label class="lp-check-wrap">
           <input type="checkbox" class="lp-box" data-lp-id="c12" data-lp-track="blueprint-to-cpp">
           <span class="lp-check" aria-hidden="true"></span>
-          <span class="lp-num">12</span>
+          <span class="lp-num">14</span>
         </label>
         <div class="lp-step-body">
           <a class="lp-step-link" href="../../gameplay/epic-online-services/index.html">Epic Online Services (EOS) &amp; Online Services</a>
@@ -506,7 +550,7 @@ Unreal Engine 5.9 covers everything from visual scripting and C++ gameplay archi
         <label class="lp-check-wrap">
           <input type="checkbox" class="lp-box" data-lp-id="c13" data-lp-track="blueprint-to-cpp">
           <span class="lp-check" aria-hidden="true"></span>
-          <span class="lp-num">13</span>
+          <span class="lp-num">15</span>
         </label>
         <div class="lp-step-body">
           <a class="lp-step-link" href="../../reference/understanding-engine-symbols/index.html">Understanding Unreal's 64,000 Engine Symbols</a>
@@ -517,7 +561,7 @@ Unreal Engine 5.9 covers everything from visual scripting and C++ gameplay archi
         <label class="lp-check-wrap">
           <input type="checkbox" class="lp-box" data-lp-id="c14" data-lp-track="blueprint-to-cpp">
           <span class="lp-check" aria-hidden="true"></span>
-          <span class="lp-num">14</span>
+          <span class="lp-num">16</span>
         </label>
         <div class="lp-step-body">
           <a class="lp-step-link" href="../../reference/api-guide/index.html">C++ API Guide &amp; API Explorer</a>
@@ -528,7 +572,7 @@ Unreal Engine 5.9 covers everything from visual scripting and C++ gameplay archi
         <label class="lp-check-wrap">
           <input type="checkbox" class="lp-box" data-lp-id="c15" data-lp-track="blueprint-to-cpp">
           <span class="lp-check" aria-hidden="true"></span>
-          <span class="lp-num">15</span>
+          <span class="lp-num">17</span>
         </label>
         <div class="lp-step-body">
           <a class="lp-step-link" href="../../../api/classes/index.html">Class &amp; Module Reference</a>
@@ -539,7 +583,7 @@ Unreal Engine 5.9 covers everything from visual scripting and C++ gameplay archi
         <label class="lp-check-wrap">
           <input type="checkbox" class="lp-box" data-lp-id="c16" data-lp-track="blueprint-to-cpp">
           <span class="lp-check" aria-hidden="true"></span>
-          <span class="lp-num">16</span>
+          <span class="lp-num">18</span>
         </label>
         <div class="lp-step-body">
           <a class="lp-step-link" href="../../build/troubleshooting-matrix/index.html">Troubleshooting Matrix</a>
