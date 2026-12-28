@@ -2133,7 +2133,7 @@ public:
 
     /** Seconds per row while soft drop is held (frame-rate independent). */
     UPROPERTY(EditDefaultsOnly, Category = "Tetris")
-    float SoftDropInterval = 0.045f;
+    float SoftDropInterval = 0.04f;
 
     UFUNCTION(BlueprintCallable, Category = "Tetris|Gameplay")
     void HardDrop();
@@ -2571,12 +2571,12 @@ void ATetrisBoard::SetMatchState(ETetrisMatchState NewState)
 
 ### Step 3.4 — One-Minute Block Material & Fixed Camera Setup
 
-1. **Block Material (`Content/Tetris/Materials/M_TetrisBlock`):** Create a Material, right-click in the graph and add a **PerInstanceCustomData3Vector** node, set its **Data Index** to `0`, and plug its output—the `(R, G, B)` float3 stored in custom data floats `0`, `1`, and `2`—directly into **Base Color**. Set **Roughness = 0.28**.
-   - *Equivalent alternative:* add three **PerInstanceCustomData** nodes (Data Index `0`, `1`, `2`) and combine them with two **AppendVector** nodes: `DataIndex 0` + `DataIndex 1` → first **AppendVector** (R, G), then that result + `DataIndex 2` → second **AppendVector** (R, G, B) → **Base Color**. (There is no `MakeFloat3` node in the UE 5.9 Material Editor.)
+1. **Block Material (`Content/Tetris/Materials/M_TetrisBlock`):** Create a Material and add three **PerInstanceCustomData** nodes, setting their **Data Index** values to `0`, `1`, and `2`. Combine them with two **AppendVector** nodes: `DataIndex 0` + `DataIndex 1` → first **AppendVector** (R, G), then that result + `DataIndex 2` → second **AppendVector** (R, G, B), and plug the result into **Base Color**. Set **Roughness = 0.28**.
+   - *Shortcut:* a single **PerInstanceCustomData3Vector** node (Data Index `0`) outputs the same `(R, G, B)` float3 straight into **Base Color**, reading custom data floats `0`, `1`, and `2`.
    - **Usage flag:** In the Material's **Details** panel, make sure **Usage → Used with Instanced Static Meshes** (`bUsedWithInstancedStaticMeshes`) is enabled ([UMaterial](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UMaterial/)). The editor normally turns this on automatically when you assign the material to an Instanced Static Mesh component by hand, but materials created or assigned by script must set it explicitly, or the instanced blocks fail to render with that material.
    - Assign `Engine/BasicShapes/Cube` and `M_TetrisBlock` to both `BlockInstances` and `FrameInstances` on your `ATetrisBoard` in the level.
 2. **Fixed Camera ([ACameraActor](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/ACameraActor/)):** Place an `ACameraActor` in `L_Tetris` at `Location = (-2400, 450, 950)`, `Rotation = (0, 0, 0)` (looking straight down `+X` at the centered 10×20 well). Give it the Actor Tag `TetrisCamera` so our PlayerController snaps to it automatically with `SetViewTarget()`.
-3. **Lighting (don't skip this on a Blank project!):** A **Blank** project's **Empty** level contains **no light actors**, and `M_TetrisBlock` uses the default **Lit** shading model, so without a light every block renders **black**. From **Place Actors → Lights**, drag one **Directional Light** into `L_Tetris`, name it `KeyLight`, and set **Rotation** to Pitch `-40°`, Yaw `15°` and **Intensity** to `5.0` ([UDirectionalLightComponent](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UDirectionalLightComponent/)).
+3. **Lighting (don't skip this on a Blank project!):** A **Blank** project's **Empty** level contains **no light actors**, and `M_TetrisBlock` uses the default **Lit** shading model, so without a light every block renders **black**. From **Place Actors → Lights**, drag one **Directional Light** into `L_Tetris`, name it `KeyLight`, and set **Rotation** to Pitch `-40°`, Yaw `15°` and **Intensity** to `5.0` ([UDirectionalLightComponent](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UDirectionalLightComponent/)). A slightly warm tint (for example RGB `255, 245, 230`) looks good against the dark frame.
    - One key directional light is enough. Adding a second directional light makes the editor warn that multiple directional lights are competing unless you configure **Forward Shading Priority** (`ForwardShadingPriority`).
    - *Alternative:* leave the level unlit and switch `M_TetrisBlock`'s **Shading Model** to **Unlit**, plugging the `(R, G, B)` color into **Emissive Color** instead of Base Color. Unlit blocks keep their flat, bright puzzle colors regardless of scene lighting.
 
@@ -2838,7 +2838,7 @@ void ATetrisPlayerController::ApplyMenuInputMode(bool bAllowGameKeysForUnpause)
 }
 ```
 
-> **Why not bind `IA_SoftDrop` to `ETriggerEvent::Triggered`?** Enhanced Input fires **Triggered once per frame** while a key is held. If each Triggered event called `SoftDropStep()`, the piece would fall at *FPS rows per second*: about 60 rows/s at 60 fps, about 240 rows/s at 240 Hz, and hundreds of rows in a fraction of a second with an uncapped frame rate. Binding **Started** (pressed) and **Completed / Canceled** (released) only flips `ATetrisBoard`'s `bSoftDropping` flag, and `ATetrisBoard::Tick()` then steps the piece down once every `SoftDropInterval` (0.045 s) of real time. The soft-drop speed is therefore identical at 30 fps, 60 fps, 240 Hz, or uncapped, and a quick tap still drops one row immediately.
+> **Why not bind `IA_SoftDrop` to `ETriggerEvent::Triggered`?** Enhanced Input fires **Triggered once per frame** while a key is held. If each Triggered event called `SoftDropStep()`, the piece would fall at *FPS rows per second*: about 60 rows/s at 60 fps, about 240 rows/s at 240 Hz, and hundreds of rows in a fraction of a second with an uncapped frame rate. Binding **Started** (pressed) and **Completed / Canceled** (released) only flips `ATetrisBoard`'s `bSoftDropping` flag, and `ATetrisBoard::Tick()` then steps the piece down once every `SoftDropInterval` (0.04 s) of real time. The soft-drop speed is therefore identical at 30 fps, 60 fps, 240 Hz, or uncapped, and a quick tap still drops one row immediately.
 
 ## 5. Mastering Unreal's UMG GUI (Deep Dive)
 
