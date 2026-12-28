@@ -1,6 +1,30 @@
 [
   {
     "date": "2026-12-27",
+    "title": "Learning Paths refreshed: Tetris Tutorial moved to the end, 4 original tracks updated, +14 Class References (320 total)",
+    "summary": "Reordered Learning Paths so the four original tracks come first and the hands-on Tetris Tutorial (C++ & UMG GUI) sits last, then refreshed all four original tracks with newer guides and Class & Module Reference links, and added 14 class pages highlighted by those paths (320 classes total).",
+    "changes": [
+      "Moved the new tutorial track to the end of Learning Paths (/docs/start/learning-paths/ and /learn/) and renamed it Tetris Tutorial (C++ & UMG GUI), with 8 steps focused only on building Tetris, from C++ project setup through the UMG GUI deep dive, Blueprint graphs, PIE testing, and packaging.",
+      "Zero to First Game: added When to Use What, Play In Editor & Debugging, the Troubleshooting Matrix, and the Class & Module Reference (14 steps).",
+      "Coming from Godot or Unity: added When to Use What, Enhanced Input, the Upgrade 5.8 to 5.9 Checklist, and the Class & Module Reference (13 steps).",
+      "Blueprint to C++: added C++ Style & Performance, Epic Online Services, Understanding Unreal's 64,000 Engine Symbols, the C++ API Guide, the Class & Module Reference, and the Troubleshooting Matrix (16 steps).",
+      "Graphics, Worlds & Performance: added Landscape & Foliage, Instancing & Large Worlds, the Troubleshooting Matrix, and the Class & Module Reference (14 steps).",
+      "Added 14 Learning Path Essentials class pages (320 total): UStaticMesh, USkeletalMesh, UKismetMaterialLibrary, UKismetRenderingLibrary, USubsystemBlueprintLibrary, ULevelStreaming, UFoliageType, UEnhancedInputUserSettings, UNetDriverEOS, USafeZone, UScaleBox, UVerticalBoxSlot, UHorizontalBoxSlot, and UUniformGridSlot.",
+      "Existing step IDs were kept, and new /learn/ steps were appended, so saved browser progress still lines up. The Learning Paths progress total is now 65 steps."
+    ],
+    "sources": [
+      {
+        "title": "Guided Learning Paths & Progress Tracker",
+        "url": "https://toddriggins.github.io/unreal-5-9-docs/dist/docs/start/learning-paths/"
+      },
+      {
+        "title": "Class & Module Reference (320 Classes)",
+        "url": "https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-27",
     "title": "New Build-a-Game Tutorials Track: Build Tetris in UE 5.9 (C++ & UMG GUI) + 6 UMG Class References",
     "summary": "Launched the hands-on Build-a-Game Tutorials section and expanded Learning Paths with our first full mini-game walkthrough—Build Tetris in Unreal Engine 5.9—featuring complete C++ code, a deep UMG GUI walkthrough, Blueprint node graphs, and 6 new UMG Class & Module Reference pages (306 classes total).",
     "changes": [

@@ -131,7 +131,7 @@
 
 ## Class & Module Reference
 
-- [Class & Module Reference Index](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/): 306 core UE 5.9 classes with plain-English overviews and game-style C++ snippets
+- [Class & Module Reference Index](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/): 320 core UE 5.9 classes with plain-English overviews and game-style C++ snippets
 - [AActor](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/AActor.md): Base class for anything that can be placed in or spawned into a level.
 - [APawn](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/APawn.md): An Actor that can be possessed and controlled by a player or AI controller.
 - [ACharacter](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/ACharacter.md): A specialized Pawn with a capsule collider, skeletal mesh, and networked walking/jumping movement.
@@ -438,3 +438,17 @@
 - [UObjectLibrary](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/UObjectLibrary.md): Lightweight batch discovery and loading container that scans Content folders for all assets or Blueprint classes of a specific base UClass.
 - [UEditorValidatorBase](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/UEditorValidatorBase.md): Base class for custom automated asset-validation rules that run on asset save, right-click Validate Assets, and CI commandlets.
 - [UEditorValidatorSubsystem](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/UEditorValidatorSubsystem.md): Editor subsystem that registers all UEditorValidatorBase rules and runs batch asset validation across assets, changelists, or folders.
+- [UStaticMesh](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/UStaticMesh.md): The static mesh asset: fixed geometry with LODs, material slots, collision, and Nanite settings that mesh components place in a level.
+- [USkeletalMesh](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/USkeletalMesh.md): The skeletal mesh asset: skinned geometry bound to a skeleton, used by characters and anything that deforms with bones.
+- [UKismetMaterialLibrary](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/UKismetMaterialLibrary.md): Blueprint and C++ helpers for creating dynamic material instances and reading or writing Material Parameter Collection values.
+- [USubsystemBlueprintLibrary](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/USubsystemBlueprintLibrary.md): Static helpers that fetch Engine, Editor, Game Instance, World, and Local Player subsystems from Blueprints or C++.
+- [USafeZone](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/USafeZone.md): A UMG container that pads its content away from screen edges that are cut off by TV overscan, notches, or rounded corners.
+- [UScaleBox](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/UScaleBox.md): A UMG container that scales its single child to fit, fill, or match a user scale.
+- [UVerticalBoxSlot](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/UVerticalBoxSlot.md): The layout slot for a child inside a UVerticalBox, controlling padding, alignment, and Auto or Fill sizing.
+- [UHorizontalBoxSlot](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/UHorizontalBoxSlot.md): The layout slot for a child inside a UHorizontalBox, controlling padding, alignment, and Auto or Fill sizing.
+- [UUniformGridSlot](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/UUniformGridSlot.md): The layout slot for a child inside a UUniformGridPanel, choosing its row, column, and alignment.
+- [ULevelStreaming](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/ULevelStreaming.md): Controls loading and visibility of a sublevel that can stream in and out while the game runs.
+- [UEnhancedInputUserSettings](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/UEnhancedInputUserSettings.md): Stores a player's remappable Enhanced Input key profiles and saves them between sessions.
+- [UFoliageType](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/UFoliageType.md): The foliage type asset that describes how one kind of foliage is scaled, spaced, and placed.
+- [UNetDriverEOS](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/UNetDriverEOS.md): The net driver that sends Unreal multiplayer traffic over Epic Online Services peer-to-peer connections.
+- [UKismetRenderingLibrary](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/UKismetRenderingLibrary.md): Blueprint and C++ helpers for creating, clearing, drawing to, and exporting render targets.
