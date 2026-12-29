@@ -6,7 +6,7 @@ order: 4
 level: Beginner
 badge: "Hands-on"
 tags: [project, template, first-project, blueprint, c++, packaging]
-updated: "2026-12-17"
+updated: "2026-12-28"
 official:
   - title: "Create your First Project in Unreal Engine"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/create-your-first-project-in-unreal-engine?application_version=5.9"
@@ -177,6 +177,20 @@ void ASpinnerActor::Tick(float DeltaSeconds)
 :::
 :::
 
+### What's in this code?
+
+The C++ version uses a few Unreal macros you will see in almost every gameplay class. Here is what each one does:
+
+- **`#include "SpinnerActor.generated.h"`** pulls in code that Unreal writes for you. When you build, a tool called **Unreal Header Tool (UHT)** reads your header and generates this file. It is named after the header file and must always be the **last** `#include`.
+- **`UCLASS()`** tells Unreal that `ASpinnerActor` is a reflected class. Reflection is what lets the editor list it in the Content Drawer, show its properties in the Details panel, and let Blueprints extend it.
+- **`MYFIRSTGAME_API`** is your module's export macro (the module name in capitals plus `_API`). It lets other modules use the class.
+- **`GENERATED_BODY()`** goes on the first line inside the class. When you build, it is replaced with the code UHT wrote in `SpinnerActor.generated.h`, such as the `StaticClass()` function and the type information Unreal needs to create, save, and garbage-collect the actor. It does not add `public:` for you, so you write the access labels yourself.
+- **`UPROPERTY(...)`** exposes a variable to the engine. `EditAnywhere` makes `SpinSpeed` editable in the Details panel, `BlueprintReadWrite` lets Blueprints read and change it, and `Category` groups it under **Spinner**. A `UPROPERTY` on an object pointer like `Mesh` also lets the garbage collector track it.
+- **`TObjectPtr<UStaticMeshComponent>`** is the 5.9 way to store a pointer to an Unreal object in a class member.
+- **`CreateDefaultSubobject`** creates the component as part of the actor's default setup, which is why it only goes in the constructor.
+
+To go deeper, read [Reflection, Macros & UHT](doc:cpp/reflection-and-macros) for every macro and specifier, [How C++ and Blueprints Compile](doc:build/how-cpp-and-blueprints-compile) for what UHT generates and where, and the class pages for [AActor](../../../api/classes/AActor/index.html), [UStaticMeshComponent](../../../api/classes/UStaticMeshComponent/index.html), and [UClass](../../../api/classes/UClass/index.html). The [Specifier Finder](doc:reference/specifier-finder) lists every `UPROPERTY` and `UFUNCTION` option.
+
 If the C++ version compiles but does not appear in the Content Drawer, click the **C++ Classes** category in the Content Browser or use **Add/Import → C++ Class**; compiled native classes show up under `C++ Classes/MyFirstGame`.
 
 ```blueprint
@@ -233,7 +247,7 @@ You now have a project, an interactive actor, and a packaged executable. From he
 - **Add input and movement** — [Enhanced Input](doc:gameplay/enhanced-input).
 - **Learn Blueprint properly** — [Blueprint Language Fundamentals](doc:blueprints/language-fundamentals).
 - **Go deeper in C++** — [C++ Getting Started](doc:cpp/getting-started) and [Reflection & Macros](doc:cpp/reflection-and-macros).
-- **Make it look good** — [Lighting, Atmosphere & Post Process](doc:rendering/lighting-postprocess) and [Lumen](doc/rendering/lumen).
+- **Make it look good** — [Lighting, Atmosphere & Post Process](doc:rendering/lighting-postprocess) and [Lumen](doc:rendering/lumen).
 - **Get content from Fab** — in the editor’s Fab panel, search for free assets and click **Add to Project**; Starter Content and Free assets from Epic are a fast way to test ideas.
 
 :::warning Save early, save often

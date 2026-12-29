@@ -499,7 +499,7 @@ Viewport and Blueprint shortcut defaults are taken from Epic’s 5.9 **Viewport 
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/start/first-project/
 Section: Getting Started
-Updated: 2026-12-17
+Updated: 2026-12-28
 
 Launching Unreal Engine 5.9 opens the **Unreal Project Browser** if no project is loaded. It is the starting point for new projects, recent projects, and templates. In roughly thirty minutes you can create a project, walk around it, add an interactive actor, and make a first packaged build.
 
@@ -664,6 +664,20 @@ void ASpinnerActor::Tick(float DeltaSeconds)
 :::
 :::
 
+### What's in this code?
+
+The C++ version uses a few Unreal macros you will see in almost every gameplay class. Here is what each one does:
+
+- **`#include "SpinnerActor.generated.h"`** pulls in code that Unreal writes for you. When you build, a tool called **Unreal Header Tool (UHT)** reads your header and generates this file. It is named after the header file and must always be the **last** `#include`.
+- **`UCLASS()`** tells Unreal that `ASpinnerActor` is a reflected class. Reflection is what lets the editor list it in the Content Drawer, show its properties in the Details panel, and let Blueprints extend it.
+- **`MYFIRSTGAME_API`** is your module's export macro (the module name in capitals plus `_API`). It lets other modules use the class.
+- **`GENERATED_BODY()`** goes on the first line inside the class. When you build, it is replaced with the code UHT wrote in `SpinnerActor.generated.h`, such as the `StaticClass()` function and the type information Unreal needs to create, save, and garbage-collect the actor. It does not add `public:` for you, so you write the access labels yourself.
+- **`UPROPERTY(...)`** exposes a variable to the engine. `EditAnywhere` makes `SpinSpeed` editable in the Details panel, `BlueprintReadWrite` lets Blueprints read and change it, and `Category` groups it under **Spinner**. A `UPROPERTY` on an object pointer like `Mesh` also lets the garbage collector track it.
+- **`TObjectPtr<UStaticMeshComponent>`** is the 5.9 way to store a pointer to an Unreal object in a class member.
+- **`CreateDefaultSubobject`** creates the component as part of the actor's default setup, which is why it only goes in the constructor.
+
+To go deeper, read [Reflection, Macros & UHT](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/reflection-and-macros/) for every macro and specifier, [How C++ and Blueprints Compile](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/how-cpp-and-blueprints-compile/) for what UHT generates and where, and the class pages for [AActor](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/AActor/), [UStaticMeshComponent](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UStaticMeshComponent/), and [UClass](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UClass/). The [Specifier Finder](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/reference/specifier-finder/) lists every `UPROPERTY` and `UFUNCTION` option.
+
 If the C++ version compiles but does not appear in the Content Drawer, click the **C++ Classes** category in the Content Browser or use **Add/Import → C++ Class**; compiled native classes show up under `C++ Classes/MyFirstGame`.
 
 ```blueprint
@@ -720,7 +734,7 @@ You now have a project, an interactive actor, and a packaged executable. From he
 - **Add input and movement** — [Enhanced Input](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/enhanced-input/).
 - **Learn Blueprint properly** — [Blueprint Language Fundamentals](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/blueprints/language-fundamentals/).
 - **Go deeper in C++** — [C++ Getting Started](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/getting-started/) and [Reflection & Macros](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/reflection-and-macros/).
-- **Make it look good** — [Lighting, Atmosphere & Post Process](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/rendering/lighting-postprocess/) and [Lumen](doc/rendering/lumen).
+- **Make it look good** — [Lighting, Atmosphere & Post Process](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/rendering/lighting-postprocess/) and [Lumen](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/rendering/lumen/).
 - **Get content from Fab** — in the editor’s Fab panel, search for free assets and click **Add to Project**; Starter Content and Free assets from Epic are a fast way to test ideas.
 
 :::warning Save early, save often
