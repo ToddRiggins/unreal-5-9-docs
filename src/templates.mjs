@@ -378,7 +378,13 @@ ${topbar({ prefix: './', active: 'home', page: 'home' })}
       </div>
       ${stats}
     </div>
-    <div class="hero-art">${heroArt()}</div>
+    <div class="hero-visual">
+      <div class="hero-art">${heroArt()}</div>
+      <div class="hero-ai-notice" role="note" aria-label="Warning: AI-generated documentation">
+        <div class="hero-ai-notice-title">${icon('alert-triangle', 'icon')}<strong>AI-generated documentation</strong></div>
+        <p>These docs were researched and written with the help of AI. They're checked against Epic's official Unreal Engine 5.9 documentation, but some details may still be wrong or out of date. Double-check anything critical against the <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-9-documentation">official docs</a>, and use Report Outdated if you spot a mistake.</p>
+      </div>
+    </div>
   </div>
 </section>
 
