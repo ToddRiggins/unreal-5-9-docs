@@ -11,9 +11,9 @@ official:
   - title: "Unreal Build Tool (UBT) in Unreal Engine"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-build-tool-in-unreal-engine?application_version=5.9"
   - title: "Unreal Header Tool (UHT) in Unreal Engine"
-    url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-header-tool-in-unreal-engine?application_version=5.9"
-  - title: "Packaging Unreal Engine Projects"
-    url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/packaging-unreal-engine-projects?application_version=5.9"
+    url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-header-tool-for-unreal-engine?application_version=5.9"
+  - title: "Packaging Your Project"
+    url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/packaging-your-project?application_version=5.9"
 ---
 
 When you press **Compile** in Unreal Editor or **Package Project**, two very different compilation pipelines work together to produce your playable game: a **native C++ pipeline** (UHT + UBT + your platform C++ compiler) and a **Blueprint bytecode pipeline** (the Blueprint/Kismet compiler + Cooking + IoStore/Pak packaging). Understanding how both tracks work—and where they meet at runtime—makes build errors, Live Coding limits, and performance profiling immediately clear.

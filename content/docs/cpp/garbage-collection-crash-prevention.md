@@ -11,7 +11,7 @@ official:
   - title: "Unreal Object Handling & Garbage Collection"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-object-handling-in-unreal-engine?application_version=5.9"
   - title: "Smart Pointer Library in Unreal Engine"
-    url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/smart-pointer-library-in-unreal-engine?application_version=5.9"
+    url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/smart-pointers-in-unreal-engine?application_version=5.9"
   - title: "Asserts in Unreal Engine"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/asserts-in-unreal-engine?application_version=5.9"
 ---

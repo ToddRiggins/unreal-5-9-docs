@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="../../../assets/css/site.css?v=bf7274b0">
 
 </head>
-<body data-search-v="e954b882" data-page="doc" data-root="../../../">
+<body data-search-v="7779dd5f" data-page="doc" data-root="../../../">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar">
   <div class="topbar-inner">
@@ -376,17 +376,17 @@
     <p class="lead">Connect AI agents to Unreal Editor 5.9: use the Unreal Assistant panel with Claude Code, Codex, Cursor, OpenCode, or Antigravity, and drive the editor through the Unreal MCP server.</p>
     <div class="doc-meta">
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
-  <path d="M12 6v6l4 2" /></svg> 10 min read</span>
+  <path d="M12 6v6l4 2" /></svg> 11 min read</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 2,193 words</span>
+  <path d="M16 17H8" /></svg> 2,269 words</span>
       <span class="meta-pill">Intermediate</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
   <rect x="3" y="3" width="18" height="18" rx="2" />
-  <path d="M3 9h18" /></svg> Updated 2026-12-27</span>
+  <path d="M3 9h18" /></svg> Updated 2026-12-29</span>
       <button class="copy-md-btn" type="button" data-copy-md="../../../raw/editor/unreal-assistant-mcp.md" title="Copy this guide as clean Markdown for AI tools"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
   <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg> <span>Copy as Markdown</span></button>
       <button class="copy-md-btn report-btn" type="button" data-report-open data-guide-title="Unreal Assistant &amp; Unreal MCP" data-guide-url="https://toddriggins.github.io/unreal-5-9-docs/dist/docs/editor/unreal-assistant-mcp/" title="Report outdated info or suggest an edit for this guide" aria-haspopup="dialog"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" />
@@ -487,6 +487,7 @@
 <p>Open <strong>Window &gt; Unreal Assistant</strong> (or click <strong>Assistant</strong> on the status bar). In <strong>Editor Preferences &gt; General &gt; Unreal Assistant &gt; External Agent</strong>, choose your agent and enable <strong>Use External Agent</strong>; <strong>External Agent Status</strong> should show the adapter path. For Custom, never put credentials in the command or arguments — they appear in the panel and log; use environment variables or the agent's config. Click <strong>Allow</strong> on the first approval prompt; approvals are saved per user, project, and command line. If the adapter is missing, restart the editor after installing (on Windows, try the full <code>.cmd</code> path under Custom). The Agent selector switches the prompt bar to that agent's permission, model, and reasoning controls; <strong>Required Actions</strong> lists MCP tool calls.</p>
 <p>Epic notes that the npm adapters (<code>@agentclientprotocol/claude-agent-acp</code> and <code>@agentclientprotocol/codex-acp</code>) are published by the Agent Client Protocol project, not by Epic Games; packages with the same names but without the <code>@agentclientprotocol/</code> scope come from other publishers. The panel uses whatever model your agent is set up with, and Epic has not tested local models in the panel. To sign in, use your agent's own CLI if you have not already: <code>claude-agent-acp --cli auth login</code> (Claude Code), <code>codex-acp cli login</code> (Codex), <code>agent login</code> (Cursor), <code>opencode auth login</code> (OpenCode), or <code>agy acp --login</code> (Antigravity). On Windows, install and sign in as the Windows account that runs the editor, in a terminal that is not elevated as another account; on macOS, start the editor from Terminal so it can find the adapter and Node.js on your <code>PATH</code>.</p>
 <p>If the OpenCode choice cannot find your install because it uses a different program name, select <strong>Custom</strong>, enter the full path as <strong>Custom Agent Command</strong>, and enter <code>acp</code> as <strong>Custom Agent Arguments</strong>. A Custom agent must be a program that speaks ACP on standard input and output, which often needs an argument, for example <code>gemini --acp</code> for Gemini CLI or <code>copilot --acp</code> for GitHub Copilot CLI. If Antigravity exits as soon as you send a message, run <code>agy acp --help</code>; if <code>agy</code> does not know the <code>acp</code> command, update the Antigravity CLI. If OpenCode reports <code>Configuration is invalid</code> or <code>Database is not empty and has no session table</code>, update to OpenCode 2.</p>
+<p>If the panel shows <strong>"The agent did not answer within 120 seconds."</strong>, check that the command shown in <strong>External Agent Status</strong> under <strong>Editor Preferences</strong> starts an ACP adapter, such as <code>claude-agent-acp</code>. If your Custom agent starts through <code>npx</code>, its first start downloads the package and can take more than a minute. Run the command once in a terminal, or install the package with <code>npm install -g</code> and enter the installed program. See <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/run-external-ai-agents-in-the-unreal-assistant-panel-in-unreal-engine?application_version=5.9" target="_blank" rel="noopener noreferrer">Epic's external agent guide</a>.</p>
 <p>To remove an approval or see the approval prompt again, delete the agent's entry from the approvals list and restart the editor: on Windows the approvals are in the registry under <code>HKCU\Software\Epic Games\Unreal Engine\AIAssistant\ApprovedAgentCommands</code>; on macOS they are in <code>~/Library/Application Support/Epic/Epic Games/KeyValueStore.ini</code>, in the <code>[Unreal Engine/AIAssistant/ApprovedAgentCommands]</code> section.</p>
 <h2 id="toolsets-and-what-agents-can-do"><a class="heading-anchor" href="#toolsets-and-what-agents-can-do" aria-label="Link to Toolsets and what agents can do">#</a>Toolsets and what agents can do</h2>
 <p>Unreal MCP gets tools from the <strong>Toolset Registry</strong>. A toolset implements <code>IToolsetProvider</code> — usually via <code>UToolsetDefinition</code> (C++) or <code>unreal.ToolsetDefinition</code> (Python) — or is an editor subsystem or Blueprint function library with tagged functions. Each tool is wrapped as an MCP tool for every connected client.</p>

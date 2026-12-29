@@ -12,7 +12,7 @@ official:
   - title: "Unreal Engine 5.9 Release Notes"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-9-release-notes?application_version=5.9"
   - title: "Console Variables and Commands in Unreal Engine"
-    url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/console-variables-in-cplusplus-in-unreal-engine?application_version=5.9"
+    url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/console-variables-cplusplus-in-unreal-engine?application_version=5.9"
 ---
 
 Use this interactive finder to search and filter **110 verified Unreal Engine 5.9 console variables (CVars) and console commands** drawn directly from our UE 5.9 guides and Epic's official 5.9 release notes. Filter by subsystem, search by command name or behavior, jump straight to the guide that explains the feature in depth, or click **Copy** to paste the command directly into the Output Log or Play In Editor (`~`) console.

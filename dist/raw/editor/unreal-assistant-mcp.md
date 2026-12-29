@@ -4,7 +4,7 @@
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/editor/unreal-assistant-mcp/
 Section: Unreal Editor
-Updated: 2026-12-27
+Updated: 2026-12-29
 
 Unreal Engine 5.9 brings AI agents into the editor through two features: **Unreal Assistant**, the chat panel hosting an agent inside the editor, and **Unreal MCP**, the Model Context Protocol server exposing editor toolsets to compatible clients. Both are Experimental; APIs and data formats can change.
 
@@ -57,6 +57,8 @@ Open **Window > Unreal Assistant** (or click **Assistant** on the status bar). I
 Epic notes that the npm adapters (`@agentclientprotocol/claude-agent-acp` and `@agentclientprotocol/codex-acp`) are published by the Agent Client Protocol project, not by Epic Games; packages with the same names but without the `@agentclientprotocol/` scope come from other publishers. The panel uses whatever model your agent is set up with, and Epic has not tested local models in the panel. To sign in, use your agent's own CLI if you have not already: `claude-agent-acp --cli auth login` (Claude Code), `codex-acp cli login` (Codex), `agent login` (Cursor), `opencode auth login` (OpenCode), or `agy acp --login` (Antigravity). On Windows, install and sign in as the Windows account that runs the editor, in a terminal that is not elevated as another account; on macOS, start the editor from Terminal so it can find the adapter and Node.js on your `PATH`.
 
 If the OpenCode choice cannot find your install because it uses a different program name, select **Custom**, enter the full path as **Custom Agent Command**, and enter `acp` as **Custom Agent Arguments**. A Custom agent must be a program that speaks ACP on standard input and output, which often needs an argument, for example `gemini --acp` for Gemini CLI or `copilot --acp` for GitHub Copilot CLI. If Antigravity exits as soon as you send a message, run `agy acp --help`; if `agy` does not know the `acp` command, update the Antigravity CLI. If OpenCode reports `Configuration is invalid` or `Database is not empty and has no session table`, update to OpenCode 2.
+
+If the panel shows **"The agent did not answer within 120 seconds."**, check that the command shown in **External Agent Status** under **Editor Preferences** starts an ACP adapter, such as `claude-agent-acp`. If your Custom agent starts through `npx`, its first start downloads the package and can take more than a minute. Run the command once in a terminal, or install the package with `npm install -g` and enter the installed program. See [Epic's external agent guide](https://dev.epicgames.com/documentation/en-us/unreal-engine/run-external-ai-agents-in-the-unreal-assistant-panel-in-unreal-engine?application_version=5.9).
 
 To remove an approval or see the approval prompt again, delete the agent's entry from the approvals list and restart the editor: on Windows the approvals are in the registry under `HKCU\Software\Epic Games\Unreal Engine\AIAssistant\ApprovedAgentCommands`; on macOS they are in `~/Library/Application Support/Epic/Epic Games/KeyValueStore.ini`, in the `[Unreal Engine/AIAssistant/ApprovedAgentCommands]` section.
 

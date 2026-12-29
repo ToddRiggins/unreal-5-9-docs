@@ -12,8 +12,8 @@ official:
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/vehicles-in-unreal-engine?application_version=5.9"
   - title: "Chaos Destruction Overview"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/chaos-destruction-in-unreal-engine?application_version=5.9"
-  - title: "Physics Control in Unreal Engine"
-    url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/physics-control-in-unreal-engine?application_version=5.9"
+  - title: "PhysicsControl API Reference"
+    url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/PluginIndex/PhysicsControl?application_version=5.9"
 ---
 
 Unreal Engine 5.9's **Chaos** physics solver powers far more than rigid-body collisions: it ships a dedicated **Chaos Vehicles** simulation, **Chaos Destruction** (fractured Geometry Collections driven by Field Systems), and **Physics Control** for responsive active ragdolls and hit reactions.

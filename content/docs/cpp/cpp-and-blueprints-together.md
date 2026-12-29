@@ -8,8 +8,8 @@ level: Intermediate
 tags: [cpp, blueprints, hybrid, interop, uclass, ufunction, uproperty, delegates, interfaces, core-redirects, umg]
 updated: "2026-12-28"
 official:
-  - title: "Blueprints and C++ Overview in Unreal Engine"
-    url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/blueprints-and-cplusplus-in-unreal-engine?application_version=5.9"
+  - title: "Coding in Unreal Engine: Blueprint vs. C++"
+    url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/coding-in-unreal-engine-blueprint-vs-cplusplus?application_version=5.9"
   - title: "Exposing Gameplay Elements to Blueprints Visual Scripting"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/exposing-gameplay-elements-to-blueprints-visual-scripting-in-unreal-engine?application_version=5.9"
   - title: "Core Redirects in Unreal Engine"

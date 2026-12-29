@@ -10,11 +10,11 @@ updated: "2026-12-28"
 badge: "Interactive"
 official:
   - title: "Unreal Header Tool (UHT) in Unreal Engine 5.9"
-    url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-header-tool?application_version=5.9"
+    url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-header-tool-for-unreal-engine?application_version=5.9"
   - title: "Unreal Build Tool (UBT) in Unreal Engine 5.9"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-build-tool-in-unreal-engine?application_version=5.9"
-  - title: "Debugging in Unreal Engine 5.9"
-    url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/debugging-how-to-debug-unreal-engine?application_version=5.9"
+  - title: "Logging in Unreal Engine"
+    url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/logging-in-unreal-engine?application_version=5.9"
 ---
 
 Paste an error code (`LNK2019`, `C2027`, `C4458`), a compiler phrase (`Unrecognized type`, `IsInGameThread`, `BindWidget`, `REINST_`), or a symptom (`60 seconds`, `0x00000000`, `not clickable`) to decode **36 of the most common Unreal Engine 5.9 C++, UHT, Linker, Runtime, and UMG errors**—complete with root cause and copyable C++ / `Build.cs` fixes.

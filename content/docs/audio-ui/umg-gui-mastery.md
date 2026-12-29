@@ -8,10 +8,10 @@ level: Intermediate
 tags: [umg, ui, gui, slots, anchors, bindwidget, input-mode, focus, slate, cpp]
 updated: "2026-12-28"
 official:
-  - title: "UMG UI Designer for Unreal Engine"
-    url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/umg-ui-designer-for-unreal-engine?application_version=5.9"
+  - title: "UMG Editor Reference for Unreal Engine"
+    url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/umg-editor-reference-for-unreal-engine?application_version=5.9"
   - title: "Anchors in UMG"
-    url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/anchors-in-umg?application_version=5.9"
+    url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/umg-anchors-in-unreal-engine-ui?application_version=5.9"
   - title: "DPI Scaling in UMG"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/dpi-scaling-in-unreal-engine?application_version=5.9"
 ---

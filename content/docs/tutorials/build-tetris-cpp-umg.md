@@ -14,7 +14,7 @@ official:
   - title: "Enhanced Input in Unreal Engine"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/enhanced-input-in-unreal-engine?application_version=5.9"
   - title: "Unreal Engine C++ Programming Quick Start"
-    url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/programming-quick-start-in-unreal-engine?application_version=5.9"
+    url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-cpp-quick-start?application_version=5.9"
 ---
 
 This hands-on tutorial walks you through building a **complete, playable Tetris game in Unreal Engine 5.9** from a blank C++ project to a polished playable build. It is written **C++-first** with clean, modern UE 5.9 architecture, an **extra-thorough deep dive into Unreal's UMG GUI workflow** (Slots, Anchors, Alignment, `BindWidget`, a live 4×4 Next Piece grid, and Input Modes), and **matching Blueprint node graphs** so both C++ and Blueprint learners can follow every step.
