@@ -101,7 +101,7 @@ The fastest way to understand Unreal is to add a small behavior to the level. Ch
 :::tab C++
 1. In the editor choose **Tools → New C++ Class → Actor**, name it `SpinnerActor`, and create it. The editor adds `SpinnerActor.h/.cpp` under `Source/MyFirstGame/` and compiles.
 2. Add a `UStaticMeshComponent` in the constructor and make it the root. Set `PrimaryActorTick.bCanEverTick = true;`.
-3. Override `Tick(float DeltaSeconds)` and add `AddActorLocalRotation(FRotator(0.f, 0.f, SpinSpeed * DeltaSeconds));`.
+3. Override `Tick(float DeltaSeconds)` and add `AddActorLocalRotation(FRotator(0.f, SpinSpeed * DeltaSeconds, 0.f));`. The `FRotator` constructor order is `(Pitch, Yaw, Roll)` — the second argument is Yaw (Z / up axis), unlike Blueprint's Make Rotator pins (X=Roll, Y=Pitch, Z=Yaw).
 4. Add `UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Spinner") float SpinSpeed = 60.f;`.
 5. Compile (Live Coding or close the editor and build in Visual Studio/Rider), then drag `SpinnerActor` from the Content Drawer into the level and press **Alt+P**.
 :::
@@ -115,6 +115,8 @@ The fastest way to understand Unreal is to add a small behavior to the level. Ch
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
 #include "SpinnerActor.generated.h"
+
+class UStaticMeshComponent;
 
 UCLASS()
 class MYFIRSTGAME_API ASpinnerActor : public AActor
@@ -139,6 +141,7 @@ protected:
 ```cpp
 #include "SpinnerActor.h"
 #include "Components/StaticMeshComponent.h"
+#include "Engine/StaticMesh.h"
 #include "UObject/ConstructorHelpers.h"
 
 ASpinnerActor::ASpinnerActor()
@@ -159,7 +162,8 @@ ASpinnerActor::ASpinnerActor()
 void ASpinnerActor::Tick(float DeltaSeconds)
 {
     Super::Tick(DeltaSeconds);
-    AddActorLocalRotation(FRotator(0.f, 0.f, SpinSpeed * DeltaSeconds));
+    // FRotator constructor order is (Pitch, Yaw, Roll): Yaw is Z / up-axis rotation.
+    AddActorLocalRotation(FRotator(0.f, SpinSpeed * DeltaSeconds, 0.f));
 }
 ```
 :::
