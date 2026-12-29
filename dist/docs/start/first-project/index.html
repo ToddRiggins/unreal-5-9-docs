@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="../../../assets/css/site.css?v=ba5ad5cc">
 
 </head>
-<body data-search-v="7779dd5f" data-page="doc" data-root="../../../">
+<body data-search-v="9d5fff14" data-page="doc" data-root="../../../">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar">
   <div class="topbar-inner">
@@ -376,17 +376,17 @@
     <p class="lead">Go from the Unreal Project Browser to a running, editable, and packageable game: choose a template, learn the project folders, place an actor, and hit Play.</p>
     <div class="doc-meta">
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
-  <path d="M12 6v6l4 2" /></svg> 9 min read</span>
+  <path d="M12 6v6l4 2" /></svg> 18 min read</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 1,980 words</span>
+  <path d="M16 17H8" /></svg> 3,824 words</span>
       <span class="meta-pill">Beginner</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
   <rect x="3" y="3" width="18" height="18" rx="2" />
-  <path d="M3 9h18" /></svg> Updated 2026-12-28</span>
+  <path d="M3 9h18" /></svg> Updated 2026-12-29</span>
       <button class="copy-md-btn" type="button" data-copy-md="../../../raw/start/first-project.md" title="Copy this guide as clean Markdown for AI tools"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
   <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg> <span>Copy as Markdown</span></button>
       <button class="copy-md-btn report-btn" type="button" data-report-open data-guide-title="Create Your First 5.9 Project" data-guide-url="https://toddriggins.github.io/unreal-5-9-docs/dist/docs/start/first-project/" title="Report outdated info or suggest an edit for this guide" aria-haspopup="dialog"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" />
@@ -463,6 +463,8 @@
 │  ├─ FirstPerson/               # Template content
 │  └─ LevelPrototyping/          # Template blockout meshes
 ├─ Source/                       # Present for C++ projects
+│  ├─ MyFirstGame.Target.cs      # Game target rules
+│  ├─ MyFirstGameEditor.Target.cs # Editor target rules
 │  └─ MyFirstGame/
 │     ├─ MyFirstGame.Build.cs    # Module dependencies
 │     ├─ MyFirstGame.cpp/.h      # Module implementation
@@ -491,7 +493,215 @@
 <td>Generated; ignore with <code>.gitignore</code> or Perforce/Lore rules</td>
 </tr>
 </tbody></table></div>
-<h2 id="3-take-a-quick-tour-of-what-loaded"><a class="heading-anchor" href="#3-take-a-quick-tour-of-what-loaded" aria-label="Link to 3. Take a quick tour of what loaded">#</a>3. Take a quick tour of what loaded</h2>
+<h2 id="3-how-a-c-project-fits-together"><a class="heading-anchor" href="#3-how-a-c-project-fits-together" aria-label="Link to 3. How a C++ project fits together">#</a>3. How a C++ project fits together</h2>
+<p>When you choose <strong>C++</strong> as the language in the Project Browser, the editor writes a small set of project files for you and compiles them before it opens. You normally never have to create these files yourself. This section shows each one in full and explains what it does, so you understand what the editor set up and could put a project together by hand if you ever needed to.</p>
+<p>The files below are the ones a blank C++ project named <code>MyFirstGame</code> needs. They build and run in Unreal Engine 5.9 with Visual Studio 2022. Later, in <a href="#6-make-it-interactive">6. Make it interactive</a>, you add the <code>SpinnerActor</code> class on top of them.</p>
+<div class="callout note" role="note"><span class="callout-title">Blueprint projects skip this part</span>
+<p>A Blueprint-only project has no <code>Source/</code> folder and no C++ files. It still has the <code>.uproject</code> file, <code>Config/</code>, and <code>Content/</code>. You can add C++ to a Blueprint project later with <strong>Tools → New C++ Class</strong>.</p>
+
+</div>
+<h3 id="the-project-files-one-by-one"><a class="heading-anchor" href="#the-project-files-one-by-one" aria-label="Link to The project files, one by one">#</a>The project files, one by one</h3>
+<p>Here is the full layout, including the two target files that the folder tree above leaves out:</p>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">Text</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-plaintext">MyFirstGame/
+├─ MyFirstGame.uproject              # Names the engine version and the project's modules
+├─ Config/
+│  └─ DefaultEngine.ini              # Project settings (optional for a first build)
+└─ Source/
+   ├─ MyFirstGame.Target.cs          # Rules for building the standalone game
+   ├─ MyFirstGameEditor.Target.cs    # Rules for building the editor version
+   └─ MyFirstGame/
+      ├─ MyFirstGame.Build.cs        # Which engine modules this module uses
+      ├─ MyFirstGame.h               # Module header
+      ├─ MyFirstGame.cpp             # Registers the module with the engine
+      └─ SpinnerActor.h/.cpp         # Your game classes (added later)</code></pre></div>
+<p>The <code>.cs</code> files are written in C#, but you do not compile them yourself. <strong>Unreal Build Tool (UBT)</strong> reads them to learn how to build your project. To learn what UBT and Unreal Header Tool do during a build, see <a href="../../../docs/build/how-cpp-and-blueprints-compile/index.html">How C++ and Blueprints Compile</a>.</p>
+<h4><code>MyFirstGame.uproject</code>: the project descriptor</h4>
+<p><strong><code>MyFirstGame.uproject</code></strong></p>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">JSON</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+	<span class="hljs-attr">"FileVersion"</span><span class="hljs-punctuation">:</span> <span class="hljs-number">3</span><span class="hljs-punctuation">,</span>
+	<span class="hljs-attr">"EngineAssociation"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"5.9"</span><span class="hljs-punctuation">,</span>
+	<span class="hljs-attr">"Category"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">""</span><span class="hljs-punctuation">,</span>
+	<span class="hljs-attr">"Description"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">""</span><span class="hljs-punctuation">,</span>
+	<span class="hljs-attr">"Modules"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+		<span class="hljs-punctuation">{</span>
+			<span class="hljs-attr">"Name"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"MyFirstGame"</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-attr">"Type"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"Runtime"</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-attr">"LoadingPhase"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"Default"</span>
+		<span class="hljs-punctuation">}</span>
+	<span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>This is the file you double-click to open the project. It is a JSON file, so every name and value is in quotes and entries are separated by commas.</p>
+<ul>
+<li><strong><code>FileVersion</code></strong> is the version of the <code>.uproject</code> file format. Leave it at <code>3</code>.</li>
+<li><strong><code>EngineAssociation</code></strong> tells the launcher which engine version opens the project. <code>"5.9"</code> means Unreal Engine 5.9.</li>
+<li><strong><code>Category</code></strong> and <strong><code>Description</code></strong> are optional text. They can stay empty.</li>
+<li><strong><code>Modules</code></strong> lists the C++ modules that belong to the project. A <strong>module</strong> is a group of C++ code that is compiled together. A small game has one module, named after the project.<ul>
+<li><strong><code>Name</code></strong> must match the module's folder under <code>Source/</code> and its <code>Build.cs</code> file name.</li>
+<li><strong><code>Type</code></strong> says where the module can be used. <code>Runtime</code> means it is part of the game and is included in packaged builds. Editor-only modules use <code>Editor</code> instead.</li>
+<li><strong><code>LoadingPhase</code></strong> says when the engine loads the module. <code>Default</code> loads it at the normal time for game code, which is right for almost every game module.</li>
+</ul>
+</li>
+</ul>
+<p>A project can also have a <code>Plugins</code> list that turns plugins on or off. You do not need one to start. For more on modules and plugins, see <a href="../../../docs/cpp/plugins-modules-architecture/index.html">Plugins, Modules &amp; Build.cs</a>.</p>
+<h4>The target files: game and editor</h4>
+<p>A <strong>target</strong> is one thing that gets built. A C++ project has two:</p>
+<ul>
+<li>The <strong>game target</strong> builds the standalone game, the <code>.exe</code> that players run. It does not include editor tools.</li>
+<li>The <strong>editor target</strong> builds the version of your code that the Unreal Editor loads. This is the one you build while you work.</li>
+</ul>
+<p><strong><code>Source/MyFirstGame.Target.cs</code></strong></p>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">C#</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-csharp"><span class="hljs-keyword">using</span> UnrealBuildTool;
+<span class="hljs-keyword">using</span> System.Collections.Generic;
+
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">MyFirstGameTarget</span> : <span class="hljs-title">TargetRules</span>
+{
+	<span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-title">MyFirstGameTarget</span>(<span class="hljs-params">TargetInfo Target</span>) : <span class="hljs-title">base</span>(<span class="hljs-params">Target</span>)</span>
+	{
+		Type = TargetType.Game;
+		DefaultBuildSettings = BuildSettingsVersion.V8;
+		IncludeOrderVersion = EngineIncludeOrderVersion.Unreal5_9;
+		ExtraModuleNames.Add(<span class="hljs-string">"MyFirstGame"</span>);
+	}
+}</code></pre></div>
+<p><strong><code>Source/MyFirstGameEditor.Target.cs</code></strong></p>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">C#</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-csharp"><span class="hljs-keyword">using</span> UnrealBuildTool;
+<span class="hljs-keyword">using</span> System.Collections.Generic;
+
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">MyFirstGameEditorTarget</span> : <span class="hljs-title">TargetRules</span>
+{
+	<span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-title">MyFirstGameEditorTarget</span>(<span class="hljs-params">TargetInfo Target</span>) : <span class="hljs-title">base</span>(<span class="hljs-params">Target</span>)</span>
+	{
+		Type = TargetType.Editor;
+		DefaultBuildSettings = BuildSettingsVersion.V8;
+		IncludeOrderVersion = EngineIncludeOrderVersion.Unreal5_9;
+		ExtraModuleNames.Add(<span class="hljs-string">"MyFirstGame"</span>);
+	}
+}</code></pre></div>
+<p>The two files are almost the same. Here is what each line does:</p>
+<ul>
+<li><strong><code>using UnrealBuildTool;</code></strong> gives the file access to UBT's build rule classes, such as <code>TargetRules</code>.</li>
+<li><strong><code>public class MyFirstGameTarget : TargetRules</code></strong> defines the target. The class name is the target name plus <code>Target</code>, so the editor target's class is <code>MyFirstGameEditorTarget</code>.</li>
+<li><strong><code>Type = TargetType.Game;</code></strong> makes this the standalone game. In the editor file, <strong><code>Type = TargetType.Editor;</code></strong> makes it the editor version.</li>
+<li><strong><code>DefaultBuildSettings = BuildSettingsVersion.V8;</code></strong> picks the set of compiler defaults for this target. 5.9 projects use <code>V8</code>.</li>
+<li><strong><code>IncludeOrderVersion = EngineIncludeOrderVersion.Unreal5_9;</code></strong> picks the 5.9 rules for the order in which engine headers are included.</li>
+<li><strong><code>ExtraModuleNames.Add("MyFirstGame");</code></strong> tells the target to build your <code>MyFirstGame</code> module into it.</li>
+</ul>
+<h4><code>MyFirstGame.Build.cs</code>: module dependencies</h4>
+<p><strong><code>Source/MyFirstGame/MyFirstGame.Build.cs</code></strong></p>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">C#</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-csharp"><span class="hljs-keyword">using</span> UnrealBuildTool;
+
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">MyFirstGame</span> : <span class="hljs-title">ModuleRules</span>
+{
+	<span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-title">MyFirstGame</span>(<span class="hljs-params">ReadOnlyTargetRules Target</span>) : <span class="hljs-title">base</span>(<span class="hljs-params">Target</span>)</span>
+	{
+		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
+
+		PublicDependencyModuleNames.AddRange(<span class="hljs-keyword">new</span> <span class="hljs-built_in">string</span>[] { <span class="hljs-string">"Core"</span>, <span class="hljs-string">"CoreUObject"</span>, <span class="hljs-string">"Engine"</span>, <span class="hljs-string">"InputCore"</span> });
+
+		PrivateDependencyModuleNames.AddRange(<span class="hljs-keyword">new</span> <span class="hljs-built_in">string</span>[] {  });
+	}
+}</code></pre></div>
+<p>This file tells UBT which other modules your code uses, so it can find their headers and link against them.</p>
+<ul>
+<li><strong><code>public class MyFirstGame : ModuleRules</code></strong> defines the module. The class name must match the module name.</li>
+<li><strong><code>PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;</code></strong> lets UBT reuse <strong>precompiled headers</strong>, which are common engine headers compiled once and shared. This makes builds faster.</li>
+<li><strong><code>PublicDependencyModuleNames</code></strong> lists the modules your code depends on:<ul>
+<li><code>Core</code> has basic types, strings, containers, and logging.</li>
+<li><code>CoreUObject</code> has <code>UObject</code>, the base of Unreal's object system.</li>
+<li><code>Engine</code> has actors, components, worlds, and most gameplay classes, including <a href="../../../api/classes/AActor/index.html">AActor</a> and <a href="../../../api/classes/UStaticMeshComponent/index.html">UStaticMeshComponent</a>.</li>
+<li><code>InputCore</code> has key and input types.</li>
+</ul>
+</li>
+<li><strong><code>PrivateDependencyModuleNames</code></strong> is for modules that only your <code>.cpp</code> files use. It is empty here.</li>
+</ul>
+<p>When you start using a feature from another module, add that module's name to one of these lists. For example, add <code>"EnhancedInput"</code> for <a href="../../../docs/gameplay/enhanced-input/index.html">Enhanced Input</a>, or <code>"UMG"</code> for user interface widgets. If you forget, the code may compile but fail to link with <code>LNK2019: unresolved external symbol</code>. The <a href="../../../docs/build/cpp-error-decoder/index.html">C++ Error Decoder</a> explains that error and its fix.</p>
+<h4><code>MyFirstGame.h</code> and <code>MyFirstGame.cpp</code>: the module itself</h4>
+<p><strong><code>Source/MyFirstGame/MyFirstGame.h</code></strong></p>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">C++</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">pragma</span> once</span>
+
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"CoreMinimal.h"</span></span></code></pre></div>
+<p><strong><code>Source/MyFirstGame/MyFirstGame.cpp</code></strong></p>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">C++</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"MyFirstGame.h"</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"Modules/ModuleManager.h"</span></span>
+
+<span class="hljs-built_in">IMPLEMENT_PRIMARY_GAME_MODULE</span>( FDefaultGameModuleImpl, MyFirstGame, <span class="hljs-string">"MyFirstGame"</span> );</code></pre></div>
+<p>These two files make your folder a module that the engine can load.</p>
+<ul>
+<li><strong><code>#pragma once</code></strong> makes sure the header is only included once in each file that uses it.</li>
+<li><strong><code>#include "CoreMinimal.h"</code></strong> brings in the basic Unreal types.</li>
+<li><strong><code>#include "Modules/ModuleManager.h"</code></strong> brings in the module system.</li>
+<li><strong><code>IMPLEMENT_PRIMARY_GAME_MODULE( FDefaultGameModuleImpl, MyFirstGame, "MyFirstGame" );</code></strong> registers <code>MyFirstGame</code> as the project's main game module. <code>FDefaultGameModuleImpl</code> is the standard module behavior, which is enough unless you need to run your own code when the module starts or stops.</li>
+</ul>
+<p>The module name also decides the <strong>API export macro</strong> that your classes use. It is the module name in capital letters plus <code>_API</code>, so classes in this module use <code>MYFIRSTGAME_API</code>, as <code>SpinnerActor</code> does later on this page. The macro lets other modules, and the editor, use your class.</p>
+<h4><code>Config/DefaultEngine.ini</code>: project settings (optional)</h4>
+<p>The <code>Config/</code> folder holds the project's settings as plain text <code>.ini</code> files. When you change something in <strong>Edit → Project Settings</strong>, the editor saves it here. A project builds and opens without these files, because the engine uses its own defaults when a setting is missing.</p>
+<p>A small <code>DefaultEngine.ini</code> can choose which map the game starts on:</p>
+<p><strong><code>Config/DefaultEngine.ini</code></strong></p>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">INI</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-ini"><span class="hljs-section">[/Script/EngineSettings.GameMapsSettings]</span>
+<span class="hljs-attr">GameDefaultMap</span>=/Engine/Maps/Templates/OpenWorld</code></pre></div>
+<ul>
+<li><strong><code>[/Script/EngineSettings.GameMapsSettings]</code></strong> starts a section. Settings inside it belong to the GameMapsSettings group, which you see in Project Settings under <strong>Maps &amp; Modes</strong>.</li>
+<li><strong><code>GameDefaultMap</code></strong> is the map the packaged game loads first. Here it points to the engine's Open World template map. Once you save your own map, set this in <strong>Project Settings → Maps &amp; Modes</strong> instead of typing the path.</li>
+</ul>
+<h3 id="build-and-run-it-yourself"><a class="heading-anchor" href="#build-and-run-it-yourself" aria-label="Link to Build and run it yourself">#</a>Build and run it yourself</h3>
+<p>These steps use Windows and Visual Studio 2022. Make sure Visual Studio is installed with the <strong>Game development with C++</strong> workload, as described in <a href="../../../docs/cpp/getting-started/index.html">C++ Getting Started</a>.</p>
+<ol class="steps-list">
+<li><strong>Generate the Visual Studio project files.</strong> In File Explorer, right-click <code>MyFirstGame.uproject</code> and choose <strong>Generate Visual Studio project files</strong>. On Windows 11, the entry may be under <strong>Show more options</strong>. This creates <code>MyFirstGame.sln</code> next to the <code>.uproject</code>. If the entry is missing, you can also open the project in the editor and choose <strong>Tools → Refresh Visual Studio Project</strong>.</li>
+<li><strong>Open the solution.</strong> Double-click <code>MyFirstGame.sln</code> to open it in Visual Studio.</li>
+<li><strong>Pick the build settings.</strong> In the toolbar at the top, set the solution configuration to <strong>Development Editor</strong> and the platform to <strong>Win64</strong>.</li>
+<li><strong>Build.</strong> In <strong>Solution Explorer</strong>, right-click the <strong>MyFirstGame</strong> project and choose <strong>Build</strong> (or press <strong>Ctrl+Shift+B</strong>). The first build can take a few minutes. It succeeds when the <strong>Output</strong> window ends with a line like <code>========== Build: 1 succeeded, 0 failed</code>.</li>
+<li><strong>Run.</strong> Press <strong>F5</strong> in Visual Studio to start the editor with the debugger attached, or close Visual Studio and double-click <code>MyFirstGame.uproject</code>.</li>
+</ol>
+
+<p>If you open the <code>.uproject</code> before building and the editor says the module is missing or out of date, click <strong>Yes</strong> to let it build the module for you.</p>
+<p><strong>Later edits with Live Coding.</strong> While the editor is open, you can compile changes to <code>.cpp</code> files with <strong>Ctrl+Alt+F11</strong> (Live Coding) or the <strong>Compile</strong> button in the bottom toolbar. Live Coding cannot safely handle every change. After you add a new class, change a header, add or remove a <code>UPROPERTY</code> or <code>UFUNCTION</code>, or edit <code>Build.cs</code>, close the editor and build again in Visual Studio.</p>
+<p><strong>Building from the command line.</strong> You can build without opening Visual Studio. Run this from a terminal, using the path to your engine and project:</p>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">BAT</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-plaintext">"C:\Users\&lt;You&gt;\Epic Games\UE_5.9\Engine\Build\BatchFiles\Build.bat" MyFirstGameEditor Win64 Development -Project="C:\Projects\MyFirstGame\MyFirstGame.uproject" -WaitMutex</code></pre></div>
+<p><code>MyFirstGameEditor</code> is the editor target, <code>Win64</code> is the platform, and <code>Development</code> is the build configuration. <code>-WaitMutex</code> makes the build wait if another Unreal build is already running. The build succeeds when the output ends with <code>Result: Succeeded</code>.</p>
+<h4>Which files to keep</h4>
+<p>Building creates extra folders and files. They are safe to delete while the editor and Visual Studio are closed, and they are rebuilt the next time you build or open the project.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Keep in version control</th>
+<th>Generated, safe to delete</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>MyFirstGame.uproject</code></td>
+<td><code>Binaries/</code> (compiled DLLs and executables)</td>
+</tr>
+<tr>
+<td><code>Config/</code></td>
+<td><code>Intermediate/</code> (build files and generated headers)</td>
+</tr>
+<tr>
+<td><code>Content/</code></td>
+<td><code>Saved/</code> (logs, autosaves, screenshots)</td>
+</tr>
+<tr>
+<td><code>Source/</code></td>
+<td><code>DerivedDataCache/</code> (cached shaders and asset data, if stored in the project)</td>
+</tr>
+<tr>
+<td><code>Plugins/</code> (if you have one)</td>
+<td><code>.vs/</code> and <code>MyFirstGame.sln</code> (Visual Studio files)</td>
+</tr>
+</tbody></table></div>
+<h3 id="create-the-project-by-hand-optional"><a class="heading-anchor" href="#create-the-project-by-hand-optional" aria-label="Link to Create the project by hand (optional)">#</a>Create the project by hand (optional)</h3>
+<p>You do not need to do this, because the Project Browser creates these files for you. It is a good exercise if you want to see how the pieces fit together.</p>
+<ol class="steps-list">
+<li>Create a folder named <code>MyFirstGame</code>, and inside it create the folders <code>Config</code>, <code>Content</code>, <code>Source</code>, and <code>Source/MyFirstGame</code>.</li>
+<li>Create <code>MyFirstGame.uproject</code> in the <code>MyFirstGame</code> folder and copy in the contents shown above.</li>
+<li>Create <code>Source/MyFirstGame.Target.cs</code> and <code>Source/MyFirstGameEditor.Target.cs</code> with the contents shown above.</li>
+<li>Create <code>Source/MyFirstGame/MyFirstGame.Build.cs</code>, <code>MyFirstGame.h</code>, and <code>MyFirstGame.cpp</code> with the contents shown above.</li>
+<li>Optionally, create <code>Config/DefaultEngine.ini</code>.</li>
+<li>Generate the Visual Studio project files, then build <strong>Development Editor</strong> for <strong>Win64</strong>, as described in <strong>Build and run it yourself</strong>.</li>
+<li>Double-click <code>MyFirstGame.uproject</code> to open the project. The <code>Content</code> folder starts empty, so create and save a level with <strong>File → New Level</strong>.</li>
+</ol>
+
+<p>Save the files as plain text with the exact names and extensions shown. In Notepad, choose <strong>All Files</strong> in the Save dialog so it does not add <code>.txt</code> to the end.</p>
+<h2 id="4-take-a-quick-tour-of-what-loaded"><a class="heading-anchor" href="#4-take-a-quick-tour-of-what-loaded" aria-label="Link to 4. Take a quick tour of what loaded">#</a>4. Take a quick tour of what loaded</h2>
 <p>When the editor finishes opening:</p>
 <ul>
 <li>The <strong>Level Viewport</strong> shows the template map. Hold <strong>RMB</strong> and use <strong>WASD</strong>, <strong>E</strong>, and <strong>Q</strong> to fly around; press <strong>F</strong> to focus selected actors.</li>
@@ -501,7 +711,7 @@
 <li>The <strong>Main Toolbar</strong> has Save, Modes, Build, and the green <strong>Play</strong> button.</li>
 <li>The <strong>Bottom Toolbar</strong> opens the Output Log, starts tracing, and hosts the Live Coding compiler.</li>
 </ul>
-<h2 id="4-place-and-move-something"><a class="heading-anchor" href="#4-place-and-move-something" aria-label="Link to 4. Place and move something">#</a>4. Place and move something</h2>
+<h2 id="5-place-and-move-something"><a class="heading-anchor" href="#5-place-and-move-something" aria-label="Link to 5. Place and move something">#</a>5. Place and move something</h2>
 <ol class="steps-list">
 <li><strong>Open the Place Actors panel</strong> from the Window menu (or use the quick-add (+) menu in the viewport toolbar). Search for <strong>Cube</strong> under Basic and drag it into the level.</li>
 <li>Press <strong>W</strong> for the Move gizmo, <strong>E</strong> to Rotate, <strong>R</strong> to Scale. Pull the blue Z arrow to lift the cube, and use the center handles to move it on a plane.</li>
@@ -514,7 +724,7 @@
 <p>Use <strong>End</strong> to drop the actor to the floor, <strong>Z</strong> toggles surface snapping, and <strong>X</strong> toggles grid snapping. Hold <strong>V</strong> while translating to snap to vertices. <strong>Alt+LMB drag</strong> duplicates while moving.</p>
 
 </div>
-<h2 id="5-make-it-interactive"><a class="heading-anchor" href="#5-make-it-interactive" aria-label="Link to 5. Make it interactive">#</a>5. Make it interactive</h2>
+<h2 id="6-make-it-interactive"><a class="heading-anchor" href="#6-make-it-interactive" aria-label="Link to 6. Make it interactive">#</a>6. Make it interactive</h2>
 <p>The fastest way to understand Unreal is to add a small behavior to the level. Choose one path.</p>
 <h3 id="the-c-way"><a class="heading-anchor" href="#the-c-way" aria-label="Link to The C++ way">#</a>The C++ way</h3>
 <ol>
@@ -599,7 +809,7 @@ ASpinnerActor::<span class="hljs-built_in">ASpinnerActor</span>()
 <li>Drag <code>BP_Spinner</code> from the Content Browser into the level and place it above the floor. Press <strong>Alt+P</strong> to Play In Editor; the actor rotates at runtime.</li>
 </ol>
 <figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/start-first-project-spinner.svg" alt="BP_Spinner's Event Tick multiplies the Spin Speed variable by Delta Seconds, feeds it into the Z (Yaw) pin of Make Rotator, and calls Add Local Rotation on the Cube component" width="1058" height="380" loading="lazy" decoding="async"><figcaption>Multiply Spin Speed (degrees per second) by Delta Seconds so the spin rate stays the same at any frame rate. Plugging 60 straight into Delta Rotation would turn 60° every frame. Z on the rotator is Yaw, the spin around the up axis. Drag the Cube in from the Components panel to get its Target reference.</figcaption></figure>
-<h2 id="6-understand-play-in-editor"><a class="heading-anchor" href="#6-understand-play-in-editor" aria-label="Link to 6. Understand Play In Editor">#</a>6. Understand Play In Editor</h2>
+<h2 id="7-understand-play-in-editor"><a class="heading-anchor" href="#7-understand-play-in-editor" aria-label="Link to 7. Understand Play In Editor">#</a>7. Understand Play In Editor</h2>
 <p>Press <strong>Alt+P</strong> (or click the green Play button) to start a <strong>Play In Editor (PIE)</strong> session inside the selected viewport. The template player spawns at the nearest <strong>Player Start</strong> and possesses the Pawn.</p>
 <ul>
 <li>Click inside the viewport to capture mouse control.</li>
@@ -609,7 +819,7 @@ ASpinnerActor::<span class="hljs-built_in">ASpinnerActor</span>()
 <li>Press <strong>~</strong> to open the PIE console and try <code>stat fps</code> or <code>stat unit</code>.</li>
 </ul>
 <p>If nothing happens when you press Play, make sure the viewport has focus and that a Player Start exists in the level. If the character falls through the floor, check that your floor mesh has collision enabled.</p>
-<h2 id="7-package-a-development-build"><a class="heading-anchor" href="#7-package-a-development-build" aria-label="Link to 7. Package a Development build">#</a>7. Package a Development build</h2>
+<h2 id="8-package-a-development-build"><a class="heading-anchor" href="#8-package-a-development-build" aria-label="Link to 8. Package a Development build">#</a>8. Package a Development build</h2>
 <p>Packaging turns editor assets into a standalone build. Before packaging:</p>
 <ol>
 <li>Open <strong>Edit → Project Settings → Maps &amp; Modes</strong> and set <strong>Editor Startup Map</strong> and <strong>Game Default Map</strong> to the map players should load.</li>
@@ -619,7 +829,7 @@ ASpinnerActor::<span class="hljs-built_in">ASpinnerActor</span>()
 <li>When it completes, open the output folder and run the packaged executable. The first launch compiles shaders; expect a slower first start.</li>
 </ol>
 <p>For every setting, build configuration, and troubleshooting step, see <a href="../../../docs/build/packaging/index.html">Packaging, Cooking &amp; Shipping</a>.</p>
-<h2 id="8-what-to-try-next"><a class="heading-anchor" href="#8-what-to-try-next" aria-label="Link to 8. What to try next">#</a>8. What to try next</h2>
+<h2 id="9-what-to-try-next"><a class="heading-anchor" href="#9-what-to-try-next" aria-label="Link to 9. What to try next">#</a>9. What to try next</h2>
 <p>You now have a project, an interactive actor, and a packaged executable. From here:</p>
 <ul>
 <li><strong>Add input and movement</strong> — <a href="../../../docs/gameplay/enhanced-input/index.html">Enhanced Input</a>.</li>
@@ -657,7 +867,7 @@ ASpinnerActor::<span class="hljs-built_in">ASpinnerActor</span>()
   <path d="M8 5h13" />
   <path d="M8 12h13" />
   <path d="M8 19h13" /></svg> On this page</div>
-  <ul class="toc-list"><li class="toc-h2"><a href="#1-choose-a-template" data-toc-link="1-choose-a-template">1. Choose a template</a></li><li class="toc-h2"><a href="#2-know-your-project-folder" data-toc-link="2-know-your-project-folder">2. Know your project folder</a></li><li class="toc-h2"><a href="#3-take-a-quick-tour-of-what-loaded" data-toc-link="3-take-a-quick-tour-of-what-loaded">3. Take a quick tour of what loaded</a></li><li class="toc-h2"><a href="#4-place-and-move-something" data-toc-link="4-place-and-move-something">4. Place and move something</a></li><li class="toc-h2"><a href="#5-make-it-interactive" data-toc-link="5-make-it-interactive">5. Make it interactive</a></li><li class="toc-h3"><a href="#the-c-way" data-toc-link="the-c-way">The C++ way</a></li><li class="toc-h3"><a href="#the-blueprint-way" data-toc-link="the-blueprint-way">The Blueprint way</a></li><li class="toc-h2"><a href="#6-understand-play-in-editor" data-toc-link="6-understand-play-in-editor">6. Understand Play In Editor</a></li><li class="toc-h2"><a href="#7-package-a-development-build" data-toc-link="7-package-a-development-build">7. Package a Development build</a></li><li class="toc-h2"><a href="#8-what-to-try-next" data-toc-link="8-what-to-try-next">8. What to try next</a></li></ul>
+  <ul class="toc-list"><li class="toc-h2"><a href="#1-choose-a-template" data-toc-link="1-choose-a-template">1. Choose a template</a></li><li class="toc-h2"><a href="#2-know-your-project-folder" data-toc-link="2-know-your-project-folder">2. Know your project folder</a></li><li class="toc-h2"><a href="#3-how-a-c-project-fits-together" data-toc-link="3-how-a-c-project-fits-together">3. How a C++ project fits together</a></li><li class="toc-h3"><a href="#the-project-files-one-by-one" data-toc-link="the-project-files-one-by-one">The project files, one by one</a></li><li class="toc-h3"><a href="#build-and-run-it-yourself" data-toc-link="build-and-run-it-yourself">Build and run it yourself</a></li><li class="toc-h3"><a href="#create-the-project-by-hand-optional" data-toc-link="create-the-project-by-hand-optional">Create the project by hand (optional)</a></li><li class="toc-h2"><a href="#4-take-a-quick-tour-of-what-loaded" data-toc-link="4-take-a-quick-tour-of-what-loaded">4. Take a quick tour of what loaded</a></li><li class="toc-h2"><a href="#5-place-and-move-something" data-toc-link="5-place-and-move-something">5. Place and move something</a></li><li class="toc-h2"><a href="#6-make-it-interactive" data-toc-link="6-make-it-interactive">6. Make it interactive</a></li><li class="toc-h3"><a href="#the-c-way" data-toc-link="the-c-way">The C++ way</a></li><li class="toc-h3"><a href="#the-blueprint-way" data-toc-link="the-blueprint-way">The Blueprint way</a></li><li class="toc-h2"><a href="#7-understand-play-in-editor" data-toc-link="7-understand-play-in-editor">7. Understand Play In Editor</a></li><li class="toc-h2"><a href="#8-package-a-development-build" data-toc-link="8-package-a-development-build">8. Package a Development build</a></li><li class="toc-h2"><a href="#9-what-to-try-next" data-toc-link="9-what-to-try-next">9. What to try next</a></li></ul>
   <div class="toc-progress">
     <strong>Reading progress</strong>
     <span id="toc-progress-label">0%</span>

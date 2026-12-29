@@ -4,7 +4,7 @@
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/start/first-project/
 Section: Getting Started
-Updated: 2026-12-28
+Updated: 2026-12-29
 
 Launching Unreal Engine 5.9 opens the **Unreal Project Browser** if no project is loaded. It is the starting point for new projects, recent projects, and templates. In roughly thirty minutes you can create a project, walk around it, add an interactive actor, and make a first packaged build.
 
@@ -45,6 +45,8 @@ MyFirstGame/
 │  ├─ FirstPerson/               # Template content
 │  └─ LevelPrototyping/          # Template blockout meshes
 ├─ Source/                       # Present for C++ projects
+│  ├─ MyFirstGame.Target.cs      # Game target rules
+│  ├─ MyFirstGameEditor.Target.cs # Editor target rules
 │  └─ MyFirstGame/
 │     ├─ MyFirstGame.Build.cs    # Module dependencies
 │     ├─ MyFirstGame.cpp/.h      # Module implementation
@@ -61,7 +63,251 @@ MyFirstGame/
 | `Content/`, `Config/`, `Source/`, `Plugins/`, `.uproject` | Yes | The project itself |
 | `Saved/`, `Intermediate/`, `Binaries/`, `DerivedDataCache/` | No | Generated; ignore with `.gitignore` or Perforce/Lore rules |
 
-## 3. Take a quick tour of what loaded
+## 3. How a C++ project fits together
+
+When you choose **C++** as the language in the Project Browser, the editor writes a small set of project files for you and compiles them before it opens. You normally never have to create these files yourself. This section shows each one in full and explains what it does, so you understand what the editor set up and could put a project together by hand if you ever needed to.
+
+The files below are the ones a blank C++ project named `MyFirstGame` needs. They build and run in Unreal Engine 5.9 with Visual Studio 2022. Later, in [6. Make it interactive](#6-make-it-interactive), you add the `SpinnerActor` class on top of them.
+
+:::note Blueprint projects skip this part
+A Blueprint-only project has no `Source/` folder and no C++ files. It still has the `.uproject` file, `Config/`, and `Content/`. You can add C++ to a Blueprint project later with **Tools → New C++ Class**.
+:::
+
+### The project files, one by one
+
+Here is the full layout, including the two target files that the folder tree above leaves out:
+
+```text
+MyFirstGame/
+├─ MyFirstGame.uproject              # Names the engine version and the project's modules
+├─ Config/
+│  └─ DefaultEngine.ini              # Project settings (optional for a first build)
+└─ Source/
+   ├─ MyFirstGame.Target.cs          # Rules for building the standalone game
+   ├─ MyFirstGameEditor.Target.cs    # Rules for building the editor version
+   └─ MyFirstGame/
+      ├─ MyFirstGame.Build.cs        # Which engine modules this module uses
+      ├─ MyFirstGame.h               # Module header
+      ├─ MyFirstGame.cpp             # Registers the module with the engine
+      └─ SpinnerActor.h/.cpp         # Your game classes (added later)
+```
+
+The `.cs` files are written in C#, but you do not compile them yourself. **Unreal Build Tool (UBT)** reads them to learn how to build your project. To learn what UBT and Unreal Header Tool do during a build, see [How C++ and Blueprints Compile](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/how-cpp-and-blueprints-compile/).
+
+#### `MyFirstGame.uproject`: the project descriptor
+
+**`MyFirstGame.uproject`**
+
+```json
+{
+	"FileVersion": 3,
+	"EngineAssociation": "5.9",
+	"Category": "",
+	"Description": "",
+	"Modules": [
+		{
+			"Name": "MyFirstGame",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		}
+	]
+}
+```
+
+This is the file you double-click to open the project. It is a JSON file, so every name and value is in quotes and entries are separated by commas.
+
+- **`FileVersion`** is the version of the `.uproject` file format. Leave it at `3`.
+- **`EngineAssociation`** tells the launcher which engine version opens the project. `"5.9"` means Unreal Engine 5.9.
+- **`Category`** and **`Description`** are optional text. They can stay empty.
+- **`Modules`** lists the C++ modules that belong to the project. A **module** is a group of C++ code that is compiled together. A small game has one module, named after the project.
+  - **`Name`** must match the module's folder under `Source/` and its `Build.cs` file name.
+  - **`Type`** says where the module can be used. `Runtime` means it is part of the game and is included in packaged builds. Editor-only modules use `Editor` instead.
+  - **`LoadingPhase`** says when the engine loads the module. `Default` loads it at the normal time for game code, which is right for almost every game module.
+
+A project can also have a `Plugins` list that turns plugins on or off. You do not need one to start. For more on modules and plugins, see [Plugins, Modules & Build.cs](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/plugins-modules-architecture/).
+
+#### The target files: game and editor
+
+A **target** is one thing that gets built. A C++ project has two:
+
+- The **game target** builds the standalone game, the `.exe` that players run. It does not include editor tools.
+- The **editor target** builds the version of your code that the Unreal Editor loads. This is the one you build while you work.
+
+**`Source/MyFirstGame.Target.cs`**
+
+```csharp
+using UnrealBuildTool;
+using System.Collections.Generic;
+
+public class MyFirstGameTarget : TargetRules
+{
+	public MyFirstGameTarget(TargetInfo Target) : base(Target)
+	{
+		Type = TargetType.Game;
+		DefaultBuildSettings = BuildSettingsVersion.V8;
+		IncludeOrderVersion = EngineIncludeOrderVersion.Unreal5_9;
+		ExtraModuleNames.Add("MyFirstGame");
+	}
+}
+```
+
+**`Source/MyFirstGameEditor.Target.cs`**
+
+```csharp
+using UnrealBuildTool;
+using System.Collections.Generic;
+
+public class MyFirstGameEditorTarget : TargetRules
+{
+	public MyFirstGameEditorTarget(TargetInfo Target) : base(Target)
+	{
+		Type = TargetType.Editor;
+		DefaultBuildSettings = BuildSettingsVersion.V8;
+		IncludeOrderVersion = EngineIncludeOrderVersion.Unreal5_9;
+		ExtraModuleNames.Add("MyFirstGame");
+	}
+}
+```
+
+The two files are almost the same. Here is what each line does:
+
+- **`using UnrealBuildTool;`** gives the file access to UBT's build rule classes, such as `TargetRules`.
+- **`public class MyFirstGameTarget : TargetRules`** defines the target. The class name is the target name plus `Target`, so the editor target's class is `MyFirstGameEditorTarget`.
+- **`Type = TargetType.Game;`** makes this the standalone game. In the editor file, **`Type = TargetType.Editor;`** makes it the editor version.
+- **`DefaultBuildSettings = BuildSettingsVersion.V8;`** picks the set of compiler defaults for this target. 5.9 projects use `V8`.
+- **`IncludeOrderVersion = EngineIncludeOrderVersion.Unreal5_9;`** picks the 5.9 rules for the order in which engine headers are included.
+- **`ExtraModuleNames.Add("MyFirstGame");`** tells the target to build your `MyFirstGame` module into it.
+
+#### `MyFirstGame.Build.cs`: module dependencies
+
+**`Source/MyFirstGame/MyFirstGame.Build.cs`**
+
+```csharp
+using UnrealBuildTool;
+
+public class MyFirstGame : ModuleRules
+{
+	public MyFirstGame(ReadOnlyTargetRules Target) : base(Target)
+	{
+		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
+
+		PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "InputCore" });
+
+		PrivateDependencyModuleNames.AddRange(new string[] {  });
+	}
+}
+```
+
+This file tells UBT which other modules your code uses, so it can find their headers and link against them.
+
+- **`public class MyFirstGame : ModuleRules`** defines the module. The class name must match the module name.
+- **`PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;`** lets UBT reuse **precompiled headers**, which are common engine headers compiled once and shared. This makes builds faster.
+- **`PublicDependencyModuleNames`** lists the modules your code depends on:
+  - `Core` has basic types, strings, containers, and logging.
+  - `CoreUObject` has `UObject`, the base of Unreal's object system.
+  - `Engine` has actors, components, worlds, and most gameplay classes, including [AActor](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/AActor/) and [UStaticMeshComponent](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UStaticMeshComponent/).
+  - `InputCore` has key and input types.
+- **`PrivateDependencyModuleNames`** is for modules that only your `.cpp` files use. It is empty here.
+
+When you start using a feature from another module, add that module's name to one of these lists. For example, add `"EnhancedInput"` for [Enhanced Input](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/enhanced-input/), or `"UMG"` for user interface widgets. If you forget, the code may compile but fail to link with `LNK2019: unresolved external symbol`. The [C++ Error Decoder](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/cpp-error-decoder/) explains that error and its fix.
+
+#### `MyFirstGame.h` and `MyFirstGame.cpp`: the module itself
+
+**`Source/MyFirstGame/MyFirstGame.h`**
+
+```cpp
+#pragma once
+
+#include "CoreMinimal.h"
+```
+
+**`Source/MyFirstGame/MyFirstGame.cpp`**
+
+```cpp
+#include "MyFirstGame.h"
+#include "Modules/ModuleManager.h"
+
+IMPLEMENT_PRIMARY_GAME_MODULE( FDefaultGameModuleImpl, MyFirstGame, "MyFirstGame" );
+```
+
+These two files make your folder a module that the engine can load.
+
+- **`#pragma once`** makes sure the header is only included once in each file that uses it.
+- **`#include "CoreMinimal.h"`** brings in the basic Unreal types.
+- **`#include "Modules/ModuleManager.h"`** brings in the module system.
+- **`IMPLEMENT_PRIMARY_GAME_MODULE( FDefaultGameModuleImpl, MyFirstGame, "MyFirstGame" );`** registers `MyFirstGame` as the project's main game module. `FDefaultGameModuleImpl` is the standard module behavior, which is enough unless you need to run your own code when the module starts or stops.
+
+The module name also decides the **API export macro** that your classes use. It is the module name in capital letters plus `_API`, so classes in this module use `MYFIRSTGAME_API`, as `SpinnerActor` does later on this page. The macro lets other modules, and the editor, use your class.
+
+#### `Config/DefaultEngine.ini`: project settings (optional)
+
+The `Config/` folder holds the project's settings as plain text `.ini` files. When you change something in **Edit → Project Settings**, the editor saves it here. A project builds and opens without these files, because the engine uses its own defaults when a setting is missing.
+
+A small `DefaultEngine.ini` can choose which map the game starts on:
+
+**`Config/DefaultEngine.ini`**
+
+```ini
+[/Script/EngineSettings.GameMapsSettings]
+GameDefaultMap=/Engine/Maps/Templates/OpenWorld
+```
+
+- **`[/Script/EngineSettings.GameMapsSettings]`** starts a section. Settings inside it belong to the GameMapsSettings group, which you see in Project Settings under **Maps & Modes**.
+- **`GameDefaultMap`** is the map the packaged game loads first. Here it points to the engine's Open World template map. Once you save your own map, set this in **Project Settings → Maps & Modes** instead of typing the path.
+
+### Build and run it yourself
+
+These steps use Windows and Visual Studio 2022. Make sure Visual Studio is installed with the **Game development with C++** workload, as described in [C++ Getting Started](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/getting-started/).
+
+:::steps
+1. **Generate the Visual Studio project files.** In File Explorer, right-click `MyFirstGame.uproject` and choose **Generate Visual Studio project files**. On Windows 11, the entry may be under **Show more options**. This creates `MyFirstGame.sln` next to the `.uproject`. If the entry is missing, you can also open the project in the editor and choose **Tools → Refresh Visual Studio Project**.
+2. **Open the solution.** Double-click `MyFirstGame.sln` to open it in Visual Studio.
+3. **Pick the build settings.** In the toolbar at the top, set the solution configuration to **Development Editor** and the platform to **Win64**.
+4. **Build.** In **Solution Explorer**, right-click the **MyFirstGame** project and choose **Build** (or press **Ctrl+Shift+B**). The first build can take a few minutes. It succeeds when the **Output** window ends with a line like `========== Build: 1 succeeded, 0 failed`.
+5. **Run.** Press **F5** in Visual Studio to start the editor with the debugger attached, or close Visual Studio and double-click `MyFirstGame.uproject`.
+:::
+
+If you open the `.uproject` before building and the editor says the module is missing or out of date, click **Yes** to let it build the module for you.
+
+**Later edits with Live Coding.** While the editor is open, you can compile changes to `.cpp` files with **Ctrl+Alt+F11** (Live Coding) or the **Compile** button in the bottom toolbar. Live Coding cannot safely handle every change. After you add a new class, change a header, add or remove a `UPROPERTY` or `UFUNCTION`, or edit `Build.cs`, close the editor and build again in Visual Studio.
+
+**Building from the command line.** You can build without opening Visual Studio. Run this from a terminal, using the path to your engine and project:
+
+```bat
+"C:\Users\<You>\Epic Games\UE_5.9\Engine\Build\BatchFiles\Build.bat" MyFirstGameEditor Win64 Development -Project="C:\Projects\MyFirstGame\MyFirstGame.uproject" -WaitMutex
+```
+
+`MyFirstGameEditor` is the editor target, `Win64` is the platform, and `Development` is the build configuration. `-WaitMutex` makes the build wait if another Unreal build is already running. The build succeeds when the output ends with `Result: Succeeded`.
+
+#### Which files to keep
+
+Building creates extra folders and files. They are safe to delete while the editor and Visual Studio are closed, and they are rebuilt the next time you build or open the project.
+
+| Keep in version control | Generated, safe to delete |
+| --- | --- |
+| `MyFirstGame.uproject` | `Binaries/` (compiled DLLs and executables) |
+| `Config/` | `Intermediate/` (build files and generated headers) |
+| `Content/` | `Saved/` (logs, autosaves, screenshots) |
+| `Source/` | `DerivedDataCache/` (cached shaders and asset data, if stored in the project) |
+| `Plugins/` (if you have one) | `.vs/` and `MyFirstGame.sln` (Visual Studio files) |
+
+### Create the project by hand (optional)
+
+You do not need to do this, because the Project Browser creates these files for you. It is a good exercise if you want to see how the pieces fit together.
+
+:::steps
+1. Create a folder named `MyFirstGame`, and inside it create the folders `Config`, `Content`, `Source`, and `Source/MyFirstGame`.
+2. Create `MyFirstGame.uproject` in the `MyFirstGame` folder and copy in the contents shown above.
+3. Create `Source/MyFirstGame.Target.cs` and `Source/MyFirstGameEditor.Target.cs` with the contents shown above.
+4. Create `Source/MyFirstGame/MyFirstGame.Build.cs`, `MyFirstGame.h`, and `MyFirstGame.cpp` with the contents shown above.
+5. Optionally, create `Config/DefaultEngine.ini`.
+6. Generate the Visual Studio project files, then build **Development Editor** for **Win64**, as described in **Build and run it yourself**.
+7. Double-click `MyFirstGame.uproject` to open the project. The `Content` folder starts empty, so create and save a level with **File → New Level**.
+:::
+
+Save the files as plain text with the exact names and extensions shown. In Notepad, choose **All Files** in the Save dialog so it does not add `.txt` to the end.
+
+## 4. Take a quick tour of what loaded
 
 When the editor finishes opening:
 
@@ -72,7 +318,7 @@ When the editor finishes opening:
 - The **Main Toolbar** has Save, Modes, Build, and the green **Play** button.
 - The **Bottom Toolbar** opens the Output Log, starts tracing, and hosts the Live Coding compiler.
 
-## 4. Place and move something
+## 5. Place and move something
 
 :::steps
 1. **Open the Place Actors panel** from the Window menu (or use the quick-add (+) menu in the viewport toolbar). Search for **Cube** under Basic and drag it into the level.
@@ -86,7 +332,7 @@ When the editor finishes opening:
 Use **End** to drop the actor to the floor, **Z** toggles surface snapping, and **X** toggles grid snapping. Hold **V** while translating to snap to vertices. **Alt+LMB drag** duplicates while moving.
 :::
 
-## 5. Make it interactive
+## 6. Make it interactive
 
 The fastest way to understand Unreal is to add a small behavior to the level. Choose one path.
 
@@ -206,7 +452,7 @@ If the C++ version compiles but does not appear in the Content Drawer, click the
 }
 ```
 
-## 6. Understand Play In Editor
+## 7. Understand Play In Editor
 
 Press **Alt+P** (or click the green Play button) to start a **Play In Editor (PIE)** session inside the selected viewport. The template player spawns at the nearest **Player Start** and possesses the Pawn.
 
@@ -218,7 +464,7 @@ Press **Alt+P** (or click the green Play button) to start a **Play In Editor (PI
 
 If nothing happens when you press Play, make sure the viewport has focus and that a Player Start exists in the level. If the character falls through the floor, check that your floor mesh has collision enabled.
 
-## 7. Package a Development build
+## 8. Package a Development build
 
 Packaging turns editor assets into a standalone build. Before packaging:
 
@@ -230,7 +476,7 @@ Packaging turns editor assets into a standalone build. Before packaging:
 
 For every setting, build configuration, and troubleshooting step, see [Packaging, Cooking & Shipping](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/packaging/).
 
-## 8. What to try next
+## 9. What to try next
 
 You now have a project, an interactive actor, and a packaged executable. From here:
 
