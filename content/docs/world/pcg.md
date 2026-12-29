@@ -5,7 +5,7 @@ section: world
 order: 3
 level: Intermediate
 tags: [pcg, procedural, graph, scatter, runtime-generation, hierarchical-generation]
-updated: "2026-12-24"
+updated: "2026-12-28"
 official:
   - title: "Working with PCG and LLMs Using Unreal MCP"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/working-with-pcg-and-llms-using-unreal-mcp-in-unreal-engine?application_version=5.9"
@@ -52,11 +52,8 @@ Create a graph with **Procedural > PCG > PCG Graph**, then place a **PCG Volume*
 
 The graph editor shows the palette, Details, debug object tree, and Attributes panels, updating in real time for the component in the viewport. Use **Generate** and **Cleanup** to control the component lifecycle.
 
-:::tabs
-:::tab Blueprint
-Call **Generate** (with or without force) and **Cleanup** (with Remove Components). React to **On Graph Generated**, **On Graph Started Generating**, **On Graph Cancelled**, **On Graph Cleaned**, and **On PCG Link Cleared**. **Get Generated Graph Output** returns the output collection, and **Clear PCG Link** promotes generated resources to a standalone Actor.
-:::
-:::tab C++
+### The C++ way
+
 Add `"PCG"` to `PublicDependencyModuleNames` in `Build.cs`, include `PCGComponent.h`, and drive the component:
 
 ```cpp
@@ -80,8 +77,10 @@ void AMyScatterActor::CleanupNow()
 ```
 
 `Generate(bool bForce)` and `Cleanup(bool bRemoveComponents)` are the networked variants; `GenerateLocal` / `CleanupLocal` are local and non-replicated. The component exposes `OnPCGGraphGeneratedExternal` (the Blueprint **On Graph Generated** event) and other lifecycle delegates as bindable properties.
-:::
-:::
+
+### The Blueprint way
+
+Call **Generate** (with or without force) and **Cleanup** (with Remove Components). React to **On Graph Generated**, **On Graph Started Generating**, **On Graph Cancelled**, **On Graph Cleaned**, and **On PCG Link Cleared**. **Get Generated Graph Output** returns the output collection, and **Clear PCG Link** promotes generated resources to a standalone Actor.
 
 ## Common graph patterns
 

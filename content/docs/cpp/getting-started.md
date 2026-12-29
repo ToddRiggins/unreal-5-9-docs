@@ -5,7 +5,7 @@ section: cpp
 order: 1
 level: Beginner
 tags: [cpp, getting-started, actors, visual-studio, live-coding]
-updated: "2026-12-17"
+updated: "2026-12-28"
 official:
   - title: "Programming with C++ in Unreal Engine"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/programming-with-cplusplus-in-unreal-engine?application_version=5.9"
@@ -186,14 +186,13 @@ void AHealingPickup::OnSphereOverlap(UPrimitiveComponent* OverlappedComponent, A
 5. To debug, start PIE with the debugger attached, set a breakpoint in `OnSphereOverlap`, and step through the `Cast<ACharacter>` check. The same line is written to `Saved/Logs/MyGame.log`.
 :::
 
-:::tabs
-:::tab C++
+### The C++ parent class
+
 C++ classes are the source of truth. A Blueprint child of `AHealingPickup` inherits its components, `HealAmount`, and overlap behavior. Recompile the C++ class and children pick up changes unless reflected layout changed.
-:::
-:::tab Blueprint
+
+### The Blueprint child class
+
 A Blueprint subclass can swap the mesh, change **Heal Amount**, add components, or override Blueprint-assignable events. `BlueprintReadWrite` properties appear in Blueprint graphs as Get and Set nodes.
-:::
-:::
 
 ```blueprint
 {

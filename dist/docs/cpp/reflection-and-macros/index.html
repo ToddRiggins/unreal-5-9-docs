@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="../../../assets/css/site.css?v=bf7274b0">
 
 </head>
-<body data-search-v="6a4d8371" data-page="doc" data-root="../../../">
+<body data-search-v="e954b882" data-page="doc" data-root="../../../">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar">
   <div class="topbar-inner">
@@ -379,12 +379,12 @@
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 2,321 words</span>
+  <path d="M16 17H8" /></svg> 2,337 words</span>
       <span class="meta-pill">Intermediate</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
   <rect x="3" y="3" width="18" height="18" rx="2" />
-  <path d="M3 9h18" /></svg> Updated 2026-12-17</span>
+  <path d="M3 9h18" /></svg> Updated 2026-12-28</span>
       <button class="copy-md-btn" type="button" data-copy-md="../../../raw/cpp/reflection-and-macros.md" title="Copy this guide as clean Markdown for AI tools"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
   <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg> <span>Copy as Markdown</span></button>
       <button class="copy-md-btn report-btn" type="button" data-report-open data-guide-title="Reflection: UCLASS, UPROPERTY, UFUNCTION &amp; UHT" data-guide-url="https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/reflection-and-macros/" title="Report outdated info or suggest an edit for this guide" aria-haspopup="dialog"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" />
@@ -631,25 +631,12 @@ UHealthComponent::<span class="hljs-built_in">UHealthComponent</span>()
     OnHealthChanged.<span class="hljs-built_in">Broadcast</span>(Health);
 }</code></pre></div>
 <p>The RepNotify function must be a <code>UFUNCTION</code> and normally takes no parameters; <code>"Net/UnrealNetwork.h"</code> provides <code>DOREPLIFETIME</code>.</p>
-<div class="tabs" data-tabs="tabs-0"><div class="tab-list" role="tablist" aria-label="Choose a workflow"><button class="tab-btn" type="button" role="tab" id="tabs-0-tab-0" aria-controls="tabs-0-panel-0" aria-selected="true" data-tab-btn=""><svg class="icon tab-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"></path>
-  <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"></path></svg>C++</button><button class="tab-btn" type="button" role="tab" id="tabs-0-tab-1" aria-controls="tabs-0-panel-1" aria-selected="false" data-tab-btn=""><svg class="icon tab-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
-  <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
-  <path d="M10 9H8"></path>
-  <path d="M16 13H8"></path>
-  <path d="M16 17H8"></path></svg>Editor</button><button class="tab-btn" type="button" role="tab" id="tabs-0-tab-2" aria-controls="tabs-0-panel-2" aria-selected="false" data-tab-btn=""><svg class="icon tab-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"></rect>
-  <path d="M7 11v4a2 2 0 0 0 2 2h4"></path>
-  <rect width="8" height="8" x="13" y="13" rx="2"></rect></svg>Blueprint</button></div><div class="tab-panel" role="tabpanel" id="tabs-0-panel-0" aria-labelledby="tabs-0-tab-0" data-tab-panel="">
+<h3 id="using-the-component-in-c"><a class="heading-anchor" href="#using-the-component-in-c" aria-label="Link to Using the component in C++">#</a>Using the component in C++</h3>
 <p>After rebuilding, construct the component in an actor with <code>CreateDefaultSubobject&lt;UHealthComponent&gt;(TEXT("Health"))</code>, call <code>ApplyHeal</code> directly, and bind listeners to <code>OnHealthChanged</code> with <code>AddDynamic</code>. <code>OnHealthChanged</code> is also a dynamic multicast delegate usable as an event property.</p>
-
-</div>
-<div class="tab-panel" role="tabpanel" id="tabs-0-panel-1" aria-labelledby="tabs-0-tab-1" data-tab-panel="" hidden="">
+<h3 id="in-the-editor"><a class="heading-anchor" href="#in-the-editor" aria-label="Link to In the editor">#</a>In the editor</h3>
 <p>Select an actor that owns the component or open its Blueprint. <strong>Health</strong> appears under the Health category in Details; <strong>Health</strong> is clamped 0–100 and <strong>Max Health</strong> stays at or above 0. The component appears in <strong>Add Component</strong> as <strong>Health Component</strong>, and <strong>On Health Changed</strong> is listed under Events.</p>
-
-</div>
-<div class="tab-panel" role="tabpanel" id="tabs-0-panel-2" aria-labelledby="tabs-0-tab-2" data-tab-panel="" hidden="">
+<h3 id="using-the-component-in-blueprint"><a class="heading-anchor" href="#using-the-component-in-blueprint" aria-label="Link to Using the component in Blueprint">#</a>Using the component in Blueprint</h3>
 <p><code>ApplyHeal</code> is an exec node, <code>GetHealthPercent</code> is a pure node, and <strong>On Health Changed</strong> is an assignable event dispatcher. Blueprint children can read or write both properties.</p>
-
-</div></div>
 <h2 id="ustruct-uenum-and-uinterface"><a class="heading-anchor" href="#ustruct-uenum-and-uinterface" aria-label="Link to USTRUCT, UENUM, and UINTERFACE">#</a>USTRUCT, UENUM, and UINTERFACE</h2>
 <div class="code-block"><div class="cb-head"><span class="cb-lang">C++</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-cpp"><span class="hljs-keyword">class</span> <span class="hljs-title class_">UTexture2D</span>;
 
@@ -750,10 +737,8 @@ UHealthComponent::<span class="hljs-built_in">UHealthComponent</span>()
 
 <h3 id="example-a-pickup-counter"><a class="heading-anchor" href="#example-a-pickup-counter" aria-label="Link to Example: a pickup counter">#</a>Example: a pickup counter</h3>
 <p>Before migration, <code>BP_PickupCounter</code> (parent <code>Actor</code>) keeps a <code>PickupCount</code> variable and, on overlap, adds one and plays a sound. After migration, the counting logic lives in C++ and the sound stays in the child Blueprint.</p>
-<div class="tabs" data-tabs="tabs-1"><div class="tab-list" role="tablist" aria-label="Choose a workflow"><button class="tab-btn" type="button" role="tab" id="tabs-1-tab-0" aria-controls="tabs-1-panel-0" aria-selected="true" data-tab-btn=""><svg class="icon tab-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"></path>
-  <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"></path></svg>C++</button><button class="tab-btn" type="button" role="tab" id="tabs-1-tab-1" aria-controls="tabs-1-panel-1" aria-selected="false" data-tab-btn=""><svg class="icon tab-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"></rect>
-  <path d="M7 11v4a2 2 0 0 0 2 2h4"></path>
-  <rect width="8" height="8" x="13" y="13" rx="2"></rect></svg>Blueprint</button></div><div class="tab-panel" role="tabpanel" id="tabs-1-panel-0" aria-labelledby="tabs-1-tab-0" data-tab-panel="">
+<h4>The C++ way</h4>
+<p><strong><code>PickupCounterBase.h</code></strong></p>
 <div class="code-block"><div class="cb-head"><span class="cb-lang">C++</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-cpp"><span class="hljs-comment">// PickupCounterBase.h</span>
 <span class="hljs-meta">#<span class="hljs-keyword">pragma</span> once</span>
 
@@ -777,6 +762,7 @@ UHealthComponent::<span class="hljs-built_in">UHealthComponent</span>()
     <span class="hljs-built_in">UFUNCTION</span>(BlueprintImplementableEvent, Category = <span class="hljs-string">"Pickup"</span>)
     <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">OnPickupAdded</span><span class="hljs-params">(int32 NewCount)</span></span>;
 };</code></pre></div>
+<p><strong><code>PickupCounterBase.cpp</code></strong></p>
 <div class="code-block"><div class="cb-head"><span class="cb-lang">C++</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-cpp"><span class="hljs-comment">// PickupCounterBase.cpp</span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"PickupCounterBase.h"</span></span>
 
@@ -785,17 +771,13 @@ UHealthComponent::<span class="hljs-built_in">UHealthComponent</span>()
     PickupCount += Amount;
     <span class="hljs-built_in">OnPickupAdded</span>(PickupCount);
 }</code></pre></div>
-
-</div>
-<div class="tab-panel" role="tabpanel" id="tabs-1-panel-1" aria-labelledby="tabs-1-tab-1" data-tab-panel="" hidden="">
+<h4>The Blueprint way</h4>
 <p>After reparenting <code>BP_PickupCounter</code> to <code>PickupCounterBase</code>:</p>
 <ol>
 <li>The overlap event calls <strong>Add Pickup</strong> (the inherited <code>BlueprintCallable</code> function) instead of the old Blueprint math nodes.</li>
 <li><strong>Event On Pickup Added</strong> (the <code>BlueprintImplementableEvent</code>) plays the pickup sound and spawns the effect, using the <code>New Count</code> value if needed.</li>
 <li><code>Pickup Count</code> appears as an inherited variable, so Class Defaults and placed instances can still tune its starting value.</li>
 </ol>
-
-</div></div>
 <p>If the old Blueprint <code>PickupCount</code> variable still exists, delete it so it does not collide with the inherited C++ property. Keeping the same names is fine once the Blueprint copies are gone, and it means existing references to those names keep working.</p>
 <p>For interfaces shared between C++ and Blueprints, see <a href="../../../docs/cpp/delegates-interfaces/index.html">Delegates, Interfaces &amp; Subsystems</a> and <a href="../../../docs/blueprints/hands-on-interaction/index.html">Hands-On: A Reusable Interaction System</a>. For the reflection macros used above, see <a href="#ufunction-specifiers">UFUNCTION specifiers</a> and <a href="#uproperty-specifiers">UPROPERTY specifiers</a>.</p>
 <h2 id="debugging-uht-errors"><a class="heading-anchor" href="#debugging-uht-errors" aria-label="Link to Debugging UHT errors">#</a>Debugging UHT errors</h2>
@@ -882,7 +864,7 @@ UHealthComponent::<span class="hljs-built_in">UHealthComponent</span>()
   <path d="M8 5h13" />
   <path d="M8 12h13" />
   <path d="M8 19h13" /></svg> On this page</div>
-  <ul class="toc-list"><li class="toc-h2"><a href="#how-uht-processes-a-header" data-toc-link="how-uht-processes-a-header">How UHT processes a header</a></li><li class="toc-h2"><a href="#uclass-specifiers" data-toc-link="uclass-specifiers">UCLASS specifiers</a></li><li class="toc-h2"><a href="#uproperty-specifiers" data-toc-link="uproperty-specifiers">UPROPERTY specifiers</a></li><li class="toc-h2"><a href="#ufunction-specifiers" data-toc-link="ufunction-specifiers">UFUNCTION specifiers</a></li><li class="toc-h2"><a href="#a-complete-reflected-component" data-toc-link="a-complete-reflected-component">A complete reflected component</a></li><li class="toc-h2"><a href="#ustruct-uenum-and-uinterface" data-toc-link="ustruct-uenum-and-uinterface">USTRUCT, UENUM, and UINTERFACE</a></li><li class="toc-h2"><a href="#reflection-at-runtime" data-toc-link="reflection-at-runtime">Reflection at runtime</a></li><li class="toc-h2"><a href="#migrating-logic-from-blueprint-to-c" data-toc-link="migrating-logic-from-blueprint-to-c">Migrating Logic from Blueprint to C++</a></li><li class="toc-h3"><a href="#when-to-migrate" data-toc-link="when-to-migrate">When to migrate</a></li><li class="toc-h3"><a href="#step-by-step-migration" data-toc-link="step-by-step-migration">Step-by-step migration</a></li><li class="toc-h3"><a href="#example-a-pickup-counter" data-toc-link="example-a-pickup-counter">Example: a pickup counter</a></li><li class="toc-h2"><a href="#debugging-uht-errors" data-toc-link="debugging-uht-errors">Debugging UHT errors</a></li><li class="toc-h2"><a href="#pitfalls-to-remember" data-toc-link="pitfalls-to-remember">Pitfalls to remember</a></li></ul>
+  <ul class="toc-list"><li class="toc-h2"><a href="#how-uht-processes-a-header" data-toc-link="how-uht-processes-a-header">How UHT processes a header</a></li><li class="toc-h2"><a href="#uclass-specifiers" data-toc-link="uclass-specifiers">UCLASS specifiers</a></li><li class="toc-h2"><a href="#uproperty-specifiers" data-toc-link="uproperty-specifiers">UPROPERTY specifiers</a></li><li class="toc-h2"><a href="#ufunction-specifiers" data-toc-link="ufunction-specifiers">UFUNCTION specifiers</a></li><li class="toc-h2"><a href="#a-complete-reflected-component" data-toc-link="a-complete-reflected-component">A complete reflected component</a></li><li class="toc-h3"><a href="#using-the-component-in-c" data-toc-link="using-the-component-in-c">Using the component in C++</a></li><li class="toc-h3"><a href="#in-the-editor" data-toc-link="in-the-editor">In the editor</a></li><li class="toc-h3"><a href="#using-the-component-in-blueprint" data-toc-link="using-the-component-in-blueprint">Using the component in Blueprint</a></li><li class="toc-h2"><a href="#ustruct-uenum-and-uinterface" data-toc-link="ustruct-uenum-and-uinterface">USTRUCT, UENUM, and UINTERFACE</a></li><li class="toc-h2"><a href="#reflection-at-runtime" data-toc-link="reflection-at-runtime">Reflection at runtime</a></li><li class="toc-h2"><a href="#migrating-logic-from-blueprint-to-c" data-toc-link="migrating-logic-from-blueprint-to-c">Migrating Logic from Blueprint to C++</a></li><li class="toc-h3"><a href="#when-to-migrate" data-toc-link="when-to-migrate">When to migrate</a></li><li class="toc-h3"><a href="#step-by-step-migration" data-toc-link="step-by-step-migration">Step-by-step migration</a></li><li class="toc-h3"><a href="#example-a-pickup-counter" data-toc-link="example-a-pickup-counter">Example: a pickup counter</a></li><li class="toc-h2"><a href="#debugging-uht-errors" data-toc-link="debugging-uht-errors">Debugging UHT errors</a></li><li class="toc-h2"><a href="#pitfalls-to-remember" data-toc-link="pitfalls-to-remember">Pitfalls to remember</a></li></ul>
   <div class="toc-progress">
     <strong>Reading progress</strong>
     <span id="toc-progress-label">0%</span>

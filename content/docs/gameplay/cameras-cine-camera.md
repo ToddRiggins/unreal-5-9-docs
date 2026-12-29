@@ -5,7 +5,7 @@ section: gameplay
 order: 11
 level: Intermediate
 tags: [camera, spring-arm, player-camera-manager, camera-shake, cine-camera, dof, blueprint, cpp]
-updated: "2026-12-26"
+updated: "2026-12-28"
 official:
   - title: "Using Cameras in Unreal Engine"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/using-cameras-in-unreal-engine?application_version=5.9"
@@ -40,8 +40,8 @@ For third-person characters, mount your `UCameraComponent` at the end of a **`US
 | `bEnableCameraRotationLag` | `false` for fast shooters, `true` for cinematic feel | Smooths camera orbit rotation |
 | `SocketOffset` | `(0, 55, 65)` | Over-the-shoulder framing without shifting the collision pivot |
 
-:::tabs
-:::tab C++
+#### The C++ way
+
 ```cpp
 // Inside AMyCharacter constructor
 CameraBoom = CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraBoom"));
@@ -56,14 +56,13 @@ FollowCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("FollowCamera"));
 FollowCamera->SetupAttachment(CameraBoom, USpringArmComponent::SocketName);
 FollowCamera->bUsePawnControlRotation = false;
 ```
-:::
-:::tab Blueprint
+
+#### The Blueprint way
+
 1. In your Character Blueprint's **Components** panel, add a **SpringArm** component attached to the Capsule (or Mesh head socket).
 2. Add a **Camera** component as a child of the **SpringArm** (it automatically attaches to the `SpringEndpoint` socket).
 3. Select the **SpringArm** and enable **Use Pawn Control Rotation**. Select the **Camera** and ensure **Use Pawn Control Rotation** is **off**.
 4. In **Class Defaults**, disable **Use Controller Rotation Yaw** and enable **Orient Rotation to Movement** on the Character Movement component for classic third-person orbit movement.
-:::
-:::
 
 ## Blending Between Cameras (`SetViewTargetWithBlend`)
 

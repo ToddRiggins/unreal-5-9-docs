@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="../../../assets/css/site.css?v=bf7274b0">
 
 </head>
-<body data-search-v="6a4d8371" data-page="doc" data-root="../../../">
+<body data-search-v="e954b882" data-page="doc" data-root="../../../">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar">
   <div class="topbar-inner">
@@ -382,12 +382,12 @@
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 1,297 words</span>
+  <path d="M16 17H8" /></svg> 1,315 words</span>
       <span class="meta-pill">Intermediate</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
   <rect x="3" y="3" width="18" height="18" rx="2" />
-  <path d="M3 9h18" /></svg> Updated 2026-12-26</span>
+  <path d="M3 9h18" /></svg> Updated 2026-12-28</span>
       <button class="copy-md-btn" type="button" data-copy-md="../../../raw/gameplay/data-assets-tables.md" title="Copy this guide as clean Markdown for AI tools"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
   <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg> <span>Copy as Markdown</span></button>
       <button class="copy-md-btn report-btn" type="button" data-report-open data-guide-title="Data Assets, Data Tables &amp; Asset Manager" data-guide-url="https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/data-assets-tables/" title="Report outdated info or suggest an edit for this guide" aria-haspopup="dialog"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" />
@@ -441,10 +441,7 @@
 </div>
 <h2 id="creating-a-data-asset-uprimarydataasset"><a class="heading-anchor" href="#creating-a-data-asset-uprimarydataasset" aria-label="Link to Creating a Data Asset (UPrimaryDataAsset)">#</a>Creating a Data Asset (<code>UPrimaryDataAsset</code>)</h2>
 <p>Subclassing <code>UPrimaryDataAsset</code> lets both designers (in the Content Browser via <strong>Miscellaneous → Data Asset</strong>) and the <strong>Asset Manager</strong> treat each asset as a named, streamable record.</p>
-<div class="tabs" data-tabs="tabs-0"><div class="tab-list" role="tablist" aria-label="Choose a workflow"><button class="tab-btn" type="button" role="tab" id="tabs-0-tab-0" aria-controls="tabs-0-panel-0" aria-selected="true" data-tab-btn=""><svg class="icon tab-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"></path>
-  <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"></path></svg>C++</button><button class="tab-btn" type="button" role="tab" id="tabs-0-tab-1" aria-controls="tabs-0-panel-1" aria-selected="false" data-tab-btn=""><svg class="icon tab-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"></rect>
-  <path d="M7 11v4a2 2 0 0 0 2 2h4"></path>
-  <rect width="8" height="8" x="13" y="13" rx="2"></rect></svg>Blueprint</button></div><div class="tab-panel" role="tabpanel" id="tabs-0-panel-0" aria-labelledby="tabs-0-tab-0" data-tab-panel="">
+<h3 id="data-asset-in-c"><a class="heading-anchor" href="#data-asset-in-c" aria-label="Link to Data Asset in C++">#</a>Data Asset in C++</h3>
 <div class="code-block"><div class="cb-head"><span class="cb-lang">C++</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-cpp"><span class="hljs-comment">// ItemDataAsset.h</span>
 <span class="hljs-meta">#<span class="hljs-keyword">pragma</span> once</span>
 
@@ -483,23 +480,16 @@
         <span class="hljs-keyword">return</span> <span class="hljs-built_in">FPrimaryAssetId</span>(<span class="hljs-built_in">FPrimaryAssetType</span>(<span class="hljs-built_in">TEXT</span>(<span class="hljs-string">"Item"</span>)), <span class="hljs-built_in">GetFName</span>());
     }
 };</code></pre></div>
-
-</div>
-<div class="tab-panel" role="tabpanel" id="tabs-0-panel-1" aria-labelledby="tabs-0-tab-1" data-tab-panel="" hidden="">
+<h3 id="data-asset-in-blueprint"><a class="heading-anchor" href="#data-asset-in-blueprint" aria-label="Link to Data Asset in Blueprint">#</a>Data Asset in Blueprint</h3>
 <ol>
 <li>In the Content Browser, click <strong>Add → Blueprint Class</strong>, expand <strong>All Classes</strong>, and pick <strong>PrimaryDataAsset</strong>. Name it <code>PDA_ItemDefinition</code>.</li>
 <li>Add variables such as <code>DisplayName</code> (<strong>Text</strong>), <code>MaxStackSize</code> (<strong>Integer</strong>), <code>Icon</code> (<strong>Soft Object Reference → Texture2D</strong>), and <code>PickupMesh</code> (<strong>Soft Object Reference → StaticMesh</strong>).</li>
 <li>To create individual items, right-click in the Content Browser → <strong>Miscellaneous → Data Asset</strong>, choose <code>PDA_ItemDefinition</code>, and name it <code>DA_HealthPotion</code>.</li>
 <li>Fill in the Details panel. Because <code>Icon</code> and <code>PickupMesh</code> are soft references, referencing <code>DA_HealthPotion</code> keeps memory tiny until you explicitly load them.</li>
 </ol>
-
-</div></div>
 <h2 id="creating-and-querying-a-data-table"><a class="heading-anchor" href="#creating-and-querying-a-data-table" aria-label="Link to Creating and Querying a Data Table">#</a>Creating and Querying a Data Table</h2>
 <p>A <code>UDataTable</code> is backed by a struct deriving from <code>FTableRowBase</code> (in C++) or a Blueprint <strong>Structure</strong> asset.</p>
-<div class="tabs" data-tabs="tabs-1"><div class="tab-list" role="tablist" aria-label="Choose a workflow"><button class="tab-btn" type="button" role="tab" id="tabs-1-tab-0" aria-controls="tabs-1-panel-0" aria-selected="true" data-tab-btn=""><svg class="icon tab-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"></path>
-  <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"></path></svg>C++</button><button class="tab-btn" type="button" role="tab" id="tabs-1-tab-1" aria-controls="tabs-1-panel-1" aria-selected="false" data-tab-btn=""><svg class="icon tab-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"></rect>
-  <path d="M7 11v4a2 2 0 0 0 2 2h4"></path>
-  <rect width="8" height="8" x="13" y="13" rx="2"></rect></svg>Blueprint</button></div><div class="tab-panel" role="tabpanel" id="tabs-1-panel-0" aria-labelledby="tabs-1-tab-0" data-tab-panel="">
+<h3 id="data-table-in-c"><a class="heading-anchor" href="#data-table-in-c" aria-label="Link to Data Table in C++">#</a>Data Table in C++</h3>
 <div class="code-block"><div class="cb-head"><span class="cb-lang">C++</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-cpp"><span class="hljs-comment">// WeaponRow.h</span>
 <span class="hljs-meta">#<span class="hljs-keyword">pragma</span> once</span>
 
@@ -537,17 +527,13 @@
         FireInterval = <span class="hljs-number">60.f</span> / FMath::<span class="hljs-built_in">Max</span>(<span class="hljs-number">1.f</span>, Row-&gt;FireRateRPM);
     }
 }</code></pre></div>
-
-</div>
-<div class="tab-panel" role="tabpanel" id="tabs-1-panel-1" aria-labelledby="tabs-1-tab-1" data-tab-panel="" hidden="">
+<h3 id="data-table-in-blueprint"><a class="heading-anchor" href="#data-table-in-blueprint" aria-label="Link to Data Table in Blueprint">#</a>Data Table in Blueprint</h3>
 <ol>
 <li>Create a <strong>Structure</strong> (<code>S_WeaponStats</code>) or use the C++ <code>FWeaponStatsRow</code>.</li>
 <li>Right-click in the Content Browser → <strong>Miscellaneous → Data Table</strong>, pick your row struct, and name it <code>DT_Weapons</code>.</li>
 <li>Add rows directly in the Data Table Editor, or export/import <strong>CSV</strong> and <strong>JSON</strong> files (with a leading <code>Name</code> column for row keys).</li>
 <li>Expose an <code>FDataTableRowHandle</code> (<strong>Data Table Row Handle</strong>) variable on your Actor so designers get a safe dropdown of both the table and valid row names instead of error-prone raw <code>FName</code> strings.</li>
 </ol>
-
-</div></div>
 <figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/gameplay-data-assets-tables-data-table-async-load.svg" alt="Look up a Data Table row and async-load its soft mesh reference" width="1744" height="434" loading="lazy" decoding="async"><figcaption>Safe Data Table lookup paired with Async Load Asset: the mesh streams in off the game thread before being assigned to the component.</figcaption></figure>
 <h2 id="hard-references-vs-soft-references"><a class="heading-anchor" href="#hard-references-vs-soft-references" aria-label="Link to Hard References vs. Soft References">#</a>Hard References vs. Soft References</h2>
 <p>Understanding references is the single biggest lever for keeping load times and RAM under control in Unreal Engine.</p>
@@ -602,10 +588,7 @@
 
 <h3 id="2-async-loading-with-asset-bundles"><a class="heading-anchor" href="#2-async-loading-with-asset-bundles" aria-label="Link to 2. Async Loading with Asset Bundles">#</a>2. Async Loading with Asset Bundles</h3>
 <p>With <code>meta = (AssetBundles = "UI")</code> on your <code>TSoftObjectPtr</code> properties, an inventory screen can load <em>only</em> the lightweight 2D icons for 200 items without touching their 3D world meshes.</p>
-<div class="tabs" data-tabs="tabs-2"><div class="tab-list" role="tablist" aria-label="Choose a workflow"><button class="tab-btn" type="button" role="tab" id="tabs-2-tab-0" aria-controls="tabs-2-panel-0" aria-selected="true" data-tab-btn=""><svg class="icon tab-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"></path>
-  <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"></path></svg>C++</button><button class="tab-btn" type="button" role="tab" id="tabs-2-tab-1" aria-controls="tabs-2-panel-1" aria-selected="false" data-tab-btn=""><svg class="icon tab-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"></rect>
-  <path d="M7 11v4a2 2 0 0 0 2 2h4"></path>
-  <rect width="8" height="8" x="13" y="13" rx="2"></rect></svg>Blueprint</button></div><div class="tab-panel" role="tabpanel" id="tabs-2-panel-0" aria-labelledby="tabs-2-tab-0" data-tab-panel="">
+<h4>Async loading in C++</h4>
 <div class="code-block"><div class="cb-head"><span class="cb-lang">C++</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"Engine/AssetManager.h"</span></span>
 
 <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">UInventorySubsystem::LoadItemForUI</span><span class="hljs-params">(<span class="hljs-type">const</span> FPrimaryAssetId&amp; ItemId)</span>
@@ -630,12 +613,8 @@
         OnItemIconReady.<span class="hljs-built_in">Broadcast</span>(ItemId, Icon);
     }
 }</code></pre></div>
-
-</div>
-<div class="tab-panel" role="tabpanel" id="tabs-2-panel-1" aria-labelledby="tabs-2-tab-1" data-tab-panel="" hidden="">
+<h4>Async loading in Blueprint</h4>
 <p>Use <strong>Async Load Primary Asset</strong> (passing the <strong>Primary Asset Id</strong> and <strong>Load Bundles</strong> array such as <code>["UI"]</code>). When <strong>Completed</strong> fires, cast the returned <strong>Object</strong> to your <code>PrimaryDataAsset</code> subclass and call <strong>Resolve Soft Reference</strong> on the bundled property. Call <strong>Unload Primary Asset</strong> when the menu closes to release the bundle's handle.</p>
-
-</div></div>
 <figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/gameplay-data-assets-tables-async-load-primary-asset.svg" alt="Async Load Primary Asset with UI bundle" width="1194" height="318" loading="lazy" decoding="async"><figcaption>Load a Primary Data Asset and only its UI Asset Bundle before updating a widget icon.</figcaption></figure>
 <h3 id="3-direct-fstreamablemanager-for-arbitrary-soft-paths"><a class="heading-anchor" href="#3-direct-fstreamablemanager-for-arbitrary-soft-paths" aria-label="Link to 3. Direct FStreamableManager for Arbitrary Soft Paths">#</a>3. Direct <code>FStreamableManager</code> for Arbitrary Soft Paths</h3>
 <p>When you don't need Primary Assets (for example, loading a single level-specific audio cue or cosmetic mesh from a <code>TSoftObjectPtr</code>), request it directly through <code>UAssetManager::GetStreamableManager()</code>:</p>
@@ -686,7 +665,7 @@
   <path d="M8 5h13" />
   <path d="M8 12h13" />
   <path d="M8 19h13" /></svg> On this page</div>
-  <ul class="toc-list"><li class="toc-h2"><a href="#data-assets-vs-data-tables-vs-curve-tables" data-toc-link="data-assets-vs-data-tables-vs-curve-tables">Data Assets vs. Data Tables vs. Curve Tables</a></li><li class="toc-h2"><a href="#creating-a-data-asset-uprimarydataasset" data-toc-link="creating-a-data-asset-uprimarydataasset">Creating a Data Asset (UPrimaryDataAsset)</a></li><li class="toc-h2"><a href="#creating-and-querying-a-data-table" data-toc-link="creating-and-querying-a-data-table">Creating and Querying a Data Table</a></li><li class="toc-h2"><a href="#hard-references-vs-soft-references" data-toc-link="hard-references-vs-soft-references">Hard References vs. Soft References</a></li><li class="toc-h2"><a href="#configuring-and-using-uassetmanager" data-toc-link="configuring-and-using-uassetmanager">Configuring and Using UAssetManager</a></li><li class="toc-h3"><a href="#1-register-primary-asset-types-in-project-settings" data-toc-link="1-register-primary-asset-types-in-project-settings">1. Register Primary Asset Types in Project Settings</a></li><li class="toc-h3"><a href="#2-async-loading-with-asset-bundles" data-toc-link="2-async-loading-with-asset-bundles">2. Async Loading with Asset Bundles</a></li><li class="toc-h3"><a href="#3-direct-fstreamablemanager-for-arbitrary-soft-paths" data-toc-link="3-direct-fstreamablemanager-for-arbitrary-soft-paths">3. Direct FStreamableManager for Arbitrary Soft Paths</a></li><li class="toc-h2"><a href="#related-guides" data-toc-link="related-guides">Related Guides</a></li></ul>
+  <ul class="toc-list"><li class="toc-h2"><a href="#data-assets-vs-data-tables-vs-curve-tables" data-toc-link="data-assets-vs-data-tables-vs-curve-tables">Data Assets vs. Data Tables vs. Curve Tables</a></li><li class="toc-h2"><a href="#creating-a-data-asset-uprimarydataasset" data-toc-link="creating-a-data-asset-uprimarydataasset">Creating a Data Asset (UPrimaryDataAsset)</a></li><li class="toc-h3"><a href="#data-asset-in-c" data-toc-link="data-asset-in-c">Data Asset in C++</a></li><li class="toc-h3"><a href="#data-asset-in-blueprint" data-toc-link="data-asset-in-blueprint">Data Asset in Blueprint</a></li><li class="toc-h2"><a href="#creating-and-querying-a-data-table" data-toc-link="creating-and-querying-a-data-table">Creating and Querying a Data Table</a></li><li class="toc-h3"><a href="#data-table-in-c" data-toc-link="data-table-in-c">Data Table in C++</a></li><li class="toc-h3"><a href="#data-table-in-blueprint" data-toc-link="data-table-in-blueprint">Data Table in Blueprint</a></li><li class="toc-h2"><a href="#hard-references-vs-soft-references" data-toc-link="hard-references-vs-soft-references">Hard References vs. Soft References</a></li><li class="toc-h2"><a href="#configuring-and-using-uassetmanager" data-toc-link="configuring-and-using-uassetmanager">Configuring and Using UAssetManager</a></li><li class="toc-h3"><a href="#1-register-primary-asset-types-in-project-settings" data-toc-link="1-register-primary-asset-types-in-project-settings">1. Register Primary Asset Types in Project Settings</a></li><li class="toc-h3"><a href="#2-async-loading-with-asset-bundles" data-toc-link="2-async-loading-with-asset-bundles">2. Async Loading with Asset Bundles</a></li><li class="toc-h3"><a href="#3-direct-fstreamablemanager-for-arbitrary-soft-paths" data-toc-link="3-direct-fstreamablemanager-for-arbitrary-soft-paths">3. Direct FStreamableManager for Arbitrary Soft Paths</a></li><li class="toc-h2"><a href="#related-guides" data-toc-link="related-guides">Related Guides</a></li></ul>
   <div class="toc-progress">
     <strong>Reading progress</strong>
     <span id="toc-progress-label">0%</span>

@@ -5,7 +5,7 @@ section: gameplay
 order: 3
 level: Advanced
 tags: [gas, gameplay-abilities, attributes, gameplay-effects, multiplayer, cpp]
-updated: "2026-12-22"
+updated: "2026-12-28"
 official:
   - title: "Gameplay Ability System for Unreal Engine"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-ability-system-for-unreal-engine?application_version=5.9"
@@ -45,8 +45,8 @@ Actor (Character or PlayerState)
 
 Enable the **Gameplay Abilities** plugin (Edit > Plugins > Gameplay > Gameplay Abilities) and restart the editor. Gameplay Tags is an engine runtime module already available to every project; its editor integration (`GameplayTagsEditor`) ships with the Gameplay Abilities plugin. In 5.9, tags are configured in **Project Settings > Gameplay Tags** and saved to `Config/DefaultGameplayTags.ini`.
 
-:::tabs
-:::tab C++
+#### The C++ way
+
 ```csharp
 // MyGame.Build.cs
 PublicDependencyModuleNames.AddRange(new string[]
@@ -55,11 +55,10 @@ PublicDependencyModuleNames.AddRange(new string[]
     "GameplayAbilities", "GameplayTags", "GameplayTasks"
 });
 ```
-:::
-:::tab Blueprint
+
+#### The Blueprint way
+
 No build file is needed. After restarting, **Gameplay Effect**, **Gameplay Ability Blueprint**, and **Attribute Set** appear in the Content Browser's Add menu (right-click > Blueprint Class, then search their parent classes), and Gameplay Tags appear in the details panel for ability/effect fields and in Project Settings.
-:::
-:::
 
 ### 2. Choose who owns the ASC
 

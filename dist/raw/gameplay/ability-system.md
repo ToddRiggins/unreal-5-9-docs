@@ -4,7 +4,7 @@
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/ability-system/
 Section: Gameplay Systems
-Updated: 2026-12-22
+Updated: 2026-12-28
 
 The **Gameplay Ability System (GAS)** is a framework for building abilities, stats, status effects, and resource costs that works the same in single-player and in server-authoritative multiplayer. Instead of scattering damage numbers and cooldown timers across actors, GAS centralizes them in data-driven assets: abilities describe what can happen, attributes describe numeric state, and Gameplay Effects describe how values change over time.
 
@@ -38,8 +38,8 @@ Actor (Character or PlayerState)
 
 Enable the **Gameplay Abilities** plugin (Edit > Plugins > Gameplay > Gameplay Abilities) and restart the editor. Gameplay Tags is an engine runtime module already available to every project; its editor integration (`GameplayTagsEditor`) ships with the Gameplay Abilities plugin. In 5.9, tags are configured in **Project Settings > Gameplay Tags** and saved to `Config/DefaultGameplayTags.ini`.
 
-:::tabs
-:::tab C++
+#### The C++ way
+
 ```csharp
 // MyGame.Build.cs
 PublicDependencyModuleNames.AddRange(new string[]
@@ -48,11 +48,10 @@ PublicDependencyModuleNames.AddRange(new string[]
     "GameplayAbilities", "GameplayTags", "GameplayTasks"
 });
 ```
-:::
-:::tab Blueprint
+
+#### The Blueprint way
+
 No build file is needed. After restarting, **Gameplay Effect**, **Gameplay Ability Blueprint**, and **Attribute Set** appear in the Content Browser's Add menu (right-click > Blueprint Class, then search their parent classes), and Gameplay Tags appear in the details panel for ability/effect fields and in Project Settings.
-:::
-:::
 
 ### 2. Choose who owns the ASC
 

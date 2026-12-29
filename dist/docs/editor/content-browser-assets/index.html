@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="../../../assets/css/site.css?v=bf7274b0">
 
 </head>
-<body data-search-v="6a4d8371" data-page="doc" data-root="../../../">
+<body data-search-v="e954b882" data-page="doc" data-root="../../../">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar">
   <div class="topbar-inner">
@@ -381,12 +381,12 @@
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 1,381 words</span>
+  <path d="M16 17H8" /></svg> 1,385 words</span>
       <span class="meta-pill">Beginner</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
   <rect x="3" y="3" width="18" height="18" rx="2" />
-  <path d="M3 9h18" /></svg> Updated 2026-12-17</span>
+  <path d="M3 9h18" /></svg> Updated 2026-12-28</span>
       <button class="copy-md-btn" type="button" data-copy-md="../../../raw/editor/content-browser-assets.md" title="Copy this guide as clean Markdown for AI tools"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
   <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg> <span>Copy as Markdown</span></button>
       <button class="copy-md-btn report-btn" type="button" data-report-open data-guide-title="Content Browser &amp; Asset Management" data-guide-url="https://toddriggins.github.io/unreal-5-9-docs/dist/docs/editor/content-browser-assets/" title="Report outdated info or suggest an edit for this guide" aria-haspopup="dialog"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" />
@@ -553,10 +553,7 @@
 <li><strong>Source control</strong> — with a provider connected (<strong>Revision Control</strong> in the bottom toolbar), the Content Browser adds status overlays, a state filter, and a right-click <strong>Source Control</strong> menu for <strong>Check Out</strong>, <strong>Mark for Add</strong>, <strong>Submit</strong>, and <strong>Revert</strong>. Unreal Engine 5.9 also adds the experimental Lore plugin; see <a href="../../../docs/editor/lore-version-control/index.html">Lore Version Control &amp; Workflow</a>.</li>
 </ul>
 <h2 id="using-assets-from-c-and-blueprint"><a class="heading-anchor" href="#using-assets-from-c-and-blueprint" aria-label="Link to Using assets from C++ and Blueprint">#</a>Using assets from C++ and Blueprint</h2>
-<div class="tabs" data-tabs="tabs-0"><div class="tab-list" role="tablist" aria-label="Choose a workflow"><button class="tab-btn" type="button" role="tab" id="tabs-0-tab-0" aria-controls="tabs-0-panel-0" aria-selected="true" data-tab-btn=""><svg class="icon tab-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"></path>
-  <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"></path></svg>C++</button><button class="tab-btn" type="button" role="tab" id="tabs-0-tab-1" aria-controls="tabs-0-panel-1" aria-selected="false" data-tab-btn=""><svg class="icon tab-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"></rect>
-  <path d="M7 11v4a2 2 0 0 0 2 2h4"></path>
-  <rect width="8" height="8" x="13" y="13" rx="2"></rect></svg>Blueprint</button></div><div class="tab-panel" role="tabpanel" id="tabs-0-panel-0" aria-labelledby="tabs-0-tab-0" data-tab-panel="">
+<h3 id="the-c-way"><a class="heading-anchor" href="#the-c-way" aria-label="Link to The C++ way">#</a>The C++ way</h3>
 <p>For assets that must be ready when an actor is constructed, use <code>ConstructorHelpers::FObjectFinder</code> in the constructor. It is a hard reference loaded with the class and cooked with the actor.</p>
 <div class="code-block"><div class="cb-head"><span class="cb-lang">C++</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-cpp"><span class="hljs-comment">// MyCrate.cpp</span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"MyCrate.h"</span></span>
@@ -593,9 +590,7 @@ TSoftObjectPtr&lt;UTexture2D&gt; Icon;
     }
 }</code></pre></div>
 <p>The <strong>Asset Manager</strong> (<code>UAssetManager</code>, in the <code>Engine</code> module) groups assets into Primary Assets and loads them asynchronously. Configure Primary Asset Types in <strong>Project Settings &gt; Asset Manager</strong> (<code>PrimaryAssetTypesToScan</code> in <code>DefaultGame.ini</code>), then use <code>GetPrimaryAssetIdForObject</code> and <code>GetStreamableManager().RequestAsyncLoad(...)</code> (<code>Engine/AssetManager.h</code>).</p>
-
-</div>
-<div class="tab-panel" role="tabpanel" id="tabs-0-panel-1" aria-labelledby="tabs-0-tab-1" data-tab-panel="" hidden="">
+<h3 id="the-blueprint-way"><a class="heading-anchor" href="#the-blueprint-way" aria-label="Link to The Blueprint way">#</a>The Blueprint way</h3>
 <p>Drag assets from the Content Browser into a level, a Blueprint's Components list, or a <strong>Set Static Mesh</strong> / <strong>Set Material</strong> input. Blueprint variables expose four reference kinds:</p>
 <ul>
 <li><strong>Object Reference</strong> — hard reference to an instance.</li>
@@ -604,8 +599,6 @@ TSoftObjectPtr&lt;UTexture2D&gt; Icon;
 <li><strong>Soft Class Reference</strong> — soft path to a class.</li>
 </ul>
 <p>Keep heavy textures and meshes soft so they are not pulled into memory when the Blueprint class loads.</p>
-
-</div></div>
 <h2 id="pitfalls-and-next-steps"><a class="heading-anchor" href="#pitfalls-and-next-steps" aria-label="Link to Pitfalls and next steps">#</a>Pitfalls and next steps</h2>
 <ul>
 <li>Deleting an asset from a Collection view can delete the asset, not just the Collection entry.</li>
@@ -645,7 +638,7 @@ TSoftObjectPtr&lt;UTexture2D&gt; Icon;
   <path d="M8 5h13" />
   <path d="M8 12h13" />
   <path d="M8 19h13" /></svg> On this page</div>
-  <ul class="toc-list"><li class="toc-h2"><a href="#content-browser-anatomy" data-toc-link="content-browser-anatomy">Content Browser anatomy</a></li><li class="toc-h3"><a href="#content-drawer" data-toc-link="content-drawer">Content Drawer</a></li><li class="toc-h2"><a href="#importing-creating-and-saving-assets" data-toc-link="importing-creating-and-saving-assets">Importing, creating, and saving assets</a></li><li class="toc-h2"><a href="#search-filters-and-collections" data-toc-link="search-filters-and-collections">Search, filters, and collections</a></li><li class="toc-h3"><a href="#advanced-search-syntax" data-toc-link="advanced-search-syntax">Advanced search syntax</a></li><li class="toc-h3"><a href="#collections" data-toc-link="collections">Collections</a></li><li class="toc-h2"><a href="#folders-naming-and-redirects" data-toc-link="folders-naming-and-redirects">Folders, naming, and redirects</a></li><li class="toc-h2"><a href="#references-migration-bulk-actions-and-source-control" data-toc-link="references-migration-bulk-actions-and-source-control">References, migration, bulk actions, and source control</a></li><li class="toc-h2"><a href="#using-assets-from-c-and-blueprint" data-toc-link="using-assets-from-c-and-blueprint">Using assets from C++ and Blueprint</a></li><li class="toc-h2"><a href="#pitfalls-and-next-steps" data-toc-link="pitfalls-and-next-steps">Pitfalls and next steps</a></li></ul>
+  <ul class="toc-list"><li class="toc-h2"><a href="#content-browser-anatomy" data-toc-link="content-browser-anatomy">Content Browser anatomy</a></li><li class="toc-h3"><a href="#content-drawer" data-toc-link="content-drawer">Content Drawer</a></li><li class="toc-h2"><a href="#importing-creating-and-saving-assets" data-toc-link="importing-creating-and-saving-assets">Importing, creating, and saving assets</a></li><li class="toc-h2"><a href="#search-filters-and-collections" data-toc-link="search-filters-and-collections">Search, filters, and collections</a></li><li class="toc-h3"><a href="#advanced-search-syntax" data-toc-link="advanced-search-syntax">Advanced search syntax</a></li><li class="toc-h3"><a href="#collections" data-toc-link="collections">Collections</a></li><li class="toc-h2"><a href="#folders-naming-and-redirects" data-toc-link="folders-naming-and-redirects">Folders, naming, and redirects</a></li><li class="toc-h2"><a href="#references-migration-bulk-actions-and-source-control" data-toc-link="references-migration-bulk-actions-and-source-control">References, migration, bulk actions, and source control</a></li><li class="toc-h2"><a href="#using-assets-from-c-and-blueprint" data-toc-link="using-assets-from-c-and-blueprint">Using assets from C++ and Blueprint</a></li><li class="toc-h3"><a href="#the-c-way" data-toc-link="the-c-way">The C++ way</a></li><li class="toc-h3"><a href="#the-blueprint-way" data-toc-link="the-blueprint-way">The Blueprint way</a></li><li class="toc-h2"><a href="#pitfalls-and-next-steps" data-toc-link="pitfalls-and-next-steps">Pitfalls and next steps</a></li></ul>
   <div class="toc-progress">
     <strong>Reading progress</strong>
     <span id="toc-progress-label">0%</span>

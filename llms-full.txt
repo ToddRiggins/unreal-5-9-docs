@@ -41,10 +41,10 @@ This is an unofficial community manual. Unreal Engine is a trademark of Epic Gam
 
 ## How to use this manual
 
-Every technical guide is written for both sides of Unreal development. Where a workflow exists in both scripting systems, you will see tabs like this:
+Every technical guide is written for both sides of Unreal development. Where a workflow exists in both scripting systems, the C++ way comes first under its own heading, followed by the Blueprint way:
 
-:::tabs
-:::tab C++
+### The C++ way
+
 ```cpp
 // Interactable.h
 #pragma once
@@ -61,15 +61,14 @@ public:
     void Interact(APawn* By);
 };
 ```
-:::
-:::tab Blueprint
+
+### The Blueprint way
+
 1. Create a **Blueprint Class** with parent **Actor** and name it `BP_Interactable`.
 2. In **My Blueprint**, add a **Function** named `Interact` with an input `By` of type **Pawn**.
 3. Add the interaction logic to the function graph, then call it from any other Blueprint.
-:::
-:::
 
-The same pattern repeats for Enhanced Input, save games, interfaces, replication, and UI. If you are a Blueprint designer, skim the C++ tab for naming and behavior; if you are a programmer, the Blueprint tab shows what your class looks like to designers.
+The same pattern repeats for Enhanced Input, save games, interfaces, replication, and UI. If you are a Blueprint designer, skim the C++ section for naming and behavior; if you are a programmer, the Blueprint section shows what your class looks like to designers.
 
 ## The map
 
@@ -585,25 +584,16 @@ Use **End** to drop the actor to the floor, **Z** toggles surface snapping, and 
 
 The fastest way to understand Unreal is to add a small behavior to the level. Choose one path.
 
-:::tabs
-:::tab Blueprint
-1. In the Content Browser, right-click in the `Content/FirstPerson/Blueprints` folder (or create a `Content/MyGame` folder) and choose **Blueprint Class → Actor**. Name it `BP_Spinner`.
-2. Open `BP_Spinner`. In the **Components** panel, click **Add → Cube** (or **Static Mesh**) and set its Static Mesh to the engine cube. Compile and save.
-3. Switch to the **Event Graph**. Drag the **Cube** component from the Components panel into the graph, drag off it, and add **Add Local Rotation** (Target is Scene Component). Connect **Event Tick** to its execution pin.
-4. In **My Blueprint → Variables**, create a **Float** named `SpinSpeed` with a default value of `60.0` (degrees per second). Multiply it by Event Tick's **Delta Seconds**, plug the result into the **Z (Yaw)** pin of a **Make Rotator** node (or right-click **Delta Rotation → Split Struct Pin**), and connect that to **Delta Rotation**. Multiplying by Delta Seconds keeps the spin at 60° per second at any frame rate; a fixed `(0, 0, 60)` would rotate 60° every frame.
-5. Drag `BP_Spinner` from the Content Browser into the level and place it above the floor. Press **Alt+P** to Play In Editor; the actor rotates at runtime.
-:::
-:::tab C++
+### The C++ way
+
 1. In the editor choose **Tools → New C++ Class → Actor**, name it `SpinnerActor`, and create it. The editor adds `SpinnerActor.h/.cpp` under `Source/MyFirstGame/` and compiles.
 2. Add a `UStaticMeshComponent` in the constructor and make it the root. Set `PrimaryActorTick.bCanEverTick = true;`.
 3. Override `Tick(float DeltaSeconds)` and add `AddActorLocalRotation(FRotator(0.f, SpinSpeed * DeltaSeconds, 0.f));`. The `FRotator` constructor order is `(Pitch, Yaw, Roll)` — the second argument is Yaw (Z / up axis), unlike Blueprint's Make Rotator pins (X=Roll, Y=Pitch, Z=Yaw).
 4. Add `UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Spinner") float SpinSpeed = 60.f;`.
 5. Compile (Live Coding or close the editor and build in Visual Studio/Rider), then drag `SpinnerActor` from the Content Drawer into the level and press **Alt+P**.
-:::
-:::
 
-:::tabs
-:::tab SpinnerActor.h
+**`SpinnerActor.h`**
+
 ```cpp
 #pragma once
 
@@ -631,8 +621,9 @@ protected:
     float SpinSpeed = 60.f;
 };
 ```
-:::
-:::tab SpinnerActor.cpp
+
+**`SpinnerActor.cpp`**
+
 ```cpp
 #include "SpinnerActor.h"
 #include "Components/StaticMeshComponent.h"
@@ -661,10 +652,8 @@ void ASpinnerActor::Tick(float DeltaSeconds)
     AddActorLocalRotation(FRotator(0.f, SpinSpeed * DeltaSeconds, 0.f));
 }
 ```
-:::
-:::
 
-### What's in this code?
+#### What's in this code?
 
 The C++ version uses a few Unreal macros you will see in almost every gameplay class. Here is what each one does:
 
@@ -679,6 +668,14 @@ The C++ version uses a few Unreal macros you will see in almost every gameplay c
 To go deeper, read [Reflection, Macros & UHT](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/reflection-and-macros/) for every macro and specifier, [How C++ and Blueprints Compile](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/how-cpp-and-blueprints-compile/) for what UHT generates and where, and the class pages for [AActor](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/AActor/), [UStaticMeshComponent](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UStaticMeshComponent/), and [UClass](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UClass/). The [Specifier Finder](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/reference/specifier-finder/) lists every `UPROPERTY` and `UFUNCTION` option.
 
 If the C++ version compiles but does not appear in the Content Drawer, click the **C++ Classes** category in the Content Browser or use **Add/Import → C++ Class**; compiled native classes show up under `C++ Classes/MyFirstGame`.
+
+### The Blueprint way
+
+1. In the Content Browser, right-click in the `Content/FirstPerson/Blueprints` folder (or create a `Content/MyGame` folder) and choose **Blueprint Class → Actor**. Name it `BP_Spinner`.
+2. Open `BP_Spinner`. In the **Components** panel, click **Add → Cube** (or **Static Mesh**) and set its Static Mesh to the engine cube. Compile and save.
+3. Switch to the **Event Graph**. Drag the **Cube** component from the Components panel into the graph, drag off it, and add **Add Local Rotation** (Target is Scene Component). Connect **Event Tick** to its execution pin.
+4. In **My Blueprint → Variables**, create a **Float** named `SpinSpeed` with a default value of `60.0` (degrees per second). Multiply it by Event Tick's **Delta Seconds**, plug the result into the **Z (Yaw)** pin of a **Make Rotator** node (or right-click **Delta Rotation → Split Struct Pin**), and connect that to **Delta Rotation**. Multiplying by Delta Seconds keeps the spin at 60° per second at any frame rate; a fixed `(0, 0, 60)` would rotate 60° every frame.
+5. Drag `BP_Spinner` from the Content Browser into the level and place it above the floor. Press **Alt+P** to Play In Editor; the actor rotates at runtime.
 
 ```blueprint
 {
@@ -4165,7 +4162,7 @@ Because UE 5.9 upgrades its embedded Python runtime to **Python 3.13**, any Stud
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/editor/content-browser-assets/
 Section: Unreal Editor
-Updated: 2026-12-17
+Updated: 2026-12-28
 
 The Content Browser is the Unreal Editor's project explorer and asset workshop. Every Blueprint, Static or Skeletal Mesh, Material, Texture, sound, animation, Sequence, input asset, and Data Asset is created, imported, organized, and managed here. Its search syntax, reference tools, and folder conventions quickly repay the time spent learning them.
 
@@ -4254,8 +4251,8 @@ Before deleting or moving an asset, right-click it and open the **Reference View
 
 ## Using assets from C++ and Blueprint
 
-:::tabs
-:::tab C++
+### The C++ way
+
 For assets that must be ready when an actor is constructed, use `ConstructorHelpers::FObjectFinder` in the constructor. It is a hard reference loaded with the class and cooked with the actor.
 
 ```cpp
@@ -4300,8 +4297,9 @@ void AMyActor::LoadIconIfNeeded()
 ```
 
 The **Asset Manager** (`UAssetManager`, in the `Engine` module) groups assets into Primary Assets and loads them asynchronously. Configure Primary Asset Types in **Project Settings > Asset Manager** (`PrimaryAssetTypesToScan` in `DefaultGame.ini`), then use `GetPrimaryAssetIdForObject` and `GetStreamableManager().RequestAsyncLoad(...)` (`Engine/AssetManager.h`).
-:::
-:::tab Blueprint
+
+### The Blueprint way
+
 Drag assets from the Content Browser into a level, a Blueprint's Components list, or a **Set Static Mesh** / **Set Material** input. Blueprint variables expose four reference kinds:
 
 - **Object Reference** — hard reference to an instance.
@@ -4310,8 +4308,6 @@ Drag assets from the Content Browser into a level, a Blueprint's Components list
 - **Soft Class Reference** — soft path to a class.
 
 Keep heavy textures and meshes soft so they are not pulled into memory when the Blueprint class loads.
-:::
-:::
 
 ## Pitfalls and next steps
 
@@ -5480,7 +5476,7 @@ Epic has announced that Unreal Engine 6 will not include Blueprints or the Actor
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/blueprints/language-fundamentals/
 Section: Blueprints
-Updated: 2026-12-17
+Updated: 2026-12-28
 
 Blueprints are a typed, event-driven visual language: data lives in typed variables, behavior lives in graphs, and every node runs only when an execution wire tells it to. This reference covers graph types, wires and pin types, variables, flow control, timers, casting, interfaces, event dispatchers, C++ event hooks, and common compile errors.
 
@@ -5692,8 +5688,8 @@ A **Blueprint Interface** (`BPI_`) declares function names and parameters only �
 
 An **Event Dispatcher** is a Blueprint's own multicast event. Add one in My Blueprint, define inputs in Details (for example `NewHealth: Float`), then drag it into a graph to **Call**, **Bind Event**, **Unbind Event**, or **Unbind All Events**. Binding creates a handler event in the listener. Use dispatchers for one-to-many notifications (health changed, door interacted, boss died); the owner needs no references to listeners. Unbind when a listener is destroyed and check that the bound object is valid.
 
-:::tabs
-:::tab C++
+### The C++ way
+
 ```cpp
 // HealthComponent.h
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnHealthChanged, float, NewHealth);
@@ -5720,14 +5716,13 @@ void UHealthComponent::ApplyDamage(float Amount)
     OnHealthChanged.Broadcast(Health);
 }
 ```
-:::
-:::tab Blueprint
+
+### The Blueprint way
+
 1. Choose **My Blueprint → + Add → Event Dispatcher**, name it `OnHealthChanged`, and add an input `NewHealth` (**Float**).
 2. In the damage function, drag `OnHealthChanged` into the graph and choose **Call**, passing the new health.
 3. In the listener (HUD), use **Bind Event to OnHealthChanged** and wire the red pin to a custom event `HandleHealthChanged(NewHealth)`.
 4. Call **Unbind Event from OnHealthChanged** or **Unbind All Events** when the listener is removed.
-:::
-:::
 
 ```blueprint
 {
@@ -5806,7 +5801,7 @@ For interfaces, invoke a `UFUNCTION(BlueprintCallable, BlueprintNativeEvent)` fr
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/blueprints/advanced-patterns/
 Section: Blueprints
-Updated: 2026-12-17
+Updated: 2026-12-28
 
 Advanced Blueprint work is mostly architecture: keeping actors small, decoupling systems with interfaces and events, loading content on demand, and not running logic every frame. This page covers patterns that keep Blueprint projects maintainable and fast, plus the replication, profiling, and debugging basics needed beyond the prototype stage.
 
@@ -5830,8 +5825,8 @@ Components also simplify replication and testing: each owns its replicated state
 
 An interface lets a trace hit, trigger volume, or AI call `Interact`, `TakeDamage`, or `Collect` without knowing whether the target is a door, chest, NPC, or destructible. The caller depends on the contract, not the class.
 
-:::tabs
-:::tab C++
+### The C++ way
+
 ```cpp
 // Interactable.h
 #pragma once
@@ -5883,14 +5878,15 @@ if (AActor* HitActor = Hit.GetActor())
     }
 }
 ```
-:::
-:::tab Blueprint
+
+Two C++ rules matter with Blueprints. Mark the interface `UINTERFACE(MinimalAPI, Blueprintable)` so Blueprint classes can implement it. And because Blueprint classes implementing a C++ interface do not contain the C++ interface subobject, `Cast<IInteractable>` fails for them — always use the generated `Execute_` wrapper (and `Implements<UInteractable>()` for checks). See [Interfaces in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/interfaces-in-unreal-engine?application_version=5.9).
+
+### The Blueprint way
+
 1. Create a **Blueprint Interface** asset named `BPI_Interactable` and add a function `Interact` with an `Instigator` input of type **Actor**. Interface assets cannot hold variables, components, or graphs.
 2. Open the implementing Blueprint (for example `BP_Door`), go to **Class Settings → Interfaces → Add**, and choose `BPI_Interactable`.
 3. Under **My Blueprint → Interfaces**, implement `Interact` and add the door logic to the resulting event.
 4. In the caller (for example the character's trace), take the hit actor and call **Does Implement Interface** with interface `BPI_Interactable`. If true, call the `Interact` interface message on the hit actor with `Instigator` set to `Self`.
-:::
-:::
 
 ```blueprint
 {
@@ -5925,8 +5921,6 @@ if (AActor* HitActor = Hit.GetActor())
   ]
 }
 ```
-
-Two C++ rules matter with Blueprints. Mark the interface `UINTERFACE(MinimalAPI, Blueprintable)` so Blueprint classes can implement it. And because Blueprint classes implementing a C++ interface do not contain the C++ interface subobject, `Cast<IInteractable>` fails for them — always use the generated `Execute_` wrapper (and `Implements<UInteractable>()` for checks). See [Interfaces in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/interfaces-in-unreal-engine?application_version=5.9).
 
 ## Event Dispatchers for UI and gameplay events
 
@@ -6197,7 +6191,7 @@ Continue with [Hands-On: A Reusable Interaction System](https://toddriggins.gith
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/blueprints/hands-on-hud/
 Section: Blueprints
-Updated: 2026-12-17
+Updated: 2026-12-28
 
 This hands-on walkthrough adapts Epic's UMG UI Designer Quick Start: you will build a HUD with health and energy bars, an ammo counter that appears when the character picks up a rifle, and a working connection between the widgets and the character's variables. Everything is done with **Widget Blueprints** (UMG); the final section shows the equivalent structure in C++.
 
@@ -6396,10 +6390,12 @@ A binding function runs whenever UMG refreshes the widget, so keep bindings tiny
 
 Press **Play** (<kbd>Alt</kbd>+<kbd>P</kbd>). The health and energy bars appear upper-left at full. Jump (<kbd>Space</kbd>) to drain energy, press <kbd>F</kbd> to drain health, pick up the rifle to add the ammo counter, fire to decrement ammo, and press <kbd>R</kbd> to reload. If a bar does not move, check the cast and `My Character` validity; if the ammo widget never appears, verify the overlap wiring in `BP_Rifle`.
 
-## The same HUD in C++
+## The same HUD in C++ and Blueprint
 
-:::tabs
-:::tab C++
+### The C++ way
+
+**`MyHUDWidget.h`**
+
 ```cpp
 // MyHUDWidget.h
 #pragma once
@@ -6430,6 +6426,8 @@ protected:
     TObjectPtr<UTextBlock> AmmoText;
 };
 ```
+
+**`MyHUDWidget.cpp`**
 
 ```cpp
 // MyHUDWidget.cpp
@@ -6471,11 +6469,10 @@ void AMyCharacter::BeginPlay()
 }
 ```
 Create a Widget Blueprint whose **Parent Class** is `UMyHUDWidget` and name its widgets `HealthBar`, `EnergyBar`, and `AmmoText`; `BindWidget` links them by name at compile time. Add `"UMG"` to `PublicDependencyModuleNames` in `Build.cs` (plus `"Slate"` and `"SlateCore"` if you build Slate widgets directly).
-:::
-:::tab Blueprint
+
+### The Blueprint way
+
 The Blueprint version of the same architecture is what Steps 3–6 built: `Event Begin Play` creates the widget and adds it to the viewport; `Event Construct` finds the character; each widget's **Bind** function returns a value for the text or percent. The Blueprint equivalent of `NativeConstruct` is **Event Construct**, and the equivalent of `BindWidget` is selecting the widget in the Designer and using the **Bind** dropdowns on its properties.
-:::
-:::
 
 ## Pitfalls and checklist
 
@@ -6494,7 +6491,7 @@ Next, read [UMG, Slate & Common UI](https://toddriggins.github.io/unreal-5-9-doc
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/blueprints/hands-on-interaction/
 Section: Blueprints
-Updated: 2026-12-17
+Updated: 2026-12-28
 
 Interaction systems age badly when every interactable is a special case. This build avoids that with a **Blueprint Interface** (`BPI_Interactable`) that any actor can implement, a reusable base actor (`BP_Interactable`) that owns the shared collision, prompt gate, and dispatcher, and a `BP_Door` child that only adds door behavior. A camera trace on the character sends the interaction command, so no cast to `BP_Door` is ever needed. The C++ equivalent is shown at the end.
 
@@ -6737,10 +6734,12 @@ The optional `BP_DoorIndicator` shows why the dispatcher exists. Create an Actor
 
 Place a `BP_Door` in the level, stand within 300 cm facing it, and press **E**. The door swings open over one second and the indicator reacts; a second press during the swing is ignored, and pressing **E** after it finishes closes the door. If nothing opens, turn on debug draw and confirm the trace hits `InteractionBox` (**Visibility** response) and that `BP_Door` still lists `BPI_Interactable` under **Class Settings → Interfaces**.
 
-## The same system in C++
+## The same system in C++ and Blueprint
 
-:::tabs
-:::tab C++
+### The C++ way
+
+**`Interactable.h`**
+
 ```cpp
 // Interactable.h
 #pragma once
@@ -6762,6 +6761,8 @@ public:
     void Interact(AActor* Instigator);
 };
 ```
+
+**`InteractableDoor.h`**
 
 ```cpp
 // InteractableDoor.h
@@ -6807,6 +6808,8 @@ protected:
     void HandleDoorProgress(float Alpha);
 };
 ```
+
+**`InteractableDoor.cpp`**
 
 ```cpp
 // InteractableDoor.cpp
@@ -6875,11 +6878,10 @@ if (GetWorld()->LineTraceSingleByChannel(Hit, Start, End, ECC_Visibility, Params
 }
 ```
 For C++, create a `UCurveFloat` asset with keys (0, 0) and (1, 1) and assign it to `DoorCurve`. `BindUFunction` requires `HandleDoorProgress` to be marked `UFUNCTION()`. `Execute_Interact` is mandatory for Blueprint-implemented interfaces because `Cast<IInteractable>` returns null for Blueprint classes.
-:::
-:::tab Blueprint
+
+### The Blueprint way
+
 Steps 1–4 are the Blueprint equivalent: `BPI_Interactable` declares `Interact(Instigator: Actor)`; `BP_Interactable` implements it, checks `bCanInteract`, calls `OnInteracted`, then the overridable `Activate`; `BP_Door` overrides `Activate` with `DoorTimeline`; and the character's trace checks **Does Implement Interface** before sending `Interact`.
-:::
-:::
 
 ## Pitfalls and checklist
 
@@ -6902,7 +6904,7 @@ Next, read [Advanced Blueprint Patterns](https://toddriggins.github.io/unreal-5-
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/getting-started/
 Section: C++ Programming
-Updated: 2026-12-17
+Updated: 2026-12-28
 
 Unreal Engine 5.9 compiles C++ into modules that the editor loads as DLLs. The editor is also the build host: it runs Unreal Header Tool (UHT) over your headers, invokes Unreal Build Tool (UBT) through your IDE or Live Coding, and reloads your gameplay classes. You do not write a `main` function — you subclass engine types such as `AActor`, and the engine instantiates them.
 
@@ -7075,14 +7077,13 @@ void AHealingPickup::OnSphereOverlap(UPrimitiveComponent* OverlappedComponent, A
 5. To debug, start PIE with the debugger attached, set a breakpoint in `OnSphereOverlap`, and step through the `Cast<ACharacter>` check. The same line is written to `Saved/Logs/MyGame.log`.
 :::
 
-:::tabs
-:::tab C++
+### The C++ parent class
+
 C++ classes are the source of truth. A Blueprint child of `AHealingPickup` inherits its components, `HealAmount`, and overlap behavior. Recompile the C++ class and children pick up changes unless reflected layout changed.
-:::
-:::tab Blueprint
+
+### The Blueprint child class
+
 A Blueprint subclass can swap the mesh, change **Heal Amount**, add components, or override Blueprint-assignable events. `BlueprintReadWrite` properties appear in Blueprint graphs as Get and Set nodes.
-:::
-:::
 
 ```blueprint
 {
@@ -7157,7 +7158,7 @@ Open the project through its `.uproject`, compile before entering PIE, use Live 
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/reflection-and-macros/
 Section: C++ Programming
-Updated: 2026-12-17
+Updated: 2026-12-28
 
 Plain C++ classes are invisible to Unreal Engine: the editor cannot show their properties, the garbage collector cannot see the objects they reference, Blueprint cannot call their methods, and the network layer cannot replicate their fields. Unreal's reflection system bridges that gap. Macros such as `UCLASS`, `UPROPERTY`, and `UFUNCTION` feed Unreal Header Tool (UHT), which generates registration and glue code before the C++ compiler runs.
 
@@ -7359,17 +7360,17 @@ void UHealthComponent::OnRep_Health()
 
 The RepNotify function must be a `UFUNCTION` and normally takes no parameters; `"Net/UnrealNetwork.h"` provides `DOREPLIFETIME`.
 
-:::tabs
-:::tab C++
+### Using the component in C++
+
 After rebuilding, construct the component in an actor with `CreateDefaultSubobject<UHealthComponent>(TEXT("Health"))`, call `ApplyHeal` directly, and bind listeners to `OnHealthChanged` with `AddDynamic`. `OnHealthChanged` is also a dynamic multicast delegate usable as an event property.
-:::
-:::tab Editor
+
+### In the editor
+
 Select an actor that owns the component or open its Blueprint. **Health** appears under the Health category in Details; **Health** is clamped 0–100 and **Max Health** stays at or above 0. The component appears in **Add Component** as **Health Component**, and **On Health Changed** is listed under Events.
-:::
-:::tab Blueprint
+
+### Using the component in Blueprint
+
 `ApplyHeal` is an exec node, `GetHealthPercent` is a pure node, and **On Health Changed** is an assignable event dispatcher. Blueprint children can read or write both properties.
-:::
-:::
 
 ## USTRUCT, UENUM, and UINTERFACE
 
@@ -7466,8 +7467,10 @@ Leave event-driven glue, UI, asset references, and tuning in Blueprint.
 
 Before migration, `BP_PickupCounter` (parent `Actor`) keeps a `PickupCount` variable and, on overlap, adds one and plays a sound. After migration, the counting logic lives in C++ and the sound stays in the child Blueprint.
 
-:::tabs
-:::tab C++
+#### The C++ way
+
+**`PickupCounterBase.h`**
+
 ```cpp
 // PickupCounterBase.h
 #pragma once
@@ -7494,6 +7497,8 @@ public:
 };
 ```
 
+**`PickupCounterBase.cpp`**
+
 ```cpp
 // PickupCounterBase.cpp
 #include "PickupCounterBase.h"
@@ -7504,15 +7509,14 @@ void APickupCounterBase::AddPickup(int32 Amount)
     OnPickupAdded(PickupCount);
 }
 ```
-:::
-:::tab Blueprint
+
+#### The Blueprint way
+
 After reparenting `BP_PickupCounter` to `PickupCounterBase`:
 
 1. The overlap event calls **Add Pickup** (the inherited `BlueprintCallable` function) instead of the old Blueprint math nodes.
 2. **Event On Pickup Added** (the `BlueprintImplementableEvent`) plays the pickup sound and spawns the effect, using the `New Count` value if needed.
 3. `Pickup Count` appears as an inherited variable, so Class Defaults and placed instances can still tune its starting value.
-:::
-:::
 
 If the old Blueprint `PickupCount` variable still exists, delete it so it does not collide with the inherited C++ property. Keeping the same names is fine once the Blueprint copies are gone, and it means existing references to those names keep working.
 
@@ -8026,7 +8030,7 @@ For deeper lifetime and threading safety, see [Garbage Collection, Smart Pointer
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/delegates-interfaces/
 Section: C++ Programming
-Updated: 2026-12-17
+Updated: 2026-12-28
 
 Delegates decouple a sender from the code that reacts to it: an actor broadcasts "I took damage" and whatever cares — a HUD, an AI controller, a quest system — binds a callback. Interfaces let unrelated classes share a contract such as `ReactToTrigger`. Subsystems give engine-managed systems a defined lifetime without adding singleton actors. This page covers all three, plus soft references for on-demand asset loading.
 
@@ -8151,14 +8155,13 @@ if (OnItemPicked.IsBound())
 }
 ```
 
-:::tabs
-:::tab C++
+#### Delegates in C++
+
 Native multicast delegates (`DECLARE_MULTICAST_DELEGATE_*`) are the lowest-overhead choice for C++-to-C++ notifications. Broadcast with `OnDamaged.Broadcast(Damage)`; subscribe with `OnDamaged.AddUObject(this, &ASystem::HandleDamaged)`. Remember that native single-cast delegates must be checked with `IsBound()` before `Execute` or called with `ExecuteIfBound`.
-:::
-:::tab Blueprint
+
+#### Delegates in Blueprint
+
 A `BlueprintAssignable` dynamic multicast delegate appears in the My Blueprint panel and Details panel as an event dispatcher (the Blueprint name for the C++ `FOnHealthChanged` is **On Health Changed**). Drag **Assign On Health Changed** in the Event Graph to create an event node, or call **Call On Health Changed** from another Blueprint to broadcast it. Blueprint event dispatch graphs are evaluated synchronously at the broadcast call.
-:::
-:::
 
 ```blueprint
 {
@@ -8256,14 +8259,13 @@ void ATriggerVolume::Trigger(AActor* Target)
 - `Cast<IInteractable>(Target)` succeeds only for C++ implementations; Blueprint-only implementers return `nullptr`.
 - `TScriptInterface<IInteractable>` stores both the object and its interface pointer, works with Blueprint-only implementers when accessed through `Execute_`, and can be held in a `UPROPERTY()`.
 
-:::tabs
-:::tab C++
+### Interfaces in C++
+
 Add `UInteractable` with `MinimalAPI` to the `UINTERFACE` declaration when the interface is used across modules. Implement `_Implementation` in C++ for `BlueprintNativeEvent` functions; for `BlueprintImplementableEvent` functions, never define them in C++ — call `IInteractable::Execute_FunctionName(Object, Args...)` instead. Avoid calling `FunctionName_Implementation` directly on objects that may be Blueprint subclasses; always go through `Execute_`.
-:::
-:::tab Blueprint
+
+### Interfaces in Blueprint
+
 Open a Blueprint class, go to **Class Settings → Interfaces → Add**, and pick **Interactable**. Because **React To Trigger** returns a bool, it appears under **My Blueprint → Interfaces** as a function rather than an event: double-click it to open its graph and set the value on its Return Node. (Interface functions with no return value appear as events in the Event Graph instead.) Blueprint classes can also implement Blueprint interfaces created in the Blueprint editor. From Blueprint, call interface functions with the interface message node or a Cast to the interface; in C++, always use `Execute_` for Blueprint-implementable interfaces.
-:::
-:::
 
 ```blueprint
 {
@@ -10403,7 +10405,7 @@ Always use `IsValid(TargetActor)` (or `if (AActor* Target = WeakTarget.Get())`) 
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/framework/
 Section: Gameplay Systems
-Updated: 2026-12-17
+Updated: 2026-12-28
 
 Unreal's **Gameplay Framework** is the small set of classes that every project inherits from whether it uses them consciously or not. They separate the rules of a match (GameMode), the shared state of a match (GameState), the control of a player or AI (Controller), the physical body in the world (Pawn/Character), and the per-player record (PlayerState). Once you know which class owns which data and how long each lives, most "where does this code go?" questions answer themselves.
 
@@ -10512,8 +10514,10 @@ If `DefaultPawnClass` is left as `None`, the controller spawns without a pawn an
 
 ## C++ and Blueprint versions
 
-:::tabs
-:::tab C++
+### The C++ way
+
+**`MyGameMode.h`**
+
 ```cpp
 // MyGameMode.h
 #pragma once
@@ -10533,6 +10537,8 @@ public:
     virtual void InitGame(const FString& MapName, const FString& Options, FString& ErrorMessage) override;
 };
 ```
+
+**`MyGameMode.cpp`**
 
 ```cpp
 // MyGameMode.cpp
@@ -10558,15 +10564,14 @@ void AMyGameMode::InitGame(const FString& MapName, const FString& Options, FStri
     UE_LOG(LogTemp, Log, TEXT("Starting match on %s"), *MapName);
 }
 ```
-:::
-:::tab Blueprint
+
+### The Blueprint way
+
 1. In the Content Browser, right-click your C++ GameMode (or `GameMode Base`) and choose **Create Blueprint Class based on...**. Name it `BP_MyGameMode`.
 2. Open it and select **Class Defaults** in the toolbar.
 3. Under **Classes**, set *Default Pawn Class*, *Player Controller Class*, *Game State Class*, *Player State Class*, and *HUD Class* to your Blueprint or C++ classes.
 4. Assign it in **Edit > Project Settings > Maps & Modes > Default GameMode**, or per level in **Window > World Settings > GameMode Override**.
 5. Override the **BeginPlay**, **PostLogin**, or **OnPostLogin** events in the Blueprint's Event Graph for match setup.
-:::
-:::
 
 ### Persistent state with GameInstance and subsystems
 
@@ -10630,7 +10635,7 @@ Use a **`UWorldSubsystem`** instead when the service should reset with each leve
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/enhanced-input/
 Section: Gameplay Systems
-Updated: 2026-12-17
+Updated: 2026-12-28
 
 **Enhanced Input** is Unreal Engine's asset-based input system, enabled by default in 5.9 projects. Instead of binding keys directly to functions, you define *what the player can do* as data assets (Input Actions), group them into swappable contexts (Input Mapping Contexts), and layer modifiers and triggers on each key. That is what makes contextual controls, chorded actions, dead zones, and runtime remapping manageable.
 
@@ -10685,8 +10690,8 @@ A mapping context does nothing until it is added to the local player's **Enhance
 
 ![An Input Mapping Context listing actions, keys, modifiers, and triggers](media/enhanced-input/06.png "An Input Mapping Context in the Details panel: each Input Action expands to keys and per-key triggers and modifiers.")
 
-:::tabs
-:::tab C++
+### The C++ way
+
 Add `"EnhancedInput"` to your module's `Build.cs`:
 
 ```csharp
@@ -10786,8 +10791,9 @@ void AMyCharacter::OnMove(const FInputActionValue& Value)
 ```
 
 `BindAction` accepts handlers with no parameters, `(const FInputActionValue&)`, `(const FInputActionInstance&)`, or a dynamic four-parameter form; use `FInputActionInstance` for the trigger event and timers. Remove a context with `Subsystem->RemoveMappingContext(VehicleContext)`.
-:::
-:::tab Blueprint
+
+### The Blueprint way
+
 1. Create `IA_Move` (`Axis2D`), `IA_Jump` (`Digital (bool)`), and `IMC_Default` in the Content Browser.
 2. Open `IMC_Default`, add a mapping for each action, and pick keys (for example, `W/A/S/D` for Move and `Space Bar` for Jump).
 3. Open your Character Blueprint. On **Event BeginPlay**, get the Player Controller, call **Cast To PlayerController**, then **Get Enhanced Input Local Player Subsystem** and **Add Mapping Context** with `IMC_Default` and Priority `0`.
@@ -10797,8 +10803,6 @@ void AMyCharacter::OnMove(const FInputActionValue& Value)
 ![Blueprint graph adding a mapping context](media/enhanced-input/07.png "Adding IMC_Default to the local player's Enhanced Input subsystem in BeginPlay.")
 
 ![An Enhanced Input Action node in Blueprint](media/enhanced-input/04.png "An EnhancedInputAction node wired to a Print String; each trigger event has its own exec pin.")
-:::
-:::
 
 ```blueprint
 {
@@ -10962,7 +10966,7 @@ The 5.9 release notes add **Common UI and Input Routing (Beta)**: activatable wi
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/ability-system/
 Section: Gameplay Systems
-Updated: 2026-12-22
+Updated: 2026-12-28
 
 The **Gameplay Ability System (GAS)** is a framework for building abilities, stats, status effects, and resource costs that works the same in single-player and in server-authoritative multiplayer. Instead of scattering damage numbers and cooldown timers across actors, GAS centralizes them in data-driven assets: abilities describe what can happen, attributes describe numeric state, and Gameplay Effects describe how values change over time.
 
@@ -10996,8 +11000,8 @@ Actor (Character or PlayerState)
 
 Enable the **Gameplay Abilities** plugin (Edit > Plugins > Gameplay > Gameplay Abilities) and restart the editor. Gameplay Tags is an engine runtime module already available to every project; its editor integration (`GameplayTagsEditor`) ships with the Gameplay Abilities plugin. In 5.9, tags are configured in **Project Settings > Gameplay Tags** and saved to `Config/DefaultGameplayTags.ini`.
 
-:::tabs
-:::tab C++
+#### The C++ way
+
 ```csharp
 // MyGame.Build.cs
 PublicDependencyModuleNames.AddRange(new string[]
@@ -11006,11 +11010,10 @@ PublicDependencyModuleNames.AddRange(new string[]
     "GameplayAbilities", "GameplayTags", "GameplayTasks"
 });
 ```
-:::
-:::tab Blueprint
+
+#### The Blueprint way
+
 No build file is needed. After restarting, **Gameplay Effect**, **Gameplay Ability Blueprint**, and **Attribute Set** appear in the Content Browser's Add menu (right-click > Blueprint Class, then search their parent classes), and Gameplay Tags appear in the details panel for ability/effect fields and in Project Settings.
-:::
-:::
 
 ### 2. Choose who owns the ASC
 
@@ -11380,7 +11383,7 @@ All 12 built-in `UGameplayEffectComponent` subclasses in Unreal Engine 5.9 (with
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/save-load/
 Section: Gameplay Systems
-Updated: 2026-12-17
+Updated: 2026-12-28
 
 Unreal Engine's built-in save system is deliberately small: you define a subclass of **`USaveGame`** that holds the data you want to keep, fill it from the current world, and hand it to `UGameplayStatics` to write to a named **slot**. Loading reverses the process and returns a populated `USaveGame` object you cast back to your class.
 
@@ -11388,8 +11391,8 @@ Because a save is just a serialized UObject, the hard part is deciding *what* to
 
 ## Creating a `USaveGame` class
 
-:::tabs
-:::tab C++
+### SaveGame class in C++
+
 ```cpp
 // MySaveGame.h
 #pragma once
@@ -11428,14 +11431,13 @@ public:
     TMap<FName, int32> InventoryCounts;
 };
 ```
-:::
-:::tab Blueprint
+
+### SaveGame class in Blueprint
+
 1. In the Content Browser, right-click and choose **Blueprint Class**.
 2. Expand **All Classes**, search for **SaveGame**, and create `BP_MySaveGame`.
 3. Open it: any variable you add in **My Blueprint** (with a type Blueprint can serialize — bool, int, float, string, name, text, vector/rotator/transform, structs, arrays, maps, sets, object/class references) is saved when the SaveGame object is serialized. Mark transient runtime-only variables with **Transient**.
 4. Save and compile.
-:::
-:::
 
 Keep slot names at the call site rather than inside the class so one save class can serve autosaves, manual slots, and profile data.
 
@@ -11474,8 +11476,8 @@ Keep slot names at the call site rather than inside the class so one save class 
 
 ## Saving and loading a slot
 
-:::tabs
-:::tab C++
+### Saving and loading in C++
+
 ```cpp
 #include "Kismet/GameplayStatics.h"
 #include "MySaveGame.h"
@@ -11521,15 +11523,14 @@ void UMySaveService::LoadGame(int32 UserIndex)
 ```
 
 For large worlds or autosaves, prefer `AsyncSaveGameToSlot` (write the data on a background thread to avoid a frame hitch); use `SaveGameToSlot` for small saves while paused or in a menu. Epic's docs recommend async for anything large or for autosaves during gameplay.
-:::
-:::tab Blueprint
+
+### Saving and loading in Blueprint
+
 1. **Save:** construct the save object with **Create Save Game Object** (Class = `BP_MySaveGame`), set its variables, then call **Save Game to Slot** (Save Game Object, Slot Name, User Index). For non-blocking writes, use **Async Save Game to Slot** and bind its completed event.
 2. **Check:** call **Does Save Game Exist** before showing a Continue button.
 3. **Load:** call **Load Game from Slot** (Slot Name, User Index), cast the returned SaveGame object to `BP_MySaveGame`, and copy its variables into your GameInstance, PlayerController, or character.
 4. **Delete:** call **Delete Game in Slot** to wipe a slot.
 5. The async load node is **Async Load Game from Slot**; its completed pin delivers the loaded SaveGame object, which you cast exactly as in the synchronous path.
-:::
-:::
 
 ```blueprint
 {
@@ -11703,7 +11704,7 @@ Save files live on the player's machine and are therefore **untrusted input**:
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/networking/
 Section: Gameplay Systems
-Updated: 2026-12-17
+Updated: 2026-12-28
 
 Unreal Engine multiplayer is **client-server** and **server-authoritative**: one machine runs the authoritative world (the server), and every other machine (a client) runs a partial copy of it, receiving the state it is allowed to know about. Clients send *requests* — moves, button presses, RPCs — and the server decides what actually happens and replicates the result back.
 
@@ -11804,8 +11805,8 @@ Rules that prevent most RPC bugs:
 - **Never send Reliable at tick rate.** Rate-limit player actions (for example, a fire-rate timer) so a spammed input cannot overflow the reliable queue. Unreliable is correct for cosmetic effects and frequent state that will be resent anyway.
 - **Server RPCs are requests, not commands.** Validate everything server-side: range, cooldown, line of sight, ownership.
 
-:::tabs
-:::tab C++
+### The C++ way
+
 ```cpp
 // Character fires on the server; the multicast shows the shot everywhere.
 void AMyCharacter::StartFire()
@@ -11828,15 +11829,14 @@ void AMyCharacter::ServerFire_Implementation(const FVector& AimDirection)
     MulticastPlayMuzzleFlash();
 }
 ```
-:::
-:::tab Blueprint
+
+### The Blueprint way
+
 1. On your replicated Actor/Character Blueprint, enable **Replicates** (and **Replicate Movement** if it moves without a movement component) in **Class Defaults**.
 2. Select a variable, open the **Details** panel, and set **Replicated** or **RepNotify** (choosing **Replicated Using** creates `OnRep_<Variable>`).
 3. Create a **Custom Event**; in its Details panel set **Replicates** to `Server`, `Client`, or `Multicast` and choose **Reliable** or **Unreliable**. The event name gets an `_Implementation` body automatically; call the event from the other machine and Unreal routes it.
 4. Use **Switch Has Authority** to branch server-only logic from client logic.
 5. Remember: Blueprint `Server` events require the calling client to own the actor. Spawn the projectile on the server, not on the client.
-:::
-:::
 
 ```blueprint
 {
@@ -12467,7 +12467,7 @@ Epic's client policy reference is explicit that peer-to-peer clients acting as s
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/physics-collision/
 Section: Gameplay Systems
-Updated: 2026-12-17
+Updated: 2026-12-28
 
 Collision in Unreal Engine is built on layers: every primitive component has an **object type**, a set of **responses** to every collision channel, a **collision enabled** mode, and a representation in the physics scene. Two things then become possible: **queries** (traces, sweeps, overlaps) asking the world what is at a point, and **simulation** (rigid bodies, constraints, forces) where Chaos moves objects and reports contacts.
 
@@ -12534,8 +12534,8 @@ The `UWorld` query functions (all verified in 5.9 `World.h`):
 
 `FCollisionQueryParams` carries the query context: trace tag, `bTraceComplex`, `bReturnPhysicalMaterial`, and ignored actors (`AddIgnoredActor(this)`, `AddIgnoredActors(...)`). `FCollisionShape::MakeSphere(Radius)`, `MakeBox(HalfExtent)`, and `MakeCapsule(Radius, HalfHeight)` build shapes for sweeps/overlaps.
 
-:::tabs
-:::tab C++
+### The C++ way
+
 ```cpp
 #include "Engine/World.h"
 #include "CollisionQueryParams.h"
@@ -12587,16 +12587,15 @@ void AMyActor::FindNearbyTargets(const FVector& Origin)
     }
 }
 ```
-:::
-:::tab Blueprint
+
+### The Blueprint way
+
 1. On the **Event Graph**, drag off a world context and search for the trace node you need: **Line Trace By Channel**, **Line Trace Multi By Channel**, **Sphere Trace By Channel**, **Box Trace By Channel**, **Capsule Trace By Channel**, or the **... Trace For Objects** variants.
 2. Set **Start** and **End** (or spawn location + direction multiplied by distance), choose the **Trace Channel** (or object types for the *For Objects* variants), and enable **Trace Complex** only if you need per-poly hits.
 3. Add **self** to **Actors to Ignore** for the common "ignore myself" case.
 4. Set **Draw Debug Type** to `For Duration` / `Persistent` while tuning, then set it back to `None` for shipping.
 5. For overlaps, use **Sphere Overlap Actors**, **Box Overlap Actors**, **Capsule Overlap Components**, or **Component Overlap Actors/Components**; these take filter classes and object-type arrays.
 6. Use the out `Out Hit` pins: `Hit Actor`, `Hit Component`, `Impact Point`, `Impact Normal`, `Bone Name`, `Phys Material`.
-:::
-:::
 
 ```blueprint
 {
@@ -13449,7 +13448,7 @@ The 5.9 release notes add the experimental **DebugDraw** plugin (`UE::DebugDraw`
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/data-assets-tables/
 Section: Gameplay Systems
-Updated: 2026-12-26
+Updated: 2026-12-28
 
 Hard-coding item stats, enemy waves, or weapon definitions inside Blueprints or C++ works for a prototype, but quickly becomes painful to balance and expensive in memory. Unreal Engine 5.9 gives you three complementary tools for **data-driven design**: **Data Assets** for rich object-oriented definitions, **Data Tables** (and **Curve Tables**) for spreadsheet-style rows, and the **Asset Manager** for discovering and asynchronously streaming those assets without loading your whole game at startup.
 
@@ -13472,8 +13471,8 @@ If a `UDataTable` row stores a hard `UStaticMesh*` or `UTexture2D*` pointer inst
 
 Subclassing `UPrimaryDataAsset` lets both designers (in the Content Browser via **Miscellaneous → Data Asset**) and the **Asset Manager** treat each asset as a named, streamable record.
 
-:::tabs
-:::tab C++
+### Data Asset in C++
+
 ```cpp
 // ItemDataAsset.h
 #pragma once
@@ -13514,21 +13513,20 @@ public:
     }
 };
 ```
-:::
-:::tab Blueprint
+
+### Data Asset in Blueprint
+
 1. In the Content Browser, click **Add → Blueprint Class**, expand **All Classes**, and pick **PrimaryDataAsset**. Name it `PDA_ItemDefinition`.
 2. Add variables such as `DisplayName` (**Text**), `MaxStackSize` (**Integer**), `Icon` (**Soft Object Reference → Texture2D**), and `PickupMesh` (**Soft Object Reference → StaticMesh**).
 3. To create individual items, right-click in the Content Browser → **Miscellaneous → Data Asset**, choose `PDA_ItemDefinition`, and name it `DA_HealthPotion`.
 4. Fill in the Details panel. Because `Icon` and `PickupMesh` are soft references, referencing `DA_HealthPotion` keeps memory tiny until you explicitly load them.
-:::
-:::
 
 ## Creating and Querying a Data Table
 
 A `UDataTable` is backed by a struct deriving from `FTableRowBase` (in C++) or a Blueprint **Structure** asset.
 
-:::tabs
-:::tab C++
+### Data Table in C++
+
 ```cpp
 // WeaponRow.h
 #pragma once
@@ -13568,14 +13566,13 @@ void AMyWeapon::ApplyStats(const FDataTableRowHandle& RowHandle)
     }
 }
 ```
-:::
-:::tab Blueprint
+
+### Data Table in Blueprint
+
 1. Create a **Structure** (`S_WeaponStats`) or use the C++ `FWeaponStatsRow`.
 2. Right-click in the Content Browser → **Miscellaneous → Data Table**, pick your row struct, and name it `DT_Weapons`.
 3. Add rows directly in the Data Table Editor, or export/import **CSV** and **JSON** files (with a leading `Name` column for row keys).
 4. Expose an `FDataTableRowHandle` (**Data Table Row Handle**) variable on your Actor so designers get a safe dropdown of both the table and valid row names instead of error-prone raw `FName` strings.
-:::
-:::
 
 ```blueprint
 {
@@ -13644,8 +13641,8 @@ Right-click any asset or Blueprint in the Content Browser and open **Reference V
 
 With `meta = (AssetBundles = "UI")` on your `TSoftObjectPtr` properties, an inventory screen can load *only* the lightweight 2D icons for 200 items without touching their 3D world meshes.
 
-:::tabs
-:::tab C++
+#### Async loading in C++
+
 ```cpp
 #include "Engine/AssetManager.h"
 
@@ -13672,11 +13669,10 @@ void UInventorySubsystem::OnItemLoaded(FPrimaryAssetId ItemId)
     }
 }
 ```
-:::
-:::tab Blueprint
+
+#### Async loading in Blueprint
+
 Use **Async Load Primary Asset** (passing the **Primary Asset Id** and **Load Bundles** array such as `["UI"]`). When **Completed** fires, cast the returned **Object** to your `PrimaryDataAsset` subclass and call **Resolve Soft Reference** on the bundled property. Call **Unload Primary Asset** when the menu closes to release the bundle's handle.
-:::
-:::
 
 ```blueprint
 {
@@ -13741,7 +13737,7 @@ TSharedPtr<FStreamableHandle> Handle = UAssetManager::GetStreamableManager().Req
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/cameras-cine-camera/
 Section: Gameplay Systems
-Updated: 2026-12-26
+Updated: 2026-12-28
 
 Every player sees your game through a camera pipeline managed by **`APlayerCameraManager`**. Whether you are building a snappy third-person action camera with collision avoidance, blending smoothly to a security monitor, adding recoil shakes, or framing a shallow-depth-of-field cinematic shot with **`UCineCameraComponent`**, understanding how these pieces layer together makes camera work predictable and bug-free.
 
@@ -13770,8 +13766,8 @@ For third-person characters, mount your `UCameraComponent` at the end of a **`US
 | `bEnableCameraRotationLag` | `false` for fast shooters, `true` for cinematic feel | Smooths camera orbit rotation |
 | `SocketOffset` | `(0, 55, 65)` | Over-the-shoulder framing without shifting the collision pivot |
 
-:::tabs
-:::tab C++
+#### The C++ way
+
 ```cpp
 // Inside AMyCharacter constructor
 CameraBoom = CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraBoom"));
@@ -13786,14 +13782,13 @@ FollowCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("FollowCamera"));
 FollowCamera->SetupAttachment(CameraBoom, USpringArmComponent::SocketName);
 FollowCamera->bUsePawnControlRotation = false;
 ```
-:::
-:::tab Blueprint
+
+#### The Blueprint way
+
 1. In your Character Blueprint's **Components** panel, add a **SpringArm** component attached to the Capsule (or Mesh head socket).
 2. Add a **Camera** component as a child of the **SpringArm** (it automatically attaches to the `SpringEndpoint` socket).
 3. Select the **SpringArm** and enable **Use Pawn Control Rotation**. Select the **Camera** and ensure **Use Pawn Control Rotation** is **off**.
 4. In **Class Defaults**, disable **Use Controller Rotation Yaw** and enable **Orient Rotation to Movement** on the Character Movement component for classic third-person orbit movement.
-:::
-:::
 
 ## Blending Between Cameras (`SetViewTargetWithBlend`)
 
@@ -15121,7 +15116,7 @@ The 5.9 release notes list these Nanite improvements and fixes:
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/rendering/materials/
 Section: Rendering & VFX
-Updated: 2026-12-18
+Updated: 2026-12-28
 
 A **Material** defines how a surface interacts with light: color, reflectivity, roughness, bumpiness, transparency, emission, and vertex effects. Materials are node graphs in the **Material Editor**, compiled into shaders per platform and feature combination. UE 5.9 keeps the classic PBR workflow and offers **Substrate**, a modular BSDF framework that replaces fixed shading models and blend modes with layered closures. Substrate is opt-in and marked Beta in the 5.9 docs.
 
@@ -15229,15 +15224,10 @@ The standard workflow is one master **Material** with parameters (Scalar Paramet
 }
 ```
 
-### Blueprint: runtime material instance
+### Runtime material instance
 
-:::tabs
-:::tab Blueprint
-1. On the mesh component, use **Create Dynamic Material Instance** (or `UKismetMaterialLibrary` -> **Create Dynamic Material Instance**) with the parent material and optional name.
-2. Call **Set Scalar Parameter Value** and **Set Vector Parameter Value** on the returned dynamic instance, using the exact parameter names from the Material.
-3. The mesh component version already applies the new instance to that material slot, so no extra step is needed. Only the `UKismetMaterialLibrary` version needs **Set Material** on the mesh component afterward.
-:::
-:::tab C++
+#### The C++ way
+
 ```cpp
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Materials/MaterialInterface.h"
@@ -15252,8 +15242,14 @@ if (MID)
     MeshComponent->SetMaterial(0, MID);
 }
 ```
-:::
-:::
+
+`UMaterialInstanceDynamic::Create` is declared as `Create(UMaterialInterface* ParentMaterial, UObject* InOuter, FName Name = NAME_None)`. `SetScalarParameterValue` and `SetVectorParameterValue` are Blueprint-callable and take an `FName` matching the parameter's name. Keep a `UPROPERTY` reference to the MID (or assign it to the mesh) so garbage collection does not reclaim it. Build.cs only needs `Core`, `CoreUObject`, and `Engine`.
+
+#### The Blueprint way
+
+1. On the mesh component, use **Create Dynamic Material Instance** (or `UKismetMaterialLibrary` -> **Create Dynamic Material Instance**) with the parent material and optional name.
+2. Call **Set Scalar Parameter Value** and **Set Vector Parameter Value** on the returned dynamic instance, using the exact parameter names from the Material.
+3. The mesh component version already applies the new instance to that material slot, so no extra step is needed. Only the `UKismetMaterialLibrary` version needs **Set Material** on the mesh component afterward.
 
 ```blueprint
 {
@@ -15284,8 +15280,6 @@ if (MID)
   ]
 }
 ```
-
-`UMaterialInstanceDynamic::Create` is declared as `Create(UMaterialInterface* ParentMaterial, UObject* InOuter, FName Name = NAME_None)`. `SetScalarParameterValue` and `SetVectorParameterValue` are Blueprint-callable and take an `FName` matching the parameter's name. Keep a `UPROPERTY` reference to the MID (or assign it to the mesh) so garbage collection does not reclaim it. Build.cs only needs `Core`, `CoreUObject`, and `Engine`.
 
 ## Custom HLSL
 
@@ -15538,7 +15532,7 @@ Color grading supports Global, Shadows, Midtones, and Highlights ranges. The 5.9
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/rendering/niagara/
 Section: Rendering & VFX
-Updated: 2026-12-21
+Updated: 2026-12-28
 
 Niagara is Unreal Engine's visual effects system. Effects are **systems** containing one or more **emitters**, and each emitter is a stack of **modules** that spawn, initialize, simulate, and render particles. Modules compile from HLSL or are authored visually, and the same scripts run on CPU or GPU. In 5.9, Niagara also gains Gaussian Splat rendering and data-interface support alongside sprites, meshes, ribbons, and lights.
 
@@ -15635,15 +15629,10 @@ Setting up a Niagara Data Channel involves three pieces:
 - **Niagara System (continuous listener)** — one listener system spawns per island. Configure it with **Infinite Loop Behavior** so it stays active while events are arriving, add a **Complete if Unused** module so it destroys itself after a period without events (allowing the data channel to clean up the island), and add two **Scratchpad** modules on the emitter: one to read payload data from the Data Channel and one to spawn particles from what was read.
 - **Blueprint (or C++) writer** — writes directly into the Niagara Data Channel and populates the payload variables when gameplay events occur.
 
-## Blueprint and C++
+## C++ and Blueprint
 
-:::tabs
-:::tab Blueprint
-- **Spawn System at Location** or **Spawn System Attached** (Niagara Function Library) creates a `UNiagaraComponent` from a Niagara System asset; enable pooling for frequently spawned effects.
-- **Set Niagara Variable (Float / Vector / Color / Object)** updates a named parameter on the component; user parameters use their full name such as `User.Intensity`.
-- **Activate**, **Deactivate**, **SetPaused**, and **SetAsset** control an existing component.
-:::
-:::tab C++
+### The C++ way
+
 ```cpp
 #include "NiagaraFunctionLibrary.h"
 #include "NiagaraComponent.h"
@@ -15658,10 +15647,14 @@ if (FX)
     FX->SetNiagaraVariableFloat(TEXT("User.Intensity"), 2.0f);
 }
 ```
-:::
-:::
 
 The C++ example uses `UNiagaraFunctionLibrary::SpawnSystemAtLocation(const UObject* WorldContextObject, UNiagaraSystem* SystemTemplate, FVector Location, ...)`. `UNiagaraComponent::SetNiagaraVariableFloat(const FString&, float)` and `SetVariableFloat(FName, float)` are both available in 5.9. Add `"Niagara"` to `PublicDependencyModuleNames` in your Build.cs, and include the Niagara plugin if your project has it disabled.
+
+### The Blueprint way
+
+- **Spawn System at Location** or **Spawn System Attached** (Niagara Function Library) creates a `UNiagaraComponent` from a Niagara System asset; enable pooling for frequently spawned effects.
+- **Set Niagara Variable (Float / Vector / Color / Object)** updates a named parameter on the component; user parameters use their full name such as `User.Intensity`.
+- **Activate**, **Deactivate**, **SetPaused**, and **SetAsset** control an existing component.
 
 ```blueprint
 {
@@ -16325,7 +16318,7 @@ When procedural geometry only needs to be generated once (or in an Editor tool) 
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/animation/overview/
 Section: Animation & Film
-Updated: 2026-12-17
+Updated: 2026-12-28
 
 Unreal Engine's animation system is a chain of assets that turn a skinned mesh into moving character. A **Skeleton** defines the bone hierarchy, a **Skeletal Mesh** binds geometry and skin weights to that hierarchy, **Animation Sequences** store bone, curve, and notify data, and an **Animation Blueprint** evaluates those clips at runtime into a final pose. Sequencer and Control Rig add authoring and cinematics on top.
 
@@ -16375,8 +16368,8 @@ An Animation Blueprint is assigned to a Skeletal Mesh component: set **Animation
 
 For runtime logic, an AnimBP compiles into a `UAnimInstance` subclass. C++ overrides the native update hooks; Blueprint overrides the matching events.
 
-:::tabs
-:::tab C++
+### The C++ way
+
 ```cpp
 // Assign an Animation Blueprint class to a Skeletal Mesh component.
 USkeletalMeshComponent* MeshComp = GetMesh();
@@ -16389,14 +16382,13 @@ if (UAnimInstance* Anim = MeshComp->GetAnimInstance())
     Anim->Montage_Play(AttackMontage, 1.0f);
 }
 ```
-:::
-:::tab Blueprint
+
+### The Blueprint way
+
 1. Select the character's **Mesh** component.
 2. Under **Animation**, set **Animation Mode** to **Use Animation Blueprint**.
 3. Set **Anim Class** to your Animation Blueprint asset.
 4. Call **Play Anim Montage** (or **Play Montage**) from a character Blueprint to trigger an action.
-:::
-:::
 
 ```blueprint
 {
@@ -17313,7 +17305,7 @@ Morph Targets (blend shapes) deform the mesh with precomputed deltas. Enable **I
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/audio-ui/audio/
 Section: Audio & UI
-Updated: 2026-12-17
+Updated: 2026-12-28
 
 UE 5.9 plays audio through the **Audio Mixer**, a multi-platform renderer that replaced per-platform audio backends. On it sit legacy **Sound Cues, Sound Classes, and Sound Mixes**, still supported for migration, and the newer **MetaSound**, **Audio Modulation**, **Quartz**, and **Audio Analysis** stack. For new projects, default to MetaSounds as the sound source and Audio Modulation for mixes; keep Sound Classes as routing buckets and Sound Cues only for existing content. Graph authoring is covered in [MetaSounds](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/audio-ui/metasounds/).
 
@@ -17354,8 +17346,8 @@ Each source passes built-in high/low-pass filters (for distance filtering and oc
 
 Use **PlaySound** for fire-and-forget one-shots and **SpawnSound/CreateSound** when you need an audio component for parameters, stopping, or attachment.
 
-:::tabs
-:::tab C++
+### The C++ way
+
 ```cpp
 // MyCharacter.h: UPROPERTY(EditAnywhere) TObjectPtr<USoundBase> FireSound, WindLoop;
 //                   UPROPERTY(Transient) TObjectPtr<UAudioComponent> WindComponent;
@@ -17379,15 +17371,14 @@ void AMyCharacter::BeginPlay()
 }
 ```
 Include `Kismet/GameplayStatics.h` and `Components/AudioComponent.h`. These calls need only the `Engine` module; add `"AudioMixer"` when including Quartz headers.
-:::
-:::tab Blueprint
+
+### The Blueprint way
+
 :::steps
 1. On **Event Begin Play**, add **Spawn Sound 2D** (or **Spawn Sound Attached** for 3D loops). Set **Sound** to your asset.
 2. For an uncontrolled one-shot, use **Play Sound 2D** or **Play Sound at Location** instead.
 3. Drag off the returned **Return Value** and add **Set Float Parameter (Audio)** with the Graph Input name, or **Execute Trigger Parameter** for a Trigger input.
 4. Store the component in a variable if other Blueprints must adjust it later.
-:::
-:::
 :::
 
 ```blueprint
@@ -17553,7 +17544,7 @@ Sound Cues still work but lack sample-accurate timing and arbitrary DSP. Use Met
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/audio-ui/metasounds/
 Section: Audio & UI
-Updated: 2026-12-17
+Updated: 2026-12-28
 
 **MetaSound** is Unreal Engine's high-performance sound-source system and the intended replacement for Sound Cues. You author a **Digital Signal Processing (DSP) graph** — oscillators, samples, filters, envelopes, delays, triggers, and math — that generates and shapes audio at runtime.
 
@@ -17679,8 +17670,8 @@ Random selection is the main Sound Cue replacement pattern. `Random Get (WaveAss
 
 A MetaSound Source is a `USoundBase`, so normal playback APIs accept it. Use **PlaySound** for uncontrolled one-shots and **SpawnSound/CreateSound** when you need an audio component for parameters and triggers.
 
-:::tabs
-:::tab C++
+### The C++ way
+
 ```cpp
 #include "Kismet/GameplayStatics.h"
 #include "Components/AudioComponent.h"
@@ -17710,15 +17701,14 @@ void AMyProjectile::Explode()
     }
 }
 ```
-:::
-:::tab Blueprint
+
+### The Blueprint way
+
 :::steps
 1. Add **Spawn Sound 2D** (2D loops) or **Spawn Sound Attached** / **Spawn Sound at Location** (3D), and select the MetaSound Source in **Sound**.
 2. On the returned Audio Component call **Set Float Parameter**, **Set Bool Parameter**, **Set Int Parameter**, or **Set Object Parameter** (for Wave assets), and **Execute Trigger Parameter** for Trigger inputs.
 3. For a fire-and-forget one-shot with no follow-up control, use **Play Sound 2D** or **Play Sound at Location** directly.
 4. For one-shots with a gameplay trigger, spawn the component, keep it referenced, then call the trigger when the event occurs.
-:::
-:::
 :::
 
 Audio Components also support `SetStringParameter`, array variants, and batch `SetParameters`. In C++ these come from `IAudioParameterControllerInterface`; Blueprint's **Execute Trigger Parameter** calls the trigger setter.
@@ -18089,7 +18079,7 @@ Common UI also does not support simultaneous mouse navigation and gamepad-style 
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/audio-ui/viewmodel-commonui/
 Section: Audio & UI
-Updated: 2026-12-17
+Updated: 2026-12-28
 
 Unreal's **UMG Viewmodel** plugin brings a Model-View-Viewmodel (MVVM) workflow to UI. A **Viewmodel** is a `UObject` that exposes the data your interface needs; widgets **bind** to it and receive updates only when values change, letting designers change layout without touching gameplay code. This page covers Viewmodels, bindings, conversion functions, 5.9 in-world widgets, and the Common UI input routing beta. For the editor and Slate basics, see [UMG, Slate & Common UI](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/audio-ui/umg-slate/).
 
@@ -18099,18 +18089,10 @@ Instead of binding a health bar's Percent to a character getter that polls every
 
 ## Create a Viewmodel
 
-:::tabs
-:::tab Blueprint
-:::steps
-1. Create a Blueprint class deriving from **MVVMViewModelBase** (listed as **MVVM Base Viewmodel**).
-2. Add variables such as `CurrentHealth` and `MaxHealth`.
-3. Click the **bell icon** beside each variable to mark it **FieldNotify**. Its set node becomes **Set With Broadcast**.
-4. Optionally add derived getter functions: a FieldNotify function must be pure, const, take no inputs, and return one value.
-5. To trigger other notifications from a variable, select the FieldNotify variable, open the dropdown beside **Field Notify**, and check the fields/functions it should trigger (for example `CurrentHealth` triggering `GetHealthPercent`).
-6. Add Setter functions so gameplay updates notify derived values correctly.
-:::
-:::
-:::tab C++
+### The C++ way
+
+**`VMCharacterHealth.h`**
+
 ```cpp
 // VMCharacterHealth.h
 #pragma once
@@ -18139,6 +18121,9 @@ public:
     float GetHealthPercent() const;
 };
 ```
+
+**`VMCharacterHealth.cpp`**
+
 ```cpp
 // VMCharacterHealth.cpp
 #include "VMCharacterHealth.h"
@@ -18165,7 +18150,16 @@ float UVMCharacterHealth::GetHealthPercent() const
 }
 ```
 `FieldNotify` exposes a property to the notification system. `Setter`/`Getter` use `SetMember`/`GetMember` accessors (or a custom name via `Setter="Name"`). Keep properties protected/private, make custom getters `const`, and do not mark custom setters/getters as `UFUNCTION` — the property already supplies Blueprint nodes. C++ must call `UE_MVVM_SET_PROPERTY_VALUE` or `UE_MVVM_BROADCAST_FIELD_VALUE_CHANGED` explicitly.
-:::
+
+### The Blueprint way
+
+:::steps
+1. Create a Blueprint class deriving from **MVVMViewModelBase** (listed as **MVVM Base Viewmodel**).
+2. Add variables such as `CurrentHealth` and `MaxHealth`.
+3. Click the **bell icon** beside each variable to mark it **FieldNotify**. Its set node becomes **Set With Broadcast**.
+4. Optionally add derived getter functions: a FieldNotify function must be pure, const, take no inputs, and return one value.
+5. To trigger other notifications from a variable, select the FieldNotify variable, open the dropdown beside **Field Notify**, and check the fields/functions it should trigger (for example `CurrentHealth` triggering `GetHealthPercent`).
+6. Add Setter functions so gameplay updates notify derived values correctly.
 :::
 
 Properties without `FieldNotify` can only use **One Time** bindings. Use a `UFUNCTION(BlueprintPure, FieldNotify)` function for derived values such as percentages or formatted text, and notify it when its inputs change.
@@ -19087,7 +19081,7 @@ For rule-based scattering and runtime vegetation, use [Procedural Content Genera
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/world/pcg/
 Section: World Building
-Updated: 2026-12-24
+Updated: 2026-12-28
 
 The **Procedural Content Generation (PCG) Framework** lets artists and designers build graph-driven tools that generate points, attributes, and spawned content in the editor and at runtime. A **PCG Graph** asset describes the logic — sampling surfaces, filtering points, adding noise, spawning meshes or Actors — while a **PCG Component** on an Actor supplies the input domain and runs the graph.
 
@@ -19122,11 +19116,8 @@ Create a graph with **Procedural > PCG > PCG Graph**, then place a **PCG Volume*
 
 The graph editor shows the palette, Details, debug object tree, and Attributes panels, updating in real time for the component in the viewport. Use **Generate** and **Cleanup** to control the component lifecycle.
 
-:::tabs
-:::tab Blueprint
-Call **Generate** (with or without force) and **Cleanup** (with Remove Components). React to **On Graph Generated**, **On Graph Started Generating**, **On Graph Cancelled**, **On Graph Cleaned**, and **On PCG Link Cleared**. **Get Generated Graph Output** returns the output collection, and **Clear PCG Link** promotes generated resources to a standalone Actor.
-:::
-:::tab C++
+### The C++ way
+
 Add `"PCG"` to `PublicDependencyModuleNames` in `Build.cs`, include `PCGComponent.h`, and drive the component:
 
 ```cpp
@@ -19150,8 +19141,10 @@ void AMyScatterActor::CleanupNow()
 ```
 
 `Generate(bool bForce)` and `Cleanup(bool bRemoveComponents)` are the networked variants; `GenerateLocal` / `CleanupLocal` are local and non-replicated. The component exposes `OnPCGGraphGeneratedExternal` (the Blueprint **On Graph Generated** event) and other lifecycle delegates as bindable properties.
-:::
-:::
+
+### The Blueprint way
+
+Call **Generate** (with or without force) and **Cleanup** (with Remove Components). React to **On Graph Generated**, **On Graph Started Generating**, **On Graph Cancelled**, **On Graph Cleaned**, and **On PCG Link Cleared**. **Get Generated Graph Output** returns the output collection, and **Clear PCG Link** promotes generated resources to a standalone Actor.
 
 ## Common graph patterns
 
@@ -19303,7 +19296,7 @@ Continue with [Landscape & Foliage](https://toddriggins.github.io/unreal-5-9-doc
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/world/instancing-large-worlds/
 Section: World Building
-Updated: 2026-12-17
+Updated: 2026-12-28
 
 Large worlds repeat geometry thousands of times: walls, props, rocks, trees, and roadside objects. Every separate Static Mesh Actor adds transform updates, draw calls, and UObject memory, so UE5 provides **instanced static mesh components** to render many copies of one mesh through one component. Large worlds also push coordinates far from the origin; **Large World Coordinates (LWC)** make core types such as `FVector` double precision, and C++ and shaders must respect the float/double split.
 
@@ -19340,8 +19333,8 @@ When you batch multiple unique static meshes in one Actor, Unreal creates one IS
 
 ## Driving ISM components from code
 
-:::tabs
-:::tab C++
+### The C++ way
+
 `UInstancedStaticMeshComponent` is in the Engine module (`#include "Components/InstancedStaticMeshComponent.h"`). Key Blueprint-callable API in 5.9:
 
 | Method | Notes |
@@ -19356,6 +19349,8 @@ When you batch multiple unique static meshes in one Actor, Unreal creates one IS
 | `void SetCullDistances(int32 StartCullDistance, int32 EndCullDistance)` | Per-component cull/fade distances; `PreAllocateInstancesMemory` reserves memory before batch adds |
 
 For runtime instances that live across removals, the ID-based API (`AddInstanceById`, `AddInstancesById`, `SetCustomDataValueById`, `UpdateInstanceTransformById`, `RemoveInstancesById`) returns `FPrimitiveInstanceId` handles that stay valid as the backing array changes.
+
+**`MyPropScatterComponent.h`**
 
 ```cpp
 // MyPropScatterComponent.h
@@ -19377,6 +19372,8 @@ public:
     void ScatterAlongLine(const FVector& Start, const FVector& End, int32 Count, int32 Seed);
 };
 ```
+
+**`MyPropScatterComponent.cpp`**
 
 ```cpp
 // MyPropScatterComponent.cpp
@@ -19419,16 +19416,15 @@ void UMyPropScatterComponent::ScatterAlongLine(const FVector& Start, const FVect
 ```
 
 Prefer `AddInstances` and `BatchUpdateInstancesTransforms` over loops of single-instance calls for large sets, and avoid structural changes inside `Tick`.
-:::
-:::tab Blueprint
+
+### The Blueprint way
+
 Add an **Instanced Static Mesh** or **Hierarchical Instanced Static Mesh** component to a Blueprint Actor, assign the **Static Mesh**, then:
 
 1. Call **Add Instance** (enable **World Space** for world transforms) or **Add Instances**, keeping returned indices if you need to update or remove instances later.
 2. Call **Set Num Custom Data Floats** before **Set Custom Data Value**.
 3. Use **Update Instance Transform** / **Batch Update Instances Transforms** for movement and **Remove Instance** / **Clear Instances** to delete.
 4. Use **Get Instance Count**, **Is Valid Instance**, and **Set Cull Distances** for bookkeeping and fading.
-:::
-:::
 
 ## Custom data and materials
 
@@ -20746,7 +20742,7 @@ Never force-rotate or shake the player's HMD camera directly—disconnecting vis
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/localization/
 Section: Build & Ship
-Updated: 2026-12-26
+Updated: 2026-12-28
 
 Retrofitting localization onto a finished game is miserable. Building with Unreal Engine 5.9's localization rules from day one—using **`FText`** for every player-facing string and centralizing shared UI copy in **String Tables**—makes shipping in 10+ languages a smooth pipeline instead of a rewrite.
 
@@ -20766,8 +20762,8 @@ Word order changes between languages ("Found 3 Gold Coins" in English vs. Japane
 
 ### Authoring Localizable `FText` in C++ & Blueprint
 
-:::tabs
-:::tab C++
+#### Authoring localizable text in C++
+
 ```cpp
 // Define a namespace at the top of your .cpp file
 #define LOCTEXT_NAMESPACE "InventoryUI"
@@ -20789,13 +20785,12 @@ FText PickupMsg = FText::Format(
 // Or specify namespace inline without a macro:
 FText Explicit = NSLOCTEXT("MainMenu", "PlayButton", "Play Game");
 ```
-:::
-:::tab Blueprint
+
+#### Authoring localizable text in Blueprint
+
 1. Make every player-facing variable or widget text binding type **Text** (pink), not **String**.
 2. In the Details panel of any **Text** property, expand the dropdown next to the text box to inspect its **Namespace**, **Key**, and **Localize** checkbox (leave **Localize** checked; check **Culture Invariant** only for things that should never be translated, like brand acronyms or numeric version codes).
 3. Use the **Format Text** node with curly-brace named arguments (e.g., `Score: {Points} / {Goal}`)—Unreal automatically creates typed input pins for each placeholder.
-:::
-:::
 
 ## String Tables
 
@@ -20824,8 +20819,8 @@ Open **Tools → Localization Dashboard** to manage your game's **Game** target 
 ### Switching Languages at Runtime
 You can switch the active language on the fly (for example, from an Options menu dropdown) without restarting the game:
 
-:::tabs
-:::tab C++
+#### Switching languages in C++
+
 ```cpp
 #include "Internationalization/Internationalization.h"
 
@@ -20835,11 +20830,10 @@ void USettingsSubsystem::SetLanguage(const FString& CultureCode)
     FInternationalization::Get().SetCurrentCulture(CultureCode);
 }
 ```
-:::
-:::tab Blueprint
+
+#### Switching languages in Blueprint
+
 Call **Set Current Culture** (from **Utilities → Internationalization**) and pass the IETF culture code (such as `"es"`, `"ja"`, or `"fr"`), with **Save to Config** checked so Unreal remembers the player's choice on next launch.
-:::
-:::
 
 ### Packaging Settings (Critical!)
 Compiled `.locres` files will **not** ship in your packaged build unless you include them:

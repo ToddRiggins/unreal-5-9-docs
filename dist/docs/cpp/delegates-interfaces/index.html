@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="../../../assets/css/site.css?v=bf7274b0">
 
 </head>
-<body data-search-v="6a4d8371" data-page="doc" data-root="../../../">
+<body data-search-v="e954b882" data-page="doc" data-root="../../../">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar">
   <div class="topbar-inner">
@@ -379,12 +379,12 @@
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 1,734 words</span>
+  <path d="M16 17H8" /></svg> 1,742 words</span>
       <span class="meta-pill">Intermediate</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
   <rect x="3" y="3" width="18" height="18" rx="2" />
-  <path d="M3 9h18" /></svg> Updated 2026-12-17</span>
+  <path d="M3 9h18" /></svg> Updated 2026-12-28</span>
       <button class="copy-md-btn" type="button" data-copy-md="../../../raw/cpp/delegates-interfaces.md" title="Copy this guide as clean Markdown for AI tools"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
   <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg> <span>Copy as Markdown</span></button>
       <button class="copy-md-btn report-btn" type="button" data-report-open data-guide-title="Delegates, Interfaces &amp; Subsystems" data-guide-url="https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/delegates-interfaces/" title="Report outdated info or suggest an edit for this guide" aria-haspopup="dialog"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" />
@@ -540,17 +540,10 @@ FOnItemPicked OnItemPicked;
 {
     OnItemPicked.<span class="hljs-built_in">Execute</span>(<span class="hljs-built_in">FName</span>(<span class="hljs-string">"Key"</span>));
 }</code></pre></div>
-<div class="tabs" data-tabs="tabs-0"><div class="tab-list" role="tablist" aria-label="Choose a workflow"><button class="tab-btn" type="button" role="tab" id="tabs-0-tab-0" aria-controls="tabs-0-panel-0" aria-selected="true" data-tab-btn=""><svg class="icon tab-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"></path>
-  <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"></path></svg>C++</button><button class="tab-btn" type="button" role="tab" id="tabs-0-tab-1" aria-controls="tabs-0-panel-1" aria-selected="false" data-tab-btn=""><svg class="icon tab-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"></rect>
-  <path d="M7 11v4a2 2 0 0 0 2 2h4"></path>
-  <rect width="8" height="8" x="13" y="13" rx="2"></rect></svg>Blueprint</button></div><div class="tab-panel" role="tabpanel" id="tabs-0-panel-0" aria-labelledby="tabs-0-tab-0" data-tab-panel="">
+<h4>Delegates in C++</h4>
 <p>Native multicast delegates (<code>DECLARE_MULTICAST_DELEGATE_*</code>) are the lowest-overhead choice for C++-to-C++ notifications. Broadcast with <code>OnDamaged.Broadcast(Damage)</code>; subscribe with <code>OnDamaged.AddUObject(this, &amp;ASystem::HandleDamaged)</code>. Remember that native single-cast delegates must be checked with <code>IsBound()</code> before <code>Execute</code> or called with <code>ExecuteIfBound</code>.</p>
-
-</div>
-<div class="tab-panel" role="tabpanel" id="tabs-0-panel-1" aria-labelledby="tabs-0-tab-1" data-tab-panel="" hidden="">
+<h4>Delegates in Blueprint</h4>
 <p>A <code>BlueprintAssignable</code> dynamic multicast delegate appears in the My Blueprint panel and Details panel as an event dispatcher (the Blueprint name for the C++ <code>FOnHealthChanged</code> is <strong>On Health Changed</strong>). Drag <strong>Assign On Health Changed</strong> in the Event Graph to create an event node, or call <strong>Call On Health Changed</strong> from another Blueprint to broadcast it. Blueprint event dispatch graphs are evaluated synchronously at the broadcast call.</p>
-
-</div></div>
 <figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/cpp-delegates-interfaces-bind-dispatcher.svg" alt="BP_HealthBar binds a custom event to the Health Orb's BlueprintAssignable On Health Changed dispatcher on BeginPlay and unbinds it on EndPlay; the handler receives New Health and New Max Health and divides them for a progress bar" width="1118" height="1018" loading="lazy" decoding="async"><figcaption>The BlueprintAssignable FOnHealthChanged shows up as the On Health Changed dispatcher. Bind Event to On Health Changed links the red delegate pin of a custom event whose parameters (New Health, New Max Health) match the delegate. Unbind it in Event End Play, as the C++ RemoveDynamic does. Each Broadcast from ApplyDamage then runs the handler right away.</figcaption></figure>
 <h2 id="interfaces"><a class="heading-anchor" href="#interfaces" aria-label="Link to Interfaces">#</a>Interfaces</h2>
 <p>A <code>UINTERFACE</code> is a reflected contract. It uses two classes: an empty <code>U</code>-prefixed class that exposes the interface to reflection, and an <code>I</code>-prefixed class that declares the functions. Classes implement it by inheriting from the <code>I</code> class.</p>
@@ -606,17 +599,10 @@ FOnItemPicked OnItemPicked;
 <li><code>Cast&lt;IInteractable&gt;(Target)</code> succeeds only for C++ implementations; Blueprint-only implementers return <code>nullptr</code>.</li>
 <li><code>TScriptInterface&lt;IInteractable&gt;</code> stores both the object and its interface pointer, works with Blueprint-only implementers when accessed through <code>Execute_</code>, and can be held in a <code>UPROPERTY()</code>.</li>
 </ul>
-<div class="tabs" data-tabs="tabs-1"><div class="tab-list" role="tablist" aria-label="Choose a workflow"><button class="tab-btn" type="button" role="tab" id="tabs-1-tab-0" aria-controls="tabs-1-panel-0" aria-selected="true" data-tab-btn=""><svg class="icon tab-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"></path>
-  <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"></path></svg>C++</button><button class="tab-btn" type="button" role="tab" id="tabs-1-tab-1" aria-controls="tabs-1-panel-1" aria-selected="false" data-tab-btn=""><svg class="icon tab-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"></rect>
-  <path d="M7 11v4a2 2 0 0 0 2 2h4"></path>
-  <rect width="8" height="8" x="13" y="13" rx="2"></rect></svg>Blueprint</button></div><div class="tab-panel" role="tabpanel" id="tabs-1-panel-0" aria-labelledby="tabs-1-tab-0" data-tab-panel="">
+<h3 id="interfaces-in-c"><a class="heading-anchor" href="#interfaces-in-c" aria-label="Link to Interfaces in C++">#</a>Interfaces in C++</h3>
 <p>Add <code>UInteractable</code> with <code>MinimalAPI</code> to the <code>UINTERFACE</code> declaration when the interface is used across modules. Implement <code>_Implementation</code> in C++ for <code>BlueprintNativeEvent</code> functions; for <code>BlueprintImplementableEvent</code> functions, never define them in C++ — call <code>IInteractable::Execute_FunctionName(Object, Args...)</code> instead. Avoid calling <code>FunctionName_Implementation</code> directly on objects that may be Blueprint subclasses; always go through <code>Execute_</code>.</p>
-
-</div>
-<div class="tab-panel" role="tabpanel" id="tabs-1-panel-1" aria-labelledby="tabs-1-tab-1" data-tab-panel="" hidden="">
+<h3 id="interfaces-in-blueprint"><a class="heading-anchor" href="#interfaces-in-blueprint" aria-label="Link to Interfaces in Blueprint">#</a>Interfaces in Blueprint</h3>
 <p>Open a Blueprint class, go to <strong>Class Settings → Interfaces → Add</strong>, and pick <strong>Interactable</strong>. Because <strong>React To Trigger</strong> returns a bool, it appears under <strong>My Blueprint → Interfaces</strong> as a function rather than an event: double-click it to open its graph and set the value on its Return Node. (Interface functions with no return value appear as events in the Event Graph instead.) Blueprint classes can also implement Blueprint interfaces created in the Blueprint editor. From Blueprint, call interface functions with the interface message node or a Cast to the interface; in C++, always use <code>Execute_</code> for Blueprint-implementable interfaces.</p>
-
-</div></div>
 <figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/cpp-delegates-interfaces-interface-call.svg" alt="Top: a trigger volume checks Does Implement Interface (Interactable) on the overlapping actor and calls the React To Trigger interface message. Bottom: a Blueprint trap implements React To Trigger as a function graph that prints and returns true" width="1170" height="708" loading="lazy" decoding="async"><figcaption>Top (caller): Does Implement Interface finds both C++ and Blueprint implementers, like Implements&lt;UInteractable&gt;(). The React To Trigger message node then calls it safely, like Execute_ReactToTrigger. Bottom (implementer): React To Trigger returns a bool, so it opens as a function graph with a Return Node, not as an event. Parent: React To Trigger would run the C++ _Implementation of a native parent class.</figcaption></figure>
 <h2 id="subsystems"><a class="heading-anchor" href="#subsystems" aria-label="Link to Subsystems">#</a>Subsystems</h2>
 <p>Subsystems are automatically created <code>UObject</code>s that share the lifetime of an engine construct. They replace ad-hoc singletons and GameMode actors used only as data holders. Override <code>Initialize</code> and <code>Deinitialize</code> for setup and cleanup, <code>ShouldCreateSubsystem</code> to conditionally skip creation, and call <code>Collection.InitializeDependency&lt;T&gt;()</code> in <code>Initialize</code> when one subsystem must exist before another.</p>
@@ -803,7 +789,7 @@ TSoftObjectPtr&lt;UStaticMesh&gt; PreviewMesh;</code></pre></div>
   <path d="M8 5h13" />
   <path d="M8 12h13" />
   <path d="M8 19h13" /></svg> On this page</div>
-  <ul class="toc-list"><li class="toc-h2"><a href="#delegates-native-vs-dynamic" data-toc-link="delegates-native-vs-dynamic">Delegates: native vs. dynamic</a></li><li class="toc-h3"><a href="#multicast-event-dispatcher-in-c" data-toc-link="multicast-event-dispatcher-in-c">Multicast event dispatcher in C++</a></li><li class="toc-h3"><a href="#dynamic-single-cast-delegates" data-toc-link="dynamic-single-cast-delegates">Dynamic single-cast delegates</a></li><li class="toc-h2"><a href="#interfaces" data-toc-link="interfaces">Interfaces</a></li><li class="toc-h2"><a href="#subsystems" data-toc-link="subsystems">Subsystems</a></li><li class="toc-h2"><a href="#soft-references" data-toc-link="soft-references">Soft references</a></li></ul>
+  <ul class="toc-list"><li class="toc-h2"><a href="#delegates-native-vs-dynamic" data-toc-link="delegates-native-vs-dynamic">Delegates: native vs. dynamic</a></li><li class="toc-h3"><a href="#multicast-event-dispatcher-in-c" data-toc-link="multicast-event-dispatcher-in-c">Multicast event dispatcher in C++</a></li><li class="toc-h3"><a href="#dynamic-single-cast-delegates" data-toc-link="dynamic-single-cast-delegates">Dynamic single-cast delegates</a></li><li class="toc-h2"><a href="#interfaces" data-toc-link="interfaces">Interfaces</a></li><li class="toc-h3"><a href="#interfaces-in-c" data-toc-link="interfaces-in-c">Interfaces in C++</a></li><li class="toc-h3"><a href="#interfaces-in-blueprint" data-toc-link="interfaces-in-blueprint">Interfaces in Blueprint</a></li><li class="toc-h2"><a href="#subsystems" data-toc-link="subsystems">Subsystems</a></li><li class="toc-h2"><a href="#soft-references" data-toc-link="soft-references">Soft references</a></li></ul>
   <div class="toc-progress">
     <strong>Reading progress</strong>
     <span id="toc-progress-label">0%</span>

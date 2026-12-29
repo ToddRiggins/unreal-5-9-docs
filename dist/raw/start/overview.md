@@ -33,10 +33,10 @@ This is an unofficial community manual. Unreal Engine is a trademark of Epic Gam
 
 ## How to use this manual
 
-Every technical guide is written for both sides of Unreal development. Where a workflow exists in both scripting systems, you will see tabs like this:
+Every technical guide is written for both sides of Unreal development. Where a workflow exists in both scripting systems, the C++ way comes first under its own heading, followed by the Blueprint way:
 
-:::tabs
-:::tab C++
+### The C++ way
+
 ```cpp
 // Interactable.h
 #pragma once
@@ -53,15 +53,14 @@ public:
     void Interact(APawn* By);
 };
 ```
-:::
-:::tab Blueprint
+
+### The Blueprint way
+
 1. Create a **Blueprint Class** with parent **Actor** and name it `BP_Interactable`.
 2. In **My Blueprint**, add a **Function** named `Interact` with an input `By` of type **Pawn**.
 3. Add the interaction logic to the function graph, then call it from any other Blueprint.
-:::
-:::
 
-The same pattern repeats for Enhanced Input, save games, interfaces, replication, and UI. If you are a Blueprint designer, skim the C++ tab for naming and behavior; if you are a programmer, the Blueprint tab shows what your class looks like to designers.
+The same pattern repeats for Enhanced Input, save games, interfaces, replication, and UI. If you are a Blueprint designer, skim the C++ section for naming and behavior; if you are a programmer, the Blueprint section shows what your class looks like to designers.
 
 ## The map
 

@@ -4,7 +4,7 @@
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/framework/
 Section: Gameplay Systems
-Updated: 2026-12-17
+Updated: 2026-12-28
 
 Unreal's **Gameplay Framework** is the small set of classes that every project inherits from whether it uses them consciously or not. They separate the rules of a match (GameMode), the shared state of a match (GameState), the control of a player or AI (Controller), the physical body in the world (Pawn/Character), and the per-player record (PlayerState). Once you know which class owns which data and how long each lives, most "where does this code go?" questions answer themselves.
 
@@ -113,8 +113,10 @@ If `DefaultPawnClass` is left as `None`, the controller spawns without a pawn an
 
 ## C++ and Blueprint versions
 
-:::tabs
-:::tab C++
+### The C++ way
+
+**`MyGameMode.h`**
+
 ```cpp
 // MyGameMode.h
 #pragma once
@@ -134,6 +136,8 @@ public:
     virtual void InitGame(const FString& MapName, const FString& Options, FString& ErrorMessage) override;
 };
 ```
+
+**`MyGameMode.cpp`**
 
 ```cpp
 // MyGameMode.cpp
@@ -159,15 +163,14 @@ void AMyGameMode::InitGame(const FString& MapName, const FString& Options, FStri
     UE_LOG(LogTemp, Log, TEXT("Starting match on %s"), *MapName);
 }
 ```
-:::
-:::tab Blueprint
+
+### The Blueprint way
+
 1. In the Content Browser, right-click your C++ GameMode (or `GameMode Base`) and choose **Create Blueprint Class based on...**. Name it `BP_MyGameMode`.
 2. Open it and select **Class Defaults** in the toolbar.
 3. Under **Classes**, set *Default Pawn Class*, *Player Controller Class*, *Game State Class*, *Player State Class*, and *HUD Class* to your Blueprint or C++ classes.
 4. Assign it in **Edit > Project Settings > Maps & Modes > Default GameMode**, or per level in **Window > World Settings > GameMode Override**.
 5. Override the **BeginPlay**, **PostLogin**, or **OnPostLogin** events in the Blueprint's Event Graph for match setup.
-:::
-:::
 
 ### Persistent state with GameInstance and subsystems
 

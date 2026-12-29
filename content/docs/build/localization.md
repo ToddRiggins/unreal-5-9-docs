@@ -5,7 +5,7 @@ section: build
 order: 7
 level: Intermediate
 tags: [localization, internationalization, ftext, string-table, culture, po, locres, ui]
-updated: "2026-12-26"
+updated: "2026-12-28"
 official:
   - title: "Localization Overview for Unreal Engine"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/localization-overview-for-unreal-engine?application_version=5.9"
@@ -31,8 +31,8 @@ Word order changes between languages ("Found 3 Gold Coins" in English vs. Japane
 
 ### Authoring Localizable `FText` in C++ & Blueprint
 
-:::tabs
-:::tab C++
+#### Authoring localizable text in C++
+
 ```cpp
 // Define a namespace at the top of your .cpp file
 #define LOCTEXT_NAMESPACE "InventoryUI"
@@ -54,13 +54,12 @@ FText PickupMsg = FText::Format(
 // Or specify namespace inline without a macro:
 FText Explicit = NSLOCTEXT("MainMenu", "PlayButton", "Play Game");
 ```
-:::
-:::tab Blueprint
+
+#### Authoring localizable text in Blueprint
+
 1. Make every player-facing variable or widget text binding type **Text** (pink), not **String**.
 2. In the Details panel of any **Text** property, expand the dropdown next to the text box to inspect its **Namespace**, **Key**, and **Localize** checkbox (leave **Localize** checked; check **Culture Invariant** only for things that should never be translated, like brand acronyms or numeric version codes).
 3. Use the **Format Text** node with curly-brace named arguments (e.g., `Score: {Points} / {Goal}`)—Unreal automatically creates typed input pins for each placeholder.
-:::
-:::
 
 ## String Tables
 
@@ -89,8 +88,8 @@ Open **Tools → Localization Dashboard** to manage your game's **Game** target 
 ### Switching Languages at Runtime
 You can switch the active language on the fly (for example, from an Options menu dropdown) without restarting the game:
 
-:::tabs
-:::tab C++
+#### Switching languages in C++
+
 ```cpp
 #include "Internationalization/Internationalization.h"
 
@@ -100,11 +99,10 @@ void USettingsSubsystem::SetLanguage(const FString& CultureCode)
     FInternationalization::Get().SetCurrentCulture(CultureCode);
 }
 ```
-:::
-:::tab Blueprint
+
+#### Switching languages in Blueprint
+
 Call **Set Current Culture** (from **Utilities → Internationalization**) and pass the IETF culture code (such as `"es"`, `"ja"`, or `"fr"`), with **Save to Config** checked so Unreal remembers the player's choice on next launch.
-:::
-:::
 
 ### Packaging Settings (Critical!)
 Compiled `.locres` files will **not** ship in your packaged build unless you include them:

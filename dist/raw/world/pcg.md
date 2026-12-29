@@ -4,7 +4,7 @@
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/world/pcg/
 Section: World Building
-Updated: 2026-12-24
+Updated: 2026-12-28
 
 The **Procedural Content Generation (PCG) Framework** lets artists and designers build graph-driven tools that generate points, attributes, and spawned content in the editor and at runtime. A **PCG Graph** asset describes the logic — sampling surfaces, filtering points, adding noise, spawning meshes or Actors — while a **PCG Component** on an Actor supplies the input domain and runs the graph.
 
@@ -39,11 +39,8 @@ Create a graph with **Procedural > PCG > PCG Graph**, then place a **PCG Volume*
 
 The graph editor shows the palette, Details, debug object tree, and Attributes panels, updating in real time for the component in the viewport. Use **Generate** and **Cleanup** to control the component lifecycle.
 
-:::tabs
-:::tab Blueprint
-Call **Generate** (with or without force) and **Cleanup** (with Remove Components). React to **On Graph Generated**, **On Graph Started Generating**, **On Graph Cancelled**, **On Graph Cleaned**, and **On PCG Link Cleared**. **Get Generated Graph Output** returns the output collection, and **Clear PCG Link** promotes generated resources to a standalone Actor.
-:::
-:::tab C++
+### The C++ way
+
 Add `"PCG"` to `PublicDependencyModuleNames` in `Build.cs`, include `PCGComponent.h`, and drive the component:
 
 ```cpp
@@ -67,8 +64,10 @@ void AMyScatterActor::CleanupNow()
 ```
 
 `Generate(bool bForce)` and `Cleanup(bool bRemoveComponents)` are the networked variants; `GenerateLocal` / `CleanupLocal` are local and non-replicated. The component exposes `OnPCGGraphGeneratedExternal` (the Blueprint **On Graph Generated** event) and other lifecycle delegates as bindable properties.
-:::
-:::
+
+### The Blueprint way
+
+Call **Generate** (with or without force) and **Cleanup** (with Remove Components). React to **On Graph Generated**, **On Graph Started Generating**, **On Graph Cancelled**, **On Graph Cleaned**, and **On PCG Link Cleared**. **Get Generated Graph Output** returns the output collection, and **Clear PCG Link** promotes generated resources to a standalone Actor.
 
 ## Common graph patterns
 

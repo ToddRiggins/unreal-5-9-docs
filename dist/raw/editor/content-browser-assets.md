@@ -4,7 +4,7 @@
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/editor/content-browser-assets/
 Section: Unreal Editor
-Updated: 2026-12-17
+Updated: 2026-12-28
 
 The Content Browser is the Unreal Editor's project explorer and asset workshop. Every Blueprint, Static or Skeletal Mesh, Material, Texture, sound, animation, Sequence, input asset, and Data Asset is created, imported, organized, and managed here. Its search syntax, reference tools, and folder conventions quickly repay the time spent learning them.
 
@@ -93,8 +93,8 @@ Before deleting or moving an asset, right-click it and open the **Reference View
 
 ## Using assets from C++ and Blueprint
 
-:::tabs
-:::tab C++
+### The C++ way
+
 For assets that must be ready when an actor is constructed, use `ConstructorHelpers::FObjectFinder` in the constructor. It is a hard reference loaded with the class and cooked with the actor.
 
 ```cpp
@@ -139,8 +139,9 @@ void AMyActor::LoadIconIfNeeded()
 ```
 
 The **Asset Manager** (`UAssetManager`, in the `Engine` module) groups assets into Primary Assets and loads them asynchronously. Configure Primary Asset Types in **Project Settings > Asset Manager** (`PrimaryAssetTypesToScan` in `DefaultGame.ini`), then use `GetPrimaryAssetIdForObject` and `GetStreamableManager().RequestAsyncLoad(...)` (`Engine/AssetManager.h`).
-:::
-:::tab Blueprint
+
+### The Blueprint way
+
 Drag assets from the Content Browser into a level, a Blueprint's Components list, or a **Set Static Mesh** / **Set Material** input. Blueprint variables expose four reference kinds:
 
 - **Object Reference** — hard reference to an instance.
@@ -149,8 +150,6 @@ Drag assets from the Content Browser into a level, a Blueprint's Components list
 - **Soft Class Reference** — soft path to a class.
 
 Keep heavy textures and meshes soft so they are not pulled into memory when the Blueprint class loads.
-:::
-:::
 
 ## Pitfalls and next steps
 

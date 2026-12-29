@@ -4,7 +4,7 @@
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/audio-ui/viewmodel-commonui/
 Section: Audio & UI
-Updated: 2026-12-17
+Updated: 2026-12-28
 
 Unreal's **UMG Viewmodel** plugin brings a Model-View-Viewmodel (MVVM) workflow to UI. A **Viewmodel** is a `UObject` that exposes the data your interface needs; widgets **bind** to it and receive updates only when values change, letting designers change layout without touching gameplay code. This page covers Viewmodels, bindings, conversion functions, 5.9 in-world widgets, and the Common UI input routing beta. For the editor and Slate basics, see [UMG, Slate & Common UI](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/audio-ui/umg-slate/).
 
@@ -14,18 +14,10 @@ Instead of binding a health bar's Percent to a character getter that polls every
 
 ## Create a Viewmodel
 
-:::tabs
-:::tab Blueprint
-:::steps
-1. Create a Blueprint class deriving from **MVVMViewModelBase** (listed as **MVVM Base Viewmodel**).
-2. Add variables such as `CurrentHealth` and `MaxHealth`.
-3. Click the **bell icon** beside each variable to mark it **FieldNotify**. Its set node becomes **Set With Broadcast**.
-4. Optionally add derived getter functions: a FieldNotify function must be pure, const, take no inputs, and return one value.
-5. To trigger other notifications from a variable, select the FieldNotify variable, open the dropdown beside **Field Notify**, and check the fields/functions it should trigger (for example `CurrentHealth` triggering `GetHealthPercent`).
-6. Add Setter functions so gameplay updates notify derived values correctly.
-:::
-:::
-:::tab C++
+### The C++ way
+
+**`VMCharacterHealth.h`**
+
 ```cpp
 // VMCharacterHealth.h
 #pragma once
@@ -54,6 +46,9 @@ public:
     float GetHealthPercent() const;
 };
 ```
+
+**`VMCharacterHealth.cpp`**
+
 ```cpp
 // VMCharacterHealth.cpp
 #include "VMCharacterHealth.h"
@@ -80,7 +75,16 @@ float UVMCharacterHealth::GetHealthPercent() const
 }
 ```
 `FieldNotify` exposes a property to the notification system. `Setter`/`Getter` use `SetMember`/`GetMember` accessors (or a custom name via `Setter="Name"`). Keep properties protected/private, make custom getters `const`, and do not mark custom setters/getters as `UFUNCTION` — the property already supplies Blueprint nodes. C++ must call `UE_MVVM_SET_PROPERTY_VALUE` or `UE_MVVM_BROADCAST_FIELD_VALUE_CHANGED` explicitly.
-:::
+
+### The Blueprint way
+
+:::steps
+1. Create a Blueprint class deriving from **MVVMViewModelBase** (listed as **MVVM Base Viewmodel**).
+2. Add variables such as `CurrentHealth` and `MaxHealth`.
+3. Click the **bell icon** beside each variable to mark it **FieldNotify**. Its set node becomes **Set With Broadcast**.
+4. Optionally add derived getter functions: a FieldNotify function must be pure, const, take no inputs, and return one value.
+5. To trigger other notifications from a variable, select the FieldNotify variable, open the dropdown beside **Field Notify**, and check the fields/functions it should trigger (for example `CurrentHealth` triggering `GetHealthPercent`).
+6. Add Setter functions so gameplay updates notify derived values correctly.
 :::
 
 Properties without `FieldNotify` can only use **One Time** bindings. Use a `UFUNCTION(BlueprintPure, FieldNotify)` function for derived values such as percentages or formatted text, and notify it when its inputs change.

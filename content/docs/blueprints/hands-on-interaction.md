@@ -6,7 +6,7 @@ order: 5
 level: Intermediate
 badge: "Hands-on"
 tags: [blueprints, interfaces, interaction, timeline, hands-on]
-updated: "2026-12-17"
+updated: "2026-12-28"
 official:
   - title: "Interfaces in Unreal Engine"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/interfaces-in-unreal-engine?application_version=5.9"
@@ -257,10 +257,12 @@ The optional `BP_DoorIndicator` shows why the dispatcher exists. Create an Actor
 
 Place a `BP_Door` in the level, stand within 300 cm facing it, and press **E**. The door swings open over one second and the indicator reacts; a second press during the swing is ignored, and pressing **E** after it finishes closes the door. If nothing opens, turn on debug draw and confirm the trace hits `InteractionBox` (**Visibility** response) and that `BP_Door` still lists `BPI_Interactable` under **Class Settings → Interfaces**.
 
-## The same system in C++
+## The same system in C++ and Blueprint
 
-:::tabs
-:::tab C++
+### The C++ way
+
+**`Interactable.h`**
+
 ```cpp
 // Interactable.h
 #pragma once
@@ -282,6 +284,8 @@ public:
     void Interact(AActor* Instigator);
 };
 ```
+
+**`InteractableDoor.h`**
 
 ```cpp
 // InteractableDoor.h
@@ -327,6 +331,8 @@ protected:
     void HandleDoorProgress(float Alpha);
 };
 ```
+
+**`InteractableDoor.cpp`**
 
 ```cpp
 // InteractableDoor.cpp
@@ -395,11 +401,10 @@ if (GetWorld()->LineTraceSingleByChannel(Hit, Start, End, ECC_Visibility, Params
 }
 ```
 For C++, create a `UCurveFloat` asset with keys (0, 0) and (1, 1) and assign it to `DoorCurve`. `BindUFunction` requires `HandleDoorProgress` to be marked `UFUNCTION()`. `Execute_Interact` is mandatory for Blueprint-implemented interfaces because `Cast<IInteractable>` returns null for Blueprint classes.
-:::
-:::tab Blueprint
+
+### The Blueprint way
+
 Steps 1–4 are the Blueprint equivalent: `BPI_Interactable` declares `Interact(Instigator: Actor)`; `BP_Interactable` implements it, checks `bCanInteract`, calls `OnInteracted`, then the overridable `Activate`; `BP_Door` overrides `Activate` with `DoorTimeline`; and the character's trace checks **Does Implement Interface** before sending `Interact`.
-:::
-:::
 
 ## Pitfalls and checklist
 

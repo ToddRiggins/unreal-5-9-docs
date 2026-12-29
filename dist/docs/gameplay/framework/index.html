@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="../../../assets/css/site.css?v=bf7274b0">
 
 </head>
-<body data-search-v="6a4d8371" data-page="doc" data-root="../../../">
+<body data-search-v="e954b882" data-page="doc" data-root="../../../">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar">
   <div class="topbar-inner">
@@ -382,12 +382,12 @@
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 1,407 words</span>
+  <path d="M16 17H8" /></svg> 1,413 words</span>
       <span class="meta-pill">Intermediate</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
   <rect x="3" y="3" width="18" height="18" rx="2" />
-  <path d="M3 9h18" /></svg> Updated 2026-12-17</span>
+  <path d="M3 9h18" /></svg> Updated 2026-12-28</span>
       <button class="copy-md-btn" type="button" data-copy-md="../../../raw/gameplay/framework.md" title="Copy this guide as clean Markdown for AI tools"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
   <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg> <span>Copy as Markdown</span></button>
       <button class="copy-md-btn report-btn" type="button" data-report-open data-guide-title="Gameplay Framework" data-guide-url="https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/framework/" title="Report outdated info or suggest an edit for this guide" aria-haspopup="dialog"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" />
@@ -550,10 +550,8 @@
 </ol>
 <p>If <code>DefaultPawnClass</code> is left as <code>None</code>, the controller spawns without a pawn and you will see "no pawn" input/camera behaviour until you set one.</p>
 <h2 id="c-and-blueprint-versions"><a class="heading-anchor" href="#c-and-blueprint-versions" aria-label="Link to C++ and Blueprint versions">#</a>C++ and Blueprint versions</h2>
-<div class="tabs" data-tabs="tabs-0"><div class="tab-list" role="tablist" aria-label="Choose a workflow"><button class="tab-btn" type="button" role="tab" id="tabs-0-tab-0" aria-controls="tabs-0-panel-0" aria-selected="true" data-tab-btn=""><svg class="icon tab-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"></path>
-  <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"></path></svg>C++</button><button class="tab-btn" type="button" role="tab" id="tabs-0-tab-1" aria-controls="tabs-0-panel-1" aria-selected="false" data-tab-btn=""><svg class="icon tab-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"></rect>
-  <path d="M7 11v4a2 2 0 0 0 2 2h4"></path>
-  <rect width="8" height="8" x="13" y="13" rx="2"></rect></svg>Blueprint</button></div><div class="tab-panel" role="tabpanel" id="tabs-0-panel-0" aria-labelledby="tabs-0-tab-0" data-tab-panel="">
+<h3 id="the-c-way"><a class="heading-anchor" href="#the-c-way" aria-label="Link to The C++ way">#</a>The C++ way</h3>
+<p><strong><code>MyGameMode.h</code></strong></p>
 <div class="code-block"><div class="cb-head"><span class="cb-lang">C++</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-cpp"><span class="hljs-comment">// MyGameMode.h</span>
 <span class="hljs-meta">#<span class="hljs-keyword">pragma</span> once</span>
 
@@ -571,6 +569,7 @@
 
     <span class="hljs-function"><span class="hljs-keyword">virtual</span> <span class="hljs-type">void</span> <span class="hljs-title">InitGame</span><span class="hljs-params">(<span class="hljs-type">const</span> FString&amp; MapName, <span class="hljs-type">const</span> FString&amp; Options, FString&amp; ErrorMessage)</span> <span class="hljs-keyword">override</span></span>;
 };</code></pre></div>
+<p><strong><code>MyGameMode.cpp</code></strong></p>
 <div class="code-block"><div class="cb-head"><span class="cb-lang">C++</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-cpp"><span class="hljs-comment">// MyGameMode.cpp</span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"MyGameMode.h"</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"MyCharacter.h"</span></span>
@@ -593,9 +592,7 @@ AMyGameMode::<span class="hljs-built_in">AMyGameMode</span>()
     Super::<span class="hljs-built_in">InitGame</span>(MapName, Options, ErrorMessage);
     <span class="hljs-built_in">UE_LOG</span>(LogTemp, Log, <span class="hljs-built_in">TEXT</span>(<span class="hljs-string">"Starting match on %s"</span>), *MapName);
 }</code></pre></div>
-
-</div>
-<div class="tab-panel" role="tabpanel" id="tabs-0-panel-1" aria-labelledby="tabs-0-tab-1" data-tab-panel="" hidden="">
+<h3 id="the-blueprint-way"><a class="heading-anchor" href="#the-blueprint-way" aria-label="Link to The Blueprint way">#</a>The Blueprint way</h3>
 <ol>
 <li>In the Content Browser, right-click your C++ GameMode (or <code>GameMode Base</code>) and choose <strong>Create Blueprint Class based on...</strong>. Name it <code>BP_MyGameMode</code>.</li>
 <li>Open it and select <strong>Class Defaults</strong> in the toolbar.</li>
@@ -603,8 +600,6 @@ AMyGameMode::<span class="hljs-built_in">AMyGameMode</span>()
 <li>Assign it in <strong>Edit &gt; Project Settings &gt; Maps &amp; Modes &gt; Default GameMode</strong>, or per level in <strong>Window &gt; World Settings &gt; GameMode Override</strong>.</li>
 <li>Override the <strong>BeginPlay</strong>, <strong>PostLogin</strong>, or <strong>OnPostLogin</strong> events in the Blueprint's Event Graph for match setup.</li>
 </ol>
-
-</div></div>
 <h3 id="persistent-state-with-gameinstance-and-subsystems"><a class="heading-anchor" href="#persistent-state-with-gameinstance-and-subsystems" aria-label="Link to Persistent state with GameInstance and subsystems">#</a>Persistent state with GameInstance and subsystems</h3>
 <p>Anything that must survive a map load belongs on <code>UGameInstance</code> or, preferably, a <strong>GameInstance Subsystem</strong>. Subsystems are created and destroyed by the GameInstance automatically, need no Blueprint wiring, and are reachable from anywhere:</p>
 <div class="code-block"><div class="cb-head"><span class="cb-lang">C++</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-cpp"><span class="hljs-comment">// SaveServiceSubsystem.h</span>
@@ -676,7 +671,7 @@ AMyGameMode::<span class="hljs-built_in">AMyGameMode</span>()
   <path d="M8 5h13" />
   <path d="M8 12h13" />
   <path d="M8 19h13" /></svg> On this page</div>
-  <ul class="toc-list"><li class="toc-h2"><a href="#the-cast-at-a-glance" data-toc-link="the-cast-at-a-glance">The cast at a glance</a></li><li class="toc-h2"><a href="#how-a-level-starts" data-toc-link="how-a-level-starts">How a level starts</a></li><li class="toc-h2"><a href="#choosing-classes-overrides-and-precedence" data-toc-link="choosing-classes-overrides-and-precedence">Choosing classes: overrides and precedence</a></li><li class="toc-h2"><a href="#c-and-blueprint-versions" data-toc-link="c-and-blueprint-versions">C++ and Blueprint versions</a></li><li class="toc-h3"><a href="#persistent-state-with-gameinstance-and-subsystems" data-toc-link="persistent-state-with-gameinstance-and-subsystems">Persistent state with GameInstance and subsystems</a></li><li class="toc-h2"><a href="#common-mistakes" data-toc-link="common-mistakes">Common mistakes</a></li><li class="toc-h2"><a href="#where-to-go-next" data-toc-link="where-to-go-next">Where to go next</a></li></ul>
+  <ul class="toc-list"><li class="toc-h2"><a href="#the-cast-at-a-glance" data-toc-link="the-cast-at-a-glance">The cast at a glance</a></li><li class="toc-h2"><a href="#how-a-level-starts" data-toc-link="how-a-level-starts">How a level starts</a></li><li class="toc-h2"><a href="#choosing-classes-overrides-and-precedence" data-toc-link="choosing-classes-overrides-and-precedence">Choosing classes: overrides and precedence</a></li><li class="toc-h2"><a href="#c-and-blueprint-versions" data-toc-link="c-and-blueprint-versions">C++ and Blueprint versions</a></li><li class="toc-h3"><a href="#the-c-way" data-toc-link="the-c-way">The C++ way</a></li><li class="toc-h3"><a href="#the-blueprint-way" data-toc-link="the-blueprint-way">The Blueprint way</a></li><li class="toc-h3"><a href="#persistent-state-with-gameinstance-and-subsystems" data-toc-link="persistent-state-with-gameinstance-and-subsystems">Persistent state with GameInstance and subsystems</a></li><li class="toc-h2"><a href="#common-mistakes" data-toc-link="common-mistakes">Common mistakes</a></li><li class="toc-h2"><a href="#where-to-go-next" data-toc-link="where-to-go-next">Where to go next</a></li></ul>
   <div class="toc-progress">
     <strong>Reading progress</strong>
     <span id="toc-progress-label">0%</span>

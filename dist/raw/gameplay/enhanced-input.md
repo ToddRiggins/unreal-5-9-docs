@@ -4,7 +4,7 @@
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/enhanced-input/
 Section: Gameplay Systems
-Updated: 2026-12-17
+Updated: 2026-12-28
 
 **Enhanced Input** is Unreal Engine's asset-based input system, enabled by default in 5.9 projects. Instead of binding keys directly to functions, you define *what the player can do* as data assets (Input Actions), group them into swappable contexts (Input Mapping Contexts), and layer modifiers and triggers on each key. That is what makes contextual controls, chorded actions, dead zones, and runtime remapping manageable.
 
@@ -59,8 +59,8 @@ A mapping context does nothing until it is added to the local player's **Enhance
 
 ![An Input Mapping Context listing actions, keys, modifiers, and triggers](media/enhanced-input/06.png "An Input Mapping Context in the Details panel: each Input Action expands to keys and per-key triggers and modifiers.")
 
-:::tabs
-:::tab C++
+### The C++ way
+
 Add `"EnhancedInput"` to your module's `Build.cs`:
 
 ```csharp
@@ -160,8 +160,9 @@ void AMyCharacter::OnMove(const FInputActionValue& Value)
 ```
 
 `BindAction` accepts handlers with no parameters, `(const FInputActionValue&)`, `(const FInputActionInstance&)`, or a dynamic four-parameter form; use `FInputActionInstance` for the trigger event and timers. Remove a context with `Subsystem->RemoveMappingContext(VehicleContext)`.
-:::
-:::tab Blueprint
+
+### The Blueprint way
+
 1. Create `IA_Move` (`Axis2D`), `IA_Jump` (`Digital (bool)`), and `IMC_Default` in the Content Browser.
 2. Open `IMC_Default`, add a mapping for each action, and pick keys (for example, `W/A/S/D` for Move and `Space Bar` for Jump).
 3. Open your Character Blueprint. On **Event BeginPlay**, get the Player Controller, call **Cast To PlayerController**, then **Get Enhanced Input Local Player Subsystem** and **Add Mapping Context** with `IMC_Default` and Priority `0`.
@@ -171,8 +172,6 @@ void AMyCharacter::OnMove(const FInputActionValue& Value)
 ![Blueprint graph adding a mapping context](media/enhanced-input/07.png "Adding IMC_Default to the local player's Enhanced Input subsystem in BeginPlay.")
 
 ![An Enhanced Input Action node in Blueprint](media/enhanced-input/04.png "An EnhancedInputAction node wired to a Print String; each trigger event has its own exec pin.")
-:::
-:::
 
 ```blueprint
 {

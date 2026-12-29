@@ -4,7 +4,7 @@
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/rendering/niagara/
 Section: Rendering & VFX
-Updated: 2026-12-21
+Updated: 2026-12-28
 
 Niagara is Unreal Engine's visual effects system. Effects are **systems** containing one or more **emitters**, and each emitter is a stack of **modules** that spawn, initialize, simulate, and render particles. Modules compile from HLSL or are authored visually, and the same scripts run on CPU or GPU. In 5.9, Niagara also gains Gaussian Splat rendering and data-interface support alongside sprites, meshes, ribbons, and lights.
 
@@ -101,15 +101,10 @@ Setting up a Niagara Data Channel involves three pieces:
 - **Niagara System (continuous listener)** — one listener system spawns per island. Configure it with **Infinite Loop Behavior** so it stays active while events are arriving, add a **Complete if Unused** module so it destroys itself after a period without events (allowing the data channel to clean up the island), and add two **Scratchpad** modules on the emitter: one to read payload data from the Data Channel and one to spawn particles from what was read.
 - **Blueprint (or C++) writer** — writes directly into the Niagara Data Channel and populates the payload variables when gameplay events occur.
 
-## Blueprint and C++
+## C++ and Blueprint
 
-:::tabs
-:::tab Blueprint
-- **Spawn System at Location** or **Spawn System Attached** (Niagara Function Library) creates a `UNiagaraComponent` from a Niagara System asset; enable pooling for frequently spawned effects.
-- **Set Niagara Variable (Float / Vector / Color / Object)** updates a named parameter on the component; user parameters use their full name such as `User.Intensity`.
-- **Activate**, **Deactivate**, **SetPaused**, and **SetAsset** control an existing component.
-:::
-:::tab C++
+### The C++ way
+
 ```cpp
 #include "NiagaraFunctionLibrary.h"
 #include "NiagaraComponent.h"
@@ -124,10 +119,14 @@ if (FX)
     FX->SetNiagaraVariableFloat(TEXT("User.Intensity"), 2.0f);
 }
 ```
-:::
-:::
 
 The C++ example uses `UNiagaraFunctionLibrary::SpawnSystemAtLocation(const UObject* WorldContextObject, UNiagaraSystem* SystemTemplate, FVector Location, ...)`. `UNiagaraComponent::SetNiagaraVariableFloat(const FString&, float)` and `SetVariableFloat(FName, float)` are both available in 5.9. Add `"Niagara"` to `PublicDependencyModuleNames` in your Build.cs, and include the Niagara plugin if your project has it disabled.
+
+### The Blueprint way
+
+- **Spawn System at Location** or **Spawn System Attached** (Niagara Function Library) creates a `UNiagaraComponent` from a Niagara System asset; enable pooling for frequently spawned effects.
+- **Set Niagara Variable (Float / Vector / Color / Object)** updates a named parameter on the component; user parameters use their full name such as `User.Intensity`.
+- **Activate**, **Deactivate**, **SetPaused**, and **SetAsset** control an existing component.
 
 ```blueprint
 {

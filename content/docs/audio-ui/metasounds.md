@@ -5,7 +5,7 @@ section: audio-ui
 order: 2
 level: Intermediate
 tags: [metasounds, audio, dsp, sound-design, procedural-audio, python]
-updated: "2026-12-17"
+updated: "2026-12-28"
 official:
   - title: "MetaSounds: The Next Generation Sound Sources in Unreal Engine"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/metasounds-the-next-generation-sound-sources-in-unreal-engine?application_version=5.9"
@@ -141,8 +141,8 @@ Random selection is the main Sound Cue replacement pattern. `Random Get (WaveAss
 
 A MetaSound Source is a `USoundBase`, so normal playback APIs accept it. Use **PlaySound** for uncontrolled one-shots and **SpawnSound/CreateSound** when you need an audio component for parameters and triggers.
 
-:::tabs
-:::tab C++
+### The C++ way
+
 ```cpp
 #include "Kismet/GameplayStatics.h"
 #include "Components/AudioComponent.h"
@@ -172,15 +172,14 @@ void AMyProjectile::Explode()
     }
 }
 ```
-:::
-:::tab Blueprint
+
+### The Blueprint way
+
 :::steps
 1. Add **Spawn Sound 2D** (2D loops) or **Spawn Sound Attached** / **Spawn Sound at Location** (3D), and select the MetaSound Source in **Sound**.
 2. On the returned Audio Component call **Set Float Parameter**, **Set Bool Parameter**, **Set Int Parameter**, or **Set Object Parameter** (for Wave assets), and **Execute Trigger Parameter** for Trigger inputs.
 3. For a fire-and-forget one-shot with no follow-up control, use **Play Sound 2D** or **Play Sound at Location** directly.
 4. For one-shots with a gameplay trigger, spawn the component, keep it referenced, then call the trigger when the event occurs.
-:::
-:::
 :::
 
 Audio Components also support `SetStringParameter`, array variants, and batch `SetParameters`. In C++ these come from `IAudioParameterControllerInterface`; Blueprint's **Execute Trigger Parameter** calls the trigger setter.

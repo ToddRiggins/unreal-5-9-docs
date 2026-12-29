@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="../../../assets/css/site.css?v=bf7274b0">
 
 </head>
-<body data-search-v="6a4d8371" data-page="doc" data-root="../../../">
+<body data-search-v="e954b882" data-page="doc" data-root="../../../">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar">
   <div class="topbar-inner">
@@ -380,12 +380,12 @@
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 1,741 words</span>
+  <path d="M16 17H8" /></svg> 1,745 words</span>
       <span class="meta-pill">Intermediate</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
   <rect x="3" y="3" width="18" height="18" rx="2" />
-  <path d="M3 9h18" /></svg> Updated 2026-12-17</span>
+  <path d="M3 9h18" /></svg> Updated 2026-12-28</span>
       <button class="copy-md-btn" type="button" data-copy-md="../../../raw/blueprints/language-fundamentals.md" title="Copy this guide as clean Markdown for AI tools"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
   <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg> <span>Copy as Markdown</span></button>
       <button class="copy-md-btn report-btn" type="button" data-report-open data-guide-title="Blueprint Language Fundamentals" data-guide-url="https://toddriggins.github.io/unreal-5-9-docs/dist/docs/blueprints/language-fundamentals/" title="Report outdated info or suggest an edit for this guide" aria-haspopup="dialog"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" />
@@ -585,10 +585,7 @@
 <p><a href="../../../docs/blueprints/hands-on-interaction/index.html">Hands-On: A Reusable Interaction System</a> builds one end to end; <a href="../../../docs/blueprints/advanced-patterns/index.html">Advanced Blueprint Patterns</a> shows the C++ equivalent.</p>
 <h2 id="event-dispatchers"><a class="heading-anchor" href="#event-dispatchers" aria-label="Link to Event Dispatchers">#</a>Event Dispatchers</h2>
 <p>An <strong>Event Dispatcher</strong> is a Blueprint's own multicast event. Add one in My Blueprint, define inputs in Details (for example <code>NewHealth: Float</code>), then drag it into a graph to <strong>Call</strong>, <strong>Bind Event</strong>, <strong>Unbind Event</strong>, or <strong>Unbind All Events</strong>. Binding creates a handler event in the listener. Use dispatchers for one-to-many notifications (health changed, door interacted, boss died); the owner needs no references to listeners. Unbind when a listener is destroyed and check that the bound object is valid.</p>
-<div class="tabs" data-tabs="tabs-0"><div class="tab-list" role="tablist" aria-label="Choose a workflow"><button class="tab-btn" type="button" role="tab" id="tabs-0-tab-0" aria-controls="tabs-0-panel-0" aria-selected="true" data-tab-btn=""><svg class="icon tab-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"></path>
-  <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"></path></svg>C++</button><button class="tab-btn" type="button" role="tab" id="tabs-0-tab-1" aria-controls="tabs-0-panel-1" aria-selected="false" data-tab-btn=""><svg class="icon tab-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"></rect>
-  <path d="M7 11v4a2 2 0 0 0 2 2h4"></path>
-  <rect width="8" height="8" x="13" y="13" rx="2"></rect></svg>Blueprint</button></div><div class="tab-panel" role="tabpanel" id="tabs-0-panel-0" aria-labelledby="tabs-0-tab-0" data-tab-panel="">
+<h3 id="the-c-way"><a class="heading-anchor" href="#the-c-way" aria-label="Link to The C++ way">#</a>The C++ way</h3>
 <div class="code-block"><div class="cb-head"><span class="cb-lang">C++</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-cpp"><span class="hljs-comment">// HealthComponent.h</span>
 <span class="hljs-built_in">DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam</span>(FOnHealthChanged, <span class="hljs-type">float</span>, NewHealth);
 
@@ -613,17 +610,13 @@
     Health = FMath::<span class="hljs-built_in">Max</span>(<span class="hljs-number">0.f</span>, Health - Amount);
     OnHealthChanged.<span class="hljs-built_in">Broadcast</span>(Health);
 }</code></pre></div>
-
-</div>
-<div class="tab-panel" role="tabpanel" id="tabs-0-panel-1" aria-labelledby="tabs-0-tab-1" data-tab-panel="" hidden="">
+<h3 id="the-blueprint-way"><a class="heading-anchor" href="#the-blueprint-way" aria-label="Link to The Blueprint way">#</a>The Blueprint way</h3>
 <ol>
 <li>Choose <strong>My Blueprint → + Add → Event Dispatcher</strong>, name it <code>OnHealthChanged</code>, and add an input <code>NewHealth</code> (<strong>Float</strong>).</li>
 <li>In the damage function, drag <code>OnHealthChanged</code> into the graph and choose <strong>Call</strong>, passing the new health.</li>
 <li>In the listener (HUD), use <strong>Bind Event to OnHealthChanged</strong> and wire the red pin to a custom event <code>HandleHealthChanged(NewHealth)</code>.</li>
 <li>Call <strong>Unbind Event from OnHealthChanged</strong> or <strong>Unbind All Events</strong> when the listener is removed.</li>
 </ol>
-
-</div></div>
 <figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/blueprints-language-fundamentals-event-dispatcher.svg" alt="Event Dispatcher: the character's Apply Damage function calls On Health Changed; the HUD binds HandleHealthChanged in Event Construct and updates its progress bar" width="928" height="708" loading="lazy" decoding="async"><figcaption>One dispatcher, two Blueprints: the owner only calls On Health Changed with the new value; the HUD binds its HandleHealthChanged custom event in Event Construct (red delegate wire) and converts the value to a 0–1 percent for the Health Bar. The owner never references the HUD.</figcaption></figure>
 <h2 id="blueprint-native-events-and-implementable-events"><a class="heading-anchor" href="#blueprint-native-events-and-implementable-events" aria-label="Link to Blueprint Native Events and Implementable Events">#</a>Blueprint Native Events and Implementable Events</h2>
 <div class="table-wrap"><table>
@@ -735,7 +728,7 @@
   <path d="M8 5h13" />
   <path d="M8 12h13" />
   <path d="M8 19h13" /></svg> On this page</div>
-  <ul class="toc-list"><li class="toc-h2"><a href="#graphs-where-logic-lives" data-toc-link="graphs-where-logic-lives">Graphs: where logic lives</a></li><li class="toc-h2"><a href="#execution-wires-data-wires-and-pin-types" data-toc-link="execution-wires-data-wires-and-pin-types">Execution wires, data wires, and pin types</a></li><li class="toc-h2"><a href="#variables" data-toc-link="variables">Variables</a></li><li class="toc-h2"><a href="#nodes-events-functions-pure-and-impure" data-toc-link="nodes-events-functions-pure-and-impure">Nodes: events, functions, pure and impure</a></li><li class="toc-h3"><a href="#flow-control" data-toc-link="flow-control">Flow control</a></li><li class="toc-h3"><a href="#timers-and-latent-nodes" data-toc-link="timers-and-latent-nodes">Timers and latent nodes</a></li><li class="toc-h2"><a href="#casting-and-the-cast-failed-pitfall" data-toc-link="casting-and-the-cast-failed-pitfall">Casting and the Cast Failed pitfall</a></li><li class="toc-h2"><a href="#interfaces" data-toc-link="interfaces">Interfaces</a></li><li class="toc-h2"><a href="#event-dispatchers" data-toc-link="event-dispatchers">Event Dispatchers</a></li><li class="toc-h2"><a href="#blueprint-native-events-and-implementable-events" data-toc-link="blueprint-native-events-and-implementable-events">Blueprint Native Events and Implementable Events</a></li><li class="toc-h2"><a href="#common-compile-errors" data-toc-link="common-compile-errors">Common compile errors</a></li><li class="toc-h2"><a href="#next-steps" data-toc-link="next-steps">Next steps</a></li></ul>
+  <ul class="toc-list"><li class="toc-h2"><a href="#graphs-where-logic-lives" data-toc-link="graphs-where-logic-lives">Graphs: where logic lives</a></li><li class="toc-h2"><a href="#execution-wires-data-wires-and-pin-types" data-toc-link="execution-wires-data-wires-and-pin-types">Execution wires, data wires, and pin types</a></li><li class="toc-h2"><a href="#variables" data-toc-link="variables">Variables</a></li><li class="toc-h2"><a href="#nodes-events-functions-pure-and-impure" data-toc-link="nodes-events-functions-pure-and-impure">Nodes: events, functions, pure and impure</a></li><li class="toc-h3"><a href="#flow-control" data-toc-link="flow-control">Flow control</a></li><li class="toc-h3"><a href="#timers-and-latent-nodes" data-toc-link="timers-and-latent-nodes">Timers and latent nodes</a></li><li class="toc-h2"><a href="#casting-and-the-cast-failed-pitfall" data-toc-link="casting-and-the-cast-failed-pitfall">Casting and the Cast Failed pitfall</a></li><li class="toc-h2"><a href="#interfaces" data-toc-link="interfaces">Interfaces</a></li><li class="toc-h2"><a href="#event-dispatchers" data-toc-link="event-dispatchers">Event Dispatchers</a></li><li class="toc-h3"><a href="#the-c-way" data-toc-link="the-c-way">The C++ way</a></li><li class="toc-h3"><a href="#the-blueprint-way" data-toc-link="the-blueprint-way">The Blueprint way</a></li><li class="toc-h2"><a href="#blueprint-native-events-and-implementable-events" data-toc-link="blueprint-native-events-and-implementable-events">Blueprint Native Events and Implementable Events</a></li><li class="toc-h2"><a href="#common-compile-errors" data-toc-link="common-compile-errors">Common compile errors</a></li><li class="toc-h2"><a href="#next-steps" data-toc-link="next-steps">Next steps</a></li></ul>
   <div class="toc-progress">
     <strong>Reading progress</strong>
     <span id="toc-progress-label">0%</span>

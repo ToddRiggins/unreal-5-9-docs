@@ -5,7 +5,7 @@ section: cpp
 order: 2
 level: Intermediate
 tags: [cpp, reflection, uht, uproperty, ufunction]
-updated: "2026-12-17"
+updated: "2026-12-28"
 official:
   - title: "Programming with C++ in Unreal Engine"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/programming-with-cplusplus-in-unreal-engine?application_version=5.9"
@@ -213,17 +213,17 @@ void UHealthComponent::OnRep_Health()
 
 The RepNotify function must be a `UFUNCTION` and normally takes no parameters; `"Net/UnrealNetwork.h"` provides `DOREPLIFETIME`.
 
-:::tabs
-:::tab C++
+### Using the component in C++
+
 After rebuilding, construct the component in an actor with `CreateDefaultSubobject<UHealthComponent>(TEXT("Health"))`, call `ApplyHeal` directly, and bind listeners to `OnHealthChanged` with `AddDynamic`. `OnHealthChanged` is also a dynamic multicast delegate usable as an event property.
-:::
-:::tab Editor
+
+### In the editor
+
 Select an actor that owns the component or open its Blueprint. **Health** appears under the Health category in Details; **Health** is clamped 0–100 and **Max Health** stays at or above 0. The component appears in **Add Component** as **Health Component**, and **On Health Changed** is listed under Events.
-:::
-:::tab Blueprint
+
+### Using the component in Blueprint
+
 `ApplyHeal` is an exec node, `GetHealthPercent` is a pure node, and **On Health Changed** is an assignable event dispatcher. Blueprint children can read or write both properties.
-:::
-:::
 
 ## USTRUCT, UENUM, and UINTERFACE
 
@@ -320,8 +320,10 @@ Leave event-driven glue, UI, asset references, and tuning in Blueprint.
 
 Before migration, `BP_PickupCounter` (parent `Actor`) keeps a `PickupCount` variable and, on overlap, adds one and plays a sound. After migration, the counting logic lives in C++ and the sound stays in the child Blueprint.
 
-:::tabs
-:::tab C++
+#### The C++ way
+
+**`PickupCounterBase.h`**
+
 ```cpp
 // PickupCounterBase.h
 #pragma once
@@ -348,6 +350,8 @@ public:
 };
 ```
 
+**`PickupCounterBase.cpp`**
+
 ```cpp
 // PickupCounterBase.cpp
 #include "PickupCounterBase.h"
@@ -358,15 +362,14 @@ void APickupCounterBase::AddPickup(int32 Amount)
     OnPickupAdded(PickupCount);
 }
 ```
-:::
-:::tab Blueprint
+
+#### The Blueprint way
+
 After reparenting `BP_PickupCounter` to `PickupCounterBase`:
 
 1. The overlap event calls **Add Pickup** (the inherited `BlueprintCallable` function) instead of the old Blueprint math nodes.
 2. **Event On Pickup Added** (the `BlueprintImplementableEvent`) plays the pickup sound and spawns the effect, using the `New Count` value if needed.
 3. `Pickup Count` appears as an inherited variable, so Class Defaults and placed instances can still tune its starting value.
-:::
-:::
 
 If the old Blueprint `PickupCount` variable still exists, delete it so it does not collide with the inherited C++ property. Keeping the same names is fine once the Blueprint copies are gone, and it means existing references to those names keep working.
 

@@ -5,7 +5,7 @@ section: blueprints
 order: 2
 level: Intermediate
 tags: [blueprints, variables, casting, interfaces, event-dispatchers]
-updated: "2026-12-17"
+updated: "2026-12-28"
 official:
   - title: "Basic Scripting with Blueprints in Unreal Engine"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/basic-scripting-with-blueprints-in-unreal-engine?application_version=5.9"
@@ -227,8 +227,8 @@ A **Blueprint Interface** (`BPI_`) declares function names and parameters only �
 
 An **Event Dispatcher** is a Blueprint's own multicast event. Add one in My Blueprint, define inputs in Details (for example `NewHealth: Float`), then drag it into a graph to **Call**, **Bind Event**, **Unbind Event**, or **Unbind All Events**. Binding creates a handler event in the listener. Use dispatchers for one-to-many notifications (health changed, door interacted, boss died); the owner needs no references to listeners. Unbind when a listener is destroyed and check that the bound object is valid.
 
-:::tabs
-:::tab C++
+### The C++ way
+
 ```cpp
 // HealthComponent.h
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnHealthChanged, float, NewHealth);
@@ -255,14 +255,13 @@ void UHealthComponent::ApplyDamage(float Amount)
     OnHealthChanged.Broadcast(Health);
 }
 ```
-:::
-:::tab Blueprint
+
+### The Blueprint way
+
 1. Choose **My Blueprint → + Add → Event Dispatcher**, name it `OnHealthChanged`, and add an input `NewHealth` (**Float**).
 2. In the damage function, drag `OnHealthChanged` into the graph and choose **Call**, passing the new health.
 3. In the listener (HUD), use **Bind Event to OnHealthChanged** and wire the red pin to a custom event `HandleHealthChanged(NewHealth)`.
 4. Call **Unbind Event from OnHealthChanged** or **Unbind All Events** when the listener is removed.
-:::
-:::
 
 ```blueprint
 {

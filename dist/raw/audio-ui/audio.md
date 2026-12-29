@@ -4,7 +4,7 @@
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/audio-ui/audio/
 Section: Audio & UI
-Updated: 2026-12-17
+Updated: 2026-12-28
 
 UE 5.9 plays audio through the **Audio Mixer**, a multi-platform renderer that replaced per-platform audio backends. On it sit legacy **Sound Cues, Sound Classes, and Sound Mixes**, still supported for migration, and the newer **MetaSound**, **Audio Modulation**, **Quartz**, and **Audio Analysis** stack. For new projects, default to MetaSounds as the sound source and Audio Modulation for mixes; keep Sound Classes as routing buckets and Sound Cues only for existing content. Graph authoring is covered in [MetaSounds](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/audio-ui/metasounds/).
 
@@ -45,8 +45,8 @@ Each source passes built-in high/low-pass filters (for distance filtering and oc
 
 Use **PlaySound** for fire-and-forget one-shots and **SpawnSound/CreateSound** when you need an audio component for parameters, stopping, or attachment.
 
-:::tabs
-:::tab C++
+### The C++ way
+
 ```cpp
 // MyCharacter.h: UPROPERTY(EditAnywhere) TObjectPtr<USoundBase> FireSound, WindLoop;
 //                   UPROPERTY(Transient) TObjectPtr<UAudioComponent> WindComponent;
@@ -70,15 +70,14 @@ void AMyCharacter::BeginPlay()
 }
 ```
 Include `Kismet/GameplayStatics.h` and `Components/AudioComponent.h`. These calls need only the `Engine` module; add `"AudioMixer"` when including Quartz headers.
-:::
-:::tab Blueprint
+
+### The Blueprint way
+
 :::steps
 1. On **Event Begin Play**, add **Spawn Sound 2D** (or **Spawn Sound Attached** for 3D loops). Set **Sound** to your asset.
 2. For an uncontrolled one-shot, use **Play Sound 2D** or **Play Sound at Location** instead.
 3. Drag off the returned **Return Value** and add **Set Float Parameter (Audio)** with the Graph Input name, or **Execute Trigger Parameter** for a Trigger input.
 4. Store the component in a variable if other Blueprints must adjust it later.
-:::
-:::
 :::
 
 ```blueprint

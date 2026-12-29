@@ -5,7 +5,7 @@ section: animation
 order: 1
 level: Beginner
 tags: [animation, skeletal-mesh, animation-blueprint, sequencer, control-rig, retargeting]
-updated: "2026-12-17"
+updated: "2026-12-28"
 official:
   - title: "Skeletal Mesh Animation System"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/skeletal-mesh-animation-system-in-unreal-engine?application_version=5.9"
@@ -65,8 +65,8 @@ An Animation Blueprint is assigned to a Skeletal Mesh component: set **Animation
 
 For runtime logic, an AnimBP compiles into a `UAnimInstance` subclass. C++ overrides the native update hooks; Blueprint overrides the matching events.
 
-:::tabs
-:::tab C++
+### The C++ way
+
 ```cpp
 // Assign an Animation Blueprint class to a Skeletal Mesh component.
 USkeletalMeshComponent* MeshComp = GetMesh();
@@ -79,14 +79,13 @@ if (UAnimInstance* Anim = MeshComp->GetAnimInstance())
     Anim->Montage_Play(AttackMontage, 1.0f);
 }
 ```
-:::
-:::tab Blueprint
+
+### The Blueprint way
+
 1. Select the character's **Mesh** component.
 2. Under **Animation**, set **Animation Mode** to **Use Animation Blueprint**.
 3. Set **Anim Class** to your Animation Blueprint asset.
 4. Call **Play Anim Montage** (or **Play Montage**) from a character Blueprint to trigger an action.
-:::
-:::
 
 ```blueprint
 {

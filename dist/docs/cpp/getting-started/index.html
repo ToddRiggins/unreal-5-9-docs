@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="../../../assets/css/site.css?v=bf7274b0">
 
 </head>
-<body data-search-v="6a4d8371" data-page="doc" data-root="../../../">
+<body data-search-v="e954b882" data-page="doc" data-root="../../../">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar">
   <div class="topbar-inner">
@@ -379,12 +379,12 @@
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 1,446 words</span>
+  <path d="M16 17H8" /></svg> 1,452 words</span>
       <span class="meta-pill">Beginner</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
   <rect x="3" y="3" width="18" height="18" rx="2" />
-  <path d="M3 9h18" /></svg> Updated 2026-12-17</span>
+  <path d="M3 9h18" /></svg> Updated 2026-12-28</span>
       <button class="copy-md-btn" type="button" data-copy-md="../../../raw/cpp/getting-started.md" title="Copy this guide as clean Markdown for AI tools"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
   <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg> <span>Copy as Markdown</span></button>
       <button class="copy-md-btn report-btn" type="button" data-report-open data-guide-title="C++ Getting Started in UE 5.9" data-guide-url="https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/getting-started/" title="Report outdated info or suggest an edit for this guide" aria-haspopup="dialog"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" />
@@ -602,17 +602,10 @@ AHealingPickup::<span class="hljs-built_in">AHealingPickup</span>()
 <li>To debug, start PIE with the debugger attached, set a breakpoint in <code>OnSphereOverlap</code>, and step through the <code>Cast&lt;ACharacter&gt;</code> check. The same line is written to <code>Saved/Logs/MyGame.log</code>.</li>
 </ol>
 
-<div class="tabs" data-tabs="tabs-0"><div class="tab-list" role="tablist" aria-label="Choose a workflow"><button class="tab-btn" type="button" role="tab" id="tabs-0-tab-0" aria-controls="tabs-0-panel-0" aria-selected="true" data-tab-btn=""><svg class="icon tab-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"></path>
-  <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"></path></svg>C++</button><button class="tab-btn" type="button" role="tab" id="tabs-0-tab-1" aria-controls="tabs-0-panel-1" aria-selected="false" data-tab-btn=""><svg class="icon tab-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"></rect>
-  <path d="M7 11v4a2 2 0 0 0 2 2h4"></path>
-  <rect width="8" height="8" x="13" y="13" rx="2"></rect></svg>Blueprint</button></div><div class="tab-panel" role="tabpanel" id="tabs-0-panel-0" aria-labelledby="tabs-0-tab-0" data-tab-panel="">
+<h3 id="the-c-parent-class"><a class="heading-anchor" href="#the-c-parent-class" aria-label="Link to The C++ parent class">#</a>The C++ parent class</h3>
 <p>C++ classes are the source of truth. A Blueprint child of <code>AHealingPickup</code> inherits its components, <code>HealAmount</code>, and overlap behavior. Recompile the C++ class and children pick up changes unless reflected layout changed.</p>
-
-</div>
-<div class="tab-panel" role="tabpanel" id="tabs-0-panel-1" aria-labelledby="tabs-0-tab-1" data-tab-panel="" hidden="">
+<h3 id="the-blueprint-child-class"><a class="heading-anchor" href="#the-blueprint-child-class" aria-label="Link to The Blueprint child class">#</a>The Blueprint child class</h3>
 <p>A Blueprint subclass can swap the mesh, change <strong>Heal Amount</strong>, add components, or override Blueprint-assignable events. <code>BlueprintReadWrite</code> properties appear in Blueprint graphs as Get and Set nodes.</p>
-
-</div></div>
 <figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/cpp-getting-started-bp-child.svg" alt="BP_HealingPickup, a Blueprint child of the C++ AHealingPickup, uses its inherited members: Event BeginPlay branches on a Blueprint-only Is Mega Pickup variable, doubles the inherited Heal Amount with a SET node, and scales the inherited Mesh component" width="1344" height="356" loading="lazy" decoding="async"><figcaption>Inside BP_HealingPickup: the inherited BlueprintReadWrite Heal Amount gets both Get and SET nodes. Mesh is BlueprintReadOnly, so you get only a Get node, but you can still call functions on it. Is Mega Pickup is a variable added in the Blueprint. The C++ overlap binding and Destroy logic still run unchanged.</figcaption></figure>
 <h2 id="naming-prefixes-and-header-rules"><a class="heading-anchor" href="#naming-prefixes-and-header-rules" aria-label="Link to Naming prefixes and header rules">#</a>Naming prefixes and header rules</h2>
 <div class="table-wrap"><table>
@@ -747,7 +740,7 @@ AHealingPickup::<span class="hljs-built_in">AHealingPickup</span>()
   <path d="M8 5h13" />
   <path d="M8 12h13" />
   <path d="M8 19h13" /></svg> On this page</div>
-  <ul class="toc-list"><li class="toc-h2"><a href="#set-up-your-toolchain" data-toc-link="set-up-your-toolchain">Set up your toolchain</a></li><li class="toc-h2"><a href="#project-layout-at-a-glance" data-toc-link="project-layout-at-a-glance">Project layout at a glance</a></li><li class="toc-h2"><a href="#your-first-c-actor" data-toc-link="your-first-c-actor">Your first C++ Actor</a></li><li class="toc-h2"><a href="#compile-and-test" data-toc-link="compile-and-test">Compile and test</a></li><li class="toc-h2"><a href="#naming-prefixes-and-header-rules" data-toc-link="naming-prefixes-and-header-rules">Naming prefixes and header rules</a></li><li class="toc-h2"><a href="#first-compile-pitfalls" data-toc-link="first-compile-pitfalls">First-compile pitfalls</a></li><li class="toc-h2"><a href="#next-steps" data-toc-link="next-steps">Next steps</a></li></ul>
+  <ul class="toc-list"><li class="toc-h2"><a href="#set-up-your-toolchain" data-toc-link="set-up-your-toolchain">Set up your toolchain</a></li><li class="toc-h2"><a href="#project-layout-at-a-glance" data-toc-link="project-layout-at-a-glance">Project layout at a glance</a></li><li class="toc-h2"><a href="#your-first-c-actor" data-toc-link="your-first-c-actor">Your first C++ Actor</a></li><li class="toc-h2"><a href="#compile-and-test" data-toc-link="compile-and-test">Compile and test</a></li><li class="toc-h3"><a href="#the-c-parent-class" data-toc-link="the-c-parent-class">The C++ parent class</a></li><li class="toc-h3"><a href="#the-blueprint-child-class" data-toc-link="the-blueprint-child-class">The Blueprint child class</a></li><li class="toc-h2"><a href="#naming-prefixes-and-header-rules" data-toc-link="naming-prefixes-and-header-rules">Naming prefixes and header rules</a></li><li class="toc-h2"><a href="#first-compile-pitfalls" data-toc-link="first-compile-pitfalls">First-compile pitfalls</a></li><li class="toc-h2"><a href="#next-steps" data-toc-link="next-steps">Next steps</a></li></ul>
   <div class="toc-progress">
     <strong>Reading progress</strong>
     <span id="toc-progress-label">0%</span>

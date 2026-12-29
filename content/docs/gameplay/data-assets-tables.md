@@ -5,7 +5,7 @@ section: gameplay
 order: 10
 level: Intermediate
 tags: [data-asset, data-table, asset-manager, soft-reference, async-loading, cpp, blueprint]
-updated: "2026-12-26"
+updated: "2026-12-28"
 official:
   - title: "Asset Management in Unreal Engine"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/asset-management-in-unreal-engine?application_version=5.9"
@@ -36,8 +36,8 @@ If a `UDataTable` row stores a hard `UStaticMesh*` or `UTexture2D*` pointer inst
 
 Subclassing `UPrimaryDataAsset` lets both designers (in the Content Browser via **Miscellaneous → Data Asset**) and the **Asset Manager** treat each asset as a named, streamable record.
 
-:::tabs
-:::tab C++
+### Data Asset in C++
+
 ```cpp
 // ItemDataAsset.h
 #pragma once
@@ -78,21 +78,20 @@ public:
     }
 };
 ```
-:::
-:::tab Blueprint
+
+### Data Asset in Blueprint
+
 1. In the Content Browser, click **Add → Blueprint Class**, expand **All Classes**, and pick **PrimaryDataAsset**. Name it `PDA_ItemDefinition`.
 2. Add variables such as `DisplayName` (**Text**), `MaxStackSize` (**Integer**), `Icon` (**Soft Object Reference → Texture2D**), and `PickupMesh` (**Soft Object Reference → StaticMesh**).
 3. To create individual items, right-click in the Content Browser → **Miscellaneous → Data Asset**, choose `PDA_ItemDefinition`, and name it `DA_HealthPotion`.
 4. Fill in the Details panel. Because `Icon` and `PickupMesh` are soft references, referencing `DA_HealthPotion` keeps memory tiny until you explicitly load them.
-:::
-:::
 
 ## Creating and Querying a Data Table
 
 A `UDataTable` is backed by a struct deriving from `FTableRowBase` (in C++) or a Blueprint **Structure** asset.
 
-:::tabs
-:::tab C++
+### Data Table in C++
+
 ```cpp
 // WeaponRow.h
 #pragma once
@@ -132,14 +131,13 @@ void AMyWeapon::ApplyStats(const FDataTableRowHandle& RowHandle)
     }
 }
 ```
-:::
-:::tab Blueprint
+
+### Data Table in Blueprint
+
 1. Create a **Structure** (`S_WeaponStats`) or use the C++ `FWeaponStatsRow`.
 2. Right-click in the Content Browser → **Miscellaneous → Data Table**, pick your row struct, and name it `DT_Weapons`.
 3. Add rows directly in the Data Table Editor, or export/import **CSV** and **JSON** files (with a leading `Name` column for row keys).
 4. Expose an `FDataTableRowHandle` (**Data Table Row Handle**) variable on your Actor so designers get a safe dropdown of both the table and valid row names instead of error-prone raw `FName` strings.
-:::
-:::
 
 ```blueprint
 {
@@ -208,8 +206,8 @@ Right-click any asset or Blueprint in the Content Browser and open **Reference V
 
 With `meta = (AssetBundles = "UI")` on your `TSoftObjectPtr` properties, an inventory screen can load *only* the lightweight 2D icons for 200 items without touching their 3D world meshes.
 
-:::tabs
-:::tab C++
+#### Async loading in C++
+
 ```cpp
 #include "Engine/AssetManager.h"
 
@@ -236,11 +234,10 @@ void UInventorySubsystem::OnItemLoaded(FPrimaryAssetId ItemId)
     }
 }
 ```
-:::
-:::tab Blueprint
+
+#### Async loading in Blueprint
+
 Use **Async Load Primary Asset** (passing the **Primary Asset Id** and **Load Bundles** array such as `["UI"]`). When **Completed** fires, cast the returned **Object** to your `PrimaryDataAsset` subclass and call **Resolve Soft Reference** on the bundled property. Call **Unload Primary Asset** when the menu closes to release the bundle's handle.
-:::
-:::
 
 ```blueprint
 {

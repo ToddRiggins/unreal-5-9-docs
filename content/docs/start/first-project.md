@@ -98,25 +98,16 @@ Use **End** to drop the actor to the floor, **Z** toggles surface snapping, and 
 
 The fastest way to understand Unreal is to add a small behavior to the level. Choose one path.
 
-:::tabs
-:::tab Blueprint
-1. In the Content Browser, right-click in the `Content/FirstPerson/Blueprints` folder (or create a `Content/MyGame` folder) and choose **Blueprint Class → Actor**. Name it `BP_Spinner`.
-2. Open `BP_Spinner`. In the **Components** panel, click **Add → Cube** (or **Static Mesh**) and set its Static Mesh to the engine cube. Compile and save.
-3. Switch to the **Event Graph**. Drag the **Cube** component from the Components panel into the graph, drag off it, and add **Add Local Rotation** (Target is Scene Component). Connect **Event Tick** to its execution pin.
-4. In **My Blueprint → Variables**, create a **Float** named `SpinSpeed` with a default value of `60.0` (degrees per second). Multiply it by Event Tick's **Delta Seconds**, plug the result into the **Z (Yaw)** pin of a **Make Rotator** node (or right-click **Delta Rotation → Split Struct Pin**), and connect that to **Delta Rotation**. Multiplying by Delta Seconds keeps the spin at 60° per second at any frame rate; a fixed `(0, 0, 60)` would rotate 60° every frame.
-5. Drag `BP_Spinner` from the Content Browser into the level and place it above the floor. Press **Alt+P** to Play In Editor; the actor rotates at runtime.
-:::
-:::tab C++
+### The C++ way
+
 1. In the editor choose **Tools → New C++ Class → Actor**, name it `SpinnerActor`, and create it. The editor adds `SpinnerActor.h/.cpp` under `Source/MyFirstGame/` and compiles.
 2. Add a `UStaticMeshComponent` in the constructor and make it the root. Set `PrimaryActorTick.bCanEverTick = true;`.
 3. Override `Tick(float DeltaSeconds)` and add `AddActorLocalRotation(FRotator(0.f, SpinSpeed * DeltaSeconds, 0.f));`. The `FRotator` constructor order is `(Pitch, Yaw, Roll)` — the second argument is Yaw (Z / up axis), unlike Blueprint's Make Rotator pins (X=Roll, Y=Pitch, Z=Yaw).
 4. Add `UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Spinner") float SpinSpeed = 60.f;`.
 5. Compile (Live Coding or close the editor and build in Visual Studio/Rider), then drag `SpinnerActor` from the Content Drawer into the level and press **Alt+P**.
-:::
-:::
 
-:::tabs
-:::tab SpinnerActor.h
+**`SpinnerActor.h`**
+
 ```cpp
 #pragma once
 
@@ -144,8 +135,9 @@ protected:
     float SpinSpeed = 60.f;
 };
 ```
-:::
-:::tab SpinnerActor.cpp
+
+**`SpinnerActor.cpp`**
+
 ```cpp
 #include "SpinnerActor.h"
 #include "Components/StaticMeshComponent.h"
@@ -174,10 +166,8 @@ void ASpinnerActor::Tick(float DeltaSeconds)
     AddActorLocalRotation(FRotator(0.f, SpinSpeed * DeltaSeconds, 0.f));
 }
 ```
-:::
-:::
 
-### What's in this code?
+#### What's in this code?
 
 The C++ version uses a few Unreal macros you will see in almost every gameplay class. Here is what each one does:
 
@@ -192,6 +182,14 @@ The C++ version uses a few Unreal macros you will see in almost every gameplay c
 To go deeper, read [Reflection, Macros & UHT](doc:cpp/reflection-and-macros) for every macro and specifier, [How C++ and Blueprints Compile](doc:build/how-cpp-and-blueprints-compile) for what UHT generates and where, and the class pages for [AActor](../../../api/classes/AActor/index.html), [UStaticMeshComponent](../../../api/classes/UStaticMeshComponent/index.html), and [UClass](../../../api/classes/UClass/index.html). The [Specifier Finder](doc:reference/specifier-finder) lists every `UPROPERTY` and `UFUNCTION` option.
 
 If the C++ version compiles but does not appear in the Content Drawer, click the **C++ Classes** category in the Content Browser or use **Add/Import → C++ Class**; compiled native classes show up under `C++ Classes/MyFirstGame`.
+
+### The Blueprint way
+
+1. In the Content Browser, right-click in the `Content/FirstPerson/Blueprints` folder (or create a `Content/MyGame` folder) and choose **Blueprint Class → Actor**. Name it `BP_Spinner`.
+2. Open `BP_Spinner`. In the **Components** panel, click **Add → Cube** (or **Static Mesh**) and set its Static Mesh to the engine cube. Compile and save.
+3. Switch to the **Event Graph**. Drag the **Cube** component from the Components panel into the graph, drag off it, and add **Add Local Rotation** (Target is Scene Component). Connect **Event Tick** to its execution pin.
+4. In **My Blueprint → Variables**, create a **Float** named `SpinSpeed` with a default value of `60.0` (degrees per second). Multiply it by Event Tick's **Delta Seconds**, plug the result into the **Z (Yaw)** pin of a **Make Rotator** node (or right-click **Delta Rotation → Split Struct Pin**), and connect that to **Delta Rotation**. Multiplying by Delta Seconds keeps the spin at 60° per second at any frame rate; a fixed `(0, 0, 60)` would rotate 60° every frame.
+5. Drag `BP_Spinner` from the Content Browser into the level and place it above the floor. Press **Alt+P** to Play In Editor; the actor rotates at runtime.
 
 ```blueprint
 {

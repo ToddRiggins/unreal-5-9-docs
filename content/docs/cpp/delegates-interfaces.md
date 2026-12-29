@@ -5,7 +5,7 @@ section: cpp
 order: 5
 level: Intermediate
 tags: [cpp, delegates, interfaces, subsystems, soft-references]
-updated: "2026-12-17"
+updated: "2026-12-28"
 official:
   - title: "Delegates and Lambda Functions in Unreal Engine"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/delegates-and-lambda-functions-in-unreal-engine?application_version=5.9"
@@ -138,14 +138,13 @@ if (OnItemPicked.IsBound())
 }
 ```
 
-:::tabs
-:::tab C++
+#### Delegates in C++
+
 Native multicast delegates (`DECLARE_MULTICAST_DELEGATE_*`) are the lowest-overhead choice for C++-to-C++ notifications. Broadcast with `OnDamaged.Broadcast(Damage)`; subscribe with `OnDamaged.AddUObject(this, &ASystem::HandleDamaged)`. Remember that native single-cast delegates must be checked with `IsBound()` before `Execute` or called with `ExecuteIfBound`.
-:::
-:::tab Blueprint
+
+#### Delegates in Blueprint
+
 A `BlueprintAssignable` dynamic multicast delegate appears in the My Blueprint panel and Details panel as an event dispatcher (the Blueprint name for the C++ `FOnHealthChanged` is **On Health Changed**). Drag **Assign On Health Changed** in the Event Graph to create an event node, or call **Call On Health Changed** from another Blueprint to broadcast it. Blueprint event dispatch graphs are evaluated synchronously at the broadcast call.
-:::
-:::
 
 ```blueprint
 {
@@ -243,14 +242,13 @@ void ATriggerVolume::Trigger(AActor* Target)
 - `Cast<IInteractable>(Target)` succeeds only for C++ implementations; Blueprint-only implementers return `nullptr`.
 - `TScriptInterface<IInteractable>` stores both the object and its interface pointer, works with Blueprint-only implementers when accessed through `Execute_`, and can be held in a `UPROPERTY()`.
 
-:::tabs
-:::tab C++
+### Interfaces in C++
+
 Add `UInteractable` with `MinimalAPI` to the `UINTERFACE` declaration when the interface is used across modules. Implement `_Implementation` in C++ for `BlueprintNativeEvent` functions; for `BlueprintImplementableEvent` functions, never define them in C++ — call `IInteractable::Execute_FunctionName(Object, Args...)` instead. Avoid calling `FunctionName_Implementation` directly on objects that may be Blueprint subclasses; always go through `Execute_`.
-:::
-:::tab Blueprint
+
+### Interfaces in Blueprint
+
 Open a Blueprint class, go to **Class Settings → Interfaces → Add**, and pick **Interactable**. Because **React To Trigger** returns a bool, it appears under **My Blueprint → Interfaces** as a function rather than an event: double-click it to open its graph and set the value on its Return Node. (Interface functions with no return value appear as events in the Event Graph instead.) Blueprint classes can also implement Blueprint interfaces created in the Blueprint editor. From Blueprint, call interface functions with the interface message node or a Cast to the interface; in C++, always use `Execute_` for Blueprint-implementable interfaces.
-:::
-:::
 
 ```blueprint
 {

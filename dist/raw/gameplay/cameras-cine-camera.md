@@ -4,7 +4,7 @@
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/cameras-cine-camera/
 Section: Gameplay Systems
-Updated: 2026-12-26
+Updated: 2026-12-28
 
 Every player sees your game through a camera pipeline managed by **`APlayerCameraManager`**. Whether you are building a snappy third-person action camera with collision avoidance, blending smoothly to a security monitor, adding recoil shakes, or framing a shallow-depth-of-field cinematic shot with **`UCineCameraComponent`**, understanding how these pieces layer together makes camera work predictable and bug-free.
 
@@ -33,8 +33,8 @@ For third-person characters, mount your `UCameraComponent` at the end of a **`US
 | `bEnableCameraRotationLag` | `false` for fast shooters, `true` for cinematic feel | Smooths camera orbit rotation |
 | `SocketOffset` | `(0, 55, 65)` | Over-the-shoulder framing without shifting the collision pivot |
 
-:::tabs
-:::tab C++
+#### The C++ way
+
 ```cpp
 // Inside AMyCharacter constructor
 CameraBoom = CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraBoom"));
@@ -49,14 +49,13 @@ FollowCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("FollowCamera"));
 FollowCamera->SetupAttachment(CameraBoom, USpringArmComponent::SocketName);
 FollowCamera->bUsePawnControlRotation = false;
 ```
-:::
-:::tab Blueprint
+
+#### The Blueprint way
+
 1. In your Character Blueprint's **Components** panel, add a **SpringArm** component attached to the Capsule (or Mesh head socket).
 2. Add a **Camera** component as a child of the **SpringArm** (it automatically attaches to the `SpringEndpoint` socket).
 3. Select the **SpringArm** and enable **Use Pawn Control Rotation**. Select the **Camera** and ensure **Use Pawn Control Rotation** is **off**.
 4. In **Class Defaults**, disable **Use Controller Rotation Yaw** and enable **Orient Rotation to Movement** on the Character Movement component for classic third-person orbit movement.
-:::
-:::
 
 ## Blending Between Cameras (`SetViewTargetWithBlend`)
 

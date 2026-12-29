@@ -4,7 +4,7 @@
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/networking/
 Section: Gameplay Systems
-Updated: 2026-12-17
+Updated: 2026-12-28
 
 Unreal Engine multiplayer is **client-server** and **server-authoritative**: one machine runs the authoritative world (the server), and every other machine (a client) runs a partial copy of it, receiving the state it is allowed to know about. Clients send *requests* — moves, button presses, RPCs — and the server decides what actually happens and replicates the result back.
 
@@ -105,8 +105,8 @@ Rules that prevent most RPC bugs:
 - **Never send Reliable at tick rate.** Rate-limit player actions (for example, a fire-rate timer) so a spammed input cannot overflow the reliable queue. Unreliable is correct for cosmetic effects and frequent state that will be resent anyway.
 - **Server RPCs are requests, not commands.** Validate everything server-side: range, cooldown, line of sight, ownership.
 
-:::tabs
-:::tab C++
+### The C++ way
+
 ```cpp
 // Character fires on the server; the multicast shows the shot everywhere.
 void AMyCharacter::StartFire()
@@ -129,15 +129,14 @@ void AMyCharacter::ServerFire_Implementation(const FVector& AimDirection)
     MulticastPlayMuzzleFlash();
 }
 ```
-:::
-:::tab Blueprint
+
+### The Blueprint way
+
 1. On your replicated Actor/Character Blueprint, enable **Replicates** (and **Replicate Movement** if it moves without a movement component) in **Class Defaults**.
 2. Select a variable, open the **Details** panel, and set **Replicated** or **RepNotify** (choosing **Replicated Using** creates `OnRep_<Variable>`).
 3. Create a **Custom Event**; in its Details panel set **Replicates** to `Server`, `Client`, or `Multicast` and choose **Reliable** or **Unreliable**. The event name gets an `_Implementation` body automatically; call the event from the other machine and Unreal routes it.
 4. Use **Switch Has Authority** to branch server-only logic from client logic.
 5. Remember: Blueprint `Server` events require the calling client to own the actor. Spawn the projectile on the server, not on the client.
-:::
-:::
 
 ```blueprint
 {

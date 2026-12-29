@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="../../../assets/css/site.css?v=bf7274b0">
 
 </head>
-<body data-search-v="6a4d8371" data-page="doc" data-root="../../../">
+<body data-search-v="e954b882" data-page="doc" data-root="../../../">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar">
   <div class="topbar-inner">
@@ -380,12 +380,12 @@
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 1,783 words</span>
+  <path d="M16 17H8" /></svg> 1,792 words</span>
       <span class="meta-pill">Intermediate</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
   <rect x="3" y="3" width="18" height="18" rx="2" />
-  <path d="M3 9h18" /></svg> Updated 2026-12-17</span>
+  <path d="M3 9h18" /></svg> Updated 2026-12-28</span>
       <button class="copy-md-btn" type="button" data-copy-md="../../../raw/blueprints/hands-on-interaction.md" title="Copy this guide as clean Markdown for AI tools"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
   <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg> <span>Copy as Markdown</span></button>
       <button class="copy-md-btn report-btn" type="button" data-report-open data-guide-title="Hands-On: A Reusable Interaction System" data-guide-url="https://toddriggins.github.io/unreal-5-9-docs/dist/docs/blueprints/hands-on-interaction/" title="Report outdated info or suggest an edit for this guide" aria-haspopup="dialog"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" />
@@ -499,11 +499,9 @@
 
 <h2 id="6-test-the-system"><a class="heading-anchor" href="#6-test-the-system" aria-label="Link to 6. Test the system">#</a>6. Test the system</h2>
 <p>Place a <code>BP_Door</code> in the level, stand within 300 cm facing it, and press <strong>E</strong>. The door swings open over one second and the indicator reacts; a second press during the swing is ignored, and pressing <strong>E</strong> after it finishes closes the door. If nothing opens, turn on debug draw and confirm the trace hits <code>InteractionBox</code> (<strong>Visibility</strong> response) and that <code>BP_Door</code> still lists <code>BPI_Interactable</code> under <strong>Class Settings → Interfaces</strong>.</p>
-<h2 id="the-same-system-in-c"><a class="heading-anchor" href="#the-same-system-in-c" aria-label="Link to The same system in C++">#</a>The same system in C++</h2>
-<div class="tabs" data-tabs="tabs-0"><div class="tab-list" role="tablist" aria-label="Choose a workflow"><button class="tab-btn" type="button" role="tab" id="tabs-0-tab-0" aria-controls="tabs-0-panel-0" aria-selected="true" data-tab-btn=""><svg class="icon tab-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"></path>
-  <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"></path></svg>C++</button><button class="tab-btn" type="button" role="tab" id="tabs-0-tab-1" aria-controls="tabs-0-panel-1" aria-selected="false" data-tab-btn=""><svg class="icon tab-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"></rect>
-  <path d="M7 11v4a2 2 0 0 0 2 2h4"></path>
-  <rect width="8" height="8" x="13" y="13" rx="2"></rect></svg>Blueprint</button></div><div class="tab-panel" role="tabpanel" id="tabs-0-panel-0" aria-labelledby="tabs-0-tab-0" data-tab-panel="">
+<h2 id="the-same-system-in-c-and-blueprint"><a class="heading-anchor" href="#the-same-system-in-c-and-blueprint" aria-label="Link to The same system in C++ and Blueprint">#</a>The same system in C++ and Blueprint</h2>
+<h3 id="the-c-way"><a class="heading-anchor" href="#the-c-way" aria-label="Link to The C++ way">#</a>The C++ way</h3>
+<p><strong><code>Interactable.h</code></strong></p>
 <div class="code-block"><div class="cb-head"><span class="cb-lang">C++</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-cpp"><span class="hljs-comment">// Interactable.h</span>
 <span class="hljs-meta">#<span class="hljs-keyword">pragma</span> once</span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"CoreMinimal.h"</span></span>
@@ -523,6 +521,7 @@
     <span class="hljs-built_in">UFUNCTION</span>(BlueprintCallable, BlueprintNativeEvent, Category = <span class="hljs-string">"Interaction"</span>)
     <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">Interact</span><span class="hljs-params">(AActor* Instigator)</span></span>;
 };</code></pre></div>
+<p><strong><code>InteractableDoor.h</code></strong></p>
 <div class="code-block"><div class="cb-head"><span class="cb-lang">C++</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-cpp"><span class="hljs-comment">// InteractableDoor.h</span>
 <span class="hljs-meta">#<span class="hljs-keyword">pragma</span> once</span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"CoreMinimal.h"</span></span>
@@ -565,6 +564,7 @@
     <span class="hljs-built_in">UFUNCTION</span>()
     <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">HandleDoorProgress</span><span class="hljs-params">(<span class="hljs-type">float</span> Alpha)</span></span>;
 };</code></pre></div>
+<p><strong><code>InteractableDoor.cpp</code></strong></p>
 <div class="code-block"><div class="cb-head"><span class="cb-lang">C++</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-cpp"><span class="hljs-comment">// InteractableDoor.cpp</span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"InteractableDoor.h"</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"Components/BoxComponent.h"</span></span>
@@ -627,12 +627,8 @@ FHitResult Hit;
     }
 }</code></pre></div>
 <p>For C++, create a <code>UCurveFloat</code> asset with keys (0, 0) and (1, 1) and assign it to <code>DoorCurve</code>. <code>BindUFunction</code> requires <code>HandleDoorProgress</code> to be marked <code>UFUNCTION()</code>. <code>Execute_Interact</code> is mandatory for Blueprint-implemented interfaces because <code>Cast&lt;IInteractable&gt;</code> returns null for Blueprint classes.</p>
-
-</div>
-<div class="tab-panel" role="tabpanel" id="tabs-0-panel-1" aria-labelledby="tabs-0-tab-1" data-tab-panel="" hidden="">
+<h3 id="the-blueprint-way"><a class="heading-anchor" href="#the-blueprint-way" aria-label="Link to The Blueprint way">#</a>The Blueprint way</h3>
 <p>Steps 1–4 are the Blueprint equivalent: <code>BPI_Interactable</code> declares <code>Interact(Instigator: Actor)</code>; <code>BP_Interactable</code> implements it, checks <code>bCanInteract</code>, calls <code>OnInteracted</code>, then the overridable <code>Activate</code>; <code>BP_Door</code> overrides <code>Activate</code> with <code>DoorTimeline</code>; and the character's trace checks <strong>Does Implement Interface</strong> before sending <code>Interact</code>.</p>
-
-</div></div>
 <h2 id="pitfalls-and-checklist"><a class="heading-anchor" href="#pitfalls-and-checklist" aria-label="Link to Pitfalls and checklist">#</a>Pitfalls and checklist</h2>
 <ul>
 <li><strong>Trace never hits:</strong> <code>InteractionBox</code> is not set to block <strong>Visibility</strong>, is too small, or the trace range is wrong. Draw the trace while testing.</li>
@@ -669,7 +665,7 @@ FHitResult Hit;
   <path d="M8 5h13" />
   <path d="M8 12h13" />
   <path d="M8 19h13" /></svg> On this page</div>
-  <ul class="toc-list"><li class="toc-h2"><a href="#1-create-the-bpi-interactable-interface" data-toc-link="1-create-the-bpi-interactable-interface">1. Create the BPI_Interactable interface</a></li><li class="toc-h2"><a href="#2-build-the-bp-interactable-base-actor" data-toc-link="2-build-the-bp-interactable-base-actor">2. Build the BP_Interactable base actor</a></li><li class="toc-h2"><a href="#3-create-bp-door-as-a-child-blueprint" data-toc-link="3-create-bp-door-as-a-child-blueprint">3. Create BP_Door as a child Blueprint</a></li><li class="toc-h2"><a href="#4-add-the-interaction-trace-to-the-character" data-toc-link="4-add-the-interaction-trace-to-the-character">4. Add the interaction trace to the character</a></li><li class="toc-h2"><a href="#5-notify-other-actors-with-oninteracted" data-toc-link="5-notify-other-actors-with-oninteracted">5. Notify other actors with OnInteracted</a></li><li class="toc-h2"><a href="#6-test-the-system" data-toc-link="6-test-the-system">6. Test the system</a></li><li class="toc-h2"><a href="#the-same-system-in-c" data-toc-link="the-same-system-in-c">The same system in C++</a></li><li class="toc-h2"><a href="#pitfalls-and-checklist" data-toc-link="pitfalls-and-checklist">Pitfalls and checklist</a></li></ul>
+  <ul class="toc-list"><li class="toc-h2"><a href="#1-create-the-bpi-interactable-interface" data-toc-link="1-create-the-bpi-interactable-interface">1. Create the BPI_Interactable interface</a></li><li class="toc-h2"><a href="#2-build-the-bp-interactable-base-actor" data-toc-link="2-build-the-bp-interactable-base-actor">2. Build the BP_Interactable base actor</a></li><li class="toc-h2"><a href="#3-create-bp-door-as-a-child-blueprint" data-toc-link="3-create-bp-door-as-a-child-blueprint">3. Create BP_Door as a child Blueprint</a></li><li class="toc-h2"><a href="#4-add-the-interaction-trace-to-the-character" data-toc-link="4-add-the-interaction-trace-to-the-character">4. Add the interaction trace to the character</a></li><li class="toc-h2"><a href="#5-notify-other-actors-with-oninteracted" data-toc-link="5-notify-other-actors-with-oninteracted">5. Notify other actors with OnInteracted</a></li><li class="toc-h2"><a href="#6-test-the-system" data-toc-link="6-test-the-system">6. Test the system</a></li><li class="toc-h2"><a href="#the-same-system-in-c-and-blueprint" data-toc-link="the-same-system-in-c-and-blueprint">The same system in C++ and Blueprint</a></li><li class="toc-h3"><a href="#the-c-way" data-toc-link="the-c-way">The C++ way</a></li><li class="toc-h3"><a href="#the-blueprint-way" data-toc-link="the-blueprint-way">The Blueprint way</a></li><li class="toc-h2"><a href="#pitfalls-and-checklist" data-toc-link="pitfalls-and-checklist">Pitfalls and checklist</a></li></ul>
   <div class="toc-progress">
     <strong>Reading progress</strong>
     <span id="toc-progress-label">0%</span>

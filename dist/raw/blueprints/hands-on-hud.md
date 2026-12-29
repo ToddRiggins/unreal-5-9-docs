@@ -4,7 +4,7 @@
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/blueprints/hands-on-hud/
 Section: Blueprints
-Updated: 2026-12-17
+Updated: 2026-12-28
 
 This hands-on walkthrough adapts Epic's UMG UI Designer Quick Start: you will build a HUD with health and energy bars, an ammo counter that appears when the character picks up a rifle, and a working connection between the widgets and the character's variables. Everything is done with **Widget Blueprints** (UMG); the final section shows the equivalent structure in C++.
 
@@ -203,10 +203,12 @@ A binding function runs whenever UMG refreshes the widget, so keep bindings tiny
 
 Press **Play** (<kbd>Alt</kbd>+<kbd>P</kbd>). The health and energy bars appear upper-left at full. Jump (<kbd>Space</kbd>) to drain energy, press <kbd>F</kbd> to drain health, pick up the rifle to add the ammo counter, fire to decrement ammo, and press <kbd>R</kbd> to reload. If a bar does not move, check the cast and `My Character` validity; if the ammo widget never appears, verify the overlap wiring in `BP_Rifle`.
 
-## The same HUD in C++
+## The same HUD in C++ and Blueprint
 
-:::tabs
-:::tab C++
+### The C++ way
+
+**`MyHUDWidget.h`**
+
 ```cpp
 // MyHUDWidget.h
 #pragma once
@@ -237,6 +239,8 @@ protected:
     TObjectPtr<UTextBlock> AmmoText;
 };
 ```
+
+**`MyHUDWidget.cpp`**
 
 ```cpp
 // MyHUDWidget.cpp
@@ -278,11 +282,10 @@ void AMyCharacter::BeginPlay()
 }
 ```
 Create a Widget Blueprint whose **Parent Class** is `UMyHUDWidget` and name its widgets `HealthBar`, `EnergyBar`, and `AmmoText`; `BindWidget` links them by name at compile time. Add `"UMG"` to `PublicDependencyModuleNames` in `Build.cs` (plus `"Slate"` and `"SlateCore"` if you build Slate widgets directly).
-:::
-:::tab Blueprint
+
+### The Blueprint way
+
 The Blueprint version of the same architecture is what Steps 3–6 built: `Event Begin Play` creates the widget and adds it to the viewport; `Event Construct` finds the character; each widget's **Bind** function returns a value for the text or percent. The Blueprint equivalent of `NativeConstruct` is **Event Construct**, and the equivalent of `BindWidget` is selecting the widget in the Designer and using the **Bind** dropdowns on its properties.
-:::
-:::
 
 ## Pitfalls and checklist
 

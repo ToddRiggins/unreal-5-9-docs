@@ -5,7 +5,7 @@ section: world
 order: 4
 level: Intermediate
 tags: [instancing, ism, hism, large-world-coordinates, performance, nanite, world-partition]
-updated: "2026-12-17"
+updated: "2026-12-28"
 official:
   - title: "Instanced Static Mesh Component in Unreal Engine"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/instanced-static-mesh-component-in-unreal-engine?application_version=5.9"
@@ -50,8 +50,8 @@ When you batch multiple unique static meshes in one Actor, Unreal creates one IS
 
 ## Driving ISM components from code
 
-:::tabs
-:::tab C++
+### The C++ way
+
 `UInstancedStaticMeshComponent` is in the Engine module (`#include "Components/InstancedStaticMeshComponent.h"`). Key Blueprint-callable API in 5.9:
 
 | Method | Notes |
@@ -66,6 +66,8 @@ When you batch multiple unique static meshes in one Actor, Unreal creates one IS
 | `void SetCullDistances(int32 StartCullDistance, int32 EndCullDistance)` | Per-component cull/fade distances; `PreAllocateInstancesMemory` reserves memory before batch adds |
 
 For runtime instances that live across removals, the ID-based API (`AddInstanceById`, `AddInstancesById`, `SetCustomDataValueById`, `UpdateInstanceTransformById`, `RemoveInstancesById`) returns `FPrimitiveInstanceId` handles that stay valid as the backing array changes.
+
+**`MyPropScatterComponent.h`**
 
 ```cpp
 // MyPropScatterComponent.h
@@ -87,6 +89,8 @@ public:
     void ScatterAlongLine(const FVector& Start, const FVector& End, int32 Count, int32 Seed);
 };
 ```
+
+**`MyPropScatterComponent.cpp`**
 
 ```cpp
 // MyPropScatterComponent.cpp
@@ -129,16 +133,15 @@ void UMyPropScatterComponent::ScatterAlongLine(const FVector& Start, const FVect
 ```
 
 Prefer `AddInstances` and `BatchUpdateInstancesTransforms` over loops of single-instance calls for large sets, and avoid structural changes inside `Tick`.
-:::
-:::tab Blueprint
+
+### The Blueprint way
+
 Add an **Instanced Static Mesh** or **Hierarchical Instanced Static Mesh** component to a Blueprint Actor, assign the **Static Mesh**, then:
 
 1. Call **Add Instance** (enable **World Space** for world transforms) or **Add Instances**, keeping returned indices if you need to update or remove instances later.
 2. Call **Set Num Custom Data Floats** before **Set Custom Data Value**.
 3. Use **Update Instance Transform** / **Batch Update Instances Transforms** for movement and **Remove Instance** / **Clear Instances** to delete.
 4. Use **Get Instance Count**, **Is Valid Instance**, and **Set Cull Distances** for bookkeeping and fading.
-:::
-:::
 
 ## Custom data and materials
 

@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="../../../assets/css/site.css?v=bf7274b0">
 
 </head>
-<body data-search-v="6a4d8371" data-page="doc" data-root="../../../">
+<body data-search-v="e954b882" data-page="doc" data-root="../../../">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar">
   <div class="topbar-inner">
@@ -383,12 +383,12 @@
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 1,923 words</span>
+  <path d="M16 17H8" /></svg> 1,929 words</span>
       <span class="meta-pill">Intermediate</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
   <rect x="3" y="3" width="18" height="18" rx="2" />
-  <path d="M3 9h18" /></svg> Updated 2026-12-17</span>
+  <path d="M3 9h18" /></svg> Updated 2026-12-28</span>
       <button class="copy-md-btn" type="button" data-copy-md="../../../raw/audio-ui/viewmodel-commonui.md" title="Copy this guide as clean Markdown for AI tools"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
   <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg> <span>Copy as Markdown</span></button>
       <button class="copy-md-btn report-btn" type="button" data-report-open data-guide-title="UMG ViewModel &amp; In-World Widgets in 5.9" data-guide-url="https://toddriggins.github.io/unreal-5-9-docs/dist/docs/audio-ui/viewmodel-commonui/" title="Report outdated info or suggest an edit for this guide" aria-haspopup="dialog"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" />
@@ -403,22 +403,8 @@
 <h2 id="how-mvvm-works"><a class="heading-anchor" href="#how-mvvm-works" aria-label="Link to How MVVM works">#</a>How MVVM works</h2>
 <p>Instead of binding a health bar's Percent to a character getter that polls every frame, a Viewmodel holds <code>CurrentHealth</code> and <code>MaxHealth</code>, marks them as field notifications, and broadcasts when they change. Bound widgets update only then — event-driven UI without hand-written plumbing. Viewmodels also act as the manifest of variables and derived functions the UI needs and the channel between UI and application. Enable <strong>Edit → Plugins → UMG Viewmodel</strong>; in C++, add <code>"ModelViewViewModel"</code> to your module dependencies.</p>
 <h2 id="create-a-viewmodel"><a class="heading-anchor" href="#create-a-viewmodel" aria-label="Link to Create a Viewmodel">#</a>Create a Viewmodel</h2>
-<div class="tabs" data-tabs="tabs-0"><div class="tab-list" role="tablist" aria-label="Choose a workflow"><button class="tab-btn" type="button" role="tab" id="tabs-0-tab-0" aria-controls="tabs-0-panel-0" aria-selected="true" data-tab-btn=""><svg class="icon tab-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"></rect>
-  <path d="M7 11v4a2 2 0 0 0 2 2h4"></path>
-  <rect width="8" height="8" x="13" y="13" rx="2"></rect></svg>Blueprint</button><button class="tab-btn" type="button" role="tab" id="tabs-0-tab-1" aria-controls="tabs-0-panel-1" aria-selected="false" data-tab-btn=""><svg class="icon tab-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"></path>
-  <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"></path></svg>C++</button></div><div class="tab-panel" role="tabpanel" id="tabs-0-panel-0" aria-labelledby="tabs-0-tab-0" data-tab-panel="">
-<ol class="steps-list">
-<li>Create a Blueprint class deriving from <strong>MVVMViewModelBase</strong> (listed as <strong>MVVM Base Viewmodel</strong>).</li>
-<li>Add variables such as <code>CurrentHealth</code> and <code>MaxHealth</code>.</li>
-<li>Click the <strong>bell icon</strong> beside each variable to mark it <strong>FieldNotify</strong>. Its set node becomes <strong>Set With Broadcast</strong>.</li>
-<li>Optionally add derived getter functions: a FieldNotify function must be pure, const, take no inputs, and return one value.</li>
-<li>To trigger other notifications from a variable, select the FieldNotify variable, open the dropdown beside <strong>Field Notify</strong>, and check the fields/functions it should trigger (for example <code>CurrentHealth</code> triggering <code>GetHealthPercent</code>).</li>
-<li>Add Setter functions so gameplay updates notify derived values correctly.</li>
-</ol>
-
-
-</div>
-<div class="tab-panel" role="tabpanel" id="tabs-0-panel-1" aria-labelledby="tabs-0-tab-1" data-tab-panel="" hidden="">
+<h3 id="the-c-way"><a class="heading-anchor" href="#the-c-way" aria-label="Link to The C++ way">#</a>The C++ way</h3>
+<p><strong><code>VMCharacterHealth.h</code></strong></p>
 <div class="code-block"><div class="cb-head"><span class="cb-lang">C++</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-cpp"><span class="hljs-comment">// VMCharacterHealth.h</span>
 <span class="hljs-meta">#<span class="hljs-keyword">pragma</span> once</span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"CoreMinimal.h"</span></span>
@@ -445,6 +431,7 @@
     <span class="hljs-built_in">UFUNCTION</span>(BlueprintPure, FieldNotify)
     <span class="hljs-function"><span class="hljs-type">float</span> <span class="hljs-title">GetHealthPercent</span><span class="hljs-params">()</span> <span class="hljs-type">const</span></span>;
 };</code></pre></div>
+<p><strong><code>VMCharacterHealth.cpp</code></strong></p>
 <div class="code-block"><div class="cb-head"><span class="cb-lang">C++</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-cpp"><span class="hljs-comment">// VMCharacterHealth.cpp</span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"VMCharacterHealth.h"</span></span>
 
@@ -469,8 +456,16 @@
     <span class="hljs-keyword">return</span> MaxHealth != <span class="hljs-number">0</span> ? <span class="hljs-keyword">static_cast</span>&lt;<span class="hljs-type">float</span>&gt;(CurrentHealth) / <span class="hljs-keyword">static_cast</span>&lt;<span class="hljs-type">float</span>&gt;(MaxHealth) : <span class="hljs-number">0.0f</span>;
 }</code></pre></div>
 <p><code>FieldNotify</code> exposes a property to the notification system. <code>Setter</code>/<code>Getter</code> use <code>SetMember</code>/<code>GetMember</code> accessors (or a custom name via <code>Setter="Name"</code>). Keep properties protected/private, make custom getters <code>const</code>, and do not mark custom setters/getters as <code>UFUNCTION</code> — the property already supplies Blueprint nodes. C++ must call <code>UE_MVVM_SET_PROPERTY_VALUE</code> or <code>UE_MVVM_BROADCAST_FIELD_VALUE_CHANGED</code> explicitly.</p>
+<h3 id="the-blueprint-way"><a class="heading-anchor" href="#the-blueprint-way" aria-label="Link to The Blueprint way">#</a>The Blueprint way</h3>
+<ol class="steps-list">
+<li>Create a Blueprint class deriving from <strong>MVVMViewModelBase</strong> (listed as <strong>MVVM Base Viewmodel</strong>).</li>
+<li>Add variables such as <code>CurrentHealth</code> and <code>MaxHealth</code>.</li>
+<li>Click the <strong>bell icon</strong> beside each variable to mark it <strong>FieldNotify</strong>. Its set node becomes <strong>Set With Broadcast</strong>.</li>
+<li>Optionally add derived getter functions: a FieldNotify function must be pure, const, take no inputs, and return one value.</li>
+<li>To trigger other notifications from a variable, select the FieldNotify variable, open the dropdown beside <strong>Field Notify</strong>, and check the fields/functions it should trigger (for example <code>CurrentHealth</code> triggering <code>GetHealthPercent</code>).</li>
+<li>Add Setter functions so gameplay updates notify derived values correctly.</li>
+</ol>
 
-</div></div>
 <p>Properties without <code>FieldNotify</code> can only use <strong>One Time</strong> bindings. Use a <code>UFUNCTION(BlueprintPure, FieldNotify)</code> function for derived values such as percentages or formatted text, and notify it when its inputs change.</p>
 <h2 id="add-a-viewmodel-to-a-widget"><a class="heading-anchor" href="#add-a-viewmodel-to-a-widget" aria-label="Link to Add a Viewmodel to a widget">#</a>Add a Viewmodel to a widget</h2>
 <p>In the Designer, open <strong>Window → Viewmodels</strong>, click <strong>+ Viewmodel</strong>, choose the class, and click <strong>Select</strong>. Choose a <strong>Creation Type</strong>:</p>
@@ -665,7 +660,7 @@ WidgetComp-&gt;<span class="hljs-built_in">SetOutputDepthAndVelocity</span>(<spa
   <path d="M8 5h13" />
   <path d="M8 12h13" />
   <path d="M8 19h13" /></svg> On this page</div>
-  <ul class="toc-list"><li class="toc-h2"><a href="#how-mvvm-works" data-toc-link="how-mvvm-works">How MVVM works</a></li><li class="toc-h2"><a href="#create-a-viewmodel" data-toc-link="create-a-viewmodel">Create a Viewmodel</a></li><li class="toc-h2"><a href="#add-a-viewmodel-to-a-widget" data-toc-link="add-a-viewmodel-to-a-widget">Add a Viewmodel to a widget</a></li><li class="toc-h2"><a href="#view-bindings-and-conversion-functions" data-toc-link="view-bindings-and-conversion-functions">View Bindings and conversion functions</a></li><li class="toc-h2"><a href="#5-9-viewmodels-and-in-world-widgets" data-toc-link="5-9-viewmodels-and-in-world-widgets">5.9: Viewmodels and in-world widgets</a></li><li class="toc-h2"><a href="#common-ui-input-routing-in-5-9-beta" data-toc-link="common-ui-input-routing-in-5-9-beta">Common UI input routing in 5.9 (Beta)</a></li><li class="toc-h2"><a href="#workflow-and-limitations" data-toc-link="workflow-and-limitations">Workflow and limitations</a></li><li class="toc-h2"><a href="#where-to-go-next" data-toc-link="where-to-go-next">Where to go next</a></li></ul>
+  <ul class="toc-list"><li class="toc-h2"><a href="#how-mvvm-works" data-toc-link="how-mvvm-works">How MVVM works</a></li><li class="toc-h2"><a href="#create-a-viewmodel" data-toc-link="create-a-viewmodel">Create a Viewmodel</a></li><li class="toc-h3"><a href="#the-c-way" data-toc-link="the-c-way">The C++ way</a></li><li class="toc-h3"><a href="#the-blueprint-way" data-toc-link="the-blueprint-way">The Blueprint way</a></li><li class="toc-h2"><a href="#add-a-viewmodel-to-a-widget" data-toc-link="add-a-viewmodel-to-a-widget">Add a Viewmodel to a widget</a></li><li class="toc-h2"><a href="#view-bindings-and-conversion-functions" data-toc-link="view-bindings-and-conversion-functions">View Bindings and conversion functions</a></li><li class="toc-h2"><a href="#5-9-viewmodels-and-in-world-widgets" data-toc-link="5-9-viewmodels-and-in-world-widgets">5.9: Viewmodels and in-world widgets</a></li><li class="toc-h2"><a href="#common-ui-input-routing-in-5-9-beta" data-toc-link="common-ui-input-routing-in-5-9-beta">Common UI input routing in 5.9 (Beta)</a></li><li class="toc-h2"><a href="#workflow-and-limitations" data-toc-link="workflow-and-limitations">Workflow and limitations</a></li><li class="toc-h2"><a href="#where-to-go-next" data-toc-link="where-to-go-next">Where to go next</a></li></ul>
   <div class="toc-progress">
     <strong>Reading progress</strong>
     <span id="toc-progress-label">0%</span>

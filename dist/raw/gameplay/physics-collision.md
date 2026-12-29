@@ -4,7 +4,7 @@
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/physics-collision/
 Section: Gameplay Systems
-Updated: 2026-12-17
+Updated: 2026-12-28
 
 Collision in Unreal Engine is built on layers: every primitive component has an **object type**, a set of **responses** to every collision channel, a **collision enabled** mode, and a representation in the physics scene. Two things then become possible: **queries** (traces, sweeps, overlaps) asking the world what is at a point, and **simulation** (rigid bodies, constraints, forces) where Chaos moves objects and reports contacts.
 
@@ -71,8 +71,8 @@ The `UWorld` query functions (all verified in 5.9 `World.h`):
 
 `FCollisionQueryParams` carries the query context: trace tag, `bTraceComplex`, `bReturnPhysicalMaterial`, and ignored actors (`AddIgnoredActor(this)`, `AddIgnoredActors(...)`). `FCollisionShape::MakeSphere(Radius)`, `MakeBox(HalfExtent)`, and `MakeCapsule(Radius, HalfHeight)` build shapes for sweeps/overlaps.
 
-:::tabs
-:::tab C++
+### The C++ way
+
 ```cpp
 #include "Engine/World.h"
 #include "CollisionQueryParams.h"
@@ -124,16 +124,15 @@ void AMyActor::FindNearbyTargets(const FVector& Origin)
     }
 }
 ```
-:::
-:::tab Blueprint
+
+### The Blueprint way
+
 1. On the **Event Graph**, drag off a world context and search for the trace node you need: **Line Trace By Channel**, **Line Trace Multi By Channel**, **Sphere Trace By Channel**, **Box Trace By Channel**, **Capsule Trace By Channel**, or the **... Trace For Objects** variants.
 2. Set **Start** and **End** (or spawn location + direction multiplied by distance), choose the **Trace Channel** (or object types for the *For Objects* variants), and enable **Trace Complex** only if you need per-poly hits.
 3. Add **self** to **Actors to Ignore** for the common "ignore myself" case.
 4. Set **Draw Debug Type** to `For Duration` / `Persistent` while tuning, then set it back to `None` for shipping.
 5. For overlaps, use **Sphere Overlap Actors**, **Box Overlap Actors**, **Capsule Overlap Components**, or **Component Overlap Actors/Components**; these take filter classes and object-type arrays.
 6. Use the out `Out Hit` pins: `Hit Actor`, `Hit Component`, `Impact Point`, `Impact Normal`, `Bone Name`, `Phys Material`.
-:::
-:::
 
 ```blueprint
 {

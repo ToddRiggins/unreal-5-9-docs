@@ -4,7 +4,7 @@
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/rendering/materials/
 Section: Rendering & VFX
-Updated: 2026-12-18
+Updated: 2026-12-28
 
 A **Material** defines how a surface interacts with light: color, reflectivity, roughness, bumpiness, transparency, emission, and vertex effects. Materials are node graphs in the **Material Editor**, compiled into shaders per platform and feature combination. UE 5.9 keeps the classic PBR workflow and offers **Substrate**, a modular BSDF framework that replaces fixed shading models and blend modes with layered closures. Substrate is opt-in and marked Beta in the 5.9 docs.
 
@@ -112,15 +112,10 @@ The standard workflow is one master **Material** with parameters (Scalar Paramet
 }
 ```
 
-### Blueprint: runtime material instance
+### Runtime material instance
 
-:::tabs
-:::tab Blueprint
-1. On the mesh component, use **Create Dynamic Material Instance** (or `UKismetMaterialLibrary` -> **Create Dynamic Material Instance**) with the parent material and optional name.
-2. Call **Set Scalar Parameter Value** and **Set Vector Parameter Value** on the returned dynamic instance, using the exact parameter names from the Material.
-3. The mesh component version already applies the new instance to that material slot, so no extra step is needed. Only the `UKismetMaterialLibrary` version needs **Set Material** on the mesh component afterward.
-:::
-:::tab C++
+#### The C++ way
+
 ```cpp
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Materials/MaterialInterface.h"
@@ -135,8 +130,14 @@ if (MID)
     MeshComponent->SetMaterial(0, MID);
 }
 ```
-:::
-:::
+
+`UMaterialInstanceDynamic::Create` is declared as `Create(UMaterialInterface* ParentMaterial, UObject* InOuter, FName Name = NAME_None)`. `SetScalarParameterValue` and `SetVectorParameterValue` are Blueprint-callable and take an `FName` matching the parameter's name. Keep a `UPROPERTY` reference to the MID (or assign it to the mesh) so garbage collection does not reclaim it. Build.cs only needs `Core`, `CoreUObject`, and `Engine`.
+
+#### The Blueprint way
+
+1. On the mesh component, use **Create Dynamic Material Instance** (or `UKismetMaterialLibrary` -> **Create Dynamic Material Instance**) with the parent material and optional name.
+2. Call **Set Scalar Parameter Value** and **Set Vector Parameter Value** on the returned dynamic instance, using the exact parameter names from the Material.
+3. The mesh component version already applies the new instance to that material slot, so no extra step is needed. Only the `UKismetMaterialLibrary` version needs **Set Material** on the mesh component afterward.
 
 ```blueprint
 {
@@ -167,8 +168,6 @@ if (MID)
   ]
 }
 ```
-
-`UMaterialInstanceDynamic::Create` is declared as `Create(UMaterialInterface* ParentMaterial, UObject* InOuter, FName Name = NAME_None)`. `SetScalarParameterValue` and `SetVectorParameterValue` are Blueprint-callable and take an `FName` matching the parameter's name. Keep a `UPROPERTY` reference to the MID (or assign it to the mesh) so garbage collection does not reclaim it. Build.cs only needs `Core`, `CoreUObject`, and `Engine`.
 
 ## Custom HLSL
 

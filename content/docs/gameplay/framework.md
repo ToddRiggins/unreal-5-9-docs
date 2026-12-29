@@ -5,7 +5,7 @@ section: gameplay
 order: 1
 level: Intermediate
 tags: [gameplay-framework, gamemode, gameinstance, player-controller, architecture]
-updated: "2026-12-17"
+updated: "2026-12-28"
 official:
   - title: "Gameplay Framework in Unreal Engine"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-framework-in-unreal-engine?application_version=5.9"
@@ -120,8 +120,10 @@ If `DefaultPawnClass` is left as `None`, the controller spawns without a pawn an
 
 ## C++ and Blueprint versions
 
-:::tabs
-:::tab C++
+### The C++ way
+
+**`MyGameMode.h`**
+
 ```cpp
 // MyGameMode.h
 #pragma once
@@ -141,6 +143,8 @@ public:
     virtual void InitGame(const FString& MapName, const FString& Options, FString& ErrorMessage) override;
 };
 ```
+
+**`MyGameMode.cpp`**
 
 ```cpp
 // MyGameMode.cpp
@@ -166,15 +170,14 @@ void AMyGameMode::InitGame(const FString& MapName, const FString& Options, FStri
     UE_LOG(LogTemp, Log, TEXT("Starting match on %s"), *MapName);
 }
 ```
-:::
-:::tab Blueprint
+
+### The Blueprint way
+
 1. In the Content Browser, right-click your C++ GameMode (or `GameMode Base`) and choose **Create Blueprint Class based on...**. Name it `BP_MyGameMode`.
 2. Open it and select **Class Defaults** in the toolbar.
 3. Under **Classes**, set *Default Pawn Class*, *Player Controller Class*, *Game State Class*, *Player State Class*, and *HUD Class* to your Blueprint or C++ classes.
 4. Assign it in **Edit > Project Settings > Maps & Modes > Default GameMode**, or per level in **Window > World Settings > GameMode Override**.
 5. Override the **BeginPlay**, **PostLogin**, or **OnPostLogin** events in the Blueprint's Event Graph for match setup.
-:::
-:::
 
 ### Persistent state with GameInstance and subsystems
 

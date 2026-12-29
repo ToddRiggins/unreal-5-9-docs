@@ -5,7 +5,7 @@ section: audio-ui
 order: 1
 level: Intermediate
 tags: [audio, audio-mixer, sound-cue, audio-modulation, quartz, audio-analysis, cpp]
-updated: "2026-12-17"
+updated: "2026-12-28"
 official:
   - title: "Audio in Unreal Engine 5"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/audio-in-unreal-engine-5?application_version=5.9"
@@ -60,8 +60,8 @@ Each source passes built-in high/low-pass filters (for distance filtering and oc
 
 Use **PlaySound** for fire-and-forget one-shots and **SpawnSound/CreateSound** when you need an audio component for parameters, stopping, or attachment.
 
-:::tabs
-:::tab C++
+### The C++ way
+
 ```cpp
 // MyCharacter.h: UPROPERTY(EditAnywhere) TObjectPtr<USoundBase> FireSound, WindLoop;
 //                   UPROPERTY(Transient) TObjectPtr<UAudioComponent> WindComponent;
@@ -85,15 +85,14 @@ void AMyCharacter::BeginPlay()
 }
 ```
 Include `Kismet/GameplayStatics.h` and `Components/AudioComponent.h`. These calls need only the `Engine` module; add `"AudioMixer"` when including Quartz headers.
-:::
-:::tab Blueprint
+
+### The Blueprint way
+
 :::steps
 1. On **Event Begin Play**, add **Spawn Sound 2D** (or **Spawn Sound Attached** for 3D loops). Set **Sound** to your asset.
 2. For an uncontrolled one-shot, use **Play Sound 2D** or **Play Sound at Location** instead.
 3. Drag off the returned **Return Value** and add **Set Float Parameter (Audio)** with the Graph Input name, or **Execute Trigger Parameter** for a Trigger input.
 4. Store the component in a variable if other Blueprints must adjust it later.
-:::
-:::
 :::
 
 ```blueprint

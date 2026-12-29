@@ -4,7 +4,7 @@
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/animation/overview/
 Section: Animation & Film
-Updated: 2026-12-17
+Updated: 2026-12-28
 
 Unreal Engine's animation system is a chain of assets that turn a skinned mesh into moving character. A **Skeleton** defines the bone hierarchy, a **Skeletal Mesh** binds geometry and skin weights to that hierarchy, **Animation Sequences** store bone, curve, and notify data, and an **Animation Blueprint** evaluates those clips at runtime into a final pose. Sequencer and Control Rig add authoring and cinematics on top.
 
@@ -54,8 +54,8 @@ An Animation Blueprint is assigned to a Skeletal Mesh component: set **Animation
 
 For runtime logic, an AnimBP compiles into a `UAnimInstance` subclass. C++ overrides the native update hooks; Blueprint overrides the matching events.
 
-:::tabs
-:::tab C++
+### The C++ way
+
 ```cpp
 // Assign an Animation Blueprint class to a Skeletal Mesh component.
 USkeletalMeshComponent* MeshComp = GetMesh();
@@ -68,14 +68,13 @@ if (UAnimInstance* Anim = MeshComp->GetAnimInstance())
     Anim->Montage_Play(AttackMontage, 1.0f);
 }
 ```
-:::
-:::tab Blueprint
+
+### The Blueprint way
+
 1. Select the character's **Mesh** component.
 2. Under **Animation**, set **Animation Mode** to **Use Animation Blueprint**.
 3. Set **Anim Class** to your Animation Blueprint asset.
 4. Call **Play Anim Montage** (or **Play Montage**) from a character Blueprint to trigger an action.
-:::
-:::
 
 ```blueprint
 {

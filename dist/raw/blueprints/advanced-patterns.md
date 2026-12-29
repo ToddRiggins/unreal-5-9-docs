@@ -4,7 +4,7 @@
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/blueprints/advanced-patterns/
 Section: Blueprints
-Updated: 2026-12-17
+Updated: 2026-12-28
 
 Advanced Blueprint work is mostly architecture: keeping actors small, decoupling systems with interfaces and events, loading content on demand, and not running logic every frame. This page covers patterns that keep Blueprint projects maintainable and fast, plus the replication, profiling, and debugging basics needed beyond the prototype stage.
 
@@ -28,8 +28,8 @@ Components also simplify replication and testing: each owns its replicated state
 
 An interface lets a trace hit, trigger volume, or AI call `Interact`, `TakeDamage`, or `Collect` without knowing whether the target is a door, chest, NPC, or destructible. The caller depends on the contract, not the class.
 
-:::tabs
-:::tab C++
+### The C++ way
+
 ```cpp
 // Interactable.h
 #pragma once
@@ -81,14 +81,15 @@ if (AActor* HitActor = Hit.GetActor())
     }
 }
 ```
-:::
-:::tab Blueprint
+
+Two C++ rules matter with Blueprints. Mark the interface `UINTERFACE(MinimalAPI, Blueprintable)` so Blueprint classes can implement it. And because Blueprint classes implementing a C++ interface do not contain the C++ interface subobject, `Cast<IInteractable>` fails for them — always use the generated `Execute_` wrapper (and `Implements<UInteractable>()` for checks). See [Interfaces in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/interfaces-in-unreal-engine?application_version=5.9).
+
+### The Blueprint way
+
 1. Create a **Blueprint Interface** asset named `BPI_Interactable` and add a function `Interact` with an `Instigator` input of type **Actor**. Interface assets cannot hold variables, components, or graphs.
 2. Open the implementing Blueprint (for example `BP_Door`), go to **Class Settings → Interfaces → Add**, and choose `BPI_Interactable`.
 3. Under **My Blueprint → Interfaces**, implement `Interact` and add the door logic to the resulting event.
 4. In the caller (for example the character's trace), take the hit actor and call **Does Implement Interface** with interface `BPI_Interactable`. If true, call the `Interact` interface message on the hit actor with `Instigator` set to `Self`.
-:::
-:::
 
 ```blueprint
 {
@@ -123,8 +124,6 @@ if (AActor* HitActor = Hit.GetActor())
   ]
 }
 ```
-
-Two C++ rules matter with Blueprints. Mark the interface `UINTERFACE(MinimalAPI, Blueprintable)` so Blueprint classes can implement it. And because Blueprint classes implementing a C++ interface do not contain the C++ interface subobject, `Cast<IInteractable>` fails for them — always use the generated `Execute_` wrapper (and `Implements<UInteractable>()` for checks). See [Interfaces in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/interfaces-in-unreal-engine?application_version=5.9).
 
 ## Event Dispatchers for UI and gameplay events
 

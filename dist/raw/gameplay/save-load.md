@@ -4,7 +4,7 @@
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/save-load/
 Section: Gameplay Systems
-Updated: 2026-12-17
+Updated: 2026-12-28
 
 Unreal Engine's built-in save system is deliberately small: you define a subclass of **`USaveGame`** that holds the data you want to keep, fill it from the current world, and hand it to `UGameplayStatics` to write to a named **slot**. Loading reverses the process and returns a populated `USaveGame` object you cast back to your class.
 
@@ -12,8 +12,8 @@ Because a save is just a serialized UObject, the hard part is deciding *what* to
 
 ## Creating a `USaveGame` class
 
-:::tabs
-:::tab C++
+### SaveGame class in C++
+
 ```cpp
 // MySaveGame.h
 #pragma once
@@ -52,14 +52,13 @@ public:
     TMap<FName, int32> InventoryCounts;
 };
 ```
-:::
-:::tab Blueprint
+
+### SaveGame class in Blueprint
+
 1. In the Content Browser, right-click and choose **Blueprint Class**.
 2. Expand **All Classes**, search for **SaveGame**, and create `BP_MySaveGame`.
 3. Open it: any variable you add in **My Blueprint** (with a type Blueprint can serialize — bool, int, float, string, name, text, vector/rotator/transform, structs, arrays, maps, sets, object/class references) is saved when the SaveGame object is serialized. Mark transient runtime-only variables with **Transient**.
 4. Save and compile.
-:::
-:::
 
 Keep slot names at the call site rather than inside the class so one save class can serve autosaves, manual slots, and profile data.
 
@@ -98,8 +97,8 @@ Keep slot names at the call site rather than inside the class so one save class 
 
 ## Saving and loading a slot
 
-:::tabs
-:::tab C++
+### Saving and loading in C++
+
 ```cpp
 #include "Kismet/GameplayStatics.h"
 #include "MySaveGame.h"
@@ -145,15 +144,14 @@ void UMySaveService::LoadGame(int32 UserIndex)
 ```
 
 For large worlds or autosaves, prefer `AsyncSaveGameToSlot` (write the data on a background thread to avoid a frame hitch); use `SaveGameToSlot` for small saves while paused or in a menu. Epic's docs recommend async for anything large or for autosaves during gameplay.
-:::
-:::tab Blueprint
+
+### Saving and loading in Blueprint
+
 1. **Save:** construct the save object with **Create Save Game Object** (Class = `BP_MySaveGame`), set its variables, then call **Save Game to Slot** (Save Game Object, Slot Name, User Index). For non-blocking writes, use **Async Save Game to Slot** and bind its completed event.
 2. **Check:** call **Does Save Game Exist** before showing a Continue button.
 3. **Load:** call **Load Game from Slot** (Slot Name, User Index), cast the returned SaveGame object to `BP_MySaveGame`, and copy its variables into your GameInstance, PlayerController, or character.
 4. **Delete:** call **Delete Game in Slot** to wipe a slot.
 5. The async load node is **Async Load Game from Slot**; its completed pin delivers the loaded SaveGame object, which you cast exactly as in the synchronous path.
-:::
-:::
 
 ```blueprint
 {
