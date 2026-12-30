@@ -6,7 +6,7 @@ section: tutorials
 order: 1
 level: Beginner–Intermediate
 tags: [tetris, tutorial, cpp, umg, gui, enhanced-input, instanced-static-mesh, blueprints, mini-game]
-updated: "2026-12-29"
+updated: "2026-12-30"
 badge: "Hands-On Project"
 official:
   - title: "UMG UI Designer Quick Start Guide"
@@ -18,6 +18,8 @@ official:
 ---
 
 This hands-on tutorial walks you through building a **complete, playable Tetris game in Unreal Engine 5.9** from a blank C++ project to a polished playable build. It is written **C++-first** with clean, modern UE 5.9 architecture, an **extra-thorough deep dive into Unreal's UMG GUI workflow** (Slots, Anchors, Alignment, `BindWidget`, a live 4×4 Next Piece grid, and Input Modes), and **matching Blueprint node graphs** so both C++ and Blueprint learners can follow every step.
+
+![Playable 3D Tetris well in Unreal Engine 5.9 with colorful stacked tetrominoes, a falling cyan I-piece, and the top-right UMG HUD showing Score 316, Level 1, Lines 1, and the 4x4 Next Piece preview grid](media/tetris-preview.png "What you'll build: playable 3D Tetris in Unreal Engine 5.9 with a live UMG HUD and Next Piece grid")
 
 Every Unreal Engine class used below links directly into our [Class & Module Reference](../../../api/classes/index.html) so you can inspect method signatures, gotchas, and extra C++ snippets in one click.
 
