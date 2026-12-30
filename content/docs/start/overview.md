@@ -31,7 +31,7 @@ New to Unreal? Follow [Install & Set Up](doc:start/install-setup), [Editor Tour]
 | Engine version | **Unreal Engine 5.9.0** (local build `++UE5+Release-5.9`, changelist `61469031`) |
 | Release date | December 10, 2026 |
 | Primary sources | Epic Developer Community 5.9 docs and release notes, Epic’s release announcement, and the locally installed UE 5.9 engine |
-| Guides & diagrams | **94 guides** across **13 sections**, illustrated with **90 Unreal-style Blueprint node-graph SVGs** |
+| Guides & diagrams | **95 guides** across **13 sections**, illustrated with **90 Unreal-style Blueprint node-graph SVGs** |
 | Class & Module Reference | [**458 dedicated C++ class pages**](../../../api/classes/) across **70 engine modules** |
 | API Explorer | [**64,355 indexed classes, structs, enums, and interfaces**](../../../api/) parsed from the local UE 5.9 headers |
 | AI & offline ready | Full [`llms.txt`](../../../llms.txt) / [`llms-full.txt`](../../../llms-full.txt), **Copy as Markdown** on every page, an [RSS feed](../../../feed.xml), and an installable offline PWA |
