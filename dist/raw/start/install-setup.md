@@ -67,7 +67,7 @@ The experimental 5.9 web platform builds WebAssembly + WebGPU through the `Wasm`
 
 There is no Epic Games Launcher on Linux. Download the prebuilt Linux `.zip` from [unrealengine.com/en-US/linux](https://www.unrealengine.com/en-US/linux) (Epic account required) and unzip it, or build from source (`./Setup.sh && ./GenerateProjectFiles.sh && make`).
 
-1. **Compiler toolchain:** Unreal Engine 5.9 compiles Linux C++ with **Epic’s bundled v26 toolchain** (`clang++ 20.1.8`, target `x86_64-unknown-linux-gnu`, bundled `libc++`, Rocky Linux 8 sysroot). It does **not** use your system GCC or distro clang. On an Installed Build, run `Engine/Build/BatchFiles/Linux/SetupToolchain.sh` once to unpack it.
+1. **Compiler toolchain:** Unreal Engine 5.9 compiles Linux C++ with **Epic’s bundled v26 toolchain** (`clang++ 20.1.8`, target `x86_64-unknown-linux-gnu`, bundled `libc++`, Rocky Linux 8 sysroot). It does **not** use your system GCC or distro clang. The prebuilt Linux install already includes the unpacked v26 toolchain; source builds download it with `./Setup.sh`.
 2. **Graphics drivers:** Install NVIDIA proprietary driver **570+** or AMD Mesa RADV **24.2.8+** (**25.0.0+** recommended) for Vulkan rendering.
 3. **IDE:** Install **Visual Studio Code** (with the Microsoft C/C++ pack, C# extension, and an LLDB extension) or **JetBrains Rider**. For VS Code, generate workspace files with `Engine/Build/BatchFiles/Linux/GenerateProjectFiles.sh -vscode -project="/path/to/MyGame.uproject"`. Rider opens `.uproject` files directly.
 4. **Launch:** Run `Engine/Binaries/Linux/UnrealEditor` from a terminal.

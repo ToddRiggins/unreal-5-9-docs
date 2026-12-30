@@ -223,7 +223,7 @@ The experimental 5.9 web platform builds WebAssembly + WebGPU through the `Wasm`
 
 There is no Epic Games Launcher on Linux. Download the prebuilt Linux `.zip` from [unrealengine.com/en-US/linux](https://www.unrealengine.com/en-US/linux) (Epic account required) and unzip it, or build from source (`./Setup.sh && ./GenerateProjectFiles.sh && make`).
 
-1. **Compiler toolchain:** Unreal Engine 5.9 compiles Linux C++ with **Epic’s bundled v26 toolchain** (`clang++ 20.1.8`, target `x86_64-unknown-linux-gnu`, bundled `libc++`, Rocky Linux 8 sysroot). It does **not** use your system GCC or distro clang. On an Installed Build, run `Engine/Build/BatchFiles/Linux/SetupToolchain.sh` once to unpack it.
+1. **Compiler toolchain:** Unreal Engine 5.9 compiles Linux C++ with **Epic’s bundled v26 toolchain** (`clang++ 20.1.8`, target `x86_64-unknown-linux-gnu`, bundled `libc++`, Rocky Linux 8 sysroot). It does **not** use your system GCC or distro clang. The prebuilt Linux install already includes the unpacked v26 toolchain; source builds download it with `./Setup.sh`.
 2. **Graphics drivers:** Install NVIDIA proprietary driver **570+** or AMD Mesa RADV **24.2.8+** (**25.0.0+** recommended) for Vulkan rendering.
 3. **IDE:** Install **Visual Studio Code** (with the Microsoft C/C++ pack, C# extension, and an LLDB extension) or **JetBrains Rider**. For VS Code, generate workspace files with `Engine/Build/BatchFiles/Linux/GenerateProjectFiles.sh -vscode -project="/path/to/MyGame.uproject"`. Rider opens `.uproject` files directly.
 4. **Launch:** Run `Engine/Binaries/Linux/UnrealEditor` from a terminal.
@@ -9456,7 +9456,7 @@ Live Coding is enabled by default on **Windows** in 5.9 and is right for tweakin
 "$UE_ROOT/Engine/Build/BatchFiles/Linux/Build.sh" MyGameEditor Linux Development -Project="$HOME/Projects/MyGame/MyGame.uproject" -WaitMutex
 ```
 
-`Rebuild.sh` in the same folder cleans and compiles in one step. UBT compiles with Epic’s bundled **v26 toolchain (`clang++ 20.1.8`, `x86_64-unknown-linux-gnu`, bundled `libc++`, Rocky Linux 8 sysroot)**—not system GCC. To regenerate a VS Code workspace, run `"$UE_ROOT/Engine/Build/BatchFiles/Linux/GenerateProjectFiles.sh" -vscode -project="$HOME/Projects/MyGame/MyGame.uproject"`. Rider opens `.uproject` files directly. See [Unreal Engine 5.9 on Linux](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/linux-development/) for full setup and `BuildConfiguration.xml` paths.
+To rebuild from scratch, clean the target first, then build again with the same `Build.sh` command. UBT compiles with Epic’s bundled **v26 toolchain (`clang++ 20.1.8`, `x86_64-unknown-linux-gnu`, bundled `libc++`, Rocky Linux 8 sysroot)**—not system GCC. To regenerate a VS Code workspace, run `"$UE_ROOT/Engine/Build/BatchFiles/Linux/GenerateProjectFiles.sh" -vscode -project="$HOME/Projects/MyGame/MyGame.uproject"`. Rider opens `.uproject` files directly. See [Unreal Engine 5.9 on Linux](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/linux-development/) for full setup and `BuildConfiguration.xml` paths.
 
 :::warning Close the editor for structural builds
 While the editor runs it holds module DLLs open. A full build with the editor open fails to overwrite binaries or leaves the editor running old code. Save, close, build, and reopen for any header, module, plugin, or `Build.cs` change.
@@ -22573,13 +22573,9 @@ Epic's 5.9 Linux Development Requirements page specifies **v26 (`clang-20.1.8`)*
 
 ### Initialize and verify the toolchain
 
-For an Installed Build (or anytime you want to confirm the toolchain is unpacked and ready), run Epic's toolchain setup script:
+The prebuilt Linux install already includes the unpacked v26 toolchain, so there's nothing to set up. If you're using a source build, run `./Setup.sh` from the root of the engine directory to download and install the toolchain.
 
-```bash
-"$UE_ROOT/Engine/Build/BatchFiles/Linux/SetupToolchain.sh"
-```
-
-You can inspect the bundled compiler version directly from the unpacked toolchain directory under `Engine/Extras/ThirdPartyNotUE/SDKs/HostLinux/Linux_x64/`:
+Confirm that the bundled compiler is ready by printing its version directly from `Engine/Extras/ThirdPartyNotUE/SDKs/HostLinux/Linux_x64/`:
 
 ```bash
 "$UE_ROOT"/Engine/Extras/ThirdPartyNotUE/SDKs/HostLinux/Linux_x64/v26_clang-20.1.8-rockylinux8/x86_64-unknown-linux-gnu/bin/clang++ --version
@@ -22746,7 +22742,7 @@ If you test your game on both Windows and Linux, a few compiler and OS differenc
 | `undefined reference to` / `undefined symbol` at link time | Missing module in `Build.cs`, missing `MYMODULE_API`, or unimplemented method (clang equivalent of MSVC `LNK2019`) | Add the module to `Build.cs`, export the class with `MYMODULE_API`, or implement the method |
 | Vulkan device creation fails or editor crashes at launch | Missing/outdated GPU driver, Nouveau active, or insufficient VRAM | Install NVIDIA driver 570+ or AMD RADV 24.2.8+ (25.0.0+ rec); verify with `vulkaninfo --summary` |
 | `Permission denied` running `Build.sh` or `MyFirstGame.sh` | Execute bit stripped after copying or unzipping | Run `chmod +x <script>.sh` |
-| UBT complains toolchain is missing | `SetupToolchain.sh` has not been run on an Installed Build | Run `"$UE_ROOT/Engine/Build/BatchFiles/Linux/SetupToolchain.sh"` |
+| UBT complains toolchain is missing | Bundled toolchain folder is missing or incomplete (for example, after a partial unzip) | Check that `Engine/Extras/ThirdPartyNotUE/SDKs/HostLinux/Linux_x64/v26_clang-20.1.8-rockylinux8/` exists under your engine directory; if it is missing or incomplete, re-extract the Linux zip. On a source build, run `./Setup.sh` from the engine's root directory |
 
 ## See Also
 

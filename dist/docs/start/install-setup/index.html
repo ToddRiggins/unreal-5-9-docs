@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="../../../assets/css/site.css?v=ba5ad5cc">
 
 </head>
-<body data-search-v="4484235f" data-page="doc" data-root="../../../">
+<body data-search-v="3a8992de" data-page="doc" data-root="../../../">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar">
   <div class="topbar-inner">
@@ -382,7 +382,7 @@
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 1,702 words</span>
+  <path d="M16 17H8" /></svg> 1,708 words</span>
       <span class="meta-pill">Beginner</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
@@ -518,7 +518,7 @@
 <h3 id="linux"><a class="heading-anchor" href="#linux" aria-label="Link to Linux">#</a>Linux</h3>
 <p>There is no Epic Games Launcher on Linux. Download the prebuilt Linux <code>.zip</code> from <a href="https://www.unrealengine.com/en-US/linux" target="_blank" rel="noopener noreferrer">unrealengine.com/en-US/linux</a> (Epic account required) and unzip it, or build from source (<code>./Setup.sh &amp;&amp; ./GenerateProjectFiles.sh &amp;&amp; make</code>).</p>
 <ol>
-<li><strong>Compiler toolchain:</strong> Unreal Engine 5.9 compiles Linux C++ with <strong>Epic’s bundled v26 toolchain</strong> (<code>clang++ 20.1.8</code>, target <code>x86_64-unknown-linux-gnu</code>, bundled <code>libc++</code>, Rocky Linux 8 sysroot). It does <strong>not</strong> use your system GCC or distro clang. On an Installed Build, run <code>Engine/Build/BatchFiles/Linux/SetupToolchain.sh</code> once to unpack it.</li>
+<li><strong>Compiler toolchain:</strong> Unreal Engine 5.9 compiles Linux C++ with <strong>Epic’s bundled v26 toolchain</strong> (<code>clang++ 20.1.8</code>, target <code>x86_64-unknown-linux-gnu</code>, bundled <code>libc++</code>, Rocky Linux 8 sysroot). It does <strong>not</strong> use your system GCC or distro clang. The prebuilt Linux install already includes the unpacked v26 toolchain; source builds download it with <code>./Setup.sh</code>.</li>
 <li><strong>Graphics drivers:</strong> Install NVIDIA proprietary driver <strong>570+</strong> or AMD Mesa RADV <strong>24.2.8+</strong> (<strong>25.0.0+</strong> recommended) for Vulkan rendering.</li>
 <li><strong>IDE:</strong> Install <strong>Visual Studio Code</strong> (with the Microsoft C/C++ pack, C# extension, and an LLDB extension) or <strong>JetBrains Rider</strong>. For VS Code, generate workspace files with <code>Engine/Build/BatchFiles/Linux/GenerateProjectFiles.sh -vscode -project="/path/to/MyGame.uproject"</code>. Rider opens <code>.uproject</code> files directly.</li>
 <li><strong>Launch:</strong> Run <code>Engine/Binaries/Linux/UnrealEditor</code> from a terminal.</li>

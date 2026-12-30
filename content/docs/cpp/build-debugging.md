@@ -150,7 +150,7 @@ Live Coding is enabled by default on **Windows** in 5.9 and is right for tweakin
 "$UE_ROOT/Engine/Build/BatchFiles/Linux/Build.sh" MyGameEditor Linux Development -Project="$HOME/Projects/MyGame/MyGame.uproject" -WaitMutex
 ```
 
-`Rebuild.sh` in the same folder cleans and compiles in one step. UBT compiles with Epic’s bundled **v26 toolchain (`clang++ 20.1.8`, `x86_64-unknown-linux-gnu`, bundled `libc++`, Rocky Linux 8 sysroot)**—not system GCC. To regenerate a VS Code workspace, run `"$UE_ROOT/Engine/Build/BatchFiles/Linux/GenerateProjectFiles.sh" -vscode -project="$HOME/Projects/MyGame/MyGame.uproject"`. Rider opens `.uproject` files directly. See [Unreal Engine 5.9 on Linux](doc:build/linux-development) for full setup and `BuildConfiguration.xml` paths.
+To rebuild from scratch, clean the target first, then build again with the same `Build.sh` command. UBT compiles with Epic’s bundled **v26 toolchain (`clang++ 20.1.8`, `x86_64-unknown-linux-gnu`, bundled `libc++`, Rocky Linux 8 sysroot)**—not system GCC. To regenerate a VS Code workspace, run `"$UE_ROOT/Engine/Build/BatchFiles/Linux/GenerateProjectFiles.sh" -vscode -project="$HOME/Projects/MyGame/MyGame.uproject"`. Rider opens `.uproject` files directly. See [Unreal Engine 5.9 on Linux](doc:build/linux-development) for full setup and `BuildConfiguration.xml` paths.
 
 :::warning Close the editor for structural builds
 While the editor runs it holds module DLLs open. A full build with the editor open fails to overwrite binaries or leaves the editor running old code. Save, close, build, and reopen for any header, module, plugin, or `Build.cs` change.

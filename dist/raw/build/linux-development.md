@@ -104,13 +104,9 @@ Epic's 5.9 Linux Development Requirements page specifies **v26 (`clang-20.1.8`)*
 
 ### Initialize and verify the toolchain
 
-For an Installed Build (or anytime you want to confirm the toolchain is unpacked and ready), run Epic's toolchain setup script:
+The prebuilt Linux install already includes the unpacked v26 toolchain, so there's nothing to set up. If you're using a source build, run `./Setup.sh` from the root of the engine directory to download and install the toolchain.
 
-```bash
-"$UE_ROOT/Engine/Build/BatchFiles/Linux/SetupToolchain.sh"
-```
-
-You can inspect the bundled compiler version directly from the unpacked toolchain directory under `Engine/Extras/ThirdPartyNotUE/SDKs/HostLinux/Linux_x64/`:
+Confirm that the bundled compiler is ready by printing its version directly from `Engine/Extras/ThirdPartyNotUE/SDKs/HostLinux/Linux_x64/`:
 
 ```bash
 "$UE_ROOT"/Engine/Extras/ThirdPartyNotUE/SDKs/HostLinux/Linux_x64/v26_clang-20.1.8-rockylinux8/x86_64-unknown-linux-gnu/bin/clang++ --version
@@ -277,7 +273,7 @@ If you test your game on both Windows and Linux, a few compiler and OS differenc
 | `undefined reference to` / `undefined symbol` at link time | Missing module in `Build.cs`, missing `MYMODULE_API`, or unimplemented method (clang equivalent of MSVC `LNK2019`) | Add the module to `Build.cs`, export the class with `MYMODULE_API`, or implement the method |
 | Vulkan device creation fails or editor crashes at launch | Missing/outdated GPU driver, Nouveau active, or insufficient VRAM | Install NVIDIA driver 570+ or AMD RADV 24.2.8+ (25.0.0+ rec); verify with `vulkaninfo --summary` |
 | `Permission denied` running `Build.sh` or `MyFirstGame.sh` | Execute bit stripped after copying or unzipping | Run `chmod +x <script>.sh` |
-| UBT complains toolchain is missing | `SetupToolchain.sh` has not been run on an Installed Build | Run `"$UE_ROOT/Engine/Build/BatchFiles/Linux/SetupToolchain.sh"` |
+| UBT complains toolchain is missing | Bundled toolchain folder is missing or incomplete (for example, after a partial unzip) | Check that `Engine/Extras/ThirdPartyNotUE/SDKs/HostLinux/Linux_x64/v26_clang-20.1.8-rockylinux8/` exists under your engine directory; if it is missing or incomplete, re-extract the Linux zip. On a source build, run `./Setup.sh` from the engine's root directory |
 
 ## See Also
 
