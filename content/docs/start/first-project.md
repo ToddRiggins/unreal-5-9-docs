@@ -6,7 +6,7 @@ order: 4
 level: Beginner
 badge: "Hands-on"
 tags: [project, template, first-project, blueprint, c++, packaging]
-updated: "2026-12-29"
+updated: "2026-12-30"
 official:
   - title: "Create your First Project in Unreal Engine"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/create-your-first-project-in-unreal-engine?application_version=5.9"
@@ -15,6 +15,8 @@ official:
 ---
 
 Launching Unreal Engine 5.9 opens the **Unreal Project Browser** if no project is loaded. It is the starting point for new projects, recent projects, and templates. In roughly thirty minutes you can create a project, walk around it, add an interactive actor, and make a first packaged build.
+
+![Default engine cube with a grey grid material hovering above the floor of the Basic level, showing three faces and casting a shadow](media/first-project-cube-preview.png "What you'll build: a spinning C++ cube in the Basic level")
 
 :::tip Read alongside
 This page assumes you have completed [Install & Set Up](doc:start/install-setup) and at least skimmed the [Editor Tour](doc:start/editor-tour). If a panel name looks unfamiliar, the tour explains it.

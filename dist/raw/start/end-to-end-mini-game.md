@@ -8,6 +8,8 @@ Updated: 2026-12-30
 
 This walkthrough ties the entire Unreal Engine 5.9 beginner pipeline into one cohesive playable project: **Coin Rush**, a 60-second 3D collectible sprint with Enhanced Input movement, spinning coin pickups with sound and particle bursts, a live UMG HUD, persistent **SaveGame** high scores, and a **packaged standalone executable** you can zip and share.
 
+![Third Person character facing upright gold coins, ramps, and platforms in a Basic level, with the score, best score, and timer displayed](media/coin-rush-preview.png "What you'll build: Coin Rush, with spinning gold coins and a live HUD")
+
 ## What You Will Build
 
 - **Project & Level:** Clean folder structure and a playable arena with a start map.
@@ -61,12 +63,36 @@ Build the coin first, so the game mode in Step 4 can count coins that already ex
 1. In `CoinRush/Blueprints/`, right-click → **Blueprint Class → Actor**, and name it `BP_Coin`.
 2. Add three components:
    - `Sphere` (**Sphere Collision**, radius `60`, Collision Preset = `OverlapOnlyPawn`) as root.
-   - `CoinMesh` (**Static Mesh** — use a flattened cylinder with a gold/yellow material, Collision Preset = `NoCollision`).
+   - `CoinMesh` (**Static Mesh**, Collision Preset = `NoCollision`). Attach it to `Sphere`; you will set its mesh and material below.
    - `RotatingMovement` (**Rotating Movement Component**, **Rotation Rate** = `(0, 0, 120)`) so the coin spins smoothly without using `Event Tick`.
 3. Add variables `Points` (**Integer**, default `1`), `PickupSound` (**Sound Base**), and `PickupVFX` (**Niagara System**). Pick a sound and a Niagara system in the **Details** panel, or leave them empty for now; empty values simply play nothing.
 4. Select `Sphere` and, in the **Details** panel under **Events**, click **+** next to **On Component Begin Overlap**. Wire it to check that the overlapping actor is the player, play audio/VFX at the coin's location, notify `GM_CoinRush`, and destroy the coin.
 5. Compile and Save.
 :::
+
+### Set up the coin mesh and gold material
+
+In `BP_Coin`, select `CoinMesh` in the **Components** panel. The engine cylinder is a good choice for a coin because its pivot is at its center, so the coin turns in place.
+
+:::steps
+1. In the **Details** panel, click the dropdown next to **Static Mesh**. In the picker, click the **gear icon** to the right of the **Search Assets** box and enable **Content → Engine Content**. (If your picker shows **Show Engine Content** instead, enable that.) Type `Cylinder` in the search box and choose the **Cylinder** at `/Engine/BasicShapes/Cylinder`. Hover over an entry to check its path if several cylinders appear.
+2. Under **Transform**, leave **Location** at `(0, 0, 0)`. Set **Scale** to **X** `0.62`, **Y** `0.62`, and **Z** `0.13`. The engine cylinder is 100 cm wide and 100 cm tall, so this makes a coin about 62 cm wide and 13 cm thick.
+3. Set **Rotation X** to `90`, and leave **Y** and **Z** at `0`. The cylinder now stands upright. Rotate `CoinMesh` only, not the `Sphere` root.
+4. Select `RotatingMovement` and, under **Rotating Component**, set **Rotation Rate** to **X** `0`, **Y** `0`, **Z** `120`. Leave **Pivot Translation** at `(0, 0, 0)`. This component rotates the `Sphere` root, which carries `CoinMesh` with it. The coin completes one turn every three seconds while staying in the same place. See [URotatingMovementComponent](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/URotatingMovementComponent/) and [UStaticMeshComponent](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UStaticMeshComponent/).
+:::
+
+Next, create the gold material. [Materials & Substrate](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/rendering/materials/) explains the Material Editor in more detail.
+
+:::steps
+1. In the **Content Browser**, open `Content/CoinRush/Blueprints/`. Right-click an empty area, choose **Material**, and name the new asset `M_CoinGold`. Double-click it to open the Material Editor (see [UMaterial](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UMaterial/)).
+2. Right-click an empty area of the graph and add a **Constant3Vector** node. Select the node and expand **Constant** in **Details**. Set **R** to `1.0`, **G** to `0.74`, and **B** to `0.12` (linear color values). Drag the node's first output pin to **Base Color** on the main material output node.
+3. Right-click the graph and add a **Constant** node. Select it and set **Value** in **Details** to `0.88`. Connect its output to **Metallic**.
+4. Add another **Constant** node, set its **Value** to `0.24`, and connect its output to **Roughness**. The metallic value gives the coin a metal finish, and the low roughness gives it a polished shine.
+5. Click **Apply**, then **Save**, and close the Material Editor.
+6. Return to `BP_Coin` and select `CoinMesh`. Under **Materials**, open the **Element 0** dropdown and choose `M_CoinGold`. Click **Compile** and **Save**.
+:::
+
+When you drag `BP_Coin` into the level, place each coin above the floor or a platform. The actor's origin is the center of the coin, so a coin about 65 cm above the surface floats clearly above it.
 
 `OverlapOnlyPawn` already ignores everything that is not a pawn, but the overlap can still come from another pawn, so the graph checks the **Other Actor** with **Cast To BP_ThirdPersonCharacter**. If the cast fails, nothing happens. The **Add Score** call passes the coin's own `Points` variable, so a coin worth more points only needs a different `Points` value.
 
@@ -307,6 +333,7 @@ This step builds one Widget Blueprint, `WBP_HUD`. It shows the score, best score
 5. Select the **Horizontal Box**. In Details, under **Slot (Canvas Panel Slot)**, click the **Anchors** dropdown and pick the top-left preset. Set **Position X** and **Position Y** to about `24`, and tick **Size To Content** so the box grows to fit its text.
 6. Drag a third **Text** onto the **Canvas Panel**. Name it `Txt_Timer`, tick **Is Variable**, and set its Text to `60s`.
 7. Select `Txt_Timer`, open **Anchors**, and pick the top-center preset. Set **Alignment** X to `0.5`, **Position X** to `0`, and **Position Y** to about `24`. Alignment `0.5` puts the middle of the text on the anchor, so it stays centered.
+8. Select `Txt_Score`, and in **Details** go to **Appearance**. Set **Shadow Offset** to **X** `1.5` and **Y** `1.5`. Expand **Shadow Color** and set **R**, **G**, and **B** to `0`, and **A** (opacity) to `0.65`. Repeat this for `Txt_Best` and `Txt_Timer`. The dark shadow keeps the white text readable against the bright sky and clouds. See [UTextBlock](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UTextBlock/) and [UMG & Slate UI](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/audio-ui/umg-slate/) for more about text and widgets.
 :::
 
 ### 5.3 Build the End Overlay

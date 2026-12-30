@@ -4,9 +4,11 @@
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/start/first-project/
 Section: Getting Started
-Updated: 2026-12-29
+Updated: 2026-12-30
 
 Launching Unreal Engine 5.9 opens the **Unreal Project Browser** if no project is loaded. It is the starting point for new projects, recent projects, and templates. In roughly thirty minutes you can create a project, walk around it, add an interactive actor, and make a first packaged build.
+
+![Default engine cube with a grey grid material hovering above the floor of the Basic level, showing three faces and casting a shadow](media/first-project-cube-preview.png "What you'll build: a spinning C++ cube in the Basic level")
 
 :::tip Read alongside
 This page assumes you have completed [Install & Set Up](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/start/install-setup/) and at least skimmed the [Editor Tour](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/start/editor-tour/). If a panel name looks unfamiliar, the tour explains it.

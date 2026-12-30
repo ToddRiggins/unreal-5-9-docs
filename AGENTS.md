@@ -55,5 +55,7 @@ More than one AI agent edits it, so follow these rules exactly.
   and map stay current.
 
 ## Game tutorials
+Whenever a hands-on tutorial page that teaches the reader to build something is checked, tested, or updated, make sure it has a final presentation image at the top showing what the reader will make, captured from the real project.
+
 New hands-on game tutorials are only added with the owner's involvement and QA in a real UE 5.9 build.
 Don't create one on your own.
