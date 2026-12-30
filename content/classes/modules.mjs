@@ -421,7 +421,7 @@ export const MODULES = [
     accent: 'blue',
     summary: 'Next-generation modular, rollback-ready movement architecture (UMoverComponent, UCharacterMoverComponent) with composable movement modes and layered moves.',
     whenToAdd: 'Enable the Mover plugin and add "Mover" to PublicDependencyModuleNames in Build.cs.',
-    keyClasses: ['UMoverComponent', 'UCharacterMoverComponent'],
+    keyClasses: ['UMoverComponent', 'UCharacterMoverComponent', 'UMovementModifierLogic', 'FMoverSimContext'],
   },
   {
     name: 'CableComponent',

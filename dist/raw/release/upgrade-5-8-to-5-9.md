@@ -4,7 +4,7 @@
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/release/upgrade-5-8-to-5-9/
 Section: 5.9 Release
-Updated: 2026-12-29
+Updated: 2026-12-30
 
 Use this interactive checklist to walk through every verified breaking change, toolchain bump, rendering default shift, and API deprecation when upgrading a project from **Unreal Engine 5.8 to 5.9**. Check items off as your team completes them—your progress is saved automatically in this browser via `localStorage`.
 
@@ -100,7 +100,7 @@ Always upgrade on a dedicated version-control branch and keep a working UE 5.8 i
         <span class="chk-check" aria-hidden="true"></span>
         <span class="chk-body">
           <span class="chk-head"><strong>Confirm Linux distro compatibility</strong> <span class="chk-tag">Linux</span></span>
-          <span class="chk-detail">UE 5.9 on Linux uses Epic's bundled v26 toolchain (clang++ 20.1.8, x86_64-unknown-linux-gnu, bundled libc++, Rocky Linux 8 sysroot—not system GCC), with Ubuntu 22.04 and Rocky Linux 8 as recommended development distros and Vulkan NVIDIA 570+ or AMD RADV 24.2.8+ (25.0.0+ recommended). For cross-compiling from Windows, install the v26_clang-20.1.8-rockylinux8 toolchain.</span>
+          <span class="chk-detail">UE 5.9 on Linux uses Epic's bundled v26 toolchain (clang++ 20.1.8, x86_64-unknown-linux-gnu, bundled libc++, Rocky Linux 8 sysroot—not system GCC), with Ubuntu 22.04, Rocky Linux 9+, or Red Hat Enterprise Linux 9+ recommended by the 5.9 release notes (Rocky Linux 8 still works) and Vulkan NVIDIA 570+ or AMD RADV 24.2.8+ (25.0.0+ recommended). For cross-compiling from Windows, install the v26_clang-20.1.8-rockylinux8 toolchain.</span>
         </span>
       </label>
     </div>

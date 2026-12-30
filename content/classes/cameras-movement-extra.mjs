@@ -465,7 +465,7 @@ export const CAMERAS_MOVEMENT_EXTRA = [
           ]
         ],
         "blueprint": "Queue Layered Move",
-        "gotcha": "Always allocate layered moves with MakeShared<T>() because the simulation history buffer retains them for rollback resimulation.",
+        "gotcha": "Always allocate layered moves with MakeShared<T>() because the simulation history buffer retains them for rollback resimulation. In UE 5.9, prefer QueueInstancedMovementModifier for new effects; this shared-pointer layered move API remains only as a compatibility path.",
         "snippetTitle": "Apply a networked dash impulse using a Mover layered move",
         "snippet": "TSharedPtr<FLayeredMove_LinearVelocity> Dash = MakeShared<FLayeredMove_LinearVelocity>();\nDash->Velocity = GetActorForwardVector() * 1400.f;\nDash->DurationMs = 220.f;\nDash->MixMode = EMoveMixMode::OverrideVelocity;\nMoverComponent->QueueLayeredMove(Dash);"
       },
@@ -658,6 +658,140 @@ export const CAMERAS_MOVEMENT_EXTRA = [
         "snippetTitle": "Detach a grappling cable if the anchor component is destroyed",
         "snippet": "if (!IsValid(GrappleCable->GetAttachedComponent()))\n{\n    GrappleCable->bAttachEnd = false;\n    GrappleCable->SetVisibility(false);\n}"
       }
+    ]
+  },
+  {
+    "name": "UMovementModifierLogic",
+    "category": "Cameras, Mover & Movement Extras",
+    "categoryId": "cameras-movement-extra",
+    "accent": "blue",
+    "module": "Mover",
+    "buildCs": "Mover",
+    "include": "MovementModifierLogic.h",
+    "kind": "Abstract UObject class",
+    "inherits": [
+      "UObject"
+    ],
+    "children": [
+      "UBlueprintMovementModifierLogic",
+      "ULinearVelocityModifierLogic",
+      "UStanceModifierLogic"
+    ],
+    "oneLiner": "Shared behavior for Unreal Engine 5.9 Mover instanced movement modifiers, such as dashes, launches, and stance changes.",
+    "overview": "UMovementModifierLogic defines the behavior of an instanced Mover movement modifier. One logic object is shared by all activations of its type; each activation stores its own state in data derived from FMovementModifierInstancedData. Mover replicates that data and includes it in rollbacks. Implement IMoveProposer as well when the modifier should generate movement. For setup and migration steps, see the Mover: Modular Character Movement guide.",
+    "whenToUse": "Use it for new Mover effects in UE 5.9, after checking whether a built-in subclass already provides the behavior. Older struct-based modifiers and layered moves remain for compatibility but receive no new features.",
+    "properties": [],
+    "lifecycle": [
+      {
+        "name": "OnRegistered",
+        "desc": "Called on the simulation thread when registration takes effect, at the start of the next simulation tick."
+      },
+      {
+        "name": "OnActivated / OnDeactivated",
+        "desc": "Called when an activation starts and ends. Skip side effects when the reason is StateApplied, because the applied state already includes them."
+      },
+      {
+        "name": "OnPreMovement / OnPostMovement",
+        "desc": "Called each substep before movement is generated and after movement."
+      }
+    ],
+    "functions": [
+      {
+        "name": "SetInstancedDataType",
+        "signature": "void SetInstancedDataType(UScriptStruct* InDataType)",
+        "summary": "Sets the data struct type used by this modifier logic.",
+        "params": [],
+        "blueprint": "C++ only",
+        "gotcha": "Call this protected function from the logic class constructor so the logic knows which data to read.",
+        "snippetTitle": "Declare the data type for a custom logic class",
+        "snippet": "// Inside a custom UMovementModifierLogic subclass constructor:\nSetInstancedDataType(FMyModifierData::StaticStruct());"
+      },
+      {
+        "name": "AccessExecutionData",
+        "signature": "DataType& AccessExecutionData()",
+        "summary": "Returns the data of the activation currently being processed.",
+        "params": [],
+        "blueprint": "Get Active Modifier Data, Set Active Modifier Data",
+        "gotcha": "Use this protected function inside an activation callback. Store per-activation values in the data, not in the shared logic object.",
+        "snippetTitle": "Read the current activation data",
+        "snippet": "// Inside a callback of a custom modifier logic:\nFMyModifierData& Data = AccessExecutionData<FMyModifierData>();"
+      },
+      {
+        "name": "SupportsAsync",
+        "signature": "virtual bool SupportsAsync()",
+        "summary": "Reports whether the logic's callbacks are safe to run off the game thread.",
+        "params": [],
+        "blueprint": "C++ only",
+        "gotcha": "Async-safe callbacks must not access actors, components, or other game-thread-only objects. ChaosMover requires async support.",
+        "snippetTitle": "Query asynchronous execution support",
+        "snippet": "#include \"MovementModifierLogic.h\"\n\nconst bool bAsync = ModifierLogic && ModifierLogic->SupportsAsync();"
+      },
+      {
+        "name": "CanRunAsync",
+        "signature": "bool CanRunAsync()",
+        "summary": "Returns true when the logic supports asynchronous execution and no callback is dispatched to a Blueprint event.",
+        "params": [],
+        "blueprint": "C++ only",
+        "gotcha": "A logic object with any Blueprint-implemented callback event cannot run off the game thread. UMovementModifierLogic itself is NotBlueprintable; Blueprint-only logic derives from UBlueprintMovementModifierLogic.",
+        "snippetTitle": "Check whether a modifier can leave the game thread",
+        "snippet": "const bool bCanRunAsync = ModifierLogic && ModifierLogic->CanRunAsync();"
+      }
+    ],
+    "related": [
+      "UMoverComponent",
+      "UCharacterMoverComponent",
+      "FMoverSimContext",
+      "UObject"
+    ]
+  },
+  {
+    "name": "FMoverSimContext",
+    "category": "Cameras, Mover & Movement Extras",
+    "categoryId": "cameras-movement-extra",
+    "accent": "blue",
+    "module": "Mover",
+    "buildCs": "Mover",
+    "include": "MoverSyncState.h",
+    "kind": "Reflected struct",
+    "inherits": [],
+    "children": [],
+    "oneLiner": "Context passed to Mover simulation functions, providing access to the active simulation, its owner, and rollback-aware data.",
+    "overview": "FMoverSimContext describes the systems supporting an active Mover simulation. In UE 5.9, layered move, movement modifier, and instant effect callbacks receive parameter structs carrying this context instead of a UMoverComponent pointer. Mover's core simulation does not assume that every simulation has an Actor owner.",
+    "whenToUse": "Use it inside custom Mover modes, transitions, and modifiers to access simulation information.",
+    "properties": [
+      {
+        "name": "Blackboard",
+        "type": "FRollbackBlackboardSimWrapper",
+        "desc": "Rollback blackboard for simulation data."
+      },
+      {
+        "name": "Simulation",
+        "type": "TObjectPtr<UMoverSimulation>",
+        "desc": "The active Mover simulation."
+      },
+      {
+        "name": "SimulationOwner",
+        "type": "TObjectPtr<UObject>",
+        "desc": "Owner of the simulation."
+      }
+    ],
+    "lifecycle": [],
+    "functions": [
+      {
+        "name": "UMovementUtils::GetMovingComponentSet",
+        "signature": "static FMovingComponentSet GetMovingComponentSet(const FMoverSimContext& SimContext)",
+        "summary": "Retrieves the components moved by the simulation from its context.",
+        "params": [],
+        "blueprint": "Get Moving Component Set",
+        "gotcha": "The returned set is empty when the owner has no components. Check UpdatedComponent.IsValid() before using it.",
+        "snippetTitle": "Get the moving components for a simulation tick",
+        "snippet": "#include \"MoveLibrary/MovementUtils.h\"\n\nconst FMovingComponentSet MovingComps = UMovementUtils::GetMovingComponentSet(Params.SimContext);\nif (MovingComps.UpdatedComponent.IsValid())\n{\n    // Use MovingComps.\n}"
+      }
+    ],
+    "related": [
+      "UMoverComponent",
+      "UMovementModifierLogic",
+      "UCharacterMoverComponent"
     ]
   }
 ];

@@ -6,7 +6,7 @@ order: 1
 level: Beginner
 badge: "Start here"
 tags: [overview, getting started, 5.9, learning path]
-updated: "2026-12-29"
+updated: "2026-12-30"
 official:
   - title: "Unreal Engine 5.9 Documentation"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-9-documentation?application_version=5.9"
@@ -31,11 +31,11 @@ New to Unreal? Follow [Install & Set Up](doc:start/install-setup), [Editor Tour]
 | Engine version | **Unreal Engine 5.9.0** (local build `++UE5+Release-5.9`, changelist `61469031`) |
 | Release date | December 10, 2026 |
 | Primary sources | Epic Developer Community 5.9 docs and release notes, Epic’s release announcement, and the locally installed UE 5.9 engine |
-| Guides & diagrams | **95 guides** across **13 sections**, illustrated with **90 Unreal-style Blueprint node-graph SVGs** |
-| Class & Module Reference | [**458 dedicated C++ class pages**](../../../api/classes/) across **70 engine modules** |
+| Guides & diagrams | **96 guides** across **13 sections**, illustrated with **96 Unreal-style Blueprint node-graph SVGs** |
+| Class & Module Reference | [**460 dedicated C++ class pages**](../../../api/classes/) across **71 engine modules** |
 | API Explorer | [**64,355 indexed classes, structs, enums, and interfaces**](../../../api/) parsed from the local UE 5.9 headers |
 | AI & offline ready | Full [`llms.txt`](../../../llms.txt) / [`llms-full.txt`](../../../llms-full.txt), **Copy as Markdown** on every page, an [RSS feed](../../../feed.xml), and an installable offline PWA |
-| Documentation updated | December 28, 2026 |
+| Documentation updated | December 30, 2026 |
 
 :::note Not affiliated with Epic Games
 This is an unofficial community manual. Unreal Engine is a trademark of Epic Games, Inc. Official pages remain the source of truth; every guide links to the Epic documentation it was checked against.
@@ -79,7 +79,7 @@ The same pattern repeats for Enhanced Input, save games, interfaces, replication
   <a class="doc-card accent-violet" href="../../../docs/editor/unreal-assistant-mcp/"><span class="dc-icon">🤖</span><strong>Unreal Editor</strong><span>Content Browser, levels, PIE, Python automation, Assistant + MCP, Canvas, Lore.</span></a>
   <a class="doc-card accent-amber" href="../../../docs/blueprints/language-fundamentals/"><span class="dc-icon">🧩</span><strong>Blueprints</strong><span>Graphs, variables, functions, flow, casting, interfaces, dispatchers, hands-on HUD and interaction builds, advanced patterns.</span></a>
   <a class="doc-card accent-blue" href="../../../docs/cpp/getting-started/"><span class="dc-icon">⚙️</span><strong>C++ Programming</strong><span>Reflection macros, lifecycle, containers, delegates, Using C++ and Blueprints Together, Plugins &amp; Modules, Async Loading &amp; Multithreading, Garbage Collection &amp; Crash Prevention.</span></a>
-  <a class="doc-card accent-emerald" href="../../../docs/gameplay/framework/"><span class="dc-icon">🎮</span><strong>Gameplay Systems</strong><span>Gameplay Framework, Enhanced Input, GAS, saves, networking, Epic Online Services multiplayer, physics, Chaos Vehicles &amp; Physics Destruction, AI, StateTree, Mass.</span></a>
+  <a class="doc-card accent-emerald" href="../../../docs/gameplay/framework/"><span class="dc-icon">🎮</span><strong>Gameplay Systems</strong><span>Gameplay Framework, Enhanced Input, GAS, saves, networking, Epic Online Services multiplayer, physics, Mover, Chaos Vehicles &amp; Physics Destruction, AI, StateTree, Mass.</span></a>
   <a class="doc-card accent-pink" href="../../../docs/rendering/lumen/"><span class="dc-icon">✨</span><strong>Rendering &amp; VFX</strong><span>Lumen, Nanite, Gaussian Splats, materials, lighting, post process, Niagara, Procedural Mesh &amp; Geometry Script, Chaos cloth and groom, WebGPU.</span></a>
   <a class="doc-card accent-orange" href="../../../docs/animation/overview/"><span class="dc-icon">🎬</span><strong>Animation &amp; Film</strong><span>Animation Blueprints, Sequencer, Control Rig, MetaHuman, skeletal meshes, GaiA.</span></a>
   <a class="doc-card accent-teal" href="../../../docs/audio-ui/umg-slate/"><span class="dc-icon">🔊</span><strong>Audio &amp; UI</strong><span>MetaSounds, Audio Mixer, UMG, Slate, UMG GUI Mastery (slots, anchors, BindWidget, input modes), Common UI, ViewModel.</span></a>
@@ -88,7 +88,7 @@ The same pattern repeats for Enhanced Input, save games, interfaces, replication
   <a class="doc-card accent-indigo" href="../../../docs/reference/shortcuts/"><span class="dc-icon">📚</span><strong>Reference</strong><span>Specifier Finder, CVar &amp; Console Command Finder, When to Use What, API guide, 64k engine symbols, Blueprint nodes, shortcuts, glossary.</span></a>
   <a class="doc-card accent-fuchsia" href="../../../docs/release/whats-new-5-9/"><span class="dc-icon">🆕</span><strong>5.9 Release</strong><span>Headline features, categorized release-note digest, 5.8 → 5.9 upgrade checklist, migration guide, known issues.</span></a>
   <a class="doc-card accent-cyan" href="../../../docs/tutorials/build-tetris-cpp-umg/"><span class="dc-icon">🕹️</span><strong>Build-a-Game Tutorials</strong><span>Hands-on C++ &amp; UMG mini-game walkthroughs, starting with Build Tetris in UE 5.9.</span></a>
-  <a class="doc-card accent-blue" href="../../../api/classes/"><span class="dc-icon">🧱</span><strong>Class &amp; Module Reference</strong><span>458 dedicated UE 5.9 C++ class pages across 71 modules, with plain-English explanations and Unity/Godot-style code examples.</span></a>
+  <a class="doc-card accent-blue" href="../../../api/classes/"><span class="dc-icon">🧱</span><strong>Class &amp; Module Reference</strong><span>460 dedicated UE 5.9 C++ class pages across 71 modules, with plain-English explanations and Unity/Godot-style code examples.</span></a>
   <a class="doc-card accent-violet" href="../../../api/"><span class="dc-icon">🔎</span><strong>C++ API Explorer</strong><span>Fast searchable index of 64,355 UE 5.9 classes, structs, enums, and interfaces.</span></a>
   <a class="doc-card accent-amber" href="../../../history/"><span class="dc-icon">📰</span><strong>News &amp; Update Archive</strong><span>Monthly archive and RSS feed of every verified 5.9 docs update, with links to each new page.</span></a>
 </div>
@@ -134,7 +134,7 @@ Read the full tour in [What’s New in 5.9](doc:release/whats-new-5-9) and the c
 | A C++ programmer | [C++ Getting Started](doc:cpp/getting-started) | [Reflection & Macros](doc:cpp/reflection-and-macros) → [Plugins, Modules & Modular C++ Architecture](doc:cpp/plugins-modules-architecture) → [Async Loading & Multithreading](doc:cpp/async-loading-multithreading) → [Garbage Collection & Crash Prevention](doc:cpp/garbage-collection-crash-prevention) |
 | Stuck on a build or crash | [C++, UHT & Linker Error Decoder](doc:build/cpp-error-decoder) | [Troubleshooting Matrix](doc:build/troubleshooting-matrix) → [Debugging & Troubleshooting](doc:build/debugging-troubleshooting) |
 | Looking for hands-on practice | [Build Tetris in UE 5.9 (C++ & UMG GUI)](doc:tutorials/build-tetris-cpp-umg) | [UMG GUI Mastery](doc:audio-ui/umg-gui-mastery) → [Procedural Mesh & Geometry Script](doc:rendering/procedural-mesh-geometry-script) |
-| A gameplay designer | [Gameplay Framework](doc:gameplay/framework) | [Enhanced Input](doc:gameplay/enhanced-input) → [GAS](doc:gameplay/ability-system) → [Saving & Loading](doc:gameplay/save-load) → [Epic Online Services](doc:gameplay/epic-online-services) |
+| A gameplay designer | [Gameplay Framework](doc:gameplay/framework) | [Enhanced Input](doc:gameplay/enhanced-input) → [Mover](doc:gameplay/mover) → [GAS](doc:gameplay/ability-system) → [Saving & Loading](doc:gameplay/save-load) → [Epic Online Services](doc:gameplay/epic-online-services) |
 | A technical artist or environment artist | [Rendering Overview](doc:rendering/overview) | [Lumen](doc:rendering/lumen) → [Nanite](doc:rendering/nanite) → [Materials](doc:rendering/materials) → [Procedural Mesh & Geometry Script](doc:rendering/procedural-mesh-geometry-script) → [World Partition](doc:world/world-partition) |
 | An animator or virtual production artist | [Animation Overview](doc:animation/overview) | [Animation Blueprints](doc:animation/animation-blueprints) → [Sequencer](doc:animation/sequencer) → [Control Rig & MetaHuman](doc:animation/control-rig-metahuman) |
 | Upgrading a 5.8 project | [5.8 → 5.9 Upgrade Checklist](doc:release/upgrade-5-8-to-5-9) | [Migrating to 5.9](doc:release/migration-5-8-to-5-9) → [What’s New in 5.9](doc:release/whats-new-5-9) |

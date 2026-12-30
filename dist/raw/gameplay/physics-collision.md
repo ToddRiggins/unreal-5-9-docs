@@ -4,7 +4,7 @@
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/physics-collision/
 Section: Gameplay Systems
-Updated: 2026-12-28
+Updated: 2026-12-30
 
 Collision in Unreal Engine is built on layers: every primitive component has an **object type**, a set of **responses** to every collision channel, a **collision enabled** mode, and a representation in the physics scene. Two things then become possible: **queries** (traces, sweeps, overlaps) asking the world what is at a point, and **simulation** (rigid bodies, constraints, forces) where Chaos moves objects and reports contacts.
 
@@ -267,3 +267,4 @@ PropMesh->SetPhysicsLinearVelocity(FVector(300.f, 0.f, 0.f));
 - [AI, Behavior Trees & Navigation](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/ai-navigation/) for navigation queries and navigation collision (NavMesh) built from the same world geometry.
 - [Rendering & VFX](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/rendering/overview/) for how collision and visibility channels affect camera traces and rendering.
 - [Chaos Vehicles & Physics Destruction](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/chaos-vehicles-destruction/) — drivable vehicles, Geometry Collections, Field Systems, and Physics Control.
+- [Mover](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/mover/) — experimental modular movement with movement modes, modifiers, and rollback networking.

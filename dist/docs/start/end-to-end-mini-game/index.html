@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="../../../assets/css/site.css?v=ba5ad5cc">
 
 </head>
-<body data-search-v="f4bbbe9e" data-page="doc" data-root="../../../">
+<body data-search-v="c2471465" data-page="doc" data-root="../../../">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar">
   <div class="topbar-inner">
@@ -80,7 +80,7 @@
   <div class="sidebar-search">
     <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
   <circle cx="11" cy="11" r="8" /></svg>
-    <input class="sidebar-filter" id="sidebar-filter" type="search" placeholder="Filter 95 guides…" aria-label="Filter navigation" autocomplete="off">
+    <input class="sidebar-filter" id="sidebar-filter" type="search" placeholder="Filter 96 guides…" aria-label="Filter navigation" autocomplete="off">
   </div>
   <nav aria-label="Guides">
     <details class="nav-section accent-cyan" data-nav-section="start" open>
@@ -200,7 +200,7 @@
   <line x1="18" x2="18.01" y1="10" y2="10" />
   <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5" /></svg></span>
         <span class="nav-label">Gameplay Systems</span>
-        <span class="nav-count">13</span>
+        <span class="nav-count">14</span>
         <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
       </summary>
       <ul class="nav-pages">
@@ -217,6 +217,7 @@
         <li><a class="nav-link" href="../../../docs/gameplay/cameras-cine-camera/index.html" data-slug="gameplay/cameras-cine-camera">Cameras &amp; Cine Camera<span class="read-dot" aria-hidden="true"></span></a></li>
         <li><a class="nav-link" href="../../../docs/gameplay/blueprint-cpp-cookbook/index.html" data-slug="gameplay/blueprint-cpp-cookbook">Blueprint ↔ C++ Cookbook<span class="read-dot" aria-hidden="true"></span></a></li>
         <li><a class="nav-link" href="../../../docs/gameplay/chaos-vehicles-destruction/index.html" data-slug="gameplay/chaos-vehicles-destruction">Chaos Vehicles &amp; Destruction<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/gameplay/mover/index.html" data-slug="gameplay/mover">Mover<span class="read-dot" aria-hidden="true"></span></a></li>
       </ul>
     </details>
 <details class="nav-section accent-pink" data-nav-section="rendering">
@@ -387,7 +388,7 @@
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
   <rect x="3" y="3" width="18" height="18" rx="2" />
-  <path d="M3 9h18" /></svg> Updated 2026-12-29</span>
+  <path d="M3 9h18" /></svg> Updated 2026-12-30</span>
       <button class="copy-md-btn" type="button" data-copy-md="../../../raw/start/end-to-end-mini-game.md" title="Copy this guide as clean Markdown for AI tools"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
   <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg> <span>Copy as Markdown</span></button>
       <button class="copy-md-btn report-btn" type="button" data-report-open data-guide-title="End-to-End Mini-Game: Blank Project to Packaged Build" data-guide-url="https://toddriggins.github.io/unreal-5-9-docs/dist/docs/start/end-to-end-mini-game/" title="Report outdated info or suggest an edit for this guide" aria-haspopup="dialog"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" />
@@ -456,7 +457,7 @@
 
 <p><code>OverlapOnlyPawn</code> already ignores everything that is not a pawn, but the overlap can still come from another pawn, so the graph checks the <strong>Other Actor</strong> with <strong>Cast To BP_ThirdPersonCharacter</strong>. If the cast fails, nothing happens. The <strong>Add Score</strong> call passes the coin's own <code>Points</code> variable, so a coin worth more points only needs a different <code>Points</code> value.</p>
 <p><code>GM_CoinRush</code> does not exist yet. When you reach the <strong>Cast To GM_CoinRush</strong> node, you can build the rest of the graph now and add that cast in Step 4, or come back to this graph after Step 4. Either way, the finished graph looks like this:</p>
-<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/start-end-to-end-mini-game-minigame-coin-pickup.svg" alt="BP_Coin overlap: player check, audio, Niagara burst, score update, and destroy" width="1986" height="486" loading="lazy" decoding="async"><figcaption>The overlap first checks that the Other Actor is the player character. If it is, the coin plays a 3D sound and a Niagara burst, calls Add Score on GM_CoinRush with its own Points value, and destroys itself.</figcaption></figure>
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/start-end-to-end-mini-game-minigame-coin-pickup.svg" alt="BP_Coin overlap: player check, audio, Niagara burst, score update, and destroy" width="1986" height="522" loading="lazy" decoding="async"><figcaption>The overlap first checks that the Other Actor is the player character. If it is, the coin plays a 3D sound and a Niagara burst, calls Add Score on GM_CoinRush with its own Points value, and destroys itself.</figcaption></figure>
 <p>Place <strong>10 to 15</strong> <code>BP_Coin</code> actors around your arena and across your jump platforms.</p>
 <hr>
 <h2 id="step-4-build-the-savegame-and-gamemode-sg-coinrush-and-gm-coinrush"><a class="heading-anchor" href="#step-4-build-the-savegame-and-gamemode-sg-coinrush-and-gm-coinrush" aria-label="Link to Step 4: Build the SaveGame &amp; GameMode (SG_CoinRush &amp; GM_CoinRush)">#</a>Step 4: Build the SaveGame &amp; GameMode (<code>SG_CoinRush</code> &amp; <code>GM_CoinRush</code>)</h2>
@@ -495,7 +496,7 @@
 </ol>
 <h3 id="the-countdown-tick"><a class="heading-anchor" href="#the-countdown-tick" aria-label="Link to The Countdown Tick">#</a>The Countdown Tick</h3>
 <p>Add a custom event named <code>OnCountdownTick</code>. Every second it subtracts <code>1.0</code> from <code>TimeRemaining</code>, broadcasts <code>OnHUDUpdated</code> with the current <code>Score</code>, <code>BestScore</code>, and <code>TimeRemaining</code>, and calls <code>End Match</code> with <code>bWon = false</code> when the clock reaches zero. Drag <code>Score</code> and <code>BestScore</code> from <strong>My Blueprint</strong> into the graph as <strong>Get</strong> nodes and wire them into the matching pins of <strong>Call On HUD Updated</strong>.</p>
-<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/start-end-to-end-mini-game-minigame-gamemode-timer.svg" alt="GameMode 1-second countdown timer and end-of-match trigger" width="1332" height="524" loading="lazy" decoding="async"><figcaption>Every second, decrement TimeRemaining, broadcast Score, Best Score, and the new time to the HUD, and end the match cleanly when the clock hits zero.</figcaption></figure>
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/start-end-to-end-mini-game-minigame-gamemode-timer.svg" alt="GameMode 1-second countdown timer and end-of-match trigger" width="1332" height="642" loading="lazy" decoding="async"><figcaption>Every second, decrement TimeRemaining, broadcast Score, Best Score, and the new time to the HUD, and end the match cleanly when the clock hits zero.</figcaption></figure>
 <h3 id="ending-the-match-and-saving-the-high-score"><a class="heading-anchor" href="#ending-the-match-and-saving-the-high-score" aria-label="Link to Ending the Match and Saving the High Score">#</a>Ending the Match and Saving the High Score</h3>
 <p>Add a custom event <code>End Match</code> with a <strong>Boolean</strong> input <code>bWon</code>. It stops the countdown, and if <code>Score</code> is higher than <code>BestScore</code>, it copies <code>Score</code> into the game mode's own <code>BestScore</code> and saves it. Either way, it then calls <strong>On Match Ended</strong> so the HUD can show the result.</p>
 <ol class="steps-list">
@@ -506,7 +507,7 @@
 <li>From the save node, and from the Branch's <strong>False</strong> pin, call <strong>On Match Ended</strong>. Wire <code>bWon</code> from the event, <code>Score</code> into <strong>Final Score</strong>, and <code>BestScore</code> into <strong>Best Score</strong>. Because <code>BestScore</code> was updated on the True path, the HUD receives the new best score.</li>
 </ol>
 
-<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/start-end-to-end-mini-game-minigame-save-highscore.svg" alt="End Match: stop the timer, persist a new high score, and broadcast On Match Ended" width="2740" height="680" loading="lazy" decoding="async"><figcaption>End Match clears the countdown timer. When Score beats BestScore, it updates the game mode's BestScore, writes it into an SG_CoinRush object, and saves that object to the slot named by SaveSlotName. Both paths then call On Match Ended with bWon, the final Score, and BestScore.</figcaption></figure>
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/start-end-to-end-mini-game-minigame-save-highscore.svg" alt="End Match: stop the timer, persist a new high score, and broadcast On Match Ended" width="2740" height="960" loading="lazy" decoding="async"><figcaption>End Match clears the countdown timer. When Score beats BestScore, it updates the game mode's BestScore, writes it into an SG_CoinRush object, and saves that object to the slot named by SaveSlotName. Both paths then call On Match Ended with bWon, the final Score, and BestScore.</figcaption></figure>
 <p>The wire from <strong>False</strong> into <strong>Call On Match Ended</strong> joins the wire from the save node. In Blueprint, one execution input can receive several wires, so both paths run the same call.</p>
 <h3 id="adding-score"><a class="heading-anchor" href="#adding-score" aria-label="Link to Adding Score">#</a>Adding Score</h3>
 <p>Create a Function <code>AddScore</code> on <code>GM_CoinRush</code> with one <strong>Integer</strong> input, <code>Points</code>. It adds <code>Points</code> to <code>Score</code>, broadcasts <code>OnHUDUpdated</code> (wire <code>Score</code>, <code>BestScore</code>, and <code>TimeRemaining</code> into it, as in the countdown diagram), and calls <code>End Match</code> with <code>bWon = true</code> if <code>Score &gt;= TotalCoins</code>.</p>
@@ -587,7 +588,7 @@
 <li>Compile. If a Set Text node says the target is missing, check that the text block has <strong>Is Variable</strong> ticked in the Designer.</li>
 </ol>
 
-<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/start-end-to-end-mini-game-minigame-hud-update.svg" alt="Event-driven HUD update from GameMode dispatcher" width="1218" height="664" loading="lazy" decoding="async"><figcaption>HandleHUDUpdated runs whenever GM_CoinRush broadcasts OnHUDUpdated. It writes "Score: {S}" into Txt_Score, "Best: {B}" into Txt_Best, and the remaining seconds into Txt_Timer.</figcaption></figure>
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/start-end-to-end-mini-game-minigame-hud-update.svg" alt="Event-driven HUD update from GameMode dispatcher" width="1218" height="688" loading="lazy" decoding="async"><figcaption>HandleHUDUpdated runs whenever GM_CoinRush broadcasts OnHUDUpdated. It writes "Score: {S}" into Txt_Score, "Best: {B}" into Txt_Best, and the remaining seconds into Txt_Timer.</figcaption></figure>
 <h3 id="5-6-show-the-end-overlay"><a class="heading-anchor" href="#5-6-show-the-end-overlay" aria-label="Link to 5.6 Show the end overlay">#</a>5.6 Show the end overlay</h3>
 <p>Continue from <code>HandleMatchEnded</code>. It chooses the result text, shows the overlay, and switches input to the UI so the player can click <strong>Play Again</strong>.</p>
 <ol class="steps-list">
@@ -599,7 +600,7 @@
 <li>Drag from <strong>Get Owning Player</strong> again and add <strong>Set Show Mouse Cursor</strong>. Tick <strong>Show Mouse Cursor</strong> so it is true.</li>
 </ol>
 
-<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/start-end-to-end-mini-game-minigame-match-ended.svg" alt="WBP_HUD HandleMatchEnded: result text, show EndOverlay, UI input, mouse cursor" width="1814" height="672" loading="lazy" decoding="async"><figcaption>When the match ends, the HUD picks "YOU WIN!" or "TIME'S UP" with a Select driven by bWon, writes it into Txt_Result, refreshes Txt_Best, shows EndOverlay, switches to UI Only input, and shows the mouse cursor.</figcaption></figure>
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/start-end-to-end-mini-game-minigame-match-ended.svg" alt="WBP_HUD HandleMatchEnded: result text, show EndOverlay, UI input, mouse cursor" width="1814" height="726" loading="lazy" decoding="async"><figcaption>When the match ends, the HUD picks "YOU WIN!" or "TIME'S UP" with a Select driven by bWon, writes it into Txt_Result, refreshes Txt_Best, shows EndOverlay, switches to UI Only input, and shows the mouse cursor.</figcaption></figure>
 <h3 id="5-7-make-the-play-again-button-restart-the-match"><a class="heading-anchor" href="#5-7-make-the-play-again-button-restart-the-match" aria-label="Link to 5.7 Make the Play Again button restart the match">#</a>5.7 Make the Play Again button restart the match</h3>
 <ol class="steps-list">
 <li>Switch back to the <strong>Designer</strong> tab and select <code>Btn_Restart</code> in the Hierarchy.</li>
@@ -622,9 +623,9 @@
 <li>Call <strong>Set Timer by Event</strong>. Drag from its <strong>Event</strong> pin, choose the red delegate pin of <code>OnCountdownTick</code>, set <strong>Time</strong> to <code>1.0</code>, and tick <strong>Looping</strong>. Store the <strong>Return Value</strong> in <code>CountdownTimer</code>.</li>
 </ol>
 
-<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/start-end-to-end-mini-game-minigame-gamemode-beginplay.svg" alt="GM_CoinRush BeginPlay, part 1: load the best score and count the coins" width="2248" height="412" loading="lazy" decoding="async"><figcaption>BeginPlay checks whether the save slot named by SaveSlotName exists. If it does, it loads the slot, casts it to SG_CoinRush, and copies its Best Score into the game mode. It then counts the BP_Coin actors in the level and stores the count in TotalCoins.</figcaption></figure>
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/start-end-to-end-mini-game-minigame-gamemode-beginplay.svg" alt="GM_CoinRush BeginPlay, part 1: load the best score and count the coins" width="2248" height="428" loading="lazy" decoding="async"><figcaption>BeginPlay checks whether the save slot named by SaveSlotName exists. If it does, it loads the slot, casts it to SG_CoinRush, and copies its Best Score into the game mode. It then counts the BP_Coin actors in the level and stores the count in TotalCoins.</figcaption></figure>
 <p>Then continue from <strong>SET Total Coins</strong>:</p>
-<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/start-end-to-end-mini-game-minigame-gamemode-beginplay-hud.svg" alt="GM_CoinRush BeginPlay, part 2: create the HUD, broadcast the first update, start the timer" width="1638" height="614" loading="lazy" decoding="async"><figcaption>After the coins are counted, BeginPlay creates WBP_HUD and adds it to the viewport, which runs the widget's Event Construct and binds it to the dispatchers. Only then does it broadcast the first OnHUDUpdated, and finally it starts the 1-second looping countdown and stores the timer handle.</figcaption></figure>
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/start-end-to-end-mini-game-minigame-gamemode-beginplay-hud.svg" alt="GM_CoinRush BeginPlay, part 2: create the HUD, broadcast the first update, start the timer" width="1638" height="630" loading="lazy" decoding="async"><figcaption>After the coins are counted, BeginPlay creates WBP_HUD and adds it to the viewport, which runs the widget's Event Construct and binds it to the dispatchers. Only then does it broadcast the first OnHUDUpdated, and finally it starts the 1-second looping countdown and stores the timer handle.</figcaption></figure>
 <p>If <code>BP_Coin</code> was left unfinished in Step 3, open it now and make sure its <strong>Cast To GM_CoinRush</strong> and <strong>Add Score</strong> nodes are wired as shown in the Step 3 diagram.</p>
 <p>Play-test in the editor (<code>Alt + P</code>): run and jump to collect coins, watch the score and timer change, finish a run, check that the end overlay appears with the mouse cursor, click <strong>Play Again</strong>, and verify your <strong>Best Score</strong> persists even after stopping and restarting PIE.</p>
 <hr>

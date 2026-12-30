@@ -5,7 +5,7 @@ section: release
 order: 3
 level: Intermediate
 tags: [migration, upgrade, breaking-changes, release-notes]
-updated: "2026-12-17"
+updated: "2026-12-30"
 badge: "5.9"
 official:
   - title: "Unreal Engine 5.9 Release Notes"
@@ -108,6 +108,10 @@ If validation fails and isn't quickly fixable, return to 5.8 rather than mixing 
 - **Plugins:** disable experimental plugins (Lore, Doodle, WidgetFinder, GaiA, Unreal Canvas, DebugDraw, Mass Characters) to isolate crashes before a full revert.
 - **Rendering:** try compatibility switches first—legacy ray-tracing `.Supported` CVars, `Editor.VertexSnapping.UseSkinnedPositions=0`, and explicit tone curves—before reverting.
 - **Web deployment:** keep the previous hosted build live while testing the wasm64/ASTC package; redeploy after validation passes.
+
+## Mover projects
+
+If your project uses the experimental **Mover** plugin, update its movement callbacks to the 5.9 parameter structs. Overrides that use only 5.8 callback signatures can compile with deprecation warnings, but Mover 5.9 does not call them. Clients and servers must use the same engine version because Mover's network data format changed. See [Mover: Modular Character Movement](doc:gameplay/mover) for the required C++ and Blueprint changes.
 
 ## Where to Go Next
 

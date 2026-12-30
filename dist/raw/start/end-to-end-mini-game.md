@@ -4,7 +4,7 @@
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/start/end-to-end-mini-game/
 Section: Getting Started
-Updated: 2026-12-29
+Updated: 2026-12-30
 
 This walkthrough ties the entire Unreal Engine 5.9 beginner pipeline into one cohesive playable project: **Coin Rush**, a 60-second 3D collectible sprint with Enhanced Input movement, spinning coin pickups with sound and particle bursts, a live UMG HUD, persistent **SaveGame** high scores, and a **packaged standalone executable** you can zip and share.
 
@@ -83,7 +83,7 @@ Build the coin first, so the game mode in Step 4 can count coins that already ex
   "nodes": [
     {"id":"ov","type":"event","title":"On Component Begin Overlap","col":0,"row":0,"outputs":["exec","actor:Other Actor"]},
     {"id":"pcast","type":"cast","title":"Cast To BP_ThirdPersonCharacter","col":1,"row":0,"inputs":["exec","object:Object"],"outputs":["exec","exec:Cast Failed","object:As BP Third Person Character"]},
-    {"id":"gm","type":"pure","title":"Get Game Mode","col":1,"row":1,"outputs":["object:Return Value"]},
+    {"id":"gm","type":"pure","title":"Get Game Mode","col":1,"row":2,"outputs":["object:Return Value"]},
     {"id":"cast","type":"cast","title":"Cast To GM_CoinRush","col":2,"row":0,"inputs":["exec","object:Object"],"outputs":["exec","exec:Cast Failed","object:As GM Coin Rush"]},
     {"id":"loc","type":"pure","title":"Get Actor Location","col":2,"row":1,"outputs":["vector:Return Value"]},
     {"id":"pts","type":"variable","title":"Points","col":2,"row":2,"outputs":["int"]},
@@ -164,7 +164,7 @@ Add a custom event named `OnCountdownTick`. Every second it subtracts `1.0` from
   "nodes": [
     {"id":"ev","type":"event","title":"Custom Event: OnCountdownTick","col":0,"row":0,"outputs":["exec"]},
     {"id":"tget","type":"variable","title":"Time Remaining","col":0,"row":1,"outputs":["float"]},
-    {"id":"sub","type":"pure","title":"Float - Float","col":1,"row":1,"inputs":["float:A","float:B=1.0"],"outputs":["float:Return Value"]},
+    {"id":"sub","type":"pure","title":"Float - Float","col":2,"row":1,"inputs":["float:A","float:B=1.0"],"outputs":["float:Return Value"]},
     {"id":"tset","type":"set","title":"SET Time Remaining","col":1,"row":0,"inputs":["exec","float:Time Remaining"],"outputs":["exec","float:Out"]},
     {"id":"sget","type":"variable","title":"Score","col":1,"row":2,"outputs":["int"]},
     {"id":"bget","type":"variable","title":"Best Score","col":1,"row":3,"outputs":["int"]},
@@ -210,27 +210,27 @@ Add a custom event `End Match` with a **Boolean** input `bWon`. It stops the cou
   "gapX": 56,
   "rowGap": 46,
   "nodes": [
-    {"id":"ev","type":"event","title":"Custom Event: End Match","col":0,"row":0,"outputs":["exec","bool:bWon"]},
+    {"id":"ev","type":"event","title":"Custom Event: End Match","col":0,"row":2,"outputs":["exec","bool:bWon"]},
     {"id":"hget","type":"variable","title":"Countdown Timer","col":0,"row":1,"outputs":["struct"]},
     {"id":"clear","type":"function","title":"Clear and Invalidate Timer by Handle","subtitle":"Target is Kismet System Library","col":1,"row":0,"inputs":["exec","struct:Handle"],"outputs":["exec"]},
     {"id":"sget","type":"variable","title":"Score","col":1,"row":1,"outputs":["int"]},
     {"id":"bget","type":"variable","title":"Best Score","col":1,"row":2,"outputs":["int"]},
     {"id":"gt","type":"pure","title":"integer > integer","col":2,"row":1,"inputs":["int:A","int:B"],"outputs":["bool:Return Value"]},
-    {"id":"br","type":"flow","title":"Branch","col":2,"row":0,"inputs":["exec","bool:Condition"],"outputs":["exec:True","exec:False"]},
+    {"id":"br","type":"flow","title":"Branch","col":2,"row":1,"inputs":["exec","bool:Condition"],"outputs":["exec:True","exec:False"]},
     {"id":"setgm","type":"set","title":"SET Best Score","col":3,"row":0,"inputs":["exec","int:Best Score"],"outputs":["exec","int:Out"]},
-    {"id":"rrs0","type":"reroute","col":3,"row":1,"align":"center"},
+    {"id":"rrs0","type":"reroute","col":2,"row":0,"align":"center","dy":40},
     {"id":"create","type":"function","title":"Create Save Game Object","col":4,"row":0,"inputs":["exec","class:Save Game Class=SG_CoinRush"],"outputs":["exec","object:Return Value"]},
-    {"id":"rrs1","type":"reroute","col":4,"row":1,"align":"center"},
+    {"id":"rrs1","type":"reroute","col":4,"row":2,"align":"center"},
     {"id":"scast","type":"cast","title":"Cast To SG_CoinRush","col":5,"row":0,"inputs":["exec","object:Object"],"outputs":["exec","exec:Cast Failed","object:As SG Coin Rush"]},
     {"id":"rrs2","type":"reroute","col":5,"row":1,"align":"center"},
-    {"id":"setbest","type":"set","title":"SET Best Score","subtitle":"Target is SG Coin Rush","col":6,"row":0,"inputs":["exec","object:Target","int:Best Score"],"outputs":["exec"]},
+    {"id":"setbest","type":"set","title":"SET Best Score","subtitle":"Target is SG Coin Rush","col":7,"row":2,"inputs":["exec","object:Target","int:Best Score"],"outputs":["exec"]},
     {"id":"rrobj0","type":"reroute","col":6,"row":1,"align":"center"},
     {"id":"slot","type":"variable","title":"Save Slot Name","col":6,"row":3,"outputs":["string"]},
     {"id":"save","type":"function","title":"Save Game to Slot","col":7,"row":0,"inputs":["exec","object:Save Game Object","string:Slot Name","int:User Index=0"],"outputs":["exec","bool:Return Value"]},
     {"id":"rrobj1","type":"reroute","col":7,"row":1,"align":"center"},
     {"id":"rrw0","type":"reroute","col":7,"row":2,"align":"center"},
     {"id":"rrwon","type":"reroute","col":2,"row":3,"align":"center"},
-    {"id":"rrwon2","type":"reroute","col":7,"row":3,"align":"center"},
+    {"id":"rrwon2","type":"reroute","col":7,"row":4,"align":"center"},
     {"id":"fsget","type":"variable","title":"Score","col":7,"row":4,"outputs":["int"]},
     {"id":"fbget","type":"variable","title":"Best Score","col":7,"row":5,"outputs":["int"]},
     {"id":"call","type":"function","title":"Call On Match Ended","icon":"envelope","col":8,"row":0,"inputs":["exec","bool:bWon","int:Final Score","int:Best Score"],"outputs":["exec"]}
@@ -369,7 +369,7 @@ Switch to the **Graph** tab (top-right). The widgets you marked **Is Variable** 
     {"id":"cast","type":"cast","title":"Cast To GM_CoinRush","col":1,"row":0,"inputs":["exec","object:Object"],"outputs":["exec","exec:Cast Failed","object:As GM Coin Rush"]},
     {"id":"b1","type":"function","title":"Bind Event to On HUD Updated","subtitle":"Target is GM Coin Rush","col":2,"row":0,"inputs":["exec","object:Target","delegate:Event"],"outputs":["exec"]},
     {"id":"b2","type":"function","title":"Bind Event to On Match Ended","subtitle":"Target is GM Coin Rush","col":3,"row":0,"inputs":["exec","object:Target","delegate:Event"],"outputs":["exec"]},
-    {"id":"rr0","type":"reroute","col":2,"row":1,"align":"center"},
+    {"id":"rr0","type":"reroute","col":2,"row":1,"align":"center","dy":40},
     {"id":"rr1","type":"reroute","col":3,"row":1,"align":"center"},
     {"id":"h1","type":"event","title":"HandleHUDUpdated","subtitle":"Custom Event","col":1,"row":2,"outputs":["delegate","exec","int:Score","int:Best Score","float:Time Left"]},
     {"id":"h2","type":"event","title":"HandleMatchEnded","subtitle":"Custom Event","col":2,"row":3,"outputs":["delegate","exec","bool:bWon","int:Final Score","int:Best Score"]}
@@ -410,7 +410,7 @@ Continue from `HandleHUDUpdated`. Each text block gets its own **Format Text** n
   "gapX": 60,
   "rowGap": 48,
   "nodes": [
-    {"id":"ev","type":"event","title":"HandleHUDUpdated","subtitle":"Custom Event","col":0,"row":0,"outputs":["exec","int:Score","int:Best Score","float:Time Left"]},
+    {"id":"ev","type":"event","title":"HandleHUDUpdated","subtitle":"Custom Event","col":0,"row":1,"outputs":["exec","int:Score","int:Best Score","float:Time Left"]},
     {"id":"fmt1","type":"pure","title":"Format Text","col":1,"row":1,"inputs":["text:Format=Score: {S}","int:S"],"outputs":["text:Result"]},
     {"id":"set1","type":"function","title":"Set Text (Txt_Score)","col":1,"row":0,"inputs":["exec","object:Target","text:In Text"],"outputs":["exec"]},
     {"id":"fmt2","type":"pure","title":"Format Text","col":2,"row":2,"inputs":["text:Format=Best: {B}","int:B"],"outputs":["text:Result"]},
@@ -454,10 +454,10 @@ Continue from `HandleMatchEnded`. It chooses the result text, shows the overlay,
   "gapX": 56,
   "rowGap": 46,
   "nodes": [
-    {"id":"ev","type":"event","title":"HandleMatchEnded","subtitle":"Custom Event","col":0,"row":0,"outputs":["exec","bool:bWon","int:Final Score","int:Best Score"]},
+    {"id":"ev","type":"event","title":"HandleMatchEnded","subtitle":"Custom Event","col":0,"row":1,"outputs":["exec","bool:bWon","int:Final Score","int:Best Score"]},
     {"id":"sel","type":"pure","title":"Select","col":1,"row":1,"inputs":["text:False=TIME'S UP","text:True=YOU WIN!","bool:Index"],"outputs":["text:Return Value"]},
     {"id":"setr","type":"function","title":"Set Text (Txt_Result)","col":1,"row":0,"inputs":["exec","object:Target","text:In Text"],"outputs":["exec"]},
-    {"id":"fmtb","type":"pure","title":"Format Text","col":2,"row":2,"inputs":["text:Format=Best: {B}","int:B"],"outputs":["text:Result"]},
+    {"id":"fmtb","type":"pure","title":"Format Text","col":2,"row":2,"inputs":["text:Format=Best: {B}","int:B"],"outputs":["text:Result"],"dy":40},
     {"id":"setb","type":"function","title":"Set Text (Txt_Best)","col":2,"row":0,"inputs":["exec","object:Target","text:In Text"],"outputs":["exec"]},
     {"id":"vis","type":"function","title":"Set Visibility","subtitle":"Target is Widget","col":3,"row":0,"inputs":["exec","object:Target","enum:In Visibility=Visible"],"outputs":["exec"]},
     {"id":"ovr","type":"variable","title":"End Overlay","col":3,"row":2,"outputs":["object"]},
@@ -547,7 +547,7 @@ Now that `BP_Coin` and `WBP_HUD` both exist, open `GM_CoinRush` and build **Even
     {"id":"bp","type":"event","title":"Event BeginPlay","col":0,"row":0,"outputs":["exec"]},
     {"id":"slot0","type":"variable","title":"Save Slot Name","col":0,"row":1,"outputs":["string"]},
     {"id":"exists","type":"function","title":"Does Save Game Exist","col":1,"row":0,"inputs":["exec","string:Slot Name","int:User Index=0"],"outputs":["exec","bool:Return Value"]},
-    {"id":"br","type":"flow","title":"Branch","col":2,"row":0,"inputs":["exec","bool:Condition"],"outputs":["exec:True","exec:False"]},
+    {"id":"br","type":"flow","title":"Branch","col":2,"row":0,"inputs":["exec","bool:Condition"],"outputs":["exec:True","exec:False"],"dy":40},
     {"id":"slot1","type":"variable","title":"Save Slot Name","col":2,"row":1,"outputs":["string"]},
     {"id":"load","type":"function","title":"Load Game from Slot","col":3,"row":0,"inputs":["exec","string:Slot Name","int:User Index=0"],"outputs":["exec","object:Return Value"]},
     {"id":"lcast","type":"cast","title":"Cast To SG_CoinRush","col":4,"row":0,"inputs":["exec","object:Object"],"outputs":["exec","exec:Cast Failed","object:As SG Coin Rush"]},
@@ -595,7 +595,7 @@ Then continue from **SET Total Coins**:
     {"id":"cw","type":"function","title":"Create Widget","col":1,"row":0,"inputs":["exec","class:Class=WBP_HUD","object:Owning Player"],"outputs":["exec","object:Return Value"]},
     {"id":"pc","type":"pure","title":"Get Player Controller","col":1,"row":2,"inputs":["int:Player Index=0"],"outputs":["object:Return Value"]},
     {"id":"rrw","type":"reroute","col":1,"row":1,"align":"center"},
-    {"id":"addv","type":"function","title":"Add to Viewport","subtitle":"Target is User Widget","col":2,"row":0,"inputs":["exec","object:Target","int:ZOrder=0"],"outputs":["exec"]},
+    {"id":"addv","type":"function","title":"Add to Viewport","subtitle":"Target is User Widget","col":2,"row":0,"inputs":["exec","object:Target","int:ZOrder=0"],"outputs":["exec"],"dy":40},
     {"id":"sg","type":"variable","title":"Score","col":2,"row":2,"outputs":["int"]},
     {"id":"bg","type":"variable","title":"Best Score","col":2,"row":3,"outputs":["int"]},
     {"id":"tg","type":"variable","title":"Time Remaining","col":2,"row":4,"outputs":["float"]},

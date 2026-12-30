@@ -5,7 +5,7 @@ section: gameplay
 order: 7
 level: Intermediate
 tags: [collision, physics, traces, overlaps, chaos, cpp, blueprint]
-updated: "2026-12-28"
+updated: "2026-12-30"
 official:
   - title: "Unreal Engine 5.9 Release Notes"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-9-release-notes?application_version=5.9"
@@ -272,3 +272,4 @@ PropMesh->SetPhysicsLinearVelocity(FVector(300.f, 0.f, 0.f));
 - [AI, Behavior Trees & Navigation](doc:gameplay/ai-navigation) for navigation queries and navigation collision (NavMesh) built from the same world geometry.
 - [Rendering & VFX](doc:rendering/overview) for how collision and visibility channels affect camera traces and rendering.
 - [Chaos Vehicles & Physics Destruction](doc:gameplay/chaos-vehicles-destruction) — drivable vehicles, Geometry Collections, Field Systems, and Physics Control.
+- [Mover](doc:gameplay/mover) — experimental modular movement with movement modes, modifiers, and rollback networking.

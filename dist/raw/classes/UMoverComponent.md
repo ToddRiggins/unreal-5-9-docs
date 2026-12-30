@@ -54,7 +54,7 @@ Queues an additive or overriding layered move (such as a dash impulse, knockback
 
 **Blueprint node:** Queue Layered Move
 
-**Gotcha:** Always allocate layered moves with MakeShared<T>() because the simulation history buffer retains them for rollback resimulation.
+**Gotcha:** Always allocate layered moves with MakeShared<T>() because the simulation history buffer retains them for rollback resimulation. In UE 5.9, prefer QueueInstancedMovementModifier for new effects; this shared-pointer layered move API remains only as a compatibility path.
 
 ```cpp
 TSharedPtr<FLayeredMove_LinearVelocity> Dash = MakeShared<FLayeredMove_LinearVelocity>();

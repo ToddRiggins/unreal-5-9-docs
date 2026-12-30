@@ -6,7 +6,7 @@ section: start
 order: 6
 level: Beginner
 tags: [learning-paths, tutorials, tetris, beginner, godot, unity, blueprints, cpp, umg, rendering, progress]
-updated: "2026-12-28"
+updated: "2026-12-30"
 badge: "Interactive"
 official:
   - title: "Unreal Engine 5.9 Documentation"
@@ -894,4 +894,4 @@ Unreal Engine 5.9 covers everything from visual scripting and C++ gameplay archi
 3. **Profile early, not at the end.** Even in beginner prototypes, get in the habit of opening the PIE console (`~`) and typing `stat unit` so you develop an intuition for Game Thread vs. GPU time.
 4. **Mix Blueprints and C++ intentionally.** Shipping UE 5.9 projects rarely use 100% Blueprint or 100% C++. Put heavy math, core base classes, replication, and data structures in C++, and let Blueprints handle level wiring, asset references, UI layout, and rapid iteration.
 
-When you finish a track, explore the [Class & Module Reference](../../../api/classes/) (458 classes across 71 modules) and [C++ API Explorer](doc:reference/api-guide), bookmark the interactive [Specifier Finder](doc:reference/specifier-finder), [C++ / UHT / Linker Error Decoder](doc:build/cpp-error-decoder), and [CVar & Console Command Finder](doc:reference/cvar-console-finder), or dive into specialized C++ guides like [UMG GUI Mastery](doc:audio-ui/umg-gui-mastery), [Procedural Mesh & Geometry Script](doc:rendering/procedural-mesh-geometry-script), [Async Loading & Multithreading](doc:cpp/async-loading-multithreading), [Garbage Collection & Crash Prevention](doc:cpp/garbage-collection-crash-prevention), [Plugins & Modular C++ Architecture](doc:cpp/plugins-modules-architecture), and [Chaos Vehicles & Physics Destruction](doc:gameplay/chaos-vehicles-destruction).
+When you finish a track, explore the [Class & Module Reference](../../../api/classes/) (460 classes across 71 modules) and [C++ API Explorer](doc:reference/api-guide), bookmark the interactive [Specifier Finder](doc:reference/specifier-finder), [C++ / UHT / Linker Error Decoder](doc:build/cpp-error-decoder), and [CVar & Console Command Finder](doc:reference/cvar-console-finder), or dive into specialized C++ guides like [UMG GUI Mastery](doc:audio-ui/umg-gui-mastery), [Procedural Mesh & Geometry Script](doc:rendering/procedural-mesh-geometry-script), [Async Loading & Multithreading](doc:cpp/async-loading-multithreading), [Garbage Collection & Crash Prevention](doc:cpp/garbage-collection-crash-prevention), [Plugins & Modular C++ Architecture](doc:cpp/plugins-modules-architecture), and [Chaos Vehicles & Physics Destruction](doc:gameplay/chaos-vehicles-destruction).

@@ -1,6 +1,6 @@
 # Unreal 5.9 Docs — Complete Documentation
 
-> Generated 2026-12-28 from 95 verified Unreal Engine 5.9 guides. Canonical site: https://toddriggins.github.io/unreal-5-9-docs/
+> Generated 2026-12-28 from 96 verified Unreal Engine 5.9 guides. Canonical site: https://toddriggins.github.io/unreal-5-9-docs/
 
 ---
 
@@ -12,7 +12,7 @@
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/start/overview/
 Section: Getting Started
-Updated: 2026-12-29
+Updated: 2026-12-30
 
 Unreal Engine 5.9 shipped on **December 10, 2026**. It continues the UE5 toolset rather than resetting it: existing 5.x knowledge still applies, while the release pushes more of the workflow into the editor with AI agents, wider Python automation, browser export, and new animation and rendering tools.
 
@@ -29,11 +29,11 @@ New to Unreal? Follow [Install & Set Up](https://toddriggins.github.io/unreal-5-
 | Engine version | **Unreal Engine 5.9.0** (local build `++UE5+Release-5.9`, changelist `61469031`) |
 | Release date | December 10, 2026 |
 | Primary sources | Epic Developer Community 5.9 docs and release notes, Epic’s release announcement, and the locally installed UE 5.9 engine |
-| Guides & diagrams | **95 guides** across **13 sections**, illustrated with **90 Unreal-style Blueprint node-graph SVGs** |
-| Class & Module Reference | [**458 dedicated C++ class pages**](../../../api/classes/) across **70 engine modules** |
+| Guides & diagrams | **96 guides** across **13 sections**, illustrated with **96 Unreal-style Blueprint node-graph SVGs** |
+| Class & Module Reference | [**460 dedicated C++ class pages**](../../../api/classes/) across **71 engine modules** |
 | API Explorer | [**64,355 indexed classes, structs, enums, and interfaces**](../../../api/) parsed from the local UE 5.9 headers |
 | AI & offline ready | Full [`llms.txt`](../../../llms.txt) / [`llms-full.txt`](../../../llms-full.txt), **Copy as Markdown** on every page, an [RSS feed](../../../feed.xml), and an installable offline PWA |
-| Documentation updated | December 28, 2026 |
+| Documentation updated | December 30, 2026 |
 
 :::note Not affiliated with Epic Games
 This is an unofficial community manual. Unreal Engine is a trademark of Epic Games, Inc. Official pages remain the source of truth; every guide links to the Epic documentation it was checked against.
@@ -77,7 +77,7 @@ The same pattern repeats for Enhanced Input, save games, interfaces, replication
   <a class="doc-card accent-violet" href="../../../docs/editor/unreal-assistant-mcp/"><span class="dc-icon">🤖</span><strong>Unreal Editor</strong><span>Content Browser, levels, PIE, Python automation, Assistant + MCP, Canvas, Lore.</span></a>
   <a class="doc-card accent-amber" href="../../../docs/blueprints/language-fundamentals/"><span class="dc-icon">🧩</span><strong>Blueprints</strong><span>Graphs, variables, functions, flow, casting, interfaces, dispatchers, hands-on HUD and interaction builds, advanced patterns.</span></a>
   <a class="doc-card accent-blue" href="../../../docs/cpp/getting-started/"><span class="dc-icon">⚙️</span><strong>C++ Programming</strong><span>Reflection macros, lifecycle, containers, delegates, Using C++ and Blueprints Together, Plugins &amp; Modules, Async Loading &amp; Multithreading, Garbage Collection &amp; Crash Prevention.</span></a>
-  <a class="doc-card accent-emerald" href="../../../docs/gameplay/framework/"><span class="dc-icon">🎮</span><strong>Gameplay Systems</strong><span>Gameplay Framework, Enhanced Input, GAS, saves, networking, Epic Online Services multiplayer, physics, Chaos Vehicles &amp; Physics Destruction, AI, StateTree, Mass.</span></a>
+  <a class="doc-card accent-emerald" href="../../../docs/gameplay/framework/"><span class="dc-icon">🎮</span><strong>Gameplay Systems</strong><span>Gameplay Framework, Enhanced Input, GAS, saves, networking, Epic Online Services multiplayer, physics, Mover, Chaos Vehicles &amp; Physics Destruction, AI, StateTree, Mass.</span></a>
   <a class="doc-card accent-pink" href="../../../docs/rendering/lumen/"><span class="dc-icon">✨</span><strong>Rendering &amp; VFX</strong><span>Lumen, Nanite, Gaussian Splats, materials, lighting, post process, Niagara, Procedural Mesh &amp; Geometry Script, Chaos cloth and groom, WebGPU.</span></a>
   <a class="doc-card accent-orange" href="../../../docs/animation/overview/"><span class="dc-icon">🎬</span><strong>Animation &amp; Film</strong><span>Animation Blueprints, Sequencer, Control Rig, MetaHuman, skeletal meshes, GaiA.</span></a>
   <a class="doc-card accent-teal" href="../../../docs/audio-ui/umg-slate/"><span class="dc-icon">🔊</span><strong>Audio &amp; UI</strong><span>MetaSounds, Audio Mixer, UMG, Slate, UMG GUI Mastery (slots, anchors, BindWidget, input modes), Common UI, ViewModel.</span></a>
@@ -86,7 +86,7 @@ The same pattern repeats for Enhanced Input, save games, interfaces, replication
   <a class="doc-card accent-indigo" href="../../../docs/reference/shortcuts/"><span class="dc-icon">📚</span><strong>Reference</strong><span>Specifier Finder, CVar &amp; Console Command Finder, When to Use What, API guide, 64k engine symbols, Blueprint nodes, shortcuts, glossary.</span></a>
   <a class="doc-card accent-fuchsia" href="../../../docs/release/whats-new-5-9/"><span class="dc-icon">🆕</span><strong>5.9 Release</strong><span>Headline features, categorized release-note digest, 5.8 → 5.9 upgrade checklist, migration guide, known issues.</span></a>
   <a class="doc-card accent-cyan" href="../../../docs/tutorials/build-tetris-cpp-umg/"><span class="dc-icon">🕹️</span><strong>Build-a-Game Tutorials</strong><span>Hands-on C++ &amp; UMG mini-game walkthroughs, starting with Build Tetris in UE 5.9.</span></a>
-  <a class="doc-card accent-blue" href="../../../api/classes/"><span class="dc-icon">🧱</span><strong>Class &amp; Module Reference</strong><span>458 dedicated UE 5.9 C++ class pages across 71 modules, with plain-English explanations and Unity/Godot-style code examples.</span></a>
+  <a class="doc-card accent-blue" href="../../../api/classes/"><span class="dc-icon">🧱</span><strong>Class &amp; Module Reference</strong><span>460 dedicated UE 5.9 C++ class pages across 71 modules, with plain-English explanations and Unity/Godot-style code examples.</span></a>
   <a class="doc-card accent-violet" href="../../../api/"><span class="dc-icon">🔎</span><strong>C++ API Explorer</strong><span>Fast searchable index of 64,355 UE 5.9 classes, structs, enums, and interfaces.</span></a>
   <a class="doc-card accent-amber" href="../../../history/"><span class="dc-icon">📰</span><strong>News &amp; Update Archive</strong><span>Monthly archive and RSS feed of every verified 5.9 docs update, with links to each new page.</span></a>
 </div>
@@ -132,7 +132,7 @@ Read the full tour in [What’s New in 5.9](https://toddriggins.github.io/unreal
 | A C++ programmer | [C++ Getting Started](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/getting-started/) | [Reflection & Macros](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/reflection-and-macros/) → [Plugins, Modules & Modular C++ Architecture](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/plugins-modules-architecture/) → [Async Loading & Multithreading](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/async-loading-multithreading/) → [Garbage Collection & Crash Prevention](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/garbage-collection-crash-prevention/) |
 | Stuck on a build or crash | [C++, UHT & Linker Error Decoder](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/cpp-error-decoder/) | [Troubleshooting Matrix](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/troubleshooting-matrix/) → [Debugging & Troubleshooting](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/debugging-troubleshooting/) |
 | Looking for hands-on practice | [Build Tetris in UE 5.9 (C++ & UMG GUI)](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/tutorials/build-tetris-cpp-umg/) | [UMG GUI Mastery](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/audio-ui/umg-gui-mastery/) → [Procedural Mesh & Geometry Script](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/rendering/procedural-mesh-geometry-script/) |
-| A gameplay designer | [Gameplay Framework](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/framework/) | [Enhanced Input](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/enhanced-input/) → [GAS](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/ability-system/) → [Saving & Loading](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/save-load/) → [Epic Online Services](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/epic-online-services/) |
+| A gameplay designer | [Gameplay Framework](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/framework/) | [Enhanced Input](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/enhanced-input/) → [Mover](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/mover/) → [GAS](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/ability-system/) → [Saving & Loading](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/save-load/) → [Epic Online Services](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/epic-online-services/) |
 | A technical artist or environment artist | [Rendering Overview](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/rendering/overview/) | [Lumen](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/rendering/lumen/) → [Nanite](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/rendering/nanite/) → [Materials](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/rendering/materials/) → [Procedural Mesh & Geometry Script](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/rendering/procedural-mesh-geometry-script/) → [World Partition](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/world/world-partition/) |
 | An animator or virtual production artist | [Animation Overview](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/animation/overview/) | [Animation Blueprints](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/animation/animation-blueprints/) → [Sequencer](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/animation/sequencer/) → [Control Rig & MetaHuman](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/animation/control-rig-metahuman/) |
 | Upgrading a 5.8 project | [5.8 → 5.9 Upgrade Checklist](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/release/upgrade-5-8-to-5-9/) | [Migrating to 5.9](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/release/migration-5-8-to-5-9/) → [What’s New in 5.9](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/release/whats-new-5-9/) |
@@ -160,7 +160,7 @@ The full list of gaps, plus the sources used and how the API index was built, li
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/start/install-setup/
 Section: Getting Started
-Updated: 2026-12-29
+Updated: 2026-12-30
 
 Unreal Engine 5.9.0 was released on **December 10, 2026**. The normal way to install it is through the **Epic Games Launcher**, which manages engine versions, optional components, plugins, and hotfixes. You only need the launcher to run the editor and Blueprints; C++ development adds a compiler toolchain, and certain 5.9 targets — including consoles and the experimental web platform — require a source build.
 
@@ -221,7 +221,7 @@ The experimental 5.9 web platform builds WebAssembly + WebGPU through the `Wasm`
 
 ### Linux
 
-There is no Epic Games Launcher on Linux. Download the prebuilt Linux `.zip` from [unrealengine.com/en-US/linux](https://www.unrealengine.com/en-US/linux) (Epic account required) and unzip it, or build from source (`./Setup.sh && ./GenerateProjectFiles.sh && make`).
+For native Linux development, the Unreal Engine 5.9 release notes recommend Ubuntu 22.04, Rocky Linux 9 or newer, or Red Hat Enterprise Linux 9 or newer. Rocky Linux 8 and Red Hat Enterprise Linux 8 still work with 5.9. There is no Epic Games Launcher on Linux. Download the prebuilt Linux `.zip` from [unrealengine.com/en-US/linux](https://www.unrealengine.com/en-US/linux) (Epic account required) and unzip it, or build from source (`./Setup.sh && ./GenerateProjectFiles.sh && make`).
 
 1. **Compiler toolchain:** Unreal Engine 5.9 compiles Linux C++ with **Epic’s bundled v26 toolchain** (`clang++ 20.1.8`, target `x86_64-unknown-linux-gnu`, bundled `libc++`, Rocky Linux 8 sysroot). It does **not** use your system GCC or distro clang. The prebuilt Linux install already includes the unpacked v26 toolchain; source builds download it with `./Setup.sh`.
 2. **Graphics drivers:** Install NVIDIA proprietary driver **570+** or AMD Mesa RADV **24.2.8+** (**25.0.0+** recommended) for Vulkan rendering.
@@ -1025,7 +1025,7 @@ Unreal keeps autosaves in `Saved/Autosaves`, but they are recovery files, not a 
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/start/end-to-end-mini-game/
 Section: Getting Started
-Updated: 2026-12-29
+Updated: 2026-12-30
 
 This walkthrough ties the entire Unreal Engine 5.9 beginner pipeline into one cohesive playable project: **Coin Rush**, a 60-second 3D collectible sprint with Enhanced Input movement, spinning coin pickups with sound and particle bursts, a live UMG HUD, persistent **SaveGame** high scores, and a **packaged standalone executable** you can zip and share.
 
@@ -1104,7 +1104,7 @@ Build the coin first, so the game mode in Step 4 can count coins that already ex
   "nodes": [
     {"id":"ov","type":"event","title":"On Component Begin Overlap","col":0,"row":0,"outputs":["exec","actor:Other Actor"]},
     {"id":"pcast","type":"cast","title":"Cast To BP_ThirdPersonCharacter","col":1,"row":0,"inputs":["exec","object:Object"],"outputs":["exec","exec:Cast Failed","object:As BP Third Person Character"]},
-    {"id":"gm","type":"pure","title":"Get Game Mode","col":1,"row":1,"outputs":["object:Return Value"]},
+    {"id":"gm","type":"pure","title":"Get Game Mode","col":1,"row":2,"outputs":["object:Return Value"]},
     {"id":"cast","type":"cast","title":"Cast To GM_CoinRush","col":2,"row":0,"inputs":["exec","object:Object"],"outputs":["exec","exec:Cast Failed","object:As GM Coin Rush"]},
     {"id":"loc","type":"pure","title":"Get Actor Location","col":2,"row":1,"outputs":["vector:Return Value"]},
     {"id":"pts","type":"variable","title":"Points","col":2,"row":2,"outputs":["int"]},
@@ -1185,7 +1185,7 @@ Add a custom event named `OnCountdownTick`. Every second it subtracts `1.0` from
   "nodes": [
     {"id":"ev","type":"event","title":"Custom Event: OnCountdownTick","col":0,"row":0,"outputs":["exec"]},
     {"id":"tget","type":"variable","title":"Time Remaining","col":0,"row":1,"outputs":["float"]},
-    {"id":"sub","type":"pure","title":"Float - Float","col":1,"row":1,"inputs":["float:A","float:B=1.0"],"outputs":["float:Return Value"]},
+    {"id":"sub","type":"pure","title":"Float - Float","col":2,"row":1,"inputs":["float:A","float:B=1.0"],"outputs":["float:Return Value"]},
     {"id":"tset","type":"set","title":"SET Time Remaining","col":1,"row":0,"inputs":["exec","float:Time Remaining"],"outputs":["exec","float:Out"]},
     {"id":"sget","type":"variable","title":"Score","col":1,"row":2,"outputs":["int"]},
     {"id":"bget","type":"variable","title":"Best Score","col":1,"row":3,"outputs":["int"]},
@@ -1231,27 +1231,27 @@ Add a custom event `End Match` with a **Boolean** input `bWon`. It stops the cou
   "gapX": 56,
   "rowGap": 46,
   "nodes": [
-    {"id":"ev","type":"event","title":"Custom Event: End Match","col":0,"row":0,"outputs":["exec","bool:bWon"]},
+    {"id":"ev","type":"event","title":"Custom Event: End Match","col":0,"row":2,"outputs":["exec","bool:bWon"]},
     {"id":"hget","type":"variable","title":"Countdown Timer","col":0,"row":1,"outputs":["struct"]},
     {"id":"clear","type":"function","title":"Clear and Invalidate Timer by Handle","subtitle":"Target is Kismet System Library","col":1,"row":0,"inputs":["exec","struct:Handle"],"outputs":["exec"]},
     {"id":"sget","type":"variable","title":"Score","col":1,"row":1,"outputs":["int"]},
     {"id":"bget","type":"variable","title":"Best Score","col":1,"row":2,"outputs":["int"]},
     {"id":"gt","type":"pure","title":"integer > integer","col":2,"row":1,"inputs":["int:A","int:B"],"outputs":["bool:Return Value"]},
-    {"id":"br","type":"flow","title":"Branch","col":2,"row":0,"inputs":["exec","bool:Condition"],"outputs":["exec:True","exec:False"]},
+    {"id":"br","type":"flow","title":"Branch","col":2,"row":1,"inputs":["exec","bool:Condition"],"outputs":["exec:True","exec:False"]},
     {"id":"setgm","type":"set","title":"SET Best Score","col":3,"row":0,"inputs":["exec","int:Best Score"],"outputs":["exec","int:Out"]},
-    {"id":"rrs0","type":"reroute","col":3,"row":1,"align":"center"},
+    {"id":"rrs0","type":"reroute","col":2,"row":0,"align":"center","dy":40},
     {"id":"create","type":"function","title":"Create Save Game Object","col":4,"row":0,"inputs":["exec","class:Save Game Class=SG_CoinRush"],"outputs":["exec","object:Return Value"]},
-    {"id":"rrs1","type":"reroute","col":4,"row":1,"align":"center"},
+    {"id":"rrs1","type":"reroute","col":4,"row":2,"align":"center"},
     {"id":"scast","type":"cast","title":"Cast To SG_CoinRush","col":5,"row":0,"inputs":["exec","object:Object"],"outputs":["exec","exec:Cast Failed","object:As SG Coin Rush"]},
     {"id":"rrs2","type":"reroute","col":5,"row":1,"align":"center"},
-    {"id":"setbest","type":"set","title":"SET Best Score","subtitle":"Target is SG Coin Rush","col":6,"row":0,"inputs":["exec","object:Target","int:Best Score"],"outputs":["exec"]},
+    {"id":"setbest","type":"set","title":"SET Best Score","subtitle":"Target is SG Coin Rush","col":7,"row":2,"inputs":["exec","object:Target","int:Best Score"],"outputs":["exec"]},
     {"id":"rrobj0","type":"reroute","col":6,"row":1,"align":"center"},
     {"id":"slot","type":"variable","title":"Save Slot Name","col":6,"row":3,"outputs":["string"]},
     {"id":"save","type":"function","title":"Save Game to Slot","col":7,"row":0,"inputs":["exec","object:Save Game Object","string:Slot Name","int:User Index=0"],"outputs":["exec","bool:Return Value"]},
     {"id":"rrobj1","type":"reroute","col":7,"row":1,"align":"center"},
     {"id":"rrw0","type":"reroute","col":7,"row":2,"align":"center"},
     {"id":"rrwon","type":"reroute","col":2,"row":3,"align":"center"},
-    {"id":"rrwon2","type":"reroute","col":7,"row":3,"align":"center"},
+    {"id":"rrwon2","type":"reroute","col":7,"row":4,"align":"center"},
     {"id":"fsget","type":"variable","title":"Score","col":7,"row":4,"outputs":["int"]},
     {"id":"fbget","type":"variable","title":"Best Score","col":7,"row":5,"outputs":["int"]},
     {"id":"call","type":"function","title":"Call On Match Ended","icon":"envelope","col":8,"row":0,"inputs":["exec","bool:bWon","int:Final Score","int:Best Score"],"outputs":["exec"]}
@@ -1390,7 +1390,7 @@ Switch to the **Graph** tab (top-right). The widgets you marked **Is Variable** 
     {"id":"cast","type":"cast","title":"Cast To GM_CoinRush","col":1,"row":0,"inputs":["exec","object:Object"],"outputs":["exec","exec:Cast Failed","object:As GM Coin Rush"]},
     {"id":"b1","type":"function","title":"Bind Event to On HUD Updated","subtitle":"Target is GM Coin Rush","col":2,"row":0,"inputs":["exec","object:Target","delegate:Event"],"outputs":["exec"]},
     {"id":"b2","type":"function","title":"Bind Event to On Match Ended","subtitle":"Target is GM Coin Rush","col":3,"row":0,"inputs":["exec","object:Target","delegate:Event"],"outputs":["exec"]},
-    {"id":"rr0","type":"reroute","col":2,"row":1,"align":"center"},
+    {"id":"rr0","type":"reroute","col":2,"row":1,"align":"center","dy":40},
     {"id":"rr1","type":"reroute","col":3,"row":1,"align":"center"},
     {"id":"h1","type":"event","title":"HandleHUDUpdated","subtitle":"Custom Event","col":1,"row":2,"outputs":["delegate","exec","int:Score","int:Best Score","float:Time Left"]},
     {"id":"h2","type":"event","title":"HandleMatchEnded","subtitle":"Custom Event","col":2,"row":3,"outputs":["delegate","exec","bool:bWon","int:Final Score","int:Best Score"]}
@@ -1431,7 +1431,7 @@ Continue from `HandleHUDUpdated`. Each text block gets its own **Format Text** n
   "gapX": 60,
   "rowGap": 48,
   "nodes": [
-    {"id":"ev","type":"event","title":"HandleHUDUpdated","subtitle":"Custom Event","col":0,"row":0,"outputs":["exec","int:Score","int:Best Score","float:Time Left"]},
+    {"id":"ev","type":"event","title":"HandleHUDUpdated","subtitle":"Custom Event","col":0,"row":1,"outputs":["exec","int:Score","int:Best Score","float:Time Left"]},
     {"id":"fmt1","type":"pure","title":"Format Text","col":1,"row":1,"inputs":["text:Format=Score: {S}","int:S"],"outputs":["text:Result"]},
     {"id":"set1","type":"function","title":"Set Text (Txt_Score)","col":1,"row":0,"inputs":["exec","object:Target","text:In Text"],"outputs":["exec"]},
     {"id":"fmt2","type":"pure","title":"Format Text","col":2,"row":2,"inputs":["text:Format=Best: {B}","int:B"],"outputs":["text:Result"]},
@@ -1475,10 +1475,10 @@ Continue from `HandleMatchEnded`. It chooses the result text, shows the overlay,
   "gapX": 56,
   "rowGap": 46,
   "nodes": [
-    {"id":"ev","type":"event","title":"HandleMatchEnded","subtitle":"Custom Event","col":0,"row":0,"outputs":["exec","bool:bWon","int:Final Score","int:Best Score"]},
+    {"id":"ev","type":"event","title":"HandleMatchEnded","subtitle":"Custom Event","col":0,"row":1,"outputs":["exec","bool:bWon","int:Final Score","int:Best Score"]},
     {"id":"sel","type":"pure","title":"Select","col":1,"row":1,"inputs":["text:False=TIME'S UP","text:True=YOU WIN!","bool:Index"],"outputs":["text:Return Value"]},
     {"id":"setr","type":"function","title":"Set Text (Txt_Result)","col":1,"row":0,"inputs":["exec","object:Target","text:In Text"],"outputs":["exec"]},
-    {"id":"fmtb","type":"pure","title":"Format Text","col":2,"row":2,"inputs":["text:Format=Best: {B}","int:B"],"outputs":["text:Result"]},
+    {"id":"fmtb","type":"pure","title":"Format Text","col":2,"row":2,"inputs":["text:Format=Best: {B}","int:B"],"outputs":["text:Result"],"dy":40},
     {"id":"setb","type":"function","title":"Set Text (Txt_Best)","col":2,"row":0,"inputs":["exec","object:Target","text:In Text"],"outputs":["exec"]},
     {"id":"vis","type":"function","title":"Set Visibility","subtitle":"Target is Widget","col":3,"row":0,"inputs":["exec","object:Target","enum:In Visibility=Visible"],"outputs":["exec"]},
     {"id":"ovr","type":"variable","title":"End Overlay","col":3,"row":2,"outputs":["object"]},
@@ -1568,7 +1568,7 @@ Now that `BP_Coin` and `WBP_HUD` both exist, open `GM_CoinRush` and build **Even
     {"id":"bp","type":"event","title":"Event BeginPlay","col":0,"row":0,"outputs":["exec"]},
     {"id":"slot0","type":"variable","title":"Save Slot Name","col":0,"row":1,"outputs":["string"]},
     {"id":"exists","type":"function","title":"Does Save Game Exist","col":1,"row":0,"inputs":["exec","string:Slot Name","int:User Index=0"],"outputs":["exec","bool:Return Value"]},
-    {"id":"br","type":"flow","title":"Branch","col":2,"row":0,"inputs":["exec","bool:Condition"],"outputs":["exec:True","exec:False"]},
+    {"id":"br","type":"flow","title":"Branch","col":2,"row":0,"inputs":["exec","bool:Condition"],"outputs":["exec:True","exec:False"],"dy":40},
     {"id":"slot1","type":"variable","title":"Save Slot Name","col":2,"row":1,"outputs":["string"]},
     {"id":"load","type":"function","title":"Load Game from Slot","col":3,"row":0,"inputs":["exec","string:Slot Name","int:User Index=0"],"outputs":["exec","object:Return Value"]},
     {"id":"lcast","type":"cast","title":"Cast To SG_CoinRush","col":4,"row":0,"inputs":["exec","object:Object"],"outputs":["exec","exec:Cast Failed","object:As SG Coin Rush"]},
@@ -1616,7 +1616,7 @@ Then continue from **SET Total Coins**:
     {"id":"cw","type":"function","title":"Create Widget","col":1,"row":0,"inputs":["exec","class:Class=WBP_HUD","object:Owning Player"],"outputs":["exec","object:Return Value"]},
     {"id":"pc","type":"pure","title":"Get Player Controller","col":1,"row":2,"inputs":["int:Player Index=0"],"outputs":["object:Return Value"]},
     {"id":"rrw","type":"reroute","col":1,"row":1,"align":"center"},
-    {"id":"addv","type":"function","title":"Add to Viewport","subtitle":"Target is User Widget","col":2,"row":0,"inputs":["exec","object:Target","int:ZOrder=0"],"outputs":["exec"]},
+    {"id":"addv","type":"function","title":"Add to Viewport","subtitle":"Target is User Widget","col":2,"row":0,"inputs":["exec","object:Target","int:ZOrder=0"],"outputs":["exec"],"dy":40},
     {"id":"sg","type":"variable","title":"Score","col":2,"row":2,"outputs":["int"]},
     {"id":"bg","type":"variable","title":"Best Score","col":2,"row":3,"outputs":["int"]},
     {"id":"tg","type":"variable","title":"Time Remaining","col":2,"row":4,"outputs":["float"]},
@@ -1679,7 +1679,7 @@ Before sending your build folder to friends, test it on a machine without Unreal
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/start/learning-paths/
 Section: Getting Started
-Updated: 2026-12-28
+Updated: 2026-12-30
 
 Unreal Engine 5.9 covers everything from visual scripting and C++ gameplay architecture to Lumen, Nanite, and large-world streaming. Rather than reading guides in alphabetical order, pick the track below that matches your background and goal. Check off each step as you finish it—your completion state is stored locally in your browser via `localStorage`, so you can return anytime and pick up right where you left off.
 
@@ -2562,7 +2562,7 @@ Unreal Engine 5.9 covers everything from visual scripting and C++ gameplay archi
 3. **Profile early, not at the end.** Even in beginner prototypes, get in the habit of opening the PIE console (`~`) and typing `stat unit` so you develop an intuition for Game Thread vs. GPU time.
 4. **Mix Blueprints and C++ intentionally.** Shipping UE 5.9 projects rarely use 100% Blueprint or 100% C++. Put heavy math, core base classes, replication, and data structures in C++, and let Blueprints handle level wiring, asset references, UI layout, and rapid iteration.
 
-When you finish a track, explore the [Class & Module Reference](../../../api/classes/) (458 classes across 71 modules) and [C++ API Explorer](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/reference/api-guide/), bookmark the interactive [Specifier Finder](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/reference/specifier-finder/), [C++ / UHT / Linker Error Decoder](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/cpp-error-decoder/), and [CVar & Console Command Finder](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/reference/cvar-console-finder/), or dive into specialized C++ guides like [UMG GUI Mastery](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/audio-ui/umg-gui-mastery/), [Procedural Mesh & Geometry Script](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/rendering/procedural-mesh-geometry-script/), [Async Loading & Multithreading](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/async-loading-multithreading/), [Garbage Collection & Crash Prevention](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/garbage-collection-crash-prevention/), [Plugins & Modular C++ Architecture](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/plugins-modules-architecture/), and [Chaos Vehicles & Physics Destruction](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/chaos-vehicles-destruction/).
+When you finish a track, explore the [Class & Module Reference](../../../api/classes/) (460 classes across 71 modules) and [C++ API Explorer](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/reference/api-guide/), bookmark the interactive [Specifier Finder](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/reference/specifier-finder/), [C++ / UHT / Linker Error Decoder](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/cpp-error-decoder/), and [CVar & Console Command Finder](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/reference/cvar-console-finder/), or dive into specialized C++ guides like [UMG GUI Mastery](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/audio-ui/umg-gui-mastery/), [Procedural Mesh & Geometry Script](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/rendering/procedural-mesh-geometry-script/), [Async Loading & Multithreading](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/async-loading-multithreading/), [Garbage Collection & Crash Prevention](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/garbage-collection-crash-prevention/), [Plugins & Modular C++ Architecture](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/plugins-modules-architecture/), and [Chaos Vehicles & Physics Destruction](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/chaos-vehicles-destruction/).
 
 
 ---
@@ -4397,7 +4397,7 @@ Before opening a production project in 5.9, read the upgrade table and keep a 5.
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/release/migration-5-8-to-5-9/
 Section: 5.9 Release
-Updated: 2026-12-17
+Updated: 2026-12-30
 
 Upgrading from 5.8 to 5.9 is usually an afternoon of rebuilding and retesting, but 5.9 changes enough defaults and APIs that a blind open-and-rebuild is risky. Ray-traced shadows now point to MegaLights, legacy ray-tracing passes default to off, GAS deprecates `HasReceivedEffectWithPredictedKey`, Python moves to 3.13, and cache and media tooling changed. Evaluate experimental features such as Web export and Lore on a branch.
 
@@ -4494,6 +4494,10 @@ If validation fails and isn't quickly fixable, return to 5.8 rather than mixing 
 - **Rendering:** try compatibility switches first—legacy ray-tracing `.Supported` CVars, `Editor.VertexSnapping.UseSkinnedPositions=0`, and explicit tone curves—before reverting.
 - **Web deployment:** keep the previous hosted build live while testing the wasm64/ASTC package; redeploy after validation passes.
 
+## Mover projects
+
+If your project uses the experimental **Mover** plugin, update its movement callbacks to the 5.9 parameter structs. Overrides that use only 5.8 callback signatures can compile with deprecation warnings, but Mover 5.9 does not call them. Clients and servers must use the same engine version because Mover's network data format changed. See [Mover: Modular Character Movement](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/mover/) for the required C++ and Blueprint changes.
+
 ## Where to Go Next
 
 - [Release Notes Digest](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/release/release-notes/) — feature summary, upgrade notes, and known issues.
@@ -4508,7 +4512,7 @@ If validation fails and isn't quickly fixable, return to 5.8 rather than mixing 
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/release/upgrade-5-8-to-5-9/
 Section: 5.9 Release
-Updated: 2026-12-29
+Updated: 2026-12-30
 
 Use this interactive checklist to walk through every verified breaking change, toolchain bump, rendering default shift, and API deprecation when upgrading a project from **Unreal Engine 5.8 to 5.9**. Check items off as your team completes them—your progress is saved automatically in this browser via `localStorage`.
 
@@ -4604,7 +4608,7 @@ Always upgrade on a dedicated version-control branch and keep a working UE 5.8 i
         <span class="chk-check" aria-hidden="true"></span>
         <span class="chk-body">
           <span class="chk-head"><strong>Confirm Linux distro compatibility</strong> <span class="chk-tag">Linux</span></span>
-          <span class="chk-detail">UE 5.9 on Linux uses Epic's bundled v26 toolchain (clang++ 20.1.8, x86_64-unknown-linux-gnu, bundled libc++, Rocky Linux 8 sysroot—not system GCC), with Ubuntu 22.04 and Rocky Linux 8 as recommended development distros and Vulkan NVIDIA 570+ or AMD RADV 24.2.8+ (25.0.0+ recommended). For cross-compiling from Windows, install the v26_clang-20.1.8-rockylinux8 toolchain.</span>
+          <span class="chk-detail">UE 5.9 on Linux uses Epic's bundled v26 toolchain (clang++ 20.1.8, x86_64-unknown-linux-gnu, bundled libc++, Rocky Linux 8 sysroot—not system GCC), with Ubuntu 22.04, Rocky Linux 9+, or Red Hat Enterprise Linux 9+ recommended by the 5.9 release notes (Rocky Linux 8 still works) and Vulkan NVIDIA 570+ or AMD RADV 24.2.8+ (25.0.0+ recommended). For cross-compiling from Windows, install the v26_clang-20.1.8-rockylinux8 toolchain.</span>
         </span>
       </label>
     </div>
@@ -13151,7 +13155,7 @@ Epic's client policy reference is explicit that peer-to-peer clients acting as s
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/physics-collision/
 Section: Gameplay Systems
-Updated: 2026-12-28
+Updated: 2026-12-30
 
 Collision in Unreal Engine is built on layers: every primitive component has an **object type**, a set of **responses** to every collision channel, a **collision enabled** mode, and a representation in the physics scene. Two things then become possible: **queries** (traces, sweeps, overlaps) asking the world what is at a point, and **simulation** (rigid bodies, constraints, forces) where Chaos moves objects and reports contacts.
 
@@ -13414,6 +13418,7 @@ PropMesh->SetPhysicsLinearVelocity(FVector(300.f, 0.f, 0.f));
 - [AI, Behavior Trees & Navigation](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/ai-navigation/) for navigation queries and navigation collision (NavMesh) built from the same world geometry.
 - [Rendering & VFX](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/rendering/overview/) for how collision and visibility channels affect camera traces and rendering.
 - [Chaos Vehicles & Physics Destruction](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/chaos-vehicles-destruction/) — drivable vehicles, Geometry Collections, Field Systems, and Physics Control.
+- [Mover](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/mover/) — experimental modular movement with movement modes, modifiers, and rollback networking.
 
 
 # AI, Behavior Trees & Navigation
@@ -15326,6 +15331,301 @@ Most "floaty" or "uncontrollable" Chaos vehicles come down to four settings on [
 - [Physics & Collision](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/physics-collision/) — collision channels, traces, and Chaos fundamentals.
 - [Enhanced Input in 5.9](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/enhanced-input/) — input mapping contexts, triggers, and modifiers for vehicles.
 - [Skeletal Meshes & Physics Assets](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/animation/skeletal-mesh/) — authoring clean Physics Assets for vehicles and characters.
+
+
+# Mover: Modular Character Movement
+
+> Learn Unreal Engine 5.9's experimental Mover plugin: set up a movable Pawn, choose movement features, debug simulation, and migrate C++ and Blueprint code.
+
+Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/mover/
+Section: Gameplay Systems
+Updated: 2026-12-30
+
+**Mover** is Unreal Engine's modular movement plugin. Instead of putting all locomotion into one Character Movement Component, you assemble movement modes, temporary movement effects, and transitions around a [UMoverComponent](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UMoverComponent/). Mover supports rollback networking through Network Prediction and physics-based movement through Chaos Networked Physics.
+
+Mover works on actors that are not based on [ACharacter](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/ACharacter/), which makes it useful for custom traversal and non-humanoid creatures. Start with the example content in the **Mover Examples** plugin to see a working character before building your own.
+
+:::experimental Experimental plugin
+Epic marks Mover as **Experimental** in Unreal Engine 5.9. Its APIs, properties, and data formats can change, so evaluate it carefully before shipping a game with it. Epic plans to keep supporting the Character Movement Component for the foreseeable future.
+:::
+
+## Choosing between Mover and Character Movement
+
+| Consideration | Mover | Character Movement Component |
+| --- | --- | --- |
+| Owning actor | Not tied to a Character | Requires [ACharacter](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/ACharacter/) |
+| Root component | Any root SceneComponent; collision is optional | Vertical capsule |
+| Extending movement | Compose modes, layered moves, modifiers, transitions, and instant effects | Adjust or subclass [UCharacterMovementComponent](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UCharacterMovementComponent/) |
+| Input | Your project combines inputs into commands for simulation ticks | Controller and Pawn provide the basic movement inputs |
+| Network state | Clients send inputs; state is corrected through rollback and resimulation | Clients send inputs and state; the server sends corrections |
+
+Use Character Movement when you need the long-established system. Try Mover when you want to compose custom movement or build a networked character whose movement must roll back cleanly. See [Gameplay Framework](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/framework/) for Pawns and Characters, and [Networking](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/networking/) for replication basics.
+
+With Mover and Network Prediction, clients simulate slightly ahead on a timeline shared with the server. A client sends only the inputs for a simulation time. The server simulates the movement and broadcasts the resulting state, and clients roll back and resimulate if their prediction differs. Several game frames of player input can contribute to one simulation tick, depending on project settings.
+
+## How Mover represents movement
+
+| Element | What it does | Example |
+| --- | --- | --- |
+| **Mover component** | Drives movement, exposes the current state, and accepts requests to change movement | [UMoverComponent](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UMoverComponent/), [UCharacterMoverComponent](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UCharacterMoverComponent/) |
+| **Movement mode** | Decides how input moves the actor; exactly one mode is active | Walking, falling, flying, swimming, wall running |
+| **Transition** | Optionally decides when to switch modes; can belong to one mode or apply globally | Switch from walking to falling when leaving the ground |
+| **Movement modifier** | Changes simulation parameters without itself producing movement | Sprinting or crouching |
+| **Layered move / instanced modifier** | Adds temporary movement on top of the active mode and can persist across mode changes | Dash, knockback, root motion |
+| **Instant effect** | Changes simulation state immediately, without taking simulation time | Teleport or forced velocity |
+| **Shared settings** | Lets several modes use one instance of the same settings | Maximum walkable slope angle |
+
+The default character movement set provides modes similar to Character Movement and assumes a vertical capsule. You can replace any of these modes if your actor needs different behavior.
+
+The controlling owner produces **inputs**: a move direction, a jump request, or path information. **Sync states** are snapshots containing location, orientation, velocity, and the active mode. You cannot directly set a Mover actor's velocity at an arbitrary time. Queue the change through a mode, an instant effect, or another Mover mechanism so the simulation applies it during a tick.
+
+In 5.9, **instanced movement modifiers** unify modifiers and layered moves. Each [UMovementModifierLogic](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UMovementModifierLogic/) holds shared behavior, while a separate data struct stores the state of each activation. Mover replicates that data and includes it in rollbacks.
+
+## Enable Mover and try the examples
+
+:::steps
+1. Open **Edit → Plugins**, search for **Mover**, and enable **Mover** and **Mover Examples**.
+2. Restart Unreal Editor.
+3. Open **Edit → Project Settings** and search for **Network Prediction**. Epic recommends **Preferred Ticking Policy** set to **Fixed**, **Simulated Proxy Network LOD** set to **Interpolated**, and **Enable Fixed Tick Smoothing** enabled.
+4. In the Content Browser, browse to **All → Engine → Plugins → Mover Examples**.
+5. Open a sample level such as **L_CharacterMovementBasics** to explore terrain and extended character movement, or **L_PhysicsSimulatedCharacter** to see physics-based movement.
+:::
+
+The Mover Examples content is intended for learning, not for shipping unchanged in a product.
+
+## Set up a Mover Pawn
+
+### Enable Mover in a C++ project
+
+Add these modules to your game module's `PublicDependencyModuleNames` alongside its existing dependencies:
+
+**`MyFirstGame.Build.cs` (fragment inside the constructor)**
+
+```csharp
+PublicDependencyModuleNames.AddRange(new string[] {
+    "Mover",
+    "GameplayTags"
+});
+```
+
+`GameplayTags` is used internally by `UCommonLegacyMovementSettings`. If you draw a cable, such as the rope for a grappling hook, also add `CableComponent` for [UCableComponent](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UCableComponent/). See [Plugins & Modules](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/plugins-modules-architecture/) for module rules.
+
+#### On Windows
+
+Close the editor or disable Live Coding when changing reflected types. Open `Source/<ProjectName>/<ProjectName>.Build.cs` in Visual Studio 2022, save the change, and use **Tools → Refresh Visual Studio Project** in Unreal Editor. Rebuild the project with MSVC.
+
+#### On Linux
+
+Edit the same `Source/<ProjectName>/<ProjectName>.Build.cs` file, regenerate project files, and rebuild with Epic's bundled v26 clang 20.1.8 toolchain. Follow the Linux build steps in [Unreal Engine 5.9 on Linux](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/linux-development/).
+
+### Create and play with a sample Pawn
+
+:::steps
+1. In **All → Engine → Plugins → Mover Examples → Pawns**, duplicate **AnimatedMannyPawnExtended**.
+2. Move your copy into a folder under your project's **Content** folder and name it, for example, `BP_MoverPawn`. Save and compile it.
+3. Create a Blueprint derived from your project's Game Mode and set its **Default Pawn Class** to `BP_MoverPawn`.
+4. In **Edit → Project Settings → Maps & Modes**, set **Default GameMode** to that Game Mode. Check the level's **World Settings** as well: a **GameMode Override** there takes precedence for that level. Set the override to **None** to use the project default.
+5. Play the level and test movement and jumping.
+:::
+
+A plain [APawn](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/APawn/) has no built-in movement component, so it is a good starting point for Mover. The sample Pawn uses **ExtendedCharacterMoverComponent** and includes Blueprint logic for movement, double jumping, and dashing. If your first-person character should face the camera, enable **Should Strafe** and **Use Controller Rotation Yaw** on the Pawn. For editing input mappings, see [Enhanced Input](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/enhanced-input/); for camera setup, see [Cameras & Cine Camera](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/cameras-cine-camera/).
+
+## Switch movement modes
+
+Before requesting a custom mode, open the Pawn Blueprint, select its Mover component, and expand **Mover → Movement Modes** in the **Details** panel. Add a map entry whose name matches the name your code or graph will use, then choose the mode class. The examples below request a custom mode registered as `WallRun`.
+
+### The C++ way
+
+The following Pawn requests the mode when its `StartWallRun` function is called. Add a Mover component to a Blueprint derived from this Pawn, and give the Pawn a root SceneComponent.
+
+**`MyMoverPawn.h`**
+
+```cpp
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/Pawn.h"
+#include "MyMoverPawn.generated.h"
+
+UCLASS(Blueprintable)
+class MYFIRSTGAME_API AMyMoverPawn : public APawn
+{
+    GENERATED_BODY()
+
+public:
+    UFUNCTION(BlueprintCallable, Category = "Mover")
+    void StartWallRun();
+};
+```
+
+**`MyMoverPawn.cpp`**
+
+```cpp
+#include "MyMoverPawn.h"
+#include "MoverComponent.h"
+
+void AMyMoverPawn::StartWallRun()
+{
+    if (UMoverComponent* Mover = FindComponentByClass<UMoverComponent>())
+    {
+        Mover->QueueNextMode(FName(TEXT("WallRun")));
+    }
+}
+```
+
+Replace `MYFIRSTGAME_API` with your module's API macro.
+
+### The Blueprint way
+
+1. Open the Pawn Blueprint and go to the **Event Graph**.
+2. Right-click the graph and create a **Custom Event** named `StartWallRun`, or start from an existing input event.
+3. Drag the Mover component from the **Components** panel into the graph. The diagram shows this reference as **ExtendedCharacterMover**; use the name of your own component.
+4. Drag from that component reference and add **Queue Next Movement Mode**.
+5. Connect the execution output of the event to **Queue Next Movement Mode**, set **Desired Mode Name** to `WallRun`, and compile.
+
+```blueprint
+{
+  "id": "mover-queue-wallrun",
+  "graph": "Event Graph",
+  "gapX": 60,
+  "title": "Request another Mover movement mode",
+  "caption": "The StartWallRun custom event queues the WallRun mode. Register that name in the Mover component's Movement Modes map first. Gate this event with your own gameplay conditions.",
+  "nodes": [
+    {
+      "id": "ev",
+      "type": "event",
+      "title": "StartWallRun",
+      "subtitle": "Custom Event",
+      "col": 0,
+      "outputs": [
+        "exec"
+      ]
+    },
+    {
+      "id": "mc",
+      "type": "variable",
+      "title": "ExtendedCharacterMover",
+      "col": 0,
+      "dy": 150,
+      "outputs": [
+        "object"
+      ]
+    },
+    {
+      "id": "q",
+      "type": "function",
+      "title": "Queue Next Movement Mode",
+      "subtitle": "Target is Mover Component",
+      "col": 1,
+      "dy": 30,
+      "inputs": [
+        "exec",
+        "object:Target",
+        "name:Desired Mode Name=WallRun"
+      ],
+      "outputs": [
+        "exec"
+      ]
+    }
+  ],
+  "links": [
+    "ev -> q",
+    "mc.out -> q.target"
+  ]
+}
+```
+
+## Add temporary movement effects in 5.9
+
+First check whether a built-in modifier already does what you need. Examples include `ULinearVelocityModifierLogic`, `ULaunchModifierLogic`, `UMoveToModifierLogic`, `UJumpToModifierLogic`, and `UStanceModifierLogic`. For crouching, 5.9 characters use `UStanceModifierLogic`; look up an active crouch modifier with `FindInstancedMovementModifierByLogicClass<UStanceModifierLogic>()`.
+
+### The C++ way
+
+To write a custom modifier:
+
+1. Create a data struct derived from `FMovementModifierInstancedData` and put the per-activation fields in it. Add `FMoveProposerSettings MoveSettings` if the modifier proposes movement. Implement `Clone()`, `GetScriptStruct()`, `NetSerialize()`, and `operator==`, and define `TStructOpsTypeTraits` with `WithCopy = true`.
+2. Create a logic class derived from [UMovementModifierLogic](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UMovementModifierLogic/) in `MovementModifierLogic.h`. Also implement `IMoveProposer` if it generates movement. Call `SetInstancedDataType` in the constructor.
+3. Implement the callbacks you need: `OnActivated`, `OnDeactivated`, `OnPreMovement`, `OnPostMovement`, and `GenerateMove`. Read activation data with `AccessExecutionData<T>()`.
+4. Register the logic on the server, autonomous proxy, and simulated proxies before using it, for example in the Pawn's `BeginPlay`.
+5. Fill the data struct and queue it with `QueueInstancedMovementModifier`. `FMoverInstanceHandle` identifies an activation locally and is not replicated. Cancel a running modifier with `CancelInstancedMovementModifier`.
+
+A negative `DurationMs` keeps the modifier active until it is canceled. If the actor should retain velocity after the effect ends, apply that residual velocity yourself, usually in `OnDeactivated`. `LinearVelocityModifier.h` and `LinearVelocityModifier.cpp` in the Mover plugin are reference implementations.
+
+Callbacks can run again for the same simulation time, so calculate values from the supplied time rather than accumulating deltas on every call. Avoid accessing actors or components from simulation callbacks that must run off the game thread. Return `true` from `SupportsAsync()` only when the logic is thread-safe; ChaosMover requires this.
+
+### The Blueprint way
+
+Derive Blueprint logic from **Blueprint Movement Modifier Logic**, or from a native modifier logic that allows Blueprint extension. A native subclass must be declared `UCLASS(Blueprintable)` to support Blueprint extension. If the modifier needs a custom data struct for instanced modifier state, declare that struct in C++.
+
+| Purpose | 5.9 Blueprint node or event |
+| --- | --- |
+| Register modifier logic on each machine | **Register Modifier** |
+| Start a modifier | **Queue Instanced Movement Modifier** or **Queue Instanced Movement Modifier With Data** |
+| Stop a modifier | **Cancel Instanced Movement Modifier** |
+| Read or change the current activation's data | **Get Active Modifier Data**, **Set Active Modifier Data** |
+| React to activation or create movement | **On Activated**, **On Deactivated**, **On Pre Movement**, **On Post Movement**, **Generate Move** |
+
+Blueprint modifier logic runs only on the game thread. It cannot run on ChaosMover or another simulation that ticks off the game thread. Blueprint-only logic also cannot apply residual velocity; extend a native logic and call the parent **On Deactivated** if you need that behavior.
+
+## Navigate and hand control to other systems
+
+For AI navigation, add a **NavMoverComponent** to the same actor as the Mover component. The default movement set includes a **NavWalking** mode. Reciprocal Velocity Obstacles (RVO) avoidance is not supported yet. See [AI & Navigation](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/ai-navigation/).
+
+When another system, such as [Sequencer](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/animation/sequencer/), needs to drive the actor, switch the Mover component to external control with `SetOperationalMode(EMoverOperationalMode::ExternalControl)`, then switch it back to `Active`. Enable `bWarnOnExternalMovement` to find external transforms that happen without this handoff. The Take a Ride area of the Mover Examples map `L_BasedMovement` demonstrates this.
+
+## Upgrade a Mover project to 5.9
+
+:::warning Check older callback overrides
+Overrides from 5.8 that use only the older callback signatures compile with deprecation warnings, but **Mover no longer calls them in 5.9**. Update them even if the project still builds.
+:::
+
+Mover's network data format changed in 5.9, so clients and servers must run the same engine version. Assets resaved in 5.9 cannot be reopened in 5.8. Work on a copy of your project; see [Migrating to 5.9](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/release/migration-5-8-to-5-9/).
+
+| Update | What to do in 5.9 |
+| --- | --- |
+| Layered move callbacks | Replace `OnStart` and `OnEnd` with `OnActivated(const FLayeredMoveOnActivatedParams&)` and `OnDeactivated(const FLayeredMoveOnDeactivatedParams&)`. Use `GenerateMove(const FLayeredMoveGenerateMoveParams&, FProposedMove&)`. |
+| Instant effects | Use `ApplyMovementEffect(FApplyInstantMovementEffectParams&)`. |
+| Custom mixer | Replace a `UMovementMixer` subclass with an `FMovementMixer` subclass; configure it through `UMovementMixerProvider` or `SetMovementMixer`. |
+| Moving components | Replace `Params.MovingComps` with `UMovementUtils::GetMovingComponentSet(Params.SimContext)` and check `UpdatedComponent.IsValid()`. |
+| Landing event | Use `UCharacterMoverComponent::OnLanded` instead of `UFallingMode::OnLanded`. |
+| Removed delegates | `ProcessGeneratedMovement`, `OnMovementTransitionTriggered`, and `FMover_OnPreMovement` were removed. Use `FMovementMixer::FinalizeMoveMix` for mixing, and a modifier's `OnPreMovement` or `IMoverSimulationExtension::OnPreStep` for pre-movement work. |
+| Console variables | Remove `mover.standalone.RunProduceInputOnAnyThread` and `mover.standalone.RunMovementSimOnAnyThread` from ini files and scripts. |
+
+Add explicit includes if previously compiled code can no longer find a type:
+
+| Types | Include |
+| --- | --- |
+| `FMoverInputCmdContext`, `IMoverInputProducerInterface` | `MoverInputCmdContext.h` |
+| `FMoverSyncState`, `FMoverAuxStateContext`, `FMoverTickStartData`, `FMoverSimContext`, `FLayeredMoveGenerateMoveParams` | `MoverSyncState.h` |
+| `FLayeredMoveOnActivatedParams`, `FLayeredMoveOnDeactivatedParams`, `FQueueInstancedMovementModifierParams` | `MoverSimulationTypes.h` |
+| `FMoverDataStructBase`, `FMoverDataCollection` | `MoverDataCollection.h` |
+| `FTrajectorySampleInfo` | `MoveLibrary/TrajectorySampleInfo.h` |
+| `FNetSerializeParams` | `NetSerializeParams.h` (requires the `NetworkPrediction` module) |
+
+The struct-based layered moves and modifiers still exist in 5.9 for compatibility but receive no new features. Prefer instanced movement modifiers for new code. See all of Mover's documented types through the [C++ API Explorer](../../../api/).
+
+## Debug Mover
+
+1. Start Play In Editor and press the apostrophe key (<kbd>'</kbd>) to open the **Gameplay Debugger**.
+2. Find the **Mover** category and press its number on the numpad.
+3. Filter the **Output Log** by **LogMover** to read Mover messages. For ChaosMover, also check **LogChaosMover**.
+
+| Console command | Result |
+| --- | --- |
+| `Mover.LocalPlayer.ShowTrail` | Toggles the local player's trail and rollback information |
+| `Mover.LocalPlayer.ShowTrajectory` | Toggles the local player's predicted trajectory |
+| `Mover.LocalPlayer.ShowCorrections` | Shows network corrections: green is the corrected position, red is the position before correction |
+| `Mover.Debug.ShowCorrections` | Shows corrections for the selected server-controlled actor |
+| `Mover.Debug.MaxMoveIntentDrawLength=X` | Sets the maximum length, in centimeters, of the movement intent arrow |
+
+Test movement changes in a networked Play session as well as a single-player session, and watch the correction display for unexpected rollbacks. See [Play In Editor](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/editor/play-in-editor/).
+
+## Where to go next
+
+- [Physics & Collision](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/physics-collision/) — collision setup and physical interactions.
+- [Enhanced Input](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/enhanced-input/) — collect the input your Mover character consumes.
+- [Chaos Vehicles & Physics Destruction](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/chaos-vehicles-destruction/) — other Chaos-based gameplay systems.
+- [Epic's Mover parkour series](https://dev.epicgames.com/documentation/en-us/unreal-engine/mover-00-build-a-platformer-course-with-mover?application_version=5.9) — an extended example of sprinting, grappling, and wall running.
 
 
 ---
@@ -22858,7 +23158,7 @@ Reading the **first** error in your Output Log tells you which stage failed—ig
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/linux-development/
 Section: Build & Ship
-Updated: 2026-12-29
+Updated: 2026-12-30
 
 Unreal Engine 5.9 runs natively on Linux for both editor development and packaged games. Unlike Windows—where Unreal uses Microsoft Visual Studio (MSVC) and DirectX 12—Linux builds use **Epic's bundled v26 clang toolchain (`clang++ 20.1.8`)** and render through **Vulkan**.
 
@@ -22866,7 +23166,7 @@ This guide walks through Linux requirements, installation, the v26 clang toolcha
 
 ## 1. Hardware & Software Requirements
 
-Epic tests UE 5.9 on Linux against Ubuntu 22.04 and Rocky Linux 8. Meeting the driver and `glibc` versions below prevents the most common startup and rendering problems.
+The Unreal Engine 5.9 release notes recommend **Ubuntu 22.04**, **Rocky Linux 9 or newer**, or **Red Hat Enterprise Linux 9 or newer** for native Linux development. Epic's Linux Development Requirements page lists Ubuntu 22.04 and Rocky Linux 8 in its development table. Rocky Linux 8 and Red Hat Enterprise Linux 8 still work with 5.9. Meeting the driver and `glibc` versions below prevents the most common startup and rendering problems.
 
 ### Recommended development hardware
 
@@ -22886,7 +23186,7 @@ Epic tests UE 5.9 on Linux against Ubuntu 22.04 and Rocky Linux 8. Meeting the d
 | Minimum runtime OS | Rocky Linux 8 / Red Hat Enterprise Linux 8 or newer |
 | Linux Kernel | 4.18 or newer |
 | `glibc` | 2.28 or newer (**2.35+** recommended to avoid slow `dlopen` startup) |
-| Development OS | Ubuntu 22.04 or Rocky Linux 8 |
+| Development OS | Ubuntu 22.04, Rocky Linux 9+, or Red Hat Enterprise Linux 9+ recommended by the 5.9 release notes; Rocky Linux 8 still works |
 | Compiler | Epic bundled **v26 toolchain** (`clang++ 20.1.8`, `x86_64-unknown-linux-gnu`, bundled `libc++`, Rocky Linux 8 sysroot) |
 | Recommended IDE | Visual Studio Code or JetBrains Rider |
 
@@ -22896,7 +23196,7 @@ Epic tests UE 5.9 on Linux against Ubuntu 22.04 and Rocky Linux 8. Meeting the d
 |---|---|
 | **Lumen** (GI, Reflections, MegaLights) | SM6 enabled in Project Settings; NVIDIA RTX 2000+, AMD RX 6000+, or Intel Arc A-Series+ |
 | **Nanite & Virtual Shadow Maps** | GPU and Vulkan driver supporting `VK_KHR_shader_atomic_int64`, SM6 enabled (default in new projects) |
-| **Path Tracing** | SM6 enabled; NVIDIA RTX 2000+, AMD RX 6000+, or Intel Arc A-Series+ |
+| **Path Tracing** | SM6 enabled; NVIDIA RTX 2000+ or AMD RX 6000+ |
 
 :::missing Can't find information
 Epic's official 5.9 Linux Development Requirements table lists Ubuntu 22.04 and Rocky Linux 8. Newer Ubuntu LTS releases (such as 24.04+) are not formally listed in Epic's 5.9 support table; because Unreal compiles against its own bundled Rocky Linux 8 sysroot, builds generally work on newer distros, but distro-specific desktop or driver quirks on newer Ubuntu releases are outside Epic's tested matrix.
@@ -23074,6 +23374,14 @@ Open your project in Unreal Editor, click **Platforms** in the main toolbar, and
 
 For a release build, change `-clientconfig=Development` to `-clientconfig=Shipping`.
 
+### Linux project settings
+
+Before packaging, open **Edit → Project Settings** and review the **Linux** section:
+
+- **Targeted RHIs:** The [Linux Project Settings reference](https://dev.epicgames.com/documentation/en-us/unreal-engine/linux-settings-in-the-unreal-engine-project-settings?application_version=5.9) lists **Vulkan Desktop (SM5)** and **Vulkan Mobile (ES3.1)**. Lumen, Nanite, and Path Tracing also require SM6, as described in the requirements section above.
+- **Splash and Icon:** Set **Editor Splash**, **Game Splash**, and **Game Icon**.
+- **Audio:** Choose spatialization, reverb, and occlusion plugins. Enable the corresponding plugin in **Edit → Plugins** if it is missing from the dropdown. Set **Sound Cue Cook Quality** only if you want to cook one quality level; other quality levels are then stripped.
+
 ### Running the packaged game
 
 Inside your archive directory (`Linux/`), Unreal generates a shell launcher script (`MyFirstGame.sh`) that sets up the library paths and launches the binary in `MyFirstGame/Binaries/Linux/`:
@@ -23118,13 +23426,50 @@ If you test your game on both Windows and Linux, a few compiler and OS differenc
 | **Warning pragmas** | `#pragma warning(disable: ...)` is MSVC-only | Ignored or warned under clang | Use Unreal's cross-platform macros (`PRAGMA_DISABLE_DEPRECATION_WARNINGS`, `THIRD_PARTY_INCLUDES_START`) |
 | **Platform guards** | `#if PLATFORM_WINDOWS` / `UnrealTargetPlatform.Win64` | `#if PLATFORM_LINUX` / `UnrealTargetPlatform.Linux` | Keep OS-specific code behind Unreal's `PLATFORM_*` macros and `Build.cs` checks |
 
-## 11. Common Linux Troubleshooting
+## 11. SDL3 Display, Scaling & Remote Desktops
+
+Unreal Engine on Linux uses **SDL3** for windows and input, starting with Unreal Engine 5.7. If your C++ code or plugins use SDL directly, check that they use the SDL3 module and headers.
+
+### Move custom SDL code to SDL3
+
+Replace `SDL2` with `SDL3` in your module's `.Build.cs` dependencies. SDL headers are under the `SDL3` subdirectory; adding the SDL3 module supplies the include paths.
+
+**`MySDLInclude.h` (include example)**
+
+```cpp
+#include "SDL3/SDL.h"
+```
+
+Review calls to SDL functions as well. Many SDL3 functions return a boolean indicating success or failure, whereas SDL2 functions returned negative error values. SDL log messages appear in Unreal's output under **LogSDL3**. For platform-specific engine queries that do not require SDL, see [FPlatformMisc](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FPlatformMisc/).
+
+### Display scaling and windowing
+
+SDL3 can initially display Unreal Editor and Slate applications at 100% scaling. Configure desktop scaling in Ubuntu's settings panel, or check the X11 sources SDL3 reads, in this order:
+
+1. The SDL hint `SDL_HINT_VIDEO_X11_SCALING_FACTOR`
+2. `Xft.dpi`
+3. The XSETTINGS key `Gdk/WindowScalingFactor`
+4. The `GDK_SCALE` environment variable
+
+Use X11 or **XWayland** to run Unreal Editor. Native Wayland mode, forced with `SDL_VIDEODRIVER=wayland`, makes the editor unusable because it does not correctly receive mouse clicks. Epic also lists game targets in Wayland mode as untested.
+
+For remote desktop sessions such as NiceDCV and Teradici, start Unreal with `-norelativemousemode`, or set the equivalent environment variable before launching it:
+
+```bash
+export UE_NORELATIVEMOUSEMODE=1
+"$UE_ROOT/Engine/Binaries/Linux/UnrealEditor"
+```
+
+Local sessions do not normally need this setting. Read more in Epic's [Updating Unreal Engine on Linux to SDL3](https://dev.epicgames.com/documentation/en-us/unreal-engine/updating-unreal-engine-on-linux-to-sdl3?application_version=5.9).
+
+## 12. Common Linux Troubleshooting
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
 | Editor or packaged game takes minutes to start | System `glibc` older than 2.35 has slow `dlopen` | Upgrade to a distro with `glibc 2.35+` (Ubuntu 22.04 ships glibc 2.35) |
 | `fatal error: 'Foo.h' file not found` only on Linux | Filename casing mismatch in `#include` (worked on Windows NTFS) | Fix the `#include` string to match the exact capitalization on disk |
 | `undefined reference to` / `undefined symbol` at link time | Missing module in `Build.cs`, missing `MYMODULE_API`, or unimplemented method (clang equivalent of MSVC `LNK2019`) | Add the module to `Build.cs`, export the class with `MYMODULE_API`, or implement the method |
+| Editor does not respond to mouse clicks on Wayland | Native Wayland mode forced with `SDL_VIDEODRIVER=wayland` | Remove that variable and run through X11 or XWayland |
 | Vulkan device creation fails or editor crashes at launch | Missing/outdated GPU driver, Nouveau active, or insufficient VRAM | Install NVIDIA driver 570+ or AMD RADV 24.2.8+ (25.0.0+ rec); verify with `vulkaninfo --summary` |
 | `Permission denied` running `Build.sh` or `MyFirstGame.sh` | Execute bit stripped after copying or unzipping | Run `chmod +x <script>.sh` |
 | UBT complains toolchain is missing | Bundled toolchain folder is missing or incomplete (for example, after a partial unzip) | Check that `Engine/Extras/ThirdPartyNotUE/SDKs/HostLinux/Linux_x64/v26_clang-20.1.8-rockylinux8/` exists under your engine directory; if it is missing or incomplete, re-extract the Linux zip. On a source build, run `./Setup.sh` from the engine's root directory |
@@ -23149,7 +23494,7 @@ If you test your game on both Windows and Linux, a few compiler and OS differenc
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/reference/api-guide/
 Section: Reference
-Updated: 2026-12-28
+Updated: 2026-12-30
 
 Unreal’s C++ API is large because the engine ships with decades of systems, plugins, and platform code. The **API Explorer** on this site makes that surface navigable: it indexes **64,355 classes, structs, enums, and interfaces** parsed directly from the Unreal Engine 5.9 headers installed on this machine.
 
@@ -23166,7 +23511,7 @@ Open the [API Explorer](../../../api/) or press **Ctrl+K** and switch to the **A
 | **Group / path** | Subfolder and group used to construct the official Epic API URL |
 | **Header path** | Where the symbol is declared in the local engine tree (shown in the detail drawer) |
 
-For deep, practical C++ usage, browse the [Class & Module Reference](../../../api/classes/) — **458 handcrafted class pages across 71 UE 5.9 modules** with `#include` headers, `Build.cs` module dependencies, key properties, method signatures, and copy-ready C++ snippets. The API Explorer also includes **27 curated class tours** (`AActor`, `UGameplayStatics`, `UEnhancedInputComponent`, `UAbilitySystemComponent`, `UUserWidget`, and more) and a **Has Class Reference** filter to jump straight to documented classes.
+For deep, practical C++ usage, browse the [Class & Module Reference](../../../api/classes/) — **460 handcrafted class pages across 71 UE 5.9 modules** with `#include` headers, `Build.cs` module dependencies, key properties, method signatures, and copy-ready C++ snippets. The API Explorer also includes **27 curated class tours** (`AActor`, `UGameplayStatics`, `UEnhancedInputComponent`, `UAbilitySystemComponent`, `UUserWidget`, and more) and a **Has Class Reference** filter to jump straight to documented classes.
 
 :::note What the index does not contain
 The index covers type names, not every member function, property, or Blueprint node. For complete per-member signatures, inheritance diagrams, and deprecation notes, follow the **Official API reference** link in the symbol drawer. The index also does not enumerate the Python API or every Blueprint-exposed node.

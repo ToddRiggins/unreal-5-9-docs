@@ -1,4 +1,4 @@
-// Master Class & Module Reference Registry (Waves 1–10 plus Learning Path & Reflection Essentials — 458 Core UE 5.9 Classes)
+// Master Class & Module Reference Registry (Waves 1–10 plus Learning Path & Reflection Essentials — 460 Core UE 5.9 Classes)
 import { MODULES } from './modules.mjs';
 import { CORE_ACTORS } from './core-actors.mjs';
 import { COMPONENTS_BASE } from './components-base.mjs';

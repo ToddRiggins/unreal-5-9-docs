@@ -4,7 +4,7 @@
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/linux-development/
 Section: Build & Ship
-Updated: 2026-12-29
+Updated: 2026-12-30
 
 Unreal Engine 5.9 runs natively on Linux for both editor development and packaged games. Unlike Windows—where Unreal uses Microsoft Visual Studio (MSVC) and DirectX 12—Linux builds use **Epic's bundled v26 clang toolchain (`clang++ 20.1.8`)** and render through **Vulkan**.
 
@@ -12,7 +12,7 @@ This guide walks through Linux requirements, installation, the v26 clang toolcha
 
 ## 1. Hardware & Software Requirements
 
-Epic tests UE 5.9 on Linux against Ubuntu 22.04 and Rocky Linux 8. Meeting the driver and `glibc` versions below prevents the most common startup and rendering problems.
+The Unreal Engine 5.9 release notes recommend **Ubuntu 22.04**, **Rocky Linux 9 or newer**, or **Red Hat Enterprise Linux 9 or newer** for native Linux development. Epic's Linux Development Requirements page lists Ubuntu 22.04 and Rocky Linux 8 in its development table. Rocky Linux 8 and Red Hat Enterprise Linux 8 still work with 5.9. Meeting the driver and `glibc` versions below prevents the most common startup and rendering problems.
 
 ### Recommended development hardware
 
@@ -32,7 +32,7 @@ Epic tests UE 5.9 on Linux against Ubuntu 22.04 and Rocky Linux 8. Meeting the d
 | Minimum runtime OS | Rocky Linux 8 / Red Hat Enterprise Linux 8 or newer |
 | Linux Kernel | 4.18 or newer |
 | `glibc` | 2.28 or newer (**2.35+** recommended to avoid slow `dlopen` startup) |
-| Development OS | Ubuntu 22.04 or Rocky Linux 8 |
+| Development OS | Ubuntu 22.04, Rocky Linux 9+, or Red Hat Enterprise Linux 9+ recommended by the 5.9 release notes; Rocky Linux 8 still works |
 | Compiler | Epic bundled **v26 toolchain** (`clang++ 20.1.8`, `x86_64-unknown-linux-gnu`, bundled `libc++`, Rocky Linux 8 sysroot) |
 | Recommended IDE | Visual Studio Code or JetBrains Rider |
 
@@ -42,7 +42,7 @@ Epic tests UE 5.9 on Linux against Ubuntu 22.04 and Rocky Linux 8. Meeting the d
 |---|---|
 | **Lumen** (GI, Reflections, MegaLights) | SM6 enabled in Project Settings; NVIDIA RTX 2000+, AMD RX 6000+, or Intel Arc A-Series+ |
 | **Nanite & Virtual Shadow Maps** | GPU and Vulkan driver supporting `VK_KHR_shader_atomic_int64`, SM6 enabled (default in new projects) |
-| **Path Tracing** | SM6 enabled; NVIDIA RTX 2000+, AMD RX 6000+, or Intel Arc A-Series+ |
+| **Path Tracing** | SM6 enabled; NVIDIA RTX 2000+ or AMD RX 6000+ |
 
 :::missing Can't find information
 Epic's official 5.9 Linux Development Requirements table lists Ubuntu 22.04 and Rocky Linux 8. Newer Ubuntu LTS releases (such as 24.04+) are not formally listed in Epic's 5.9 support table; because Unreal compiles against its own bundled Rocky Linux 8 sysroot, builds generally work on newer distros, but distro-specific desktop or driver quirks on newer Ubuntu releases are outside Epic's tested matrix.
@@ -220,6 +220,14 @@ Open your project in Unreal Editor, click **Platforms** in the main toolbar, and
 
 For a release build, change `-clientconfig=Development` to `-clientconfig=Shipping`.
 
+### Linux project settings
+
+Before packaging, open **Edit → Project Settings** and review the **Linux** section:
+
+- **Targeted RHIs:** The [Linux Project Settings reference](https://dev.epicgames.com/documentation/en-us/unreal-engine/linux-settings-in-the-unreal-engine-project-settings?application_version=5.9) lists **Vulkan Desktop (SM5)** and **Vulkan Mobile (ES3.1)**. Lumen, Nanite, and Path Tracing also require SM6, as described in the requirements section above.
+- **Splash and Icon:** Set **Editor Splash**, **Game Splash**, and **Game Icon**.
+- **Audio:** Choose spatialization, reverb, and occlusion plugins. Enable the corresponding plugin in **Edit → Plugins** if it is missing from the dropdown. Set **Sound Cue Cook Quality** only if you want to cook one quality level; other quality levels are then stripped.
+
 ### Running the packaged game
 
 Inside your archive directory (`Linux/`), Unreal generates a shell launcher script (`MyFirstGame.sh`) that sets up the library paths and launches the binary in `MyFirstGame/Binaries/Linux/`:
@@ -264,13 +272,50 @@ If you test your game on both Windows and Linux, a few compiler and OS differenc
 | **Warning pragmas** | `#pragma warning(disable: ...)` is MSVC-only | Ignored or warned under clang | Use Unreal's cross-platform macros (`PRAGMA_DISABLE_DEPRECATION_WARNINGS`, `THIRD_PARTY_INCLUDES_START`) |
 | **Platform guards** | `#if PLATFORM_WINDOWS` / `UnrealTargetPlatform.Win64` | `#if PLATFORM_LINUX` / `UnrealTargetPlatform.Linux` | Keep OS-specific code behind Unreal's `PLATFORM_*` macros and `Build.cs` checks |
 
-## 11. Common Linux Troubleshooting
+## 11. SDL3 Display, Scaling & Remote Desktops
+
+Unreal Engine on Linux uses **SDL3** for windows and input, starting with Unreal Engine 5.7. If your C++ code or plugins use SDL directly, check that they use the SDL3 module and headers.
+
+### Move custom SDL code to SDL3
+
+Replace `SDL2` with `SDL3` in your module's `.Build.cs` dependencies. SDL headers are under the `SDL3` subdirectory; adding the SDL3 module supplies the include paths.
+
+**`MySDLInclude.h` (include example)**
+
+```cpp
+#include "SDL3/SDL.h"
+```
+
+Review calls to SDL functions as well. Many SDL3 functions return a boolean indicating success or failure, whereas SDL2 functions returned negative error values. SDL log messages appear in Unreal's output under **LogSDL3**. For platform-specific engine queries that do not require SDL, see [FPlatformMisc](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FPlatformMisc/).
+
+### Display scaling and windowing
+
+SDL3 can initially display Unreal Editor and Slate applications at 100% scaling. Configure desktop scaling in Ubuntu's settings panel, or check the X11 sources SDL3 reads, in this order:
+
+1. The SDL hint `SDL_HINT_VIDEO_X11_SCALING_FACTOR`
+2. `Xft.dpi`
+3. The XSETTINGS key `Gdk/WindowScalingFactor`
+4. The `GDK_SCALE` environment variable
+
+Use X11 or **XWayland** to run Unreal Editor. Native Wayland mode, forced with `SDL_VIDEODRIVER=wayland`, makes the editor unusable because it does not correctly receive mouse clicks. Epic also lists game targets in Wayland mode as untested.
+
+For remote desktop sessions such as NiceDCV and Teradici, start Unreal with `-norelativemousemode`, or set the equivalent environment variable before launching it:
+
+```bash
+export UE_NORELATIVEMOUSEMODE=1
+"$UE_ROOT/Engine/Binaries/Linux/UnrealEditor"
+```
+
+Local sessions do not normally need this setting. Read more in Epic's [Updating Unreal Engine on Linux to SDL3](https://dev.epicgames.com/documentation/en-us/unreal-engine/updating-unreal-engine-on-linux-to-sdl3?application_version=5.9).
+
+## 12. Common Linux Troubleshooting
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
 | Editor or packaged game takes minutes to start | System `glibc` older than 2.35 has slow `dlopen` | Upgrade to a distro with `glibc 2.35+` (Ubuntu 22.04 ships glibc 2.35) |
 | `fatal error: 'Foo.h' file not found` only on Linux | Filename casing mismatch in `#include` (worked on Windows NTFS) | Fix the `#include` string to match the exact capitalization on disk |
 | `undefined reference to` / `undefined symbol` at link time | Missing module in `Build.cs`, missing `MYMODULE_API`, or unimplemented method (clang equivalent of MSVC `LNK2019`) | Add the module to `Build.cs`, export the class with `MYMODULE_API`, or implement the method |
+| Editor does not respond to mouse clicks on Wayland | Native Wayland mode forced with `SDL_VIDEODRIVER=wayland` | Remove that variable and run through X11 or XWayland |
 | Vulkan device creation fails or editor crashes at launch | Missing/outdated GPU driver, Nouveau active, or insufficient VRAM | Install NVIDIA driver 570+ or AMD RADV 24.2.8+ (25.0.0+ rec); verify with `vulkaninfo --summary` |
 | `Permission denied` running `Build.sh` or `MyFirstGame.sh` | Execute bit stripped after copying or unzipping | Run `chmod +x <script>.sh` |
 | UBT complains toolchain is missing | Bundled toolchain folder is missing or incomplete (for example, after a partial unzip) | Check that `Engine/Extras/ThirdPartyNotUE/SDKs/HostLinux/Linux_x64/v26_clang-20.1.8-rockylinux8/` exists under your engine directory; if it is missing or incomplete, re-extract the Linux zip. On a source build, run `./Setup.sh` from the engine's root directory |

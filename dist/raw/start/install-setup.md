@@ -4,7 +4,7 @@
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/start/install-setup/
 Section: Getting Started
-Updated: 2026-12-29
+Updated: 2026-12-30
 
 Unreal Engine 5.9.0 was released on **December 10, 2026**. The normal way to install it is through the **Epic Games Launcher**, which manages engine versions, optional components, plugins, and hotfixes. You only need the launcher to run the editor and Blueprints; C++ development adds a compiler toolchain, and certain 5.9 targets — including consoles and the experimental web platform — require a source build.
 
@@ -65,7 +65,7 @@ The experimental 5.9 web platform builds WebAssembly + WebGPU through the `Wasm`
 
 ### Linux
 
-There is no Epic Games Launcher on Linux. Download the prebuilt Linux `.zip` from [unrealengine.com/en-US/linux](https://www.unrealengine.com/en-US/linux) (Epic account required) and unzip it, or build from source (`./Setup.sh && ./GenerateProjectFiles.sh && make`).
+For native Linux development, the Unreal Engine 5.9 release notes recommend Ubuntu 22.04, Rocky Linux 9 or newer, or Red Hat Enterprise Linux 9 or newer. Rocky Linux 8 and Red Hat Enterprise Linux 8 still work with 5.9. There is no Epic Games Launcher on Linux. Download the prebuilt Linux `.zip` from [unrealengine.com/en-US/linux](https://www.unrealengine.com/en-US/linux) (Epic account required) and unzip it, or build from source (`./Setup.sh && ./GenerateProjectFiles.sh && make`).
 
 1. **Compiler toolchain:** Unreal Engine 5.9 compiles Linux C++ with **Epic’s bundled v26 toolchain** (`clang++ 20.1.8`, target `x86_64-unknown-linux-gnu`, bundled `libc++`, Rocky Linux 8 sysroot). It does **not** use your system GCC or distro clang. The prebuilt Linux install already includes the unpacked v26 toolchain; source builds download it with `./Setup.sh`.
 2. **Graphics drivers:** Install NVIDIA proprietary driver **570+** or AMD Mesa RADV **24.2.8+** (**25.0.0+** recommended) for Vulkan rendering.
