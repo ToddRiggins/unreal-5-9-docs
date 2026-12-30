@@ -1064,7 +1064,7 @@ The UE 5.9 Third Person template already ships with **Enhanced Input** controls.
 - `Content/Input/IMC_MouseLook` — a second mapping context used only for mouse look.
 - `Content/Input/Actions/` — the **Input Actions** themselves: `IA_Move`, `IA_Jump`, `IA_Look`, and `IA_MouseLook`.
 
-The template's [Player Controller](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/APlayerController/), `BP_ThirdPersonPlayerController` (in `Content/ThirdPerson/Blueprints/`), adds both mapping contexts when play starts. That is why Step 3 sets it as the game mode's Player Controller Class.
+The template's [Player Controller](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/APlayerController/), `BP_ThirdPersonPlayerController` (in `Content/ThirdPerson/Blueprints/`), adds both mapping contexts when play starts. That is why Step 4 sets it as the game mode's Player Controller Class.
 
 Press **Play (`Alt + P`)** in `L_Arena` and verify you can run, orbit the camera with the mouse, and jump across your platforms.
 
@@ -1324,7 +1324,7 @@ This step builds one Widget Blueprint, `WBP_HUD`. It shows the score, best score
 1. In the Palette search box, type `Horizontal Box`. Drag **Horizontal Box** from the **Panel** group onto the **Canvas Panel** in the Hierarchy.
 2. Type `Text` in the Palette search. Drag two **Text** widgets from **Common** onto the **Horizontal Box** in the Hierarchy, so they sit side by side.
 3. Click the first Text in the Hierarchy. At the very top of the **Details** panel there is a name box with a small checkbox labeled **Is Variable** to its right. Rename the widget to `Txt_Score` and tick **Is Variable**. Do the same for the second Text: name it `Txt_Best` and tick **Is Variable**. Ticking **Is Variable** makes the widget appear in the Graph as a variable, so Blueprint nodes can change its text.
-4. With `Txt_Score` selected, find **Content → Text** in Details and type `Score: 0`. Set `Txt_Best` to `Best: 0`.
+4. With `Txt_Score` selected, find **Content → Text** in Details and type `Score: 0`. With `Txt_Score` still selected, under **Slot (Horizontal Box Slot) → Padding**, set **Right** to `24` so there is a clear gap between the score and the best score. Padding has four boxes, in this order: Left, Top, Right, Bottom; leave the other three at `0`. Then select `Txt_Best` and set its Text to `Best: 0`.
 5. Select the **Horizontal Box**. In Details, under **Slot (Canvas Panel Slot)**, click the **Anchors** dropdown and pick the top-left preset. Set **Position X** and **Position Y** to about `24`, and tick **Size To Content** so the box grows to fit its text.
 6. Drag a third **Text** onto the **Canvas Panel**. Name it `Txt_Timer`, tick **Is Variable**, and set its Text to `60s`.
 7. Select `Txt_Timer`, open **Anchors**, and pick the top-center preset. Set **Alignment** X to `0.5`, **Position X** to `0`, and **Position Y** to about `24`. Alignment `0.5` puts the middle of the text on the anchor, so it stays centered.
@@ -1432,12 +1432,16 @@ Continue from `HandleHUDUpdated`. Each text block gets its own **Format Text** n
   "rowGap": 48,
   "nodes": [
     {"id":"ev","type":"event","title":"HandleHUDUpdated","subtitle":"Custom Event","col":0,"row":1,"outputs":["exec","int:Score","int:Best Score","float:Time Left"]},
-    {"id":"fmt1","type":"pure","title":"Format Text","col":1,"row":1,"inputs":["text:Format=Score: {S}","int:S"],"outputs":["text:Result"]},
-    {"id":"set1","type":"function","title":"Set Text (Txt_Score)","col":1,"row":0,"inputs":["exec","object:Target","text:In Text"],"outputs":["exec"]},
-    {"id":"fmt2","type":"pure","title":"Format Text","col":2,"row":2,"inputs":["text:Format=Best: {B}","int:B"],"outputs":["text:Result"]},
-    {"id":"set2","type":"function","title":"Set Text (Txt_Best)","col":2,"row":0,"inputs":["exec","object:Target","text:In Text"],"outputs":["exec"]},
-    {"id":"fmt3","type":"pure","title":"Format Text","col":3,"row":3,"inputs":["text:Format={T}s","float:T"],"outputs":["text:Result"]},
-    {"id":"set3","type":"function","title":"Set Text (Txt_Timer)","col":3,"row":0,"inputs":["exec","object:Target","text:In Text"],"outputs":["exec"]}
+    {"id":"fmt1","type":"pure","title":"Format Text","col":1,"row":2,"inputs":["text:Format=Score: {S}","int:S"],"outputs":["text:Result"]},
+    {"id":"set1","type":"function","title":"Set Text (Txt_Score)","col":2,"row":1,"inputs":["exec","object:Target","text:In Text"],"outputs":["exec"]},
+    {"id":"fmt2","type":"pure","title":"Format Text","col":1,"row":3,"inputs":["text:Format=Best: {B}","int:B"],"outputs":["text:Result"]},
+    {"id":"set2","type":"function","title":"Set Text (Txt_Best)","col":3,"row":1,"inputs":["exec","object:Target","text:In Text"],"outputs":["exec"]},
+    {"id":"fmt3","type":"pure","title":"Format Text","col":1,"row":4,"inputs":["text:Format={T}s","float:T"],"outputs":["text:Result"]},
+    {"id":"set3","type":"function","title":"Set Text (Txt_Timer)","col":4,"row":1,"inputs":["exec","object:Target","text:In Text"],"outputs":["exec"]},
+    {"id":"vs","type":"variable","title":"Txt_Score","col":1,"row":0,"align":"right","outputs":["object"]},
+    {"id":"vb","type":"variable","title":"Txt_Best","col":2,"row":0,"align":"right","outputs":["object"]},
+    {"id":"vt","type":"variable","title":"Txt_Timer","col":3,"row":0,"align":"right","outputs":["object"]},
+    {"id":"rrtimer","type":"reroute","col":3,"row":3,"align":"center"}
   ],
   "links": [
     "ev -> set1",
@@ -1448,7 +1452,11 @@ Continue from `HandleHUDUpdated`. Each text block gets its own **Format Text** n
     "fmt2.result -> set2.intext",
     "set2 -> set3",
     "ev.timeleft -> fmt3.t",
-    "fmt3.result -> set3.intext"
+    "fmt3.result -> rrtimer",
+    "rrtimer -> set3.intext",
+    "vs.out -> set1.target",
+    "vb.out -> set2.target",
+    "vt.out -> set3.target"
   ]
 }
 ```
@@ -1459,7 +1467,7 @@ Continue from `HandleMatchEnded`. It chooses the result text, shows the overlay,
 
 :::steps
 1. Right-click and search for `Select`. A Select node picks one value based on an index. Wire `bWon` into its **Index** pin (if the index is not a Boolean, right-click the node, or change the option pins, until it is). Type `TIME'S UP` in the **False** option and `YOU WIN!` in the **True** option. If the option pins are wildcards, connecting one to a Text pin turns them into Text.
-2. Add **Set Text (Text)** with `Txt_Result` as the target, connect `HandleMatchEnded` to it, and wire the Select **Return Value** into **In Text**.
+2. Drag `Txt_Result` in as a Get. Drag from it and add **Set Text (Text)**, which connects `Txt_Result` to its **Target** pin. Connect `HandleMatchEnded` to the Set Text node, and wire the Select **Return Value** into **In Text**.
 3. Drag `Txt_Best` in as a Get and add **Set Text (Text)**. Use a **Format Text** with `Best: {B}` fed by `Best Score`, so the best score shown at the end includes a new record.
 4. Drag `EndOverlay` in as a Get, add **Set Visibility**, connect it next, and set **In Visibility** to **Visible**.
 5. Add **Get Owning Player**, then **Set Input Mode UI Only**. Wire the owning player into **Player Controller** and `self` into **In Widget to Focus** (drag from the pin and choose **Get a reference to self** if needed). This sends mouse and keyboard input to the widget instead of the character.
@@ -1476,15 +1484,18 @@ Continue from `HandleMatchEnded`. It chooses the result text, shows the overlay,
   "rowGap": 46,
   "nodes": [
     {"id":"ev","type":"event","title":"HandleMatchEnded","subtitle":"Custom Event","col":0,"row":1,"outputs":["exec","bool:bWon","int:Final Score","int:Best Score"]},
-    {"id":"sel","type":"pure","title":"Select","col":1,"row":1,"inputs":["text:False=TIME'S UP","text:True=YOU WIN!","bool:Index"],"outputs":["text:Return Value"]},
-    {"id":"setr","type":"function","title":"Set Text (Txt_Result)","col":1,"row":0,"inputs":["exec","object:Target","text:In Text"],"outputs":["exec"]},
-    {"id":"fmtb","type":"pure","title":"Format Text","col":2,"row":2,"inputs":["text:Format=Best: {B}","int:B"],"outputs":["text:Result"],"dy":40},
-    {"id":"setb","type":"function","title":"Set Text (Txt_Best)","col":2,"row":0,"inputs":["exec","object:Target","text:In Text"],"outputs":["exec"]},
-    {"id":"vis","type":"function","title":"Set Visibility","subtitle":"Target is Widget","col":3,"row":0,"inputs":["exec","object:Target","enum:In Visibility=Visible"],"outputs":["exec"]},
-    {"id":"ovr","type":"variable","title":"End Overlay","col":3,"row":2,"outputs":["object"]},
-    {"id":"own","type":"pure","title":"Get Owning Player","subtitle":"Target is User Widget","col":3,"row":3,"inputs":["object:Target=self"],"outputs":["object:Return Value"]},
-    {"id":"ui","type":"function","title":"Set Input Mode UI Only","subtitle":"Target is Widget Blueprint Library","col":4,"row":0,"inputs":["exec","object:Player Controller","object:In Widget to Focus=self"],"outputs":["exec"]},
-    {"id":"cur","type":"function","title":"Set Show Mouse Cursor","subtitle":"Target is Player Controller","col":5,"row":0,"inputs":["exec","object:Target","bool:Show Mouse Cursor=true"],"outputs":["exec"]}
+    {"id":"sel","type":"pure","title":"Select","col":1,"row":2,"inputs":["text:False=TIME'S UP","text:True=YOU WIN!","bool:Index"],"outputs":["text:Return Value"]},
+    {"id":"setr","type":"function","title":"Set Text (Txt_Result)","col":2,"row":1,"inputs":["exec","object:Target","text:In Text"],"outputs":["exec"]},
+    {"id":"fmtb","type":"pure","title":"Format Text","col":1,"row":3,"inputs":["text:Format=Best: {B}","int:B"],"outputs":["text:Result"]},
+    {"id":"setb","type":"function","title":"Set Text (Txt_Best)","col":3,"row":1,"inputs":["exec","object:Target","text:In Text"],"outputs":["exec"]},
+    {"id":"vis","type":"function","title":"Set Visibility","subtitle":"Target is Widget","col":4,"row":1,"inputs":["exec","object:Target","enum:In Visibility=Visible"],"outputs":["exec"]},
+    {"id":"ovr","type":"variable","title":"End Overlay","col":3,"row":0,"outputs":["object"],"align":"right"},
+    {"id":"own","type":"pure","title":"Get Owning Player","subtitle":"Target is User Widget","col":4,"row":2,"inputs":["object:Target=self"],"outputs":["object:Return Value"]},
+    {"id":"ui","type":"function","title":"Set Input Mode UI Only","subtitle":"Target is Widget Blueprint Library","col":5,"row":1,"inputs":["exec","object:Player Controller","object:In Widget to Focus=self"],"outputs":["exec"]},
+    {"id":"cur","type":"function","title":"Set Show Mouse Cursor","subtitle":"Target is Player Controller","col":6,"row":1,"inputs":["exec","object:Target","bool:Show Mouse Cursor=true"],"outputs":["exec"]},
+    {"id":"vr","type":"variable","title":"Txt_Result","col":1,"row":0,"align":"right","outputs":["object"]},
+    {"id":"vb","type":"variable","title":"Txt_Best","col":2,"row":0,"align":"right","outputs":["object"]},
+    {"id":"rrown","type":"reroute","col":5,"row":2,"align":"right"}
   ],
   "links": [
     "ev -> setr",
@@ -1498,7 +1509,10 @@ Continue from `HandleMatchEnded`. It chooses the result text, shows the overlay,
     "vis -> ui",
     "own.returnvalue -> ui.playercontroller",
     "ui -> cur",
-    "own.returnvalue -> cur.target"
+    "own.returnvalue -> rrown",
+    "rrown -> cur.target",
+    "vr.out -> setr.target",
+    "vb.out -> setb.target"
   ]
 }
 ```
@@ -1510,7 +1524,7 @@ Continue from `HandleMatchEnded`. It chooses the result text, shows the overlay,
 2. Scroll to the bottom of the **Details** panel to the **Events** section, and click the green **+** next to **On Clicked**. The editor jumps to the Graph and creates an **On Clicked (Btn_Restart)** event.
 3. From that event, add **Set Input Mode Game Only**, with **Get Owning Player** wired into **Player Controller**.
 4. Add **Set Show Mouse Cursor** on the owning player, and leave **Show Mouse Cursor** unticked (false).
-5. Add **Get Current Level Name**, then **Open Level (by Name)**, and wire the level name into **Level Name**. Reloading the level starts a fresh match: the score resets, the timer starts again, and the overlay starts Collapsed.
+5. Drag from the output execution pin of **Set Show Mouse Cursor** and add **Get Current Level Name**. This is a blue node with execution pins; leave **bRemovePrefixString** ticked (true). Connect its output execution pin to **Open Level (by Name)**, and wire its **Return Value** into **Level Name**. Reloading the level starts a fresh match: the score resets, the timer starts again, and the overlay starts Collapsed.
 :::
 
 ```blueprint
@@ -1518,7 +1532,7 @@ Continue from `HandleMatchEnded`. It chooses the result text, shows the overlay,
   "id": "minigame-restart",
   "graph": "Event Graph",
   "title": "Btn_Restart On Clicked restores game input and reloads the current level",
-  "caption": "Clicking Play Again returns input to the game, hides the mouse cursor, and reopens the current level to start a new match.",
+  "caption": "Clicking Play Again returns input to the game, hides the mouse cursor, gets the current level name, and reopens that level to start a new match.",
   "gapX": 56,
   "rowGap": 46,
   "nodes": [
@@ -1527,15 +1541,16 @@ Continue from `HandleMatchEnded`. It chooses the result text, shows the overlay,
     {"id":"sim","type":"function","title":"Set Input Mode Game Only","subtitle":"Target is Widget Blueprint Library","col":1,"row":0,"inputs":["exec","object:Player Controller","bool:Flush Input=false"],"outputs":["exec"]},
     {"id":"own2","type":"pure","title":"Get Owning Player","subtitle":"Target is User Widget","col":2,"row":1,"inputs":["object:Target=self"],"outputs":["object:Return Value"]},
     {"id":"cur","type":"function","title":"Set Show Mouse Cursor","subtitle":"Target is Player Controller","col":2,"row":0,"inputs":["exec","object:Target","bool:Show Mouse Cursor=false"],"outputs":["exec"]},
-    {"id":"lvl","type":"pure","title":"Get Current Level Name","col":3,"row":1,"inputs":["bool:bRemovePrefixString=true"],"outputs":["string:Return Value"]},
-    {"id":"open","type":"function","title":"Open Level (by Name)","col":3,"row":0,"inputs":["exec","string:Level Name","bool:bAbsolute=true"],"outputs":["exec"]}
+    {"id":"lvl","type":"function","title":"Get Current Level Name","col":3,"row":0,"inputs":["exec","bool:bRemovePrefixString=true"],"outputs":["exec","string:Return Value"]},
+    {"id":"open","type":"function","title":"Open Level (by Name)","col":4,"row":0,"inputs":["exec","string:Level Name","bool:bAbsolute=true"],"outputs":["exec"]}
   ],
   "links": [
     "oc -> sim",
     "own.returnvalue -> sim.playercontroller",
     "sim -> cur",
     "own2.returnvalue -> cur.target",
-    "cur -> open",
+    "cur -> lvl",
+    "lvl -> open",
     "lvl.returnvalue -> open.levelname"
   ]
 }

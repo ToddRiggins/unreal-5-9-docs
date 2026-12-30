@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="../../../assets/css/site.css?v=ba5ad5cc">
 
 </head>
-<body data-search-v="c2471465" data-page="doc" data-root="../../../">
+<body data-search-v="371b25f4" data-page="doc" data-root="../../../">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar">
   <div class="topbar-inner">
@@ -378,12 +378,12 @@
     <p class="lead">Build a complete 3D Coin Rush mini-game in Unreal Engine 5.9 from blank project to packaged Windows build—covering Enhanced Input, pickups, audio/VFX, UMG HUD, and SaveGame.</p>
     <div class="doc-meta">
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
-  <path d="M12 6v6l4 2" /></svg> 17 min read</span>
+  <path d="M12 6v6l4 2" /></svg> 18 min read</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 3,742 words</span>
+  <path d="M16 17H8" /></svg> 3,840 words</span>
       <span class="meta-pill">Beginner</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
@@ -433,7 +433,7 @@
 <li><code>Content/Input/IMC_MouseLook</code> — a second mapping context used only for mouse look.</li>
 <li><code>Content/Input/Actions/</code> — the <strong>Input Actions</strong> themselves: <code>IA_Move</code>, <code>IA_Jump</code>, <code>IA_Look</code>, and <code>IA_MouseLook</code>.</li>
 </ul>
-<p>The template's <a href="../../../api/classes/APlayerController/index.html">Player Controller</a>, <code>BP_ThirdPersonPlayerController</code> (in <code>Content/ThirdPerson/Blueprints/</code>), adds both mapping contexts when play starts. That is why Step 3 sets it as the game mode's Player Controller Class.</p>
+<p>The template's <a href="../../../api/classes/APlayerController/index.html">Player Controller</a>, <code>BP_ThirdPersonPlayerController</code> (in <code>Content/ThirdPerson/Blueprints/</code>), adds both mapping contexts when play starts. That is why Step 4 sets it as the game mode's Player Controller Class.</p>
 <p>Press <strong>Play (<code>Alt + P</code>)</strong> in <code>L_Arena</code> and verify you can run, orbit the camera with the mouse, and jump across your platforms.</p>
 <div class="callout tip" role="note"><span class="callout-title">Want to build controls from scratch?</span>
 <p>If you started from a <strong>Blank</strong> template instead of Third Person, follow <a href="../../../docs/gameplay/enhanced-input/index.html">Enhanced Input in 5.9</a> to create <code>IA_Move</code> (Axis2D), <code>IA_Look</code> (Axis2D), and <code>IA_Jump</code> (Digital), add them to a mapping context, and add that context to the local player through the <a href="../../../api/classes/UEnhancedInputLocalPlayerSubsystem/index.html">Enhanced Input Local Player Subsystem</a>.</p>
@@ -534,7 +534,7 @@
 <li>In the Palette search box, type <code>Horizontal Box</code>. Drag <strong>Horizontal Box</strong> from the <strong>Panel</strong> group onto the <strong>Canvas Panel</strong> in the Hierarchy.</li>
 <li>Type <code>Text</code> in the Palette search. Drag two <strong>Text</strong> widgets from <strong>Common</strong> onto the <strong>Horizontal Box</strong> in the Hierarchy, so they sit side by side.</li>
 <li>Click the first Text in the Hierarchy. At the very top of the <strong>Details</strong> panel there is a name box with a small checkbox labeled <strong>Is Variable</strong> to its right. Rename the widget to <code>Txt_Score</code> and tick <strong>Is Variable</strong>. Do the same for the second Text: name it <code>Txt_Best</code> and tick <strong>Is Variable</strong>. Ticking <strong>Is Variable</strong> makes the widget appear in the Graph as a variable, so Blueprint nodes can change its text.</li>
-<li>With <code>Txt_Score</code> selected, find <strong>Content → Text</strong> in Details and type <code>Score: 0</code>. Set <code>Txt_Best</code> to <code>Best: 0</code>.</li>
+<li>With <code>Txt_Score</code> selected, find <strong>Content → Text</strong> in Details and type <code>Score: 0</code>. With <code>Txt_Score</code> still selected, under <strong>Slot (Horizontal Box Slot) → Padding</strong>, set <strong>Right</strong> to <code>24</code> so there is a clear gap between the score and the best score. Padding has four boxes, in this order: Left, Top, Right, Bottom; leave the other three at <code>0</code>. Then select <code>Txt_Best</code> and set its Text to <code>Best: 0</code>.</li>
 <li>Select the <strong>Horizontal Box</strong>. In Details, under <strong>Slot (Canvas Panel Slot)</strong>, click the <strong>Anchors</strong> dropdown and pick the top-left preset. Set <strong>Position X</strong> and <strong>Position Y</strong> to about <code>24</code>, and tick <strong>Size To Content</strong> so the box grows to fit its text.</li>
 <li>Drag a third <strong>Text</strong> onto the <strong>Canvas Panel</strong>. Name it <code>Txt_Timer</code>, tick <strong>Is Variable</strong>, and set its Text to <code>60s</code>.</li>
 <li>Select <code>Txt_Timer</code>, open <strong>Anchors</strong>, and pick the top-center preset. Set <strong>Alignment</strong> X to <code>0.5</code>, <strong>Position X</strong> to <code>0</code>, and <strong>Position Y</strong> to about <code>24</code>. Alignment <code>0.5</code> puts the middle of the text on the anchor, so it stays centered.</li>
@@ -588,29 +588,29 @@
 <li>Compile. If a Set Text node says the target is missing, check that the text block has <strong>Is Variable</strong> ticked in the Designer.</li>
 </ol>
 
-<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/start-end-to-end-mini-game-minigame-hud-update.svg" alt="Event-driven HUD update from GameMode dispatcher" width="1218" height="688" loading="lazy" decoding="async"><figcaption>HandleHUDUpdated runs whenever GM_CoinRush broadcasts OnHUDUpdated. It writes "Score: {S}" into Txt_Score, "Best: {B}" into Txt_Best, and the remaining seconds into Txt_Timer.</figcaption></figure>
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/start-end-to-end-mini-game-minigame-hud-update.svg" alt="Event-driven HUD update from GameMode dispatcher" width="1356" height="744" loading="lazy" decoding="async"><figcaption>HandleHUDUpdated runs whenever GM_CoinRush broadcasts OnHUDUpdated. It writes "Score: {S}" into Txt_Score, "Best: {B}" into Txt_Best, and the remaining seconds into Txt_Timer.</figcaption></figure>
 <h3 id="5-6-show-the-end-overlay"><a class="heading-anchor" href="#5-6-show-the-end-overlay" aria-label="Link to 5.6 Show the end overlay">#</a>5.6 Show the end overlay</h3>
 <p>Continue from <code>HandleMatchEnded</code>. It chooses the result text, shows the overlay, and switches input to the UI so the player can click <strong>Play Again</strong>.</p>
 <ol class="steps-list">
 <li>Right-click and search for <code>Select</code>. A Select node picks one value based on an index. Wire <code>bWon</code> into its <strong>Index</strong> pin (if the index is not a Boolean, right-click the node, or change the option pins, until it is). Type <code>TIME'S UP</code> in the <strong>False</strong> option and <code>YOU WIN!</code> in the <strong>True</strong> option. If the option pins are wildcards, connecting one to a Text pin turns them into Text.</li>
-<li>Add <strong>Set Text (Text)</strong> with <code>Txt_Result</code> as the target, connect <code>HandleMatchEnded</code> to it, and wire the Select <strong>Return Value</strong> into <strong>In Text</strong>.</li>
+<li>Drag <code>Txt_Result</code> in as a Get. Drag from it and add <strong>Set Text (Text)</strong>, which connects <code>Txt_Result</code> to its <strong>Target</strong> pin. Connect <code>HandleMatchEnded</code> to the Set Text node, and wire the Select <strong>Return Value</strong> into <strong>In Text</strong>.</li>
 <li>Drag <code>Txt_Best</code> in as a Get and add <strong>Set Text (Text)</strong>. Use a <strong>Format Text</strong> with <code>Best: {B}</code> fed by <code>Best Score</code>, so the best score shown at the end includes a new record.</li>
 <li>Drag <code>EndOverlay</code> in as a Get, add <strong>Set Visibility</strong>, connect it next, and set <strong>In Visibility</strong> to <strong>Visible</strong>.</li>
 <li>Add <strong>Get Owning Player</strong>, then <strong>Set Input Mode UI Only</strong>. Wire the owning player into <strong>Player Controller</strong> and <code>self</code> into <strong>In Widget to Focus</strong> (drag from the pin and choose <strong>Get a reference to self</strong> if needed). This sends mouse and keyboard input to the widget instead of the character.</li>
 <li>Drag from <strong>Get Owning Player</strong> again and add <strong>Set Show Mouse Cursor</strong>. Tick <strong>Show Mouse Cursor</strong> so it is true.</li>
 </ol>
 
-<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/start-end-to-end-mini-game-minigame-match-ended.svg" alt="WBP_HUD HandleMatchEnded: result text, show EndOverlay, UI input, mouse cursor" width="1814" height="726" loading="lazy" decoding="async"><figcaption>When the match ends, the HUD picks "YOU WIN!" or "TIME'S UP" with a Select driven by bWon, writes it into Txt_Result, refreshes Txt_Best, shows EndOverlay, switches to UI Only input, and shows the mouse cursor.</figcaption></figure>
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/start-end-to-end-mini-game-minigame-match-ended.svg" alt="WBP_HUD HandleMatchEnded: result text, show EndOverlay, UI input, mouse cursor" width="1986" height="622" loading="lazy" decoding="async"><figcaption>When the match ends, the HUD picks "YOU WIN!" or "TIME'S UP" with a Select driven by bWon, writes it into Txt_Result, refreshes Txt_Best, shows EndOverlay, switches to UI Only input, and shows the mouse cursor.</figcaption></figure>
 <h3 id="5-7-make-the-play-again-button-restart-the-match"><a class="heading-anchor" href="#5-7-make-the-play-again-button-restart-the-match" aria-label="Link to 5.7 Make the Play Again button restart the match">#</a>5.7 Make the Play Again button restart the match</h3>
 <ol class="steps-list">
 <li>Switch back to the <strong>Designer</strong> tab and select <code>Btn_Restart</code> in the Hierarchy.</li>
 <li>Scroll to the bottom of the <strong>Details</strong> panel to the <strong>Events</strong> section, and click the green <strong>+</strong> next to <strong>On Clicked</strong>. The editor jumps to the Graph and creates an <strong>On Clicked (Btn_Restart)</strong> event.</li>
 <li>From that event, add <strong>Set Input Mode Game Only</strong>, with <strong>Get Owning Player</strong> wired into <strong>Player Controller</strong>.</li>
 <li>Add <strong>Set Show Mouse Cursor</strong> on the owning player, and leave <strong>Show Mouse Cursor</strong> unticked (false).</li>
-<li>Add <strong>Get Current Level Name</strong>, then <strong>Open Level (by Name)</strong>, and wire the level name into <strong>Level Name</strong>. Reloading the level starts a fresh match: the score resets, the timer starts again, and the overlay starts Collapsed.</li>
+<li>Drag from the output execution pin of <strong>Set Show Mouse Cursor</strong> and add <strong>Get Current Level Name</strong>. This is a blue node with execution pins; leave <strong>bRemovePrefixString</strong> ticked (true). Connect its output execution pin to <strong>Open Level (by Name)</strong>, and wire its <strong>Return Value</strong> into <strong>Level Name</strong>. Reloading the level starts a fresh match: the score resets, the timer starts again, and the overlay starts Collapsed.</li>
 </ol>
 
-<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/start-end-to-end-mini-game-minigame-restart.svg" alt="Btn_Restart On Clicked restores game input and reloads the current level" width="1320" height="348" loading="lazy" decoding="async"><figcaption>Clicking Play Again returns input to the game, hides the mouse cursor, and reopens the current level to start a new match.</figcaption></figure>
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/start-end-to-end-mini-game-minigame-restart.svg" alt="Btn_Restart On Clicked restores game input and reloads the current level" width="1584" height="348" loading="lazy" decoding="async"><figcaption>Clicking Play Again returns input to the game, hides the mouse cursor, gets the current level name, and reopens that level to start a new match.</figcaption></figure>
 <p>Compile and Save <code>WBP_HUD</code>.</p>
 <h3 id="5-8-start-the-match-from-the-gamemode"><a class="heading-anchor" href="#5-8-start-the-match-from-the-gamemode" aria-label="Link to 5.8 Start the match from the GameMode">#</a>5.8 Start the match from the GameMode</h3>
 <p>Now that <code>BP_Coin</code> and <code>WBP_HUD</code> both exist, open <code>GM_CoinRush</code> and build <strong>Event BeginPlay</strong>. The order matters: the HUD must be created and added to the viewport before the first <code>OnHUDUpdated</code> broadcast, because the widget binds to the dispatcher in its Event Construct. A broadcast sent before that reaches nobody, and the HUD would keep its placeholder text until the next tick.</p>
