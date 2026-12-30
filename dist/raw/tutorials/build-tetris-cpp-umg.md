@@ -8,7 +8,7 @@ Updated: 2026-12-30
 
 This hands-on tutorial walks you through building a **complete, playable Tetris game in Unreal Engine 5.9** from a blank C++ project to a polished playable build. It is written **C++-first** with clean, modern UE 5.9 architecture, an **extra-thorough deep dive into Unreal's UMG GUI workflow** (Slots, Anchors, Alignment, `BindWidget`, a live 4×4 Next Piece grid, and Input Modes), and **matching Blueprint node graphs** so both C++ and Blueprint learners can follow every step.
 
-![Playable 3D Tetris well in Unreal Engine 5.9 with colorful stacked tetrominoes, a falling cyan I-piece, and the top-right UMG HUD showing Score 316, Level 1, Lines 1, and the 4x4 Next Piece preview grid](media/tetris-preview.png "What you'll build: playable 3D Tetris in Unreal Engine 5.9 with a live UMG HUD and Next Piece grid")
+![Playable 3D Tetris well in Unreal Engine 5.9 with a tidy, flat stack of colorful tetrominoes resting on the floor, a falling light-blue J-piece near the top, and the top-right UMG HUD showing Score 506, Level 1, Lines 2, and the 4x4 Next Piece preview grid](media/tetris-preview.png "What you'll build: playable 3D Tetris in Unreal Engine 5.9 with a live UMG HUD and Next Piece grid")
 
 Every Unreal Engine class used below links directly into our [Class & Module Reference](../../../api/classes/index.html) so you can inspect method signatures, gotchas, and extra C++ snippets in one click.
 
@@ -776,6 +776,8 @@ Group them inside one [UInputMappingContext](https://toddriggins.github.io/unrea
 
 ### `ATetrisGameMode`
 
+**`TetrisGameMode.h`**
+
 ```cpp
 // Source/Tetris59/TetrisGameMode.h
 #pragma once
@@ -791,7 +793,11 @@ class TETRIS59_API ATetrisGameMode : public AGameModeBase
 public:
     ATetrisGameMode();
 };
+```
 
+**`TetrisGameMode.cpp`**
+
+```cpp
 // Source/Tetris59/TetrisGameMode.cpp
 #include "TetrisGameMode.h"
 #include "TetrisPlayerController.h"
@@ -1104,8 +1110,15 @@ Follow this exact sequence in the Unreal Engine 5.9 Editor—this is the **C++ B
    - Drop a **Size Box** (`Min Desired Width = 230`) → **Vertical Box** inside the Border.
    - Add three **Horizontal Box** rows for Score, Level, and Lines. Inside each row: a static label `TextBlock`, a **Spacer** with Slot Size = **Fill**, and a value `TextBlock` named **exactly** `ScoreText`, `LevelText`, and `LinesText`.
    - Add a **Spacer** (`0 × 18`), a `"NEXT PIECE"` label, and a **Size Box** (`Width Override = 136`, `Height Override = 136`) containing a **Uniform Grid Panel** named **`NextPieceGrid`** with **Slot Padding = 2**.
-4. **Verify the widget names:** Select each `BindWidget` widget (`ScoreText`, `LevelText`, `LinesText`, `NextPieceGrid`) and confirm its name at the top of the Details panel matches the C++ property exactly. `BindWidget` matches by **Widget Name** in the WidgetTree, so checking **Is Variable** is optional—you only need it if you also want to reference that widget inside the Widget Blueprint's own graphs. Click **Compile**—if a name is misspelled, UMG immediately tells you which `BindWidget` property is missing!
+4. **Verify the widget names:** Select each `BindWidget` widget (`ScoreText`, `LevelText`, `LinesText`, `NextPieceGrid`) and confirm its name at the top of the Details panel matches the C++ property exactly. `BindWidget` matches by **Widget Name** in the WidgetTree, so checking **Is Variable** is not required for the C++ binding. A widget bound to a C++ `BindWidget` property can be referenced in Blueprint graphs only when that C++ property is exposed to Blueprints, as `ScoreText` is in Section 6.2. Click **Compile**—if a name is misspelled, UMG immediately tells you which `BindWidget` property is missing!
 5. Repeat for `WBP_TetrisMenu` (parent class `TetrisMenuWidget`): add the full-screen stretch `UBorder` backdrop (Anchors preset = **Full Screen**, all Offsets = `0`), then a centered modal `UBorder` (Anchors = **Center**, Alignment = `0.5, 0.5`, **Size To Content** = true), and name the texts and buttons `MenuTitleText`, `FinalScoreText`, `PlayButton`, `ResumeButton`, `RestartButton`, and `QuitButton`. Give each button a child `UTextBlock` with clear labels (*Play*, *Resume*, *Restart*, *Quit*).
+6. **Give the menu buttons high-contrast colors.** A new `UButton` uses Unreal's default light-grey style, and a new `UTextBlock` uses white text, so the white labels are hard to read on the grey buttons. Restyle each of the four buttons:
+   - Select `PlayButton` in the Hierarchy. In **Details → Appearance**, expand **Style**, then expand **Normal** and click its **Tint** color swatch. Set the color to a dark blue, for example `(R=0.10, G=0.22, B=0.46)`, and click **OK**.
+   - In the same **Style** section, expand **Hovered** and set its **Tint** to a lighter blue, for example `(R=0.16, G=0.34, B=0.66)`, so the button visibly lights up under the mouse.
+   - Expand **Pressed** and set its **Tint** to a darker blue, for example `(R=0.06, G=0.14, B=0.32)`.
+   - Expand `PlayButton` in the Hierarchy, select its child `UTextBlock`, and check **Details → Appearance → Color and Opacity**. Leave it white `(1.0, 1.0, 1.0, 1.0)` so the label stands out clearly against the dark button.
+   - Repeat these four color settings for `ResumeButton`, `RestartButton`, and `QuitButton`. To save time, you can select `PlayButton`, copy the **Style** values, and paste them onto the other buttons.
+   - Click **Compile** and **Save**.
 
 ### 5.4 Complete C++ Widget Code (`UTetrisHUDWidget` & `UTetrisMenuWidget`)
 
@@ -1139,7 +1152,7 @@ protected:
     virtual void NativeConstruct() override;
 
     // These names MUST match the widget names in WBP_TetrisHUD!
-    UPROPERTY(meta = (BindWidget)) TObjectPtr<UTextBlock> ScoreText;
+    UPROPERTY(BlueprintReadOnly, meta = (BindWidget)) TObjectPtr<UTextBlock> ScoreText;
     UPROPERTY(meta = (BindWidget)) TObjectPtr<UTextBlock> LevelText;
     UPROPERTY(meta = (BindWidget)) TObjectPtr<UTextBlock> LinesText;
     UPROPERTY(meta = (BindWidget)) TObjectPtr<UUniformGridPanel> NextPieceGrid;
@@ -1399,35 +1412,79 @@ Because we marked `ATetrisBoard`'s gameplay functions as `BlueprintCallable` and
 
 ### 6.2 Creating & Binding `WBP_TetrisHUD` in Blueprints
 
+The Blueprint version of the HUD setup uses two graphs. The Player Controller creates the HUD and listens for score changes, and `WBP_TetrisHUD` writes the new score into its own `ScoreText`. The split is needed because `ScoreText` lives inside `WBP_TetrisHUD`: a graph that starts at **Event BeginPlay** in `BP_TetrisPlayerController` cannot read it directly.
+
+In `BP_TetrisPlayerController`, add an object variable named `HUDWidget` of type `WBP_TetrisHUD` (Object Reference). Then build this graph:
+
 ```blueprint
 {
   "id": "tetris-bp-umg-hud",
-  "graph": "Event Graph (HUD Setup & Score Binding)",
+  "graph": "Event Graph (BP_TetrisPlayerController)",
   "gapX": 58,
   "rowGap": 42,
-  "title": "Event BeginPlay creates WBP_TetrisHUD, adds it to viewport, and binds OnScoreChanged to update ScoreText",
-  "caption": "Blueprint UMG workflow: Create Widget -> Add to Viewport -> Bind Event to OnScoreChanged -> Set Text on ScoreText.",
+  "title": "Event BeginPlay creates WBP_TetrisHUD, stores it in HUDWidget, adds it to the viewport, and binds OnScoreChanged; the OnScoreUpdated custom event passes New Score to the HUD's Update Score Text event",
+  "caption": "Player Controller graph: Create Widget -> Set HUDWidget -> Add to Viewport -> Bind Event to OnScoreChanged, with BoardRef wired into the Bind node's Target. The OnScoreUpdated custom event has all three delegate pins (New Score, New Level, New Lines) and calls Update Score Text on the stored HUDWidget.",
   "nodes": [
     {"id":"bp","type":"event","title":"Event BeginPlay","col":0,"row":0,"outputs":["exec"]},
     {"id":"cw","type":"function","title":"Create WBP_TetrisHUD Widget","col":1,"row":0,"inputs":["exec","class:Class=WBP_TetrisHUD"],"outputs":["exec","object:Return Value"]},
-    {"id":"atv","type":"function","title":"Add to Viewport","col":2,"row":0,"inputs":["exec","object:Target","int:ZOrder=0"],"outputs":["exec"]},
-    {"id":"bind","type":"function","title":"Bind Event to OnScoreChanged","subtitle":"Target is Tetris Board","col":3,"row":0,"inputs":["exec","actor:Target","delegate:Event"],"outputs":["exec"]},
-    {"id":"ev","type":"event","title":"OnScoreUpdated","subtitle":"Custom Event","col":1,"row":1,"outputs":["exec","delegate:Output Delegate","int:New Score"]},
-    {"id":"totext","type":"pure","title":"To Text (Integer)","col":2,"row":2,"inputs":["int:Value"],"outputs":["text:Return Value"]},
-    {"id":"settxt","type":"function","title":"Set Text (Text)","subtitle":"Target is ScoreText","col":3,"row":1,"inputs":["exec","object:Target","text:In Text"],"outputs":["exec"]}
+    {"id":"sethud","type":"set","title":"HUDWidget","col":2,"row":0,"inputs":["exec","object:HUDWidget"],"outputs":["exec","object:Output_Get"]},
+    {"id":"atv","type":"function","title":"Add to Viewport","col":3,"row":0,"inputs":["exec","object:Target","int:ZOrder=0"],"outputs":["exec"]},
+    {"id":"getb","type":"get","title":"BoardRef","col":3,"row":1,"outputs":["actor:BoardRef"]},
+    {"id":"bind","type":"function","title":"Bind Event to OnScoreChanged","subtitle":"Target is Tetris Board","col":4,"row":0,"inputs":["exec","actor:Target","delegate:Event"],"outputs":["exec"]},
+    {"id":"ev","type":"event","title":"OnScoreUpdated","subtitle":"Custom Event","col":0,"row":2,"outputs":["exec","delegate:Output Delegate","int:New Score","int:New Level","int:New Lines"]},
+    {"id":"gethud","type":"get","title":"HUDWidget","col":0,"row":3,"outputs":["object:HUDWidget"]},
+    {"id":"call","type":"function","title":"Update Score Text","subtitle":"Target is WBP Tetris HUD","col":1,"row":2,"inputs":["exec","object:Target","int:New Score"],"outputs":["exec"]}
   ],
   "links": [
     "bp.then -> cw.exec",
-    "cw.then -> atv.exec",
-    "cw.returnvalue -> atv.target",
+    "cw.then -> sethud.exec",
+    "cw.returnvalue -> sethud.hudwidget",
+    "sethud.then -> atv.exec",
+    "sethud.outputget -> atv.target",
     "atv.then -> bind.exec",
+    "getb.boardref -> bind.target",
     "ev.outputdelegate -> bind.event",
-    "ev.then -> settxt.exec",
-    "ev.newscore -> totext.value",
-    "totext.returnvalue -> settxt.intext"
+    "ev.then -> call.exec",
+    "gethud.hudwidget -> call.target",
+    "ev.newscore -> call.newscore"
   ]
 }
 ```
+
+To connect the red **Event** pin, drag off it and choose **Add Custom Event**, then name the new event `OnScoreUpdated`. Because `OnScoreChanged` is declared with three parameters, the custom event gets three output pins: **New Score**, **New Level**, and **New Lines**. This graph uses **New Score**; **New Level** and **New Lines** are available if you also want to update the Level and Lines texts.
+
+Next, open `WBP_TetrisHUD`, switch to the **Graph** view, and add a custom event named `UpdateScoreText` with one Integer input named `New Score`:
+
+```blueprint
+{
+  "id": "tetris-bp-umg-hud-widget",
+  "graph": "Event Graph (WBP_TetrisHUD)",
+  "gapX": 58,
+  "rowGap": 42,
+  "title": "WBP_TetrisHUD custom event Update Score Text converts New Score to text and sets ScoreText",
+  "caption": "Widget graph inside WBP_TetrisHUD: the Update Score Text custom event converts New Score with To Text (Integer) and calls Set Text (Text), with the ScoreText variable wired into Set Text's Target.",
+  "nodes": [
+    {"id":"ev","type":"event","title":"Update Score Text","subtitle":"Custom Event","col":0,"row":0,"outputs":["exec","int:New Score"]},
+    {"id":"totext","type":"pure","title":"To Text (Integer)","col":1,"row":1,"inputs":["int:Value"],"outputs":["text:Return Value"]},
+    {"id":"getscore","type":"get","title":"ScoreText","col":1,"row":2,"outputs":["object:ScoreText"]},
+    {"id":"settxt","type":"function","title":"Set Text (Text)","subtitle":"Target is Text","col":2,"row":0,"inputs":["exec","object:Target","text:In Text"],"outputs":["exec"]}
+  ],
+  "links": [
+    "ev.then -> settxt.exec",
+    "ev.newscore -> totext.value",
+    "totext.returnvalue -> settxt.intext",
+    "getscore.scoretext -> settxt.target"
+  ]
+}
+```
+
+Drag `ScoreText` from the **My Blueprint** panel into the graph to create its Get node. `ScoreText` appears there because its C++ declaration in `TetrisHUDWidget.h` includes `BlueprintReadOnly`:
+
+```cpp
+UPROPERTY(BlueprintReadOnly, meta = (BindWidget)) TObjectPtr<UTextBlock> ScoreText;
+```
+
+`BindWidget` by itself only connects the Designer widget to the C++ pointer; it does not expose that pointer to Blueprint graphs. `BlueprintReadOnly` makes `ScoreText` readable inside `WBP_TetrisHUD` and its child Widget Blueprints. Checking **Is Variable** on `ScoreText` in the Designer does not change this, because a widget bound to a C++ `BindWidget` property does not get a separate Blueprint variable.
 
 ## 7. PIE Testing, Common UMG Pitfalls & Next Steps
 
