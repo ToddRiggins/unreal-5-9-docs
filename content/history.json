@@ -1,5 +1,58 @@
 [
   {
+    "date": "2026-12-29",
+    "title": "Unreal Engine 5.9 on Linux guide + Windows (MSVC) & Linux (Epic clang v26) coverage across the manual",
+    "summary": "Added a dedicated Unreal Engine 5.9 on Linux guide covering hardware/software requirements, prebuilt and source installs, Epic's bundled v26 clang 20.1.8 toolchain (x86_64-unknown-linux-gnu, bundled libc++, Rocky Linux 8 sysroot — not system GCC), Vulkan drivers, VS Code and Rider setup, Build.sh, LLDB debugging, Linux packaging, Windows-to-Linux cross-compilation, and C++ portability. Added sequential Windows (MSVC) and Linux (clang v26) workflows across setup, First Project, C++ build/debugging, compilation, packaging, troubleshooting, and the C++ Error Decoder.",
+    "changes": [
+      {
+        "slug": "build/linux-development",
+        "label": "New guide: Unreal Engine 5.9 on Linux (requirements, v26 clang 20.1.8 toolchain, Vulkan, VS Code/Rider, Build.sh, LLDB, packaging, cross-compile, and C++ portability)."
+      },
+      {
+        "slug": "start/install-setup",
+        "label": "Install & Set Up: added Linux prebuilt/source installation, v26 clang toolchain, Vulkan driver minimums, and IDE setup alongside Windows MSVC."
+      },
+      {
+        "slug": "start/first-project",
+        "label": "Create Your First 5.9 Project: added On Windows and On Linux build, workspace generation, and launch steps."
+      },
+      {
+        "slug": "build/how-cpp-and-blueprints-compile",
+        "label": "How C++ & Blueprints Compile: added Windows (MSVC) vs. Linux (Epic clang v26) compiler, linker, .dll/.so, and PDB/DWARF comparison."
+      },
+      {
+        "slug": "build/packaging",
+        "label": "Packaging, Cooking & Shipping: added Linux native packaging, Windows-to-Linux cross-compiling (LINUX_MULTIARCH_ROOT), and RunUAT.sh commands."
+      },
+      {
+        "slug": "build/cpp-error-decoder",
+        "label": "C++ Error Decoder: added Linux clang/lld error equivalents (undefined reference, multiple definition, -Wshadow, case-sensitive file not found) to matching cards."
+      },
+      {
+        "slug": "cpp/build-debugging",
+        "label": "Build, UBT, Live Coding & Debugging: added Build.sh, GenerateProjectFiles.sh, VS Code/LLDB debugging, and Live Coding Windows-only notes."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Linux Development Requirements for Unreal Engine 5.9",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/linux-development-requirements-for-unreal-engine?application_version=5.9"
+      },
+      {
+        "title": "Linux Development Quickstart for Unreal Engine 5.9",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/linux-development-quickstart-for-unreal-engine?application_version=5.9"
+      },
+      {
+        "title": "Setting Up VS Code for Unreal Engine 5.9",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/setting-up-visual-studio-code-for-unreal-engine?application_version=5.9"
+      },
+      {
+        "title": "Build Configuration for Unreal Engine 5.9",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/build-configuration-for-unreal-engine?application_version=5.9"
+      }
+    ]
+  },
+  {
     "date": "2026-12-28",
     "title": "Class Reference Wave 10: 40 new classes for animation assets, audio & submixes, editor modules & platform I/O, and Online Services v2 (458 total)",
     "summary": "Expanded the Class & Module Reference from 418 to 458 classes with four new categories: Animation Assets, Blend Spaces & Anim Nodes; Audio Assets, Submixes & MetaSounds; Editor Tooling, Modules & Platform I/O; and Online Services v2, Matchmaking & Platform Subsystems. Added OnlineServicesInterface, OnlineSubsystem, and PropertyEditor for 70 modules total. Candidates that were already documented, plus IFriends (friends are handled by UE::Online::ISocial in UE 5.9), were replaced with verified UE 5.9 classes in the same domain.",

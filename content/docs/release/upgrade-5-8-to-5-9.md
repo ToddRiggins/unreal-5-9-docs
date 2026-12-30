@@ -6,7 +6,7 @@ section: release
 order: 4
 level: Intermediate
 tags: [upgrade, migration, breaking-changes, deprecations, checklist, 5.9]
-updated: "2026-12-26"
+updated: "2026-12-29"
 badge: "Interactive"
 official:
   - title: "Unreal Engine 5.9 Release Notes"
@@ -109,7 +109,7 @@ Always upgrade on a dedicated version-control branch and keep a working UE 5.8 i
         <span class="chk-check" aria-hidden="true"></span>
         <span class="chk-body">
           <span class="chk-head"><strong>Confirm Linux distro compatibility</strong> <span class="chk-tag">Linux</span></span>
-          <span class="chk-detail">Rocky Linux 8 and Red Hat Enterprise Linux 8 continue to work in UE 5.9 (note Epic's release notes flag them for future deprecation after 5.9).</span>
+          <span class="chk-detail">UE 5.9 on Linux uses Epic's bundled v26 toolchain (clang++ 20.1.8, x86_64-unknown-linux-gnu, bundled libc++, Rocky Linux 8 sysroot—not system GCC), with Ubuntu 22.04 and Rocky Linux 8 as recommended development distros and Vulkan NVIDIA 570+ or AMD RADV 24.2.8+ (25.0.0+ recommended). For cross-compiling from Windows, install the v26_clang-20.1.8-rockylinux8 toolchain.</span>
         </span>
       </label>
     </div>

@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="../../../assets/css/site.css?v=ba5ad5cc">
 
 </head>
-<body data-search-v="9d5fff14" data-page="doc" data-root="../../../">
+<body data-search-v="b14d0b8c" data-page="doc" data-root="../../../">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar">
   <div class="topbar-inner">
@@ -80,7 +80,7 @@
   <div class="sidebar-search">
     <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
   <circle cx="11" cy="11" r="8" /></svg>
-    <input class="sidebar-filter" id="sidebar-filter" type="search" placeholder="Filter 94 guides…" aria-label="Filter navigation" autocomplete="off">
+    <input class="sidebar-filter" id="sidebar-filter" type="search" placeholder="Filter 95 guides…" aria-label="Filter navigation" autocomplete="off">
   </div>
   <nav aria-label="Guides">
     <details class="nav-section accent-cyan" data-nav-section="start" open>
@@ -307,7 +307,7 @@
   <path d="M3.29 7 12 12l8.71-5" />
   <path d="m7.5 4.27 8.997 5.148" /></svg></span>
         <span class="nav-label">Build &amp; Ship</span>
-        <span class="nav-count">10</span>
+        <span class="nav-count">11</span>
         <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
       </summary>
       <ul class="nav-pages">
@@ -321,6 +321,7 @@
         <li><a class="nav-link" href="../../../docs/build/troubleshooting-matrix/index.html" data-slug="build/troubleshooting-matrix">Troubleshooting Matrix<span class="read-dot" aria-hidden="true"></span></a></li>
         <li><a class="nav-link" href="../../../docs/build/how-cpp-and-blueprints-compile/index.html" data-slug="build/how-cpp-and-blueprints-compile">How C++ &amp; Blueprints Compile<span class="read-dot" aria-hidden="true"></span></a></li>
         <li><a class="nav-link" href="../../../docs/build/cpp-error-decoder/index.html" data-slug="build/cpp-error-decoder">C++ Error Decoder<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/linux-development/index.html" data-slug="build/linux-development">Linux Development<span class="read-dot" aria-hidden="true"></span></a></li>
       </ul>
     </details>
 <details class="nav-section accent-indigo" data-nav-section="reference">
@@ -382,12 +383,12 @@
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 2,298 words</span>
+  <path d="M16 17H8" /></svg> 2,360 words</span>
       <span class="meta-pill">Intermediate</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
   <rect x="3" y="3" width="18" height="18" rx="2" />
-  <path d="M3 9h18" /></svg> Updated 2026-12-18</span>
+  <path d="M3 9h18" /></svg> Updated 2026-12-29</span>
       <button class="copy-md-btn" type="button" data-copy-md="../../../raw/build/debugging-troubleshooting.md" title="Copy this guide as clean Markdown for AI tools"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
   <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg> <span>Copy as Markdown</span></button>
       <button class="copy-md-btn report-btn" type="button" data-report-open data-guide-title="Debugging &amp; Common Errors" data-guide-url="https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/debugging-troubleshooting/" title="Report outdated info or suggest an edit for this guide" aria-haspopup="dialog"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" />
@@ -484,8 +485,8 @@
 FPlatformCrashContext::<span class="hljs-built_in">SetGameData</span>(<span class="hljs-built_in">TEXT</span>(<span class="hljs-string">"GameMode"</span>), <span class="hljs-built_in">TEXT</span>(<span class="hljs-string">"Combat"</span>));
 <span class="hljs-comment">// Pass an empty string to remove the key when leaving the mode.</span></code></pre></div>
 <p>The pairs land in the crash's runtime XML. <code>UE_ADD_CRASH_CONTEXT_SCOPE</code> adds files to a crash directory.</p>
-<h3 id="symbols-and-pdbs"><a class="heading-anchor" href="#symbols-and-pdbs" aria-label="Link to Symbols and PDBs">#</a>Symbols and PDBs</h3>
-<p>A callstack without symbols is just addresses. Install the <strong>Editor symbols for debugging</strong> component for UE 5.9 in the Epic Games Launcher to resolve engine frames. For your own modules and packaged builds, archive the <code>.pdb</code> files generated beside your binaries per build version and add that folder to your debugger's symbol paths—never ship PDBs to players. Unreal Insights also uses <code>.pdb</code>/<code>.elf</code> files for memory callstacks (see <code>UE_INSIGHTS_SYMBOLPATH</code> in <a href="../../../docs/build/profiling-insights/index.html">Profiling with Unreal Insights</a>).</p>
+<h3 id="symbols-pdbs-and-dwarf"><a class="heading-anchor" href="#symbols-pdbs-and-dwarf" aria-label="Link to Symbols, PDBs, and DWARF">#</a>Symbols, PDBs, and DWARF</h3>
+<p>A callstack without symbols is just addresses. On Windows, install the <strong>Editor symbols for debugging</strong> component for UE 5.9 in the Epic Games Launcher to resolve engine frames, and archive the <code>.pdb</code> files generated beside your binaries per build version (never ship PDBs to players). On Linux, Unreal emits <strong>DWARF</strong> debug info rather than <code>.pdb</code> files. Unreal Insights uses <code>.pdb</code>/<code>.elf</code> files for memory callstacks (see <code>UE_INSIGHTS_SYMBOLPATH</code> in <a href="../../../docs/build/profiling-insights/index.html">Profiling with Unreal Insights</a>).</p>
 <h3 id="gpu-crashes-device-lost-errors-and-tdr"><a class="heading-anchor" href="#gpu-crashes-device-lost-errors-and-tdr" aria-label="Link to GPU crashes, device-lost errors, and TDR">#</a>GPU crashes, device-lost errors, and TDR</h3>
 <p>If the log or dialog mentions <code>DXGI_ERROR_DEVICE_REMOVED</code>, the CPU callstack usually only shows what the CPU was doing asynchronously when the GPU reset. Two cases dominate:</p>
 <ul>
@@ -496,8 +497,9 @@ FPlatformCrashContext::<span class="hljs-built_in">SetGameData</span>(<span clas
 <p>To investigate: update the GPU driver from the manufacturer's site and note its version in the log; confirm <code>DXGI_ERROR_DEVICE_REMOVED</code> in the latest <code>Saved/Logs</code> file; reproduce with <code>-gpucrashdebugging</code> (on NVIDIA, check for <code>Writing Aftermath dump to:</code> and keep the dump); isolate the triggering content and reduce its cost, using PIX (<code>-AttachPIX</code>) or RenderDoc (<code>-AttachRenderDoc -dx11</code>) when needed; then report with logs, driver version, repro steps, and a minimal project if possible.</p>
 <h2 id="attaching-a-debugger"><a class="heading-anchor" href="#attaching-a-debugger" aria-label="Link to Attaching a debugger">#</a>Attaching a debugger</h2>
 <ul>
-<li><strong>Visual Studio.</strong> Generate project files from the <code>.uproject</code>, open the solution, and launch the <code>UnrealEditor</code> target or use <strong>Debug &gt; Attach to Process</strong> on <code>UnrealEditor.exe</code> or the standalone game. Watch globals with <code>ModuleName!VariableName</code>, such as <code>UnrealEditor-Core!GConfig</code> or <code>UnrealEditor-Engine!GPlayInEditorContextString</code> (the PIE instance context). In the Immediate Window, <code>UnrealEditor-Core!PrintScriptCallstack()</code> prints the Blueprint callstack while stopped.</li>
-<li><strong>Rider.</strong> JetBrains Rider supports breakpoints, watchpoints, Natvis views of engine containers and strings, Live Coding/Hot Reload from the IDE, and native Blueprint callstacks.</li>
+<li><strong>Visual Studio (Windows).</strong> Generate project files from the <code>.uproject</code>, open the solution, and launch the <code>UnrealEditor</code> target or use <strong>Debug &gt; Attach to Process</strong> on <code>UnrealEditor.exe</code> or the standalone game. Watch globals with <code>ModuleName!VariableName</code>, such as <code>UnrealEditor-Core!GConfig</code> or <code>UnrealEditor-Engine!GPlayInEditorContextString</code> (the PIE instance context). In the Immediate Window, <code>UnrealEditor-Core!PrintScriptCallstack()</code> prints the Blueprint callstack while stopped.</li>
+<li><strong>VS Code + LLDB (Linux &amp; Windows).</strong> Generate the workspace with <code>GenerateProjectFiles.sh -vscode -project="/path/to/MyGame.uproject"</code>, install the C/C++ and CodeLLDB/LLDB extensions, and press <strong>F5</strong> or attach LLDB to <code>UnrealEditor</code>.</li>
+<li><strong>Rider (Windows &amp; Linux).</strong> JetBrains Rider supports breakpoints, watchpoints, Natvis/LLDB views of engine containers and strings, native Blueprint callstacks, and direct <code>.uproject</code> loading without generating project files.</li>
 </ul>
 <p>Attach to a Development or Debug build with matching symbols; a Shipping binary gives you almost nothing.</p>
 <h2 id="live-coding-failures"><a class="heading-anchor" href="#live-coding-failures" aria-label="Link to Live Coding failures">#</a>Live Coding failures</h2>
@@ -507,7 +509,7 @@ FPlatformCrashContext::<span class="hljs-built_in">SetGameData</span>(<span clas
 <li><strong>Constructor defaults in a <code>.cpp</code></strong> do not update existing instances; change the default in the <code>.h</code> so instances are reinstanced.</li>
 <li><strong>Structural changes</strong>—new or removed <code>UPROPERTY</code>/<code>UFUNCTION</code>/<code>UCLASS</code> members, changed base classes or layouts—rely on <strong>Object Reinstancing</strong> (on by default). Without it they usually crash. With it, code holding pointers to reinstanced objects must refresh them via <code>ReloadReinstancingCompleteDelegate</code> and <code>ReloadCompleteDelegate</code>; stale pointers commonly crash on editor shutdown.</li>
 <li>If Live Coding owns the binaries, an IDE build fails while Live Coding is active. Press <strong>Ctrl+Alt+F11</strong> to compile through Live Coding, or save, close the editor, rebuild, and reopen.</li>
-<li>Live Coding is unavailable on console and mobile, and is no substitute for restarting after large header refactors.</li>
+<li>Live Coding is built on Live++ and is <strong>Windows-only</strong> (unavailable on Linux, console, and mobile). On Linux, close the editor before rebuilding with <code>Build.sh</code> or your IDE. Even on Windows, Live Coding is no substitute for restarting after large header refactors.</li>
 </ul>
 <h2 id="debugging-blueprints"><a class="heading-anchor" href="#debugging-blueprints" aria-label="Link to Debugging Blueprints">#</a>Debugging Blueprints</h2>
 <ul>
@@ -534,7 +536,7 @@ FPlatformCrashContext::<span class="hljs-built_in">SetGameData</span>(<span clas
 <td>Rebuild the Editor target; recompile plugins for 5.9. <strong>Known 5.9 launch issue:</strong> with a Launcher older than 0.132.0, 5.8/5.9 installs may include only Core Components—open the Launcher's <strong>Manage modules and plugins</strong> for 5.9 and enable <strong>Engine Source</strong> and <strong>Templates &amp; Feature Packs</strong>.</td>
 </tr>
 <tr>
-<td><code>LNK2019</code> / <code>LNK2001</code> unresolved external symbol</td>
+<td><code>LNK2019</code> / <code>LNK2001</code> (MSVC) or <code>undefined reference to</code> / <code>undefined symbol</code> (Linux clang)</td>
 <td>Missing module in <code>Build.cs</code>, missing <code>MYGAME_API</code>, or wrong <code>BlueprintNativeEvent</code> body name</td>
 <td>Add the dependency to <code>PublicDependencyModuleNames</code>/<code>PrivateDependencyModuleNames</code>; export the class/function with your <code>_API</code> macro; implement <code>Foo_Implementation</code> for <code>BlueprintNativeEvent</code> and RPCs.</td>
 </tr>
@@ -684,7 +686,7 @@ FPlatformCrashContext::<span class="hljs-built_in">SetGameData</span>(<span clas
   <path d="M8 5h13" />
   <path d="M8 12h13" />
   <path d="M8 19h13" /></svg> On this page</div>
-  <ul class="toc-list"><li class="toc-h2"><a href="#logs-and-the-output-log" data-toc-link="logs-and-the-output-log">Logs and the Output Log</a></li><li class="toc-h2"><a href="#console-pie-and-cvars" data-toc-link="console-pie-and-cvars">Console, PIE, and CVars</a></li><li class="toc-h2"><a href="#crash-reporter-and-callstacks" data-toc-link="crash-reporter-and-callstacks">Crash Reporter and callstacks</a></li><li class="toc-h3"><a href="#symbols-and-pdbs" data-toc-link="symbols-and-pdbs">Symbols and PDBs</a></li><li class="toc-h3"><a href="#gpu-crashes-device-lost-errors-and-tdr" data-toc-link="gpu-crashes-device-lost-errors-and-tdr">GPU crashes, device-lost errors, and TDR</a></li><li class="toc-h2"><a href="#attaching-a-debugger" data-toc-link="attaching-a-debugger">Attaching a debugger</a></li><li class="toc-h2"><a href="#live-coding-failures" data-toc-link="live-coding-failures">Live Coding failures</a></li><li class="toc-h2"><a href="#debugging-blueprints" data-toc-link="debugging-blueprints">Debugging Blueprints</a></li><li class="toc-h2"><a href="#common-errors-and-fixes" data-toc-link="common-errors-and-fixes">Common errors and fixes</a></li><li class="toc-h3"><a href="#pso-precaching-for-packaged-builds" data-toc-link="pso-precaching-for-packaged-builds">PSO precaching for packaged builds</a></li><li class="toc-h2"><a href="#diagnostic-checklist" data-toc-link="diagnostic-checklist">Diagnostic checklist</a></li><li class="toc-h2"><a href="#where-to-go-next" data-toc-link="where-to-go-next">Where to go next</a></li></ul>
+  <ul class="toc-list"><li class="toc-h2"><a href="#logs-and-the-output-log" data-toc-link="logs-and-the-output-log">Logs and the Output Log</a></li><li class="toc-h2"><a href="#console-pie-and-cvars" data-toc-link="console-pie-and-cvars">Console, PIE, and CVars</a></li><li class="toc-h2"><a href="#crash-reporter-and-callstacks" data-toc-link="crash-reporter-and-callstacks">Crash Reporter and callstacks</a></li><li class="toc-h3"><a href="#symbols-pdbs-and-dwarf" data-toc-link="symbols-pdbs-and-dwarf">Symbols, PDBs, and DWARF</a></li><li class="toc-h3"><a href="#gpu-crashes-device-lost-errors-and-tdr" data-toc-link="gpu-crashes-device-lost-errors-and-tdr">GPU crashes, device-lost errors, and TDR</a></li><li class="toc-h2"><a href="#attaching-a-debugger" data-toc-link="attaching-a-debugger">Attaching a debugger</a></li><li class="toc-h2"><a href="#live-coding-failures" data-toc-link="live-coding-failures">Live Coding failures</a></li><li class="toc-h2"><a href="#debugging-blueprints" data-toc-link="debugging-blueprints">Debugging Blueprints</a></li><li class="toc-h2"><a href="#common-errors-and-fixes" data-toc-link="common-errors-and-fixes">Common errors and fixes</a></li><li class="toc-h3"><a href="#pso-precaching-for-packaged-builds" data-toc-link="pso-precaching-for-packaged-builds">PSO precaching for packaged builds</a></li><li class="toc-h2"><a href="#diagnostic-checklist" data-toc-link="diagnostic-checklist">Diagnostic checklist</a></li><li class="toc-h2"><a href="#where-to-go-next" data-toc-link="where-to-go-next">Where to go next</a></li></ul>
   <div class="toc-progress">
     <strong>Reading progress</strong>
     <span id="toc-progress-label">0%</span>

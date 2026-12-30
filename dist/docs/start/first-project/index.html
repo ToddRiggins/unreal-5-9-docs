@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="../../../assets/css/site.css?v=ba5ad5cc">
 
 </head>
-<body data-search-v="9d5fff14" data-page="doc" data-root="../../../">
+<body data-search-v="b14d0b8c" data-page="doc" data-root="../../../">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar">
   <div class="topbar-inner">
@@ -80,7 +80,7 @@
   <div class="sidebar-search">
     <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
   <circle cx="11" cy="11" r="8" /></svg>
-    <input class="sidebar-filter" id="sidebar-filter" type="search" placeholder="Filter 94 guides…" aria-label="Filter navigation" autocomplete="off">
+    <input class="sidebar-filter" id="sidebar-filter" type="search" placeholder="Filter 95 guides…" aria-label="Filter navigation" autocomplete="off">
   </div>
   <nav aria-label="Guides">
     <details class="nav-section accent-cyan" data-nav-section="start" open>
@@ -307,7 +307,7 @@
   <path d="M3.29 7 12 12l8.71-5" />
   <path d="m7.5 4.27 8.997 5.148" /></svg></span>
         <span class="nav-label">Build &amp; Ship</span>
-        <span class="nav-count">10</span>
+        <span class="nav-count">11</span>
         <svg class="icon nav-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
       </summary>
       <ul class="nav-pages">
@@ -321,6 +321,7 @@
         <li><a class="nav-link" href="../../../docs/build/troubleshooting-matrix/index.html" data-slug="build/troubleshooting-matrix">Troubleshooting Matrix<span class="read-dot" aria-hidden="true"></span></a></li>
         <li><a class="nav-link" href="../../../docs/build/how-cpp-and-blueprints-compile/index.html" data-slug="build/how-cpp-and-blueprints-compile">How C++ &amp; Blueprints Compile<span class="read-dot" aria-hidden="true"></span></a></li>
         <li><a class="nav-link" href="../../../docs/build/cpp-error-decoder/index.html" data-slug="build/cpp-error-decoder">C++ Error Decoder<span class="read-dot" aria-hidden="true"></span></a></li>
+        <li><a class="nav-link" href="../../../docs/build/linux-development/index.html" data-slug="build/linux-development">Linux Development<span class="read-dot" aria-hidden="true"></span></a></li>
       </ul>
     </details>
 <details class="nav-section accent-indigo" data-nav-section="reference">
@@ -376,12 +377,12 @@
     <p class="lead">Go from the Unreal Project Browser to a running, editable, and packageable game: choose a template, learn the project folders, place an actor, and hit Play.</p>
     <div class="doc-meta">
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
-  <path d="M12 6v6l4 2" /></svg> 18 min read</span>
+  <path d="M12 6v6l4 2" /></svg> 19 min read</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 3,824 words</span>
+  <path d="M16 17H8" /></svg> 4,031 words</span>
       <span class="meta-pill">Beginner</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
@@ -644,7 +645,8 @@
 <li><strong><code>GameDefaultMap</code></strong> is the map the packaged game loads first. Here it points to the engine's Open World template map. Once you save your own map, set this in <strong>Project Settings → Maps &amp; Modes</strong> instead of typing the path.</li>
 </ul>
 <h3 id="build-and-run-it-yourself"><a class="heading-anchor" href="#build-and-run-it-yourself" aria-label="Link to Build and run it yourself">#</a>Build and run it yourself</h3>
-<p>These steps use Windows and Visual Studio 2022. Make sure Visual Studio is installed with the <strong>Game development with C++</strong> workload, as described in <a href="../../../docs/cpp/getting-started/index.html">C++ Getting Started</a>.</p>
+<h4>On Windows (MSVC / Visual Studio 2022)</h4>
+<p>Make sure Visual Studio 2022 is installed with the <strong>Game development with C++</strong> workload, as described in <a href="../../../docs/cpp/getting-started/index.html">C++ Getting Started</a>.</p>
 <ol class="steps-list">
 <li><strong>Generate the Visual Studio project files.</strong> In File Explorer, right-click <code>MyFirstGame.uproject</code> and choose <strong>Generate Visual Studio project files</strong>. On Windows 11, the entry may be under <strong>Show more options</strong>. This creates <code>MyFirstGame.sln</code> next to the <code>.uproject</code>. If the entry is missing, you can also open the project in the editor and choose <strong>Tools → Refresh Visual Studio Project</strong>.</li>
 <li><strong>Open the solution.</strong> Double-click <code>MyFirstGame.sln</code> to open it in Visual Studio.</li>
@@ -654,12 +656,24 @@
 </ol>
 
 <p>If you open the <code>.uproject</code> before building and the editor says the module is missing or out of date, click <strong>Yes</strong> to let it build the module for you.</p>
-<p><strong>Later edits with Live Coding.</strong> While the editor is open, you can compile changes to <code>.cpp</code> files with <strong>Ctrl+Alt+F11</strong> (Live Coding) or the <strong>Compile</strong> button in the bottom toolbar. Live Coding cannot safely handle every change. After you add a new class, change a header, add or remove a <code>UPROPERTY</code> or <code>UFUNCTION</code>, or edit <code>Build.cs</code>, close the editor and build again in Visual Studio.</p>
-<p><strong>Building from the command line.</strong> You can build without opening Visual Studio. Run this from a terminal, using the path to your engine and project:</p>
+<p><strong>Later edits with Live Coding.</strong> While the editor is open on Windows, you can compile changes to <code>.cpp</code> files with <strong>Ctrl+Alt+F11</strong> (Live Coding) or the <strong>Compile</strong> button in the bottom toolbar. Live Coding cannot safely handle every change. After you add a new class, change a header, add or remove a <code>UPROPERTY</code> or <code>UFUNCTION</code>, or edit <code>Build.cs</code>, close the editor and build again in Visual Studio.</p>
+<p><strong>Building from the command line (Windows).</strong> You can build without opening Visual Studio. Run this from a terminal, using the path to your engine and project:</p>
 <div class="code-block"><div class="cb-head"><span class="cb-lang">BAT</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-plaintext">"C:\Users\&lt;You&gt;\Epic Games\UE_5.9\Engine\Build\BatchFiles\Build.bat" MyFirstGameEditor Win64 Development -Project="C:\Projects\MyFirstGame\MyFirstGame.uproject" -WaitMutex</code></pre></div>
 <p><code>MyFirstGameEditor</code> is the editor target, <code>Win64</code> is the platform, and <code>Development</code> is the build configuration. <code>-WaitMutex</code> makes the build wait if another Unreal build is already running. The build succeeds when the output ends with <code>Result: Succeeded</code>.</p>
+<h4>On Linux (Epic clang v26 / VS Code or Rider)</h4>
+<p>On Linux, Unreal Engine 5.9 compiles with Epic’s bundled <strong>v26 clang toolchain (<code>clang++ 20.1.8</code>)</strong> rather than your system GCC. Linux file managers do not have Windows Explorer’s right-click <code>.uproject</code> menu, so generate project files and build from a terminal (or open <code>MyFirstGame.uproject</code> directly in JetBrains Rider).</p>
+<ol class="steps-list">
+<li><strong>Generate the VS Code workspace (if using VS Code).</strong> Point <code>$UE_ROOT</code> at your Unreal 5.9 install folder and run:<div class="code-block"><div class="cb-head"><span class="cb-lang">Shell</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-bash"><span class="hljs-string">"<span class="hljs-variable">$UE_ROOT</span>/Engine/Build/BatchFiles/Linux/GenerateProjectFiles.sh"</span> <span class="hljs-attr">-vscode</span> <span class="hljs-attr">-project</span>=<span class="hljs-string">"<span class="hljs-variable">$HOME</span>/Projects/MyFirstGame/MyFirstGame.uproject"</span></code></pre></div>
+Open <code>MyFirstGame.code-workspace</code> in VS Code. (If you use <strong>Rider</strong>, skip this step and open <code>MyFirstGame.uproject</code> directly.)</li>
+<li><strong>Build from the command line or IDE.</strong> Build the <code>MyFirstGameEditor</code> target for <code>Linux</code> in <code>Development</code> configuration:<div class="code-block"><div class="cb-head"><span class="cb-lang">Shell</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-bash"><span class="hljs-string">"<span class="hljs-variable">$UE_ROOT</span>/Engine/Build/BatchFiles/Linux/Build.sh"</span> MyFirstGameEditor Linux Development <span class="hljs-attr">-Project</span>=<span class="hljs-string">"<span class="hljs-variable">$HOME</span>/Projects/MyFirstGame/MyFirstGame.uproject"</span> <span class="hljs-attr">-WaitMutex</span></code></pre></div>
+The build succeeds when the output ends with <code>Result: Succeeded</code>.</li>
+<li><strong>Run the editor.</strong> Launch Unreal Editor with your project path:<div class="code-block"><div class="cb-head"><span class="cb-lang">Shell</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-bash"><span class="hljs-string">"<span class="hljs-variable">$UE_ROOT</span>/Engine/Binaries/Linux/UnrealEditor"</span> <span class="hljs-string">"<span class="hljs-variable">$HOME</span>/Projects/MyFirstGame/MyFirstGame.uproject"</span></code></pre></div>
+</li>
+</ol>
+
+<p><strong>Later edits on Linux.</strong> Live Coding is built on Live++ and is Windows-only. On Linux, close Unreal Editor before rebuilding C++ changes with <code>Build.sh</code> or your IDE, then relaunch the editor. See <a href="../../../docs/build/linux-development/index.html">Unreal Engine 5.9 on Linux</a> for full toolchain, Vulkan, and debugging setup.</p>
 <h4>Which files to keep</h4>
-<p>Building creates extra folders and files. They are safe to delete while the editor and Visual Studio are closed, and they are rebuilt the next time you build or open the project.</p>
+<p>Building creates extra folders and files. They are safe to delete while the editor and your IDE are closed, and they are rebuilt the next time you build or open the project.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -669,7 +683,7 @@
 </thead>
 <tbody><tr>
 <td><code>MyFirstGame.uproject</code></td>
-<td><code>Binaries/</code> (compiled DLLs and executables)</td>
+<td><code>Binaries/</code> (compiled <code>.dll</code> / <code>.so</code> libraries and executables)</td>
 </tr>
 <tr>
 <td><code>Config/</code></td>
@@ -685,7 +699,7 @@
 </tr>
 <tr>
 <td><code>Plugins/</code> (if you have one)</td>
-<td><code>.vs/</code> and <code>MyFirstGame.sln</code> (Visual Studio files)</td>
+<td><code>.vs/</code>, <code>MyFirstGame.sln</code>, <code>.vscode/</code>, and <code>*.code-workspace</code> (IDE files)</td>
 </tr>
 </tbody></table></div>
 <h3 id="create-the-project-by-hand-optional"><a class="heading-anchor" href="#create-the-project-by-hand-optional" aria-label="Link to Create the project by hand (optional)">#</a>Create the project by hand (optional)</h3>
@@ -696,8 +710,8 @@
 <li>Create <code>Source/MyFirstGame.Target.cs</code> and <code>Source/MyFirstGameEditor.Target.cs</code> with the contents shown above.</li>
 <li>Create <code>Source/MyFirstGame/MyFirstGame.Build.cs</code>, <code>MyFirstGame.h</code>, and <code>MyFirstGame.cpp</code> with the contents shown above.</li>
 <li>Optionally, create <code>Config/DefaultEngine.ini</code>.</li>
-<li>Generate the Visual Studio project files, then build <strong>Development Editor</strong> for <strong>Win64</strong>, as described in <strong>Build and run it yourself</strong>.</li>
-<li>Double-click <code>MyFirstGame.uproject</code> to open the project. The <code>Content</code> folder starts empty, so create and save a level with <strong>File → New Level</strong>.</li>
+<li><strong>On Windows:</strong> Generate the Visual Studio project files, then build <strong>Development Editor</strong> for <strong>Win64</strong>, as described in <strong>Build and run it yourself</strong>. <strong>On Linux:</strong> Run <code>Build.sh MyFirstGameEditor Linux Development -Project=...</code> (and optionally <code>GenerateProjectFiles.sh -vscode</code>).</li>
+<li><strong>On Windows:</strong> Double-click <code>MyFirstGame.uproject</code> to open the project. <strong>On Linux:</strong> Run <code>"$UE_ROOT/Engine/Binaries/Linux/UnrealEditor" "$HOME/Projects/MyFirstGame/MyFirstGame.uproject"</code>. The <code>Content</code> folder starts empty, so create and save a level with <strong>File → New Level</strong>.</li>
 </ol>
 
 <p>Save the files as plain text with the exact names and extensions shown. In Notepad, choose <strong>All Files</strong> in the Save dialog so it does not add <code>.txt</code> to the end.</p>

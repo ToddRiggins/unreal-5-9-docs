@@ -4,7 +4,7 @@
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/packaging/
 Section: Build & Ship
-Updated: 2026-12-20
+Updated: 2026-12-29
 
 Packaging turns an Unreal Engine project into something a player can double-click: a standalone executable and its data files for a target platform such as Windows, Linux, Android, iOS, or a console. Only what the game needs at runtime is included, compiled and cooked for the platform that will run it.
 
@@ -91,10 +91,15 @@ Some targets need additional SDKs and engine components; consoles always require
 | Target | What to verify |
 | --- | --- |
 | **Windows** | Visual Studio with the C++ workload for code projects; no packaging SDK. |
-| **Linux** | Ubuntu 22.04 / Rocky Linux 9 or newer with clang 20.1.8 for native development; Windows cross-compiles with the bundled v26_clang-20.1.8-rockylinux8 toolchain. |
+| **Linux** | Ubuntu 22.04 / Rocky Linux 8 or newer with Epic’s bundled **v26 toolchain (`clang++ 20.1.8`, Rocky Linux 8 sysroot)** for native development; Windows cross-compiles with the `v26_clang-20.1.8-rockylinux8` installer (`LINUX_MULTIARCH_ROOT`). |
 | **Android** | Android Studio, Android SDK 36 recommended (34 minimum for compiling, 34 shipping target), NDK r27c, OpenJDK 21. |
 | **iOS / iPadOS** | A Mac with Xcode 26.1.1 recommended (minimum 26.0) and iOS SDK 17 or later. |
 | **Consoles / XR** | Source build plus platform SDKs and platform holder documentation. |
+
+### Package a project for Linux
+
+- **Native on Linux:** Open **Platforms → Linux → Package Project** in Unreal Editor. Run the generated `<ProjectName>.sh` launcher inside the `Linux/` output folder to start the packaged build.
+- **Cross-compiling from Windows:** Install Epic’s `v26_clang-20.1.8-rockylinux8` cross-compile toolchain (confirm `echo %LINUX_MULTIARCH_ROOT%` is set), restart the editor, and choose **Platforms → Linux → Package Project**. See [Unreal Engine 5.9 on Linux](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/linux-development/) for full setup.
 
 Mobile targets add device management to the Platforms menu: cook, package, then **Deploy** and **Run** on a connected device. Always test a packaged mobile build on real hardware—in-editor mobile preview does not catch every texture-format or memory issue.
 
@@ -102,12 +107,25 @@ Mobile targets add device management to the Platforms menu: cook, package, then 
 
 Editor packaging runs UAT's `BuildCookRun` command underneath. The **Project Launcher** (Platforms > Options and Settings > Project Launcher) saves custom launch profiles for build/cook/package/deploy combinations; for CI, script UAT directly:
 
-```bash
+**On Windows (`RunUAT.bat`):**
+
+```bat
 Engine\Build\BatchFiles\RunUAT.bat BuildCookRun ^
   -project="C:\Projects\MyGame\MyGame.uproject" ^
   -platform=Win64 -clientconfig=Shipping ^
   -build -cook -stage -pak -iostore ^
   -archive -archivedirectory="C:\Builds\MyGame" ^
+  -nodebuginfo -unattended
+```
+
+**On Linux (`RunUAT.sh`):**
+
+```bash
+"$UE_ROOT/Engine/Build/BatchFiles/RunUAT.sh" BuildCookRun \
+  -project="$HOME/Projects/MyGame/MyGame.uproject" \
+  -platform=Linux -clientconfig=Shipping \
+  -build -cook -stage -pak -iostore \
+  -archive -archivedirectory="$HOME/Builds/MyGame-Linux" \
   -nodebuginfo -unattended
 ```
 
@@ -136,7 +154,7 @@ Cooked size is driven by referenced content and compression. Use the default unr
 
 ### Symbols and PDBs
 
-Archive the debugging symbols (`.pdb` on Windows, `.dSYM` on macOS, corresponding Linux symbols) from the exact binaries you ship. They are needed to resolve callstacks from packaged builds and for Unreal Insights memory callstacks. Do not ship them to players; `-nodebuginfo` keeps them out of the staged output, so collect them from the build directory or package internal QA builds without that flag. Install the **Editor symbols for debugging** component for engine-level debugging.
+Archive the debugging symbols (`.pdb` on Windows, `.dSYM` on macOS, DWARF debug symbols on Linux) from the exact binaries you ship. They are needed to resolve callstacks from packaged builds and for Unreal Insights memory callstacks. Do not ship them to players; `-nodebuginfo` keeps them out of the staged output, so collect them from the build directory or package internal QA builds without that flag. Install the **Editor symbols for debugging** component for engine-level debugging.
 
 ### Crash handling and logs
 

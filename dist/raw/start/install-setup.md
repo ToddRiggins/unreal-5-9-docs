@@ -4,7 +4,7 @@
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/start/install-setup/
 Section: Getting Started
-Updated: 2026-12-17
+Updated: 2026-12-29
 
 Unreal Engine 5.9.0 was released on **December 10, 2026**. The normal way to install it is through the **Epic Games Launcher**, which manages engine versions, optional components, plugins, and hotfixes. You only need the launcher to run the editor and Blueprints; C++ development adds a compiler toolchain, and certain 5.9 targets — including consoles and the experimental web platform — require a source build.
 
@@ -18,9 +18,10 @@ Epic lists a known issue for 5.9: on the new Epic Games Launcher, installs of **
 | --- | --- | --- |
 | Epic Games account + Launcher | Installing, updating, and launching engine versions | Required to download the engine |
 | 64-bit Windows, macOS, or Linux | Running the editor | Check Epic’s Hardware and Software Specifications for current CPU, RAM, GPU, and OS baselines |
-| DirectX 12–capable GPU with Shader Model 6 | Lumen, Nanite, Virtual Shadow Maps, and other UE5 rendering features | Older GPUs fall back or disable features; expect reduced capability on low-end integrated graphics |
+| DirectX 12 (Windows) or Vulkan (Linux) GPU with Shader Model 6 | Lumen, Nanite, Virtual Shadow Maps, and other UE5 rendering features | On Linux, use NVIDIA driver 570+ or AMD RADV 24.2.8+ (25.0.0+ recommended) with 8 GB+ VRAM |
 | Plenty of disk space | Engine + derived data + projects | The launcher installer shows exact requirements for the components you choose before download |
 | Visual Studio 2022 or Rider (Windows) | C++ projects and plugins | Install the **Game development with C++** workload, MSVC compiler, Windows SDK, and C++ profiling/CMake tools as prompted |
+| Visual Studio Code or Rider + Epic v26 clang toolchain (Linux) | C++ projects and packaging on Linux | Unreal uses Epic’s bundled `clang++ 20.1.8` (v26 toolchain, Rocky Linux 8 sysroot), not system GCC |
 | Xcode (macOS) | C++ projects and packaging on Mac | Install the Xcode version recommended by Epic’s 5.9 platform notes |
 
 :::tip Blueprint-only first, C++ later
@@ -62,13 +63,20 @@ The experimental 5.9 web platform builds WebAssembly + WebGPU through the `Wasm`
 4. Install **Git** if you plan to clone source or use source control locally.
 5. After installing a C++ project or creating a new one, right-click the `.uproject` file and choose **Generate Visual Studio project files** if the solution is missing, or use **Tools → Refresh Visual Studio Project** from the editor.
 
+### Linux
+
+There is no Epic Games Launcher on Linux. Download the prebuilt Linux `.zip` from [unrealengine.com/en-US/linux](https://www.unrealengine.com/en-US/linux) (Epic account required) and unzip it, or build from source (`./Setup.sh && ./GenerateProjectFiles.sh && make`).
+
+1. **Compiler toolchain:** Unreal Engine 5.9 compiles Linux C++ with **Epic’s bundled v26 toolchain** (`clang++ 20.1.8`, target `x86_64-unknown-linux-gnu`, bundled `libc++`, Rocky Linux 8 sysroot). It does **not** use your system GCC or distro clang. On an Installed Build, run `Engine/Build/BatchFiles/Linux/SetupToolchain.sh` once to unpack it.
+2. **Graphics drivers:** Install NVIDIA proprietary driver **570+** or AMD Mesa RADV **24.2.8+** (**25.0.0+** recommended) for Vulkan rendering.
+3. **IDE:** Install **Visual Studio Code** (with the Microsoft C/C++ pack, C# extension, and an LLDB extension) or **JetBrains Rider**. For VS Code, generate workspace files with `Engine/Build/BatchFiles/Linux/GenerateProjectFiles.sh -vscode -project="/path/to/MyGame.uproject"`. Rider opens `.uproject` files directly.
+4. **Launch:** Run `Engine/Binaries/Linux/UnrealEditor` from a terminal.
+
+See the full [Unreal Engine 5.9 on Linux](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/linux-development/) guide for requirements, `Build.sh`, debugging, packaging, and Windows-to-Linux cross-compilation.
+
 ### macOS
 
 Install Xcode from the App Store or Apple Developer downloads, launch it once to accept the license agreement and install command-line tools, and install the Xcode version Epic lists in the 5.9 Platform SDK Upgrades notes for your macOS target. On Apple silicon, use native arm64 Xcode builds.
-
-### Linux
-
-Install Epic’s listed toolchain dependencies (clang, the required SDKs, and the cross-compilation toolchain if targeting Windows from Linux) from the Linux section of the 5.9 release notes, then run the engine’s `Setup.sh` and generate project files for your IDE.
 
 ## Launcher vs source build
 

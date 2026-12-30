@@ -6,7 +6,7 @@ section: cpp
 order: 10
 level: Intermediate
 tags: [plugins, modules, build-cs, architecture, game-features, subsystems, cpp, dll-export]
-updated: "2026-12-28"
+updated: "2026-12-29"
 official:
   - title: "Unreal Engine Modules"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-modules?application_version=5.9"
@@ -107,7 +107,7 @@ public:
 };
 ```
 
-Forgetting `MYINVENTORY_API` is the #1 cause of `LNK2019: unresolved external symbol` when splitting code into a second module.
+Forgetting `MYINVENTORY_API` is the #1 cause of `LNK2019: unresolved external symbol` on Windows (and `undefined reference to` / `undefined symbol` under clang on Linux) when splitting code into a second module.
 
 ---
 
@@ -189,6 +189,7 @@ Use **Edit → Plugins → + Add** (choose **Blank** or **Blueprint Library**) t
 
 - Set `"CanContainContent": true` if the plugin ships materials, meshes, or Widget Blueprints under `Plugins/MyVoxelKit/Content/`.
 - List any plugins your plugin depends on in the `"Plugins"` array so Unreal enables them automatically when you drop the plugin into a new project.
+- To restrict a module to specific desktop targets (for example Windows and Linux), add `"PlatformAllowList": ["Win64", "Linux"]` on the module entry in `.uplugin`, and guard OS-specific libraries in `Build.cs` with `if (Target.Platform == UnrealTargetPlatform.Win64)` and `else if (Target.Platform == UnrealTargetPlatform.Linux)`.
 
 ---
 

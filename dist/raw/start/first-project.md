@@ -257,7 +257,9 @@ GameDefaultMap=/Engine/Maps/Templates/OpenWorld
 
 ### Build and run it yourself
 
-These steps use Windows and Visual Studio 2022. Make sure Visual Studio is installed with the **Game development with C++** workload, as described in [C++ Getting Started](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/getting-started/).
+#### On Windows (MSVC / Visual Studio 2022)
+
+Make sure Visual Studio 2022 is installed with the **Game development with C++** workload, as described in [C++ Getting Started](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/getting-started/).
 
 :::steps
 1. **Generate the Visual Studio project files.** In File Explorer, right-click `MyFirstGame.uproject` and choose **Generate Visual Studio project files**. On Windows 11, the entry may be under **Show more options**. This creates `MyFirstGame.sln` next to the `.uproject`. If the entry is missing, you can also open the project in the editor and choose **Tools → Refresh Visual Studio Project**.
@@ -269,9 +271,9 @@ These steps use Windows and Visual Studio 2022. Make sure Visual Studio is insta
 
 If you open the `.uproject` before building and the editor says the module is missing or out of date, click **Yes** to let it build the module for you.
 
-**Later edits with Live Coding.** While the editor is open, you can compile changes to `.cpp` files with **Ctrl+Alt+F11** (Live Coding) or the **Compile** button in the bottom toolbar. Live Coding cannot safely handle every change. After you add a new class, change a header, add or remove a `UPROPERTY` or `UFUNCTION`, or edit `Build.cs`, close the editor and build again in Visual Studio.
+**Later edits with Live Coding.** While the editor is open on Windows, you can compile changes to `.cpp` files with **Ctrl+Alt+F11** (Live Coding) or the **Compile** button in the bottom toolbar. Live Coding cannot safely handle every change. After you add a new class, change a header, add or remove a `UPROPERTY` or `UFUNCTION`, or edit `Build.cs`, close the editor and build again in Visual Studio.
 
-**Building from the command line.** You can build without opening Visual Studio. Run this from a terminal, using the path to your engine and project:
+**Building from the command line (Windows).** You can build without opening Visual Studio. Run this from a terminal, using the path to your engine and project:
 
 ```bat
 "C:\Users\<You>\Epic Games\UE_5.9\Engine\Build\BatchFiles\Build.bat" MyFirstGameEditor Win64 Development -Project="C:\Projects\MyFirstGame\MyFirstGame.uproject" -WaitMutex
@@ -279,17 +281,40 @@ If you open the `.uproject` before building and the editor says the module is mi
 
 `MyFirstGameEditor` is the editor target, `Win64` is the platform, and `Development` is the build configuration. `-WaitMutex` makes the build wait if another Unreal build is already running. The build succeeds when the output ends with `Result: Succeeded`.
 
+#### On Linux (Epic clang v26 / VS Code or Rider)
+
+On Linux, Unreal Engine 5.9 compiles with Epic’s bundled **v26 clang toolchain (`clang++ 20.1.8`)** rather than your system GCC. Linux file managers do not have Windows Explorer’s right-click `.uproject` menu, so generate project files and build from a terminal (or open `MyFirstGame.uproject` directly in JetBrains Rider).
+
+:::steps
+1. **Generate the VS Code workspace (if using VS Code).** Point `$UE_ROOT` at your Unreal 5.9 install folder and run:
+   ```bash
+   "$UE_ROOT/Engine/Build/BatchFiles/Linux/GenerateProjectFiles.sh" -vscode -project="$HOME/Projects/MyFirstGame/MyFirstGame.uproject"
+   ```
+   Open `MyFirstGame.code-workspace` in VS Code. (If you use **Rider**, skip this step and open `MyFirstGame.uproject` directly.)
+2. **Build from the command line or IDE.** Build the `MyFirstGameEditor` target for `Linux` in `Development` configuration:
+   ```bash
+   "$UE_ROOT/Engine/Build/BatchFiles/Linux/Build.sh" MyFirstGameEditor Linux Development -Project="$HOME/Projects/MyFirstGame/MyFirstGame.uproject" -WaitMutex
+   ```
+   The build succeeds when the output ends with `Result: Succeeded`.
+3. **Run the editor.** Launch Unreal Editor with your project path:
+   ```bash
+   "$UE_ROOT/Engine/Binaries/Linux/UnrealEditor" "$HOME/Projects/MyFirstGame/MyFirstGame.uproject"
+   ```
+:::
+
+**Later edits on Linux.** Live Coding is built on Live++ and is Windows-only. On Linux, close Unreal Editor before rebuilding C++ changes with `Build.sh` or your IDE, then relaunch the editor. See [Unreal Engine 5.9 on Linux](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/linux-development/) for full toolchain, Vulkan, and debugging setup.
+
 #### Which files to keep
 
-Building creates extra folders and files. They are safe to delete while the editor and Visual Studio are closed, and they are rebuilt the next time you build or open the project.
+Building creates extra folders and files. They are safe to delete while the editor and your IDE are closed, and they are rebuilt the next time you build or open the project.
 
 | Keep in version control | Generated, safe to delete |
 | --- | --- |
-| `MyFirstGame.uproject` | `Binaries/` (compiled DLLs and executables) |
+| `MyFirstGame.uproject` | `Binaries/` (compiled `.dll` / `.so` libraries and executables) |
 | `Config/` | `Intermediate/` (build files and generated headers) |
 | `Content/` | `Saved/` (logs, autosaves, screenshots) |
 | `Source/` | `DerivedDataCache/` (cached shaders and asset data, if stored in the project) |
-| `Plugins/` (if you have one) | `.vs/` and `MyFirstGame.sln` (Visual Studio files) |
+| `Plugins/` (if you have one) | `.vs/`, `MyFirstGame.sln`, `.vscode/`, and `*.code-workspace` (IDE files) |
 
 ### Create the project by hand (optional)
 
@@ -301,8 +326,8 @@ You do not need to do this, because the Project Browser creates these files for 
 3. Create `Source/MyFirstGame.Target.cs` and `Source/MyFirstGameEditor.Target.cs` with the contents shown above.
 4. Create `Source/MyFirstGame/MyFirstGame.Build.cs`, `MyFirstGame.h`, and `MyFirstGame.cpp` with the contents shown above.
 5. Optionally, create `Config/DefaultEngine.ini`.
-6. Generate the Visual Studio project files, then build **Development Editor** for **Win64**, as described in **Build and run it yourself**.
-7. Double-click `MyFirstGame.uproject` to open the project. The `Content` folder starts empty, so create and save a level with **File → New Level**.
+6. **On Windows:** Generate the Visual Studio project files, then build **Development Editor** for **Win64**, as described in **Build and run it yourself**. **On Linux:** Run `Build.sh MyFirstGameEditor Linux Development -Project=...` (and optionally `GenerateProjectFiles.sh -vscode`).
+7. **On Windows:** Double-click `MyFirstGame.uproject` to open the project. **On Linux:** Run `"$UE_ROOT/Engine/Binaries/Linux/UnrealEditor" "$HOME/Projects/MyFirstGame/MyFirstGame.uproject"`. The `Content` folder starts empty, so create and save a level with **File → New Level**.
 :::
 
 Save the files as plain text with the exact names and extensions shown. In Notepad, choose **All Files** in the Save dialog so it does not add `.txt` to the end.

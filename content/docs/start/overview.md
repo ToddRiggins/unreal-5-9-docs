@@ -6,7 +6,7 @@ order: 1
 level: Beginner
 badge: "Start here"
 tags: [overview, getting started, 5.9, learning path]
-updated: "2026-12-28"
+updated: "2026-12-29"
 official:
   - title: "Unreal Engine 5.9 Documentation"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-9-documentation?application_version=5.9"
@@ -84,7 +84,7 @@ The same pattern repeats for Enhanced Input, save games, interfaces, replication
   <a class="doc-card accent-orange" href="../../../docs/animation/overview/"><span class="dc-icon">🎬</span><strong>Animation &amp; Film</strong><span>Animation Blueprints, Sequencer, Control Rig, MetaHuman, skeletal meshes, GaiA.</span></a>
   <a class="doc-card accent-teal" href="../../../docs/audio-ui/umg-slate/"><span class="dc-icon">🔊</span><strong>Audio &amp; UI</strong><span>MetaSounds, Audio Mixer, UMG, Slate, UMG GUI Mastery (slots, anchors, BindWidget, input modes), Common UI, ViewModel.</span></a>
   <a class="doc-card accent-lime" href="../../../docs/world/world-partition/"><span class="dc-icon">🏔️</span><strong>World Building</strong><span>World Partition, streaming, landscapes, foliage, PCG, instancing, virtual production.</span></a>
-  <a class="doc-card accent-red" href="../../../docs/build/packaging/"><span class="dc-icon">📦</span><strong>Build &amp; Ship</strong><span>Packaging, How C++ &amp; Blueprints Compile, Web export, automation tests, Unreal Insights, the C++ Error Decoder, and the Troubleshooting Matrix.</span></a>
+  <a class="doc-card accent-red" href="../../../docs/build/packaging/"><span class="dc-icon">📦</span><strong>Build &amp; Ship</strong><span>Packaging, Unreal 5.9 on Linux (clang v26), How C++ &amp; Blueprints Compile, Web export, automation tests, Unreal Insights, the C++ Error Decoder, and the Troubleshooting Matrix.</span></a>
   <a class="doc-card accent-indigo" href="../../../docs/reference/shortcuts/"><span class="dc-icon">📚</span><strong>Reference</strong><span>Specifier Finder, CVar &amp; Console Command Finder, When to Use What, API guide, 64k engine symbols, Blueprint nodes, shortcuts, glossary.</span></a>
   <a class="doc-card accent-fuchsia" href="../../../docs/release/whats-new-5-9/"><span class="dc-icon">🆕</span><strong>5.9 Release</strong><span>Headline features, categorized release-note digest, 5.8 → 5.9 upgrade checklist, migration guide, known issues.</span></a>
   <a class="doc-card accent-cyan" href="../../../docs/tutorials/build-tetris-cpp-umg/"><span class="dc-icon">🕹️</span><strong>Build-a-Game Tutorials</strong><span>Hands-on C++ &amp; UMG mini-game walkthroughs, starting with Build Tetris in UE 5.9.</span></a>
@@ -138,6 +138,7 @@ Read the full tour in [What’s New in 5.9](doc:release/whats-new-5-9) and the c
 | A technical artist or environment artist | [Rendering Overview](doc:rendering/overview) | [Lumen](doc:rendering/lumen) → [Nanite](doc:rendering/nanite) → [Materials](doc:rendering/materials) → [Procedural Mesh & Geometry Script](doc:rendering/procedural-mesh-geometry-script) → [World Partition](doc:world/world-partition) |
 | An animator or virtual production artist | [Animation Overview](doc:animation/overview) | [Animation Blueprints](doc:animation/animation-blueprints) → [Sequencer](doc:animation/sequencer) → [Control Rig & MetaHuman](doc:animation/control-rig-metahuman) |
 | Upgrading a 5.8 project | [5.8 → 5.9 Upgrade Checklist](doc:release/upgrade-5-8-to-5-9) | [Migrating to 5.9](doc:release/migration-5-8-to-5-9) → [What’s New in 5.9](doc:release/whats-new-5-9) |
+| Developing on Linux | [Unreal Engine 5.9 on Linux](doc:build/linux-development) | [Install & Set Up](doc:start/install-setup) → [First Project](doc:start/first-project) → [Packaging](doc:build/packaging) |
 | Ready to ship | [Packaging](doc:build/packaging) | [Automation & Testing](doc:build/automation-testing) → [Profiling](doc:build/profiling-insights) → [Troubleshooting](doc:build/debugging-troubleshooting) |
 
 ## The 5.9 upgrade warning

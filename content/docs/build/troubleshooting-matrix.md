@@ -6,7 +6,7 @@ section: build
 order: 8
 level: Intermediate
 tags: [troubleshooting, debugging, lumen, nanite, pso, packaging, replication, physics, blueprints, cpp]
-updated: "2026-12-26"
+updated: "2026-12-29"
 badge: "Interactive"
 official:
   - title: "Unreal Engine 5.9 Documentation"
@@ -332,8 +332,8 @@ Find the symptom you are seeing, read the likely cause, and apply the fix. This 
 </dl>
 <div class="ts-card-foot"><a class="ts-guide-link" href="doc:build/debugging-troubleshooting">Open the related guide →</a></div>
 </article>
-<article class="ts-card" data-ts-cat="Blueprints &amp; C++" data-search="blueprints &amp; c++ lnk2019 / lnk2001 unresolved external symbol a missing module in build.cs, a missing mygame_api export, or a wrong blueprintnativeevent body name. add the dependency to publicdependencymodulenames/privatedependencymodulenames, export the class with your _api macro, and implement foo_implementation for blueprintnativeevent functions and rpcs. ">
-<div class="ts-card-head"><span class="ts-num">36</span><div class="ts-symptom" role="heading" aria-level="3">LNK2019 / LNK2001 unresolved external symbol</div><span class="cvar-sub-badge ts-cat">Blueprints &amp; C++</span></div>
+<article class="ts-card" data-ts-cat="Blueprints &amp; C++" data-search="blueprints &amp; c++ lnk2019 / lnk2001 undefined reference to undefined symbol linux clang unresolved external symbol a missing module in build.cs, a missing mygame_api export, or a wrong blueprintnativeevent body name. add the dependency to publicdependencymodulenames/privatedependencymodulenames, export the class with your _api macro, and implement foo_implementation for blueprintnativeevent functions and rpcs. ">
+<div class="ts-card-head"><span class="ts-num">36</span><div class="ts-symptom" role="heading" aria-level="3">LNK2019 / LNK2001 (MSVC) or undefined reference (Linux clang)</div><span class="cvar-sub-badge ts-cat">Blueprints &amp; C++</span></div>
 <dl class="ts-details">
 <div class="ts-row ts-cause"><dt>Likely cause</dt><dd>A missing module in <code>Build.cs</code>, a missing <code>MYGAME_API</code> export, or a wrong <code>BlueprintNativeEvent</code> body name.</dd></div>
 <div class="ts-row ts-fix"><dt>Fix</dt><dd>Add the dependency to <code>PublicDependencyModuleNames</code>/<code>PrivateDependencyModuleNames</code>, export the class with your <code>_API</code> macro, and implement <code>Foo_Implementation</code> for <code>BlueprintNativeEvent</code> functions and RPCs.</dd></div>
@@ -351,7 +351,7 @@ Find the symptom you are seeing, read the likely cause, and apply the fix. This 
 <article class="ts-card" data-ts-cat="Blueprints &amp; C++" data-search="blueprints &amp; c++ ide build fails while the editor is open live coding owns the binaries while it is active. press **ctrl+alt+f11** to compile through live coding, or save, close the editor, rebuild, and reopen. ">
 <div class="ts-card-head"><span class="ts-num">38</span><div class="ts-symptom" role="heading" aria-level="3">IDE build fails while the editor is open</div><span class="cvar-sub-badge ts-cat">Blueprints &amp; C++</span></div>
 <dl class="ts-details">
-<div class="ts-row ts-cause"><dt>Likely cause</dt><dd>Live Coding owns the binaries while it is active.</dd></div>
+<div class="ts-row ts-cause"><dt>Likely cause</dt><dd>On Windows, Live Coding (Live++) owns the binaries while it is active. (Live Coding is Windows-only; on Linux, close the editor before rebuilding.)</dd></div>
 <div class="ts-row ts-fix"><dt>Fix</dt><dd>Press <strong>Ctrl+Alt+F11</strong> to compile through Live Coding, or save, close the editor, rebuild, and reopen.</dd></div>
 </dl>
 <div class="ts-card-foot"><a class="ts-guide-link" href="doc:build/debugging-troubleshooting">Open the related guide →</a></div>

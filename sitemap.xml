@@ -6,7 +6,7 @@
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/history/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/</loc>
@@ -1858,11 +1858,11 @@
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/start/overview/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/start/install-setup/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/start/editor-tour/</loc>
@@ -1882,7 +1882,7 @@
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/tutorials/build-tetris-cpp-umg/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/release/whats-new-5-9/</loc>
@@ -1898,7 +1898,7 @@
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/release/upgrade-5-8-to-5-9/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/editor/content-browser-assets/</loc>
@@ -1954,7 +1954,7 @@
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/getting-started/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/reflection-and-macros/</loc>
@@ -1978,7 +1978,7 @@
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/build-debugging/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/performance-style/</loc>
@@ -1990,7 +1990,7 @@
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/plugins-modules-architecture/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/async-loading-multithreading/</loc>
@@ -2154,7 +2154,7 @@
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/packaging/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/web-export/</loc>
@@ -2170,7 +2170,7 @@
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/debugging-troubleshooting/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/mobile-xr/</loc>
@@ -2182,15 +2182,19 @@
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/troubleshooting-matrix/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/how-cpp-and-blueprints-compile/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/cpp-error-decoder/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/linux-development/</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/reference/api-guide/</loc>
@@ -2214,7 +2218,7 @@
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/reference/glossary/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/reference/sources-and-gaps/</loc>

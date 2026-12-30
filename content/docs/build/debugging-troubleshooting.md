@@ -5,7 +5,7 @@ section: build
 order: 5
 level: Intermediate
 tags: [debugging, troubleshooting, logs, crash-reporter, live-coding, blueprints, gpu-crash, cpp]
-updated: "2026-12-18"
+updated: "2026-12-29"
 official:
   - title: "PSO Precaching for Unreal Engine"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/pso-precaching-for-unreal-engine?application_version=5.9"
@@ -84,9 +84,9 @@ FPlatformCrashContext::SetGameData(TEXT("GameMode"), TEXT("Combat"));
 
 The pairs land in the crash's runtime XML. `UE_ADD_CRASH_CONTEXT_SCOPE` adds files to a crash directory.
 
-### Symbols and PDBs
+### Symbols, PDBs, and DWARF
 
-A callstack without symbols is just addresses. Install the **Editor symbols for debugging** component for UE 5.9 in the Epic Games Launcher to resolve engine frames. For your own modules and packaged builds, archive the `.pdb` files generated beside your binaries per build version and add that folder to your debugger's symbol paths—never ship PDBs to players. Unreal Insights also uses `.pdb`/`.elf` files for memory callstacks (see `UE_INSIGHTS_SYMBOLPATH` in [Profiling with Unreal Insights](doc:build/profiling-insights)).
+A callstack without symbols is just addresses. On Windows, install the **Editor symbols for debugging** component for UE 5.9 in the Epic Games Launcher to resolve engine frames, and archive the `.pdb` files generated beside your binaries per build version (never ship PDBs to players). On Linux, Unreal emits **DWARF** debug info rather than `.pdb` files. Unreal Insights uses `.pdb`/`.elf` files for memory callstacks (see `UE_INSIGHTS_SYMBOLPATH` in [Profiling with Unreal Insights](doc:build/profiling-insights)).
 
 ### GPU crashes, device-lost errors, and TDR
 
@@ -101,8 +101,9 @@ To investigate: update the GPU driver from the manufacturer's site and note its 
 
 ## Attaching a debugger
 
-- **Visual Studio.** Generate project files from the `.uproject`, open the solution, and launch the `UnrealEditor` target or use **Debug > Attach to Process** on `UnrealEditor.exe` or the standalone game. Watch globals with `ModuleName!VariableName`, such as `UnrealEditor-Core!GConfig` or `UnrealEditor-Engine!GPlayInEditorContextString` (the PIE instance context). In the Immediate Window, `UnrealEditor-Core!PrintScriptCallstack()` prints the Blueprint callstack while stopped.
-- **Rider.** JetBrains Rider supports breakpoints, watchpoints, Natvis views of engine containers and strings, Live Coding/Hot Reload from the IDE, and native Blueprint callstacks.
+- **Visual Studio (Windows).** Generate project files from the `.uproject`, open the solution, and launch the `UnrealEditor` target or use **Debug > Attach to Process** on `UnrealEditor.exe` or the standalone game. Watch globals with `ModuleName!VariableName`, such as `UnrealEditor-Core!GConfig` or `UnrealEditor-Engine!GPlayInEditorContextString` (the PIE instance context). In the Immediate Window, `UnrealEditor-Core!PrintScriptCallstack()` prints the Blueprint callstack while stopped.
+- **VS Code + LLDB (Linux & Windows).** Generate the workspace with `GenerateProjectFiles.sh -vscode -project="/path/to/MyGame.uproject"`, install the C/C++ and CodeLLDB/LLDB extensions, and press **F5** or attach LLDB to `UnrealEditor`.
+- **Rider (Windows & Linux).** JetBrains Rider supports breakpoints, watchpoints, Natvis/LLDB views of engine containers and strings, native Blueprint callstacks, and direct `.uproject` loading without generating project files.
 
 Attach to a Development or Debug build with matching symbols; a Shipping binary gives you almost nothing.
 
@@ -114,7 +115,7 @@ Live Coding (built on Live++) rebuilds and patches binaries while the editor run
 - **Constructor defaults in a `.cpp`** do not update existing instances; change the default in the `.h` so instances are reinstanced.
 - **Structural changes**—new or removed `UPROPERTY`/`UFUNCTION`/`UCLASS` members, changed base classes or layouts—rely on **Object Reinstancing** (on by default). Without it they usually crash. With it, code holding pointers to reinstanced objects must refresh them via `ReloadReinstancingCompleteDelegate` and `ReloadCompleteDelegate`; stale pointers commonly crash on editor shutdown.
 - If Live Coding owns the binaries, an IDE build fails while Live Coding is active. Press **Ctrl+Alt+F11** to compile through Live Coding, or save, close the editor, rebuild, and reopen.
-- Live Coding is unavailable on console and mobile, and is no substitute for restarting after large header refactors.
+- Live Coding is built on Live++ and is **Windows-only** (unavailable on Linux, console, and mobile). On Linux, close the editor before rebuilding with `Build.sh` or your IDE. Even on Windows, Live Coding is no substitute for restarting after large header refactors.
 
 ## Debugging Blueprints
 
@@ -161,7 +162,7 @@ In PIE, **Play** runs the game, **Simulate** runs the world without the default 
 | Error or symptom | Likely cause | Fix |
 | --- | --- | --- |
 | Missing modules on startup; plugins fail to load | Binaries from another engine version, uncompiled plugin, incomplete Launcher install | Rebuild the Editor target; recompile plugins for 5.9. **Known 5.9 launch issue:** with a Launcher older than 0.132.0, 5.8/5.9 installs may include only Core Components—open the Launcher's **Manage modules and plugins** for 5.9 and enable **Engine Source** and **Templates & Feature Packs**. |
-| `LNK2019` / `LNK2001` unresolved external symbol | Missing module in `Build.cs`, missing `MYGAME_API`, or wrong `BlueprintNativeEvent` body name | Add the dependency to `PublicDependencyModuleNames`/`PrivateDependencyModuleNames`; export the class/function with your `_API` macro; implement `Foo_Implementation` for `BlueprintNativeEvent` and RPCs. |
+| `LNK2019` / `LNK2001` (MSVC) or `undefined reference to` / `undefined symbol` (Linux clang) | Missing module in `Build.cs`, missing `MYGAME_API`, or wrong `BlueprintNativeEvent` body name | Add the dependency to `PublicDependencyModuleNames`/`PrivateDependencyModuleNames`; export the class/function with your `_API` macro; implement `Foo_Implementation` for `BlueprintNativeEvent` and RPCs. |
 | UHT errors around `.generated.h` | `.generated.h` not last include, missing/misplaced `GENERATED_BODY()`, or no `#pragma once` | Put `#include "MyClass.generated.h"` last, `GENERATED_BODY()` first, and `#pragma once` at the top. A header with only `DECLARE_DYNAMIC_` delegates needs a `UDELEGATE` for UHT to parse it. UHT runs with warnings-as-errors. |
 | Blueprint won't compile after a C++ change | Renamed/removed reflected member, stripped module, missing parent class | Fix or reparent the Blueprint; add Core Redirects for renamed symbols; ensure the module exists in the cooked target. |
 | Project asks to convert or rebuild after an engine update | `EngineAssociation` points elsewhere; plugin binaries target an older engine | Convert a copy with the new engine, recompile plugins, and follow [Migrating to 5.9](doc:release/migration-5-8-to-5-9). |

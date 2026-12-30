@@ -1,6 +1,6 @@
 # Unreal 5.9 Docs — Complete Documentation
 
-> Generated 2026-12-28 from 94 verified Unreal Engine 5.9 guides. Canonical site: https://toddriggins.github.io/unreal-5-9-docs/
+> Generated 2026-12-28 from 95 verified Unreal Engine 5.9 guides. Canonical site: https://toddriggins.github.io/unreal-5-9-docs/
 
 ---
 
@@ -12,7 +12,7 @@
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/start/overview/
 Section: Getting Started
-Updated: 2026-12-28
+Updated: 2026-12-29
 
 Unreal Engine 5.9 shipped on **December 10, 2026**. It continues the UE5 toolset rather than resetting it: existing 5.x knowledge still applies, while the release pushes more of the workflow into the editor with AI agents, wider Python automation, browser export, and new animation and rendering tools.
 
@@ -82,7 +82,7 @@ The same pattern repeats for Enhanced Input, save games, interfaces, replication
   <a class="doc-card accent-orange" href="../../../docs/animation/overview/"><span class="dc-icon">🎬</span><strong>Animation &amp; Film</strong><span>Animation Blueprints, Sequencer, Control Rig, MetaHuman, skeletal meshes, GaiA.</span></a>
   <a class="doc-card accent-teal" href="../../../docs/audio-ui/umg-slate/"><span class="dc-icon">🔊</span><strong>Audio &amp; UI</strong><span>MetaSounds, Audio Mixer, UMG, Slate, UMG GUI Mastery (slots, anchors, BindWidget, input modes), Common UI, ViewModel.</span></a>
   <a class="doc-card accent-lime" href="../../../docs/world/world-partition/"><span class="dc-icon">🏔️</span><strong>World Building</strong><span>World Partition, streaming, landscapes, foliage, PCG, instancing, virtual production.</span></a>
-  <a class="doc-card accent-red" href="../../../docs/build/packaging/"><span class="dc-icon">📦</span><strong>Build &amp; Ship</strong><span>Packaging, How C++ &amp; Blueprints Compile, Web export, automation tests, Unreal Insights, the C++ Error Decoder, and the Troubleshooting Matrix.</span></a>
+  <a class="doc-card accent-red" href="../../../docs/build/packaging/"><span class="dc-icon">📦</span><strong>Build &amp; Ship</strong><span>Packaging, Unreal 5.9 on Linux (clang v26), How C++ &amp; Blueprints Compile, Web export, automation tests, Unreal Insights, the C++ Error Decoder, and the Troubleshooting Matrix.</span></a>
   <a class="doc-card accent-indigo" href="../../../docs/reference/shortcuts/"><span class="dc-icon">📚</span><strong>Reference</strong><span>Specifier Finder, CVar &amp; Console Command Finder, When to Use What, API guide, 64k engine symbols, Blueprint nodes, shortcuts, glossary.</span></a>
   <a class="doc-card accent-fuchsia" href="../../../docs/release/whats-new-5-9/"><span class="dc-icon">🆕</span><strong>5.9 Release</strong><span>Headline features, categorized release-note digest, 5.8 → 5.9 upgrade checklist, migration guide, known issues.</span></a>
   <a class="doc-card accent-cyan" href="../../../docs/tutorials/build-tetris-cpp-umg/"><span class="dc-icon">🕹️</span><strong>Build-a-Game Tutorials</strong><span>Hands-on C++ &amp; UMG mini-game walkthroughs, starting with Build Tetris in UE 5.9.</span></a>
@@ -136,6 +136,7 @@ Read the full tour in [What’s New in 5.9](https://toddriggins.github.io/unreal
 | A technical artist or environment artist | [Rendering Overview](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/rendering/overview/) | [Lumen](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/rendering/lumen/) → [Nanite](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/rendering/nanite/) → [Materials](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/rendering/materials/) → [Procedural Mesh & Geometry Script](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/rendering/procedural-mesh-geometry-script/) → [World Partition](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/world/world-partition/) |
 | An animator or virtual production artist | [Animation Overview](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/animation/overview/) | [Animation Blueprints](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/animation/animation-blueprints/) → [Sequencer](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/animation/sequencer/) → [Control Rig & MetaHuman](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/animation/control-rig-metahuman/) |
 | Upgrading a 5.8 project | [5.8 → 5.9 Upgrade Checklist](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/release/upgrade-5-8-to-5-9/) | [Migrating to 5.9](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/release/migration-5-8-to-5-9/) → [What’s New in 5.9](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/release/whats-new-5-9/) |
+| Developing on Linux | [Unreal Engine 5.9 on Linux](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/linux-development/) | [Install & Set Up](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/start/install-setup/) → [First Project](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/start/first-project/) → [Packaging](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/packaging/) |
 | Ready to ship | [Packaging](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/packaging/) | [Automation & Testing](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/automation-testing/) → [Profiling](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/profiling-insights/) → [Troubleshooting](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/debugging-troubleshooting/) |
 
 ## The 5.9 upgrade warning
@@ -159,7 +160,7 @@ The full list of gaps, plus the sources used and how the API index was built, li
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/start/install-setup/
 Section: Getting Started
-Updated: 2026-12-17
+Updated: 2026-12-29
 
 Unreal Engine 5.9.0 was released on **December 10, 2026**. The normal way to install it is through the **Epic Games Launcher**, which manages engine versions, optional components, plugins, and hotfixes. You only need the launcher to run the editor and Blueprints; C++ development adds a compiler toolchain, and certain 5.9 targets — including consoles and the experimental web platform — require a source build.
 
@@ -173,9 +174,10 @@ Epic lists a known issue for 5.9: on the new Epic Games Launcher, installs of **
 | --- | --- | --- |
 | Epic Games account + Launcher | Installing, updating, and launching engine versions | Required to download the engine |
 | 64-bit Windows, macOS, or Linux | Running the editor | Check Epic’s Hardware and Software Specifications for current CPU, RAM, GPU, and OS baselines |
-| DirectX 12–capable GPU with Shader Model 6 | Lumen, Nanite, Virtual Shadow Maps, and other UE5 rendering features | Older GPUs fall back or disable features; expect reduced capability on low-end integrated graphics |
+| DirectX 12 (Windows) or Vulkan (Linux) GPU with Shader Model 6 | Lumen, Nanite, Virtual Shadow Maps, and other UE5 rendering features | On Linux, use NVIDIA driver 570+ or AMD RADV 24.2.8+ (25.0.0+ recommended) with 8 GB+ VRAM |
 | Plenty of disk space | Engine + derived data + projects | The launcher installer shows exact requirements for the components you choose before download |
 | Visual Studio 2022 or Rider (Windows) | C++ projects and plugins | Install the **Game development with C++** workload, MSVC compiler, Windows SDK, and C++ profiling/CMake tools as prompted |
+| Visual Studio Code or Rider + Epic v26 clang toolchain (Linux) | C++ projects and packaging on Linux | Unreal uses Epic’s bundled `clang++ 20.1.8` (v26 toolchain, Rocky Linux 8 sysroot), not system GCC |
 | Xcode (macOS) | C++ projects and packaging on Mac | Install the Xcode version recommended by Epic’s 5.9 platform notes |
 
 :::tip Blueprint-only first, C++ later
@@ -217,13 +219,20 @@ The experimental 5.9 web platform builds WebAssembly + WebGPU through the `Wasm`
 4. Install **Git** if you plan to clone source or use source control locally.
 5. After installing a C++ project or creating a new one, right-click the `.uproject` file and choose **Generate Visual Studio project files** if the solution is missing, or use **Tools → Refresh Visual Studio Project** from the editor.
 
+### Linux
+
+There is no Epic Games Launcher on Linux. Download the prebuilt Linux `.zip` from [unrealengine.com/en-US/linux](https://www.unrealengine.com/en-US/linux) (Epic account required) and unzip it, or build from source (`./Setup.sh && ./GenerateProjectFiles.sh && make`).
+
+1. **Compiler toolchain:** Unreal Engine 5.9 compiles Linux C++ with **Epic’s bundled v26 toolchain** (`clang++ 20.1.8`, target `x86_64-unknown-linux-gnu`, bundled `libc++`, Rocky Linux 8 sysroot). It does **not** use your system GCC or distro clang. On an Installed Build, run `Engine/Build/BatchFiles/Linux/SetupToolchain.sh` once to unpack it.
+2. **Graphics drivers:** Install NVIDIA proprietary driver **570+** or AMD Mesa RADV **24.2.8+** (**25.0.0+** recommended) for Vulkan rendering.
+3. **IDE:** Install **Visual Studio Code** (with the Microsoft C/C++ pack, C# extension, and an LLDB extension) or **JetBrains Rider**. For VS Code, generate workspace files with `Engine/Build/BatchFiles/Linux/GenerateProjectFiles.sh -vscode -project="/path/to/MyGame.uproject"`. Rider opens `.uproject` files directly.
+4. **Launch:** Run `Engine/Binaries/Linux/UnrealEditor` from a terminal.
+
+See the full [Unreal Engine 5.9 on Linux](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/linux-development/) guide for requirements, `Build.sh`, debugging, packaging, and Windows-to-Linux cross-compilation.
+
 ### macOS
 
 Install Xcode from the App Store or Apple Developer downloads, launch it once to accept the license agreement and install command-line tools, and install the Xcode version Epic lists in the 5.9 Platform SDK Upgrades notes for your macOS target. On Apple silicon, use native arm64 Xcode builds.
-
-### Linux
-
-Install Epic’s listed toolchain dependencies (clang, the required SDKs, and the cross-compilation toolchain if targeting Windows from Linux) from the Linux section of the 5.9 release notes, then run the engine’s `Setup.sh` and generate project files for your IDE.
 
 ## Launcher vs source build
 
@@ -751,7 +760,9 @@ GameDefaultMap=/Engine/Maps/Templates/OpenWorld
 
 ### Build and run it yourself
 
-These steps use Windows and Visual Studio 2022. Make sure Visual Studio is installed with the **Game development with C++** workload, as described in [C++ Getting Started](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/getting-started/).
+#### On Windows (MSVC / Visual Studio 2022)
+
+Make sure Visual Studio 2022 is installed with the **Game development with C++** workload, as described in [C++ Getting Started](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/getting-started/).
 
 :::steps
 1. **Generate the Visual Studio project files.** In File Explorer, right-click `MyFirstGame.uproject` and choose **Generate Visual Studio project files**. On Windows 11, the entry may be under **Show more options**. This creates `MyFirstGame.sln` next to the `.uproject`. If the entry is missing, you can also open the project in the editor and choose **Tools → Refresh Visual Studio Project**.
@@ -763,9 +774,9 @@ These steps use Windows and Visual Studio 2022. Make sure Visual Studio is insta
 
 If you open the `.uproject` before building and the editor says the module is missing or out of date, click **Yes** to let it build the module for you.
 
-**Later edits with Live Coding.** While the editor is open, you can compile changes to `.cpp` files with **Ctrl+Alt+F11** (Live Coding) or the **Compile** button in the bottom toolbar. Live Coding cannot safely handle every change. After you add a new class, change a header, add or remove a `UPROPERTY` or `UFUNCTION`, or edit `Build.cs`, close the editor and build again in Visual Studio.
+**Later edits with Live Coding.** While the editor is open on Windows, you can compile changes to `.cpp` files with **Ctrl+Alt+F11** (Live Coding) or the **Compile** button in the bottom toolbar. Live Coding cannot safely handle every change. After you add a new class, change a header, add or remove a `UPROPERTY` or `UFUNCTION`, or edit `Build.cs`, close the editor and build again in Visual Studio.
 
-**Building from the command line.** You can build without opening Visual Studio. Run this from a terminal, using the path to your engine and project:
+**Building from the command line (Windows).** You can build without opening Visual Studio. Run this from a terminal, using the path to your engine and project:
 
 ```bat
 "C:\Users\<You>\Epic Games\UE_5.9\Engine\Build\BatchFiles\Build.bat" MyFirstGameEditor Win64 Development -Project="C:\Projects\MyFirstGame\MyFirstGame.uproject" -WaitMutex
@@ -773,17 +784,40 @@ If you open the `.uproject` before building and the editor says the module is mi
 
 `MyFirstGameEditor` is the editor target, `Win64` is the platform, and `Development` is the build configuration. `-WaitMutex` makes the build wait if another Unreal build is already running. The build succeeds when the output ends with `Result: Succeeded`.
 
+#### On Linux (Epic clang v26 / VS Code or Rider)
+
+On Linux, Unreal Engine 5.9 compiles with Epic’s bundled **v26 clang toolchain (`clang++ 20.1.8`)** rather than your system GCC. Linux file managers do not have Windows Explorer’s right-click `.uproject` menu, so generate project files and build from a terminal (or open `MyFirstGame.uproject` directly in JetBrains Rider).
+
+:::steps
+1. **Generate the VS Code workspace (if using VS Code).** Point `$UE_ROOT` at your Unreal 5.9 install folder and run:
+   ```bash
+   "$UE_ROOT/Engine/Build/BatchFiles/Linux/GenerateProjectFiles.sh" -vscode -project="$HOME/Projects/MyFirstGame/MyFirstGame.uproject"
+   ```
+   Open `MyFirstGame.code-workspace` in VS Code. (If you use **Rider**, skip this step and open `MyFirstGame.uproject` directly.)
+2. **Build from the command line or IDE.** Build the `MyFirstGameEditor` target for `Linux` in `Development` configuration:
+   ```bash
+   "$UE_ROOT/Engine/Build/BatchFiles/Linux/Build.sh" MyFirstGameEditor Linux Development -Project="$HOME/Projects/MyFirstGame/MyFirstGame.uproject" -WaitMutex
+   ```
+   The build succeeds when the output ends with `Result: Succeeded`.
+3. **Run the editor.** Launch Unreal Editor with your project path:
+   ```bash
+   "$UE_ROOT/Engine/Binaries/Linux/UnrealEditor" "$HOME/Projects/MyFirstGame/MyFirstGame.uproject"
+   ```
+:::
+
+**Later edits on Linux.** Live Coding is built on Live++ and is Windows-only. On Linux, close Unreal Editor before rebuilding C++ changes with `Build.sh` or your IDE, then relaunch the editor. See [Unreal Engine 5.9 on Linux](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/linux-development/) for full toolchain, Vulkan, and debugging setup.
+
 #### Which files to keep
 
-Building creates extra folders and files. They are safe to delete while the editor and Visual Studio are closed, and they are rebuilt the next time you build or open the project.
+Building creates extra folders and files. They are safe to delete while the editor and your IDE are closed, and they are rebuilt the next time you build or open the project.
 
 | Keep in version control | Generated, safe to delete |
 | --- | --- |
-| `MyFirstGame.uproject` | `Binaries/` (compiled DLLs and executables) |
+| `MyFirstGame.uproject` | `Binaries/` (compiled `.dll` / `.so` libraries and executables) |
 | `Config/` | `Intermediate/` (build files and generated headers) |
 | `Content/` | `Saved/` (logs, autosaves, screenshots) |
 | `Source/` | `DerivedDataCache/` (cached shaders and asset data, if stored in the project) |
-| `Plugins/` (if you have one) | `.vs/` and `MyFirstGame.sln` (Visual Studio files) |
+| `Plugins/` (if you have one) | `.vs/`, `MyFirstGame.sln`, `.vscode/`, and `*.code-workspace` (IDE files) |
 
 ### Create the project by hand (optional)
 
@@ -795,8 +829,8 @@ You do not need to do this, because the Project Browser creates these files for 
 3. Create `Source/MyFirstGame.Target.cs` and `Source/MyFirstGameEditor.Target.cs` with the contents shown above.
 4. Create `Source/MyFirstGame/MyFirstGame.Build.cs`, `MyFirstGame.h`, and `MyFirstGame.cpp` with the contents shown above.
 5. Optionally, create `Config/DefaultEngine.ini`.
-6. Generate the Visual Studio project files, then build **Development Editor** for **Win64**, as described in **Build and run it yourself**.
-7. Double-click `MyFirstGame.uproject` to open the project. The `Content` folder starts empty, so create and save a level with **File → New Level**.
+6. **On Windows:** Generate the Visual Studio project files, then build **Development Editor** for **Win64**, as described in **Build and run it yourself**. **On Linux:** Run `Build.sh MyFirstGameEditor Linux Development -Project=...` (and optionally `GenerateProjectFiles.sh -vscode`).
+7. **On Windows:** Double-click `MyFirstGame.uproject` to open the project. **On Linux:** Run `"$UE_ROOT/Engine/Binaries/Linux/UnrealEditor" "$HOME/Projects/MyFirstGame/MyFirstGame.uproject"`. The `Content` folder starts empty, so create and save a level with **File → New Level**.
 :::
 
 Save the files as plain text with the exact names and extensions shown. In Notepad, choose **All Files** in the Save dialog so it does not add `.txt` to the end.
@@ -2156,7 +2190,7 @@ When you finish a track, explore the [Class & Module Reference](../../../api/cla
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/tutorials/build-tetris-cpp-umg/
 Section: Build-a-Game Tutorials
-Updated: 2026-12-27
+Updated: 2026-12-29
 
 This hands-on tutorial walks you through building a **complete, playable Tetris game in Unreal Engine 5.9** from a blank C++ project to a polished playable build. It is written **C++-first** with clean, modern UE 5.9 architecture, an **extra-thorough deep dive into Unreal's UMG GUI workflow** (Slots, Anchors, Alignment, `BindWidget`, a live 4×4 Next Piece grid, and Input Modes), and **matching Blueprint node graphs** so both C++ and Blueprint learners can follow every step.
 
@@ -2187,7 +2221,7 @@ Every Unreal Engine class used below links directly into our [Class & Module Ref
 ## 1. Project Setup & `.Build.cs`
 
 1. Open the **Unreal Engine 5.9 Project Browser**, choose **Games → Blank**, select **C++**, set Target Platform to **Desktop**, and name the project **`Tetris59`**.
-2. Open `Source/Tetris59/Tetris59.Build.cs` in your IDE (Visual Studio 2022 / Rider / VS Code) and add `"EnhancedInput"`, `"UMG"`, `"Slate"`, and `"SlateCore"` to `PublicDependencyModuleNames`:
+2. Open `Source/Tetris59/Tetris59.Build.cs` in your IDE (Visual Studio 2022 / Rider / VS Code) and add `"EnhancedInput"`, `"UMG"`, `"Slate"`, and `"SlateCore"` to `PublicDependencyModuleNames`. After editing `Build.cs`, close the editor and rebuild **Tetris59Editor** (Visual Studio / `Build.bat` on Windows, or VS Code / Rider / `Build.sh Tetris59Editor Linux Development -Project=...` on Linux — see [Unreal Engine 5.9 on Linux](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/linux-development/)):
 
 ```csharp
 // Source/Tetris59/Tetris59.Build.cs
@@ -3596,7 +3630,7 @@ Because we marked `ATetrisBoard`'s gameplay functions as `BlueprintCallable` and
 | **Widget Blueprint fails to compile with `BindWidget` error** | A widget in the Designer is missing or its name has a typo. `BindWidget` matches by **Widget Name**; **Is Variable** is not required. | Match the exact C++ property name (`ScoreText`, `NextPieceGrid`, etc.). Tick **Is Variable** only if you also reference the widget in Blueprint graphs. |
 | **Blocks render completely black in PIE** | A Blank project's Empty level has no lights, and `M_TetrisBlock` is Lit. | Add one **Directional Light** (`KeyLight`, Pitch `-40°`, Yaw `15°`, Intensity `5.0`), or set the material's Shading Model to **Unlit** and use **Emissive Color**. |
 | **Holding S / Down drops far too fast (or faster at higher FPS)** | `IA_SoftDrop` is bound to `ETriggerEvent::Triggered`, which fires once per frame. | Bind `Started` to `SetSoftDropping(true)` and `Completed`/`Canceled` to `SetSoftDropping(false)`, and let `ATetrisBoard::Tick()` step every `SoftDropInterval`. |
-| **Linker error `LNK2019` on `UTextBlock` / `UButton`** | `"UMG"`, `"Slate"`, or `"SlateCore"` missing from `.Build.cs`. | Add all three to `PublicDependencyModuleNames` in `Tetris59.Build.cs` and regenerate project files. |
+| **Linker error `LNK2019` (MSVC) or `undefined reference` (Linux clang) on `UTextBlock` / `UButton`** | `"UMG"`, `"Slate"`, or `"SlateCore"` missing from `.Build.cs`. | Add all three to `PublicDependencyModuleNames` in `Tetris59.Build.cs` and regenerate project files. |
 | **Arrow keys don't work after clicking Play/Resume** | Slate kept keyboard focus on the `UButton` you just clicked. | Call `UWidgetBlueprintLibrary::SetInputMode_GameOnly(this, true)` **and** `SetFocusToGameViewport()` right after closing the menu. |
 | **HUD drifts off-screen on 1440p / 4K or narrow windows** | HUD Border is still pinned to the default Top-Left anchor `(0,0)`. | Set the Border's [UCanvasPanelSlot](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UCanvasPanelSlot/) **Anchors** to Top-Right `(1,0)` and **Alignment** to `(1,0)`. |
 | **Next Piece preview tiles look stretched** | `UUniformGridPanel` is inside a Fill slot without a square container. | Wrap `NextPieceGrid` in a [USizeBox](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/USizeBox/) with equal `WidthOverride` and `HeightOverride` (e.g., `136 × 136`). |
@@ -4089,7 +4123,7 @@ If validation fails and isn't quickly fixable, return to 5.8 rather than mixing 
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/release/upgrade-5-8-to-5-9/
 Section: 5.9 Release
-Updated: 2026-12-26
+Updated: 2026-12-29
 
 Use this interactive checklist to walk through every verified breaking change, toolchain bump, rendering default shift, and API deprecation when upgrading a project from **Unreal Engine 5.8 to 5.9**. Check items off as your team completes them—your progress is saved automatically in this browser via `localStorage`.
 
@@ -4185,7 +4219,7 @@ Always upgrade on a dedicated version-control branch and keep a working UE 5.8 i
         <span class="chk-check" aria-hidden="true"></span>
         <span class="chk-body">
           <span class="chk-head"><strong>Confirm Linux distro compatibility</strong> <span class="chk-tag">Linux</span></span>
-          <span class="chk-detail">Rocky Linux 8 and Red Hat Enterprise Linux 8 continue to work in UE 5.9 (note Epic's release notes flag them for future deprecation after 5.9).</span>
+          <span class="chk-detail">UE 5.9 on Linux uses Epic's bundled v26 toolchain (clang++ 20.1.8, x86_64-unknown-linux-gnu, bundled libc++, Rocky Linux 8 sysroot—not system GCC), with Ubuntu 22.04 and Rocky Linux 8 as recommended development distros and Vulkan NVIDIA 570+ or AMD RADV 24.2.8+ (25.0.0+ recommended). For cross-compiling from Windows, install the v26_clang-20.1.8-rockylinux8 toolchain.</span>
         </span>
       </label>
     </div>
@@ -7152,7 +7186,7 @@ Next, read [Advanced Blueprint Patterns](https://toddriggins.github.io/unreal-5-
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/getting-started/
 Section: C++ Programming
-Updated: 2026-12-28
+Updated: 2026-12-29
 
 Unreal Engine 5.9 compiles C++ into modules that the editor loads as DLLs. The editor is also the build host: it runs Unreal Header Tool (UHT) over your headers, invokes Unreal Build Tool (UBT) through your IDE or Live Coding, and reloads your gameplay classes. You do not write a `main` function — you subclass engine types such as `AActor`, and the engine instantiates them.
 
@@ -7164,8 +7198,9 @@ The practical split is C++ for systems, performance-critical logic, and engine a
 |---|---|---|
 | Unreal Engine 5.9 | Launcher version with **Engine Source** and **Templates & Feature Packs** | UHT, UBT, headers, and templates are required for C++ builds |
 | Windows compiler | Visual Studio 2022 with **Game development with C++**, MSVC v143, Windows SDK | Compiler, linker, and debugger for Windows builds |
-| IDE (optional) | JetBrains Rider with Unreal support | Alternative with Unreal-specific refactoring |
-| Other platforms | Xcode on macOS, Clang on Linux | Only needed for the platform you build on |
+| Linux compiler | Epic bundled **v26 clang toolchain** (`clang++ 20.1.8`, `x86_64-unknown-linux-gnu`, bundled `libc++`, Rocky Linux 8 sysroot) | Compiler and linker for Linux builds; Unreal does **not** use system GCC |
+| IDE | Visual Studio 2022 (Windows), VS Code or JetBrains Rider (Windows & Linux) | Code editing, build tasks, and native debugging |
+| macOS | Xcode | Only needed when building on macOS |
 
 :::note Older launcher installs
 If the 5.9 install contains only **Core Components**, open the Epic Games Launcher → **Library**, open the engine's options, and enable **Engine Source** and **Templates & Feature Packs**. A C++ project cannot compile without them.
@@ -7174,7 +7209,8 @@ If the 5.9 install contains only **Core Components**, open the Epic Games Launch
 :::steps
 1. Open the Unreal Project Browser, choose **Games** → **Blank** or **Third Person**, keep **C++** selected, name the project `MyGame`, and use a short path without spaces such as `D:\Projects\MyGame`.
 2. Wait for the editor to open and compile the starter module. If it reports that the module is missing or out of date, let it rebuild or close it and build `MyGameEditor` in your IDE.
-3. Right-click `MyGame.uproject` in File Explorer and choose **Generate Visual Studio project files**; open `MyGame.sln` in Visual Studio or the `.uproject` in Rider.
+3. **On Windows:** Right-click `MyGame.uproject` in File Explorer and choose **Generate Visual Studio project files**; open `MyGame.sln` in Visual Studio or the `.uproject` in Rider.
+   **On Linux:** Run `"$UE_ROOT/Engine/Build/BatchFiles/Linux/GenerateProjectFiles.sh" -vscode -project="/path/to/MyGame.uproject"` for VS Code, or open `MyGame.uproject` directly in Rider. See [Unreal Engine 5.9 on Linux](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/linux-development/).
 4. Click **Compile** in the editor toolbar to confirm the setup. **C++ Classes** appears in the Content Browser.
 :::
 
@@ -7314,11 +7350,12 @@ void AHealingPickup::OnSphereOverlap(UPrimitiveComponent* OverlappedComponent, A
 
 | Workflow | Use it for | Limits |
 |---|---|---|
-| **Live Coding** (toolbar Compile) | Editing function bodies and ordinary C++ while the editor stays open | Cannot safely change reflected class layouts, add or remove `UPROPERTY`/`UFUNCTION` members, or change modules and plugins |
+| **Live Coding** (toolbar Compile, Windows only) | Editing function bodies and ordinary C++ while the editor stays open on Windows | Windows-only (Live++); cannot safely change reflected class layouts, add or remove `UPROPERTY`/`UFUNCTION` members, or change modules and plugins |
 | **Full rebuild** | Header changes, new classes, reflected properties, `Build.cs`/`Target.cs` edits, modules | Close the editor first so DLLs and generated headers are not locked |
 
 :::steps
-1. Click **Compile** for `.cpp`-only edits. For structural changes, save, close the editor, build the **MyGameEditor** target in **Development Editor** in Visual Studio or Rider, and reopen the project. From a shell: `Engine\Build\BatchFiles\Build.bat MyGameEditor Win64 Development -Project="D:\Projects\MyGame\MyGame.uproject"`.
+1. **On Windows:** Click **Compile** (Live Coding) for `.cpp`-only edits. For structural changes, save, close the editor, build **MyGameEditor** in **Development Editor** in Visual Studio or Rider, or run `Engine\Build\BatchFiles\Build.bat MyGameEditor Win64 Development -Project="D:\Projects\MyGame\MyGame.uproject"`, then reopen the project.
+   **On Linux:** Close the editor before compiling C++ changes, build **MyGameEditor** in VS Code/Rider or run `"$UE_ROOT/Engine/Build/BatchFiles/Linux/Build.sh" MyGameEditor Linux Development -Project="$HOME/Projects/MyGame/MyGame.uproject" -WaitMutex`, then relaunch `UnrealEditor`.
 2. Drag **HealingPickup** from **C++ Classes** into the level. Its Details panel shows **Heal Amount** (default `25`) under Pickup.
 3. Right-click **HealingPickup** in the Content Browser and choose **Create Blueprint class based on HealingPickup**. Name it `BP_HealingPickup`, assign a static mesh to `Mesh`, and set **Heal Amount** to `50`.
 4. Place a `BP_HealingPickup` instance, walk the pawn into it in Play In Editor, and check the Output Log for `picked up 50 health`. The actor destroys itself after the overlap.
@@ -7379,7 +7416,7 @@ Use `TEXT("...")` for every string literal passed to Unreal API, prefer `TObject
 | `Cannot open include file: 'HealingPickup.generated.h'` | Filename or class mismatch, or UHT did not run | Match the header filename, keep it in the module tree, rebuild with the editor closed |
 | `'HealingPickup.generated.h' must be the last include` | Another include follows it | Move it to the end of the include block |
 | `Unrecognized type 'USphereComponent'` from UHT | Reflected property uses a type UHT cannot resolve | Include or forward-declare the type before the generated include |
-| `LNK2019: unresolved external symbol` | Missing definition, module dependency, or API macro | Implement the function, add the module to `Build.cs`, or export with `MYGAME_API` |
+| `LNK2019: unresolved external symbol` (Windows) / `undefined reference to` or `undefined symbol` (Linux clang) | Missing definition, module dependency, or API macro | Implement the function, add the module to `Build.cs`, or export with `MYGAME_API` |
 | New `UPROPERTY` missing in the editor | Live Coding skipped a structural change | Close the editor and fully rebuild `MyGameEditor` |
 | Module missing or out of date | A previous build failed | Build the editor target in the IDE, fix the first error, reopen |
 | Reflected pointer becomes null or crashes | `UObject` pointer stored without `UPROPERTY()` and collected | Store it as `UPROPERTY() TObjectPtr<T>` |
@@ -9280,7 +9317,7 @@ For the underlying mechanics, read [Reflection: UCLASS, UPROPERTY, UFUNCTION & U
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/build-debugging/
 Section: C++ Programming
-Updated: 2026-12-17
+Updated: 2026-12-29
 
 Unreal builds are driven by three configuration layers: the `.uproject` lists modules and plugins, `*.Target.cs` files define build targets, and `*.Build.cs` files declare each module's dependencies and compile settings. Unreal Build Tool (UBT) reads them, runs Unreal Header Tool (UHT) over reflected headers, compiles the C++ files, and links per-module binaries.
 
@@ -9403,15 +9440,23 @@ Inline functions and templates in headers are instantiated by the caller and do 
 | `Build.cs`, `.Target.cs`, `.uproject`, module/plugin change | Close editor, regenerate project files, rebuild | Not hot-reloadable |
 | Stale errors after moves or renames | Clean and rebuild editor target | Removes stale intermediate and binary output |
 
-Live Coding is enabled by default in 5.9 and is right for tweaking logic while PIE testing. It cannot safely patch new reflected properties, changed class sizes, deleted classes, or module boundaries. If Live Coding reports a failure or the editor behaves as if old code is running, close the editor and do a full rebuild.
+Live Coding is enabled by default on **Windows** in 5.9 and is right for tweaking logic while PIE testing. It is built on Live++ (Windows-only) and cannot safely patch new reflected properties, changed class sizes, deleted classes, or module boundaries. On **Linux** (and after structural changes on Windows), close the editor and run a full rebuild.
 
-Full build from a shell (adjust paths):
+#### On Windows (MSVC / Visual Studio 2022)
 
-```bash
+```bat
 "C:\Program Files\Epic Games\UE_5.9\Engine\Build\BatchFiles\Build.bat" MyGameEditor Win64 Development -Project="D:\Projects\MyGame\MyGame.uproject" -WaitMutex
 ```
 
 `Rebuild.bat` in the same folder cleans and compiles in one step. In Visual Studio or Rider, build the `MyGameEditor` target in **Development Editor** for iteration with symbols or **DebugGame Editor** for unoptimized stepping. To regenerate IDE projects, right-click `MyGame.uproject` and choose **Generate Visual Studio project files**; if that entry is missing, run UnrealBuildTool with `-projectfiles -project="D:\Projects\MyGame\MyGame.uproject" -game -rocket -progress`.
+
+#### On Linux (Epic clang v26 / VS Code or Rider)
+
+```bash
+"$UE_ROOT/Engine/Build/BatchFiles/Linux/Build.sh" MyGameEditor Linux Development -Project="$HOME/Projects/MyGame/MyGame.uproject" -WaitMutex
+```
+
+`Rebuild.sh` in the same folder cleans and compiles in one step. UBT compiles with Epic’s bundled **v26 toolchain (`clang++ 20.1.8`, `x86_64-unknown-linux-gnu`, bundled `libc++`, Rocky Linux 8 sysroot)**—not system GCC. To regenerate a VS Code workspace, run `"$UE_ROOT/Engine/Build/BatchFiles/Linux/GenerateProjectFiles.sh" -vscode -project="$HOME/Projects/MyGame/MyGame.uproject"`. Rider opens `.uproject` files directly. See [Unreal Engine 5.9 on Linux](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/linux-development/) for full setup and `BuildConfiguration.xml` paths.
 
 :::warning Close the editor for structural builds
 While the editor runs it holds module DLLs open. A full build with the editor open fails to overwrite binaries or leaves the editor running old code. Save, close, build, and reopen for any header, module, plugin, or `Build.cs` change.
@@ -9423,7 +9468,12 @@ While the editor runs it holds module DLLs open. A full build with the editor op
 
 **Development Editor** is the default working configuration: symbols are generated, optimizations are mostly off for your module, and logging is enabled. **DebugGame Editor** disables optimizations further for stepping and inspecting variables. **Shipping** is optimized and strips debug symbols.
 
-Build, open the project, and start PIE. In Visual Studio use **Debug → Attach to Process**, select `UnrealEditor.exe`, and set **Attach to: Native**; in Rider use the Unreal Editor attach/run configuration. Set breakpoints in your `.cpp` files. If a breakpoint stays hollow, the module may not be loaded yet — start PIE so it loads, then enable the breakpoint. For a packaged game, attach to the game executable.
+Build, open the project, and start PIE:
+
+- **On Windows:** In Visual Studio use **Debug → Attach to Process**, select `UnrealEditor.exe`, and set **Attach to: Native**; in Rider use the Unreal Editor attach/run configuration.
+- **On Linux:** In VS Code (with CodeLLDB / LLDB), launch the **MyFirstGameEditor / MyGameEditor** configuration with **F5** or attach LLDB to the `UnrealEditor` process; in Rider use **Run → Attach to Process** and pick `UnrealEditor`. Linux targets use DWARF debug info rather than Windows `.pdb` files.
+
+Set breakpoints in your `.cpp` files. If a breakpoint stays hollow, the module may not be loaded yet — start PIE so it loads, then enable the breakpoint. For a packaged game, attach to the game executable.
 
 The `-debug` command-line switch asks supported subsystems for extra diagnostics; it does not create symbols. If you cannot hit breakpoints, confirm you built a Development or DebugGame Editor target and attached to the right process and configuration.
 
@@ -9474,8 +9524,8 @@ if (!ensureMsgf(TargetActor, TEXT("Missing target actor")))     // logs call sta
 | `'X.generated.h' must be the last include` | An include follows the generated header | Move it to the end of the include list |
 | `Unrecognized type 'UMyType'` (UHT) | Reflected member uses a type UHT cannot resolve | Include or forward-declare it before `.generated.h` |
 | `Cannot open include file: 'EnhancedInputComponent.h'` | Missing module dependency | Add `"EnhancedInput"` (or the owning module) to `Build.cs` |
-| `LNK2019: unresolved external symbol` | Missing definition, missing module, or missing `MYGAME_API` | Add the definition/module dependency or export the symbol |
-| `LNK2005: already defined` | Non-inline function defined in a header | Mark it `inline` or move it to a `.cpp` |
+| `LNK2019: unresolved external symbol` (MSVC) / `undefined reference to` (Linux clang) | Missing definition, missing module, or missing `MYGAME_API` | Add the definition/module dependency or export the symbol |
+| `LNK2005: already defined` (MSVC) / `multiple definition of` (Linux clang) | Non-inline function defined in a header | Mark it `inline` or move it to a `.cpp` |
 | UHT `Specifier ... not allowed` | Wrong specifier for the macro | Correct the declaration; see [Reflection](doc/cpp/reflection-and-macros) |
 | Live Coding failed or edits ignored | Structural change while editor open | Close the editor and do a full rebuild |
 | Editor reports module missing or out of date | Build failed or old binaries are loaded | Build `MyGameEditor`, fix the first error, reopen |
@@ -10098,7 +10148,7 @@ Knowing when to press **Live Coding (`Ctrl+Alt+F11`)** versus closing Unreal Edi
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/plugins-modules-architecture/
 Section: C++ Programming
-Updated: 2026-12-28
+Updated: 2026-12-29
 
 Small Unreal Engine projects start with a single C++ module (`Source/MyGame`). As your game grows—or when you want to share a voxel library, inventory system, or custom editor tool across projects—splitting your code into **Modules**, **Plugins**, and **Game Features** keeps compile times fast, enforces clean boundaries, and prevents editor-only code from breaking packaged builds.
 
@@ -10191,7 +10241,7 @@ public:
 };
 ```
 
-Forgetting `MYINVENTORY_API` is the #1 cause of `LNK2019: unresolved external symbol` when splitting code into a second module.
+Forgetting `MYINVENTORY_API` is the #1 cause of `LNK2019: unresolved external symbol` on Windows (and `undefined reference to` / `undefined symbol` under clang on Linux) when splitting code into a second module.
 
 ---
 
@@ -10273,6 +10323,7 @@ Use **Edit → Plugins → + Add** (choose **Blank** or **Blueprint Library**) t
 
 - Set `"CanContainContent": true` if the plugin ships materials, meshes, or Widget Blueprints under `Plugins/MyVoxelKit/Content/`.
 - List any plugins your plugin depends on in the `"Plugins"` array so Unreal enables them automatically when you drop the plugin into a new project.
+- To restrict a module to specific desktop targets (for example Windows and Linux), add `"PlatformAllowList": ["Win64", "Linux"]` on the module entry in `.uplugin`, and guard OS-specific libraries in `Build.cs` with `if (Target.Platform == UnrealTargetPlatform.Win64)` and `else if (Target.Platform == UnrealTargetPlatform.Linux)`.
 
 ---
 
@@ -19927,7 +19978,7 @@ Related guides: [Sequencer & Cinematics](https://toddriggins.github.io/unreal-5-
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/packaging/
 Section: Build & Ship
-Updated: 2026-12-20
+Updated: 2026-12-29
 
 Packaging turns an Unreal Engine project into something a player can double-click: a standalone executable and its data files for a target platform such as Windows, Linux, Android, iOS, or a console. Only what the game needs at runtime is included, compiled and cooked for the platform that will run it.
 
@@ -20014,10 +20065,15 @@ Some targets need additional SDKs and engine components; consoles always require
 | Target | What to verify |
 | --- | --- |
 | **Windows** | Visual Studio with the C++ workload for code projects; no packaging SDK. |
-| **Linux** | Ubuntu 22.04 / Rocky Linux 9 or newer with clang 20.1.8 for native development; Windows cross-compiles with the bundled v26_clang-20.1.8-rockylinux8 toolchain. |
+| **Linux** | Ubuntu 22.04 / Rocky Linux 8 or newer with Epic’s bundled **v26 toolchain (`clang++ 20.1.8`, Rocky Linux 8 sysroot)** for native development; Windows cross-compiles with the `v26_clang-20.1.8-rockylinux8` installer (`LINUX_MULTIARCH_ROOT`). |
 | **Android** | Android Studio, Android SDK 36 recommended (34 minimum for compiling, 34 shipping target), NDK r27c, OpenJDK 21. |
 | **iOS / iPadOS** | A Mac with Xcode 26.1.1 recommended (minimum 26.0) and iOS SDK 17 or later. |
 | **Consoles / XR** | Source build plus platform SDKs and platform holder documentation. |
+
+### Package a project for Linux
+
+- **Native on Linux:** Open **Platforms → Linux → Package Project** in Unreal Editor. Run the generated `<ProjectName>.sh` launcher inside the `Linux/` output folder to start the packaged build.
+- **Cross-compiling from Windows:** Install Epic’s `v26_clang-20.1.8-rockylinux8` cross-compile toolchain (confirm `echo %LINUX_MULTIARCH_ROOT%` is set), restart the editor, and choose **Platforms → Linux → Package Project**. See [Unreal Engine 5.9 on Linux](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/linux-development/) for full setup.
 
 Mobile targets add device management to the Platforms menu: cook, package, then **Deploy** and **Run** on a connected device. Always test a packaged mobile build on real hardware—in-editor mobile preview does not catch every texture-format or memory issue.
 
@@ -20025,12 +20081,25 @@ Mobile targets add device management to the Platforms menu: cook, package, then 
 
 Editor packaging runs UAT's `BuildCookRun` command underneath. The **Project Launcher** (Platforms > Options and Settings > Project Launcher) saves custom launch profiles for build/cook/package/deploy combinations; for CI, script UAT directly:
 
-```bash
+**On Windows (`RunUAT.bat`):**
+
+```bat
 Engine\Build\BatchFiles\RunUAT.bat BuildCookRun ^
   -project="C:\Projects\MyGame\MyGame.uproject" ^
   -platform=Win64 -clientconfig=Shipping ^
   -build -cook -stage -pak -iostore ^
   -archive -archivedirectory="C:\Builds\MyGame" ^
+  -nodebuginfo -unattended
+```
+
+**On Linux (`RunUAT.sh`):**
+
+```bash
+"$UE_ROOT/Engine/Build/BatchFiles/RunUAT.sh" BuildCookRun \
+  -project="$HOME/Projects/MyGame/MyGame.uproject" \
+  -platform=Linux -clientconfig=Shipping \
+  -build -cook -stage -pak -iostore \
+  -archive -archivedirectory="$HOME/Builds/MyGame-Linux" \
   -nodebuginfo -unattended
 ```
 
@@ -20059,7 +20128,7 @@ Cooked size is driven by referenced content and compression. Use the default unr
 
 ### Symbols and PDBs
 
-Archive the debugging symbols (`.pdb` on Windows, `.dSYM` on macOS, corresponding Linux symbols) from the exact binaries you ship. They are needed to resolve callstacks from packaged builds and for Unreal Insights memory callstacks. Do not ship them to players; `-nodebuginfo` keeps them out of the staged output, so collect them from the build directory or package internal QA builds without that flag. Install the **Editor symbols for debugging** component for engine-level debugging.
+Archive the debugging symbols (`.pdb` on Windows, `.dSYM` on macOS, DWARF debug symbols on Linux) from the exact binaries you ship. They are needed to resolve callstacks from packaged builds and for Unreal Insights memory callstacks. Do not ship them to players; `-nodebuginfo` keeps them out of the staged output, so collect them from the build directory or package internal QA builds without that flag. Install the **Editor symbols for debugging** component for engine-level debugging.
 
 ### Crash handling and logs
 
@@ -20668,7 +20737,7 @@ For the packaging side—Test versus Shipping, archiving symbols—see [Packagin
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/debugging-troubleshooting/
 Section: Build & Ship
-Updated: 2026-12-18
+Updated: 2026-12-29
 
 Most Unreal Engine failures are diagnosable quickly if you know where to look. Every failure leaves a trail: an Output Log line, a `Saved/Logs` file, a crash report with a callstack, a packaging log, or a Blueprint compiler message. Read the *first* error rather than the cascade after it, then use the right tool—breakpoint, console command, symbol file, or GPU capture—to confirm the cause.
 
@@ -20735,9 +20804,9 @@ FPlatformCrashContext::SetGameData(TEXT("GameMode"), TEXT("Combat"));
 
 The pairs land in the crash's runtime XML. `UE_ADD_CRASH_CONTEXT_SCOPE` adds files to a crash directory.
 
-### Symbols and PDBs
+### Symbols, PDBs, and DWARF
 
-A callstack without symbols is just addresses. Install the **Editor symbols for debugging** component for UE 5.9 in the Epic Games Launcher to resolve engine frames. For your own modules and packaged builds, archive the `.pdb` files generated beside your binaries per build version and add that folder to your debugger's symbol paths—never ship PDBs to players. Unreal Insights also uses `.pdb`/`.elf` files for memory callstacks (see `UE_INSIGHTS_SYMBOLPATH` in [Profiling with Unreal Insights](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/profiling-insights/)).
+A callstack without symbols is just addresses. On Windows, install the **Editor symbols for debugging** component for UE 5.9 in the Epic Games Launcher to resolve engine frames, and archive the `.pdb` files generated beside your binaries per build version (never ship PDBs to players). On Linux, Unreal emits **DWARF** debug info rather than `.pdb` files. Unreal Insights uses `.pdb`/`.elf` files for memory callstacks (see `UE_INSIGHTS_SYMBOLPATH` in [Profiling with Unreal Insights](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/profiling-insights/)).
 
 ### GPU crashes, device-lost errors, and TDR
 
@@ -20752,8 +20821,9 @@ To investigate: update the GPU driver from the manufacturer's site and note its 
 
 ## Attaching a debugger
 
-- **Visual Studio.** Generate project files from the `.uproject`, open the solution, and launch the `UnrealEditor` target or use **Debug > Attach to Process** on `UnrealEditor.exe` or the standalone game. Watch globals with `ModuleName!VariableName`, such as `UnrealEditor-Core!GConfig` or `UnrealEditor-Engine!GPlayInEditorContextString` (the PIE instance context). In the Immediate Window, `UnrealEditor-Core!PrintScriptCallstack()` prints the Blueprint callstack while stopped.
-- **Rider.** JetBrains Rider supports breakpoints, watchpoints, Natvis views of engine containers and strings, Live Coding/Hot Reload from the IDE, and native Blueprint callstacks.
+- **Visual Studio (Windows).** Generate project files from the `.uproject`, open the solution, and launch the `UnrealEditor` target or use **Debug > Attach to Process** on `UnrealEditor.exe` or the standalone game. Watch globals with `ModuleName!VariableName`, such as `UnrealEditor-Core!GConfig` or `UnrealEditor-Engine!GPlayInEditorContextString` (the PIE instance context). In the Immediate Window, `UnrealEditor-Core!PrintScriptCallstack()` prints the Blueprint callstack while stopped.
+- **VS Code + LLDB (Linux & Windows).** Generate the workspace with `GenerateProjectFiles.sh -vscode -project="/path/to/MyGame.uproject"`, install the C/C++ and CodeLLDB/LLDB extensions, and press **F5** or attach LLDB to `UnrealEditor`.
+- **Rider (Windows & Linux).** JetBrains Rider supports breakpoints, watchpoints, Natvis/LLDB views of engine containers and strings, native Blueprint callstacks, and direct `.uproject` loading without generating project files.
 
 Attach to a Development or Debug build with matching symbols; a Shipping binary gives you almost nothing.
 
@@ -20765,7 +20835,7 @@ Live Coding (built on Live++) rebuilds and patches binaries while the editor run
 - **Constructor defaults in a `.cpp`** do not update existing instances; change the default in the `.h` so instances are reinstanced.
 - **Structural changes**—new or removed `UPROPERTY`/`UFUNCTION`/`UCLASS` members, changed base classes or layouts—rely on **Object Reinstancing** (on by default). Without it they usually crash. With it, code holding pointers to reinstanced objects must refresh them via `ReloadReinstancingCompleteDelegate` and `ReloadCompleteDelegate`; stale pointers commonly crash on editor shutdown.
 - If Live Coding owns the binaries, an IDE build fails while Live Coding is active. Press **Ctrl+Alt+F11** to compile through Live Coding, or save, close the editor, rebuild, and reopen.
-- Live Coding is unavailable on console and mobile, and is no substitute for restarting after large header refactors.
+- Live Coding is built on Live++ and is **Windows-only** (unavailable on Linux, console, and mobile). On Linux, close the editor before rebuilding with `Build.sh` or your IDE. Even on Windows, Live Coding is no substitute for restarting after large header refactors.
 
 ## Debugging Blueprints
 
@@ -20812,7 +20882,7 @@ In PIE, **Play** runs the game, **Simulate** runs the world without the default 
 | Error or symptom | Likely cause | Fix |
 | --- | --- | --- |
 | Missing modules on startup; plugins fail to load | Binaries from another engine version, uncompiled plugin, incomplete Launcher install | Rebuild the Editor target; recompile plugins for 5.9. **Known 5.9 launch issue:** with a Launcher older than 0.132.0, 5.8/5.9 installs may include only Core Components—open the Launcher's **Manage modules and plugins** for 5.9 and enable **Engine Source** and **Templates & Feature Packs**. |
-| `LNK2019` / `LNK2001` unresolved external symbol | Missing module in `Build.cs`, missing `MYGAME_API`, or wrong `BlueprintNativeEvent` body name | Add the dependency to `PublicDependencyModuleNames`/`PrivateDependencyModuleNames`; export the class/function with your `_API` macro; implement `Foo_Implementation` for `BlueprintNativeEvent` and RPCs. |
+| `LNK2019` / `LNK2001` (MSVC) or `undefined reference to` / `undefined symbol` (Linux clang) | Missing module in `Build.cs`, missing `MYGAME_API`, or wrong `BlueprintNativeEvent` body name | Add the dependency to `PublicDependencyModuleNames`/`PrivateDependencyModuleNames`; export the class/function with your `_API` macro; implement `Foo_Implementation` for `BlueprintNativeEvent` and RPCs. |
 | UHT errors around `.generated.h` | `.generated.h` not last include, missing/misplaced `GENERATED_BODY()`, or no `#pragma once` | Put `#include "MyClass.generated.h"` last, `GENERATED_BODY()` first, and `#pragma once` at the top. A header with only `DECLARE_DYNAMIC_` delegates needs a `UDELEGATE` for UHT to parse it. UHT runs with warnings-as-errors. |
 | Blueprint won't compile after a C++ change | Renamed/removed reflected member, stripped module, missing parent class | Fix or reparent the Blueprint; add Core Redirects for renamed symbols; ensure the module exists in the cooked target. |
 | Project asks to convert or rebuild after an engine update | `EngineAssociation` points elsewhere; plugin binaries target an older engine | Convert a copy with the new engine, recompile plugins, and follow [Migrating to 5.9](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/release/migration-5-8-to-5-9/). |
@@ -21107,7 +21177,7 @@ Before paying translators, test that no strings were accidentally left as `FStri
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/troubleshooting-matrix/
 Section: Build & Ship
-Updated: 2026-12-26
+Updated: 2026-12-29
 
 Find the symptom you are seeing, read the likely cause, and apply the fix. This matrix lists **45 verified Unreal Engine 5.9 issues** collected from the troubleshooting tables and pitfalls checklists in this manual's guides. Type in the search box to filter by symptom, error text, or command, or pick a category pill. Where a console command helps, click **Copy** to paste it into the console, and use **Open the related guide** to read the full explanation.
 
@@ -21424,8 +21494,8 @@ Find the symptom you are seeing, read the likely cause, and apply the fix. This 
 </dl>
 <div class="ts-card-foot"><a class="ts-guide-link" href="doc:build/debugging-troubleshooting">Open the related guide →</a></div>
 </article>
-<article class="ts-card" data-ts-cat="Blueprints &amp; C++" data-search="blueprints &amp; c++ lnk2019 / lnk2001 unresolved external symbol a missing module in build.cs, a missing mygame_api export, or a wrong blueprintnativeevent body name. add the dependency to publicdependencymodulenames/privatedependencymodulenames, export the class with your _api macro, and implement foo_implementation for blueprintnativeevent functions and rpcs. ">
-<div class="ts-card-head"><span class="ts-num">36</span><div class="ts-symptom" role="heading" aria-level="3">LNK2019 / LNK2001 unresolved external symbol</div><span class="cvar-sub-badge ts-cat">Blueprints &amp; C++</span></div>
+<article class="ts-card" data-ts-cat="Blueprints &amp; C++" data-search="blueprints &amp; c++ lnk2019 / lnk2001 undefined reference to undefined symbol linux clang unresolved external symbol a missing module in build.cs, a missing mygame_api export, or a wrong blueprintnativeevent body name. add the dependency to publicdependencymodulenames/privatedependencymodulenames, export the class with your _api macro, and implement foo_implementation for blueprintnativeevent functions and rpcs. ">
+<div class="ts-card-head"><span class="ts-num">36</span><div class="ts-symptom" role="heading" aria-level="3">LNK2019 / LNK2001 (MSVC) or undefined reference (Linux clang)</div><span class="cvar-sub-badge ts-cat">Blueprints &amp; C++</span></div>
 <dl class="ts-details">
 <div class="ts-row ts-cause"><dt>Likely cause</dt><dd>A missing module in <code>Build.cs</code>, a missing <code>MYGAME_API</code> export, or a wrong <code>BlueprintNativeEvent</code> body name.</dd></div>
 <div class="ts-row ts-fix"><dt>Fix</dt><dd>Add the dependency to <code>PublicDependencyModuleNames</code>/<code>PrivateDependencyModuleNames</code>, export the class with your <code>_API</code> macro, and implement <code>Foo_Implementation</code> for <code>BlueprintNativeEvent</code> functions and RPCs.</dd></div>
@@ -21443,7 +21513,7 @@ Find the symptom you are seeing, read the likely cause, and apply the fix. This 
 <article class="ts-card" data-ts-cat="Blueprints &amp; C++" data-search="blueprints &amp; c++ ide build fails while the editor is open live coding owns the binaries while it is active. press **ctrl+alt+f11** to compile through live coding, or save, close the editor, rebuild, and reopen. ">
 <div class="ts-card-head"><span class="ts-num">38</span><div class="ts-symptom" role="heading" aria-level="3">IDE build fails while the editor is open</div><span class="cvar-sub-badge ts-cat">Blueprints &amp; C++</span></div>
 <dl class="ts-details">
-<div class="ts-row ts-cause"><dt>Likely cause</dt><dd>Live Coding owns the binaries while it is active.</dd></div>
+<div class="ts-row ts-cause"><dt>Likely cause</dt><dd>On Windows, Live Coding (Live++) owns the binaries while it is active. (Live Coding is Windows-only; on Linux, close the editor before rebuilding.)</dd></div>
 <div class="ts-row ts-fix"><dt>Fix</dt><dd>Press <strong>Ctrl+Alt+F11</strong> to compile through Live Coding, or save, close the editor, rebuild, and reopen.</dd></div>
 </dl>
 <div class="ts-card-foot"><a class="ts-guide-link" href="doc:build/debugging-troubleshooting">Open the related guide →</a></div>
@@ -21537,7 +21607,7 @@ Spotted a symptom that belongs here? Use the **Report / Suggest** button at the 
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/how-cpp-and-blueprints-compile/
 Section: Build & Ship
-Updated: 2026-12-28
+Updated: 2026-12-29
 
 When you press **Compile** in Unreal Editor or **Package Project**, two very different compilation pipelines work together to produce your playable game: a **native C++ pipeline** (UHT + UBT + your platform C++ compiler) and a **Blueprint bytecode pipeline** (the Blueprint/Kismet compiler + Cooking + IoStore/Pak packaging). Understanding how both tracks work—and where they meet at runtime—makes build errors, Live Coding limits, and performance profiling immediately clear.
 
@@ -21678,7 +21748,15 @@ Next, **UnrealBuildTool** reads three configuration layers:
 - **`Source/MyGameEditor.Target.cs`** vs. **`Source/MyGame.Target.cs`** — Chooses whether to build an **Editor** target (modular, includes editor tools) or a **Game** target (standalone runtime, no editor code).
 - **`Source/MyGame/MyGame.Build.cs`** — Declares `PublicDependencyModuleNames` and `PrivateDependencyModuleNames` (such as `Core`, `Engine`, `EnhancedInput`, `UMG`) so UBT wires up include paths and linker inputs automatically.
 
-UBT then invokes your platform C++ compiler (using Unity/Adaptive Unity builds and Precompiled Headers for speed) to compile both your `.cpp` files and UHT's `*.gen.cpp` files into object files.
+UBT then invokes your platform C++ compiler (using Unity/Adaptive Unity builds and Precompiled Headers for speed) to compile both your `.cpp` files and UHT's `*.gen.cpp` files into object files:
+
+| Layer | Windows (MSVC) | Linux (Epic clang v26) |
+| --- | --- | --- |
+| **Compiler** | MSVC v143 (`cl.exe`, Visual Studio 2022) | Epic bundled **v26 toolchain** (`clang++ 20.1.8`, `x86_64-unknown-linux-gnu`, bundled `libc++`, Rocky Linux 8 sysroot — not system GCC) |
+| **Object & Linker** | `.obj` → `link.exe` | `.o` → `lld` |
+| **Editor Modules** | `UnrealEditor-<Module>.dll` | `libUnrealEditor-<Module>.so` |
+| **Debug Symbols** | External `.pdb` files | DWARF debug info (`.debug` / embedded) |
+| **Live Coding** | Supported (Live++, `Ctrl+Alt+F11`) | Not available (close editor and rebuild via `Build.sh` or IDE) |
 
 ### Step 3: Editor DLLs vs. Packaged Monolithic Executable
 
@@ -21749,7 +21827,7 @@ If you see older Unreal Engine 4 tutorials mentioning **Blueprint Nativization**
 | Action | Shortcut / Menu | What Actually Runs | Outputs Updated |
 | --- | --- | --- | --- |
 | **Blueprint Compile** | `F7` in Blueprint Editor | Kismet / Blueprint Compiler | `UBlueprintGeneratedClass` bytecode & CDO in memory (saved into `.uasset` on Save) |
-| **Live Coding** | `Ctrl+Alt+F11` in Editor | UBT incremental compile + Live Coding patcher | Hot-patch DLL for changed `.cpp` bodies (does **not** safely apply UHT header changes) |
+| **Live Coding** (Windows) | `Ctrl+Alt+F11` in Editor | UBT incremental compile + Live Coding patcher | Hot-patch DLL for changed `.cpp` bodies (Windows-only; does **not** safely apply UHT header changes) |
 | **IDE Build (Editor)** | `Ctrl+Shift+B` (VS / Rider) | UHT (if headers changed) → UBT → MSVC/Clang | Modular `UnrealEditor-<Module>.dll` / `.so` binaries |
 | **Package Project** | **Platforms → Package Project** | UHT → UBT (monolithic Game `.exe`) → Cooker (`-run=Cook`) → IoStore/Pak staging | Standalone distributable folder (`MyGame.exe` + `.ucas`/`.utoc`/`.pak`) |
 
@@ -21760,6 +21838,7 @@ If you see older Unreal Engine 4 tutorials mentioning **Blueprint Nativization**
 - [Using C++ and Blueprints Together (Hybrid Workflow)](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/cpp-and-blueprints-together/) — practical day-to-day patterns for inheritance, two-way calls, UMG `BindWidget`, and Core Redirects.
 - [Build Rules, Modules & Debugging](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/build-debugging/) — configuring `.Target.cs`, `.Build.cs`, module dependencies, and native debuggers.
 - [Reflection: UCLASS, UPROPERTY, UFUNCTION & UHT](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/reflection-and-macros/) — deep dive on UHT macros and generated reflection headers.
+- [Unreal Engine 5.9 on Linux](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/linux-development/) — installing UE 5.9 on Linux, the v26 clang toolchain, Vulkan, VS Code/Rider, and cross-compiling from Windows.
 - [Packaging, Cooking & Shipping](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/packaging/) — cooking flags, build configurations, platform targets, and shipping checklists.
 - [UE 5.9 Specifier Finder](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/reference/specifier-finder/) — interactive search and copyable C++ snippets for 70 `UPROPERTY`, `UFUNCTION`, `UCLASS`, `USTRUCT`, and `meta=(...)` specifiers.
 - [Unreal C++, UHT & Linker Error Decoder](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/cpp-error-decoder/) — interactive lookup for 36 common UHT, `LNK2019`, C++ compile, runtime crash, and UMG errors with copyable fixes.
@@ -21771,9 +21850,9 @@ If you see older Unreal Engine 4 tutorials mentioning **Blueprint Nativization**
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/cpp-error-decoder/
 Section: Build & Ship
-Updated: 2026-12-28
+Updated: 2026-12-29
 
-Paste an error code (`LNK2019`, `C2027`, `C4458`), a compiler phrase (`Unrecognized type`, `IsInGameThread`, `BindWidget`, `REINST_`), or a symptom (`60 seconds`, `0x00000000`, `not clickable`) to decode **36 of the most common Unreal Engine 5.9 C++, UHT, Linker, Runtime, and UMG errors**—complete with root cause and copyable C++ / `Build.cs` fixes.
+Paste an MSVC or Linux clang error code (`LNK2019`, `undefined reference`, `C2027`, `C4458`, `-Wshadow`, `file not found`), a compiler phrase (`Unrecognized type`, `IsInGameThread`, `BindWidget`, `REINST_`), or a symptom (`60 seconds`, `0x00000000`, `not clickable`) to decode **36 of the most common Unreal Engine 5.9 C++, UHT, Linker, Runtime, and UMG errors** across Windows (MSVC) and Linux (Epic clang v26)—complete with root cause and copyable C++ / `Build.cs` fixes.
 
 <div class="interactive-tool err-decoder" data-err-decoder>
   <div class="tool-toolbar">
@@ -21919,14 +21998,14 @@ Paste an error code (`LNK2019`, `C2027`, `C4458`), a compiler phrase (`Unrecogni
 <pre class="err-fix-code"><code>USTRUCT(BlueprintType)&#10;struct FGridRow&#10;{&#10;    GENERATED_BODY()&#10;    UPROPERTY(EditAnywhere, BlueprintReadWrite)&#10;    TArray&lt;int32&gt; Cells;&#10;};&#10;&#10;UPROPERTY(EditAnywhere, BlueprintReadWrite)&#10;TArray&lt;FGridRow&gt; GridRows; // 2D array via wrapper struct</code></pre>
 <div class="err-card-foot"><a class="ts-guide-link" href="../../cpp/strings-containers-memory/index.html">Strings, Containers &amp; Memory →</a></div>
 </article>
-<article class="err-card" data-stage="UBT &amp; Linker" data-search="lnk2019 · missing module ubt &amp; linker lnk2019: unresolved external symbol — missing module in build.cs error lnk2019: unresolved external symbol &quot;__declspec(dllimport) public: static class uclass * __cdecl uuserwidget::staticclass(void)&quot; you included a header from another unreal module (such as umg, enhancedinput, niagara, aimodule, gameplaytags, slate, or proceduralmeshcomponent), so c++ compiled, but the linker cannot find its compiled symbols because the module is missing from yourproject.build.cs. add the owning module name to publicdependencymodulenames or privatedependencymodulenames in source/yourproject/yourproject.build.cs, then regenerate project files and rebuild. // in source/mygame/mygame.build.cs: publicdependencymodulenames.addrange(new string[] { &quot;core&quot;, &quot;coreuobject&quot;, &quot;engine&quot;, &quot;inputcore&quot;, &quot;enhancedinput&quot;, &quot;umg&quot;, &quot;slate&quot;, &quot;slatecore&quot;, &quot;aimodule&quot;, &quot;niagara&quot;, &quot;gameplaytags&quot; });">
+<article class="err-card" data-stage="UBT &amp; Linker" data-search="lnk2019 undefined reference undefined symbol linux clang · missing module ubt &amp; linker lnk2019: unresolved external symbol — missing module in build.cs error lnk2019: unresolved external symbol &quot;__declspec(dllimport) public: static class uclass * __cdecl uuserwidget::staticclass(void)&quot; you included a header from another unreal module (such as umg, enhancedinput, niagara, aimodule, gameplaytags, slate, or proceduralmeshcomponent), so c++ compiled, but the linker cannot find its compiled symbols because the module is missing from yourproject.build.cs. add the owning module name to publicdependencymodulenames or privatedependencymodulenames in source/yourproject/yourproject.build.cs, then regenerate project files and rebuild. // in source/mygame/mygame.build.cs: publicdependencymodulenames.addrange(new string[] { &quot;core&quot;, &quot;coreuobject&quot;, &quot;engine&quot;, &quot;inputcore&quot;, &quot;enhancedinput&quot;, &quot;umg&quot;, &quot;slate&quot;, &quot;slatecore&quot;, &quot;aimodule&quot;, &quot;niagara&quot;, &quot;gameplaytags&quot; });">
 <div class="err-card-head">
 <span class="ts-num">#09</span>
 <code class="err-code">LNK2019 · Missing module</code>
 <span class="err-stage-badge err-stage-ubt">UBT &amp; Linker</span>
 <button type="button" class="cvar-copy-btn" data-copy-text="// In Source/MyGame/MyGame.Build.cs:&#10;PublicDependencyModuleNames.AddRange(new string[] {&#10;    &quot;Core&quot;, &quot;CoreUObject&quot;, &quot;Engine&quot;, &quot;InputCore&quot;,&#10;    &quot;EnhancedInput&quot;, &quot;UMG&quot;, &quot;Slate&quot;, &quot;SlateCore&quot;,&#10;    &quot;AIModule&quot;, &quot;Niagara&quot;, &quot;GameplayTags&quot;&#10;});" aria-label="Copy fix for LNK2019: unresolved external symbol — missing module in Build.cs">Copy fix</button>
 </div>
-<div class="err-title">LNK2019: unresolved external symbol — missing module in Build.cs</div>
+<div class="err-title">LNK2019 / undefined reference to (Linux clang) — missing module in Build.cs</div>
 <div class="err-msg"><code>error LNK2019: unresolved external symbol &quot;__declspec(dllimport) public: static class UClass * __cdecl UUserWidget::StaticClass(void)&quot;</code></div>
 <dl class="ts-details">
 <div class="ts-row ts-cause"><dt>Why it happens</dt><dd>You included a header from another Unreal module (such as UMG, EnhancedInput, Niagara, AIModule, GameplayTags, Slate, or ProceduralMeshComponent), so C++ compiled, but the linker cannot find its compiled symbols because the module is missing from YourProject.Build.cs.</dd></div>
@@ -21935,14 +22014,14 @@ Paste an error code (`LNK2019`, `C2027`, `C4458`), a compiler phrase (`Unrecogni
 <pre class="err-fix-code"><code>// In Source/MyGame/MyGame.Build.cs:&#10;PublicDependencyModuleNames.AddRange(new string[] {&#10;    "Core", "CoreUObject", "Engine", "InputCore",&#10;    "EnhancedInput", "UMG", "Slate", "SlateCore",&#10;    "AIModule", "Niagara", "GameplayTags"&#10;});</code></pre>
 <div class="err-card-foot"><a class="ts-guide-link" href="../../cpp/plugins-modules-architecture/index.html">Plugins, Modules &amp; Build.cs →</a></div>
 </article>
-<article class="err-card" data-stage="UBT &amp; Linker" data-search="lnk2019 · missing *_api ubt &amp; linker lnk2019: unresolved external symbol — missing mymodule_api dll export macro error lnk2019: unresolved external symbol &quot;public: void __cdecl umypluginhelper::dowork(void)&quot; referenced in function ... in modular/editor builds, each unreal module compiles into its own dll. classes and functions without the module's mymodule_api macro are hidden inside that dll and cannot be linked from another module. add yourmodule_api (matching the uppercase module folder name) before the class name or specific public methods that other modules call. // inside module &quot;mycoreplugin&quot;: uclass() class mycoreplugin_api umypluginhelper : public uobject { generated_body() public: void dowork(); // now exported across dll boundaries };">
+<article class="err-card" data-stage="UBT &amp; Linker" data-search="lnk2019 undefined reference undefined symbol linux clang .so · missing *_api ubt &amp; linker lnk2019: unresolved external symbol — missing mymodule_api dll export macro error lnk2019: unresolved external symbol &quot;public: void __cdecl umypluginhelper::dowork(void)&quot; referenced in function ... in modular/editor builds, each unreal module compiles into its own dll. classes and functions without the module's mymodule_api macro are hidden inside that dll and cannot be linked from another module. add yourmodule_api (matching the uppercase module folder name) before the class name or specific public methods that other modules call. // inside module &quot;mycoreplugin&quot;: uclass() class mycoreplugin_api umypluginhelper : public uobject { generated_body() public: void dowork(); // now exported across dll boundaries };">
 <div class="err-card-head">
 <span class="ts-num">#10</span>
 <code class="err-code">LNK2019 · Missing *_API</code>
 <span class="err-stage-badge err-stage-ubt">UBT &amp; Linker</span>
 <button type="button" class="cvar-copy-btn" data-copy-text="// Inside module &quot;MyCorePlugin&quot;:&#10;UCLASS()&#10;class MYCOREPLUGIN_API UMyPluginHelper : public UObject&#10;{&#10;    GENERATED_BODY()&#10;public:&#10;    void DoWork(); // now exported across DLL boundaries&#10;};" aria-label="Copy fix for LNK2019: unresolved external symbol — missing MYMODULE_API DLL export macro">Copy fix</button>
 </div>
-<div class="err-title">LNK2019: unresolved external symbol — missing MYMODULE_API DLL export macro</div>
+<div class="err-title">LNK2019 / undefined symbol (Linux clang) — missing MYMODULE_API DLL/.so export macro</div>
 <div class="err-msg"><code>error LNK2019: unresolved external symbol &quot;public: void __cdecl UMyPluginHelper::DoWork(void)&quot; referenced in function ...</code></div>
 <dl class="ts-details">
 <div class="ts-row ts-cause"><dt>Why it happens</dt><dd>In modular/editor builds, each Unreal module compiles into its own DLL. Classes and functions without the module's MYMODULE_API macro are hidden inside that DLL and cannot be linked from another module.</dd></div>
@@ -21951,14 +22030,14 @@ Paste an error code (`LNK2019`, `C2027`, `C4458`), a compiler phrase (`Unrecogni
 <pre class="err-fix-code"><code>// Inside module "MyCorePlugin":&#10;UCLASS()&#10;class MYCOREPLUGIN_API UMyPluginHelper : public UObject&#10;{&#10;    GENERATED_BODY()&#10;public:&#10;    void DoWork(); // now exported across DLL boundaries&#10;};</code></pre>
 <div class="err-card-foot"><a class="ts-guide-link" href="../../cpp/plugins-modules-architecture/index.html">Plugins, Modules &amp; Build.cs →</a></div>
 </article>
-<article class="err-card" data-stage="UBT &amp; Linker" data-search="lnk2001 · missing vtable ubt &amp; linker lnk2001: unresolved external symbol on virtual method or stale intermediate files error lnk2001: unresolved external symbol &quot;public: virtual void __cdecl amyactor::tick(float)&quot; a virtual function (or constructor/destructor) was declared in the .h header without a body in the .cpp file, or a file was renamed/moved leaving stale .obj / .generated.cpp files in intermediate/. verify every declared method has a matching classname::methodname definition in the .cpp file. if you renamed or deleted headers, close the editor, delete binaries/ and intermediate/, regenerate project files, and rebuild. // in .h: virtual void tick(float deltatime) override; // in .cpp (must match exact signature &amp; constness): void amyactor::tick(float deltatime) { super::tick(deltatime); }">
+<article class="err-card" data-stage="UBT &amp; Linker" data-search="lnk2001 undefined reference to vtable linux clang · missing vtable ubt &amp; linker lnk2001: unresolved external symbol on virtual method or stale intermediate files error lnk2001: unresolved external symbol &quot;public: virtual void __cdecl amyactor::tick(float)&quot; a virtual function (or constructor/destructor) was declared in the .h header without a body in the .cpp file, or a file was renamed/moved leaving stale .obj / .generated.cpp files in intermediate/. verify every declared method has a matching classname::methodname definition in the .cpp file. if you renamed or deleted headers, close the editor, delete binaries/ and intermediate/, regenerate project files, and rebuild. // in .h: virtual void tick(float deltatime) override; // in .cpp (must match exact signature &amp; constness): void amyactor::tick(float deltatime) { super::tick(deltatime); }">
 <div class="err-card-head">
 <span class="ts-num">#11</span>
 <code class="err-code">LNK2001 · Missing vtable</code>
 <span class="err-stage-badge err-stage-ubt">UBT &amp; Linker</span>
 <button type="button" class="cvar-copy-btn" data-copy-text="// In .h:&#10;virtual void Tick(float DeltaTime) override;&#10;&#10;// In .cpp (must match exact signature &amp; constness):&#10;void AMyActor::Tick(float DeltaTime)&#10;{&#10;    Super::Tick(DeltaTime);&#10;}" aria-label="Copy fix for LNK2001: unresolved external symbol on virtual method or stale Intermediate files">Copy fix</button>
 </div>
-<div class="err-title">LNK2001: unresolved external symbol on virtual method or stale Intermediate files</div>
+<div class="err-title">LNK2001 / undefined reference to vtable (Linux clang) — virtual method or stale Intermediate files</div>
 <div class="err-msg"><code>error LNK2001: unresolved external symbol &quot;public: virtual void __cdecl AMyActor::Tick(float)&quot;</code></div>
 <dl class="ts-details">
 <div class="ts-row ts-cause"><dt>Why it happens</dt><dd>A virtual function (or constructor/destructor) was declared in the .h header without a body in the .cpp file, or a file was renamed/moved leaving stale .obj / .generated.cpp files in Intermediate/.</dd></div>
@@ -21967,14 +22046,14 @@ Paste an error code (`LNK2019`, `C2027`, `C4458`), a compiler phrase (`Unrecogni
 <pre class="err-fix-code"><code>// In .h:&#10;virtual void Tick(float DeltaTime) override;&#10;&#10;// In .cpp (must match exact signature &amp; constness):&#10;void AMyActor::Tick(float DeltaTime)&#10;{&#10;    Super::Tick(DeltaTime);&#10;}</code></pre>
 <div class="err-card-foot"><a class="ts-guide-link" href="../../cpp/build-debugging/index.html">C++ Build Rules &amp; Debugging →</a></div>
 </article>
-<article class="err-card" data-stage="UBT &amp; Linker" data-search="lnk2005 · duplicate symbol ubt &amp; linker lnk2005: symbol already defined in *.obj (non-inline definition in header) error lnk2005: &quot;float computefalloff(float)&quot; already defined in myactor.cpp.obj a free function or non-const global variable was defined directly inside a .h file without inline (or static/constexpr), causing every .cpp that includes that header to emit a duplicate symbol. mark header-defined helper functions inline (or constexpr), use inline variables (c++17+), or move the definition into a single .cpp file. // in mymathhelpers.h: inline float computefalloff(float distance, float maxrange) { return fmath::clamp(1.0f - (distance / fmath::max(maxrange, 1.0f)), 0.0f, 1.0f); }">
+<article class="err-card" data-stage="UBT &amp; Linker" data-search="lnk2005 multiple definition of duplicate symbol linux clang lld · duplicate symbol ubt &amp; linker lnk2005: symbol already defined in *.obj (non-inline definition in header) error lnk2005: &quot;float computefalloff(float)&quot; already defined in myactor.cpp.obj a free function or non-const global variable was defined directly inside a .h file without inline (or static/constexpr), causing every .cpp that includes that header to emit a duplicate symbol. mark header-defined helper functions inline (or constexpr), use inline variables (c++17+), or move the definition into a single .cpp file. // in mymathhelpers.h: inline float computefalloff(float distance, float maxrange) { return fmath::clamp(1.0f - (distance / fmath::max(maxrange, 1.0f)), 0.0f, 1.0f); }">
 <div class="err-card-head">
 <span class="ts-num">#12</span>
 <code class="err-code">LNK2005 · Duplicate symbol</code>
 <span class="err-stage-badge err-stage-ubt">UBT &amp; Linker</span>
 <button type="button" class="cvar-copy-btn" data-copy-text="// In MyMathHelpers.h:&#10;inline float ComputeFalloff(float Distance, float MaxRange)&#10;{&#10;    return FMath::Clamp(1.0f - (Distance / FMath::Max(MaxRange, 1.0f)), 0.0f, 1.0f);&#10;}" aria-label="Copy fix for LNK2005: symbol already defined in *.obj (non-inline definition in header)">Copy fix</button>
 </div>
-<div class="err-title">LNK2005: symbol already defined in *.obj (non-inline definition in header)</div>
+<div class="err-title">LNK2005 / multiple definition of (Linux clang) — non-inline definition in header</div>
 <div class="err-msg"><code>error LNK2005: &quot;float ComputeFalloff(float)&quot; already defined in MyActor.cpp.obj</code></div>
 <dl class="ts-details">
 <div class="ts-row ts-cause"><dt>Why it happens</dt><dd>A free function or non-const global variable was defined directly inside a .h file without inline (or static/constexpr), causing every .cpp that includes that header to emit a duplicate symbol.</dd></div>
@@ -22111,14 +22190,14 @@ Paste an error code (`LNK2019`, `C2027`, `C4458`), a compiler phrase (`Unrecogni
 <pre class="err-fix-code"><code>#include "Components/SphereComponent.h"&#10;&#10;AMyPickup::AMyPickup()&#10;{&#10;    CollisionSphere = CreateDefaultSubobject&lt;USphereComponent&gt;(TEXT("CollisionSphere"));&#10;    RootComponent = CollisionSphere;&#10;&#10;    MeshComp = CreateDefaultSubobject&lt;UStaticMeshComponent&gt;(TEXT("MeshComp"));&#10;    MeshComp-&gt;SetupAttachment(RootComponent);&#10;}</code></pre>
 <div class="err-card-foot"><a class="ts-guide-link" href="../../cpp/architecture-and-lifecycle/index.html">Actor &amp; Component Lifecycle →</a></div>
 </article>
-<article class="err-card" data-stage="C++ Compile" data-search="c4458 · variable shadowing c++ compile c4458: declaration of '...' hides class member (treated as error by ubt) error c4458: declaration of 'health' hides class member unreal build tool enables strict shadowing warnings as errors by default. naming a function parameter or local variable the same as a member variable triggers c4458. prefix function parameters with 'in' or 'new' (e.g., inhealth, newspeed) following epic's c++ coding standard. // in .h / .cpp: void amycharacter::sethealth(float newhealth) // not 'float health' { health = fmath::clamp(newhealth, 0.0f, maxhealth); }">
+<article class="err-card" data-stage="C++ Compile" data-search="c4458 -wshadow declaration shadows a field linux clang · variable shadowing c++ compile c4458: declaration of '...' hides class member (treated as error by ubt) error c4458: declaration of 'health' hides class member unreal build tool enables strict shadowing warnings as errors by default. naming a function parameter or local variable the same as a member variable triggers c4458. prefix function parameters with 'in' or 'new' (e.g., inhealth, newspeed) following epic's c++ coding standard. // in .h / .cpp: void amycharacter::sethealth(float newhealth) // not 'float health' { health = fmath::clamp(newhealth, 0.0f, maxhealth); }">
 <div class="err-card-head">
 <span class="ts-num">#21</span>
 <code class="err-code">C4458 · Variable shadowing</code>
 <span class="err-stage-badge err-stage-cpp">C++ Compile</span>
 <button type="button" class="cvar-copy-btn" data-copy-text="// In .h / .cpp:&#10;void AMyCharacter::SetHealth(float NewHealth) // NOT 'float Health'&#10;{&#10;    Health = FMath::Clamp(NewHealth, 0.0f, MaxHealth);&#10;}" aria-label="Copy fix for C4458: Declaration of '...' hides class member (treated as error by UBT)">Copy fix</button>
 </div>
-<div class="err-title">C4458: Declaration of '...' hides class member (treated as error by UBT)</div>
+<div class="err-title">C4458 / -Wshadow (Linux clang): Declaration hides class member (treated as error by UBT)</div>
 <div class="err-msg"><code>error C4458: declaration of 'Health' hides class member</code></div>
 <dl class="ts-details">
 <div class="ts-row ts-cause"><dt>Why it happens</dt><dd>Unreal Build Tool enables strict shadowing warnings as errors by default. Naming a function parameter or local variable the same as a member variable triggers C4458.</dd></div>
@@ -22127,14 +22206,14 @@ Paste an error code (`LNK2019`, `C2027`, `C4458`), a compiler phrase (`Unrecogni
 <pre class="err-fix-code"><code>// In .h / .cpp:&#10;void AMyCharacter::SetHealth(float NewHealth) // NOT 'float Health'&#10;{&#10;    Health = FMath::Clamp(NewHealth, 0.0f, MaxHealth);&#10;}</code></pre>
 <div class="err-card-foot"><a class="ts-guide-link" href="../../cpp/performance-style/index.html">C++ Performance &amp; Coding Style →</a></div>
 </article>
-<article class="err-card" data-stage="C++ Compile" data-search="iwyu · missing header c++ compile missing engine/coreminimal header under ue 5.9 iwyu strict include order error c2039: 'getworldtimermanager' is not a member of 'uworld' (or undeclared identifier 'ftimerhandle') with engineincludeorderversion.unreal5_9, unreal enforces include-what-you-use (iwyu) and no longer transitively pulls in engine/world.h, timermanager.h, or kismet/gameplaystatics.h. include the exact header that defines the symbol directly in your .cpp file (such as engine/world.h, timermanager.h, or kismet/gameplaystatics.h). // common ue 5.9 iwyu headers in .cpp files: #include &quot;engine/world.h&quot; #include &quot;timermanager.h&quot; #include &quot;kismet/gameplaystatics.h&quot; #include &quot;engine/engine.h&quot;">
+<article class="err-card" data-stage="C++ Compile" data-search="iwyu c1083 fatal error file not found case sensitive linux clang · missing header c++ compile missing engine/coreminimal header under ue 5.9 iwyu strict include order error c2039: 'getworldtimermanager' is not a member of 'uworld' (or undeclared identifier 'ftimerhandle') with engineincludeorderversion.unreal5_9, unreal enforces include-what-you-use (iwyu) and no longer transitively pulls in engine/world.h, timermanager.h, or kismet/gameplaystatics.h. include the exact header that defines the symbol directly in your .cpp file (such as engine/world.h, timermanager.h, or kismet/gameplaystatics.h). // common ue 5.9 iwyu headers in .cpp files: #include &quot;engine/world.h&quot; #include &quot;timermanager.h&quot; #include &quot;kismet/gameplaystatics.h&quot; #include &quot;engine/engine.h&quot;">
 <div class="err-card-head">
 <span class="ts-num">#22</span>
 <code class="err-code">IWYU · Missing header</code>
 <span class="err-stage-badge err-stage-cpp">C++ Compile</span>
 <button type="button" class="cvar-copy-btn" data-copy-text="// Common UE 5.9 IWYU headers in .cpp files:&#10;#include &quot;Engine/World.h&quot;&#10;#include &quot;TimerManager.h&quot;&#10;#include &quot;Kismet/GameplayStatics.h&quot;&#10;#include &quot;Engine/Engine.h&quot;" aria-label="Copy fix for Missing Engine/CoreMinimal header under UE 5.9 IWYU strict include order">Copy fix</button>
 </div>
-<div class="err-title">Missing Engine/CoreMinimal header under UE 5.9 IWYU strict include order</div>
+<div class="err-title">C1083 / fatal error: file not found (Linux clang) — missing IWYU header or case-sensitive include mismatch</div>
 <div class="err-msg"><code>error C2039: 'GetWorldTimerManager' is not a member of 'UWorld' (or undeclared identifier 'FTimerHandle')</code></div>
 <dl class="ts-details">
 <div class="ts-row ts-cause"><dt>Why it happens</dt><dd>With EngineIncludeOrderVersion.Unreal5_9, Unreal enforces Include-What-You-Use (IWYU) and no longer transitively pulls in Engine/World.h, TimerManager.h, or Kismet/GameplayStatics.h.</dd></div>
@@ -22386,6 +22465,297 @@ Reading the **first** error in your Output Log tells you which stage failed—ig
 - [Debugging & Common Errors](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/debugging-troubleshooting/) — logs, `Saved/Crashes`, PDB symbols, and Visual Studio / Rider debugging.
 - [UE 5.9 Troubleshooting Matrix](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/troubleshooting-matrix/) — visual, rendering, Lumen, Nanite, packaging, and networking symptom lookup.
 - [UE 5.9 Specifier Finder](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/reference/specifier-finder/) — interactive lookup for `UPROPERTY`, `UFUNCTION`, `UCLASS`, `USTRUCT`, and `meta=(...)` specifiers.
+
+
+# Unreal Engine 5.9 on Linux
+
+> Install UE 5.9 on Linux, use Epic's v26 clang 20.1.8 toolchain, set up Vulkan, VS Code/Rider, Build.sh, LLDB, Linux packaging, and Windows cross-compiling.
+
+Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/linux-development/
+Section: Build & Ship
+Updated: 2026-12-29
+
+Unreal Engine 5.9 runs natively on Linux for both editor development and packaged games. Unlike Windows—where Unreal uses Microsoft Visual Studio (MSVC) and DirectX 12—Linux builds use **Epic's bundled v26 clang toolchain (`clang++ 20.1.8`)** and render through **Vulkan**.
+
+This guide walks through Linux requirements, installation, the v26 clang toolchain, IDE setup, command-line builds, debugging, packaging, cross-compiling from Windows, and writing C++ that compiles cleanly on both Windows and Linux.
+
+## 1. Hardware & Software Requirements
+
+Epic tests UE 5.9 on Linux against Ubuntu 22.04 and Rocky Linux 8. Meeting the driver and `glibc` versions below prevents the most common startup and rendering problems.
+
+### Recommended development hardware
+
+| Component | Requirement |
+|---|---|
+| Recommended OS | Ubuntu 22.04 |
+| Processor | Quad-core Intel or AMD, 2.5 GHz or faster |
+| Memory | 32 GB RAM |
+| Graphics Card | NVIDIA GeForce RTX 2080 class or newer |
+| Graphics RAM | 8 GB VRAM or more |
+| RHI / Drivers | Vulkan: NVIDIA driver **570+** or AMD RADV **24.2.8+** (**25.0.0+** recommended) |
+
+### Minimum runtime & development software
+
+| Category | Requirement |
+|---|---|
+| Minimum runtime OS | Rocky Linux 8 / Red Hat Enterprise Linux 8 or newer |
+| Linux Kernel | 4.18 or newer |
+| `glibc` | 2.28 or newer (**2.35+** recommended to avoid slow `dlopen` startup) |
+| Development OS | Ubuntu 22.04 or Rocky Linux 8 |
+| Compiler | Epic bundled **v26 toolchain** (`clang++ 20.1.8`, `x86_64-unknown-linux-gnu`, bundled `libc++`, Rocky Linux 8 sysroot) |
+| Recommended IDE | Visual Studio Code or JetBrains Rider |
+
+### UE 5.9 rendering feature requirements on Linux
+
+| Feature | Linux requirement |
+|---|---|
+| **Lumen** (GI, Reflections, MegaLights) | SM6 enabled in Project Settings; NVIDIA RTX 2000+, AMD RX 6000+, or Intel Arc A-Series+ |
+| **Nanite & Virtual Shadow Maps** | GPU and Vulkan driver supporting `VK_KHR_shader_atomic_int64`, SM6 enabled (default in new projects) |
+| **Path Tracing** | SM6 enabled; NVIDIA RTX 2000+, AMD RX 6000+, or Intel Arc A-Series+ |
+
+:::missing Can't find information
+Epic's official 5.9 Linux Development Requirements table lists Ubuntu 22.04 and Rocky Linux 8. Newer Ubuntu LTS releases (such as 24.04+) are not formally listed in Epic's 5.9 support table; because Unreal compiles against its own bundled Rocky Linux 8 sysroot, builds generally work on newer distros, but distro-specific desktop or driver quirks on newer Ubuntu releases are outside Epic's tested matrix.
+:::
+
+## 2. Installing Unreal Engine 5.9 on Linux
+
+There is no Epic Games Launcher for Linux. Instead, Epic provides two official ways to install Unreal Engine 5.9:
+
+### Option A: Prebuilt Installed Build (fastest)
+
+:::steps
+1. Open [unrealengine.com/en-US/linux](https://www.unrealengine.com/en-US/linux) and sign in with your Epic Games account.
+2. Download the Linux `.zip` archive for **Unreal Engine 5.9**.
+3. Extract it to a clean path with no spaces, such as `~/UnrealEngine/UE_5.9/`.
+4. Launch the editor from a terminal:
+:::
+
+```bash
+~/UnrealEngine/UE_5.9/Engine/Binaries/Linux/UnrealEditor
+```
+
+### Option B: Build from GitHub source
+
+Use a source build if you need to modify engine code or step into engine internals.
+
+:::steps
+1. Link your GitHub account to your Epic Games account and clone the `UnrealEngine/UnrealEngine` repository on the `5.9` branch.
+2. Run `Setup.sh` to download binary dependencies and Epic's native v26 clang toolchain.
+3. Generate engine project files and build with `make`.
+:::
+
+```bash
+cd ~/src/UnrealEngine
+./Setup.sh
+./GenerateProjectFiles.sh
+make
+```
+
+:::tip Set `UE_ROOT` in your shell profile
+Adding `export UE_ROOT="$HOME/UnrealEngine/UE_5.9"` to `~/.bashrc` or `~/.zshrc` keeps every build, project-generation, and packaging command short and portable across machines.
+:::
+
+## 3. The v26 Clang Toolchain (Why System GCC Isn't Used)
+
+Unreal Engine 5.9 on Linux **does not use your system GCC** (such as GCC 15) and **does not use your distro's system clang**. Even if you use GCC to compile other engines or C++ applications on the same machine, UnrealBuildTool (UBT) ignores it.
+
+Instead, UE 5.9 builds with **Epic's bundled v26 native toolchain**:
+- **Compiler:** `clang++ 20.1.8`
+- **Target triple:** `x86_64-unknown-linux-gnu`
+- **Standard library:** bundled `libc++`
+- **Sysroot:** Rocky Linux 8 sysroot
+
+Compiling against a fixed Rocky Linux 8 sysroot guarantees that a binary compiled on Ubuntu 22.04 (or a newer distro) links against compatible `glibc` symbols and runs on Rocky Linux 8 and other Linux distributions without missing-library errors.
+
+:::note Note on Epic's Quickstart table
+Epic's 5.9 Linux Development Requirements page specifies **v26 (`clang-20.1.8`)** for Unreal Engine 5.7–5.9. Epic's Linux Quickstart page still displays `clang 18.1.0` in one summary table—treat the Requirements page (**v26 / clang 20.1.8**) as the source of truth for 5.9.
+:::
+
+### Initialize and verify the toolchain
+
+For an Installed Build (or anytime you want to confirm the toolchain is unpacked and ready), run Epic's toolchain setup script:
+
+```bash
+"$UE_ROOT/Engine/Build/BatchFiles/Linux/SetupToolchain.sh"
+```
+
+You can inspect the bundled compiler version directly from the unpacked toolchain directory under `Engine/Extras/ThirdPartyNotUE/SDKs/HostLinux/Linux_x64/`:
+
+```bash
+"$UE_ROOT"/Engine/Extras/ThirdPartyNotUE/SDKs/HostLinux/Linux_x64/v26_clang-20.1.8-rockylinux8/x86_64-unknown-linux-gnu/bin/clang++ --version
+```
+
+## 4. GPU Drivers & Vulkan
+
+On Linux, Unreal Engine renders through the **Vulkan** RHI rather than DirectX 12.
+
+- **NVIDIA:** Install the proprietary NVIDIA Linux driver **570 or newer** (not the open-source Nouveau driver).
+- **AMD:** Use Mesa RADV **24.2.8+** (**25.0.0+** recommended).
+- **VRAM:** Epic notes that the Vulkan RHI is less forgiving of low VRAM than DirectX 12. Use a dedicated GPU with at least **8 GB VRAM**.
+
+Before launching the editor for the first time, confirm Vulkan sees your discrete GPU:
+
+```bash
+vulkaninfo --summary
+```
+
+Look for your NVIDIA or AMD GPU listed as a `PHYSICAL_DEVICE_TYPE_DISCRETE_GPU` and confirm the driver version meets the minimums above.
+
+## 5. Setting Up Your IDE (VS Code or Rider)
+
+Linux file managers do **not** have Windows Explorer's right-click **Generate Visual Studio project files** context menu on `.uproject` files. Instead, you generate workspace files from the terminal (for VS Code) or open the `.uproject` directly (for Rider).
+
+### Visual Studio Code
+
+1. Install **Visual Studio Code**.
+2. Install these extensions:
+   - **C/C++ Extension Pack** (Microsoft)
+   - **C#** (Microsoft — for reading `.Build.cs` and `.Target.cs` files)
+   - **CodeLLDB** (or Microsoft's LLDB/GDB debugger extension) for native Linux debugging
+3. Set VS Code as your preferred source code editor in Unreal Editor under **Edit → Editor Preferences → General → Source Code → Source Code Editor → Visual Studio Code** (or in `Config/DefaultEngine.ini` / `BaseEngine.ini`):
+
+**`Config/DefaultEngine.ini`**
+
+```ini
+[/Script/SourceCodeAccess.SourceCodeAccessSettings]
+PreferredAccessor=VisualStudioCode
+```
+
+4. Generate the VS Code workspace for your project from a terminal:
+
+```bash
+"$UE_ROOT/Engine/Build/BatchFiles/Linux/GenerateProjectFiles.sh" -vscode -project="$HOME/Projects/MyFirstGame/MyFirstGame.uproject"
+```
+
+Open the generated `MyFirstGame.code-workspace` file in VS Code.
+
+### JetBrains Rider
+
+JetBrains Rider supports Linux Unreal Engine projects natively. Open `MyFirstGame.uproject` directly in Rider—no `GenerateProjectFiles.sh` step is required, and Rider integrates with UBT, UnrealHeaderTool, and LLDB out of the box.
+
+## 6. Building, Running & Live Coding on Linux
+
+### Building from the command line
+
+Use `Build.sh` to compile your editor target (or game target) directly with UBT and the v26 clang toolchain:
+
+```bash
+"$UE_ROOT/Engine/Build/BatchFiles/Linux/Build.sh" MyFirstGameEditor Linux Development -Project="$HOME/Projects/MyFirstGame/MyFirstGame.uproject" -WaitMutex
+```
+
+Replace `MyFirstGameEditor` with `MyFirstGame` for a standalone game target, and swap `Development` for `DebugGame` or `Shipping` as needed.
+
+### Launching your project
+
+```bash
+"$UE_ROOT/Engine/Binaries/Linux/UnrealEditor" "$HOME/Projects/MyFirstGame/MyFirstGame.uproject"
+```
+
+For headless or automated runs (such as CI tests or offscreen screenshot capture without opening a window), use `UnrealEditor-Cmd` with `-RenderOffscreen -unattended -nosplash`.
+
+### `BuildConfiguration.xml` paths on Linux
+
+UBT reads global and project build settings from these paths on Linux (instead of Windows's `%APPDATA%`):
+
+- `~/.config/Unreal Engine/UnrealBuildTool/BuildConfiguration.xml`
+- `~/Documents/Unreal Engine/UnrealBuildTool/BuildConfiguration.xml`
+- `<Project>/Saved/UnrealBuildTool/BuildConfiguration.xml`
+
+### Live Coding on Linux
+
+Unreal Engine's Live Coding feature is built on **Live++**, which is Windows-only. On Linux, **close Unreal Editor** before compiling C++ changes via your IDE or `Build.sh`, then relaunch the editor to pick up the rebuilt `.so` modules.
+
+## 7. Debugging on Linux (LLDB & GDB)
+
+Linux builds emit **DWARF** debug symbols rather than Windows `.pdb` files.
+
+- **In VS Code:** Select the **MyFirstGameEditor (Development)** or **MyFirstGameEditor (DebugGame)** launch configuration in the Run and Debug panel and press **F5** to build and launch under LLDB. To attach to an already-running editor, attach LLDB to the `UnrealEditor` process.
+- **In Rider:** Select **DebugGame Editor** or **Development Editor** in the toolbar and click **Debug** (or **Run → Attach to Process** and pick `UnrealEditor`).
+- **Logs and crash reports:** Runtime logs are written to `<Project>/Saved/Logs/`, and crash artifacts to `<Project>/Saved/Crashes/`, just like on Windows.
+
+See [Debugging & Troubleshooting](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/debugging-troubleshooting/) and [Build, UBT, Live Coding & Debugging](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/build-debugging/) for `UE_LOG`, `check()`, and `ensure()` workflows.
+
+## 8. Packaging & Running a Linux Build
+
+### From Unreal Editor
+
+Open your project in Unreal Editor, click **Platforms** in the main toolbar, and choose **Linux → Package Project**. Pick an output directory; Unreal compiles the game target, cooks content, stages assets, and writes a standalone Linux build.
+
+### From the command line (`RunUAT.sh`)
+
+```bash
+"$UE_ROOT/Engine/Build/BatchFiles/RunUAT.sh" BuildCookRun \
+  -project="$HOME/Projects/MyFirstGame/MyFirstGame.uproject" \
+  -noP4 -platform=Linux -clientconfig=Development \
+  -cook -build -stage -pak -archive \
+  -archivedirectory="$HOME/Builds/MyFirstGame-Linux"
+```
+
+For a release build, change `-clientconfig=Development` to `-clientconfig=Shipping`.
+
+### Running the packaged game
+
+Inside your archive directory (`Linux/`), Unreal generates a shell launcher script (`MyFirstGame.sh`) that sets up the library paths and launches the binary in `MyFirstGame/Binaries/Linux/`:
+
+```bash
+cd "$HOME/Builds/MyFirstGame-Linux/Linux"
+./MyFirstGame.sh
+```
+
+See [Packaging, Cooking & Shipping](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/packaging/) for full cooking, IoStore, and shipping details.
+
+## 9. Cross-Compiling for Linux from Windows
+
+If you develop primarily on Windows and want to ship Linux builds without maintaining a separate Linux build machine, Epic provides a Windows-to-Linux cross-compile toolchain.
+
+:::steps
+1. Open Epic's [Linux Development Requirements](https://dev.epicgames.com/documentation/en-us/unreal-engine/linux-development-requirements-for-unreal-engine?application_version=5.9) page and download the **v26 (`v26_clang-20.1.8-rockylinux8`)** cross-compile toolchain installer for Windows.
+2. Run the installer. It unpacks the clang toolchain and sets the `LINUX_MULTIARCH_ROOT` environment variable.
+3. Open a new Command Prompt and verify the environment variable is set:
+:::
+
+```bat
+echo %LINUX_MULTIARCH_ROOT%
+```
+
+4. Restart Unreal Editor. **Platforms → Linux → Package Project** (and `RunUAT.bat BuildCookRun ... -platform=Linux`) now compiles and packages Linux binaries directly from Windows.
+
+:::note macOS cannot cross-compile to Linux
+Epic supports cross-compiling to `Linux-x86_64` from **Windows only**. On macOS, build Linux targets natively on a Linux machine or container.
+:::
+
+## 10. Writing Portable C++ for Windows (MSVC) & Linux (Clang)
+
+If you test your game on both Windows and Linux, a few compiler and OS differences show up quickly:
+
+| Area | Windows (MSVC) | Linux (Epic clang 20.1.8) | Portable practice |
+|---|---|---|---|
+| **`#include` casing** | Case-insensitive NTFS hides mismatches (`#include "myactor.h"` compiles) | Case-sensitive filesystem fails immediately with `file not found` | Match exact filename casing on every `#include` and asset path |
+| **Path separators** | Accepts `\\` or `/` | Requires `/` | Use `/` or `FPaths::Combine(...)` everywhere |
+| **Compiler strictness** | Accepts some shadowed locals, out-of-order member initializers, and implicit conversions | Treats `-Wreorder`, `-Wshadow`, missing `override`, and certain implicit conversions as warnings or errors | Initialize members in declaration order, avoid variable shadowing, mark overrides with `override` |
+| **Shared libraries** | Editor modules are `.dll` + `.lib`, symbols in `.pdb` | Editor modules are `.so`, symbols in DWARF | Always export cross-module types with `MYMODULE_API` |
+| **Warning pragmas** | `#pragma warning(disable: ...)` is MSVC-only | Ignored or warned under clang | Use Unreal's cross-platform macros (`PRAGMA_DISABLE_DEPRECATION_WARNINGS`, `THIRD_PARTY_INCLUDES_START`) |
+| **Platform guards** | `#if PLATFORM_WINDOWS` / `UnrealTargetPlatform.Win64` | `#if PLATFORM_LINUX` / `UnrealTargetPlatform.Linux` | Keep OS-specific code behind Unreal's `PLATFORM_*` macros and `Build.cs` checks |
+
+## 11. Common Linux Troubleshooting
+
+| Symptom | Likely cause | Fix |
+|---|---|---|
+| Editor or packaged game takes minutes to start | System `glibc` older than 2.35 has slow `dlopen` | Upgrade to a distro with `glibc 2.35+` (Ubuntu 22.04 ships glibc 2.35) |
+| `fatal error: 'Foo.h' file not found` only on Linux | Filename casing mismatch in `#include` (worked on Windows NTFS) | Fix the `#include` string to match the exact capitalization on disk |
+| `undefined reference to` / `undefined symbol` at link time | Missing module in `Build.cs`, missing `MYMODULE_API`, or unimplemented method (clang equivalent of MSVC `LNK2019`) | Add the module to `Build.cs`, export the class with `MYMODULE_API`, or implement the method |
+| Vulkan device creation fails or editor crashes at launch | Missing/outdated GPU driver, Nouveau active, or insufficient VRAM | Install NVIDIA driver 570+ or AMD RADV 24.2.8+ (25.0.0+ rec); verify with `vulkaninfo --summary` |
+| `Permission denied` running `Build.sh` or `MyFirstGame.sh` | Execute bit stripped after copying or unzipping | Run `chmod +x <script>.sh` |
+| UBT complains toolchain is missing | `SetupToolchain.sh` has not been run on an Installed Build | Run `"$UE_ROOT/Engine/Build/BatchFiles/Linux/SetupToolchain.sh"` |
+
+## See Also
+
+- [Install & Set Up Unreal Engine 5.9](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/start/install-setup/) — Windows and Linux installation side by side.
+- [Create Your First 5.9 Project](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/start/first-project/) — building and running `MyFirstGame` on Windows and Linux.
+- [How C++ & Blueprints Compile Into a Build](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/how-cpp-and-blueprints-compile/) — UHT, UBT, MSVC vs. clang, `.dll` vs. `.so`, and packaging.
+- [Build, UBT, Live Coding & Debugging](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/build-debugging/) — `Build.bat`, `Build.sh`, and debugger setup.
+- [Packaging, Cooking & Shipping](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/packaging/) — cooking, staging, and shipping on Windows and Linux.
+- [C++ Error Decoder](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/cpp-error-decoder/) — interactive lookup for MSVC and clang/Linux compile and link errors.
 
 
 ---
@@ -24295,7 +24665,7 @@ For the full list of upgrade steps and breaking changes, see the [UE 5.8 → 5.9
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/reference/glossary/
 Section: Reference
-Updated: 2026-12-27
+Updated: 2026-12-29
 
 Unreal uses precise names for objects that other engines call different things. This glossary defines the terms used throughout the manual. Where a term maps to a C++ class, the class name is shown in parentheses.
 
@@ -24391,6 +24761,16 @@ Unreal uses precise names for objects that other engines call different things. 
 | **Unreal MCP** | The 5.9 Model Context Protocol server in the editor that exposes toolsets to external AI agents. |
 | **Unreal Assistant** | The in-editor agent panel that connects supported external agents (Claude Code, Codex, Cursor, OpenCode, Antigravity) to Unreal MCP. |
 | **Unreal Canvas** | Experimental 5.9 card-based workspace for generating images, video, and meshes with AI models using your own provider keys. |
+
+## Compilers, toolchains, and platforms
+
+**MSVC (Microsoft Visual C++).** The Windows C++ compiler (`cl.exe`) installed with Visual Studio 2022’s **Game development with C++** workload. Used by UnrealBuildTool for Win64 builds.
+
+**v26 Clang Toolchain.** Epic’s bundled Linux compiler toolchain for Unreal Engine 5.9 (`clang++ 20.1.8`, target `x86_64-unknown-linux-gnu`, bundled `libc++`, and a Rocky Linux 8 sysroot). UnrealBuildTool uses this toolchain automatically on Linux and for Windows-to-Linux cross-compilation rather than your system GCC or distro clang.
+
+**Sysroot.** A self-contained directory of headers and system libraries (such as Epic’s Rocky Linux 8 sysroot) that the compiler targets so binaries built on Ubuntu 22.04 or newer distros stay ABI-compatible with older Linux runtime environments.
+
+**Vulkan RHI.** The cross-platform graphics Rendering Hardware Interface used by Unreal Engine 5.9 on Linux (and optionally on Windows/Android), replacing DirectX 12 on Linux systems.
 
 ## Next steps
 

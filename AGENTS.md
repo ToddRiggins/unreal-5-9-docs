@@ -41,7 +41,7 @@ More than one AI agent edits it, so follow these rules exactly.
   Everything should tie together.
 - Blueprint steps get visual node diagrams, and C++ and Blueprint versions should match in behavior.
   For example, `FRotator(Pitch, Yaw, Roll)` order differs from Blueprint's Make Rotator pins (X=Roll, Y=Pitch, Z=Yaw).
-- Never use tabs (`:::tabs`) for Blueprint vs C++. Show the C++ way first, then the Blueprint way, each under its own heading
+- Never use tabs (`:::tabs`) for OS splits or Blueprint vs C++. Where steps differ by OS, cover **Windows (MSVC / Visual Studio 2022)** first, then **Linux (Epic bundled clang v26 / `clang++ 20.1.8`)**, each under its own heading (e.g. `#### On Windows` then `#### On Linux`). For Blueprint vs C++, show the C++ way first, then the Blueprint way, each under its own heading
   (one level below the enclosing section, e.g. `### The C++ way` then `### The Blueprint way`). Put each C++ file in its own
   code block preceded by a label line such as **`SpinnerActor.h`**, header first, then the `.cpp`. Keep Blueprint node diagrams
   (` ```blueprint ` blocks) inside the Blueprint section.

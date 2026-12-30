@@ -16,7 +16,7 @@ const EXPECTED = {
   animation: ['overview','animation-blueprints','sequencer','control-rig-metahuman','skeletal-mesh'],
   'audio-ui': ['audio','metasounds','umg-slate','viewmodel-commonui','umg-gui-mastery'],
   world: ['world-partition','landscape-foliage','pcg','instancing-large-worlds','virtual-production'],
-  build: ['packaging','web-export','automation-testing','profiling-insights','debugging-troubleshooting','mobile-xr','localization','troubleshooting-matrix','how-cpp-and-blueprints-compile','cpp-error-decoder'],
+  build: ['packaging','web-export','automation-testing','profiling-insights','debugging-troubleshooting','mobile-xr','localization','troubleshooting-matrix','how-cpp-and-blueprints-compile','cpp-error-decoder','linux-development'],
   reference: ['api-guide','understanding-engine-symbols','shortcuts','console-commands-cvars','cvar-console-finder','specifier-finder','glossary','sources-and-gaps','blueprint-node-reference','when-to-use-what'],
 };
 const errors = [], warnings = [];
@@ -204,7 +204,7 @@ if (fss.existsSync('dist/index.html')) {
     for (const slug of ['build/troubleshooting-matrix', 'reference/when-to-use-what', 'reference/specifier-finder', 'build/cpp-error-decoder']) if (!llms.includes(`/dist/raw/${slug}.md`)) errors.push(`llms.txt: missing ${slug}`);
     const searchJs2 = fss.readFileSync('dist/assets/js/search-index.js', 'utf8');
     for (const slug of ['build/troubleshooting-matrix', 'reference/when-to-use-what', 'reference/specifier-finder', 'build/cpp-error-decoder']) if (!searchJs2.includes(`"p":"${slug}"`)) errors.push(`search index: missing ${slug}`);
-    if (files.length !== 94) errors.push(`Expected 94 guides, found ${files.length}`);
+    if (files.length !== 95) errors.push(`Expected 95 guides, found ${files.length}`);
     // Class & Module Reference validation
     const { CLASSES: refClasses } = await import('../content/classes/index.mjs');
     if (!fss.existsSync('dist/api/classes/index.html')) errors.push('Missing dist/api/classes/index.html');

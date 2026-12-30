@@ -5,7 +5,7 @@ section: reference
 order: 4
 level: Beginner
 tags: [glossary, terminology, reference, concepts]
-updated: "2026-12-27"
+updated: "2026-12-29"
 official:
   - title: "Unreal Engine 5.9 Documentation"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-9-documentation?application_version=5.9"
@@ -107,6 +107,16 @@ Unreal uses precise names for objects that other engines call different things. 
 | **Unreal MCP** | The 5.9 Model Context Protocol server in the editor that exposes toolsets to external AI agents. |
 | **Unreal Assistant** | The in-editor agent panel that connects supported external agents (Claude Code, Codex, Cursor, OpenCode, Antigravity) to Unreal MCP. |
 | **Unreal Canvas** | Experimental 5.9 card-based workspace for generating images, video, and meshes with AI models using your own provider keys. |
+
+## Compilers, toolchains, and platforms
+
+**MSVC (Microsoft Visual C++).** The Windows C++ compiler (`cl.exe`) installed with Visual Studio 2022’s **Game development with C++** workload. Used by UnrealBuildTool for Win64 builds.
+
+**v26 Clang Toolchain.** Epic’s bundled Linux compiler toolchain for Unreal Engine 5.9 (`clang++ 20.1.8`, target `x86_64-unknown-linux-gnu`, bundled `libc++`, and a Rocky Linux 8 sysroot). UnrealBuildTool uses this toolchain automatically on Linux and for Windows-to-Linux cross-compilation rather than your system GCC or distro clang.
+
+**Sysroot.** A self-contained directory of headers and system libraries (such as Epic’s Rocky Linux 8 sysroot) that the compiler targets so binaries built on Ubuntu 22.04 or newer distros stay ABI-compatible with older Linux runtime environments.
+
+**Vulkan RHI.** The cross-platform graphics Rendering Hardware Interface used by Unreal Engine 5.9 on Linux (and optionally on Windows/Android), replacing DirectX 12 on Linux systems.
 
 ## Next steps
 

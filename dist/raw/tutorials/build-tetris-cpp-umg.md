@@ -4,7 +4,7 @@
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/tutorials/build-tetris-cpp-umg/
 Section: Build-a-Game Tutorials
-Updated: 2026-12-27
+Updated: 2026-12-29
 
 This hands-on tutorial walks you through building a **complete, playable Tetris game in Unreal Engine 5.9** from a blank C++ project to a polished playable build. It is written **C++-first** with clean, modern UE 5.9 architecture, an **extra-thorough deep dive into Unreal's UMG GUI workflow** (Slots, Anchors, Alignment, `BindWidget`, a live 4×4 Next Piece grid, and Input Modes), and **matching Blueprint node graphs** so both C++ and Blueprint learners can follow every step.
 
@@ -35,7 +35,7 @@ Every Unreal Engine class used below links directly into our [Class & Module Ref
 ## 1. Project Setup & `.Build.cs`
 
 1. Open the **Unreal Engine 5.9 Project Browser**, choose **Games → Blank**, select **C++**, set Target Platform to **Desktop**, and name the project **`Tetris59`**.
-2. Open `Source/Tetris59/Tetris59.Build.cs` in your IDE (Visual Studio 2022 / Rider / VS Code) and add `"EnhancedInput"`, `"UMG"`, `"Slate"`, and `"SlateCore"` to `PublicDependencyModuleNames`:
+2. Open `Source/Tetris59/Tetris59.Build.cs` in your IDE (Visual Studio 2022 / Rider / VS Code) and add `"EnhancedInput"`, `"UMG"`, `"Slate"`, and `"SlateCore"` to `PublicDependencyModuleNames`. After editing `Build.cs`, close the editor and rebuild **Tetris59Editor** (Visual Studio / `Build.bat` on Windows, or VS Code / Rider / `Build.sh Tetris59Editor Linux Development -Project=...` on Linux — see [Unreal Engine 5.9 on Linux](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/linux-development/)):
 
 ```csharp
 // Source/Tetris59/Tetris59.Build.cs
@@ -1444,7 +1444,7 @@ Because we marked `ATetrisBoard`'s gameplay functions as `BlueprintCallable` and
 | **Widget Blueprint fails to compile with `BindWidget` error** | A widget in the Designer is missing or its name has a typo. `BindWidget` matches by **Widget Name**; **Is Variable** is not required. | Match the exact C++ property name (`ScoreText`, `NextPieceGrid`, etc.). Tick **Is Variable** only if you also reference the widget in Blueprint graphs. |
 | **Blocks render completely black in PIE** | A Blank project's Empty level has no lights, and `M_TetrisBlock` is Lit. | Add one **Directional Light** (`KeyLight`, Pitch `-40°`, Yaw `15°`, Intensity `5.0`), or set the material's Shading Model to **Unlit** and use **Emissive Color**. |
 | **Holding S / Down drops far too fast (or faster at higher FPS)** | `IA_SoftDrop` is bound to `ETriggerEvent::Triggered`, which fires once per frame. | Bind `Started` to `SetSoftDropping(true)` and `Completed`/`Canceled` to `SetSoftDropping(false)`, and let `ATetrisBoard::Tick()` step every `SoftDropInterval`. |
-| **Linker error `LNK2019` on `UTextBlock` / `UButton`** | `"UMG"`, `"Slate"`, or `"SlateCore"` missing from `.Build.cs`. | Add all three to `PublicDependencyModuleNames` in `Tetris59.Build.cs` and regenerate project files. |
+| **Linker error `LNK2019` (MSVC) or `undefined reference` (Linux clang) on `UTextBlock` / `UButton`** | `"UMG"`, `"Slate"`, or `"SlateCore"` missing from `.Build.cs`. | Add all three to `PublicDependencyModuleNames` in `Tetris59.Build.cs` and regenerate project files. |
 | **Arrow keys don't work after clicking Play/Resume** | Slate kept keyboard focus on the `UButton` you just clicked. | Call `UWidgetBlueprintLibrary::SetInputMode_GameOnly(this, true)` **and** `SetFocusToGameViewport()` right after closing the menu. |
 | **HUD drifts off-screen on 1440p / 4K or narrow windows** | HUD Border is still pinned to the default Top-Left anchor `(0,0)`. | Set the Border's [UCanvasPanelSlot](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UCanvasPanelSlot/) **Anchors** to Top-Right `(1,0)` and **Alignment** to `(1,0)`. |
 | **Next Piece preview tiles look stretched** | `UUniformGridPanel` is inside a Fill slot without a square container. | Wrap `NextPieceGrid` in a [USizeBox](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/USizeBox/) with equal `WidthOverride` and `HeightOverride` (e.g., `136 × 136`). |

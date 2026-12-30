@@ -6,7 +6,7 @@ section: build
 order: 9
 level: Intermediate
 tags: [build, compilation, uht, ubt, blueprints, bytecode, cooking, packaging, iostore, reflection, vm]
-updated: "2026-12-28"
+updated: "2026-12-29"
 official:
   - title: "Unreal Build Tool (UBT) in Unreal Engine"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-build-tool-in-unreal-engine?application_version=5.9"
@@ -155,7 +155,15 @@ Next, **UnrealBuildTool** reads three configuration layers:
 - **`Source/MyGameEditor.Target.cs`** vs. **`Source/MyGame.Target.cs`** — Chooses whether to build an **Editor** target (modular, includes editor tools) or a **Game** target (standalone runtime, no editor code).
 - **`Source/MyGame/MyGame.Build.cs`** — Declares `PublicDependencyModuleNames` and `PrivateDependencyModuleNames` (such as `Core`, `Engine`, `EnhancedInput`, `UMG`) so UBT wires up include paths and linker inputs automatically.
 
-UBT then invokes your platform C++ compiler (using Unity/Adaptive Unity builds and Precompiled Headers for speed) to compile both your `.cpp` files and UHT's `*.gen.cpp` files into object files.
+UBT then invokes your platform C++ compiler (using Unity/Adaptive Unity builds and Precompiled Headers for speed) to compile both your `.cpp` files and UHT's `*.gen.cpp` files into object files:
+
+| Layer | Windows (MSVC) | Linux (Epic clang v26) |
+| --- | --- | --- |
+| **Compiler** | MSVC v143 (`cl.exe`, Visual Studio 2022) | Epic bundled **v26 toolchain** (`clang++ 20.1.8`, `x86_64-unknown-linux-gnu`, bundled `libc++`, Rocky Linux 8 sysroot — not system GCC) |
+| **Object & Linker** | `.obj` → `link.exe` | `.o` → `lld` |
+| **Editor Modules** | `UnrealEditor-<Module>.dll` | `libUnrealEditor-<Module>.so` |
+| **Debug Symbols** | External `.pdb` files | DWARF debug info (`.debug` / embedded) |
+| **Live Coding** | Supported (Live++, `Ctrl+Alt+F11`) | Not available (close editor and rebuild via `Build.sh` or IDE) |
 
 ### Step 3: Editor DLLs vs. Packaged Monolithic Executable
 
@@ -226,7 +234,7 @@ If you see older Unreal Engine 4 tutorials mentioning **Blueprint Nativization**
 | Action | Shortcut / Menu | What Actually Runs | Outputs Updated |
 | --- | --- | --- | --- |
 | **Blueprint Compile** | `F7` in Blueprint Editor | Kismet / Blueprint Compiler | `UBlueprintGeneratedClass` bytecode & CDO in memory (saved into `.uasset` on Save) |
-| **Live Coding** | `Ctrl+Alt+F11` in Editor | UBT incremental compile + Live Coding patcher | Hot-patch DLL for changed `.cpp` bodies (does **not** safely apply UHT header changes) |
+| **Live Coding** (Windows) | `Ctrl+Alt+F11` in Editor | UBT incremental compile + Live Coding patcher | Hot-patch DLL for changed `.cpp` bodies (Windows-only; does **not** safely apply UHT header changes) |
 | **IDE Build (Editor)** | `Ctrl+Shift+B` (VS / Rider) | UHT (if headers changed) → UBT → MSVC/Clang | Modular `UnrealEditor-<Module>.dll` / `.so` binaries |
 | **Package Project** | **Platforms → Package Project** | UHT → UBT (monolithic Game `.exe`) → Cooker (`-run=Cook`) → IoStore/Pak staging | Standalone distributable folder (`MyGame.exe` + `.ucas`/`.utoc`/`.pak`) |
 
@@ -237,6 +245,7 @@ If you see older Unreal Engine 4 tutorials mentioning **Blueprint Nativization**
 - [Using C++ and Blueprints Together (Hybrid Workflow)](doc:cpp/cpp-and-blueprints-together) — practical day-to-day patterns for inheritance, two-way calls, UMG `BindWidget`, and Core Redirects.
 - [Build Rules, Modules & Debugging](doc:cpp/build-debugging) — configuring `.Target.cs`, `.Build.cs`, module dependencies, and native debuggers.
 - [Reflection: UCLASS, UPROPERTY, UFUNCTION & UHT](doc:cpp/reflection-and-macros) — deep dive on UHT macros and generated reflection headers.
+- [Unreal Engine 5.9 on Linux](doc:build/linux-development) — installing UE 5.9 on Linux, the v26 clang toolchain, Vulkan, VS Code/Rider, and cross-compiling from Windows.
 - [Packaging, Cooking & Shipping](doc:build/packaging) — cooking flags, build configurations, platform targets, and shipping checklists.
 - [UE 5.9 Specifier Finder](doc:reference/specifier-finder) — interactive search and copyable C++ snippets for 70 `UPROPERTY`, `UFUNCTION`, `UCLASS`, `USTRUCT`, and `meta=(...)` specifiers.
 - [Unreal C++, UHT & Linker Error Decoder](doc:build/cpp-error-decoder) — interactive lookup for 36 common UHT, `LNK2019`, C++ compile, runtime crash, and UMG errors with copyable fixes.

@@ -6,7 +6,7 @@ section: build
 order: 10
 level: Intermediate
 tags: [cpp, uht, ubt, linker, lnk2019, errors, crashes, debugging, umg, build, reference]
-updated: "2026-12-28"
+updated: "2026-12-29"
 badge: "Interactive"
 official:
   - title: "Unreal Header Tool (UHT) in Unreal Engine 5.9"
@@ -17,7 +17,7 @@ official:
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/logging-in-unreal-engine?application_version=5.9"
 ---
 
-Paste an error code (`LNK2019`, `C2027`, `C4458`), a compiler phrase (`Unrecognized type`, `IsInGameThread`, `BindWidget`, `REINST_`), or a symptom (`60 seconds`, `0x00000000`, `not clickable`) to decode **36 of the most common Unreal Engine 5.9 C++, UHT, Linker, Runtime, and UMG errors**—complete with root cause and copyable C++ / `Build.cs` fixes.
+Paste an MSVC or Linux clang error code (`LNK2019`, `undefined reference`, `C2027`, `C4458`, `-Wshadow`, `file not found`), a compiler phrase (`Unrecognized type`, `IsInGameThread`, `BindWidget`, `REINST_`), or a symptom (`60 seconds`, `0x00000000`, `not clickable`) to decode **36 of the most common Unreal Engine 5.9 C++, UHT, Linker, Runtime, and UMG errors** across Windows (MSVC) and Linux (Epic clang v26)—complete with root cause and copyable C++ / `Build.cs` fixes.
 
 <div class="interactive-tool err-decoder" data-err-decoder>
   <div class="tool-toolbar">
@@ -163,14 +163,14 @@ Paste an error code (`LNK2019`, `C2027`, `C4458`), a compiler phrase (`Unrecogni
 <pre class="err-fix-code"><code>USTRUCT(BlueprintType)&#10;struct FGridRow&#10;{&#10;    GENERATED_BODY()&#10;    UPROPERTY(EditAnywhere, BlueprintReadWrite)&#10;    TArray&lt;int32&gt; Cells;&#10;};&#10;&#10;UPROPERTY(EditAnywhere, BlueprintReadWrite)&#10;TArray&lt;FGridRow&gt; GridRows; // 2D array via wrapper struct</code></pre>
 <div class="err-card-foot"><a class="ts-guide-link" href="../../cpp/strings-containers-memory/index.html">Strings, Containers &amp; Memory →</a></div>
 </article>
-<article class="err-card" data-stage="UBT &amp; Linker" data-search="lnk2019 · missing module ubt &amp; linker lnk2019: unresolved external symbol — missing module in build.cs error lnk2019: unresolved external symbol &quot;__declspec(dllimport) public: static class uclass * __cdecl uuserwidget::staticclass(void)&quot; you included a header from another unreal module (such as umg, enhancedinput, niagara, aimodule, gameplaytags, slate, or proceduralmeshcomponent), so c++ compiled, but the linker cannot find its compiled symbols because the module is missing from yourproject.build.cs. add the owning module name to publicdependencymodulenames or privatedependencymodulenames in source/yourproject/yourproject.build.cs, then regenerate project files and rebuild. // in source/mygame/mygame.build.cs: publicdependencymodulenames.addrange(new string[] { &quot;core&quot;, &quot;coreuobject&quot;, &quot;engine&quot;, &quot;inputcore&quot;, &quot;enhancedinput&quot;, &quot;umg&quot;, &quot;slate&quot;, &quot;slatecore&quot;, &quot;aimodule&quot;, &quot;niagara&quot;, &quot;gameplaytags&quot; });">
+<article class="err-card" data-stage="UBT &amp; Linker" data-search="lnk2019 undefined reference undefined symbol linux clang · missing module ubt &amp; linker lnk2019: unresolved external symbol — missing module in build.cs error lnk2019: unresolved external symbol &quot;__declspec(dllimport) public: static class uclass * __cdecl uuserwidget::staticclass(void)&quot; you included a header from another unreal module (such as umg, enhancedinput, niagara, aimodule, gameplaytags, slate, or proceduralmeshcomponent), so c++ compiled, but the linker cannot find its compiled symbols because the module is missing from yourproject.build.cs. add the owning module name to publicdependencymodulenames or privatedependencymodulenames in source/yourproject/yourproject.build.cs, then regenerate project files and rebuild. // in source/mygame/mygame.build.cs: publicdependencymodulenames.addrange(new string[] { &quot;core&quot;, &quot;coreuobject&quot;, &quot;engine&quot;, &quot;inputcore&quot;, &quot;enhancedinput&quot;, &quot;umg&quot;, &quot;slate&quot;, &quot;slatecore&quot;, &quot;aimodule&quot;, &quot;niagara&quot;, &quot;gameplaytags&quot; });">
 <div class="err-card-head">
 <span class="ts-num">#09</span>
 <code class="err-code">LNK2019 · Missing module</code>
 <span class="err-stage-badge err-stage-ubt">UBT &amp; Linker</span>
 <button type="button" class="cvar-copy-btn" data-copy-text="// In Source/MyGame/MyGame.Build.cs:&#10;PublicDependencyModuleNames.AddRange(new string[] {&#10;    &quot;Core&quot;, &quot;CoreUObject&quot;, &quot;Engine&quot;, &quot;InputCore&quot;,&#10;    &quot;EnhancedInput&quot;, &quot;UMG&quot;, &quot;Slate&quot;, &quot;SlateCore&quot;,&#10;    &quot;AIModule&quot;, &quot;Niagara&quot;, &quot;GameplayTags&quot;&#10;});" aria-label="Copy fix for LNK2019: unresolved external symbol — missing module in Build.cs">Copy fix</button>
 </div>
-<div class="err-title">LNK2019: unresolved external symbol — missing module in Build.cs</div>
+<div class="err-title">LNK2019 / undefined reference to (Linux clang) — missing module in Build.cs</div>
 <div class="err-msg"><code>error LNK2019: unresolved external symbol &quot;__declspec(dllimport) public: static class UClass * __cdecl UUserWidget::StaticClass(void)&quot;</code></div>
 <dl class="ts-details">
 <div class="ts-row ts-cause"><dt>Why it happens</dt><dd>You included a header from another Unreal module (such as UMG, EnhancedInput, Niagara, AIModule, GameplayTags, Slate, or ProceduralMeshComponent), so C++ compiled, but the linker cannot find its compiled symbols because the module is missing from YourProject.Build.cs.</dd></div>
@@ -179,14 +179,14 @@ Paste an error code (`LNK2019`, `C2027`, `C4458`), a compiler phrase (`Unrecogni
 <pre class="err-fix-code"><code>// In Source/MyGame/MyGame.Build.cs:&#10;PublicDependencyModuleNames.AddRange(new string[] {&#10;    "Core", "CoreUObject", "Engine", "InputCore",&#10;    "EnhancedInput", "UMG", "Slate", "SlateCore",&#10;    "AIModule", "Niagara", "GameplayTags"&#10;});</code></pre>
 <div class="err-card-foot"><a class="ts-guide-link" href="../../cpp/plugins-modules-architecture/index.html">Plugins, Modules &amp; Build.cs →</a></div>
 </article>
-<article class="err-card" data-stage="UBT &amp; Linker" data-search="lnk2019 · missing *_api ubt &amp; linker lnk2019: unresolved external symbol — missing mymodule_api dll export macro error lnk2019: unresolved external symbol &quot;public: void __cdecl umypluginhelper::dowork(void)&quot; referenced in function ... in modular/editor builds, each unreal module compiles into its own dll. classes and functions without the module's mymodule_api macro are hidden inside that dll and cannot be linked from another module. add yourmodule_api (matching the uppercase module folder name) before the class name or specific public methods that other modules call. // inside module &quot;mycoreplugin&quot;: uclass() class mycoreplugin_api umypluginhelper : public uobject { generated_body() public: void dowork(); // now exported across dll boundaries };">
+<article class="err-card" data-stage="UBT &amp; Linker" data-search="lnk2019 undefined reference undefined symbol linux clang .so · missing *_api ubt &amp; linker lnk2019: unresolved external symbol — missing mymodule_api dll export macro error lnk2019: unresolved external symbol &quot;public: void __cdecl umypluginhelper::dowork(void)&quot; referenced in function ... in modular/editor builds, each unreal module compiles into its own dll. classes and functions without the module's mymodule_api macro are hidden inside that dll and cannot be linked from another module. add yourmodule_api (matching the uppercase module folder name) before the class name or specific public methods that other modules call. // inside module &quot;mycoreplugin&quot;: uclass() class mycoreplugin_api umypluginhelper : public uobject { generated_body() public: void dowork(); // now exported across dll boundaries };">
 <div class="err-card-head">
 <span class="ts-num">#10</span>
 <code class="err-code">LNK2019 · Missing *_API</code>
 <span class="err-stage-badge err-stage-ubt">UBT &amp; Linker</span>
 <button type="button" class="cvar-copy-btn" data-copy-text="// Inside module &quot;MyCorePlugin&quot;:&#10;UCLASS()&#10;class MYCOREPLUGIN_API UMyPluginHelper : public UObject&#10;{&#10;    GENERATED_BODY()&#10;public:&#10;    void DoWork(); // now exported across DLL boundaries&#10;};" aria-label="Copy fix for LNK2019: unresolved external symbol — missing MYMODULE_API DLL export macro">Copy fix</button>
 </div>
-<div class="err-title">LNK2019: unresolved external symbol — missing MYMODULE_API DLL export macro</div>
+<div class="err-title">LNK2019 / undefined symbol (Linux clang) — missing MYMODULE_API DLL/.so export macro</div>
 <div class="err-msg"><code>error LNK2019: unresolved external symbol &quot;public: void __cdecl UMyPluginHelper::DoWork(void)&quot; referenced in function ...</code></div>
 <dl class="ts-details">
 <div class="ts-row ts-cause"><dt>Why it happens</dt><dd>In modular/editor builds, each Unreal module compiles into its own DLL. Classes and functions without the module's MYMODULE_API macro are hidden inside that DLL and cannot be linked from another module.</dd></div>
@@ -195,14 +195,14 @@ Paste an error code (`LNK2019`, `C2027`, `C4458`), a compiler phrase (`Unrecogni
 <pre class="err-fix-code"><code>// Inside module "MyCorePlugin":&#10;UCLASS()&#10;class MYCOREPLUGIN_API UMyPluginHelper : public UObject&#10;{&#10;    GENERATED_BODY()&#10;public:&#10;    void DoWork(); // now exported across DLL boundaries&#10;};</code></pre>
 <div class="err-card-foot"><a class="ts-guide-link" href="../../cpp/plugins-modules-architecture/index.html">Plugins, Modules &amp; Build.cs →</a></div>
 </article>
-<article class="err-card" data-stage="UBT &amp; Linker" data-search="lnk2001 · missing vtable ubt &amp; linker lnk2001: unresolved external symbol on virtual method or stale intermediate files error lnk2001: unresolved external symbol &quot;public: virtual void __cdecl amyactor::tick(float)&quot; a virtual function (or constructor/destructor) was declared in the .h header without a body in the .cpp file, or a file was renamed/moved leaving stale .obj / .generated.cpp files in intermediate/. verify every declared method has a matching classname::methodname definition in the .cpp file. if you renamed or deleted headers, close the editor, delete binaries/ and intermediate/, regenerate project files, and rebuild. // in .h: virtual void tick(float deltatime) override; // in .cpp (must match exact signature &amp; constness): void amyactor::tick(float deltatime) { super::tick(deltatime); }">
+<article class="err-card" data-stage="UBT &amp; Linker" data-search="lnk2001 undefined reference to vtable linux clang · missing vtable ubt &amp; linker lnk2001: unresolved external symbol on virtual method or stale intermediate files error lnk2001: unresolved external symbol &quot;public: virtual void __cdecl amyactor::tick(float)&quot; a virtual function (or constructor/destructor) was declared in the .h header without a body in the .cpp file, or a file was renamed/moved leaving stale .obj / .generated.cpp files in intermediate/. verify every declared method has a matching classname::methodname definition in the .cpp file. if you renamed or deleted headers, close the editor, delete binaries/ and intermediate/, regenerate project files, and rebuild. // in .h: virtual void tick(float deltatime) override; // in .cpp (must match exact signature &amp; constness): void amyactor::tick(float deltatime) { super::tick(deltatime); }">
 <div class="err-card-head">
 <span class="ts-num">#11</span>
 <code class="err-code">LNK2001 · Missing vtable</code>
 <span class="err-stage-badge err-stage-ubt">UBT &amp; Linker</span>
 <button type="button" class="cvar-copy-btn" data-copy-text="// In .h:&#10;virtual void Tick(float DeltaTime) override;&#10;&#10;// In .cpp (must match exact signature &amp; constness):&#10;void AMyActor::Tick(float DeltaTime)&#10;{&#10;    Super::Tick(DeltaTime);&#10;}" aria-label="Copy fix for LNK2001: unresolved external symbol on virtual method or stale Intermediate files">Copy fix</button>
 </div>
-<div class="err-title">LNK2001: unresolved external symbol on virtual method or stale Intermediate files</div>
+<div class="err-title">LNK2001 / undefined reference to vtable (Linux clang) — virtual method or stale Intermediate files</div>
 <div class="err-msg"><code>error LNK2001: unresolved external symbol &quot;public: virtual void __cdecl AMyActor::Tick(float)&quot;</code></div>
 <dl class="ts-details">
 <div class="ts-row ts-cause"><dt>Why it happens</dt><dd>A virtual function (or constructor/destructor) was declared in the .h header without a body in the .cpp file, or a file was renamed/moved leaving stale .obj / .generated.cpp files in Intermediate/.</dd></div>
@@ -211,14 +211,14 @@ Paste an error code (`LNK2019`, `C2027`, `C4458`), a compiler phrase (`Unrecogni
 <pre class="err-fix-code"><code>// In .h:&#10;virtual void Tick(float DeltaTime) override;&#10;&#10;// In .cpp (must match exact signature &amp; constness):&#10;void AMyActor::Tick(float DeltaTime)&#10;{&#10;    Super::Tick(DeltaTime);&#10;}</code></pre>
 <div class="err-card-foot"><a class="ts-guide-link" href="../../cpp/build-debugging/index.html">C++ Build Rules &amp; Debugging →</a></div>
 </article>
-<article class="err-card" data-stage="UBT &amp; Linker" data-search="lnk2005 · duplicate symbol ubt &amp; linker lnk2005: symbol already defined in *.obj (non-inline definition in header) error lnk2005: &quot;float computefalloff(float)&quot; already defined in myactor.cpp.obj a free function or non-const global variable was defined directly inside a .h file without inline (or static/constexpr), causing every .cpp that includes that header to emit a duplicate symbol. mark header-defined helper functions inline (or constexpr), use inline variables (c++17+), or move the definition into a single .cpp file. // in mymathhelpers.h: inline float computefalloff(float distance, float maxrange) { return fmath::clamp(1.0f - (distance / fmath::max(maxrange, 1.0f)), 0.0f, 1.0f); }">
+<article class="err-card" data-stage="UBT &amp; Linker" data-search="lnk2005 multiple definition of duplicate symbol linux clang lld · duplicate symbol ubt &amp; linker lnk2005: symbol already defined in *.obj (non-inline definition in header) error lnk2005: &quot;float computefalloff(float)&quot; already defined in myactor.cpp.obj a free function or non-const global variable was defined directly inside a .h file without inline (or static/constexpr), causing every .cpp that includes that header to emit a duplicate symbol. mark header-defined helper functions inline (or constexpr), use inline variables (c++17+), or move the definition into a single .cpp file. // in mymathhelpers.h: inline float computefalloff(float distance, float maxrange) { return fmath::clamp(1.0f - (distance / fmath::max(maxrange, 1.0f)), 0.0f, 1.0f); }">
 <div class="err-card-head">
 <span class="ts-num">#12</span>
 <code class="err-code">LNK2005 · Duplicate symbol</code>
 <span class="err-stage-badge err-stage-ubt">UBT &amp; Linker</span>
 <button type="button" class="cvar-copy-btn" data-copy-text="// In MyMathHelpers.h:&#10;inline float ComputeFalloff(float Distance, float MaxRange)&#10;{&#10;    return FMath::Clamp(1.0f - (Distance / FMath::Max(MaxRange, 1.0f)), 0.0f, 1.0f);&#10;}" aria-label="Copy fix for LNK2005: symbol already defined in *.obj (non-inline definition in header)">Copy fix</button>
 </div>
-<div class="err-title">LNK2005: symbol already defined in *.obj (non-inline definition in header)</div>
+<div class="err-title">LNK2005 / multiple definition of (Linux clang) — non-inline definition in header</div>
 <div class="err-msg"><code>error LNK2005: &quot;float ComputeFalloff(float)&quot; already defined in MyActor.cpp.obj</code></div>
 <dl class="ts-details">
 <div class="ts-row ts-cause"><dt>Why it happens</dt><dd>A free function or non-const global variable was defined directly inside a .h file without inline (or static/constexpr), causing every .cpp that includes that header to emit a duplicate symbol.</dd></div>
@@ -355,14 +355,14 @@ Paste an error code (`LNK2019`, `C2027`, `C4458`), a compiler phrase (`Unrecogni
 <pre class="err-fix-code"><code>#include "Components/SphereComponent.h"&#10;&#10;AMyPickup::AMyPickup()&#10;{&#10;    CollisionSphere = CreateDefaultSubobject&lt;USphereComponent&gt;(TEXT("CollisionSphere"));&#10;    RootComponent = CollisionSphere;&#10;&#10;    MeshComp = CreateDefaultSubobject&lt;UStaticMeshComponent&gt;(TEXT("MeshComp"));&#10;    MeshComp-&gt;SetupAttachment(RootComponent);&#10;}</code></pre>
 <div class="err-card-foot"><a class="ts-guide-link" href="../../cpp/architecture-and-lifecycle/index.html">Actor &amp; Component Lifecycle →</a></div>
 </article>
-<article class="err-card" data-stage="C++ Compile" data-search="c4458 · variable shadowing c++ compile c4458: declaration of '...' hides class member (treated as error by ubt) error c4458: declaration of 'health' hides class member unreal build tool enables strict shadowing warnings as errors by default. naming a function parameter or local variable the same as a member variable triggers c4458. prefix function parameters with 'in' or 'new' (e.g., inhealth, newspeed) following epic's c++ coding standard. // in .h / .cpp: void amycharacter::sethealth(float newhealth) // not 'float health' { health = fmath::clamp(newhealth, 0.0f, maxhealth); }">
+<article class="err-card" data-stage="C++ Compile" data-search="c4458 -wshadow declaration shadows a field linux clang · variable shadowing c++ compile c4458: declaration of '...' hides class member (treated as error by ubt) error c4458: declaration of 'health' hides class member unreal build tool enables strict shadowing warnings as errors by default. naming a function parameter or local variable the same as a member variable triggers c4458. prefix function parameters with 'in' or 'new' (e.g., inhealth, newspeed) following epic's c++ coding standard. // in .h / .cpp: void amycharacter::sethealth(float newhealth) // not 'float health' { health = fmath::clamp(newhealth, 0.0f, maxhealth); }">
 <div class="err-card-head">
 <span class="ts-num">#21</span>
 <code class="err-code">C4458 · Variable shadowing</code>
 <span class="err-stage-badge err-stage-cpp">C++ Compile</span>
 <button type="button" class="cvar-copy-btn" data-copy-text="// In .h / .cpp:&#10;void AMyCharacter::SetHealth(float NewHealth) // NOT 'float Health'&#10;{&#10;    Health = FMath::Clamp(NewHealth, 0.0f, MaxHealth);&#10;}" aria-label="Copy fix for C4458: Declaration of '...' hides class member (treated as error by UBT)">Copy fix</button>
 </div>
-<div class="err-title">C4458: Declaration of '...' hides class member (treated as error by UBT)</div>
+<div class="err-title">C4458 / -Wshadow (Linux clang): Declaration hides class member (treated as error by UBT)</div>
 <div class="err-msg"><code>error C4458: declaration of 'Health' hides class member</code></div>
 <dl class="ts-details">
 <div class="ts-row ts-cause"><dt>Why it happens</dt><dd>Unreal Build Tool enables strict shadowing warnings as errors by default. Naming a function parameter or local variable the same as a member variable triggers C4458.</dd></div>
@@ -371,14 +371,14 @@ Paste an error code (`LNK2019`, `C2027`, `C4458`), a compiler phrase (`Unrecogni
 <pre class="err-fix-code"><code>// In .h / .cpp:&#10;void AMyCharacter::SetHealth(float NewHealth) // NOT 'float Health'&#10;{&#10;    Health = FMath::Clamp(NewHealth, 0.0f, MaxHealth);&#10;}</code></pre>
 <div class="err-card-foot"><a class="ts-guide-link" href="../../cpp/performance-style/index.html">C++ Performance &amp; Coding Style →</a></div>
 </article>
-<article class="err-card" data-stage="C++ Compile" data-search="iwyu · missing header c++ compile missing engine/coreminimal header under ue 5.9 iwyu strict include order error c2039: 'getworldtimermanager' is not a member of 'uworld' (or undeclared identifier 'ftimerhandle') with engineincludeorderversion.unreal5_9, unreal enforces include-what-you-use (iwyu) and no longer transitively pulls in engine/world.h, timermanager.h, or kismet/gameplaystatics.h. include the exact header that defines the symbol directly in your .cpp file (such as engine/world.h, timermanager.h, or kismet/gameplaystatics.h). // common ue 5.9 iwyu headers in .cpp files: #include &quot;engine/world.h&quot; #include &quot;timermanager.h&quot; #include &quot;kismet/gameplaystatics.h&quot; #include &quot;engine/engine.h&quot;">
+<article class="err-card" data-stage="C++ Compile" data-search="iwyu c1083 fatal error file not found case sensitive linux clang · missing header c++ compile missing engine/coreminimal header under ue 5.9 iwyu strict include order error c2039: 'getworldtimermanager' is not a member of 'uworld' (or undeclared identifier 'ftimerhandle') with engineincludeorderversion.unreal5_9, unreal enforces include-what-you-use (iwyu) and no longer transitively pulls in engine/world.h, timermanager.h, or kismet/gameplaystatics.h. include the exact header that defines the symbol directly in your .cpp file (such as engine/world.h, timermanager.h, or kismet/gameplaystatics.h). // common ue 5.9 iwyu headers in .cpp files: #include &quot;engine/world.h&quot; #include &quot;timermanager.h&quot; #include &quot;kismet/gameplaystatics.h&quot; #include &quot;engine/engine.h&quot;">
 <div class="err-card-head">
 <span class="ts-num">#22</span>
 <code class="err-code">IWYU · Missing header</code>
 <span class="err-stage-badge err-stage-cpp">C++ Compile</span>
 <button type="button" class="cvar-copy-btn" data-copy-text="// Common UE 5.9 IWYU headers in .cpp files:&#10;#include &quot;Engine/World.h&quot;&#10;#include &quot;TimerManager.h&quot;&#10;#include &quot;Kismet/GameplayStatics.h&quot;&#10;#include &quot;Engine/Engine.h&quot;" aria-label="Copy fix for Missing Engine/CoreMinimal header under UE 5.9 IWYU strict include order">Copy fix</button>
 </div>
-<div class="err-title">Missing Engine/CoreMinimal header under UE 5.9 IWYU strict include order</div>
+<div class="err-title">C1083 / fatal error: file not found (Linux clang) — missing IWYU header or case-sensitive include mismatch</div>
 <div class="err-msg"><code>error C2039: 'GetWorldTimerManager' is not a member of 'UWorld' (or undeclared identifier 'FTimerHandle')</code></div>
 <dl class="ts-details">
 <div class="ts-row ts-cause"><dt>Why it happens</dt><dd>With EngineIncludeOrderVersion.Unreal5_9, Unreal enforces Include-What-You-Use (IWYU) and no longer transitively pulls in Engine/World.h, TimerManager.h, or Kismet/GameplayStatics.h.</dd></div>

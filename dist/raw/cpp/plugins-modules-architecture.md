@@ -4,7 +4,7 @@
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/plugins-modules-architecture/
 Section: C++ Programming
-Updated: 2026-12-28
+Updated: 2026-12-29
 
 Small Unreal Engine projects start with a single C++ module (`Source/MyGame`). As your game grows—or when you want to share a voxel library, inventory system, or custom editor tool across projects—splitting your code into **Modules**, **Plugins**, and **Game Features** keeps compile times fast, enforces clean boundaries, and prevents editor-only code from breaking packaged builds.
 
@@ -97,7 +97,7 @@ public:
 };
 ```
 
-Forgetting `MYINVENTORY_API` is the #1 cause of `LNK2019: unresolved external symbol` when splitting code into a second module.
+Forgetting `MYINVENTORY_API` is the #1 cause of `LNK2019: unresolved external symbol` on Windows (and `undefined reference to` / `undefined symbol` under clang on Linux) when splitting code into a second module.
 
 ---
 
@@ -179,6 +179,7 @@ Use **Edit → Plugins → + Add** (choose **Blank** or **Blueprint Library**) t
 
 - Set `"CanContainContent": true` if the plugin ships materials, meshes, or Widget Blueprints under `Plugins/MyVoxelKit/Content/`.
 - List any plugins your plugin depends on in the `"Plugins"` array so Unreal enables them automatically when you drop the plugin into a new project.
+- To restrict a module to specific desktop targets (for example Windows and Linux), add `"PlatformAllowList": ["Win64", "Linux"]` on the module entry in `.uplugin`, and guard OS-specific libraries in `Build.cs` with `if (Target.Platform == UnrealTargetPlatform.Win64)` and `else if (Target.Platform == UnrealTargetPlatform.Linux)`.
 
 ---
 

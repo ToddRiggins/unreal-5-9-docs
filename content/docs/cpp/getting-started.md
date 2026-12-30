@@ -5,7 +5,7 @@ section: cpp
 order: 1
 level: Beginner
 tags: [cpp, getting-started, actors, visual-studio, live-coding]
-updated: "2026-12-28"
+updated: "2026-12-29"
 official:
   - title: "Programming with C++ in Unreal Engine"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/programming-with-cplusplus-in-unreal-engine?application_version=5.9"
@@ -25,8 +25,9 @@ The practical split is C++ for systems, performance-critical logic, and engine a
 |---|---|---|
 | Unreal Engine 5.9 | Launcher version with **Engine Source** and **Templates & Feature Packs** | UHT, UBT, headers, and templates are required for C++ builds |
 | Windows compiler | Visual Studio 2022 with **Game development with C++**, MSVC v143, Windows SDK | Compiler, linker, and debugger for Windows builds |
-| IDE (optional) | JetBrains Rider with Unreal support | Alternative with Unreal-specific refactoring |
-| Other platforms | Xcode on macOS, Clang on Linux | Only needed for the platform you build on |
+| Linux compiler | Epic bundled **v26 clang toolchain** (`clang++ 20.1.8`, `x86_64-unknown-linux-gnu`, bundled `libc++`, Rocky Linux 8 sysroot) | Compiler and linker for Linux builds; Unreal does **not** use system GCC |
+| IDE | Visual Studio 2022 (Windows), VS Code or JetBrains Rider (Windows & Linux) | Code editing, build tasks, and native debugging |
+| macOS | Xcode | Only needed when building on macOS |
 
 :::note Older launcher installs
 If the 5.9 install contains only **Core Components**, open the Epic Games Launcher → **Library**, open the engine's options, and enable **Engine Source** and **Templates & Feature Packs**. A C++ project cannot compile without them.
@@ -35,7 +36,8 @@ If the 5.9 install contains only **Core Components**, open the Epic Games Launch
 :::steps
 1. Open the Unreal Project Browser, choose **Games** → **Blank** or **Third Person**, keep **C++** selected, name the project `MyGame`, and use a short path without spaces such as `D:\Projects\MyGame`.
 2. Wait for the editor to open and compile the starter module. If it reports that the module is missing or out of date, let it rebuild or close it and build `MyGameEditor` in your IDE.
-3. Right-click `MyGame.uproject` in File Explorer and choose **Generate Visual Studio project files**; open `MyGame.sln` in Visual Studio or the `.uproject` in Rider.
+3. **On Windows:** Right-click `MyGame.uproject` in File Explorer and choose **Generate Visual Studio project files**; open `MyGame.sln` in Visual Studio or the `.uproject` in Rider.
+   **On Linux:** Run `"$UE_ROOT/Engine/Build/BatchFiles/Linux/GenerateProjectFiles.sh" -vscode -project="/path/to/MyGame.uproject"` for VS Code, or open `MyGame.uproject` directly in Rider. See [Unreal Engine 5.9 on Linux](doc:build/linux-development).
 4. Click **Compile** in the editor toolbar to confirm the setup. **C++ Classes** appears in the Content Browser.
 :::
 
@@ -175,11 +177,12 @@ void AHealingPickup::OnSphereOverlap(UPrimitiveComponent* OverlappedComponent, A
 
 | Workflow | Use it for | Limits |
 |---|---|---|
-| **Live Coding** (toolbar Compile) | Editing function bodies and ordinary C++ while the editor stays open | Cannot safely change reflected class layouts, add or remove `UPROPERTY`/`UFUNCTION` members, or change modules and plugins |
+| **Live Coding** (toolbar Compile, Windows only) | Editing function bodies and ordinary C++ while the editor stays open on Windows | Windows-only (Live++); cannot safely change reflected class layouts, add or remove `UPROPERTY`/`UFUNCTION` members, or change modules and plugins |
 | **Full rebuild** | Header changes, new classes, reflected properties, `Build.cs`/`Target.cs` edits, modules | Close the editor first so DLLs and generated headers are not locked |
 
 :::steps
-1. Click **Compile** for `.cpp`-only edits. For structural changes, save, close the editor, build the **MyGameEditor** target in **Development Editor** in Visual Studio or Rider, and reopen the project. From a shell: `Engine\Build\BatchFiles\Build.bat MyGameEditor Win64 Development -Project="D:\Projects\MyGame\MyGame.uproject"`.
+1. **On Windows:** Click **Compile** (Live Coding) for `.cpp`-only edits. For structural changes, save, close the editor, build **MyGameEditor** in **Development Editor** in Visual Studio or Rider, or run `Engine\Build\BatchFiles\Build.bat MyGameEditor Win64 Development -Project="D:\Projects\MyGame\MyGame.uproject"`, then reopen the project.
+   **On Linux:** Close the editor before compiling C++ changes, build **MyGameEditor** in VS Code/Rider or run `"$UE_ROOT/Engine/Build/BatchFiles/Linux/Build.sh" MyGameEditor Linux Development -Project="$HOME/Projects/MyGame/MyGame.uproject" -WaitMutex`, then relaunch `UnrealEditor`.
 2. Drag **HealingPickup** from **C++ Classes** into the level. Its Details panel shows **Heal Amount** (default `25`) under Pickup.
 3. Right-click **HealingPickup** in the Content Browser and choose **Create Blueprint class based on HealingPickup**. Name it `BP_HealingPickup`, assign a static mesh to `Mesh`, and set **Heal Amount** to `50`.
 4. Place a `BP_HealingPickup` instance, walk the pawn into it in Play In Editor, and check the Output Log for `picked up 50 health`. The actor destroys itself after the overlap.
@@ -240,7 +243,7 @@ Use `TEXT("...")` for every string literal passed to Unreal API, prefer `TObject
 | `Cannot open include file: 'HealingPickup.generated.h'` | Filename or class mismatch, or UHT did not run | Match the header filename, keep it in the module tree, rebuild with the editor closed |
 | `'HealingPickup.generated.h' must be the last include` | Another include follows it | Move it to the end of the include block |
 | `Unrecognized type 'USphereComponent'` from UHT | Reflected property uses a type UHT cannot resolve | Include or forward-declare the type before the generated include |
-| `LNK2019: unresolved external symbol` | Missing definition, module dependency, or API macro | Implement the function, add the module to `Build.cs`, or export with `MYGAME_API` |
+| `LNK2019: unresolved external symbol` (Windows) / `undefined reference to` or `undefined symbol` (Linux clang) | Missing definition, module dependency, or API macro | Implement the function, add the module to `Build.cs`, or export with `MYGAME_API` |
 | New `UPROPERTY` missing in the editor | Live Coding skipped a structural change | Close the editor and fully rebuild `MyGameEditor` |
 | Module missing or out of date | A previous build failed | Build the editor target in the IDE, fix the first error, reopen |
 | Reflected pointer becomes null or crashes | `UObject` pointer stored without `UPROPERTY()` and collected | Store it as `UPROPERTY() TObjectPtr<T>` |

@@ -5,7 +5,7 @@ section: cpp
 order: 7
 level: Intermediate
 tags: [cpp, build, modules, debugging, logs, ubt]
-updated: "2026-12-17"
+updated: "2026-12-29"
 official:
   - title: "Programming with C++ in Unreal Engine"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/programming-with-cplusplus-in-unreal-engine?application_version=5.9"
@@ -134,15 +134,23 @@ Inline functions and templates in headers are instantiated by the caller and do 
 | `Build.cs`, `.Target.cs`, `.uproject`, module/plugin change | Close editor, regenerate project files, rebuild | Not hot-reloadable |
 | Stale errors after moves or renames | Clean and rebuild editor target | Removes stale intermediate and binary output |
 
-Live Coding is enabled by default in 5.9 and is right for tweaking logic while PIE testing. It cannot safely patch new reflected properties, changed class sizes, deleted classes, or module boundaries. If Live Coding reports a failure or the editor behaves as if old code is running, close the editor and do a full rebuild.
+Live Coding is enabled by default on **Windows** in 5.9 and is right for tweaking logic while PIE testing. It is built on Live++ (Windows-only) and cannot safely patch new reflected properties, changed class sizes, deleted classes, or module boundaries. On **Linux** (and after structural changes on Windows), close the editor and run a full rebuild.
 
-Full build from a shell (adjust paths):
+#### On Windows (MSVC / Visual Studio 2022)
 
-```bash
+```bat
 "C:\Program Files\Epic Games\UE_5.9\Engine\Build\BatchFiles\Build.bat" MyGameEditor Win64 Development -Project="D:\Projects\MyGame\MyGame.uproject" -WaitMutex
 ```
 
 `Rebuild.bat` in the same folder cleans and compiles in one step. In Visual Studio or Rider, build the `MyGameEditor` target in **Development Editor** for iteration with symbols or **DebugGame Editor** for unoptimized stepping. To regenerate IDE projects, right-click `MyGame.uproject` and choose **Generate Visual Studio project files**; if that entry is missing, run UnrealBuildTool with `-projectfiles -project="D:\Projects\MyGame\MyGame.uproject" -game -rocket -progress`.
+
+#### On Linux (Epic clang v26 / VS Code or Rider)
+
+```bash
+"$UE_ROOT/Engine/Build/BatchFiles/Linux/Build.sh" MyGameEditor Linux Development -Project="$HOME/Projects/MyGame/MyGame.uproject" -WaitMutex
+```
+
+`Rebuild.sh` in the same folder cleans and compiles in one step. UBT compiles with Epic’s bundled **v26 toolchain (`clang++ 20.1.8`, `x86_64-unknown-linux-gnu`, bundled `libc++`, Rocky Linux 8 sysroot)**—not system GCC. To regenerate a VS Code workspace, run `"$UE_ROOT/Engine/Build/BatchFiles/Linux/GenerateProjectFiles.sh" -vscode -project="$HOME/Projects/MyGame/MyGame.uproject"`. Rider opens `.uproject` files directly. See [Unreal Engine 5.9 on Linux](doc:build/linux-development) for full setup and `BuildConfiguration.xml` paths.
 
 :::warning Close the editor for structural builds
 While the editor runs it holds module DLLs open. A full build with the editor open fails to overwrite binaries or leaves the editor running old code. Save, close, build, and reopen for any header, module, plugin, or `Build.cs` change.
@@ -154,7 +162,12 @@ While the editor runs it holds module DLLs open. A full build with the editor op
 
 **Development Editor** is the default working configuration: symbols are generated, optimizations are mostly off for your module, and logging is enabled. **DebugGame Editor** disables optimizations further for stepping and inspecting variables. **Shipping** is optimized and strips debug symbols.
 
-Build, open the project, and start PIE. In Visual Studio use **Debug → Attach to Process**, select `UnrealEditor.exe`, and set **Attach to: Native**; in Rider use the Unreal Editor attach/run configuration. Set breakpoints in your `.cpp` files. If a breakpoint stays hollow, the module may not be loaded yet — start PIE so it loads, then enable the breakpoint. For a packaged game, attach to the game executable.
+Build, open the project, and start PIE:
+
+- **On Windows:** In Visual Studio use **Debug → Attach to Process**, select `UnrealEditor.exe`, and set **Attach to: Native**; in Rider use the Unreal Editor attach/run configuration.
+- **On Linux:** In VS Code (with CodeLLDB / LLDB), launch the **MyFirstGameEditor / MyGameEditor** configuration with **F5** or attach LLDB to the `UnrealEditor` process; in Rider use **Run → Attach to Process** and pick `UnrealEditor`. Linux targets use DWARF debug info rather than Windows `.pdb` files.
+
+Set breakpoints in your `.cpp` files. If a breakpoint stays hollow, the module may not be loaded yet — start PIE so it loads, then enable the breakpoint. For a packaged game, attach to the game executable.
 
 The `-debug` command-line switch asks supported subsystems for extra diagnostics; it does not create symbols. If you cannot hit breakpoints, confirm you built a Development or DebugGame Editor target and attached to the right process and configuration.
 
@@ -205,8 +218,8 @@ if (!ensureMsgf(TargetActor, TEXT("Missing target actor")))     // logs call sta
 | `'X.generated.h' must be the last include` | An include follows the generated header | Move it to the end of the include list |
 | `Unrecognized type 'UMyType'` (UHT) | Reflected member uses a type UHT cannot resolve | Include or forward-declare it before `.generated.h` |
 | `Cannot open include file: 'EnhancedInputComponent.h'` | Missing module dependency | Add `"EnhancedInput"` (or the owning module) to `Build.cs` |
-| `LNK2019: unresolved external symbol` | Missing definition, missing module, or missing `MYGAME_API` | Add the definition/module dependency or export the symbol |
-| `LNK2005: already defined` | Non-inline function defined in a header | Mark it `inline` or move it to a `.cpp` |
+| `LNK2019: unresolved external symbol` (MSVC) / `undefined reference to` (Linux clang) | Missing definition, missing module, or missing `MYGAME_API` | Add the definition/module dependency or export the symbol |
+| `LNK2005: already defined` (MSVC) / `multiple definition of` (Linux clang) | Non-inline function defined in a header | Mark it `inline` or move it to a `.cpp` |
 | UHT `Specifier ... not allowed` | Wrong specifier for the macro | Correct the declaration; see [Reflection](doc/cpp/reflection-and-macros) |
 | Live Coding failed or edits ignored | Structural change while editor open | Close the editor and do a full rebuild |
 | Editor reports module missing or out of date | Build failed or old binaries are loaded | Build `MyGameEditor`, fix the first error, reopen |
