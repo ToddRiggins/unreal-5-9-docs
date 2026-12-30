@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="../../../assets/css/site.css?v=ba5ad5cc">
 
 </head>
-<body data-search-v="3a8992de" data-page="doc" data-root="../../../">
+<body data-search-v="f4bbbe9e" data-page="doc" data-root="../../../">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar">
   <div class="topbar-inner">
@@ -377,17 +377,17 @@
     <p class="lead">Build a complete 3D Coin Rush mini-game in Unreal Engine 5.9 from blank project to packaged Windows build—covering Enhanced Input, pickups, audio/VFX, UMG HUD, and SaveGame.</p>
     <div class="doc-meta">
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
-  <path d="M12 6v6l4 2" /></svg> 5 min read</span>
+  <path d="M12 6v6l4 2" /></svg> 17 min read</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 1,168 words</span>
+  <path d="M16 17H8" /></svg> 3,742 words</span>
       <span class="meta-pill">Beginner</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
   <rect x="3" y="3" width="18" height="18" rx="2" />
-  <path d="M3 9h18" /></svg> Updated 2026-12-26</span>
+  <path d="M3 9h18" /></svg> Updated 2026-12-29</span>
       <button class="copy-md-btn" type="button" data-copy-md="../../../raw/start/end-to-end-mini-game.md" title="Copy this guide as clean Markdown for AI tools"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
   <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg> <span>Copy as Markdown</span></button>
       <button class="copy-md-btn report-btn" type="button" data-report-open data-guide-title="End-to-End Mini-Game: Blank Project to Packaged Build" data-guide-url="https://toddriggins.github.io/unreal-5-9-docs/dist/docs/start/end-to-end-mini-game/" title="Report outdated info or suggest an edit for this guide" aria-haspopup="dialog"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" />
@@ -405,7 +405,7 @@
 <li><strong>Character &amp; Controls:</strong> Third-Person Character driven by Enhanced Input (<code>WASD</code>, mouse look, Space jump).</li>
 <li><strong>Collectible Actor (<code>BP_Coin</code>):</strong> Rotating coin that plays a sound, spawns a Niagara burst, increments the score, and destroys itself on overlap.</li>
 <li><strong>Game Rules (<code>GM_CoinRush</code>):</strong> 60-second countdown timer, win/lose detection, and persistent best-score saving via <code>SG_CoinRush</code>.</li>
-<li><strong>UI (<code>WBP_HUD</code> &amp; <code>WBP_EndScreen</code>):</strong> Live score, best score, countdown timer, and a Restart button.</li>
+<li><strong>UI (<code>WBP_HUD</code>):</strong> One Widget Blueprint that shows the live score, best score, and countdown timer, plus an <code>EndOverlay</code> panel with the result text ("YOU WIN!" or "TIME'S UP") and a <strong>Play Again</strong> button.</li>
 <li><strong>Packaged Build:</strong> A standalone Windows <code>.exe</code> cooked and verified outside the editor.</li>
 </ul>
 <hr>
@@ -415,88 +415,218 @@
 <li>In the <strong>Content Browser</strong>, create a clean top-level folder <code>Content/CoinRush/</code> with five subfolders:<ul>
 <li><code>Blueprints/</code> (GameMode, Coin, SaveGame)</li>
 <li><code>Maps/</code> (Main arena level)</li>
-<li><code>UI/</code> (HUD and End Screen widgets)</li>
+<li><code>UI/</code> (HUD widget)</li>
 <li><code>Audio/</code> (Pickup and Victory sounds)</li>
 <li><code>VFX/</code> (Coin sparkle burst)</li>
 </ul>
 </li>
-<li>Open <strong>File → New Level → Basic</strong>, save it as <code>Content/CoinRush/Maps/L_Arena</code>, and place a few Starter Content cubes/ramps on the floor as platforms.</li>
+<li>Open <strong>File → New Level → Basic</strong>, save it as <code>Content/CoinRush/Maps/L_Arena</code>, and build a few platforms. In the Content Browser, open <code>Content/LevelPrototyping/Meshes/</code> (the Third Person template's blockout meshes) and drag <code>SM_Cube</code>, <code>SM_Ramp</code>, and <code>SM_Cylinder</code> into the level. Scale and move them with the transform tools (<strong>W</strong> move, <strong>E</strong> rotate, <strong>R</strong> scale) so the character can jump between them.</li>
 <li>Open <strong>Project Settings → Project → Maps &amp; Modes</strong> and set both <strong>Editor Startup Map</strong> and <strong>Game Default Map</strong> to <code>L_Arena</code>.</li>
 </ol>
 
 <hr>
 <h2 id="step-2-verify-enhanced-input-and-third-person-character"><a class="heading-anchor" href="#step-2-verify-enhanced-input-and-third-person-character" aria-label="Link to Step 2: Verify Enhanced Input &amp; Third-Person Character">#</a>Step 2: Verify Enhanced Input &amp; Third-Person Character</h2>
-<p>The UE 5.9 Third Person template already ships with <code>BP_ThirdPersonCharacter</code> wired to <strong>Enhanced Input</strong> (<code>IMC_Default</code> with <code>IA_Move</code>, <code>IA_Look</code>, <code>IA_Jump</code>). Press <strong>Play (<code>Alt + P</code>)</strong> in <code>L_Arena</code> and verify you can run, orbit the camera, and jump across your platforms.</p>
+<p>The UE 5.9 Third Person template already ships with <strong>Enhanced Input</strong> controls. Look in the Content Browser to see the pieces:</p>
+<ul>
+<li><code>Content/Input/IMC_Default</code> — the main <strong>Input Mapping Context</strong>. It maps <code>IA_Move</code>, <code>IA_Jump</code>, and the gamepad's <code>IA_Look</code>.</li>
+<li><code>Content/Input/IMC_MouseLook</code> — a second mapping context used only for mouse look.</li>
+<li><code>Content/Input/Actions/</code> — the <strong>Input Actions</strong> themselves: <code>IA_Move</code>, <code>IA_Jump</code>, <code>IA_Look</code>, and <code>IA_MouseLook</code>.</li>
+</ul>
+<p>The template's <a href="../../../api/classes/APlayerController/index.html">Player Controller</a>, <code>BP_ThirdPersonPlayerController</code> (in <code>Content/ThirdPerson/Blueprints/</code>), adds both mapping contexts when play starts. That is why Step 3 sets it as the game mode's Player Controller Class.</p>
+<p>Press <strong>Play (<code>Alt + P</code>)</strong> in <code>L_Arena</code> and verify you can run, orbit the camera with the mouse, and jump across your platforms.</p>
 <div class="callout tip" role="note"><span class="callout-title">Want to build controls from scratch?</span>
-<p>If you started from a <strong>Blank</strong> template instead of Third Person, follow <a href="../../../docs/gameplay/enhanced-input/index.html">Enhanced Input in 5.9</a> to create <code>IA_Move</code> (Axis2D), <code>IA_Look</code> (Axis2D), and <code>IA_Jump</code> (Digital), add them to <code>IMC_Default</code>, and bind them on your Character Blueprint.</p>
+<p>If you started from a <strong>Blank</strong> template instead of Third Person, follow <a href="../../../docs/gameplay/enhanced-input/index.html">Enhanced Input in 5.9</a> to create <code>IA_Move</code> (Axis2D), <code>IA_Look</code> (Axis2D), and <code>IA_Jump</code> (Digital), add them to a mapping context, and add that context to the local player through the <a href="../../../api/classes/UEnhancedInputLocalPlayerSubsystem/index.html">Enhanced Input Local Player Subsystem</a>.</p>
 
 </div>
 <hr>
-<h2 id="step-3-build-the-savegame-and-gamemode-sg-coinrush-and-gm-coinrush"><a class="heading-anchor" href="#step-3-build-the-savegame-and-gamemode-sg-coinrush-and-gm-coinrush" aria-label="Link to Step 3: Build the SaveGame &amp; GameMode (SG_CoinRush &amp; GM_CoinRush)">#</a>Step 3: Build the SaveGame &amp; GameMode (<code>SG_CoinRush</code> &amp; <code>GM_CoinRush</code>)</h2>
-<p>First, create the persistent high-score object:</p>
-<ol>
-<li>In <code>CoinRush/Blueprints/</code>, right-click → <strong>Blueprint Class → All Classes → SaveGame</strong>, name it <code>SG_CoinRush</code>.</li>
-<li>Add one <strong>Integer</strong> variable <code>BestScore</code> (default <code>0</code>). Compile and Save.</li>
-</ol>
-<p>Next, create the rules manager:</p>
-<ol>
-<li>Create a <strong>Blueprint Class → GameModeBase</strong> named <code>GM_CoinRush</code>.</li>
-<li>Set <strong>Default Pawn Class</strong> to <code>BP_ThirdPersonCharacter</code> (under Class Defaults).</li>
-<li>Add these variables to <code>GM_CoinRush</code>:<ul>
-<li><code>Score</code> (<strong>Integer</strong>, default <code>0</code>)</li>
-<li><code>BestScore</code> (<strong>Integer</strong>, default <code>0</code>)</li>
-<li><code>TimeRemaining</code> (<strong>Float</strong>, default <code>60.0</code>)</li>
-<li><code>TotalCoins</code> (<strong>Integer</strong>, default <code>0</code>)</li>
-<li><code>CountdownTimer</code> (<strong>Timer Handle</strong>)</li>
-<li><code>SaveSlotName</code> (<strong>String</strong>, default <code>"CoinRushSave"</code>)</li>
-</ul>
-</li>
-<li>Add two <strong>Event Dispatchers</strong>:<ul>
-<li><code>OnHUDUpdated</code> (inputs: <code>Score: int</code>, <code>BestScore: int</code>, <code>TimeLeft: float</code>)</li>
-<li><code>OnMatchEnded</code> (inputs: <code>bWon: bool</code>, <code>FinalScore: int</code>, <code>BestScore: int</code>)</li>
-</ul>
-</li>
-</ol>
-<h3 id="gamemode-logic-load-best-score-count-coins-and-run-1-second-timer"><a class="heading-anchor" href="#gamemode-logic-load-best-score-count-coins-and-run-1-second-timer" aria-label="Link to GameMode Logic: Load Best Score, Count Coins &amp; Run 1-Second Timer">#</a>GameMode Logic: Load Best Score, Count Coins &amp; Run 1-Second Timer</h3>
-<p>On <strong>Event BeginPlay</strong>, load <code>BestScore</code> from <code>CoinRushSave</code>, count all <code>BP_Coin</code> actors placed in the level using <strong>Get All Actors of Class → Length</strong> into <code>TotalCoins</code>, broadcast <code>OnHUDUpdated</code>, and start a 1.0-second looping timer calling <code>OnCountdownTick</code>.</p>
-<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/start-end-to-end-mini-game-minigame-gamemode-timer.svg" alt="GameMode 1-second countdown timer and end-of-match trigger" width="1332" height="368" loading="lazy" decoding="async"><figcaption>Every second, decrement TimeRemaining, broadcast the updated HUD values, and end the match cleanly when the clock hits zero.</figcaption></figure>
-<h3 id="updating-high-score-in-end-match"><a class="heading-anchor" href="#updating-high-score-in-end-match" aria-label="Link to Updating High Score in End Match">#</a>Updating High Score in <code>End Match</code></h3>
-<p>Inside your <code>End Match</code> custom event, clear <code>CountdownTimer</code>, check if <code>Score &gt; BestScore</code>, save the updated <code>SG_CoinRush</code> to disk with <strong>Save Game to Slot</strong>, and call <strong>On Match Ended</strong> so the HUD switches to the Win/Game Over overlay.</p>
-<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/start-end-to-end-mini-game-minigame-save-highscore.svg" alt="Persist a new high score using USaveGame" width="1616" height="370" loading="lazy" decoding="async"><figcaption>When Score beats BestScore, create an SG_CoinRush object, write BestScore, and save it to the CoinRushSave slot.</figcaption></figure>
-<p>Finally, create a Function <code>AddScore(Points: int)</code> on <code>GM_CoinRush</code> that increments <code>Score</code>, broadcasts <code>OnHUDUpdated</code>, and calls <code>End Match (bWon = true)</code> if <code>Score &gt;= TotalCoins</code>. Assign <code>GM_CoinRush</code> as the <strong>GameMode Override</strong> in <code>L_Arena</code>'s <strong>World Settings</strong>.</p>
-<hr>
-<h2 id="step-4-build-the-collectible-pickup-bp-coin"><a class="heading-anchor" href="#step-4-build-the-collectible-pickup-bp-coin" aria-label="Link to Step 4: Build the Collectible Pickup (BP_Coin)">#</a>Step 4: Build the Collectible Pickup (<code>BP_Coin</code>)</h2>
+<h2 id="step-3-create-the-coin-bp-coin"><a class="heading-anchor" href="#step-3-create-the-coin-bp-coin" aria-label="Link to Step 3: Create the Coin (BP_Coin)">#</a>Step 3: Create the Coin (<code>BP_Coin</code>)</h2>
+<p>Build the coin first, so the game mode in Step 4 can count coins that already exist.</p>
 <ol class="steps-list">
-<li>Create a <strong>Blueprint Class → Actor</strong> in <code>CoinRush/Blueprints/</code> named <code>BP_Coin</code>.</li>
+<li>In <code>CoinRush/Blueprints/</code>, right-click → <strong>Blueprint Class → Actor</strong>, and name it <code>BP_Coin</code>.</li>
 <li>Add three components:<ul>
 <li><code>Sphere</code> (<strong>Sphere Collision</strong>, radius <code>60</code>, Collision Preset = <code>OverlapOnlyPawn</code>) as root.</li>
 <li><code>CoinMesh</code> (<strong>Static Mesh</strong> — use a flattened cylinder with a gold/yellow material, Collision Preset = <code>NoCollision</code>).</li>
 <li><code>RotatingMovement</code> (<strong>Rotating Movement Component</strong>, <strong>Rotation Rate</strong> = <code>(0, 0, 120)</code>) so the coin spins smoothly without using <code>Event Tick</code>.</li>
 </ul>
 </li>
-<li>Add variables <code>Points</code> (<strong>Integer</strong>, default <code>1</code>), <code>PickupSound</code> (<strong>Sound Base</strong>), and <code>PickupVFX</code> (<strong>Niagara System</strong>).</li>
-<li>Select <code>Sphere</code> and add <strong>On Component Begin Overlap</strong>. Wire it to check that the overlapping actor is the player, play audio/VFX at the coin's location, notify <code>GM_CoinRush</code>, and destroy the coin.</li>
+<li>Add variables <code>Points</code> (<strong>Integer</strong>, default <code>1</code>), <code>PickupSound</code> (<strong>Sound Base</strong>), and <code>PickupVFX</code> (<strong>Niagara System</strong>). Pick a sound and a Niagara system in the <strong>Details</strong> panel, or leave them empty for now; empty values simply play nothing.</li>
+<li>Select <code>Sphere</code> and, in the <strong>Details</strong> panel under <strong>Events</strong>, click <strong>+</strong> next to <strong>On Component Begin Overlap</strong>. Wire it to check that the overlapping actor is the player, play audio/VFX at the coin's location, notify <code>GM_CoinRush</code>, and destroy the coin.</li>
+<li>Compile and Save.</li>
 </ol>
 
-<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/start-end-to-end-mini-game-minigame-coin-pickup.svg" alt="BP_Coin overlap: audio, Niagara burst, score update, and destroy" width="1630" height="404" loading="lazy" decoding="async"><figcaption>When the player overlaps the coin sphere, play a 3D sound and Niagara burst, add score on GM_CoinRush, and destroy the coin.</figcaption></figure>
+<p><code>OverlapOnlyPawn</code> already ignores everything that is not a pawn, but the overlap can still come from another pawn, so the graph checks the <strong>Other Actor</strong> with <strong>Cast To BP_ThirdPersonCharacter</strong>. If the cast fails, nothing happens. The <strong>Add Score</strong> call passes the coin's own <code>Points</code> variable, so a coin worth more points only needs a different <code>Points</code> value.</p>
+<p><code>GM_CoinRush</code> does not exist yet. When you reach the <strong>Cast To GM_CoinRush</strong> node, you can build the rest of the graph now and add that cast in Step 4, or come back to this graph after Step 4. Either way, the finished graph looks like this:</p>
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/start-end-to-end-mini-game-minigame-coin-pickup.svg" alt="BP_Coin overlap: player check, audio, Niagara burst, score update, and destroy" width="1986" height="486" loading="lazy" decoding="async"><figcaption>The overlap first checks that the Other Actor is the player character. If it is, the coin plays a 3D sound and a Niagara burst, calls Add Score on GM_CoinRush with its own Points value, and destroys itself.</figcaption></figure>
 <p>Place <strong>10 to 15</strong> <code>BP_Coin</code> actors around your arena and across your jump platforms.</p>
 <hr>
-<h2 id="step-5-build-the-umg-hud-and-end-screen-wbp-hud"><a class="heading-anchor" href="#step-5-build-the-umg-hud-and-end-screen-wbp-hud" aria-label="Link to Step 5: Build the UMG HUD &amp; End Screen (WBP_HUD)">#</a>Step 5: Build the UMG HUD &amp; End Screen (<code>WBP_HUD</code>)</h2>
-<ol class="steps-list">
-<li>In <code>CoinRush/UI/</code>, right-click → <strong>User Interface → Widget Blueprint → User Widget</strong>, name it <code>WBP_HUD</code>.</li>
-<li>Add a <strong>Canvas Panel</strong> containing:<ul>
-<li>Top-left <strong>Horizontal Box</strong> with <strong>Text Blocks</strong> <code>Txt_Score</code> and <code>Txt_Best</code> (<strong>Is Variable</strong> checked).</li>
-<li>Top-center <strong>Text Block</strong> <code>Txt_Timer</code> (<strong>Is Variable</strong> checked).</li>
-<li>Center <strong>Overlay</strong> named <code>EndOverlay</code> (<strong>Visibility</strong> = <code>Collapsed</code>) containing a dark background, <code>Txt_Result</code> ("YOU WIN!" / "TIME UP!"), and a <strong>Button</strong> <code>Btn_Restart</code> ("Play Again").</li>
+<h2 id="step-4-build-the-savegame-and-gamemode-sg-coinrush-and-gm-coinrush"><a class="heading-anchor" href="#step-4-build-the-savegame-and-gamemode-sg-coinrush-and-gm-coinrush" aria-label="Link to Step 4: Build the SaveGame &amp; GameMode (SG_CoinRush &amp; GM_CoinRush)">#</a>Step 4: Build the SaveGame &amp; GameMode (<code>SG_CoinRush</code> &amp; <code>GM_CoinRush</code>)</h2>
+<p>First, create the persistent high-score object:</p>
+<ol>
+<li>In <code>CoinRush/Blueprints/</code>, right-click → <strong>Blueprint Class → All Classes → SaveGame</strong>, name it <code>SG_CoinRush</code>. A <a href="../../../api/classes/USaveGame/index.html">SaveGame</a> object is a small container whose variables Unreal writes to a <code>.sav</code> file.</li>
+<li>Add one <strong>Integer</strong> variable <code>BestScore</code> (default <code>0</code>). Compile and Save.</li>
+</ol>
+<p>Next, create the rules manager:</p>
+<ol>
+<li><p>Create a <strong>Blueprint Class → GameModeBase</strong> named <code>GM_CoinRush</code>. The game mode (<a href="../../../api/classes/AGameModeBase/index.html">AGameModeBase</a>) decides which classes the level uses for the player.</p>
+</li>
+<li><p>Click <strong>Class Defaults</strong> in the toolbar. In the <strong>Details</strong> panel, find the <strong>Classes</strong> section and set:</p>
+<ul>
+<li><strong>Default Pawn Class</strong> = <code>BP_ThirdPersonCharacter</code></li>
+<li><strong>Player Controller Class</strong> = <code>BP_ThirdPersonPlayerController</code></li>
+</ul>
+<p>Both settings matter. The pawn is the character you see and move. The Player Controller is the invisible object that receives keyboard, mouse, and gamepad input and passes it to the pawn. In the 5.9 Third Person template, <code>BP_ThirdPersonPlayerController</code> is the class that adds <code>IMC_Default</code> and <code>IMC_MouseLook</code>. A plain <code>GameModeBase</code> uses the basic <code>PlayerController</code> class, which never adds those mapping contexts, so the character would stand still and ignore the mouse. Setting the Player Controller Class fixes that.</p>
+</li>
+<li><p>Add these variables to <code>GM_CoinRush</code>:</p>
+<ul>
+<li><code>Score</code> (<strong>Integer</strong>, default <code>0</code>)</li>
+<li><code>BestScore</code> (<strong>Integer</strong>, default <code>0</code>)</li>
+<li><code>TimeRemaining</code> (<strong>Float</strong>, default <code>60.0</code>)</li>
+<li><code>TotalCoins</code> (<strong>Integer</strong>, default <code>0</code>)</li>
+<li><code>CountdownTimer</code> (<strong>Timer Handle</strong>)</li>
+<li><code>SaveSlotName</code> (<strong>String</strong>, default <code>CoinRushSave</code>)</li>
 </ul>
 </li>
-<li>In <code>WBP_HUD</code>'s <strong>Event Construct</strong>, bind to <code>GM_CoinRush</code>'s <strong>On HUD Updated</strong> and <strong>On Match Ended</strong> dispatchers (never use property polling on Tick for HUD text!).</li>
-<li>Bind <code>Btn_Restart → On Clicked</code> to <strong>Open Level (by Name)</strong> (<code>L_Arena</code>) and reset <strong>Set Input Mode Game Only</strong> + <strong>Show Mouse Cursor = false</strong>.</li>
-<li>In <code>GM_CoinRush</code>'s <strong>Event BeginPlay</strong>, call <strong>Create Widget (<code>WBP_HUD</code>) → Add to Viewport</strong>.</li>
+<li><p>Add two <strong>Event Dispatchers</strong> (the <strong>Event Dispatchers</strong> list is in the <strong>My Blueprint</strong> panel):</p>
+<ul>
+<li><code>OnHUDUpdated</code> (inputs: <code>Score: int</code>, <code>BestScore: int</code>, <code>TimeLeft: float</code>)</li>
+<li><code>OnMatchEnded</code> (inputs: <code>bWon: bool</code>, <code>FinalScore: int</code>, <code>BestScore: int</code>)</li>
+</ul>
+</li>
+</ol>
+<h3 id="the-countdown-tick"><a class="heading-anchor" href="#the-countdown-tick" aria-label="Link to The Countdown Tick">#</a>The Countdown Tick</h3>
+<p>Add a custom event named <code>OnCountdownTick</code>. Every second it subtracts <code>1.0</code> from <code>TimeRemaining</code>, broadcasts <code>OnHUDUpdated</code> with the current <code>Score</code>, <code>BestScore</code>, and <code>TimeRemaining</code>, and calls <code>End Match</code> with <code>bWon = false</code> when the clock reaches zero. Drag <code>Score</code> and <code>BestScore</code> from <strong>My Blueprint</strong> into the graph as <strong>Get</strong> nodes and wire them into the matching pins of <strong>Call On HUD Updated</strong>.</p>
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/start-end-to-end-mini-game-minigame-gamemode-timer.svg" alt="GameMode 1-second countdown timer and end-of-match trigger" width="1332" height="524" loading="lazy" decoding="async"><figcaption>Every second, decrement TimeRemaining, broadcast Score, Best Score, and the new time to the HUD, and end the match cleanly when the clock hits zero.</figcaption></figure>
+<h3 id="ending-the-match-and-saving-the-high-score"><a class="heading-anchor" href="#ending-the-match-and-saving-the-high-score" aria-label="Link to Ending the Match and Saving the High Score">#</a>Ending the Match and Saving the High Score</h3>
+<p>Add a custom event <code>End Match</code> with a <strong>Boolean</strong> input <code>bWon</code>. It stops the countdown, and if <code>Score</code> is higher than <code>BestScore</code>, it copies <code>Score</code> into the game mode's own <code>BestScore</code> and saves it. Either way, it then calls <strong>On Match Ended</strong> so the HUD can show the result.</p>
+<ol class="steps-list">
+<li>From <code>End Match</code>, call <strong>Clear and Invalidate Timer by Handle</strong> and wire the <code>CountdownTimer</code> variable into <strong>Handle</strong>.</li>
+<li>Add an <strong>integer &gt; integer</strong> node. Wire <code>Score</code> into <strong>A</strong> and <code>BestScore</code> into <strong>B</strong>, then wire its result into a <strong>Branch</strong>.</li>
+<li>On <strong>True</strong>: set the game mode's <code>BestScore</code> to <code>Score</code> (drag <code>BestScore</code> in as a <strong>Set</strong>). Then <strong>Create Save Game Object</strong> with <strong>Save Game Class</strong> = <code>SG_CoinRush</code>, <strong>Cast To SG_CoinRush</strong>, and use <strong>Set Best Score</strong> on the cast result with <code>Score</code> as the value.</li>
+<li>Call <strong>Save Game to Slot</strong>. Wire the cast result into <strong>Save Game Object</strong> and the <code>SaveSlotName</code> variable into <strong>Slot Name</strong>. Leave <strong>User Index</strong> at <code>0</code>.</li>
+<li>From the save node, and from the Branch's <strong>False</strong> pin, call <strong>On Match Ended</strong>. Wire <code>bWon</code> from the event, <code>Score</code> into <strong>Final Score</strong>, and <code>BestScore</code> into <strong>Best Score</strong>. Because <code>BestScore</code> was updated on the True path, the HUD receives the new best score.</li>
 </ol>
 
-<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/start-end-to-end-mini-game-minigame-hud-update.svg" alt="Event-driven HUD update from GameMode dispatcher" width="1228" height="534" loading="lazy" decoding="async"><figcaption>Bind WBP_HUD once in Event Construct to GM_CoinRush's OnHUDUpdated dispatcher and format Score, Best Score, and Timer text only when values change.</figcaption></figure>
-<p>Play-test in the editor (<code>Alt + P</code>): collect coins, watch the timer tick down, finish a run, click <strong>Play Again</strong>, and verify your <strong>Best Score</strong> persists even after stopping and restarting PIE.</p>
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/start-end-to-end-mini-game-minigame-save-highscore.svg" alt="End Match: stop the timer, persist a new high score, and broadcast On Match Ended" width="2740" height="680" loading="lazy" decoding="async"><figcaption>End Match clears the countdown timer. When Score beats BestScore, it updates the game mode's BestScore, writes it into an SG_CoinRush object, and saves that object to the slot named by SaveSlotName. Both paths then call On Match Ended with bWon, the final Score, and BestScore.</figcaption></figure>
+<p>The wire from <strong>False</strong> into <strong>Call On Match Ended</strong> joins the wire from the save node. In Blueprint, one execution input can receive several wires, so both paths run the same call.</p>
+<h3 id="adding-score"><a class="heading-anchor" href="#adding-score" aria-label="Link to Adding Score">#</a>Adding Score</h3>
+<p>Create a Function <code>AddScore</code> on <code>GM_CoinRush</code> with one <strong>Integer</strong> input, <code>Points</code>. It adds <code>Points</code> to <code>Score</code>, broadcasts <code>OnHUDUpdated</code> (wire <code>Score</code>, <code>BestScore</code>, and <code>TimeRemaining</code> into it, as in the countdown diagram), and calls <code>End Match</code> with <code>bWon = true</code> if <code>Score &gt;= TotalCoins</code>.</p>
+<p>Finally, open <code>L_Arena</code>, open <strong>Window → World Settings</strong>, and set <strong>GameMode Override</strong> to <code>GM_CoinRush</code>. Press <strong>Play</strong> and check that you can still run, look around, and jump. The match logic that starts the timer and shows the HUD is added in Step 5, after the HUD exists.</p>
+<hr>
+<h2 id="step-5-build-the-umg-hud-and-end-overlay-wbp-hud"><a class="heading-anchor" href="#step-5-build-the-umg-hud-and-end-overlay-wbp-hud" aria-label="Link to Step 5: Build the UMG HUD &amp; End Overlay (WBP_HUD)">#</a>Step 5: Build the UMG HUD &amp; End Overlay (<code>WBP_HUD</code>)</h2>
+<p>This step builds one Widget Blueprint, <code>WBP_HUD</code>. It shows the score, best score, and timer during play, and it contains a hidden <code>EndOverlay</code> panel that appears when the match ends. The <a href="../../../docs/audio-ui/umg-slate/index.html">UMG &amp; Slate UI</a> guide explains the Widget editor in more depth; every click you need is listed here.</p>
+<h3 id="5-1-create-the-widget-and-learn-the-editor"><a class="heading-anchor" href="#5-1-create-the-widget-and-learn-the-editor" aria-label="Link to 5.1 Create the widget and learn the editor">#</a>5.1 Create the widget and learn the editor</h3>
+<ol class="steps-list">
+<li>In <code>CoinRush/UI/</code>, right-click → <strong>User Interface → Widget Blueprint</strong>. In the <strong>Pick Parent Class</strong> window, choose <strong>User Widget</strong>, and name the asset <code>WBP_HUD</code>. Double-click it to open it. <a href="../../../api/classes/UUserWidget/index.html">UUserWidget</a> is the base class of every Widget Blueprint.</li>
+<li>Look at the top-right corner of the editor. Two tabs switch modes: <strong>Designer</strong> (layout) and <strong>Graph</strong> (Blueprint logic). Stay in <strong>Designer</strong> for now.</li>
+<li>The Designer has four panels:<ul>
+<li><strong>Palette</strong> (top-left): every widget you can add, with a search box at the top.</li>
+<li><strong>Hierarchy</strong> (bottom-left): a tree of the widgets you have added and what is inside what.</li>
+<li>The large preview in the middle.</li>
+<li><strong>Details</strong> (right): the properties of the selected widget.</li>
+</ul>
+</li>
+<li>A new Widget Blueprint may start with an empty preview. If the Hierarchy is empty, type <code>Canvas Panel</code> in the Palette search box and drag <strong>Canvas Panel</strong> into the Hierarchy or the preview. A Canvas Panel lets you place children anywhere and anchor them to screen edges.</li>
+</ol>
+
+<h3 id="5-2-add-the-score-best-score-and-timer-text"><a class="heading-anchor" href="#5-2-add-the-score-best-score-and-timer-text" aria-label="Link to 5.2 Add the score, best score, and timer text">#</a>5.2 Add the score, best score, and timer text</h3>
+<ol class="steps-list">
+<li>In the Palette search box, type <code>Horizontal Box</code>. Drag <strong>Horizontal Box</strong> from the <strong>Panel</strong> group onto the <strong>Canvas Panel</strong> in the Hierarchy.</li>
+<li>Type <code>Text</code> in the Palette search. Drag two <strong>Text</strong> widgets from <strong>Common</strong> onto the <strong>Horizontal Box</strong> in the Hierarchy, so they sit side by side.</li>
+<li>Click the first Text in the Hierarchy. At the very top of the <strong>Details</strong> panel there is a name box with a small checkbox labeled <strong>Is Variable</strong> to its right. Rename the widget to <code>Txt_Score</code> and tick <strong>Is Variable</strong>. Do the same for the second Text: name it <code>Txt_Best</code> and tick <strong>Is Variable</strong>. Ticking <strong>Is Variable</strong> makes the widget appear in the Graph as a variable, so Blueprint nodes can change its text.</li>
+<li>With <code>Txt_Score</code> selected, find <strong>Content → Text</strong> in Details and type <code>Score: 0</code>. Set <code>Txt_Best</code> to <code>Best: 0</code>.</li>
+<li>Select the <strong>Horizontal Box</strong>. In Details, under <strong>Slot (Canvas Panel Slot)</strong>, click the <strong>Anchors</strong> dropdown and pick the top-left preset. Set <strong>Position X</strong> and <strong>Position Y</strong> to about <code>24</code>, and tick <strong>Size To Content</strong> so the box grows to fit its text.</li>
+<li>Drag a third <strong>Text</strong> onto the <strong>Canvas Panel</strong>. Name it <code>Txt_Timer</code>, tick <strong>Is Variable</strong>, and set its Text to <code>60s</code>.</li>
+<li>Select <code>Txt_Timer</code>, open <strong>Anchors</strong>, and pick the top-center preset. Set <strong>Alignment</strong> X to <code>0.5</code>, <strong>Position X</strong> to <code>0</code>, and <strong>Position Y</strong> to about <code>24</code>. Alignment <code>0.5</code> puts the middle of the text on the anchor, so it stays centered.</li>
+</ol>
+
+<h3 id="5-3-build-the-end-overlay"><a class="heading-anchor" href="#5-3-build-the-end-overlay" aria-label="Link to 5.3 Build the End Overlay">#</a>5.3 Build the End Overlay</h3>
+<p>The overlay is a dark panel in the middle of the screen. Inside it, a Vertical Box stacks the result text above the button so they do not cover each other.</p>
+<ol class="steps-list">
+<li>Type <code>Overlay</code> in the Palette search and drag <strong>Overlay</strong> from <strong>Panel</strong> onto the <strong>Canvas Panel</strong>. Name it <code>EndOverlay</code> and tick <strong>Is Variable</strong>.</li>
+<li>Select <code>EndOverlay</code>. Set <strong>Anchors</strong> to the center preset, set <strong>Alignment</strong> X and Y to <code>0.5</code>, set <strong>Position X</strong> and <strong>Position Y</strong> to <code>0</code>, and set <strong>Size X</strong> to <code>360</code> and <strong>Size Y</strong> to <code>200</code>.</li>
+<li>In Details, find <strong>Behavior → Visibility</strong> and choose <strong>Collapsed</strong>. Collapsed hides the widget and takes up no space, so the overlay stays invisible until the match ends.</li>
+<li>Drag an <strong>Image</strong> from <strong>Common</strong> onto <code>EndOverlay</code> in the Hierarchy. Name it <code>Img_EndBackground</code>. In its Overlay slot, set <strong>Horizontal Alignment</strong> and <strong>Vertical Alignment</strong> to <strong>Fill</strong>, so it covers the whole panel. Under <strong>Appearance → Brush</strong>, set <strong>Tint</strong> to a dark color and lower the alpha to about <code>0.8</code>.</li>
+<li>Drag a <strong>Vertical Box</strong> from <strong>Panel</strong> onto <code>EndOverlay</code>. Name it <code>EndBox</code>. Set its Overlay slot <strong>Horizontal Alignment</strong> and <strong>Vertical Alignment</strong> to <strong>Center</strong>.</li>
+<li>Drag a <strong>Text</strong> onto <code>EndBox</code>. Name it <code>Txt_Result</code>, tick <strong>Is Variable</strong>, set its Text to <code>YOU WIN!</code>, and make the font larger under <strong>Appearance → Font</strong>.</li>
+<li>Drag a <strong>Button</strong> from <strong>Common</strong> onto <code>EndBox</code>, below <code>Txt_Result</code>. Name it <code>Btn_Restart</code> and tick <strong>Is Variable</strong>. Then drag one more <strong>Text</strong> onto <code>Btn_Restart</code>, so it becomes the button's label, and set its Text to <code>Play Again</code>.</li>
+<li>On both <code>Txt_Result</code> and <code>Btn_Restart</code>, set the Vertical Box slot <strong>Horizontal Alignment</strong> to <strong>Center</strong>, and add a little <strong>Padding</strong> (for example <code>8</code>) so they do not touch.</li>
+<li>Click <strong>Compile</strong> and <strong>Save</strong>.</li>
+</ol>
+
+<p>Your Hierarchy should now look like this:</p>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">Text</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-plaintext">[Canvas Panel]
+├── HorizontalBox
+│   ├── Txt_Score        (Is Variable)
+│   └── Txt_Best         (Is Variable)
+├── Txt_Timer            (Is Variable)
+└── EndOverlay           (Is Variable, Visibility = Collapsed)
+    ├── Img_EndBackground
+    └── EndBox (Vertical Box)
+        ├── Txt_Result   (Is Variable)
+        └── Btn_Restart  (Is Variable)
+            └── Text "Play Again"</code></pre></div>
+<p>To preview the overlay, temporarily set its Visibility to <strong>Visible</strong>, check the layout, then set it back to <strong>Collapsed</strong> and compile.</p>
+<h3 id="5-4-bind-the-hud-to-the-game-mode"><a class="heading-anchor" href="#5-4-bind-the-hud-to-the-game-mode" aria-label="Link to 5.4 Bind the HUD to the game mode">#</a>5.4 Bind the HUD to the game mode</h3>
+<p>Switch to the <strong>Graph</strong> tab (top-right). The widgets you marked <strong>Is Variable</strong> are listed under <strong>Variables</strong>.</p>
+<ol class="steps-list">
+<li>Find <strong>Event Construct</strong>. It runs once when the widget is created. If it is not on the graph, right-click and search for <code>Event Construct</code>.</li>
+<li>From Event Construct, add <strong>Get Game Mode</strong>, then <strong>Cast To GM_CoinRush</strong>.</li>
+<li>Drag from the <strong>As GM Coin Rush</strong> pin and search for <code>Bind Event to On HUD Updated</code>. Drag from the Bind node's output execution pin and add <code>Bind Event to On Match Ended</code>, wiring <strong>As GM Coin Rush</strong> into its <strong>Target</strong> as well.</li>
+<li>Drag from the red <strong>Event</strong> pin of <strong>Bind Event to On HUD Updated</strong> and choose <strong>Add Custom Event</strong>. Name it <code>HandleHUDUpdated</code>. It automatically gets the dispatcher's inputs: <code>Score</code>, <code>Best Score</code>, and <code>Time Left</code>.</li>
+<li>Drag from the <strong>Event</strong> pin of <strong>Bind Event to On Match Ended</strong> and add a custom event named <code>HandleMatchEnded</code>.</li>
+</ol>
+
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/start-end-to-end-mini-game-minigame-hud-bind.svg" alt="WBP_HUD Event Construct binds to the GM_CoinRush dispatchers" width="1138" height="776" loading="lazy" decoding="async"><figcaption>In Event Construct, WBP_HUD gets the game mode, casts it to GM_CoinRush, and binds two custom events to its OnHUDUpdated and OnMatchEnded dispatchers. The HUD then reacts only when the game mode broadcasts a change.</figcaption></figure>
+<h3 id="5-5-update-the-score-best-score-and-timer-text"><a class="heading-anchor" href="#5-5-update-the-score-best-score-and-timer-text" aria-label="Link to 5.5 Update the score, best score, and timer text">#</a>5.5 Update the score, best score, and timer text</h3>
+<p>Continue from <code>HandleHUDUpdated</code>. Each text block gets its own <strong>Format Text</strong> node, so <code>Txt_Score</code> shows only the score and <code>Txt_Best</code> shows only the best score.</p>
+<ol class="steps-list">
+<li>Add a <strong>Format Text</strong> node. Type <code>Score: {S}</code> in its <strong>Format</strong> pin. A pin named <strong>S</strong> appears; wire <code>Score</code> from <code>HandleHUDUpdated</code> into it.</li>
+<li>Drag <code>Txt_Score</code> from <strong>Variables</strong> into the graph as a <strong>Get</strong>. Drag from it and add <strong>Set Text (Text)</strong>. Connect <code>HandleHUDUpdated</code> to this node, and wire the Format Text <strong>Result</strong> into <strong>In Text</strong>.</li>
+<li>Add a second <strong>Format Text</strong> with the format <code>Best: {B}</code>, and wire <code>Best Score</code> into <strong>B</strong>. Add <strong>Set Text (Text)</strong> with <code>Txt_Best</code> as the target, and connect it after the first Set Text.</li>
+<li>Add a third <strong>Format Text</strong> with the format <code>{T}s</code>, and wire <code>Time Left</code> into <strong>T</strong>. Add <strong>Set Text (Text)</strong> with <code>Txt_Timer</code> as the target, and connect it after the second Set Text.</li>
+<li>Compile. If a Set Text node says the target is missing, check that the text block has <strong>Is Variable</strong> ticked in the Designer.</li>
+</ol>
+
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/start-end-to-end-mini-game-minigame-hud-update.svg" alt="Event-driven HUD update from GameMode dispatcher" width="1218" height="664" loading="lazy" decoding="async"><figcaption>HandleHUDUpdated runs whenever GM_CoinRush broadcasts OnHUDUpdated. It writes "Score: {S}" into Txt_Score, "Best: {B}" into Txt_Best, and the remaining seconds into Txt_Timer.</figcaption></figure>
+<h3 id="5-6-show-the-end-overlay"><a class="heading-anchor" href="#5-6-show-the-end-overlay" aria-label="Link to 5.6 Show the end overlay">#</a>5.6 Show the end overlay</h3>
+<p>Continue from <code>HandleMatchEnded</code>. It chooses the result text, shows the overlay, and switches input to the UI so the player can click <strong>Play Again</strong>.</p>
+<ol class="steps-list">
+<li>Right-click and search for <code>Select</code>. A Select node picks one value based on an index. Wire <code>bWon</code> into its <strong>Index</strong> pin (if the index is not a Boolean, right-click the node, or change the option pins, until it is). Type <code>TIME'S UP</code> in the <strong>False</strong> option and <code>YOU WIN!</code> in the <strong>True</strong> option. If the option pins are wildcards, connecting one to a Text pin turns them into Text.</li>
+<li>Add <strong>Set Text (Text)</strong> with <code>Txt_Result</code> as the target, connect <code>HandleMatchEnded</code> to it, and wire the Select <strong>Return Value</strong> into <strong>In Text</strong>.</li>
+<li>Drag <code>Txt_Best</code> in as a Get and add <strong>Set Text (Text)</strong>. Use a <strong>Format Text</strong> with <code>Best: {B}</code> fed by <code>Best Score</code>, so the best score shown at the end includes a new record.</li>
+<li>Drag <code>EndOverlay</code> in as a Get, add <strong>Set Visibility</strong>, connect it next, and set <strong>In Visibility</strong> to <strong>Visible</strong>.</li>
+<li>Add <strong>Get Owning Player</strong>, then <strong>Set Input Mode UI Only</strong>. Wire the owning player into <strong>Player Controller</strong> and <code>self</code> into <strong>In Widget to Focus</strong> (drag from the pin and choose <strong>Get a reference to self</strong> if needed). This sends mouse and keyboard input to the widget instead of the character.</li>
+<li>Drag from <strong>Get Owning Player</strong> again and add <strong>Set Show Mouse Cursor</strong>. Tick <strong>Show Mouse Cursor</strong> so it is true.</li>
+</ol>
+
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/start-end-to-end-mini-game-minigame-match-ended.svg" alt="WBP_HUD HandleMatchEnded: result text, show EndOverlay, UI input, mouse cursor" width="1814" height="672" loading="lazy" decoding="async"><figcaption>When the match ends, the HUD picks "YOU WIN!" or "TIME'S UP" with a Select driven by bWon, writes it into Txt_Result, refreshes Txt_Best, shows EndOverlay, switches to UI Only input, and shows the mouse cursor.</figcaption></figure>
+<h3 id="5-7-make-the-play-again-button-restart-the-match"><a class="heading-anchor" href="#5-7-make-the-play-again-button-restart-the-match" aria-label="Link to 5.7 Make the Play Again button restart the match">#</a>5.7 Make the Play Again button restart the match</h3>
+<ol class="steps-list">
+<li>Switch back to the <strong>Designer</strong> tab and select <code>Btn_Restart</code> in the Hierarchy.</li>
+<li>Scroll to the bottom of the <strong>Details</strong> panel to the <strong>Events</strong> section, and click the green <strong>+</strong> next to <strong>On Clicked</strong>. The editor jumps to the Graph and creates an <strong>On Clicked (Btn_Restart)</strong> event.</li>
+<li>From that event, add <strong>Set Input Mode Game Only</strong>, with <strong>Get Owning Player</strong> wired into <strong>Player Controller</strong>.</li>
+<li>Add <strong>Set Show Mouse Cursor</strong> on the owning player, and leave <strong>Show Mouse Cursor</strong> unticked (false).</li>
+<li>Add <strong>Get Current Level Name</strong>, then <strong>Open Level (by Name)</strong>, and wire the level name into <strong>Level Name</strong>. Reloading the level starts a fresh match: the score resets, the timer starts again, and the overlay starts Collapsed.</li>
+</ol>
+
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/start-end-to-end-mini-game-minigame-restart.svg" alt="Btn_Restart On Clicked restores game input and reloads the current level" width="1320" height="348" loading="lazy" decoding="async"><figcaption>Clicking Play Again returns input to the game, hides the mouse cursor, and reopens the current level to start a new match.</figcaption></figure>
+<p>Compile and Save <code>WBP_HUD</code>.</p>
+<h3 id="5-8-start-the-match-from-the-gamemode"><a class="heading-anchor" href="#5-8-start-the-match-from-the-gamemode" aria-label="Link to 5.8 Start the match from the GameMode">#</a>5.8 Start the match from the GameMode</h3>
+<p>Now that <code>BP_Coin</code> and <code>WBP_HUD</code> both exist, open <code>GM_CoinRush</code> and build <strong>Event BeginPlay</strong>. The order matters: the HUD must be created and added to the viewport before the first <code>OnHUDUpdated</code> broadcast, because the widget binds to the dispatcher in its Event Construct. A broadcast sent before that reaches nobody, and the HUD would keep its placeholder text until the next tick.</p>
+<ol class="steps-list">
+<li>From <strong>Event BeginPlay</strong>, call <strong>Does Save Game Exist</strong> and wire <code>SaveSlotName</code> into <strong>Slot Name</strong>. Connect the <strong>Return Value</strong> to a <strong>Branch</strong>.</li>
+<li>On <strong>True</strong>, call <strong>Load Game from Slot</strong> (again with <code>SaveSlotName</code>), <strong>Cast To SG_CoinRush</strong>, and set the game mode's <code>BestScore</code> from the loaded object's <strong>Best Score</strong>. On <strong>False</strong>, leave <code>BestScore</code> at <code>0</code>.</li>
+<li>Call <strong>Get All Actors Of Class</strong> with <strong>Actor Class</strong> = <code>BP_Coin</code>. Connect <strong>Out Actors</strong> to a <strong>Length</strong> node, and set <code>TotalCoins</code> to that length.</li>
+<li>Call <strong>Create Widget</strong> with <strong>Class</strong> = <code>WBP_HUD</code>, then <strong>Add to Viewport</strong> on its <strong>Return Value</strong>.</li>
+<li>Call <strong>On HUD Updated</strong> with <code>Score</code>, <code>BestScore</code>, and <code>TimeRemaining</code>.</li>
+<li>Call <strong>Set Timer by Event</strong>. Drag from its <strong>Event</strong> pin, choose the red delegate pin of <code>OnCountdownTick</code>, set <strong>Time</strong> to <code>1.0</code>, and tick <strong>Looping</strong>. Store the <strong>Return Value</strong> in <code>CountdownTimer</code>.</li>
+</ol>
+
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/start-end-to-end-mini-game-minigame-gamemode-beginplay.svg" alt="GM_CoinRush BeginPlay, part 1: load the best score and count the coins" width="2248" height="412" loading="lazy" decoding="async"><figcaption>BeginPlay checks whether the save slot named by SaveSlotName exists. If it does, it loads the slot, casts it to SG_CoinRush, and copies its Best Score into the game mode. It then counts the BP_Coin actors in the level and stores the count in TotalCoins.</figcaption></figure>
+<p>Then continue from <strong>SET Total Coins</strong>:</p>
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/start-end-to-end-mini-game-minigame-gamemode-beginplay-hud.svg" alt="GM_CoinRush BeginPlay, part 2: create the HUD, broadcast the first update, start the timer" width="1638" height="614" loading="lazy" decoding="async"><figcaption>After the coins are counted, BeginPlay creates WBP_HUD and adds it to the viewport, which runs the widget's Event Construct and binds it to the dispatchers. Only then does it broadcast the first OnHUDUpdated, and finally it starts the 1-second looping countdown and stores the timer handle.</figcaption></figure>
+<p>If <code>BP_Coin</code> was left unfinished in Step 3, open it now and make sure its <strong>Cast To GM_CoinRush</strong> and <strong>Add Score</strong> nodes are wired as shown in the Step 3 diagram.</p>
+<p>Play-test in the editor (<code>Alt + P</code>): run and jump to collect coins, watch the score and timer change, finish a run, check that the end overlay appears with the mouse cursor, click <strong>Play Again</strong>, and verify your <strong>Best Score</strong> persists even after stopping and restarting PIE.</p>
 <hr>
 <h2 id="step-6-package-and-test-your-standalone-build"><a class="heading-anchor" href="#step-6-package-and-test-your-standalone-build" aria-label="Link to Step 6: Package &amp; Test Your Standalone Build">#</a>Step 6: Package &amp; Test Your Standalone Build</h2>
 <ol class="steps-list">
@@ -508,7 +638,7 @@
 <li>Open <strong>Project Settings → Project → Description</strong> and fill in <strong>Project Name</strong> (<code>Coin Rush</code>) and <strong>Project Version</strong> (<code>1.0.0</code>).</li>
 <li>In the main toolbar, click <strong>Platforms → Windows → Package Project</strong> and pick an empty output folder (e.g., <code>C:\Builds\CoinRush\</code>).</li>
 <li>Watch the <strong>Output Log</strong> until you see <code>BUILD SUCCESSFUL</code>.</li>
-<li>Open <code>C:\Builds\CoinRush\Windows\</code> and double-click <strong><code>CoinRush.exe</code></strong>. Play a full round, close the executable, relaunch it, and verify your saved <code>BestScore</code> is still there under <code>Saved/SaveGames/CoinRushSave.sav</code>.</li>
+<li>Open <code>C:\Builds\CoinRush\Windows\</code> and double-click <strong><code>CoinRush.exe</code></strong>. Play a full round, close the executable, and relaunch it. Your saved <code>BestScore</code> should still be there. A Development package writes its save file to <code>C:\Builds\CoinRush\Windows\CoinRush\Saved\SaveGames\CoinRushSave.sav</code>.</li>
 </ol>
 
 <div class="callout note" role="note"><span class="callout-title">Shipping checklist</span>
@@ -547,7 +677,7 @@
   <path d="M8 5h13" />
   <path d="M8 12h13" />
   <path d="M8 19h13" /></svg> On this page</div>
-  <ul class="toc-list"><li class="toc-h2"><a href="#what-you-will-build" data-toc-link="what-you-will-build">What You Will Build</a></li><li class="toc-h2"><a href="#step-1-project-setup-and-folder-structure" data-toc-link="step-1-project-setup-and-folder-structure">Step 1: Project Setup &amp; Folder Structure</a></li><li class="toc-h2"><a href="#step-2-verify-enhanced-input-and-third-person-character" data-toc-link="step-2-verify-enhanced-input-and-third-person-character">Step 2: Verify Enhanced Input &amp; Third-Person Character</a></li><li class="toc-h2"><a href="#step-3-build-the-savegame-and-gamemode-sg-coinrush-and-gm-coinrush" data-toc-link="step-3-build-the-savegame-and-gamemode-sg-coinrush-and-gm-coinrush">Step 3: Build the SaveGame &amp; GameMode (SG_CoinRush &amp; GM_CoinRush)</a></li><li class="toc-h3"><a href="#gamemode-logic-load-best-score-count-coins-and-run-1-second-timer" data-toc-link="gamemode-logic-load-best-score-count-coins-and-run-1-second-timer">GameMode Logic: Load Best Score, Count Coins &amp; Run 1-Second Timer</a></li><li class="toc-h3"><a href="#updating-high-score-in-end-match" data-toc-link="updating-high-score-in-end-match">Updating High Score in End Match</a></li><li class="toc-h2"><a href="#step-4-build-the-collectible-pickup-bp-coin" data-toc-link="step-4-build-the-collectible-pickup-bp-coin">Step 4: Build the Collectible Pickup (BP_Coin)</a></li><li class="toc-h2"><a href="#step-5-build-the-umg-hud-and-end-screen-wbp-hud" data-toc-link="step-5-build-the-umg-hud-and-end-screen-wbp-hud">Step 5: Build the UMG HUD &amp; End Screen (WBP_HUD)</a></li><li class="toc-h2"><a href="#step-6-package-and-test-your-standalone-build" data-toc-link="step-6-package-and-test-your-standalone-build">Step 6: Package &amp; Test Your Standalone Build</a></li><li class="toc-h2"><a href="#where-to-go-next" data-toc-link="where-to-go-next">Where to Go Next</a></li></ul>
+  <ul class="toc-list"><li class="toc-h2"><a href="#what-you-will-build" data-toc-link="what-you-will-build">What You Will Build</a></li><li class="toc-h2"><a href="#step-1-project-setup-and-folder-structure" data-toc-link="step-1-project-setup-and-folder-structure">Step 1: Project Setup &amp; Folder Structure</a></li><li class="toc-h2"><a href="#step-2-verify-enhanced-input-and-third-person-character" data-toc-link="step-2-verify-enhanced-input-and-third-person-character">Step 2: Verify Enhanced Input &amp; Third-Person Character</a></li><li class="toc-h2"><a href="#step-3-create-the-coin-bp-coin" data-toc-link="step-3-create-the-coin-bp-coin">Step 3: Create the Coin (BP_Coin)</a></li><li class="toc-h2"><a href="#step-4-build-the-savegame-and-gamemode-sg-coinrush-and-gm-coinrush" data-toc-link="step-4-build-the-savegame-and-gamemode-sg-coinrush-and-gm-coinrush">Step 4: Build the SaveGame &amp; GameMode (SG_CoinRush &amp; GM_CoinRush)</a></li><li class="toc-h3"><a href="#the-countdown-tick" data-toc-link="the-countdown-tick">The Countdown Tick</a></li><li class="toc-h3"><a href="#ending-the-match-and-saving-the-high-score" data-toc-link="ending-the-match-and-saving-the-high-score">Ending the Match and Saving the High Score</a></li><li class="toc-h3"><a href="#adding-score" data-toc-link="adding-score">Adding Score</a></li><li class="toc-h2"><a href="#step-5-build-the-umg-hud-and-end-overlay-wbp-hud" data-toc-link="step-5-build-the-umg-hud-and-end-overlay-wbp-hud">Step 5: Build the UMG HUD &amp; End Overlay (WBP_HUD)</a></li><li class="toc-h3"><a href="#5-1-create-the-widget-and-learn-the-editor" data-toc-link="5-1-create-the-widget-and-learn-the-editor">5.1 Create the widget and learn the editor</a></li><li class="toc-h3"><a href="#5-2-add-the-score-best-score-and-timer-text" data-toc-link="5-2-add-the-score-best-score-and-timer-text">5.2 Add the score, best score, and timer text</a></li><li class="toc-h3"><a href="#5-3-build-the-end-overlay" data-toc-link="5-3-build-the-end-overlay">5.3 Build the End Overlay</a></li><li class="toc-h3"><a href="#5-4-bind-the-hud-to-the-game-mode" data-toc-link="5-4-bind-the-hud-to-the-game-mode">5.4 Bind the HUD to the game mode</a></li><li class="toc-h3"><a href="#5-5-update-the-score-best-score-and-timer-text" data-toc-link="5-5-update-the-score-best-score-and-timer-text">5.5 Update the score, best score, and timer text</a></li><li class="toc-h3"><a href="#5-6-show-the-end-overlay" data-toc-link="5-6-show-the-end-overlay">5.6 Show the end overlay</a></li><li class="toc-h3"><a href="#5-7-make-the-play-again-button-restart-the-match" data-toc-link="5-7-make-the-play-again-button-restart-the-match">5.7 Make the Play Again button restart the match</a></li><li class="toc-h3"><a href="#5-8-start-the-match-from-the-gamemode" data-toc-link="5-8-start-the-match-from-the-gamemode">5.8 Start the match from the GameMode</a></li><li class="toc-h2"><a href="#step-6-package-and-test-your-standalone-build" data-toc-link="step-6-package-and-test-your-standalone-build">Step 6: Package &amp; Test Your Standalone Build</a></li><li class="toc-h2"><a href="#where-to-go-next" data-toc-link="where-to-go-next">Where to Go Next</a></li></ul>
   <div class="toc-progress">
     <strong>Reading progress</strong>
     <span id="toc-progress-label">0%</span>
