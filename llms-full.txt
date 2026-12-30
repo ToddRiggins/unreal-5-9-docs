@@ -3725,7 +3725,7 @@ Follow this exact sequence in the Unreal Engine 5.9 Editor—this is the **C++ B
    - Drop a **Size Box** (`Min Desired Width = 230`) → **Vertical Box** inside the Border.
    - Add three **Horizontal Box** rows for Score, Level, and Lines. Inside each row: a static label `TextBlock`, a **Spacer** with Slot Size = **Fill**, and a value `TextBlock` named **exactly** `ScoreText`, `LevelText`, and `LinesText`.
    - Add a **Spacer** (`0 × 18`), a `"NEXT PIECE"` label, and a **Size Box** (`Width Override = 136`, `Height Override = 136`) containing a **Uniform Grid Panel** named **`NextPieceGrid`** with **Slot Padding = 2**.
-4. **Verify the widget names:** Select each `BindWidget` widget (`ScoreText`, `LevelText`, `LinesText`, `NextPieceGrid`) and confirm its name at the top of the Details panel matches the C++ property exactly. `BindWidget` matches by **Widget Name** in the WidgetTree, so checking **Is Variable** is not required for the C++ binding. A widget bound to a C++ `BindWidget` property can be referenced in Blueprint graphs only when that C++ property is exposed to Blueprints, as `ScoreText` is in Section 6.2. Click **Compile**—if a name is misspelled, UMG immediately tells you which `BindWidget` property is missing!
+4. **Verify the widget names:** Select each `BindWidget` widget (`ScoreText`, `LevelText`, `LinesText`, `NextPieceGrid`) and confirm its name at the top of the Details panel matches the C++ property exactly. `BindWidget` matches by **Widget Name** in the WidgetTree, so checking **Is Variable** is not required for the C++ binding. A widget bound to a C++ `BindWidget` property can be referenced in Blueprint graphs only when that C++ property is exposed to Blueprints, as `ScoreText` is in Section 6.3. Click **Compile**—if a name is misspelled, UMG immediately tells you which `BindWidget` property is missing!
 5. Repeat for `WBP_TetrisMenu` (parent class `TetrisMenuWidget`): add the full-screen stretch `UBorder` backdrop (Anchors preset = **Full Screen**, all Offsets = `0`), then a centered modal `UBorder` (Anchors = **Center**, Alignment = `0.5, 0.5`, **Size To Content** = true), and name the texts and buttons `MenuTitleText`, `FinalScoreText`, `PlayButton`, `ResumeButton`, `RestartButton`, and `QuitButton`. Give each button a child `UTextBlock` with clear labels (*Play*, *Resume*, *Restart*, *Quit*).
 6. **Give the menu buttons high-contrast colors.** A new `UButton` uses Unreal's default light-grey style, and a new `UTextBlock` uses white text, so the white labels are hard to read on the grey buttons. Restyle each of the four buttons:
    - Select `PlayButton` in the Hierarchy. In **Details → Appearance**, expand **Style**, then expand **Normal** and click its **Tint** color swatch. Set the color to a dark blue, for example `(R=0.10, G=0.22, B=0.46)`, and click **OK**.
@@ -3761,6 +3761,7 @@ class TETRIS59_API UTetrisHUDWidget : public UUserWidget
     GENERATED_BODY()
 
 public:
+    UFUNCTION(BlueprintCallable, Category = "Tetris|UI")
     void BindToBoard(ATetrisBoard* InBoard);
 
 protected:
@@ -4003,11 +4004,167 @@ The C++ `Board` and `HUDWidget` members of `ATetrisPlayerController` are private
 1. In `BP_TetrisPlayerController`, open the **Event Graph** and, in the **My Blueprint** panel, click **+** next to **Variables**. Name the variable `BoardRef`, and in **Details** set its type to **Tetris Board** (Object Reference).
 2. Add a second variable named `HUDWidgetRef` of type **WBP_TetrisHUD** (Object Reference). Do not name it `HUDWidget`: that name belongs to the private C++ member, and the Blueprint compiler reports *"Found a member variable with a conflicting name (HUDWidget)"* and uses the C++ member instead.
 
-### 6.1 The `WBP_TetrisHUD` Score Event
+### 6.1 Creating & Binding `WBP_TetrisHUD` in Blueprints
 
-Start with the widget, because the Player Controller graph in Section 6.3 calls an event that lives here. The Blueprint version of the HUD setup uses two graphs. The Player Controller creates the HUD and listens for score changes, and `WBP_TetrisHUD` writes the new score into its own `ScoreText`. The split is needed because `ScoreText` lives inside `WBP_TetrisHUD`: a graph that starts at **Event BeginPlay** in `BP_TetrisPlayerController` cannot read it directly.
+The simplest way to give the Blueprint HUD the same behavior as the C++ HUD is to let the widget's own C++ code do the updating. `UTetrisHUDWidget::BindToBoard()` subscribes the HUD to the board's `OnScoreChanged` and `OnNextPieceChanged` events, so the score, level, lines, and Next Piece grid all update, including when a new game starts after a restart. It is marked `BlueprintCallable`, so the Player Controller graph can call it.
 
-Open `WBP_TetrisHUD`, switch to the **Graph** view, and add a custom event named `UpdateScoreText`. In **Details → Inputs**, add one Integer input named `New Score`, then build this graph:
+In the **Event Graph** of `BP_TetrisPlayerController`, find **Event BeginPlay**. A new child Blueprint already contains it, drawn faded until it is used. Build the chain from its output pin. The C++ `BeginPlay()` of `ATetrisPlayerController` still runs before this event, so the camera, the `IMC_Tetris` mapping context, and the menu are set up as before.
+
+```blueprint
+{
+  "id": "tetris-bp-umg-hud",
+  "graph": "Event Graph (BP_TetrisPlayerController)",
+  "gapX": 58,
+  "rowGap": 42,
+  "title": "Event BeginPlay finds the TetrisBoard and stores it in BoardRef, creates WBP_TetrisHUD, stores it in HUDWidgetRef, adds it to the viewport, and calls Bind To Board with BoardRef",
+  "caption": "Player Controller graph: Event BeginPlay -> Get Actor Of Class (TetrisBoard) -> Set BoardRef -> Create Widget (WBP_TetrisHUD) -> Set HUDWidgetRef -> Add to Viewport -> Bind To Board, with HUDWidgetRef as the Target and BoardRef as the In Board input.",
+  "nodes": [
+    {"id":"bp","type":"event","title":"Event BeginPlay","col":0,"row":0,"outputs":["exec"]},
+    {"id":"gac","type":"function","title":"Get Actor Of Class","col":2,"row":0,"inputs":["exec","class:Actor Class=TetrisBoard"],"outputs":["exec","actor:Return Value"]},
+    {"id":"setb","type":"set","title":"BoardRef","col":3,"row":0,"inputs":["exec","actor:BoardRef"],"outputs":["exec"]},
+    {"id":"cw","type":"function","title":"Create WBP_TetrisHUD Widget","col":4,"row":0,"inputs":["exec","class:Class=WBP_TetrisHUD","object:Owning Player"],"outputs":["exec","object:Return Value"]},
+    {"id":"getpc","type":"pure","title":"Get Player Controller","col":4,"row":1,"inputs":["int:Player Index=0"],"outputs":["object:Return Value"]},
+    {"id":"sethud","type":"set","title":"HUDWidgetRef","col":5,"row":0,"inputs":["exec","object:HUDWidgetRef"],"outputs":["exec","object:Output_Get"]},
+    {"id":"atv","type":"function","title":"Add to Viewport","col":6,"row":0,"inputs":["exec","object:Target","int:ZOrder=0"],"outputs":["exec"]},
+    {"id":"bind","type":"function","title":"Bind To Board","subtitle":"Target is Tetris HUD Widget","col":7,"row":0,"inputs":["exec","object:Target","actor:In Board"],"outputs":["exec"]},
+    {"id":"gethud","type":"get","title":"HUDWidgetRef","col":6,"row":2,"outputs":["object:HUDWidgetRef"]},
+    {"id":"getb","type":"get","title":"BoardRef","col":7,"row":2,"outputs":["actor:BoardRef"]}
+  ],
+  "links": [
+    "bp.then -> gac.exec",
+    "gac.then -> setb.exec",
+    "gac.returnvalue -> setb.boardref",
+    "setb.then -> cw.exec",
+    "getpc.returnvalue -> cw.owningplayer",
+    "cw.then -> sethud.exec",
+    "cw.returnvalue -> sethud.hudwidgetref",
+    "sethud.then -> atv.exec",
+    "sethud.outputget -> atv.target",
+    "atv.then -> bind.exec",
+    "gethud.hudwidgetref -> bind.target",
+    "getb.boardref -> bind.inboard"
+  ]
+}
+```
+
+1. **Get Actor Of Class**: right-click an empty spot, search for `Get Actor Of Class`, and set **Actor Class** to `TetrisBoard`. Because the class pin says `TetrisBoard`, the **Return Value** pin is already a `TetrisBoard` reference, so connect it straight to **Set BoardRef**. No Cast node is needed.
+2. **Create Widget**: drag from **Set BoardRef**'s output pin and choose **Create Widget**. Set **Class** to `WBP_TetrisHUD`. Connect **Get Player Controller** (Player Index `0`) to **Owning Player**.
+3. Drag from the widget's **Return Value** and choose **Set HUDWidgetRef**. Drag from the setter's output pin and choose **Add to Viewport**, leaving **ZOrder** at `0`.
+4. Drag from **Add to Viewport**'s output pin and choose **Bind To Board**. Connect a **Get HUDWidgetRef** node to its **Target** pin and a **Get BoardRef** node to its **In Board** pin.
+5. Click **Compile** and **Save**.
+
+### 6.2 Enhanced Input → Tetris Actions in Blueprints
+
+Still in the **Event Graph** of `BP_TetrisPlayerController`, right-click and add the **EnhancedInputAction** events for all six actions. For each function call, connect a **Get BoardRef** node to the **Target** pin. `BoardRef` is filled in by the **Event BeginPlay** graph in Section 6.1, which runs before any key can be pressed, because `ATetrisBoard` is placed in `L_Tetris`.
+
+```blueprint
+{
+  "id": "tetris-bp-input",
+  "graph": "Event Graph (BP_TetrisPlayerController)",
+  "gapX": 62,
+  "rowGap": 34,
+  "title": "Enhanced Input actions IA_MoveLeft, IA_MoveRight, IA_Rotate, and IA_HardDrop calling BlueprintCallable C++ methods on ATetrisBoard",
+  "caption": "Move, rotate, and hard drop: each Started pin calls the matching BlueprintCallable function on BoardRef. IA_MoveLeft passes Delta Col -1 and IA_MoveRight passes Delta Col 1.",
+  "nodes": [
+    {"id":"ml","type":"event","title":"EnhancedInputAction IA_MoveLeft","col":0,"row":0,"outputs":["exec:Started"]},
+    {"id":"getb1","type":"get","title":"BoardRef","col":0,"row":1,"outputs":["actor:BoardRef"]},
+    {"id":"mr","type":"event","title":"EnhancedInputAction IA_MoveRight","col":0,"row":2,"outputs":["exec:Started"]},
+    {"id":"getb4","type":"get","title":"BoardRef","col":0,"row":3,"outputs":["actor:BoardRef"]},
+    {"id":"rot","type":"event","title":"EnhancedInputAction IA_Rotate","col":0,"row":4,"outputs":["exec:Started"]},
+    {"id":"getb2","type":"get","title":"BoardRef","col":0,"row":5,"outputs":["actor:BoardRef"]},
+    {"id":"hd","type":"event","title":"EnhancedInputAction IA_HardDrop","col":0,"row":6,"outputs":["exec:Started"]},
+    {"id":"getb3","type":"get","title":"BoardRef","col":0,"row":7,"outputs":["actor:BoardRef"]},
+    {"id":"callml","type":"function","title":"Try Move Horizontal","subtitle":"Target is Tetris Board","col":1,"row":0,"inputs":["exec","actor:Target","int:Delta Col=-1"],"outputs":["exec","bool:Return Value"]},
+    {"id":"callmr","type":"function","title":"Try Move Horizontal","subtitle":"Target is Tetris Board","col":1,"row":2,"inputs":["exec","actor:Target","int:Delta Col=1"],"outputs":["exec","bool:Return Value"]},
+    {"id":"callrot","type":"function","title":"Try Rotate Clockwise","subtitle":"Target is Tetris Board","col":1,"row":4,"inputs":["exec","actor:Target"],"outputs":["exec","bool:Return Value"]},
+    {"id":"callhd","type":"function","title":"Hard Drop","subtitle":"Target is Tetris Board","col":1,"row":6,"inputs":["exec","actor:Target"],"outputs":["exec"]}
+  ],
+  "links": [
+    "ml.started -> callml.exec",
+    "getb1.boardref -> callml.target",
+    "mr.started -> callmr.exec",
+    "getb4.boardref -> callmr.target",
+    "rot.started -> callrot.exec",
+    "getb2.boardref -> callrot.target",
+    "hd.started -> callhd.exec",
+    "getb3.boardref -> callhd.target"
+  ]
+}
+```
+
+| Action | Event pin | Call on `BoardRef` | Setting |
+| --- | --- | --- | --- |
+| `IA_MoveLeft` | **Started** | **Try Move Horizontal** | **Delta Col** = `-1` |
+| `IA_MoveRight` | **Started** | **Try Move Horizontal** | **Delta Col** = `1` |
+| `IA_Rotate` | **Started** | **Try Rotate Clockwise** | none |
+| `IA_HardDrop` | **Started** | **Hard Drop** | none |
+
+**Soft drop.** `IA_SoftDrop` turns soft drop on while the key is held and off when it is released. Connect **Started** to **Set Soft Dropping** with **b Enabled** checked, and connect both **Completed** and **Canceled** to a second **Set Soft Dropping** with **b Enabled** unchecked. Do not use **Triggered**, which fires every frame (see the note at the end of Section 4).
+
+```blueprint
+{
+  "id": "tetris-bp-input-softdrop",
+  "graph": "Event Graph (BP_TetrisPlayerController)",
+  "gapX": 62,
+  "rowGap": 34,
+  "title": "EnhancedInputAction IA_SoftDrop turns soft drop on from Started and off from Completed and Canceled",
+  "caption": "Soft drop: Started calls Set Soft Dropping with b Enabled checked. Completed and Canceled both call a second Set Soft Dropping with b Enabled unchecked.",
+  "nodes": [
+    {"id":"sd","type":"event","title":"EnhancedInputAction IA_SoftDrop","col":0,"row":0,"outputs":["exec:Started","exec:Completed","exec:Canceled"]},
+    {"id":"on","type":"function","title":"Set Soft Dropping","subtitle":"Target is Tetris Board","col":1,"row":0,"inputs":["exec","actor:Target","bool:b Enabled=true"],"outputs":["exec"]},
+    {"id":"getb1","type":"get","title":"BoardRef","col":1,"row":1,"outputs":["actor:BoardRef"]},
+    {"id":"off","type":"function","title":"Set Soft Dropping","subtitle":"Target is Tetris Board","col":1,"row":2,"inputs":["exec","actor:Target","bool:b Enabled=false"],"outputs":["exec"]},
+    {"id":"getb2","type":"get","title":"BoardRef","col":1,"row":3,"outputs":["actor:BoardRef"]}
+  ],
+  "links": [
+    "sd.started -> on.exec",
+    "getb1.boardref -> on.target",
+    "sd.completed -> off.exec",
+    "sd.canceled -> off.exec",
+    "getb2.boardref -> off.target"
+  ]
+}
+```
+
+**Pause.** `IA_Pause` toggles between playing and paused, just like `HandleTogglePause()` in C++. From **Started**, call **Get Match State** on `BoardRef` and connect its result to a **Switch on ETetrisMatchState** node. From the **Playing** pin, call **Set Paused State** with **b New Paused** checked. From the **Paused** pin, call **Set Paused State** with **b New Paused** unchecked. Leave the **Title** and **GameOver** pins unconnected, so the pause key does nothing on those screens.
+
+```blueprint
+{
+  "id": "tetris-bp-input-pause",
+  "graph": "Event Graph (BP_TetrisPlayerController)",
+  "gapX": 62,
+  "rowGap": 34,
+  "title": "EnhancedInputAction IA_Pause switches on the board match state, pausing while Playing and resuming while Paused",
+  "caption": "Pause toggle: Started runs Switch on ETetrisMatchState with Get Match State from BoardRef. Playing calls Set Paused State (true), Paused calls Set Paused State (false), and Title and GameOver do nothing.",
+  "nodes": [
+    {"id":"pz","type":"event","title":"EnhancedInputAction IA_Pause","col":0,"row":0,"outputs":["exec:Started"]},
+    {"id":"sw","type":"flow","title":"Switch on ETetrisMatchState","col":1,"row":0,"inputs":["exec","enum:Selection"],"outputs":["exec:Title","exec:Playing","exec:Paused","exec:GameOver"]},
+    {"id":"gms","type":"pure","title":"Get Match State","subtitle":"Target is Tetris Board","col":1,"row":2,"inputs":["actor:Target"],"outputs":["enum:Return Value"]},
+    {"id":"getb0","type":"get","title":"BoardRef","col":0,"row":2,"outputs":["actor:BoardRef"]},
+    {"id":"pause","type":"function","title":"Set Paused State","subtitle":"Target is Tetris Board","col":2,"row":1,"inputs":["exec","actor:Target","bool:b New Paused=true"],"outputs":["exec"]},
+    {"id":"resume","type":"function","title":"Set Paused State","subtitle":"Target is Tetris Board","col":2,"row":3,"inputs":["exec","actor:Target","bool:b New Paused=false"],"outputs":["exec"]},
+    {"id":"getb1","type":"get","title":"BoardRef","col":2,"row":2,"outputs":["actor:BoardRef"]},
+    {"id":"getb2","type":"get","title":"BoardRef","col":2,"row":4,"outputs":["actor:BoardRef"]}
+  ],
+  "links": [
+    "pz.started -> sw.exec",
+    "getb0.boardref -> gms.target",
+    "gms.returnvalue -> sw.selection",
+    "sw.playing -> pause.exec",
+    "sw.paused -> resume.exec",
+    "getb1.boardref -> pause.target",
+    "getb2.boardref -> resume.target"
+  ]
+}
+```
+
+Click **Compile** and **Save**, then press **Play** and click **Play** on the title screen. Left and Right move the piece one column, Up rotates, Space hard drops, holding Down soft drops at a steady speed, and **P** pauses and resumes. The HUD's score, level, lines, and Next Piece grid follow the board.
+
+### 6.3 Example: Updating `ScoreText` from a Blueprint Event
+
+The HUD in Section 6.1 already updates every value. This short example shows the other common pattern: listening to a board event in the Player Controller and forwarding it to a custom event inside the widget. It only changes `ScoreText`, and it writes the same value that `BindToBoard()` writes, so you can add it without changing how the game plays.
+
+**The widget event.** Open `WBP_TetrisHUD`, switch to the **Graph** view, and add a custom event named `UpdateScoreText`. In **Details → Inputs**, add one Integer input named `New Score`, then build this graph:
 
 ```blueprint
 {
@@ -4038,249 +4195,38 @@ Drag `ScoreText` from the **My Blueprint** panel into the graph to create its Ge
 UPROPERTY(BlueprintReadOnly, meta = (BindWidget)) TObjectPtr<UTextBlock> ScoreText;
 ```
 
-`BindWidget` by itself only connects the Designer widget to the C++ pointer; it does not expose that pointer to Blueprint graphs. `BlueprintReadOnly` makes `ScoreText` readable inside `WBP_TetrisHUD` and its child Widget Blueprints. Checking **Is Variable** on `ScoreText` in the Designer does not change this, because a widget bound to a C++ `BindWidget` property does not get a separate Blueprint variable.
+`BindWidget` by itself only connects the Designer widget to the C++ pointer; it does not expose that pointer to Blueprint graphs. `BlueprintReadOnly` makes `ScoreText` readable inside `WBP_TetrisHUD` and its child Widget Blueprints. Checking **Is Variable** on `ScoreText` in the Designer does not change this, because a widget bound to a C++ `BindWidget` property does not get a separate Blueprint variable. Click **Compile** and **Save**.
 
-When `WBP_TetrisHUD` is constructed, its C++ `NativeConstruct()` sets `ScoreText`, `LevelText`, and `LinesText` to `0`, `1`, and `0`, so the HUD shows the starting values before the first `OnScoreChanged` broadcast. Click **Compile** and **Save**.
-
-### 6.2 Enhanced Input → Tetris Actions in Blueprints
-
-In the **Event Graph** of `BP_TetrisPlayerController`, right-click and add the **EnhancedInputAction** events for `IA_MoveLeft`, `IA_Rotate`, and `IA_HardDrop`. For each one, drag a **Get BoardRef** node into the graph and build the chains below. `BoardRef` is filled in by the **Event BeginPlay** graph in Section 6.3, which runs before any key can be pressed. `ATetrisBoard` is placed in `L_Tetris`, so it already exists when the Player Controller's `BeginPlay()` looks it up.
+**The Player Controller event.** Back in `BP_TetrisPlayerController`, continue the chain from the **Bind To Board** node in Section 6.1: drag from its output pin, add **Bind Event to On Score Changed**, and connect a **Get BoardRef** node to its **Target**. Drag off the red **Event** pin and choose **Add Custom Event**, then name the new event `OnScoreUpdated`. Because `OnScoreChanged` has three parameters, the custom event gets three output pins: **New Score**, **New Level**, and **New Lines**. Connect **OnScoreUpdated** to **Update Score Text**, with a **Get HUDWidgetRef** node as its **Target** and **New Score** wired to the matching input.
 
 ```blueprint
 {
-  "id": "tetris-bp-input",
-  "graph": "Event Graph (BP_TetrisPlayerController)",
-  "gapX": 62,
-  "rowGap": 34,
-  "title": "Enhanced Input actions IA_MoveLeft, IA_Rotate, and IA_HardDrop calling BlueprintCallable C++ methods on ATetrisBoard",
-  "caption": "Enhanced Input Blueprint equivalent: each Started pin calls the corresponding BlueprintCallable function on your cached ATetrisBoard reference. For IA_SoftDrop, call Set Soft Dropping (true) from Started and Set Soft Dropping (false) from Completed and Canceled—do not call Soft Drop Step from Triggered, which fires every frame and makes soft drop speed depend on frame rate.",
-  "nodes": [
-    {"id":"ml","type":"event","title":"EnhancedInputAction IA_MoveLeft","col":0,"row":0,"outputs":["exec:Started"]},
-    {"id":"getb1","type":"get","title":"BoardRef","col":0,"row":1,"outputs":["actor:BoardRef"]},
-    {"id":"rot","type":"event","title":"EnhancedInputAction IA_Rotate","col":0,"row":2,"outputs":["exec:Started"]},
-    {"id":"getb2","type":"get","title":"BoardRef","col":0,"row":3,"outputs":["actor:BoardRef"]},
-    {"id":"hd","type":"event","title":"EnhancedInputAction IA_HardDrop","col":0,"row":4,"outputs":["exec:Started"]},
-    {"id":"getb3","type":"get","title":"BoardRef","col":0,"row":5,"outputs":["actor:BoardRef"]},
-    {"id":"callml","type":"function","title":"Try Move Horizontal","subtitle":"Target is Tetris Board","col":1,"row":0,"inputs":["exec","actor:Target","int:Delta Col=-1"],"outputs":["exec","bool:Return Value"]},
-    {"id":"callrot","type":"function","title":"Try Rotate Clockwise","subtitle":"Target is Tetris Board","col":1,"row":2,"inputs":["exec","actor:Target"],"outputs":["exec","bool:Return Value"]},
-    {"id":"callhd","type":"function","title":"Hard Drop","subtitle":"Target is Tetris Board","col":1,"row":4,"inputs":["exec","actor:Target"],"outputs":["exec"]}
-  ],
-  "links": [
-    "ml.started -> callml.exec",
-    "getb1.boardref -> callml.target",
-    "rot.started -> callrot.exec",
-    "getb2.boardref -> callrot.target",
-    "hd.started -> callhd.exec",
-    "getb3.boardref -> callhd.target"
-  ]
-}
-```
-
-Wire `IA_MoveRight` the same way as `IA_MoveLeft`, with **Delta Col** = `1`.
-
-### 6.3 Creating & Binding `WBP_TetrisHUD` in Blueprints
-
-Still in the **Event Graph** of `BP_TetrisPlayerController`, build this graph from **Event BeginPlay**:
-
-```blueprint
-{
-  "id": "tetris-bp-umg-hud",
+  "id": "tetris-bp-score-event",
   "graph": "Event Graph (BP_TetrisPlayerController)",
   "gapX": 58,
   "rowGap": 42,
-  "title": "Event BeginPlay finds the TetrisBoard and stores it in BoardRef, creates WBP_TetrisHUD, stores it in HUDWidgetRef, adds it to the viewport, and binds OnScoreChanged; the OnScoreUpdated custom event passes New Score to the HUD's Update Score Text event",
-  "caption": "Player Controller graph: Event BeginPlay -> Get Actor Of Class (TetrisBoard) -> Cast To TetrisBoard -> Set BoardRef -> Create Widget -> Set HUDWidgetRef -> Add to Viewport -> Bind Event to OnScoreChanged, with BoardRef wired into the Bind node's Target. The OnScoreUpdated custom event has all three delegate pins (New Score, New Level, New Lines) and calls Update Score Text on the stored HUDWidgetRef.",
+  "title": "Bind Event to OnScoreChanged after Bind To Board, with the OnScoreUpdated custom event calling Update Score Text on HUDWidgetRef",
+  "caption": "Score event example: Bind To Board continues to Bind Event to OnScoreChanged, whose Target is BoardRef. The OnScoreUpdated custom event passes New Score to Update Score Text on HUDWidgetRef.",
   "nodes": [
-    {
-      "id": "bp",
-      "type": "event",
-      "title": "Event BeginPlay",
-      "col": 0,
-      "row": 0,
-      "outputs": [
-        "exec"
-      ]
-    },
-    {
-      "id": "gac",
-      "type": "function",
-      "title": "Get Actor Of Class",
-      "col": 1,
-      "row": 0,
-      "inputs": [
-        "exec",
-        "class:Actor Class=TetrisBoard"
-      ],
-      "outputs": [
-        "exec",
-        "actor:Return Value"
-      ]
-    },
-    {
-      "id": "cast",
-      "type": "cast",
-      "title": "Cast To TetrisBoard",
-      "col": 2,
-      "row": 0,
-      "inputs": [
-        "exec",
-        "object:Object"
-      ],
-      "outputs": [
-        "exec",
-        "object:As Tetris Board",
-        "exec:Cast Failed"
-      ]
-    },
-    {
-      "id": "setb",
-      "type": "set",
-      "title": "BoardRef",
-      "col": 3,
-      "row": 0,
-      "inputs": [
-        "exec",
-        "actor:BoardRef"
-      ],
-      "outputs": [
-        "exec"
-      ]
-    },
-    {
-      "id": "cw",
-      "type": "function",
-      "title": "Create WBP_TetrisHUD Widget",
-      "col": 4,
-      "row": 0,
-      "inputs": [
-        "exec",
-        "class:Class=WBP_TetrisHUD"
-      ],
-      "outputs": [
-        "exec",
-        "object:Return Value"
-      ]
-    },
-    {
-      "id": "sethud",
-      "type": "set",
-      "title": "HUDWidgetRef",
-      "col": 5,
-      "row": 0,
-      "inputs": [
-        "exec",
-        "object:HUDWidgetRef"
-      ],
-      "outputs": [
-        "exec",
-        "object:Output_Get"
-      ]
-    },
-    {
-      "id": "atv",
-      "type": "function",
-      "title": "Add to Viewport",
-      "col": 6,
-      "row": 0,
-      "inputs": [
-        "exec",
-        "object:Target",
-        "int:ZOrder=0"
-      ],
-      "outputs": [
-        "exec"
-      ]
-    },
-    {
-      "id": "getb",
-      "type": "get",
-      "title": "BoardRef",
-      "col": 6,
-      "row": 1,
-      "outputs": [
-        "actor:BoardRef"
-      ]
-    },
-    {
-      "id": "bind",
-      "type": "function",
-      "title": "Bind Event to OnScoreChanged",
-      "subtitle": "Target is Tetris Board",
-      "col": 7,
-      "row": 0,
-      "inputs": [
-        "exec",
-        "actor:Target",
-        "delegate:Event"
-      ],
-      "outputs": [
-        "exec"
-      ]
-    },
-    {
-      "id": "ev",
-      "type": "event",
-      "title": "OnScoreUpdated",
-      "subtitle": "Custom Event",
-      "col": 0,
-      "row": 4,
-      "outputs": [
-        "exec",
-        "delegate:Output Delegate",
-        "int:New Score",
-        "int:New Level",
-        "int:New Lines"
-      ]
-    },
-    {
-      "id": "gethud",
-      "type": "get",
-      "title": "HUDWidgetRef",
-      "col": 0,
-      "row": 5,
-      "outputs": [
-        "object:HUDWidgetRef"
-      ]
-    },
-    {
-      "id": "call",
-      "type": "function",
-      "title": "Update Score Text",
-      "subtitle": "Target is WBP Tetris HUD",
-      "col": 1,
-      "row": 4,
-      "inputs": [
-        "exec",
-        "object:Target",
-        "int:New Score"
-      ],
-      "outputs": [
-        "exec"
-      ]
-    }
+    {"id":"prev","type":"function","title":"Bind To Board","subtitle":"Target is Tetris HUD Widget","col":0,"row":0,"inputs":["exec","object:Target","actor:In Board"],"outputs":["exec"]},
+    {"id":"bind","type":"function","title":"Bind Event to OnScoreChanged","subtitle":"Target is Tetris Board","col":1,"row":0,"inputs":["exec","actor:Target","delegate:Event"],"outputs":["exec"]},
+    {"id":"getb","type":"get","title":"BoardRef","col":0,"row":1,"outputs":["actor:BoardRef"]},
+    {"id":"ev","type":"event","title":"OnScoreUpdated","subtitle":"Custom Event","col":2,"row":2,"outputs":["exec","delegate:Output Delegate","int:New Score","int:New Level","int:New Lines"]},
+    {"id":"call","type":"function","title":"Update Score Text","subtitle":"Target is WBP Tetris HUD","col":3,"row":2,"inputs":["exec","object:Target","int:New Score"],"outputs":["exec"]},
+    {"id":"gethud","type":"get","title":"HUDWidgetRef","col":3,"row":3,"outputs":["object:HUDWidgetRef"]}
   ],
   "links": [
-    "bp.then -> gac.exec",
-    "gac.then -> cast.exec",
-    "gac.returnvalue -> cast.object",
-    "cast.then -> setb.exec",
-    "cast.astetrisboard -> setb.boardref",
-    "setb.then -> cw.exec",
-    "cw.then -> sethud.exec",
-    "cw.returnvalue -> sethud.hudwidgetref",
-    "sethud.then -> atv.exec",
-    "sethud.outputget -> atv.target",
-    "atv.then -> bind.exec",
+    "prev.then -> bind.exec",
     "getb.boardref -> bind.target",
     "ev.outputdelegate -> bind.event",
     "ev.then -> call.exec",
-    "gethud.hudwidgetref -> call.target",
-    "ev.newscore -> call.newscore"
+    "ev.newscore -> call.newscore",
+    "gethud.hudwidgetref -> call.target"
   ]
 }
 ```
 
-**Get Actor Of Class** returns an `Actor` reference, so connect it through **Cast To TetrisBoard** before storing it in `BoardRef`. To connect the red **Event** pin of the Bind node, drag off it and choose **Add Custom Event**, then name the new event `OnScoreUpdated`. Because `OnScoreChanged` is declared with three parameters, the custom event gets three output pins: **New Score**, **New Level**, and **New Lines**. This graph uses **New Score**; **New Level** and **New Lines** are available if you also want to update the Level and Lines texts. Click **Compile** and **Save**, then press **Play**: the HUD appears, Left moves the piece one column, and the score text follows the board.
+Place the `OnScoreUpdated` event below and to the right of the Bind node so the red delegate wire runs upward without crossing other nodes. Click **Compile** and **Save**.
 
 ## 7. PIE Testing, Common UMG Pitfalls & Next Steps
 
