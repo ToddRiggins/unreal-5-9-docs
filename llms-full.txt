@@ -3993,7 +3993,58 @@ Most "my keys stopped working after clicking a button!" bugs in Unreal come from
 
 Because we marked `ATetrisBoard`'s gameplay functions as `BlueprintCallable` and its events as `BlueprintAssignable`, you can also wire up input or HUD updates directly in **Blueprints** (or use a hybrid workflow where C++ runs the grid logic and Blueprints handle polish like animations and sounds).
 
-### 6.1 Enhanced Input → Tetris Actions in Blueprints
+The graphs below are an alternative way to handle input and the HUD. `BP_TetrisPlayerController` inherits from `ATetrisPlayerController`, and that C++ class already binds the six input actions in `SetupInputComponent()` and creates its own HUD in `BeginPlay()`. If you add these graphs to the same Blueprint while its Class Defaults still assign the input actions and `WBP_TetrisHUD`, every key press is handled twice (a Left press moves the piece two columns) and two HUDs appear on screen. To follow this section, open `BP_TetrisPlayerController`, go to **Class Defaults**, and make these changes:
+
+- Under **Tetris | Input**, clear **IA Move Left**, **IA Move Right**, **IA Rotate**, **IA Soft Drop**, **IA Hard Drop**, and **IA Pause**. Leave **Tetris Mapping Context** set to `IMC_Tetris`, so the keys still reach the Blueprint input events.
+- Under **Tetris | UI**, clear **HUD Widget Class**. Leave **Menu Widget Class** set to `WBP_TetrisMenu`, so the title, pause, and game over menus keep working.
+
+The C++ `Board` and `HUDWidget` members of `ATetrisPlayerController` are private, so Blueprint graphs cannot read them. The graphs use two new Blueprint variables instead:
+
+1. In `BP_TetrisPlayerController`, open the **Event Graph** and, in the **My Blueprint** panel, click **+** next to **Variables**. Name the variable `BoardRef`, and in **Details** set its type to **Tetris Board** (Object Reference).
+2. Add a second variable named `HUDWidgetRef` of type **WBP_TetrisHUD** (Object Reference). Do not name it `HUDWidget`: that name belongs to the private C++ member, and the Blueprint compiler reports *"Found a member variable with a conflicting name (HUDWidget)"* and uses the C++ member instead.
+
+### 6.1 The `WBP_TetrisHUD` Score Event
+
+Start with the widget, because the Player Controller graph in Section 6.3 calls an event that lives here. The Blueprint version of the HUD setup uses two graphs. The Player Controller creates the HUD and listens for score changes, and `WBP_TetrisHUD` writes the new score into its own `ScoreText`. The split is needed because `ScoreText` lives inside `WBP_TetrisHUD`: a graph that starts at **Event BeginPlay** in `BP_TetrisPlayerController` cannot read it directly.
+
+Open `WBP_TetrisHUD`, switch to the **Graph** view, and add a custom event named `UpdateScoreText`. In **Details → Inputs**, add one Integer input named `New Score`, then build this graph:
+
+```blueprint
+{
+  "id": "tetris-bp-umg-hud-widget",
+  "graph": "Event Graph (WBP_TetrisHUD)",
+  "gapX": 58,
+  "rowGap": 42,
+  "title": "WBP_TetrisHUD custom event Update Score Text converts New Score to text and sets ScoreText",
+  "caption": "Widget graph inside WBP_TetrisHUD: the Update Score Text custom event converts New Score with To Text (Integer) and calls Set Text (Text), with the ScoreText variable wired into Set Text's Target.",
+  "nodes": [
+    {"id":"ev","type":"event","title":"Update Score Text","subtitle":"Custom Event","col":0,"row":0,"outputs":["exec","int:New Score"]},
+    {"id":"totext","type":"pure","title":"To Text (Integer)","col":1,"row":1,"inputs":["int:Value"],"outputs":["text:Return Value"]},
+    {"id":"getscore","type":"get","title":"ScoreText","col":2,"row":2,"outputs":["object:ScoreText"]},
+    {"id":"settxt","type":"function","title":"Set Text (Text)","subtitle":"Target is Text","col":2,"row":0,"inputs":["exec","object:Target","text:In Text"],"outputs":["exec"]}
+  ],
+  "links": [
+    "ev.then -> settxt.exec",
+    "ev.newscore -> totext.value",
+    "totext.returnvalue -> settxt.intext",
+    "getscore.scoretext -> settxt.target"
+  ]
+}
+```
+
+Drag `ScoreText` from the **My Blueprint** panel into the graph to create its Get node. `ScoreText` appears there because its C++ declaration in `TetrisHUDWidget.h` includes `BlueprintReadOnly`:
+
+```cpp
+UPROPERTY(BlueprintReadOnly, meta = (BindWidget)) TObjectPtr<UTextBlock> ScoreText;
+```
+
+`BindWidget` by itself only connects the Designer widget to the C++ pointer; it does not expose that pointer to Blueprint graphs. `BlueprintReadOnly` makes `ScoreText` readable inside `WBP_TetrisHUD` and its child Widget Blueprints. Checking **Is Variable** on `ScoreText` in the Designer does not change this, because a widget bound to a C++ `BindWidget` property does not get a separate Blueprint variable.
+
+When `WBP_TetrisHUD` is constructed, its C++ `NativeConstruct()` sets `ScoreText`, `LevelText`, and `LinesText` to `0`, `1`, and `0`, so the HUD shows the starting values before the first `OnScoreChanged` broadcast. Click **Compile** and **Save**.
+
+### 6.2 Enhanced Input → Tetris Actions in Blueprints
+
+In the **Event Graph** of `BP_TetrisPlayerController`, right-click and add the **EnhancedInputAction** events for `IA_MoveLeft`, `IA_Rotate`, and `IA_HardDrop`. For each one, drag a **Get BoardRef** node into the graph and build the chains below. `BoardRef` is filled in by the **Event BeginPlay** graph in Section 6.3, which runs before any key can be pressed. `ATetrisBoard` is placed in `L_Tetris`, so it already exists when the Player Controller's `BeginPlay()` looks it up.
 
 ```blueprint
 {
@@ -4025,11 +4076,11 @@ Because we marked `ATetrisBoard`'s gameplay functions as `BlueprintCallable` and
 }
 ```
 
-### 6.2 Creating & Binding `WBP_TetrisHUD` in Blueprints
+Wire `IA_MoveRight` the same way as `IA_MoveLeft`, with **Delta Col** = `1`.
 
-The Blueprint version of the HUD setup uses two graphs. The Player Controller creates the HUD and listens for score changes, and `WBP_TetrisHUD` writes the new score into its own `ScoreText`. The split is needed because `ScoreText` lives inside `WBP_TetrisHUD`: a graph that starts at **Event BeginPlay** in `BP_TetrisPlayerController` cannot read it directly.
+### 6.3 Creating & Binding `WBP_TetrisHUD` in Blueprints
 
-In `BP_TetrisPlayerController`, add an object variable named `HUDWidget` of type `WBP_TetrisHUD` (Object Reference). Then build this graph:
+Still in the **Event Graph** of `BP_TetrisPlayerController`, build this graph from **Event BeginPlay**:
 
 ```blueprint
 {
@@ -4037,69 +4088,199 @@ In `BP_TetrisPlayerController`, add an object variable named `HUDWidget` of type
   "graph": "Event Graph (BP_TetrisPlayerController)",
   "gapX": 58,
   "rowGap": 42,
-  "title": "Event BeginPlay creates WBP_TetrisHUD, stores it in HUDWidget, adds it to the viewport, and binds OnScoreChanged; the OnScoreUpdated custom event passes New Score to the HUD's Update Score Text event",
-  "caption": "Player Controller graph: Create Widget -> Set HUDWidget -> Add to Viewport -> Bind Event to OnScoreChanged, with BoardRef wired into the Bind node's Target. The OnScoreUpdated custom event has all three delegate pins (New Score, New Level, New Lines) and calls Update Score Text on the stored HUDWidget.",
+  "title": "Event BeginPlay finds the TetrisBoard and stores it in BoardRef, creates WBP_TetrisHUD, stores it in HUDWidgetRef, adds it to the viewport, and binds OnScoreChanged; the OnScoreUpdated custom event passes New Score to the HUD's Update Score Text event",
+  "caption": "Player Controller graph: Event BeginPlay -> Get Actor Of Class (TetrisBoard) -> Cast To TetrisBoard -> Set BoardRef -> Create Widget -> Set HUDWidgetRef -> Add to Viewport -> Bind Event to OnScoreChanged, with BoardRef wired into the Bind node's Target. The OnScoreUpdated custom event has all three delegate pins (New Score, New Level, New Lines) and calls Update Score Text on the stored HUDWidgetRef.",
   "nodes": [
-    {"id":"bp","type":"event","title":"Event BeginPlay","col":0,"row":0,"outputs":["exec"]},
-    {"id":"cw","type":"function","title":"Create WBP_TetrisHUD Widget","col":1,"row":0,"inputs":["exec","class:Class=WBP_TetrisHUD"],"outputs":["exec","object:Return Value"]},
-    {"id":"sethud","type":"set","title":"HUDWidget","col":2,"row":0,"inputs":["exec","object:HUDWidget"],"outputs":["exec","object:Output_Get"]},
-    {"id":"atv","type":"function","title":"Add to Viewport","col":3,"row":0,"inputs":["exec","object:Target","int:ZOrder=0"],"outputs":["exec"]},
-    {"id":"getb","type":"get","title":"BoardRef","col":3,"row":1,"outputs":["actor:BoardRef"]},
-    {"id":"bind","type":"function","title":"Bind Event to OnScoreChanged","subtitle":"Target is Tetris Board","col":4,"row":0,"inputs":["exec","actor:Target","delegate:Event"],"outputs":["exec"]},
-    {"id":"ev","type":"event","title":"OnScoreUpdated","subtitle":"Custom Event","col":0,"row":2,"outputs":["exec","delegate:Output Delegate","int:New Score","int:New Level","int:New Lines"]},
-    {"id":"gethud","type":"get","title":"HUDWidget","col":0,"row":3,"outputs":["object:HUDWidget"]},
-    {"id":"call","type":"function","title":"Update Score Text","subtitle":"Target is WBP Tetris HUD","col":1,"row":2,"inputs":["exec","object:Target","int:New Score"],"outputs":["exec"]}
+    {
+      "id": "bp",
+      "type": "event",
+      "title": "Event BeginPlay",
+      "col": 0,
+      "row": 0,
+      "outputs": [
+        "exec"
+      ]
+    },
+    {
+      "id": "gac",
+      "type": "function",
+      "title": "Get Actor Of Class",
+      "col": 1,
+      "row": 0,
+      "inputs": [
+        "exec",
+        "class:Actor Class=TetrisBoard"
+      ],
+      "outputs": [
+        "exec",
+        "actor:Return Value"
+      ]
+    },
+    {
+      "id": "cast",
+      "type": "cast",
+      "title": "Cast To TetrisBoard",
+      "col": 2,
+      "row": 0,
+      "inputs": [
+        "exec",
+        "object:Object"
+      ],
+      "outputs": [
+        "exec",
+        "object:As Tetris Board",
+        "exec:Cast Failed"
+      ]
+    },
+    {
+      "id": "setb",
+      "type": "set",
+      "title": "BoardRef",
+      "col": 3,
+      "row": 0,
+      "inputs": [
+        "exec",
+        "actor:BoardRef"
+      ],
+      "outputs": [
+        "exec"
+      ]
+    },
+    {
+      "id": "cw",
+      "type": "function",
+      "title": "Create WBP_TetrisHUD Widget",
+      "col": 4,
+      "row": 0,
+      "inputs": [
+        "exec",
+        "class:Class=WBP_TetrisHUD"
+      ],
+      "outputs": [
+        "exec",
+        "object:Return Value"
+      ]
+    },
+    {
+      "id": "sethud",
+      "type": "set",
+      "title": "HUDWidgetRef",
+      "col": 5,
+      "row": 0,
+      "inputs": [
+        "exec",
+        "object:HUDWidgetRef"
+      ],
+      "outputs": [
+        "exec",
+        "object:Output_Get"
+      ]
+    },
+    {
+      "id": "atv",
+      "type": "function",
+      "title": "Add to Viewport",
+      "col": 6,
+      "row": 0,
+      "inputs": [
+        "exec",
+        "object:Target",
+        "int:ZOrder=0"
+      ],
+      "outputs": [
+        "exec"
+      ]
+    },
+    {
+      "id": "getb",
+      "type": "get",
+      "title": "BoardRef",
+      "col": 6,
+      "row": 1,
+      "outputs": [
+        "actor:BoardRef"
+      ]
+    },
+    {
+      "id": "bind",
+      "type": "function",
+      "title": "Bind Event to OnScoreChanged",
+      "subtitle": "Target is Tetris Board",
+      "col": 7,
+      "row": 0,
+      "inputs": [
+        "exec",
+        "actor:Target",
+        "delegate:Event"
+      ],
+      "outputs": [
+        "exec"
+      ]
+    },
+    {
+      "id": "ev",
+      "type": "event",
+      "title": "OnScoreUpdated",
+      "subtitle": "Custom Event",
+      "col": 0,
+      "row": 4,
+      "outputs": [
+        "exec",
+        "delegate:Output Delegate",
+        "int:New Score",
+        "int:New Level",
+        "int:New Lines"
+      ]
+    },
+    {
+      "id": "gethud",
+      "type": "get",
+      "title": "HUDWidgetRef",
+      "col": 0,
+      "row": 5,
+      "outputs": [
+        "object:HUDWidgetRef"
+      ]
+    },
+    {
+      "id": "call",
+      "type": "function",
+      "title": "Update Score Text",
+      "subtitle": "Target is WBP Tetris HUD",
+      "col": 1,
+      "row": 4,
+      "inputs": [
+        "exec",
+        "object:Target",
+        "int:New Score"
+      ],
+      "outputs": [
+        "exec"
+      ]
+    }
   ],
   "links": [
-    "bp.then -> cw.exec",
+    "bp.then -> gac.exec",
+    "gac.then -> cast.exec",
+    "gac.returnvalue -> cast.object",
+    "cast.then -> setb.exec",
+    "cast.astetrisboard -> setb.boardref",
+    "setb.then -> cw.exec",
     "cw.then -> sethud.exec",
-    "cw.returnvalue -> sethud.hudwidget",
+    "cw.returnvalue -> sethud.hudwidgetref",
     "sethud.then -> atv.exec",
     "sethud.outputget -> atv.target",
     "atv.then -> bind.exec",
     "getb.boardref -> bind.target",
     "ev.outputdelegate -> bind.event",
     "ev.then -> call.exec",
-    "gethud.hudwidget -> call.target",
+    "gethud.hudwidgetref -> call.target",
     "ev.newscore -> call.newscore"
   ]
 }
 ```
 
-To connect the red **Event** pin, drag off it and choose **Add Custom Event**, then name the new event `OnScoreUpdated`. Because `OnScoreChanged` is declared with three parameters, the custom event gets three output pins: **New Score**, **New Level**, and **New Lines**. This graph uses **New Score**; **New Level** and **New Lines** are available if you also want to update the Level and Lines texts.
-
-Next, open `WBP_TetrisHUD`, switch to the **Graph** view, and add a custom event named `UpdateScoreText` with one Integer input named `New Score`:
-
-```blueprint
-{
-  "id": "tetris-bp-umg-hud-widget",
-  "graph": "Event Graph (WBP_TetrisHUD)",
-  "gapX": 58,
-  "rowGap": 42,
-  "title": "WBP_TetrisHUD custom event Update Score Text converts New Score to text and sets ScoreText",
-  "caption": "Widget graph inside WBP_TetrisHUD: the Update Score Text custom event converts New Score with To Text (Integer) and calls Set Text (Text), with the ScoreText variable wired into Set Text's Target.",
-  "nodes": [
-    {"id":"ev","type":"event","title":"Update Score Text","subtitle":"Custom Event","col":0,"row":0,"outputs":["exec","int:New Score"]},
-    {"id":"totext","type":"pure","title":"To Text (Integer)","col":1,"row":1,"inputs":["int:Value"],"outputs":["text:Return Value"]},
-    {"id":"getscore","type":"get","title":"ScoreText","col":1,"row":2,"outputs":["object:ScoreText"]},
-    {"id":"settxt","type":"function","title":"Set Text (Text)","subtitle":"Target is Text","col":2,"row":0,"inputs":["exec","object:Target","text:In Text"],"outputs":["exec"]}
-  ],
-  "links": [
-    "ev.then -> settxt.exec",
-    "ev.newscore -> totext.value",
-    "totext.returnvalue -> settxt.intext",
-    "getscore.scoretext -> settxt.target"
-  ]
-}
-```
-
-Drag `ScoreText` from the **My Blueprint** panel into the graph to create its Get node. `ScoreText` appears there because its C++ declaration in `TetrisHUDWidget.h` includes `BlueprintReadOnly`:
-
-```cpp
-UPROPERTY(BlueprintReadOnly, meta = (BindWidget)) TObjectPtr<UTextBlock> ScoreText;
-```
-
-`BindWidget` by itself only connects the Designer widget to the C++ pointer; it does not expose that pointer to Blueprint graphs. `BlueprintReadOnly` makes `ScoreText` readable inside `WBP_TetrisHUD` and its child Widget Blueprints. Checking **Is Variable** on `ScoreText` in the Designer does not change this, because a widget bound to a C++ `BindWidget` property does not get a separate Blueprint variable.
+**Get Actor Of Class** returns an `Actor` reference, so connect it through **Cast To TetrisBoard** before storing it in `BoardRef`. To connect the red **Event** pin of the Bind node, drag off it and choose **Add Custom Event**, then name the new event `OnScoreUpdated`. Because `OnScoreChanged` is declared with three parameters, the custom event gets three output pins: **New Score**, **New Level**, and **New Lines**. This graph uses **New Score**; **New Level** and **New Lines** are available if you also want to update the Level and Lines texts. Click **Compile** and **Save**, then press **Play**: the HUD appears, Left moves the piece one column, and the score text follows the board.
 
 ## 7. PIE Testing, Common UMG Pitfalls & Next Steps
 
