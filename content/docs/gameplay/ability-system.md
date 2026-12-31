@@ -5,7 +5,7 @@ section: gameplay
 order: 3
 level: Advanced
 tags: [gas, gameplay-abilities, attributes, gameplay-effects, multiplayer, cpp]
-updated: "2026-12-28"
+updated: "2026-12-31"
 official:
   - title: "Gameplay Ability System for Unreal Engine"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-ability-system-for-unreal-engine?application_version=5.9"
@@ -22,7 +22,7 @@ GAS has a reputation for a steep setup cost, but that cost is front-loaded: once
 | Piece | Type | Responsibility |
 | --- | --- | --- |
 | **Ability System Component** (`UAbilitySystemComponent`) | Actor component | Hub that owns abilities, active effects, attribute sets, tags, and prediction. Implements `IAbilitySystemInterface`. |
-| **Attribute Set** (`UAttributeSet`) | `UObject` subobject | Declares `FGameplayAttributeData` fields such as Health, MaxHealth, Mana. Clamps and reacts to changes. |
+| **Attribute Set** (`UAttributeSet`) | `UObject` subobject | Declares [`FGameplayAttributeData`](../../../api/classes/FGameplayAttributeData/index.html) fields such as Health, MaxHealth, Mana. Clamps and reacts to changes. |
 | **Gameplay Ability** (`UGameplayAbility`) | `UObject` / Blueprint class | One activatable action: dash, fireball, heal. Runs on granting actors, calls `CommitAbility`, ends with `EndAbility`. |
 | **Gameplay Effect** (`UGameplayEffect`) | Data asset / Blueprint class | Declarative change to attributes: instant damage, timed buffs, infinite auras, periodic ticks, stacking. |
 | **Gameplay Tags** (`FGameplayTag`) | Hierarchical tags | Identity and conditions: `Ability.Dash`, `State.Stunned`, `Cooldown.Fireball`, `Damage.Fire`. |
@@ -382,7 +382,7 @@ GAS is built around server authority with optional client prediction:
 
 ## Gameplay Effect Components (`UGameplayEffectComponent`)
 
-Since UE 5.3 (and continuing in 5.9), tag rules, immunity, ability granting, and chained effects on a `UGameplayEffect` are authored as modular **Gameplay Effect Components** (`UGameplayEffectComponent`, `GameplayEffectComponent.h`) added to the Gameplay Effect's **Components** array in the Details panel.
+Since UE 5.3 (and continuing in 5.9), tag rules, immunity, ability granting, and chained effects on a `UGameplayEffect` are authored as modular **Gameplay Effect Components** ([`UGameplayEffectComponent`](../../../api/classes/UGameplayEffectComponent/index.html), `GameplayEffectComponent.h`) added to the Gameplay Effect's **Components** array in the Details panel.
 
 Because a `UGameplayEffectComponent` lives `Within=GameplayEffect`, **one shared instance exists per Gameplay Effect asset across all applied specs** — do not store per-instance mutable runtime state on a GEComponent. Custom GEComponents are currently implemented in native C++ by overriding lifecycle hooks such as `CanGameplayEffectApply` and `OnActiveGameplayEffectAdded`.
 
@@ -413,6 +413,19 @@ All 12 built-in `UGameplayEffectComponent` subclasses in Unreal Engine 5.9 (with
 - **Activating before `CommitAbility`.** An ability that skips `CommitAbility` ignores costs and cooldowns; end the ability if it returns false.
 - **Manually replicating attributes.** Do not add `GetLifetimeReplicatedProps` or `DOREPLIFETIME` to a `UAttributeSet`; the ASC handles replication. Mark fields `ReplicatedUsing` and forward `OnRep` to `GAMEPLAYATTRIBUTE_REPNOTIFY`.
 - **Using GAS for tiny one-off state.** A single door flag does not need an ASC; reserve GAS for actors with real stats, abilities, and effects.
+
+## Related ability class references
+
+- [`FGameplayAttributeData`](../../../api/classes/FGameplayAttributeData/index.html) — Storage for a Gameplay Ability System attribute, keeping a permanent base value separate from the current value after temporary effects.
+- [`FGameplayModifierInfo`](../../../api/classes/FGameplayModifierInfo/index.html) — One attribute change defined by a gameplay effect, such as adding 25 health or multiplying speed by 1.5.
+- [`UGameplayEffectComponent`](../../../api/classes/UGameplayEffectComponent/index.html) — Reusable piece of behavior added to a gameplay effect, such as granting tags or deciding whether the effect can apply.
+- [`FGameplayEventData`](../../../api/classes/FGameplayEventData/index.html) — Payload sent with a gameplay event to trigger or inform abilities, such as who hit whom and how hard.
+- [`FGameplayAbilityActorInfo`](../../../api/classes/FGameplayAbilityActorInfo/index.html) — Cached information about the actors involved in running abilities: the owner, the avatar, controller, ability system, mesh, animation, and movement.
+- [`FGameplayEffectQuery`](../../../api/classes/FGameplayEffectQuery/index.html) — Filter used to find or remove active gameplay effects by tags, attribute, source, or effect type.
+- [`FActiveGameplayEffectHandle`](../../../api/classes/FActiveGameplayEffectHandle/index.html) — Lightweight handle identifying a gameplay effect applied to an ability system, used to inspect or remove that effect later.
+- [`UGameplayModMagnitudeCalculation`](../../../api/classes/UGameplayModMagnitudeCalculation/index.html) — Custom calculation that computes the magnitude of a single gameplay effect modifier from the effect, its tags, and captured attributes.
+- [`UGameplayEffectExecutionCalculation`](../../../api/classes/UGameplayEffectExecutionCalculation/index.html) — Custom execution that runs when a gameplay effect executes and can output changes to several attributes, typically for a damage formula.
+- [`UAbilitySystemBlueprintLibrary`](../../../api/classes/UAbilitySystemBlueprintLibrary/index.html) — Static helpers for finding ability systems, reading attributes, sending gameplay events, and creating effect and targeting data.
 
 ## Where to go next
 

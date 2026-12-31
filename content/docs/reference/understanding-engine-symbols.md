@@ -6,7 +6,7 @@ order: 2
 badge: "New"
 level: Beginner
 tags: [api, c++, reference, architecture, symbols, modules]
-updated: "2026-12-27"
+updated: "2026-12-31"
 official:
   - title: "Unreal Engine C++ API Reference"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/API?application_version=5.9"
@@ -115,6 +115,6 @@ Every symbol in the 64k index follows a strict one-letter prefix convention that
 
 ## Next steps
 
-- Browse the [Friendly Class & Module Reference](../../../api/classes/) (300 core classes across Gameplay, Modular Gameplay, Replays & Game Features, Match Flow & Volumes, Combat/Damage & GAS Execution, Player Settings/Input & Haptics, UI/UMG, Inventory & Interactive Widgets, CommonUI & Slate Core, AI Tasks/Senses/EQS/Smart Objects & Dynamic Navigation, Animation, Motion Matching & IK, Audio/Mixing/MetaSounds/Quartz/Media & VFX, Physics & Chaos, World Partition & PCG, Splines & Dynamic Meshes, Sequencer, Camera Rigs & Mover, Rendering, Materials, Capture, Clouds, Foliage & Lighting, Mass Entity, Core C++ Types, Localization & Math, HTTP/JSON/WebSockets & File I/O, Editor Subsystems, Asset Registry & Data Validation, and Networking & Online + 52 major modules)
+- Browse the [Friendly Class & Module Reference](../../../api/classes/) (476 core classes across Gameplay, Modular Gameplay, Replays & Game Features, Match Flow & Volumes, Combat/Damage & GAS Execution, Player Settings/Input & Haptics, UI/UMG, Inventory & Interactive Widgets, CommonUI & Slate Core, AI Tasks/Senses/EQS/Smart Objects & Dynamic Navigation, Animation, Motion Matching & IK, Audio/Mixing/MetaSounds/Quartz/Media & VFX, Physics & Chaos, World Partition & PCG, Splines & Dynamic Meshes, Sequencer, Camera Rigs & Mover, Rendering, Materials, Capture, Clouds, Foliage & Lighting, Mass Entity, Core C++ Types, Localization & Math, HTTP/JSON/WebSockets & File I/O, Editor Subsystems, Asset Registry & Data Validation, and Networking & Online + 71 major modules)
 - Search all 64,355 symbols in the [C++ API Explorer](../../../api/)
 - Read the [C++ API Guide](../../../docs/reference/api-guide/) for tips on reading Unreal headers and `Build.cs` dependencies

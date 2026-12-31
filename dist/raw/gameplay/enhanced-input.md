@@ -4,7 +4,7 @@
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/enhanced-input/
 Section: Gameplay Systems
-Updated: 2026-12-28
+Updated: 2026-12-31
 
 **Enhanced Input** is Unreal Engine's asset-based input system, enabled by default in 5.9 projects. Instead of binding keys directly to functions, you define *what the player can do* as data assets (Input Actions), group them into swappable contexts (Input Mapping Contexts), and layer modifiers and triggers on each key. That is what makes contextual controls, chorded actions, dead zones, and runtime remapping manageable.
 
@@ -159,7 +159,7 @@ void AMyCharacter::OnMove(const FInputActionValue& Value)
 }
 ```
 
-`BindAction` accepts handlers with no parameters, `(const FInputActionValue&)`, `(const FInputActionInstance&)`, or a dynamic four-parameter form; use `FInputActionInstance` for the trigger event and timers. Remove a context with `Subsystem->RemoveMappingContext(VehicleContext)`.
+`BindAction` accepts handlers with no parameters, `(const FInputActionValue&)`, `(const FInputActionInstance&)`, or a dynamic four-parameter form; use [`FInputActionInstance`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FInputActionInstance/) for the trigger event and timers, or [`FInputActionValue`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FInputActionValue/) for the value alone. Remove a context with `Subsystem->RemoveMappingContext(VehicleContext)`.
 
 ### The Blueprint way
 
@@ -321,6 +321,15 @@ The 5.9 release notes add **Common UI and Input Routing (Beta)**: activatable wi
 - **Consume Input surprises.** A UI binding with Consume Input on swallows the gameplay binding.
 - **Split screen.** `ULocalPlayer::GetSubsystem` is per local player; add the context to each controller.
 - **Paused game.** Set `bTriggerWhenPaused` on menu actions or route UI through Common UI.
+
+## Related input class references
+
+- [`FInputActionValue`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FInputActionValue/) — The value delivered by an Enhanced Input action: a button state, a single axis, or a 2D or 3D vector.
+- [`FInputActionInstance`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FInputActionInstance/) — Runtime state of one Enhanced Input action, including its current trigger event, combined value, and how long it has been active.
+- [`UInputComponent`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UInputComponent/) — Component that connects player input to an actor's functions.
+- [`UEnhancedPlayerInput`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UEnhancedPlayerInput/) — Per-player object that evaluates Enhanced Input mappings and stores the runtime state of each action.
+- [`UPlayerMappableKeySettings`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UPlayerMappableKeySettings/) — Metadata that identifies a control the player is allowed to remap, including the name and category shown in a controls menu.
+- [`UEnhancedInputLibrary`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UEnhancedInputLibrary/) — Static helper functions for converting input values, inspecting remappable mappings, rebuilding controls, and flushing player input.
 
 ## Where to go next
 

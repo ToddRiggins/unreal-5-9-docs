@@ -1,5 +1,142 @@
 [
   {
+    "date": "2026-12-31",
+    "title": "16 new class references for Enhanced Input and the Gameplay Ability System",
+    "summary": "Added 16 detailed C++ class references: six for reading Enhanced Input values, handling input components, and presenting remappable controls, and ten for gameplay attributes, effect components, gameplay events, effect queries, and custom damage calculations.",
+    "changes": [
+      {
+        "href": "api/classes/FInputActionValue/",
+        "title": "FInputActionValue — Class Reference",
+        "label": "New class reference: The value delivered by an Enhanced Input action: a button state, a single axis, or a 2D or 3D vector."
+      },
+      {
+        "href": "api/classes/FInputActionInstance/",
+        "title": "FInputActionInstance — Class Reference",
+        "label": "New class reference: Runtime state of one Enhanced Input action, including its current trigger event, combined value, and how long it has been active."
+      },
+      {
+        "href": "api/classes/UInputComponent/",
+        "title": "UInputComponent — Class Reference",
+        "label": "New class reference: Component that connects player input to an actor's functions."
+      },
+      {
+        "href": "api/classes/UEnhancedPlayerInput/",
+        "title": "UEnhancedPlayerInput — Class Reference",
+        "label": "New class reference: Per-player object that evaluates Enhanced Input mappings and stores the runtime state of each action."
+      },
+      {
+        "href": "api/classes/UPlayerMappableKeySettings/",
+        "title": "UPlayerMappableKeySettings — Class Reference",
+        "label": "New class reference: Metadata that identifies a control the player is allowed to remap, including the name and category shown in a controls menu."
+      },
+      {
+        "href": "api/classes/UEnhancedInputLibrary/",
+        "title": "UEnhancedInputLibrary — Class Reference",
+        "label": "New class reference: Static helper functions for converting input values, inspecting remappable mappings, rebuilding controls, and flushing player input."
+      },
+      {
+        "href": "api/classes/FGameplayAttributeData/",
+        "title": "FGameplayAttributeData — Class Reference",
+        "label": "New class reference: Storage for a Gameplay Ability System attribute, keeping a permanent base value separate from the current value after temporary effects."
+      },
+      {
+        "href": "api/classes/FGameplayModifierInfo/",
+        "title": "FGameplayModifierInfo — Class Reference",
+        "label": "New class reference: One attribute change defined by a gameplay effect, such as adding 25 health or multiplying speed by 1.5."
+      },
+      {
+        "href": "api/classes/UGameplayEffectComponent/",
+        "title": "UGameplayEffectComponent — Class Reference",
+        "label": "New class reference: Reusable piece of behavior added to a gameplay effect, such as granting tags or deciding whether the effect can apply."
+      },
+      {
+        "href": "api/classes/FGameplayEventData/",
+        "title": "FGameplayEventData — Class Reference",
+        "label": "New class reference: Payload sent with a gameplay event to trigger or inform abilities, such as who hit whom and how hard."
+      },
+      {
+        "href": "api/classes/FGameplayAbilityActorInfo/",
+        "title": "FGameplayAbilityActorInfo — Class Reference",
+        "label": "New class reference: Cached information about the actors involved in running abilities: the owner, the avatar, controller, ability system, mesh, animation, and movement."
+      },
+      {
+        "href": "api/classes/FGameplayEffectQuery/",
+        "title": "FGameplayEffectQuery — Class Reference",
+        "label": "New class reference: Filter used to find or remove active gameplay effects by tags, attribute, source, or effect type."
+      },
+      {
+        "href": "api/classes/FActiveGameplayEffectHandle/",
+        "title": "FActiveGameplayEffectHandle — Class Reference",
+        "label": "New class reference: Lightweight handle identifying a gameplay effect applied to an ability system, used to inspect or remove that effect later."
+      },
+      {
+        "href": "api/classes/UGameplayModMagnitudeCalculation/",
+        "title": "UGameplayModMagnitudeCalculation — Class Reference",
+        "label": "New class reference: Custom calculation that computes the magnitude of a single gameplay effect modifier from the effect, its tags, and captured attributes."
+      },
+      {
+        "href": "api/classes/UGameplayEffectExecutionCalculation/",
+        "title": "UGameplayEffectExecutionCalculation — Class Reference",
+        "label": "New class reference: Custom execution that runs when a gameplay effect executes and can output changes to several attributes, typically for a damage formula."
+      },
+      {
+        "href": "api/classes/UAbilitySystemBlueprintLibrary/",
+        "title": "UAbilitySystemBlueprintLibrary — Class Reference",
+        "label": "New class reference: Static helpers for finding ability systems, reading attributes, sending gameplay events, and creating effect and targeting data."
+      },
+      {
+        "slug": "gameplay/enhanced-input",
+        "label": "Enhanced Input: added links to the input value, player input, and remapping class references."
+      },
+      {
+        "slug": "gameplay/ability-system",
+        "label": "Gameplay Ability System: added links to the attribute, event, calculation, and effect query class references."
+      },
+      {
+        "slug": "start/overview",
+        "label": "Start Here: 96 guides and 476 class references across 71 modules."
+      },
+      {
+        "slug": "reference/api-guide",
+        "label": "Updated the Class & Module Reference count."
+      },
+      {
+        "slug": "reference/understanding-engine-symbols",
+        "label": "Updated the Class & Module Reference count."
+      },
+      {
+        "slug": "start/learning-paths",
+        "label": "Updated the Class & Module Reference count."
+      }
+    ],
+    "sources": [
+      {
+        "title": "FInputActionValue — Unreal Engine 5.9 API",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/EnhancedInput/FInputActionValue?application_version=5.9"
+      },
+      {
+        "title": "UEnhancedPlayerInput — Unreal Engine 5.9 API",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/EnhancedInput/UEnhancedPlayerInput?application_version=5.9"
+      },
+      {
+        "title": "UGameplayEffectComponent — Unreal Engine 5.9 API",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/GameplayAbilities/UGameplayEffectComponent?application_version=5.9"
+      },
+      {
+        "title": "Unreal Engine 5.9.0 source",
+        "url": "https://github.com/UnrealEngine/UnrealEngine/tree/5.9.0-release"
+      },
+      {
+        "title": "Unreal Engine 5.9 Release Notes",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-9-release-notes?application_version=5.9"
+      },
+      {
+        "title": "Linux Development Requirements for Unreal Engine 5.9",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/linux-development-requirements-for-unreal-engine?application_version=5.9"
+      }
+    ]
+  },
+  {
     "date": "2026-12-30",
     "title": "New Mover guide and expanded Linux development coverage",
     "summary": "Added a guide to Unreal Engine 5.9's experimental Mover plugin, including Pawn setup, movement modes, instanced movement modifiers, debugging, and migration to 5.9, plus two Mover class references. Expanded the Linux guide with the distributions recommended in the 5.9 release notes, SDL3 display and remote-desktop guidance, and Linux project settings.",

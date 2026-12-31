@@ -12,7 +12,7 @@
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/start/overview/
 Section: Getting Started
-Updated: 2026-12-30
+Updated: 2026-12-31
 
 Unreal Engine 5.9 shipped on **December 10, 2026**. It continues the UE5 toolset rather than resetting it: existing 5.x knowledge still applies, while the release pushes more of the workflow into the editor with AI agents, wider Python automation, browser export, and new animation and rendering tools.
 
@@ -30,10 +30,10 @@ New to Unreal? Follow [Install & Set Up](https://toddriggins.github.io/unreal-5-
 | Release date | December 10, 2026 |
 | Primary sources | Epic Developer Community 5.9 docs and release notes, Epic’s release announcement, and the locally installed UE 5.9 engine |
 | Guides & diagrams | **96 guides** across **13 sections**, illustrated with **96 Unreal-style Blueprint node-graph SVGs** |
-| Class & Module Reference | [**460 dedicated C++ class pages**](../../../api/classes/) across **71 engine modules** |
+| Class & Module Reference | [**476 dedicated C++ class pages**](../../../api/classes/) across **71 engine modules** |
 | API Explorer | [**64,355 indexed classes, structs, enums, and interfaces**](../../../api/) parsed from the local UE 5.9 headers |
 | AI & offline ready | Full [`llms.txt`](../../../llms.txt) / [`llms-full.txt`](../../../llms-full.txt), **Copy as Markdown** on every page, an [RSS feed](../../../feed.xml), and an installable offline PWA |
-| Documentation updated | December 30, 2026 |
+| Documentation updated | December 31, 2026 |
 
 :::note Not affiliated with Epic Games
 This is an unofficial community manual. Unreal Engine is a trademark of Epic Games, Inc. Official pages remain the source of truth; every guide links to the Epic documentation it was checked against.
@@ -86,7 +86,7 @@ The same pattern repeats for Enhanced Input, save games, interfaces, replication
   <a class="doc-card accent-indigo" href="../../../docs/reference/shortcuts/"><span class="dc-icon">📚</span><strong>Reference</strong><span>Specifier Finder, CVar &amp; Console Command Finder, When to Use What, API guide, 64k engine symbols, Blueprint nodes, shortcuts, glossary.</span></a>
   <a class="doc-card accent-fuchsia" href="../../../docs/release/whats-new-5-9/"><span class="dc-icon">🆕</span><strong>5.9 Release</strong><span>Headline features, categorized release-note digest, 5.8 → 5.9 upgrade checklist, migration guide, known issues.</span></a>
   <a class="doc-card accent-cyan" href="../../../docs/tutorials/build-tetris-cpp-umg/"><span class="dc-icon">🕹️</span><strong>Build-a-Game Tutorials</strong><span>Hands-on C++ &amp; UMG mini-game walkthroughs, starting with Build Tetris in UE 5.9.</span></a>
-  <a class="doc-card accent-blue" href="../../../api/classes/"><span class="dc-icon">🧱</span><strong>Class &amp; Module Reference</strong><span>460 dedicated UE 5.9 C++ class pages across 71 modules, with plain-English explanations and Unity/Godot-style code examples.</span></a>
+  <a class="doc-card accent-blue" href="../../../api/classes/"><span class="dc-icon">🧱</span><strong>Class &amp; Module Reference</strong><span>476 dedicated UE 5.9 C++ class pages across 71 modules, with plain-English explanations and Unity/Godot-style code examples.</span></a>
   <a class="doc-card accent-violet" href="../../../api/"><span class="dc-icon">🔎</span><strong>C++ API Explorer</strong><span>Fast searchable index of 64,355 UE 5.9 classes, structs, enums, and interfaces.</span></a>
   <a class="doc-card accent-amber" href="../../../history/"><span class="dc-icon">📰</span><strong>News &amp; Update Archive</strong><span>Monthly archive and RSS feed of every verified 5.9 docs update, with links to each new page.</span></a>
 </div>
@@ -1723,7 +1723,7 @@ Before sending your build folder to friends, test it on a machine without Unreal
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/start/learning-paths/
 Section: Getting Started
-Updated: 2026-12-30
+Updated: 2026-12-31
 
 Unreal Engine 5.9 covers everything from visual scripting and C++ gameplay architecture to Lumen, Nanite, and large-world streaming. Rather than reading guides in alphabetical order, pick the track below that matches your background and goal. Check off each step as you finish it—your completion state is stored locally in your browser via `localStorage`, so you can return anytime and pick up right where you left off.
 
@@ -2606,7 +2606,7 @@ Unreal Engine 5.9 covers everything from visual scripting and C++ gameplay archi
 3. **Profile early, not at the end.** Even in beginner prototypes, get in the habit of opening the PIE console (`~`) and typing `stat unit` so you develop an intuition for Game Thread vs. GPU time.
 4. **Mix Blueprints and C++ intentionally.** Shipping UE 5.9 projects rarely use 100% Blueprint or 100% C++. Put heavy math, core base classes, replication, and data structures in C++, and let Blueprints handle level wiring, asset references, UI layout, and rapid iteration.
 
-When you finish a track, explore the [Class & Module Reference](../../../api/classes/) (460 classes across 71 modules) and [C++ API Explorer](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/reference/api-guide/), bookmark the interactive [Specifier Finder](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/reference/specifier-finder/), [C++ / UHT / Linker Error Decoder](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/cpp-error-decoder/), and [CVar & Console Command Finder](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/reference/cvar-console-finder/), or dive into specialized C++ guides like [UMG GUI Mastery](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/audio-ui/umg-gui-mastery/), [Procedural Mesh & Geometry Script](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/rendering/procedural-mesh-geometry-script/), [Async Loading & Multithreading](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/async-loading-multithreading/), [Garbage Collection & Crash Prevention](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/garbage-collection-crash-prevention/), [Plugins & Modular C++ Architecture](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/plugins-modules-architecture/), and [Chaos Vehicles & Physics Destruction](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/chaos-vehicles-destruction/).
+When you finish a track, explore the [Class & Module Reference](../../../api/classes/) (476 classes across 71 modules) and [C++ API Explorer](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/reference/api-guide/), bookmark the interactive [Specifier Finder](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/reference/specifier-finder/), [C++ / UHT / Linker Error Decoder](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/cpp-error-decoder/), and [CVar & Console Command Finder](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/reference/cvar-console-finder/), or dive into specialized C++ guides like [UMG GUI Mastery](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/audio-ui/umg-gui-mastery/), [Procedural Mesh & Geometry Script](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/rendering/procedural-mesh-geometry-script/), [Async Loading & Multithreading](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/async-loading-multithreading/), [Garbage Collection & Crash Prevention](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/garbage-collection-crash-prevention/), [Plugins & Modular C++ Architecture](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/plugins-modules-architecture/), and [Chaos Vehicles & Physics Destruction](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/chaos-vehicles-destruction/).
 
 
 ---
@@ -11553,7 +11553,7 @@ Use a **`UWorldSubsystem`** instead when the service should reset with each leve
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/enhanced-input/
 Section: Gameplay Systems
-Updated: 2026-12-28
+Updated: 2026-12-31
 
 **Enhanced Input** is Unreal Engine's asset-based input system, enabled by default in 5.9 projects. Instead of binding keys directly to functions, you define *what the player can do* as data assets (Input Actions), group them into swappable contexts (Input Mapping Contexts), and layer modifiers and triggers on each key. That is what makes contextual controls, chorded actions, dead zones, and runtime remapping manageable.
 
@@ -11708,7 +11708,7 @@ void AMyCharacter::OnMove(const FInputActionValue& Value)
 }
 ```
 
-`BindAction` accepts handlers with no parameters, `(const FInputActionValue&)`, `(const FInputActionInstance&)`, or a dynamic four-parameter form; use `FInputActionInstance` for the trigger event and timers. Remove a context with `Subsystem->RemoveMappingContext(VehicleContext)`.
+`BindAction` accepts handlers with no parameters, `(const FInputActionValue&)`, `(const FInputActionInstance&)`, or a dynamic four-parameter form; use [`FInputActionInstance`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FInputActionInstance/) for the trigger event and timers, or [`FInputActionValue`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FInputActionValue/) for the value alone. Remove a context with `Subsystem->RemoveMappingContext(VehicleContext)`.
 
 ### The Blueprint way
 
@@ -11871,6 +11871,15 @@ The 5.9 release notes add **Common UI and Input Routing (Beta)**: activatable wi
 - **Split screen.** `ULocalPlayer::GetSubsystem` is per local player; add the context to each controller.
 - **Paused game.** Set `bTriggerWhenPaused` on menu actions or route UI through Common UI.
 
+## Related input class references
+
+- [`FInputActionValue`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FInputActionValue/) — The value delivered by an Enhanced Input action: a button state, a single axis, or a 2D or 3D vector.
+- [`FInputActionInstance`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FInputActionInstance/) — Runtime state of one Enhanced Input action, including its current trigger event, combined value, and how long it has been active.
+- [`UInputComponent`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UInputComponent/) — Component that connects player input to an actor's functions.
+- [`UEnhancedPlayerInput`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UEnhancedPlayerInput/) — Per-player object that evaluates Enhanced Input mappings and stores the runtime state of each action.
+- [`UPlayerMappableKeySettings`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UPlayerMappableKeySettings/) — Metadata that identifies a control the player is allowed to remap, including the name and category shown in a controls menu.
+- [`UEnhancedInputLibrary`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UEnhancedInputLibrary/) — Static helper functions for converting input values, inspecting remappable mappings, rebuilding controls, and flushing player input.
+
 ## Where to go next
 
 - [Gameplay Framework](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/framework/) for where PlayerController and Pawn fit and how possession works.
@@ -11884,7 +11893,7 @@ The 5.9 release notes add **Common UI and Input Routing (Beta)**: activatable wi
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/ability-system/
 Section: Gameplay Systems
-Updated: 2026-12-28
+Updated: 2026-12-31
 
 The **Gameplay Ability System (GAS)** is a framework for building abilities, stats, status effects, and resource costs that works the same in single-player and in server-authoritative multiplayer. Instead of scattering damage numbers and cooldown timers across actors, GAS centralizes them in data-driven assets: abilities describe what can happen, attributes describe numeric state, and Gameplay Effects describe how values change over time.
 
@@ -11895,7 +11904,7 @@ GAS has a reputation for a steep setup cost, but that cost is front-loaded: once
 | Piece | Type | Responsibility |
 | --- | --- | --- |
 | **Ability System Component** (`UAbilitySystemComponent`) | Actor component | Hub that owns abilities, active effects, attribute sets, tags, and prediction. Implements `IAbilitySystemInterface`. |
-| **Attribute Set** (`UAttributeSet`) | `UObject` subobject | Declares `FGameplayAttributeData` fields such as Health, MaxHealth, Mana. Clamps and reacts to changes. |
+| **Attribute Set** (`UAttributeSet`) | `UObject` subobject | Declares [`FGameplayAttributeData`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FGameplayAttributeData/) fields such as Health, MaxHealth, Mana. Clamps and reacts to changes. |
 | **Gameplay Ability** (`UGameplayAbility`) | `UObject` / Blueprint class | One activatable action: dash, fireball, heal. Runs on granting actors, calls `CommitAbility`, ends with `EndAbility`. |
 | **Gameplay Effect** (`UGameplayEffect`) | Data asset / Blueprint class | Declarative change to attributes: instant damage, timed buffs, infinite auras, periodic ticks, stacking. |
 | **Gameplay Tags** (`FGameplayTag`) | Hierarchical tags | Identity and conditions: `Ability.Dash`, `State.Stunned`, `Cooldown.Fireball`, `Damage.Fire`. |
@@ -12255,7 +12264,7 @@ GAS is built around server authority with optional client prediction:
 
 ## Gameplay Effect Components (`UGameplayEffectComponent`)
 
-Since UE 5.3 (and continuing in 5.9), tag rules, immunity, ability granting, and chained effects on a `UGameplayEffect` are authored as modular **Gameplay Effect Components** (`UGameplayEffectComponent`, `GameplayEffectComponent.h`) added to the Gameplay Effect's **Components** array in the Details panel.
+Since UE 5.3 (and continuing in 5.9), tag rules, immunity, ability granting, and chained effects on a `UGameplayEffect` are authored as modular **Gameplay Effect Components** ([`UGameplayEffectComponent`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UGameplayEffectComponent/), `GameplayEffectComponent.h`) added to the Gameplay Effect's **Components** array in the Details panel.
 
 Because a `UGameplayEffectComponent` lives `Within=GameplayEffect`, **one shared instance exists per Gameplay Effect asset across all applied specs** — do not store per-instance mutable runtime state on a GEComponent. Custom GEComponents are currently implemented in native C++ by overriding lifecycle hooks such as `CanGameplayEffectApply` and `OnActiveGameplayEffectAdded`.
 
@@ -12286,6 +12295,19 @@ All 12 built-in `UGameplayEffectComponent` subclasses in Unreal Engine 5.9 (with
 - **Activating before `CommitAbility`.** An ability that skips `CommitAbility` ignores costs and cooldowns; end the ability if it returns false.
 - **Manually replicating attributes.** Do not add `GetLifetimeReplicatedProps` or `DOREPLIFETIME` to a `UAttributeSet`; the ASC handles replication. Mark fields `ReplicatedUsing` and forward `OnRep` to `GAMEPLAYATTRIBUTE_REPNOTIFY`.
 - **Using GAS for tiny one-off state.** A single door flag does not need an ASC; reserve GAS for actors with real stats, abilities, and effects.
+
+## Related ability class references
+
+- [`FGameplayAttributeData`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FGameplayAttributeData/) — Storage for a Gameplay Ability System attribute, keeping a permanent base value separate from the current value after temporary effects.
+- [`FGameplayModifierInfo`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FGameplayModifierInfo/) — One attribute change defined by a gameplay effect, such as adding 25 health or multiplying speed by 1.5.
+- [`UGameplayEffectComponent`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UGameplayEffectComponent/) — Reusable piece of behavior added to a gameplay effect, such as granting tags or deciding whether the effect can apply.
+- [`FGameplayEventData`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FGameplayEventData/) — Payload sent with a gameplay event to trigger or inform abilities, such as who hit whom and how hard.
+- [`FGameplayAbilityActorInfo`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FGameplayAbilityActorInfo/) — Cached information about the actors involved in running abilities: the owner, the avatar, controller, ability system, mesh, animation, and movement.
+- [`FGameplayEffectQuery`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FGameplayEffectQuery/) — Filter used to find or remove active gameplay effects by tags, attribute, source, or effect type.
+- [`FActiveGameplayEffectHandle`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FActiveGameplayEffectHandle/) — Lightweight handle identifying a gameplay effect applied to an ability system, used to inspect or remove that effect later.
+- [`UGameplayModMagnitudeCalculation`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UGameplayModMagnitudeCalculation/) — Custom calculation that computes the magnitude of a single gameplay effect modifier from the effect, its tags, and captured attributes.
+- [`UGameplayEffectExecutionCalculation`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UGameplayEffectExecutionCalculation/) — Custom execution that runs when a gameplay effect executes and can output changes to several attributes, typically for a damage formula.
+- [`UAbilitySystemBlueprintLibrary`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UAbilitySystemBlueprintLibrary/) — Static helpers for finding ability systems, reading attributes, sending gameplay events, and creating effect and targeting data.
 
 ## Where to go next
 
@@ -23724,7 +23746,7 @@ Local sessions do not normally need this setting. Read more in Epic's [Updating 
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/reference/api-guide/
 Section: Reference
-Updated: 2026-12-30
+Updated: 2026-12-31
 
 Unreal’s C++ API is large because the engine ships with decades of systems, plugins, and platform code. The **API Explorer** on this site makes that surface navigable: it indexes **64,355 classes, structs, enums, and interfaces** parsed directly from the Unreal Engine 5.9 headers installed on this machine.
 
@@ -23741,7 +23763,7 @@ Open the [API Explorer](../../../api/) or press **Ctrl+K** and switch to the **A
 | **Group / path** | Subfolder and group used to construct the official Epic API URL |
 | **Header path** | Where the symbol is declared in the local engine tree (shown in the detail drawer) |
 
-For deep, practical C++ usage, browse the [Class & Module Reference](../../../api/classes/) — **460 handcrafted class pages across 71 UE 5.9 modules** with `#include` headers, `Build.cs` module dependencies, key properties, method signatures, and copy-ready C++ snippets. The API Explorer also includes **27 curated class tours** (`AActor`, `UGameplayStatics`, `UEnhancedInputComponent`, `UAbilitySystemComponent`, `UUserWidget`, and more) and a **Has Class Reference** filter to jump straight to documented classes.
+For deep, practical C++ usage, browse the [Class & Module Reference](../../../api/classes/) — **476 handcrafted class pages across 71 UE 5.9 modules** with `#include` headers, `Build.cs` module dependencies, key properties, method signatures, and copy-ready C++ snippets. The API Explorer also includes **27 curated class tours** (`AActor`, `UGameplayStatics`, `UEnhancedInputComponent`, `UAbilitySystemComponent`, `UUserWidget`, and more) and a **Has Class Reference** filter to jump straight to documented classes.
 
 :::note What the index does not contain
 The index covers type names, not every member function, property, or Blueprint node. For complete per-member signatures, inheritance diagrams, and deprecation notes, follow the **Official API reference** link in the symbol drawer. The index also does not enumerate the Python API or every Blueprint-exposed node.
@@ -24090,7 +24112,7 @@ Keyboard shortcuts are stored in editor preferences and apply to your user profi
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/reference/understanding-engine-symbols/
 Section: Reference
-Updated: 2026-12-27
+Updated: 2026-12-31
 
 When you open the [C++ API Explorer](../../../api/) and see **64,355 indexed symbols**, it can feel intimidating—especially if you are coming from Unity or Godot where the everyday API fits in a few hundred classes.
 
@@ -24193,7 +24215,7 @@ Every symbol in the 64k index follows a strict one-letter prefix convention that
 
 ## Next steps
 
-- Browse the [Friendly Class & Module Reference](../../../api/classes/) (300 core classes across Gameplay, Modular Gameplay, Replays & Game Features, Match Flow & Volumes, Combat/Damage & GAS Execution, Player Settings/Input & Haptics, UI/UMG, Inventory & Interactive Widgets, CommonUI & Slate Core, AI Tasks/Senses/EQS/Smart Objects & Dynamic Navigation, Animation, Motion Matching & IK, Audio/Mixing/MetaSounds/Quartz/Media & VFX, Physics & Chaos, World Partition & PCG, Splines & Dynamic Meshes, Sequencer, Camera Rigs & Mover, Rendering, Materials, Capture, Clouds, Foliage & Lighting, Mass Entity, Core C++ Types, Localization & Math, HTTP/JSON/WebSockets & File I/O, Editor Subsystems, Asset Registry & Data Validation, and Networking & Online + 52 major modules)
+- Browse the [Friendly Class & Module Reference](../../../api/classes/) (476 core classes across Gameplay, Modular Gameplay, Replays & Game Features, Match Flow & Volumes, Combat/Damage & GAS Execution, Player Settings/Input & Haptics, UI/UMG, Inventory & Interactive Widgets, CommonUI & Slate Core, AI Tasks/Senses/EQS/Smart Objects & Dynamic Navigation, Animation, Motion Matching & IK, Audio/Mixing/MetaSounds/Quartz/Media & VFX, Physics & Chaos, World Partition & PCG, Splines & Dynamic Meshes, Sequencer, Camera Rigs & Mover, Rendering, Materials, Capture, Clouds, Foliage & Lighting, Mass Entity, Core C++ Types, Localization & Math, HTTP/JSON/WebSockets & File I/O, Editor Subsystems, Asset Registry & Data Validation, and Networking & Online + 71 major modules)
 - Search all 64,355 symbols in the [C++ API Explorer](../../../api/)
 - Read the [C++ API Guide](../../../docs/reference/api-guide/) for tips on reading Unreal headers and `Build.cs` dependencies
 

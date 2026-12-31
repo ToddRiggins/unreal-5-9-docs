@@ -1,4 +1,4 @@
-// Master Class & Module Reference Registry (Waves 1–10 plus Learning Path & Reflection Essentials — 460 Core UE 5.9 Classes)
+// Master Class & Module Reference Registry (Waves 1–11 plus Learning Path & Reflection Essentials — 476 Core UE 5.9 Classes)
 import { MODULES } from './modules.mjs';
 import { CORE_ACTORS } from './core-actors.mjs';
 import { COMPONENTS_BASE } from './components-base.mjs';
@@ -58,6 +58,8 @@ import { WAVE10_ANIMATION_ASSETS } from './wave10-animation-assets.mjs';
 import { WAVE10_AUDIO_SUBMIXES_METASOUNDS } from './wave10-audio-submixes-metasounds.mjs';
 import { WAVE10_EDITOR_MODULES_PLATFORM_IO } from './wave10-editor-modules-platform-io.mjs';
 import { WAVE10_ONLINE_SERVICES_V2 } from './wave10-online-services-v2.mjs';
+import { WAVE11_ENHANCED_INPUT } from './wave11-enhanced-input.mjs';
+import { WAVE11_GAMEPLAY_ABILITIES } from './wave11-gameplay-abilities.mjs';
 
 export { MODULES };
 
@@ -120,6 +122,8 @@ export const CLASS_CATEGORIES = [
   { id: 'wave10-audio-submixes-metasounds', label: 'Audio Assets, Submixes & MetaSounds', accent: 'indigo' },
   { id: 'wave10-editor-modules-platform-io', label: 'Editor Tooling, Modules & Platform I/O', accent: 'pink' },
   { id: 'wave10-online-services-v2', label: 'Online Services v2, Matchmaking & Platform Subsystems', accent: 'blue' },
+  { id: 'wave11-enhanced-input', label: 'Enhanced Input Values, Components & Remapping', accent: 'pink' },
+  { id: 'wave11-gameplay-abilities', label: 'Gameplay Abilities Attributes, Events & Effect Queries', accent: 'fuchsia' },
 ];
 
 export const CLASSES = [
@@ -181,6 +185,8 @@ export const CLASSES = [
   ...WAVE10_AUDIO_SUBMIXES_METASOUNDS,
   ...WAVE10_EDITOR_MODULES_PLATFORM_IO,
   ...WAVE10_ONLINE_SERVICES_V2,
+  ...WAVE11_ENHANCED_INPUT,
+  ...WAVE11_GAMEPLAY_ABILITIES,
 ];
 
 export const CLASS_BY_NAME = new Map(CLASSES.map((c) => [c.name, c]));

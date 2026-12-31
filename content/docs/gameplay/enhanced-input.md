@@ -5,7 +5,7 @@ section: gameplay
 order: 2
 level: Intermediate
 tags: [enhanced-input, input, remapping, cpp, blueprint]
-updated: "2026-12-28"
+updated: "2026-12-31"
 official:
   - title: "Enhanced Input in Unreal Engine"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/enhanced-input-in-unreal-engine?application_version=5.9"
@@ -166,7 +166,7 @@ void AMyCharacter::OnMove(const FInputActionValue& Value)
 }
 ```
 
-`BindAction` accepts handlers with no parameters, `(const FInputActionValue&)`, `(const FInputActionInstance&)`, or a dynamic four-parameter form; use `FInputActionInstance` for the trigger event and timers. Remove a context with `Subsystem->RemoveMappingContext(VehicleContext)`.
+`BindAction` accepts handlers with no parameters, `(const FInputActionValue&)`, `(const FInputActionInstance&)`, or a dynamic four-parameter form; use [`FInputActionInstance`](../../../api/classes/FInputActionInstance/index.html) for the trigger event and timers, or [`FInputActionValue`](../../../api/classes/FInputActionValue/index.html) for the value alone. Remove a context with `Subsystem->RemoveMappingContext(VehicleContext)`.
 
 ### The Blueprint way
 
@@ -328,6 +328,15 @@ The 5.9 release notes add **Common UI and Input Routing (Beta)**: activatable wi
 - **Consume Input surprises.** A UI binding with Consume Input on swallows the gameplay binding.
 - **Split screen.** `ULocalPlayer::GetSubsystem` is per local player; add the context to each controller.
 - **Paused game.** Set `bTriggerWhenPaused` on menu actions or route UI through Common UI.
+
+## Related input class references
+
+- [`FInputActionValue`](../../../api/classes/FInputActionValue/index.html) — The value delivered by an Enhanced Input action: a button state, a single axis, or a 2D or 3D vector.
+- [`FInputActionInstance`](../../../api/classes/FInputActionInstance/index.html) — Runtime state of one Enhanced Input action, including its current trigger event, combined value, and how long it has been active.
+- [`UInputComponent`](../../../api/classes/UInputComponent/index.html) — Component that connects player input to an actor's functions.
+- [`UEnhancedPlayerInput`](../../../api/classes/UEnhancedPlayerInput/index.html) — Per-player object that evaluates Enhanced Input mappings and stores the runtime state of each action.
+- [`UPlayerMappableKeySettings`](../../../api/classes/UPlayerMappableKeySettings/index.html) — Metadata that identifies a control the player is allowed to remap, including the name and category shown in a controls menu.
+- [`UEnhancedInputLibrary`](../../../api/classes/UEnhancedInputLibrary/index.html) — Static helper functions for converting input values, inspecting remappable mappings, rebuilding controls, and flushing player input.
 
 ## Where to go next
 
