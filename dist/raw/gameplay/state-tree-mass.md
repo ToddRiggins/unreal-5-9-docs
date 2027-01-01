@@ -4,7 +4,7 @@
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/state-tree-mass/
 Section: Gameplay Systems
-Updated: 2026-12-22
+Updated: 2027-01-01
 
 Two systems in 5.9 target logic and scale beyond a single Pawn: **StateTree**, a hierarchical state machine combining states with behavior-tree selectors, and **Mass Entity**, a data-oriented framework that simulates thousands of lightweight agents as plain structs processed in batches. Mass Gameplay adds spawning, representation, LOD, movement, and replication, and 5.9 introduces the experimental **Mass Characters** plugin for crowds that upgrade to full Pawns when they matter.
 
@@ -72,7 +72,7 @@ From the official 5.9 release notes:
 
 ### StateTree component API (C++)
 
-`UStateTreeComponent` (plugin `GameplayStateTree`, module `GameplayStateTreeModule`) derives from `UBrainComponent`; `UStateTreeAIComponent` is its `AAIController` variant. Verified 5.9 public API:
+`UStateTreeComponent` (plugin `GameplayStateTree`, module `GameplayStateTreeModule`) derives from [`UBrainComponent`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UBrainComponent/); `UStateTreeAIComponent` is its `AAIController` variant. Verified 5.9 public API:
 
 ```cpp
 // Components/StateTreeComponent.h

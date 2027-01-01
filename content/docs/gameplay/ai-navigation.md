@@ -5,7 +5,7 @@ section: gameplay
 order: 8
 level: Intermediate
 tags: [ai, behavior-tree, navigation, navmesh, eqs, cpp]
-updated: "2026-12-17"
+updated: "2027-01-01"
 official:
   - title: "Behavior Trees in Unreal Engine"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/behavior-trees-in-unreal-engine?application_version=5.9"
@@ -15,7 +15,7 @@ Non-player characters in Unreal come from four cooperating pieces: an **`AAICont
 
 ## AIController: possessing and running the brain
 
-`AAIController` derives from `AController`, exists on the server, possesses an AI pawn, and owns the `UBrainComponent` that runs either a `UBehaviorTreeComponent` or a `UStateTreeComponent`. In a typical setup:
+`AAIController` derives from [`AController`](../../../api/classes/AController/index.html), exists on the server, possesses an AI pawn, and owns the [`UBrainComponent`](../../../api/classes/UBrainComponent/index.html) that runs either a `UBehaviorTreeComponent` or a `UStateTreeComponent`. In a typical setup:
 
 - The AI character's `AIControllerClass` points at your `AMyAIController` subclass (or a Blueprint child).
 - Auto Possess AI is set to **Placed in World or Spawned** on the AI pawn (or you call `SpawnDefaultController()` in C++).
@@ -80,7 +80,7 @@ Once running, the controller exposes `MoveTo`, `MoveToActor`, `MoveToLocation`, 
 
 ## AI Perception
 
-`UAIPerceptionComponent` gathers stimuli from senses and notifies your controller. The most common sense is sight (`UAISenseConfig_Sight`), configured with:
+`UAIPerceptionComponent` gathers stimuli from senses and notifies your controller. The most common sense is sight ([`UAISenseConfig_Sight`](../../../api/classes/UAISenseConfig_Sight/index.html)), configured with:
 
 | Property | Meaning |
 | --- | --- |
@@ -123,7 +123,7 @@ void AMyAIController::OnTargetPerceptionUpdated(AActor* Actor, FAIStimulus Stimu
 }
 ```
 
-The delegate signature is `void(AActor* Actor, FAIStimulus Stimulus)`; `Stimulus.WasSuccessfullySensed()` distinguishes gaining from losing a target. Other senses include hearing, damage, team, touch, and prediction; `GetKnownPerceivedActors` and `GetActorsPerception` query the current state. Perception runs on the server, like the rest of the AI brain.
+The delegate signature is `void(AActor* Actor, FAIStimulus Stimulus)`; every perception event delivers an [`FAIStimulus`](../../../api/classes/FAIStimulus/index.html), and `Stimulus.WasSuccessfullySensed()` distinguishes gaining from losing a target. Other senses include hearing ([`UAISenseConfig_Hearing`](../../../api/classes/UAISenseConfig_Hearing/index.html)), damage, team, touch, and prediction; `GetKnownPerceivedActors` and `GetActorsPerception` query the current state. Perception runs on the server, like the rest of the AI brain.
 
 ```blueprint
 {
@@ -280,7 +280,7 @@ void UMoveToTargetTask::TickTask(UBehaviorTreeComponent& OwnerComp, uint8* NodeM
 }
 ```
 
-`FAIMoveRequest` wraps the parameters of a move request (`SetGoalActor`, `SetGoalLocation`, `SetAcceptanceRadius`, `SetUsePathfinding`, `SetAllowPartialPath`, `SetProjectGoalLocation`, `SetCanStrafe`, `SetReachTestIncludesAgentRadius/GoalRadius`). `FinishLatentTask` is the C++ equivalent of the Blueprint task's **Finish Execute** node; in a Blueprint task (child of `BTTask_BlueprintBase`) you override **Receive Execute AI** / **Receive Tick AI** and call `FinishExecute(bool bSuccess)`. Custom decorators subclass `UBTDecorator` and calculate a condition in `CalculateRawConditionValue`; custom services subclass `UBTService` and override `TickNode`.
+[`FAIMoveRequest`](../../../api/classes/FAIMoveRequest/index.html) wraps the parameters of a move request (`SetGoalActor`, `SetGoalLocation`, `SetAcceptanceRadius`, `SetUsePathfinding`, `SetAllowPartialPath`, `SetProjectGoalLocation`, `SetCanStrafe`, `SetReachTestIncludesAgentRadius/GoalRadius`). `FinishLatentTask` is the C++ equivalent of the Blueprint task's **Finish Execute** node; in a Blueprint task (child of `BTTask_BlueprintBase`) you override **Receive Execute AI** / **Receive Tick AI** and call `FinishExecute(bool bSuccess)`. Custom decorators subclass `UBTDecorator` and calculate a condition in `CalculateRawConditionValue`; custom services subclass `UBTService` and override `TickNode`.
 
 ```blueprint
 {
@@ -309,14 +309,14 @@ Run EQS from a Behavior Tree with the built-in **Run EQS Query** task (writing t
 
 ## Navigation: NavMesh, modifiers, avoidance
 
-Pathfinding is handled by the **Navigation System** (`UNavigationSystemV1`), which builds a navigation mesh from the world using **Recast** (`ARecastNavMesh`). Navigation is a runtime module in the engine (`NavigationSystem`, `AIModule`); add `"AIModule"` and `"NavigationSystem"` to your `Build.cs` dependencies when you call nav APIs in C++.
+Pathfinding is handled by the **Navigation System** (`UNavigationSystemV1`), which builds a navigation mesh from the world using **Recast** ([`ARecastNavMesh`](../../../api/classes/ARecastNavMesh/index.html)). Navigation is a runtime module in the engine (`NavigationSystem`, `AIModule`); add `"AIModule"` and `"NavigationSystem"` to your `Build.cs` dependencies when you call nav APIs in C++.
 
 ### Getting a NavMesh into the level
 
 1. Place a **`ANavMeshBoundsVolume`** (Place Actors > Volumes > NavMeshBoundsVolume) and scale it so its box covers the walkable area; the NavMesh is generated inside the volume's bounds. Press `P` in the level viewport or PIE to visualize the NavMesh (the `Show > Navigation` option toggles the same display). Add a second volume for distant areas.
 2. Recast automatically generates a NavMesh around static blocking geometry. Mark walkable surfaces, walls, and steps by geometry; the agent radius/height determines where the mesh pulls back from walls.
 3. Configure agents in **Project Settings > Navigation System**: supported agents, agent radius/height, step height, max slope, cell size, and runtime generation mode. Each agent's `NavAgentProps` decides which NavMesh instance it uses.
-4. Use a **`UNavModifierComponent`** with an area class (`UNavArea`, `UNavArea_Null`, `UNavArea_Obstacle`, or your own subclasses with cost/enter/exit modifiers) to cut holes, mark doors, or make regions expensive; use **Nav Link Proxy** actors (`ANavLinkProxy`) for off-mesh connections like jumps, ladders, or a door that only opens with an animation.
+4. Use a **`UNavModifierComponent`** with an area class ([`UNavArea`](../../../api/classes/UNavArea/index.html), `UNavArea_Null`, `UNavArea_Obstacle`, or your own subclasses with cost/enter/exit modifiers) to cut holes, mark doors, or make regions expensive; use **Nav Link Proxy** actors (`ANavLinkProxy`) for off-mesh connections like jumps, ladders, or a door that only opens with an animation.
 5. In 5.9, the release notes add `UNavigationSystemV1::GetProjectSettingsNavigationSystemCDO()` (returns the CDO of the navigation system class configured in Project Settings) and `UNavigationSystemV1::GetSupportedAgentNames()` (agent names from the Navigation System settings, usable with `GetOptions` metadata for dropdowns).
 
 ### Moving agents with `MoveTo` and `FAIMoveRequest`
@@ -378,6 +378,28 @@ void AMyActor::QueryNav(const FVector& Point)
 - **Perception never fires:** perception is not registered on the controller, the target is not registered as a stimuli source, affiliations are wrong, or no sight cone reaches it.
 - **EQS runs too often:** trigger it from an interval service or when Blackboard values change.
 - **NavMesh ignores dynamic doors:** use a Nav Modifier, a dynamic NavArea update, or a Nav Link Proxy enabled when the door opens.
+
+## Related AI controller, perception, and Behavior Tree class references
+
+- [`AController`](../../../api/classes/AController/index.html) — Base class for the non-physical actors that decide what a Pawn does, shared by human players and AI.
+- [`UBrainComponent`](../../../api/classes/UBrainComponent/index.html) — Base component for running, pausing, restarting, and stopping an AI character's decision-making logic.
+- [`UAISenseConfig`](../../../api/classes/UAISenseConfig/index.html) — Shared configuration base for one AI sense, controlling its memory duration, initial enabled state, and debug color.
+- [`UAISenseConfig_Sight`](../../../api/classes/UAISenseConfig_Sight/index.html) — Settings that define how far an AI character can see, the width of its view, and which teams it notices.
+- [`UAISenseConfig_Hearing`](../../../api/classes/UAISenseConfig_Hearing/index.html) — Settings that define how far an AI character hears reported noises and which teams' noises it notices.
+- [`FAIStimulus`](../../../api/classes/FAIStimulus/index.html) — One piece of information perceived by an AI character, such as a player coming into view or a noise at a location.
+- [`UBlackboardData`](../../../api/classes/UBlackboardData/index.html) — Asset that defines the named memory keys an AI character uses, with optional inheritance from a parent Blackboard.
+- [`UBTFunctionLibrary`](../../../api/classes/UBTFunctionLibrary/index.html) — Static helper functions that let a Behavior Tree node read, write, and clear the Blackboard values selected for that node.
+
+## Related AI movement and navigation class references
+
+- [`FAIMoveRequest`](../../../api/classes/FAIMoveRequest/index.html) — Description of an AI movement request: where to go, how close to get, and which pathfinding rules to follow.
+- [`UAITask_MoveTo`](../../../api/classes/UAITask_MoveTo/index.html) — Asynchronous AI task that moves a character to a location or actor and reports when the movement finishes.
+- [`UAIBlueprintHelperLibrary`](../../../api/classes/UAIBlueprintHelperLibrary/index.html) — Static helper functions for spawning AI characters, finding their controllers and Blackboards, reading paths, and starting simple movement.
+- [`UNavigationPath`](../../../api/classes/UNavigationPath/index.html) — Object representing a calculated navigation path, with its world-space points, length, cost, and validity.
+- [`ARecastNavMesh`](../../../api/classes/ARecastNavMesh/index.html) — Navigation mesh that divides walkable level geometry into tiles and answers pathfinding and navigation queries.
+- [`UNavArea`](../../../api/classes/UNavArea/index.html) — Definition of a type of navigation surface, including how costly it is to enter and travel through.
+- [`UNavigationQueryFilter`](../../../api/classes/UNavigationQueryFilter/index.html) — Set of rules that changes navigation area costs or excludes areas for a particular pathfinding query.
+- [`FNavAgentProperties`](../../../api/classes/FNavAgentProperties/index.html) — Size, movement capabilities, and preferred navigation data of a character that uses navigation.
 
 ## Where to go next
 

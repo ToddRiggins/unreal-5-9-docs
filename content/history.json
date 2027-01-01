@@ -1,5 +1,154 @@
 [
   {
+    "date": "2027-01-01",
+    "title": "16 new class references for AI perception, Behavior Trees, and navigation",
+    "summary": "Added 16 detailed C++ class references: eight for AI controllers, brains, sight and hearing configuration, and Blackboard access, and eight for AI movement requests, helper functions, navigation paths, NavMeshes, and navigation area costs.",
+    "changes": [
+      {
+        "href": "api/classes/AController/",
+        "title": "AController — Class Reference",
+        "label": "New class reference: Base class for the non-physical actors that decide what a Pawn does, shared by human players and AI."
+      },
+      {
+        "href": "api/classes/UBrainComponent/",
+        "title": "UBrainComponent — Class Reference",
+        "label": "New class reference: Base component for running, pausing, restarting, and stopping an AI character's decision-making logic."
+      },
+      {
+        "href": "api/classes/UAISenseConfig/",
+        "title": "UAISenseConfig — Class Reference",
+        "label": "New class reference: Shared configuration base for one AI sense, controlling its memory duration, initial enabled state, and debug color."
+      },
+      {
+        "href": "api/classes/UAISenseConfig_Sight/",
+        "title": "UAISenseConfig_Sight — Class Reference",
+        "label": "New class reference: Settings that define how far an AI character can see, the width of its view, and which teams it notices."
+      },
+      {
+        "href": "api/classes/UAISenseConfig_Hearing/",
+        "title": "UAISenseConfig_Hearing — Class Reference",
+        "label": "New class reference: Settings that define how far an AI character hears reported noises and which teams' noises it notices."
+      },
+      {
+        "href": "api/classes/FAIStimulus/",
+        "title": "FAIStimulus — Class Reference",
+        "label": "New class reference: One piece of information perceived by an AI character, such as a player coming into view or a noise at a location."
+      },
+      {
+        "href": "api/classes/UBlackboardData/",
+        "title": "UBlackboardData — Class Reference",
+        "label": "New class reference: Asset that defines the named memory keys an AI character uses, with optional inheritance from a parent Blackboard."
+      },
+      {
+        "href": "api/classes/UBTFunctionLibrary/",
+        "title": "UBTFunctionLibrary — Class Reference",
+        "label": "New class reference: Static helper functions that let a Behavior Tree node read, write, and clear the Blackboard values selected for that node."
+      },
+      {
+        "href": "api/classes/FAIMoveRequest/",
+        "title": "FAIMoveRequest — Class Reference",
+        "label": "New class reference: Description of an AI movement request: where to go, how close to get, and which pathfinding rules to follow."
+      },
+      {
+        "href": "api/classes/UAITask_MoveTo/",
+        "title": "UAITask_MoveTo — Class Reference",
+        "label": "New class reference: Asynchronous AI task that moves a character to a location or actor and reports when the movement finishes."
+      },
+      {
+        "href": "api/classes/UAIBlueprintHelperLibrary/",
+        "title": "UAIBlueprintHelperLibrary — Class Reference",
+        "label": "New class reference: Static helper functions for spawning AI characters, finding their controllers and Blackboards, reading paths, and starting simple movement."
+      },
+      {
+        "href": "api/classes/UNavigationPath/",
+        "title": "UNavigationPath — Class Reference",
+        "label": "New class reference: Object representing a calculated navigation path, with its world-space points, length, cost, and validity."
+      },
+      {
+        "href": "api/classes/ARecastNavMesh/",
+        "title": "ARecastNavMesh — Class Reference",
+        "label": "New class reference: Navigation mesh that divides walkable level geometry into tiles and answers pathfinding and navigation queries."
+      },
+      {
+        "href": "api/classes/UNavArea/",
+        "title": "UNavArea — Class Reference",
+        "label": "New class reference: Definition of a type of navigation surface, including how costly it is to enter and travel through."
+      },
+      {
+        "href": "api/classes/UNavigationQueryFilter/",
+        "title": "UNavigationQueryFilter — Class Reference",
+        "label": "New class reference: Set of rules that changes navigation area costs or excludes areas for a particular pathfinding query."
+      },
+      {
+        "href": "api/classes/FNavAgentProperties/",
+        "title": "FNavAgentProperties — Class Reference",
+        "label": "New class reference: Size, movement capabilities, and preferred navigation data of a character that uses navigation."
+      },
+      {
+        "slug": "gameplay/ai-navigation",
+        "label": "AI & Navigation: added links to the new perception, Behavior Tree, movement, and navigation class references."
+      },
+      {
+        "slug": "gameplay/framework",
+        "label": "Gameplay Framework: linked the AController class reference."
+      },
+      {
+        "slug": "gameplay/state-tree-mass",
+        "label": "StateTree, Mass & Mass Characters: linked the UBrainComponent class reference."
+      },
+      {
+        "slug": "start/overview",
+        "label": "Start Here: 96 guides and 492 class references across 71 modules."
+      },
+      {
+        "slug": "reference/api-guide",
+        "label": "Updated the Class & Module Reference count."
+      },
+      {
+        "slug": "reference/understanding-engine-symbols",
+        "label": "Updated the Class & Module Reference count."
+      },
+      {
+        "slug": "start/learning-paths",
+        "label": "Updated the Class & Module Reference count."
+      }
+    ],
+    "sources": [
+      {
+        "title": "UAISenseConfig_Sight — Unreal Engine 5.9 API",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/AIModule/Perception/UAISenseConfig_Sight?application_version=5.9"
+      },
+      {
+        "title": "FAIStimulus — Unreal Engine 5.9 API",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/AIModule/Perception/FAIStimulus?application_version=5.9"
+      },
+      {
+        "title": "FAIMoveRequest — Unreal Engine 5.9 API",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/AIModule/FAIMoveRequest?application_version=5.9"
+      },
+      {
+        "title": "ARecastNavMesh — Unreal Engine 5.9 API",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/NavigationSystem/NavMesh/ARecastNavMesh?application_version=5.9"
+      },
+      {
+        "title": "UNavigationQueryFilter — Unreal Engine 5.9 API",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/NavigationSystem/NavFilters/UNavigationQueryFilter?application_version=5.9"
+      },
+      {
+        "title": "Unreal Engine 5.9.0 source",
+        "url": "https://github.com/UnrealEngine/UnrealEngine/tree/5.9.0-release"
+      },
+      {
+        "title": "Unreal Engine 5.9 Release Notes",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-9-release-notes?application_version=5.9"
+      },
+      {
+        "title": "Linux Development Requirements for Unreal Engine 5.9",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/linux-development-requirements-for-unreal-engine?application_version=5.9"
+      }
+    ]
+  },
+  {
     "date": "2026-12-31",
     "title": "16 new class references for Enhanced Input and the Gameplay Ability System",
     "summary": "Added 16 detailed C++ class references: six for reading Enhanced Input values, handling input components, and presenting remappable controls, and ten for gameplay attributes, effect components, gameplay events, effect queries, and custom damage calculations.",

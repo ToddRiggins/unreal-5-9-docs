@@ -2,6 +2,7 @@
 export const FRAMEWORK = [
   {
     name: 'APlayerController',
+    related: ["AController"],
     category: 'Framework & World',
     categoryId: 'framework-world',
     accent: 'violet',

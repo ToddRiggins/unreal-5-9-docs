@@ -2,6 +2,7 @@
 export const AI_TASKS_SENSES = [
   {
     "name": "UBTTaskNode",
+    "related": ["UBTFunctionLibrary"],
     "category": "Custom AI Tasks, Senses & Dynamic Nav",
     "categoryId": "ai-tasks-senses",
     "accent": "orange",
@@ -349,6 +350,7 @@ export const AI_TASKS_SENSES = [
   },
   {
     "name": "UAISense_Sight",
+    "related": ["UAISenseConfig_Sight", "FAIStimulus"],
     "category": "Custom AI Tasks, Senses & Dynamic Nav",
     "categoryId": "ai-tasks-senses",
     "accent": "orange",
@@ -446,6 +448,7 @@ export const AI_TASKS_SENSES = [
   },
   {
     "name": "UAISense_Hearing",
+    "related": ["UAISenseConfig_Hearing", "FAIStimulus"],
     "category": "Custom AI Tasks, Senses & Dynamic Nav",
     "categoryId": "ai-tasks-senses",
     "accent": "orange",
@@ -863,6 +866,7 @@ export const AI_TASKS_SENSES = [
   },
   {
     "name": "UNavModifierComponent",
+    "related": ["UNavArea", "UNavigationQueryFilter"],
     "category": "Custom AI Tasks, Senses & Dynamic Nav",
     "categoryId": "ai-tasks-senses",
     "accent": "orange",

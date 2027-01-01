@@ -2,6 +2,7 @@
 export const AI_NAVIGATION = [
   {
     name: 'AAIController',
+    related: ["AController", "FAIMoveRequest", "UBrainComponent", "UAIBlueprintHelperLibrary"],
     category: 'AI & Navigation',
     categoryId: 'ai-navigation',
     accent: 'orange',
@@ -117,6 +118,7 @@ ClearFocus(EAIFocusPriority::Gameplay);`,
   },
   {
     name: 'UBehaviorTreeComponent',
+    related: ["UBrainComponent", "UBTFunctionLibrary"],
     category: 'AI & Navigation',
     categoryId: 'ai-navigation',
     accent: 'orange',
@@ -202,6 +204,7 @@ BTComp->SetDynamicSubtree(CombatTag, RangedCombatSubtree);`,
   },
   {
     name: 'UBlackboardComponent',
+    related: ["UBlackboardData", "UBTFunctionLibrary"],
     category: 'AI & Navigation',
     categoryId: 'ai-navigation',
     accent: 'orange',
@@ -279,6 +282,7 @@ BB->SetValueAsVector(BB_LastKnownPos, TargetActor->GetActorLocation());`,
   },
   {
     name: 'UAIPerceptionComponent',
+    related: ["UAISenseConfig", "UAISenseConfig_Sight", "UAISenseConfig_Hearing", "FAIStimulus"],
     category: 'AI & Navigation',
     categoryId: 'ai-navigation',
     accent: 'orange',
@@ -382,6 +386,7 @@ if (UBlackboardComponent* BB = GetBlackboardComponent())
   },
   {
     name: 'UStateTreeComponent',
+    related: ["UBrainComponent"],
     category: 'AI & Navigation',
     categoryId: 'ai-navigation',
     accent: 'orange',
@@ -461,6 +466,7 @@ StateTreeComp->SendStateTreeEvent(FStateTreeEvent(HitTag));`,
   },
   {
     name: 'UNavigationSystemV1',
+    related: ["ARecastNavMesh", "UNavigationPath", "UNavigationQueryFilter", "FNavAgentProperties"],
     category: 'AI & Navigation',
     categoryId: 'ai-navigation',
     accent: 'orange',

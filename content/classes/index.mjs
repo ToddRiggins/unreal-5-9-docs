@@ -1,4 +1,4 @@
-// Master Class & Module Reference Registry (Waves 1–11 plus Learning Path & Reflection Essentials — 476 Core UE 5.9 Classes)
+// Master Class & Module Reference Registry (Waves 1–12 plus Learning Path & Reflection Essentials — 492 Core UE 5.9 Classes)
 import { MODULES } from './modules.mjs';
 import { CORE_ACTORS } from './core-actors.mjs';
 import { COMPONENTS_BASE } from './components-base.mjs';
@@ -60,6 +60,8 @@ import { WAVE10_EDITOR_MODULES_PLATFORM_IO } from './wave10-editor-modules-platf
 import { WAVE10_ONLINE_SERVICES_V2 } from './wave10-online-services-v2.mjs';
 import { WAVE11_ENHANCED_INPUT } from './wave11-enhanced-input.mjs';
 import { WAVE11_GAMEPLAY_ABILITIES } from './wave11-gameplay-abilities.mjs';
+import { WAVE12_AI_PERCEPTION_BEHAVIOR } from './wave12-ai-perception-behavior.mjs';
+import { WAVE12_AI_NAVIGATION } from './wave12-ai-navigation.mjs';
 
 export { MODULES };
 
@@ -124,6 +126,8 @@ export const CLASS_CATEGORIES = [
   { id: 'wave10-online-services-v2', label: 'Online Services v2, Matchmaking & Platform Subsystems', accent: 'blue' },
   { id: 'wave11-enhanced-input', label: 'Enhanced Input Values, Components & Remapping', accent: 'pink' },
   { id: 'wave11-gameplay-abilities', label: 'Gameplay Abilities Attributes, Events & Effect Queries', accent: 'fuchsia' },
+  { id: 'wave12-ai-perception-behavior', label: 'AI Controllers, Perception Setup & Behavior Tree Assets', accent: 'orange' },
+  { id: 'wave12-ai-navigation', label: 'AI Movement Requests, Paths & Navigation Areas', accent: 'lime' },
 ];
 
 export const CLASSES = [
@@ -187,6 +191,8 @@ export const CLASSES = [
   ...WAVE10_ONLINE_SERVICES_V2,
   ...WAVE11_ENHANCED_INPUT,
   ...WAVE11_GAMEPLAY_ABILITIES,
+  ...WAVE12_AI_PERCEPTION_BEHAVIOR,
+  ...WAVE12_AI_NAVIGATION,
 ];
 
 export const CLASS_BY_NAME = new Map(CLASSES.map((c) => [c.name, c]));

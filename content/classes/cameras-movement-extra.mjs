@@ -307,6 +307,7 @@ export const CAMERAS_MOVEMENT_EXTRA = [
   },
   {
     "name": "UPathFollowingComponent",
+    "related": ["FAIMoveRequest", "UAITask_MoveTo", "UNavigationPath"],
     "category": "Cameras, Mover & Movement Extras",
     "categoryId": "cameras-movement-extra",
     "accent": "blue",

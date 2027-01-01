@@ -143,7 +143,7 @@
 
 ## Class & Module Reference
 
-- [Class & Module Reference Index](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/): 476 core UE 5.9 classes with plain-English overviews and game-style C++ snippets
+- [Class & Module Reference Index](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/): 492 core UE 5.9 classes with plain-English overviews and game-style C++ snippets
 - [AActor](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/AActor.md): Base class for anything that can be placed in or spawned into a level.
 - [APawn](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/APawn.md): An Actor that can be possessed and controlled by a player or AI controller.
 - [ACharacter](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/ACharacter.md): A specialized Pawn with a capsule collider, skeletal mesh, and networked walking/jumping movement.
@@ -620,3 +620,19 @@
 - [UGameplayModMagnitudeCalculation](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/UGameplayModMagnitudeCalculation.md): Custom calculation that computes the magnitude of a single gameplay effect modifier from the effect, its tags, and captured attributes.
 - [UGameplayEffectExecutionCalculation](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/UGameplayEffectExecutionCalculation.md): Custom execution that runs when a gameplay effect executes and can output changes to several attributes, typically for a damage formula.
 - [UAbilitySystemBlueprintLibrary](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/UAbilitySystemBlueprintLibrary.md): Static helpers for finding ability systems, reading attributes, sending gameplay events, and creating effect and targeting data.
+- [AController](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/AController.md): Base class for the non-physical actors that decide what a Pawn does, shared by human players and AI.
+- [UBrainComponent](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/UBrainComponent.md): Base component for running, pausing, restarting, and stopping an AI character's decision-making logic.
+- [UAISenseConfig](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/UAISenseConfig.md): Shared configuration base for one AI sense, controlling its memory duration, initial enabled state, and debug color.
+- [UAISenseConfig_Sight](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/UAISenseConfig_Sight.md): Settings that define how far an AI character can see, the width of its view, and which teams it notices.
+- [UAISenseConfig_Hearing](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/UAISenseConfig_Hearing.md): Settings that define how far an AI character hears reported noises and which teams' noises it notices.
+- [FAIStimulus](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/FAIStimulus.md): One piece of information perceived by an AI character, such as a player coming into view or a noise at a location.
+- [UBlackboardData](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/UBlackboardData.md): Asset that defines the named memory keys an AI character uses, with optional inheritance from a parent Blackboard.
+- [UBTFunctionLibrary](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/UBTFunctionLibrary.md): Static helper functions that let a Behavior Tree node read, write, and clear the Blackboard values selected for that node.
+- [FAIMoveRequest](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/FAIMoveRequest.md): Description of an AI movement request: where to go, how close to get, and which pathfinding rules to follow.
+- [UAITask_MoveTo](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/UAITask_MoveTo.md): Asynchronous AI task that moves a character to a location or actor and reports when the movement finishes.
+- [UAIBlueprintHelperLibrary](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/UAIBlueprintHelperLibrary.md): Static helper functions for spawning AI characters, finding their controllers and Blackboards, reading paths, and starting simple movement.
+- [UNavigationPath](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/UNavigationPath.md): Object representing a calculated navigation path, with its world-space points, length, cost, and validity.
+- [ARecastNavMesh](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/ARecastNavMesh.md): Navigation mesh that divides walkable level geometry into tiles and answers pathfinding and navigation queries.
+- [UNavArea](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/UNavArea.md): Definition of a type of navigation surface, including how costly it is to enter and travel through.
+- [UNavigationQueryFilter](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/UNavigationQueryFilter.md): Set of rules that changes navigation area costs or excludes areas for a particular pathfinding query.
+- [FNavAgentProperties](https://toddriggins.github.io/unreal-5-9-docs/dist/raw/classes/FNavAgentProperties.md): Size, movement capabilities, and preferred navigation data of a character that uses navigation.

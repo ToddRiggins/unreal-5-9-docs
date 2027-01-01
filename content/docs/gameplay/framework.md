@@ -5,7 +5,7 @@ section: gameplay
 order: 1
 level: Intermediate
 tags: [gameplay-framework, gamemode, gameinstance, player-controller, architecture]
-updated: "2026-12-28"
+updated: "2027-01-01"
 official:
   - title: "Gameplay Framework in Unreal Engine"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-framework-in-unreal-engine?application_version=5.9"
@@ -30,7 +30,7 @@ This page maps the cast, walks through what happens when a level starts, shows h
 | `APlayerState` | Per-player replicated data: name, score, team, stats | Yes | Yes (to all) | Per player, per world |
 | `APawn` | Physical avatar that a Controller possesses | Yes | Yes (if replicated) | Spawned and destroyed during play |
 | `ACharacter` | Pawn with capsule, skeletal mesh, and `UCharacterMovementComponent` | Yes | Yes (if replicated) | Same as Pawn |
-| `AController` | Base for `APlayerController` and `AAIController` | Yes | PlayerController on owner only | Per controller |
+| [`AController`](../../../api/classes/AController/index.html) | Base for `APlayerController` and `AAIController` | Yes | PlayerController on owner only | Per controller |
 | `AHUD` | Screen overlay drawing | No dedicated-server instance | Yes, one per local human player | Per PlayerController/viewport |
 
 `AGameMode` extends `AGameModeBase` with match-state flow (`AGameState` match states, waiting for players, time limits). For most projects `AGameModeBase` is sufficient unless you want that built-in match lifecycle.

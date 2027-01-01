@@ -4,7 +4,7 @@
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/framework/
 Section: Gameplay Systems
-Updated: 2026-12-28
+Updated: 2027-01-01
 
 Unreal's **Gameplay Framework** is the small set of classes that every project inherits from whether it uses them consciously or not. They separate the rules of a match (GameMode), the shared state of a match (GameState), the control of a player or AI (Controller), the physical body in the world (Pawn/Character), and the per-player record (PlayerState). Once you know which class owns which data and how long each lives, most "where does this code go?" questions answer themselves.
 
@@ -23,7 +23,7 @@ This page maps the cast, walks through what happens when a level starts, shows h
 | `APlayerState` | Per-player replicated data: name, score, team, stats | Yes | Yes (to all) | Per player, per world |
 | `APawn` | Physical avatar that a Controller possesses | Yes | Yes (if replicated) | Spawned and destroyed during play |
 | `ACharacter` | Pawn with capsule, skeletal mesh, and `UCharacterMovementComponent` | Yes | Yes (if replicated) | Same as Pawn |
-| `AController` | Base for `APlayerController` and `AAIController` | Yes | PlayerController on owner only | Per controller |
+| [`AController`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/AController/) | Base for `APlayerController` and `AAIController` | Yes | PlayerController on owner only | Per controller |
 | `AHUD` | Screen overlay drawing | No dedicated-server instance | Yes, one per local human player | Per PlayerController/viewport |
 
 `AGameMode` extends `AGameModeBase` with match-state flow (`AGameState` match states, waiting for players, time limits). For most projects `AGameModeBase` is sufficient unless you want that built-in match lifecycle.

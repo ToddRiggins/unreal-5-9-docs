@@ -6,7 +6,7 @@ order: 9
 level: Advanced
 badge: "5.9"
 tags: [state-tree, mass-entity, mass-gameplay, mass-characters, crowds, 5.9]
-updated: "2026-12-22"
+updated: "2027-01-01"
 official:
   - title: "State Tree in Unreal Engine"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/state-tree-in-unreal-engine?application_version=5.9"
@@ -82,7 +82,7 @@ From the official 5.9 release notes:
 
 ### StateTree component API (C++)
 
-`UStateTreeComponent` (plugin `GameplayStateTree`, module `GameplayStateTreeModule`) derives from `UBrainComponent`; `UStateTreeAIComponent` is its `AAIController` variant. Verified 5.9 public API:
+`UStateTreeComponent` (plugin `GameplayStateTree`, module `GameplayStateTreeModule`) derives from [`UBrainComponent`](../../../api/classes/UBrainComponent/index.html); `UStateTreeAIComponent` is its `AAIController` variant. Verified 5.9 public API:
 
 ```cpp
 // Components/StateTreeComponent.h
