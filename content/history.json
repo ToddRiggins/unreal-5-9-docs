@@ -1,5 +1,191 @@
 [
   {
+    "date": "2027-01-02",
+    "title": "17 new class references for game data, assets, actor spawning, and levels",
+    "summary": "Added 17 detailed C++ class references: ten for Data Tables, project settings, soft class paths, constructor asset lookups, and editor imports, and seven for spawning actors, attaching and detaching objects, timers, subsystem initialization, levels, and world contexts. Added the DeveloperSettings and AssetTools modules.",
+    "changes": [
+      {
+        "href": "api/classes/FTableRowBase/",
+        "title": "FTableRowBase — Class Reference",
+        "label": "New class reference: Base struct for defining the columns of a Data Table, such as the damage, price, and weight of each weapon."
+      },
+      {
+        "href": "api/classes/FDataTableRowHandle/",
+        "title": "FDataTableRowHandle — Class Reference",
+        "label": "New class reference: Designer-editable reference to one named row in a specific Data Table."
+      },
+      {
+        "href": "api/classes/UCompositeDataTable/",
+        "title": "UCompositeDataTable — Class Reference",
+        "label": "New class reference: Data Table that combines several other tables with the same row type, letting later tables override earlier rows."
+      },
+      {
+        "href": "api/classes/UDataTableFunctionLibrary/",
+        "title": "UDataTableFunctionLibrary — Class Reference",
+        "label": "New class reference: Static helper functions for inspecting, checking, importing, and exporting Data Tables and Curve Tables."
+      },
+      {
+        "href": "api/classes/UDeveloperSettings/",
+        "title": "UDeveloperSettings — Class Reference",
+        "label": "New class reference: Abstract base class for custom settings that automatically appear in Project Settings or Editor Preferences."
+      },
+      {
+        "href": "api/classes/FSoftClassPath/",
+        "title": "FSoftClassPath — Class Reference",
+        "label": "New class reference: String reference to a class that can be stored without loading the class."
+      },
+      {
+        "href": "api/classes/FObjectFinder/",
+        "title": "FObjectFinder — Class Reference",
+        "label": "New class reference: Constructor helper that loads a default asset, such as the mesh of a pickup, while an object is being constructed."
+      },
+      {
+        "href": "api/classes/FClassFinder/",
+        "title": "FClassFinder — Class Reference",
+        "label": "New class reference: Constructor helper that loads a default class, such as the Blueprint used for a player character or projectile."
+      },
+      {
+        "href": "api/classes/UAssetImportTask/",
+        "title": "UAssetImportTask — Class Reference",
+        "label": "New class reference: Editor-only description of a file to import, including its destination, overwrite behavior, and resulting assets."
+      },
+      {
+        "href": "api/classes/IAssetTools/",
+        "title": "IAssetTools — Class Reference",
+        "label": "New class reference: Editor interface for creating, duplicating, renaming, and importing assets."
+      },
+      {
+        "href": "api/classes/FActorSpawnParameters/",
+        "title": "FActorSpawnParameters — Class Reference",
+        "label": "New class reference: Options passed to UWorld::SpawnActor to control ownership, naming, level placement, and collision handling."
+      },
+      {
+        "href": "api/classes/FAttachmentTransformRules/",
+        "title": "FAttachmentTransformRules — Class Reference",
+        "label": "New class reference: Rules that determine the location, rotation, and scale of an actor or component when it is attached to a parent."
+      },
+      {
+        "href": "api/classes/FDetachmentTransformRules/",
+        "title": "FDetachmentTransformRules — Class Reference",
+        "label": "New class reference: Rules that determine the transform of an actor or component when it separates from its parent."
+      },
+      {
+        "href": "api/classes/FTimerHandle/",
+        "title": "FTimerHandle — Class Reference",
+        "label": "New class reference: Identifier for a specific timer, used to pause, resume, inspect, or cancel delayed actions."
+      },
+      {
+        "href": "api/classes/FSubsystemCollectionBase/",
+        "title": "FSubsystemCollectionBase — Class Reference",
+        "label": "New class reference: Collection that creates and manages a group of subsystems and controls the order in which dependent subsystems initialize."
+      },
+      {
+        "href": "api/classes/ULevel/",
+        "title": "ULevel — Class Reference",
+        "label": "New class reference: Container for the actors that belong to one loaded level or sublevel of a world."
+      },
+      {
+        "href": "api/classes/FWorldContext/",
+        "title": "FWorldContext — Class Reference",
+        "label": "New class reference: Engine record that tracks one world along with its game instance, viewport, and play-in-editor state."
+      },
+      {
+        "slug": "gameplay/data-assets-tables",
+        "label": "Data Assets & Tables: linked row, composite table, table utility, and project settings references."
+      },
+      {
+        "slug": "blueprints/advanced-patterns",
+        "label": "Advanced Blueprint Patterns: linked the FTableRowBase class reference."
+      },
+      {
+        "slug": "editor/content-browser-assets",
+        "label": "Content Browser & Assets: linked the constructor helpers for default assets and classes."
+      },
+      {
+        "slug": "editor/asset-import-modeling",
+        "label": "Asset Import & Modeling: linked the editor references for automated asset imports."
+      },
+      {
+        "slug": "cpp/async-loading-multithreading",
+        "label": "Async Loading & Multithreading: added FSoftClassPath to the soft reference comparison."
+      },
+      {
+        "slug": "cpp/architecture-and-lifecycle",
+        "label": "C++ Architecture & Lifecycle: linked spawning, attachment, level, and world context references."
+      },
+      {
+        "slug": "editor/actors-levels-outliner",
+        "label": "Actors, Levels & Outliner: linked the ULevel class reference."
+      },
+      {
+        "slug": "gameplay/framework",
+        "label": "Gameplay Framework: linked FSubsystemCollectionBase for subsystem initialization dependencies."
+      },
+      {
+        "slug": "cpp/cookbook",
+        "label": "C++ Cookbook: linked the FTimerHandle class reference."
+      },
+      {
+        "slug": "cpp/performance-style",
+        "label": "Performance & Style: linked the FTimerHandle class reference."
+      },
+      {
+        "slug": "start/overview",
+        "label": "Start Here: 96 guides and 509 class references across 73 modules."
+      },
+      {
+        "slug": "reference/api-guide",
+        "label": "Class & Module Reference count: 509 classes across 73 modules."
+      },
+      {
+        "slug": "reference/understanding-engine-symbols",
+        "label": "Class & Module Reference count: 509 classes across 73 modules."
+      },
+      {
+        "slug": "start/learning-paths",
+        "label": "Class & Module Reference count: 509 classes across 73 modules."
+      }
+    ],
+    "sources": [
+      {
+        "title": "FDataTableRowHandle — Unreal Engine 5.9 API",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/Engine/FDataTableRowHandle?application_version=5.9"
+      },
+      {
+        "title": "UCompositeDataTable — Unreal Engine 5.9 API",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/Engine/UCompositeDataTable?application_version=5.9"
+      },
+      {
+        "title": "UDeveloperSettings — Unreal Engine 5.9 API",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/DeveloperSettings/Engine/UDeveloperSettings?application_version=5.9"
+      },
+      {
+        "title": "IAssetTools — Unreal Engine 5.9 API",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Developer/AssetTools/IAssetTools?application_version=5.9"
+      },
+      {
+        "title": "FActorSpawnParameters — Unreal Engine 5.9 API",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/Engine/FActorSpawnParameters?application_version=5.9"
+      },
+      {
+        "title": "FWorldContext — Unreal Engine 5.9 API",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/Engine/FWorldContext?application_version=5.9"
+      },
+      {
+        "title": "Unreal Engine 5.9.0 source",
+        "url": "https://github.com/UnrealEngine/UnrealEngine/tree/5.9.0-release"
+      },
+      {
+        "title": "Unreal Engine 5.9 Release Notes",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-9-release-notes?application_version=5.9"
+      },
+      {
+        "title": "Linux Development Requirements for Unreal Engine 5.9",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/linux-development-requirements-for-unreal-engine?application_version=5.9"
+      }
+    ]
+  },
+  {
     "date": "2027-01-01",
     "title": "16 new class references for AI perception, Behavior Trees, and navigation",
     "summary": "Added 16 detailed C++ class references: eight for AI controllers, brains, sight and hearing configuration, and Blackboard access, and eight for AI movement requests, helper functions, navigation paths, NavMeshes, and navigation area costs.",

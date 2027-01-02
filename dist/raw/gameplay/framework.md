@@ -4,7 +4,7 @@
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/framework/
 Section: Gameplay Systems
-Updated: 2027-01-01
+Updated: 2027-01-02
 
 Unreal's **Gameplay Framework** is the small set of classes that every project inherits from whether it uses them consciously or not. They separate the rules of a match (GameMode), the shared state of a match (GameState), the control of a player or AI (Controller), the physical body in the world (Pawn/Character), and the per-player record (PlayerState). Once you know which class owns which data and how long each lives, most "where does this code go?" questions answer themselves.
 
@@ -207,6 +207,8 @@ if (UGameInstance* GI = GetGameInstance())
     }
 }
 ```
+
+When one subsystem depends on another in the same collection, call `Collection.InitializeDependency<T>()` on the [`FSubsystemCollectionBase`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FSubsystemCollectionBase/) passed to `Initialize`.
 
 Use a **`UWorldSubsystem`** instead when the service should reset with each level (e.g., per-map nav helpers or encounter trackers). `UWorld::GetSubsystem<T>()` resolves world subsystems; `GetGameInstance()->GetSubsystem<T>()` resolves game-instance ones. Online services, audio managers, and save systems are typical GameInstance subsystem candidates; the official docs also cite the Online Subsystem as the canonical example.
 

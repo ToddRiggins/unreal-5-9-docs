@@ -4,7 +4,7 @@
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/editor/content-browser-assets/
 Section: Unreal Editor
-Updated: 2027-01-01
+Updated: 2027-01-02
 
 The Content Browser is the Unreal Editor's project explorer and asset workshop. Every Blueprint, Static or Skeletal Mesh, Material, Texture, sound, animation, Sequence, input asset, and Data Asset is created, imported, organized, and managed here. Its search syntax, reference tools, and folder conventions quickly repay the time spent learning them.
 
@@ -95,9 +95,9 @@ Before deleting or moving an asset, right-click it and open the **Reference View
 
 ### The C++ way
 
-For assets that must be ready when an actor is constructed, use `ConstructorHelpers::FObjectFinder` in the constructor. It is a hard reference: the asset loads with the class and is cooked with it. The path is `Package.AssetName`, so a mesh at `Content/Props/SM_Crate` is `/Game/Props/SM_Crate.SM_Crate`.
+For assets that must be ready when an actor is constructed, use [`ConstructorHelpers::FObjectFinder`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FObjectFinder/) in the constructor. It is a hard reference: the asset loads with the class and is cooked with it. The path is `Package.AssetName`, so a mesh at `Content/Props/SM_Crate` is `/Game/Props/SM_Crate.SM_Crate`.
 
-`FObjectFinder` runs only inside a constructor. Save the mesh in the Content Browser before that constructor runs. If the asset is missing, `Succeeded()` is false and the component stays empty until you compile again or restart the editor, which builds the class default object once more.
+`FObjectFinder` runs only inside a constructor. Save the mesh in the Content Browser before that constructor runs. If the asset is missing, `Succeeded()` is false and the component stays empty until you compile again or restart the editor, which builds the class default object once more. The equivalent helper for loading a default class is [`ConstructorHelpers::FClassFinder`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FClassFinder/).
 
 `MYPROJECT_API` is the export macro for a module named `MyProject` (the module name in capitals, plus `_API`).
 

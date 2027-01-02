@@ -4,7 +4,7 @@
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/async-loading-multithreading/
 Section: C++ Programming
-Updated: 2026-12-28
+Updated: 2027-01-02
 
 Two silent killers of frame rate in Unreal Engine C++ projects are **synchronous asset loading** (a hard pointer chain loading 400 MB of textures the moment a character spawns) and **heavy CPU work on the Game Thread** (procedural chunk generation, pathfinding batches, or file parsing stalling a 16.6 ms frame). UE 5.9 gives you clean, modern tools for both: soft references + [FStreamableManager](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FStreamableManager/) for streaming assets, and `UE::Tasks::Launch` for parallel C++ work.
 
@@ -22,6 +22,7 @@ Switch to **soft references** whenever an asset is optional, level-specific, or 
 | [TSoftObjectPtr](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/TSoftObjectPtr/)`<UStaticMesh>` | [FSoftObjectPath](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FSoftObjectPath/) + weak pointer cache | **No** | `RequestAsyncLoad` (or `LoadSynchronous` only during loading screens) |
 | `TSoftClassPtr<AActor>` | Path to a Blueprint/C++ class | **No** | `RequestAsyncLoad` → `.Get()` returns `UClass*` |
 | [FSoftObjectPath](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FSoftObjectPath/) | Raw asset path string | **No** | Pass array of paths to [FStreamableManager](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FStreamableManager/) |
+| [FSoftClassPath](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FSoftClassPath/) | Raw class path string | **No** | `ResolveClass()` checks for an already loaded class; `TryLoadClass<T>()` loads synchronously |
 
 ---
 

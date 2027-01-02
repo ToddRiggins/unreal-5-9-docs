@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="../../../assets/css/site.css?v=ba5ad5cc">
 
 </head>
-<body data-search-v="78c7da5c" data-page="doc" data-root="../../../">
+<body data-search-v="229f5ab2" data-page="doc" data-root="../../../">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar">
   <div class="topbar-inner">
@@ -387,7 +387,7 @@
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
   <rect x="3" y="3" width="18" height="18" rx="2" />
-  <path d="M3 9h18" /></svg> Updated 2026-12-28</span>
+  <path d="M3 9h18" /></svg> Updated 2027-01-02</span>
       <button class="copy-md-btn" type="button" data-copy-md="../../../raw/blueprints/advanced-patterns.md" title="Copy this guide as clean Markdown for AI tools"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
   <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg> <span>Copy as Markdown</span></button>
       <button class="copy-md-btn report-btn" type="button" data-report-open data-guide-title="Advanced Blueprint Patterns" data-guide-url="https://toddriggins.github.io/unreal-5-9-docs/dist/docs/blueprints/advanced-patterns/" title="Report outdated info or suggest an edit for this guide" aria-haspopup="dialog"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" />
@@ -568,7 +568,7 @@ TSoftObjectPtr&lt;UTexture2D&gt; Icon;
     <span class="hljs-built_in">UPROPERTY</span>(EditAnywhere, BlueprintReadOnly, Category = <span class="hljs-string">"Item"</span>)
     int32 MaxStack = <span class="hljs-number">1</span>;
 };</code></pre></div>
-<p><strong>DataTables</strong> are row-based tables (CSV/JSON import or edited in the editor) for large flat lookups such as loot tables. Define a <code>USTRUCT</code> inheriting <code>FTableRowBase</code>, mark it <code>BlueprintType</code>, then create a Data Table asset with that row struct. C++ lookup uses <code>FindRow&lt;FItemRow&gt;(RowName, TEXT("ItemLookup"))</code>; Blueprint has <strong>Get Data Table Row</strong>.</p>
+<p><strong>DataTables</strong> are row-based tables (CSV/JSON import or edited in the editor) for large flat lookups such as loot tables. Define a <code>USTRUCT</code> inheriting <a href="../../../api/classes/FTableRowBase/index.html"><code>FTableRowBase</code></a>, mark it <code>BlueprintType</code>, then create a Data Table asset with that row struct. C++ lookup uses <code>FindRow&lt;FItemRow&gt;(RowName, TEXT("ItemLookup"))</code>; Blueprint has <strong>Get Data Table Row</strong>.</p>
 <p><strong>Gameplay Tags</strong> (<code>GameplayTags</code> module; <code>Project Settings → Gameplay Tags</code>) provide hierarchical identifiers such as <code>State.Door.Open</code> or <code>Damage.Fire</code>. Use an <code>FGameplayTag</code> or <code>FGameplayTagContainer</code> in Blueprint, or <code>UPROPERTY(EditAnywhere) FGameplayTag RequiredTag;</code> in C++. Tags are stable, designer-editable, and safer than comparing strings; they pair well with DataTable rows, ability filters, and save data.</p>
 <h2 id="replication-basics"><a class="heading-anchor" href="#replication-basics" aria-label="Link to Replication basics">#</a>Replication basics</h2>
 <p>Multiplayer logic is server-authoritative. The server owns the truth; clients ask the server to act, and the server replicates state and results back. See <a href="../../../docs/gameplay/networking/index.html">Multiplayer &amp; Networking</a> for the full framework.</p>

@@ -5,7 +5,7 @@ section: editor
 order: 2
 level: Beginner
 tags: [actors, levels, outliner, transform, editor]
-updated: "2026-12-17"
+updated: "2027-01-02"
 official:
   - title: "Placing Actors in Unreal Engine"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/placing-actors-in-unreal-engine?application_version=5.9"
@@ -110,6 +110,8 @@ The Outliner, docked upper-right by default, lists every Actor in the level as a
 Searching filters live; multiple terms must all match, and the Content Browser's advanced operators work (`-Sky` excludes skylights, `+Sky` matches "Sky" exactly). Search covers all columns, even hidden ones. Save searches as custom filters under the Filter dropdown (stored per user across projects). Right-click column headers to show or hide columns.
 
 ## Levels
+
+In C++, each loaded level is a [`ULevel`](../../../api/classes/ULevel/index.html), which contains the level's actors.
 
 A Level is all or part of the game world, saved as a `.umap` file — hence Levels are often called Maps. A minimal level holds the `.umap`, environment Actors (Static Mesh Actors, Landscape, and so on), a player character (typically a Pawn with a Skeletal Mesh), lights, and sounds; complex levels add streaming, post-processing, and VFX.
 

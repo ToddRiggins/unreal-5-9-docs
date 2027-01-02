@@ -5,7 +5,7 @@ section: cpp
 order: 6
 level: Intermediate
 tags: [cpp, cookbook, recipes, gameplay, enhanced-input, umg]
-updated: "2026-12-17"
+updated: "2027-01-02"
 badge: "Recipes"
 official:
   - title: "Class Creation Basics in Unreal Engine"
@@ -311,7 +311,7 @@ void ARift::ScheduleHint()
 }
 ```
 
-**Pitfalls:** clear timers in `EndPlay`; timers belong to the world's `FTimerManager`, so pause/game-time behavior follows the world; reusing an active `FTimerHandle` replaces the old timer; lambdas capturing raw `this` need `CreateWeakLambda` or a `UObject` binding.
+**Pitfalls:** clear timers in `EndPlay`; timers belong to the world's `FTimerManager`, so pause/game-time behavior follows the world; reusing an active [`FTimerHandle`](../../../api/classes/FTimerHandle/index.html) replaces the old timer; lambdas capturing raw `this` need `CreateWeakLambda` or a `UObject` binding.
 
 ## 6. A GameInstanceSubsystem service
 

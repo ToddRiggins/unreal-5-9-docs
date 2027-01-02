@@ -4,7 +4,7 @@
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/start/overview/
 Section: Getting Started
-Updated: 2027-01-01
+Updated: 2027-01-02
 
 Unreal Engine 5.9 shipped on **December 10, 2026**. It continues the UE5 toolset rather than resetting it: existing 5.x knowledge still applies, while the release pushes more of the workflow into the editor with AI agents, wider Python automation, browser export, and new animation and rendering tools.
 
@@ -22,10 +22,10 @@ New to Unreal? Follow [Install & Set Up](https://toddriggins.github.io/unreal-5-
 | Release date | December 10, 2026 |
 | Primary sources | Epic Developer Community 5.9 docs and release notes, Epic’s release announcement, and the locally installed UE 5.9 engine |
 | Guides & diagrams | **96 guides** across **13 sections**, illustrated with **96 Unreal-style Blueprint node-graph SVGs** |
-| Class & Module Reference | [**492 dedicated C++ class pages**](../../../api/classes/) across **71 engine modules** |
+| Class & Module Reference | [**509 dedicated C++ class pages**](../../../api/classes/) across **73 engine modules** |
 | API Explorer | [**64,355 indexed classes, structs, enums, and interfaces**](../../../api/) parsed from the local UE 5.9 headers |
 | AI & offline ready | Full [`llms.txt`](../../../llms.txt) / [`llms-full.txt`](../../../llms-full.txt), **Copy as Markdown** on every page, an [RSS feed](../../../feed.xml), and an installable offline PWA |
-| Documentation updated | January 1, 2027 |
+| Documentation updated | January 2, 2027 |
 
 :::note Not affiliated with Epic Games
 This is an unofficial community manual. Unreal Engine is a trademark of Epic Games, Inc. Official pages remain the source of truth; every guide links to the Epic documentation it was checked against.
@@ -78,7 +78,7 @@ The same pattern repeats for Enhanced Input, save games, interfaces, replication
   <a class="doc-card accent-indigo" href="../../../docs/reference/shortcuts/"><span class="dc-icon">📚</span><strong>Reference</strong><span>Specifier Finder, CVar &amp; Console Command Finder, When to Use What, API guide, 64k engine symbols, Blueprint nodes, shortcuts, glossary.</span></a>
   <a class="doc-card accent-fuchsia" href="../../../docs/release/whats-new-5-9/"><span class="dc-icon">🆕</span><strong>5.9 Release</strong><span>Headline features, categorized release-note digest, 5.8 → 5.9 upgrade checklist, migration guide, known issues.</span></a>
   <a class="doc-card accent-cyan" href="../../../docs/tutorials/build-tetris-cpp-umg/"><span class="dc-icon">🕹️</span><strong>Build-a-Game Tutorials</strong><span>Hands-on C++ &amp; UMG mini-game walkthroughs, starting with Build Tetris in UE 5.9.</span></a>
-  <a class="doc-card accent-blue" href="../../../api/classes/"><span class="dc-icon">🧱</span><strong>Class &amp; Module Reference</strong><span>492 dedicated UE 5.9 C++ class pages across 71 modules, with plain-English explanations and Unity/Godot-style code examples.</span></a>
+  <a class="doc-card accent-blue" href="../../../api/classes/"><span class="dc-icon">🧱</span><strong>Class &amp; Module Reference</strong><span>509 dedicated UE 5.9 C++ class pages across 73 modules, with plain-English explanations and Unity/Godot-style code examples.</span></a>
   <a class="doc-card accent-violet" href="../../../api/"><span class="dc-icon">🔎</span><strong>C++ API Explorer</strong><span>Fast searchable index of 64,355 UE 5.9 classes, structs, enums, and interfaces.</span></a>
   <a class="doc-card accent-amber" href="../../../history/"><span class="dc-icon">📰</span><strong>News &amp; Update Archive</strong><span>Monthly archive and RSS feed of every verified 5.9 docs update, with links to each new page.</span></a>
 </div>

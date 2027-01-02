@@ -4,7 +4,7 @@
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/performance-style/
 Section: C++ Programming
-Updated: 2026-12-17
+Updated: 2027-01-02
 
 Unreal C++ has a house style that keeps engine and gameplay code readable, and performance rules shaped by garbage collection, reflection, Blueprint interop, and a frame budget measured in milliseconds. The highest-leverage optimizations happen before profiling: don't tick when a timer or delegate will do, cache lookups instead of repeating them each frame, pass containers by reference, reserve known sizes, and keep expensive work out of Blueprint pure getters.
 
@@ -49,7 +49,7 @@ Ticking is off by default; enable it only when an object needs per-frame updates
 
 | Need | Better tool |
 |---|---|
-| Do something after a delay | `FTimerManager::SetTimer` with an `FTimerHandle` |
+| Do something after a delay | `FTimerManager::SetTimer` with an [`FTimerHandle`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FTimerHandle/) |
 | Repeat a check every second | Looping timer, or `SetActorTickInterval` |
 | React to collision or triggers | `OnComponentBeginOverlap` / `OnComponentHit` delegates |
 | React to state change | Native or dynamic multicast delegates |

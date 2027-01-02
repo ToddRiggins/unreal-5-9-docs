@@ -6,7 +6,7 @@ section: cpp
 order: 11
 level: Intermediate
 tags: [async, streaming, multithreading, tasks, soft-references, asset-manager, runnable, cpp, performance]
-updated: "2026-12-28"
+updated: "2027-01-02"
 official:
   - title: "Asynchronous Asset Loading in Unreal Engine"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/asynchronous-asset-loading-in-unreal-engine?application_version=5.9"
@@ -32,6 +32,7 @@ Switch to **soft references** whenever an asset is optional, level-specific, or 
 | [TSoftObjectPtr](../../../api/classes/TSoftObjectPtr/index.html)`<UStaticMesh>` | [FSoftObjectPath](../../../api/classes/FSoftObjectPath/index.html) + weak pointer cache | **No** | `RequestAsyncLoad` (or `LoadSynchronous` only during loading screens) |
 | `TSoftClassPtr<AActor>` | Path to a Blueprint/C++ class | **No** | `RequestAsyncLoad` → `.Get()` returns `UClass*` |
 | [FSoftObjectPath](../../../api/classes/FSoftObjectPath/index.html) | Raw asset path string | **No** | Pass array of paths to [FStreamableManager](../../../api/classes/FStreamableManager/index.html) |
+| [FSoftClassPath](../../../api/classes/FSoftClassPath/index.html) | Raw class path string | **No** | `ResolveClass()` checks for an already loaded class; `TryLoadClass<T>()` loads synchronously |
 
 ---
 

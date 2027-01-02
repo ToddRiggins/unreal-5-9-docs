@@ -5,7 +5,7 @@ section: cpp
 order: 8
 level: Intermediate
 tags: [cpp, style, performance, profiling, unreal-insights]
-updated: "2026-12-17"
+updated: "2027-01-02"
 official:
   - title: "Programming with C++ in Unreal Engine"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/programming-with-cplusplus-in-unreal-engine?application_version=5.9"
@@ -58,7 +58,7 @@ Ticking is off by default; enable it only when an object needs per-frame updates
 
 | Need | Better tool |
 |---|---|
-| Do something after a delay | `FTimerManager::SetTimer` with an `FTimerHandle` |
+| Do something after a delay | `FTimerManager::SetTimer` with an [`FTimerHandle`](../../../api/classes/FTimerHandle/index.html) |
 | Repeat a check every second | Looping timer, or `SetActorTickInterval` |
 | React to collision or triggers | `OnComponentBeginOverlap` / `OnComponentHit` delegates |
 | React to state change | Native or dynamic multicast delegates |

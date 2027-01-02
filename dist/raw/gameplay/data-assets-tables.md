@@ -4,7 +4,7 @@
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/data-assets-tables/
 Section: Gameplay Systems
-Updated: 2026-12-28
+Updated: 2027-01-02
 
 Hard-coding item stats, enemy waves, or weapon definitions inside Blueprints or C++ works for a prototype, but quickly becomes painful to balance and expensive in memory. Unreal Engine 5.9 gives you three complementary tools for **data-driven design**: **Data Assets** for rich object-oriented definitions, **Data Tables** (and **Curve Tables**) for spreadsheet-style rows, and the **Asset Manager** for discovering and asynchronously streaming those assets without loading your whole game at startup.
 
@@ -16,7 +16,7 @@ Choosing the right container upfront prevents painful migrations later.
 | --- | --- | --- | --- |
 | **`UDataAsset`** | Simple standalone config objects (e.g., recoil profile, camera preset, loot rules) | Clean Details panel, supports inheritance and inline subobjects, no row-name lookups | Not tracked by Asset Manager as a Primary Asset unless you subclass `UPrimaryDataAsset` |
 | **`UPrimaryDataAsset`** | First-class game entities: items, characters, abilities, quests, maps | Discovered automatically by `UAssetManager`, supports **Asset Bundles** and async chunked loading | Slightly more setup (registering Primary Asset Types in Project Settings) |
-| **`UDataTable` (`FTableRowBase`)** | Flat, uniform rows you want to author or balance in Excel/Google Sheets (CSV/JSON) | Fast CSV/JSON import & reimport, easy bulk editing, works with `FDataTableRowHandle` | All rows share one C++/Blueprint struct; loading a Data Table loads every **hard** reference inside every row |
+| **`UDataTable` (`FTableRowBase`)** | Flat, uniform rows you want to author or balance in Excel/Google Sheets (CSV/JSON) | Fast CSV/JSON import & reimport, easy bulk editing, works with [`FDataTableRowHandle`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FDataTableRowHandle/) | All rows share one C++/Blueprint struct; loading a Data Table loads every **hard** reference inside every row |
 | **`UCurveTable`** | Numeric scaling curves by level or difficulty (XP thresholds, damage falloff) | Supports linear, constant, and cubic interpolation directly from CSV/JSON | Numeric values only (no meshes, textures, or strings) |
 
 :::warning Watch out for Data Table hard references
@@ -79,7 +79,7 @@ public:
 
 ## Creating and Querying a Data Table
 
-A `UDataTable` is backed by a struct deriving from `FTableRowBase` (in C++) or a Blueprint **Structure** asset.
+A `UDataTable` is backed by a struct deriving from [`FTableRowBase`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FTableRowBase/) (in C++) or a Blueprint **Structure** asset. Use [`UDataTableFunctionLibrary`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UDataTableFunctionLibrary/) to list rows or import and export table data in the editor, and [`UCompositeDataTable`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UCompositeDataTable/) to combine several tables that share a row type. For project-wide configuration, see [`UDeveloperSettings`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UDeveloperSettings/).
 
 ### Data Table in C++
 

@@ -4,7 +4,7 @@
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/architecture-and-lifecycle/
 Section: C++ Programming
-Updated: 2026-12-17
+Updated: 2027-01-02
 
 `UObject` is the root of everything managed by reflection and garbage collection. `AActor` is a `UObject` that can be placed in or spawned into a level and holds a transform. Components are `UObject`s owned by an actor: `UActorComponent` provides reusable logic, while `USceneComponent` adds a transform and attachment hierarchy. `UWorld` owns the level, its actors, and world subsystems.
 
@@ -43,6 +43,8 @@ Use `OnConstruction(const FTransform&)` for placement/spawn construction logic, 
 | `UWorld` | One map/level session, including PIE | `GetWorld()` |
 | `ULocalPlayer` | One local player | `GetLocalPlayer()` on a player controller |
 | `UEngine` | Engine process | `GEngine` |
+| [`ULevel`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/ULevel/) | One loaded level or sublevel | `Actor->GetLevel()` |
+| [`FWorldContext`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FWorldContext/) | One world tracked by the engine | `GEngine->GetWorldContextFromWorld(World)` |
 
 Subsystems follow these lifetimes: a `UGameInstanceSubsystem` lives as long as the game instance, a `UWorldSubsystem` as long as its world, a `ULocalPlayerSubsystem` as long as its local player, and a `UEngineSubsystem` for the engine process.
 
@@ -131,7 +133,7 @@ The official Actor Lifecycle notes that an actor from a streaming sublevel unloa
 
 ## Components: creation, attachment, and ticking
 
-Create components in the actor's constructor, configure them, and call `SetupAttachment` for children before registration. Assign the root with `RootComponent = ...`.
+Create components in the actor's constructor, configure them, and call `SetupAttachment` for children before registration. Assign the root with `RootComponent = ...`. For attachment during gameplay, [`FAttachmentTransformRules`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FAttachmentTransformRules/) controls the child's transform, and [`FDetachmentTransformRules`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FDetachmentTransformRules/) controls it when the child is separated.
 
 ```cpp
 AOrbitingPlatform::AOrbitingPlatform()
@@ -193,6 +195,8 @@ void UHealthComponent::InitializeComponent()
 - `AddTickPrerequisiteActor` / `AddTickPrerequisiteComponent` enforce tick order when one object must update first.
 
 ## Spawning and destroying
+
+Pass [`FActorSpawnParameters`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FActorSpawnParameters/) to `UWorld::SpawnActor` to set the new actor's owner, instigator, level, and collision handling.
 
 ```cpp
 void AOrbSpawner::SpawnOrb()

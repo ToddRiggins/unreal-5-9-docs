@@ -5,7 +5,7 @@ section: gameplay
 order: 1
 level: Intermediate
 tags: [gameplay-framework, gamemode, gameinstance, player-controller, architecture]
-updated: "2027-01-01"
+updated: "2027-01-02"
 official:
   - title: "Gameplay Framework in Unreal Engine"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-framework-in-unreal-engine?application_version=5.9"
@@ -214,6 +214,8 @@ if (UGameInstance* GI = GetGameInstance())
     }
 }
 ```
+
+When one subsystem depends on another in the same collection, call `Collection.InitializeDependency<T>()` on the [`FSubsystemCollectionBase`](../../../api/classes/FSubsystemCollectionBase/index.html) passed to `Initialize`.
 
 Use a **`UWorldSubsystem`** instead when the service should reset with each level (e.g., per-map nav helpers or encounter trackers). `UWorld::GetSubsystem<T>()` resolves world subsystems; `GetGameInstance()->GetSubsystem<T>()` resolves game-instance ones. Online services, audio managers, and save systems are typical GameInstance subsystem candidates; the official docs also cite the Online Subsystem as the canonical example.
 

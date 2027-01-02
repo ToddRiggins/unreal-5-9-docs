@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="../../../assets/css/site.css?v=ba5ad5cc">
 
 </head>
-<body data-search-v="78c7da5c" data-page="doc" data-root="../../../">
+<body data-search-v="229f5ab2" data-page="doc" data-root="../../../">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar">
   <div class="topbar-inner">
@@ -383,12 +383,12 @@
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 1,712 words</span>
+  <path d="M16 17H8" /></svg> 1,725 words</span>
       <span class="meta-pill">Beginner</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
   <rect x="3" y="3" width="18" height="18" rx="2" />
-  <path d="M3 9h18" /></svg> Updated 2026-12-17</span>
+  <path d="M3 9h18" /></svg> Updated 2027-01-02</span>
       <button class="copy-md-btn" type="button" data-copy-md="../../../raw/editor/actors-levels-outliner.md" title="Copy this guide as clean Markdown for AI tools"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
   <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg> <span>Copy as Markdown</span></button>
       <button class="copy-md-btn report-btn" type="button" data-report-open data-guide-title="Actors, Levels &amp; the Outliner" data-guide-url="https://toddriggins.github.io/unreal-5-9-docs/dist/docs/editor/actors-levels-outliner/" title="Report outdated info or suggest an edit for this guide" aria-haspopup="dialog"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" />
@@ -554,6 +554,7 @@
 </ul>
 <p>Searching filters live; multiple terms must all match, and the Content Browser's advanced operators work (<code>-Sky</code> excludes skylights, <code>+Sky</code> matches "Sky" exactly). Search covers all columns, even hidden ones. Save searches as custom filters under the Filter dropdown (stored per user across projects). Right-click column headers to show or hide columns.</p>
 <h2 id="levels"><a class="heading-anchor" href="#levels" aria-label="Link to Levels">#</a>Levels</h2>
+<p>In C++, each loaded level is a <a href="../../../api/classes/ULevel/index.html"><code>ULevel</code></a>, which contains the level's actors.</p>
 <p>A Level is all or part of the game world, saved as a <code>.umap</code> file — hence Levels are often called Maps. A minimal level holds the <code>.umap</code>, environment Actors (Static Mesh Actors, Landscape, and so on), a player character (typically a Pawn with a Skeletal Mesh), lights, and sounds; complex levels add streaming, post-processing, and VFX.</p>
 <p>Create levels from <strong>File &gt; New Level</strong> (or the Content Browser), then <strong>File &gt; Save Current Level</strong>. Each level has its own <strong>World Settings</strong> (<strong>Window &gt; World Settings</strong>) for level-specific overrides: <strong>Game Mode Override</strong>, world gravity, <strong>Kill Z</strong>, lightmass, navigation, and <strong>World Partition</strong> setup.</p>
 <p>Larger worlds split across multiple levels. The <strong>Levels</strong> window (<strong>Window &gt; Levels</strong>) manages a persistent level plus sublevels, showing what is loaded or visible and letting you add existing levels. Streaming runs automatically by distance (World Partition cells or World Composition), through volumes, or from Blueprint/C++ calls; see <a href="../../../docs/world/world-partition/index.html">World Partition, Streaming &amp; Data Layers</a>.</p>

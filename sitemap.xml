@@ -2,1999 +2,2067 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/history/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/AActor/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/APawn/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/ACharacter/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UActorComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/USceneComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UPrimitiveComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UStaticMeshComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/USkeletalMeshComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UCapsuleComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UBoxComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/USphereComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UCharacterMovementComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UProjectileMovementComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UCameraComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/USpringArmComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/APlayerController/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/AGameModeBase/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/AGameStateBase/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/APlayerState/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UGameInstance/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UGameInstanceSubsystem/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UWorld/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UGameplayStatics/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UKismetMathLibrary/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UKismetSystemLibrary/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FTimerManager/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UEnhancedInputComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UEnhancedInputLocalPlayerSubsystem/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UInputAction/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UDataAsset/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UDataTable/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FVector/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FRotator/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FTransform/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FHitResult/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UUserWidget/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UWidget/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UButton/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UTextBlock/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UProgressBar/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/AHUD/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/AAIController/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UBehaviorTreeComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UBlackboardComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UAIPerceptionComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UStateTreeComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UNavigationSystemV1/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UAnimInstance/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UAnimMontage/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UAnimSequence/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UBlendSpace/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UControlRigComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UAudioComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/USoundBase/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/USoundCue/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UNiagaraComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UNiagaraSystem/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UNiagaraFunctionLibrary/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UAbilitySystemComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UGameplayAbility/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UGameplayEffect/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UAttributeSet/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FGameplayTag/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FGameplayTagContainer/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UAssetManager/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/USaveGame/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UMaterialInstanceDynamic/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/ULightComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UWorldSubsystem/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UNetDriver/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/APlayerCameraManager/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UPhysicsConstraintComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UPhysicsHandleComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/URadialForceComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UGeometryCollectionComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UPhysicalMaterial/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UFieldSystemComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UPhysicsAsset/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UPCGComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UPCGGraph/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UPCGBlueprintElement/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UWorldPartitionSubsystem/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UWorldPartitionStreamingSourceComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UDataLayerManager/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/ALandscape/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/ALevelSequenceActor/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/ULevelSequencePlayer/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/ULevelSequence/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/ACineCameraActor/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UCineCameraComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UCameraShakeBase/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/APostProcessVolume/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UMassEntitySubsystem/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UMassProcessor/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UMassEntityConfigAsset/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UMassAgentComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/AMassSpawner/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UStateTree/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UCommonActivatableWidget/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UCommonButtonBase/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UCommonUIActionRouterBase/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UCanvasPanel/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UVerticalBox/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/SCompoundWidget/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UPrimaryDataAsset/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UCurveFloat/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UCurveTable/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FStreamableManager/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UEditorUtilityWidget/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UEditorAssetSubsystem/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UReplicationGraph/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UNetConnection/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UActorChannel/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/AGameSession/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/AGameNetworkManager/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/AOnlineBeaconHost/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UNetPushModelHelpers/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/USplineComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/USplineMeshComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UDecalComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UProceduralMeshComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UDynamicMeshComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UDynamicMesh/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UInstancedStaticMeshComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UEnvQueryManager/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UEnvQuery/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UEnvQueryInstanceBlueprintWrapper/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/USmartObjectSubsystem/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/USmartObjectComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/ANavLinkProxy/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UMetaSoundSource/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UQuartzSubsystem/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UQuartzClockHandle/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/USoundSubmix/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/USoundAttenuation/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UMediaPlayer/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UMediaTexture/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/TArray/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FName/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FText/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/TSharedPtr/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/TSoftObjectPtr/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/TSubclassOf/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UDirectionalLightComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UPointLightComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/USkyLightComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/USkyAtmosphereComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UExponentialHeightFogComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UTickableWorldSubsystem/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UTimelineComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UPoseSearchDatabase/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UPoseSearchSchema/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UMotionWarpingComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UIKRigDefinition/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UIKRetargeter/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UAnimNotify/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UAnimNotifyState/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UControlRig/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/IHttpRequest/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/IHttpResponse/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FJsonObject/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FJsonObjectConverter/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/IWebSocket/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FFileHelper/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FPaths/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FConfigCacheIni/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UObject/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/TMap/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FQuat/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FLinearColor/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FBox/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FSoftObjectPath/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FPrimaryAssetId/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FGuid/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/USpotLightComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/URectLightComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UVolumetricCloudComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/USceneCaptureComponent2D/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UTextureRenderTarget2D/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UTexture2D/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UMaterialParameterCollection/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UHierarchicalInstancedStaticMeshComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/AInstancedFoliageActor/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UHorizontalBox/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UOverlay/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UImage/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UScrollBox/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UWidgetSwitcher/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/USlider/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UWidgetComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UCommonInputSubsystem/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UCanvasPanelSlot/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UBorder/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/USizeBox/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/USpacer/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UUniformGridPanel/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UWidgetBlueprintLibrary/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/ULocalPlayerSubsystem/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UEngineSubsystem/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UChildActorComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UFloatingPawnMovement/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/URotatingMovementComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/ATriggerBox/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/APlayerStart/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/ULevelStreamingDynamic/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UInputMappingContext/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UDamageType/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UAbilityTask/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UAbilityTask_PlayMontageAndWait/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UAbilityTask_WaitGameplayEvent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UGameplayCueManager/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UGameplayCueNotify_Static/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/AGameplayCueNotify_Actor/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FGameplayAbilitySpec/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FGameplayEffectContextHandle/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UGameUserSettings/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UPlayerInput/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UInputTrigger/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UInputModifier/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/ULocalPlayer/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UForceFeedbackEffect/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/ASpectatorPawn/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UCheatManager/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UBTTaskNode/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UBTDecorator/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UBTService/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UAISense_Sight/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UAISense_Hearing/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UAISense_Damage/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UCrowdFollowingComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UNavigationInvokerComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UNavModifierComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UTileView/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UDragDropOperation/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UUserObjectListEntry/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UWidgetAnimation/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UCommonActivatableWidgetStack/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UCheckBox/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UEditableTextBox/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UComboBoxString/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UGameFrameworkComponentManager/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UPawnComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UControllerComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UGameStateComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UMovementComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UNavMovementComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UPawnMovementComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/AGameMode/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/AGameState/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/AWorldSettings/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/APhysicsVolume/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/APainCausingVolume/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/ATriggerVolume/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/ABlockingVolume/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UCameraModifier/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UInterpToMovementComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UDemoNetDriver/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UReplaySubsystem/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UGameFeaturesSubsystem/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UGameFeatureData/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UGameFeatureAction/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UBlueprintAsyncActionBase/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UCancellableAsyncAction/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/ALevelScriptActor/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/ACameraActor/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/ACameraRig_Rail/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/ACameraRig_Crane/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/ADefaultPawn/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UPathFollowingComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UMoverComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UCharacterMoverComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UCableComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UMovementModifierLogic/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FMoverSimContext/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/SWidget/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/SLeafWidget/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/SPanel/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/SOverlay/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/SBox/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/STextBlock/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/SButton/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UGridPanel/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UWidgetTree/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UMaterialInterface/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UMaterial/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UMaterialInstance/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UMaterialInstanceConstant/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UPostProcessComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UReflectionCaptureComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UNiagaraDataInterface/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/USkinnedMeshComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UMeshComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/AAmbientSound/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/AAudioVolume/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/USoundClass/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/USoundMix/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UStringTable/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FDateTime/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FRandomStream/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UBlueprintFunctionLibrary/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UEditorActorSubsystem/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UEditorSubsystem/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UAssetEditorSubsystem/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UAssetRegistryHelpers/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/IAssetRegistry/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UObjectLibrary/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UEditorValidatorBase/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UEditorValidatorSubsystem/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UStaticMesh/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/USkeletalMesh/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UKismetMaterialLibrary/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/USubsystemBlueprintLibrary/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/USafeZone/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UScaleBox/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UVerticalBoxSlot/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UHorizontalBoxSlot/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UUniformGridSlot/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/ULevelStreaming/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UEnhancedInputUserSettings/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UFoliageType/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UNetDriverEOS/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UKismetRenderingLibrary/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UClass/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UFunction/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UBlueprintGeneratedClass/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UInterface/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UStruct/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UEnum/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UPackage/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UField/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FDynamicMesh3/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/ADynamicMeshActor/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UDynamicMeshPool/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UKismetProceduralMeshLibrary/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UGeometryScriptLibrary_MeshPrimitiveFunctions/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UGeometryScriptLibrary_MeshBooleanFunctions/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UGeometryScriptLibrary_MeshBasicEditFunctions/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UGeometryScriptLibrary_MeshNormalsFunctions/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UGeometryScriptLibrary_MeshUVFunctions/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FMeshDescription/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/URichTextBlock/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/URetainerBox/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UInvalidationBox/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UMenuAnchor/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UExpandableArea/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UWidgetLayoutLibrary/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/SVerticalBox/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/SHorizontalBox/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UBackgroundBlur/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FReply/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FTask/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FRunnable/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FRunnableThread/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FCriticalSection/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FScopeLock/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FAsyncTask/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FStreamableHandle/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FGCObject/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/TScriptInterface/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FInstancedStruct/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FFastArraySerializer/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FFastArraySerializerItem/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FUniqueNetIdRepl/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UReplicationSystem/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FNetBitWriter/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UChannel/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UChildConnection/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UNetReplicationGraphConnection/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FRepMovement/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UIpNetDriver/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FStateTreeExecutionContext/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FStateTreeTaskCommonBase/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FStateTreeConditionCommonBase/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FStateTreeEvaluatorCommonBase/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UStateTreeAIComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UPCGData/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UPCGPointData/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UPCGSettings/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UPCGMetadata/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UPCGSplineData/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/AWheeledVehiclePawn/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UChaosWheeledVehicleMovementComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UChaosVehicleWheel/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UPhysicsControlComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UPhysicalAnimationComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FCollisionQueryParams/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UClothingAssetBase/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UChaosClothingSimulationFactory/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UChaosDestructionListener/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UPhysicsThrusterComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UMovieScene/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UMovieSceneSequence/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UMovieSceneSequencePlayer/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UMovieSceneTrack/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UMovieSceneSection/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UMovieSceneBindingOverrides/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UMovieGraphPipeline/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UMovieGraphConfig/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UMoviePipelineQueue/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UMoviePipelineExecutorBase/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FRDGBuilder/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FRDGTexture/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FGlobalShader/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FSceneViewExtensionBase/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UCanvasRenderTarget2D/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FTextureRenderTargetResource/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FVertexFactory/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FRHICommandListImmediate/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UMaterialExpressionCustom/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FPrimitiveSceneProxy/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/ALandscapeProxy/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/ULandscapeComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/ULandscapeLayerInfoObject/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UGeometryScriptLibrary_MeshVoxelFunctions/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UGeometryScriptLibrary_RemeshingFunctions/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UGeometryScriptLibrary_CollisionFunctions/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UHeadMountedDisplayFunctionLibrary/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UMotionControllerComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UXRDeviceVisualizationComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/IXRTrackingSystem/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UBlendSpace1D/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UAimOffsetBlendSpace/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/USkeleton/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FAnimNode_Base/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UAnimComposite/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UPoseAsset/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UMorphTarget/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UAnimBoneCompressionSettings/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UAnimCurveCompressionSettings/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UAnimStreamable/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/USoundWave/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/USoundConcurrency/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/USoundEffectSubmixPreset/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/USoundEffectSourcePreset/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UAudioBus/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UReverbEffect/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/USoundNode/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UDialogueWave/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/USoundWaveProcedural/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/USoundSourceBus/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UEditorUtilityBlueprint/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/IDetailCustomization/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FModuleManager/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/IModuleInterface/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FPlatformFileManager/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/IPlatformFile/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FApp/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FPlatformMisc/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UEditorUtilitySubsystem/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/AEditorUtilityActor/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/IOnlineServices/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/IAuth/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/ILobbies/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/ISessions/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/IStats/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/IAchievements/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/ISocial/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/IPresence/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UOnlineEngineInterface/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FOnlineSessionSettings/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FInputActionValue/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FInputActionInstance/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UInputComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UEnhancedPlayerInput/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UPlayerMappableKeySettings/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UEnhancedInputLibrary/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FGameplayAttributeData/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FGameplayModifierInfo/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UGameplayEffectComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FGameplayEventData/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FGameplayAbilityActorInfo/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FGameplayEffectQuery/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FActiveGameplayEffectHandle/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UGameplayModMagnitudeCalculation/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UGameplayEffectExecutionCalculation/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UAbilitySystemBlueprintLibrary/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/AController/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UBrainComponent/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UAISenseConfig/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UAISenseConfig_Sight/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UAISenseConfig_Hearing/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FAIStimulus/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UBlackboardData/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UBTFunctionLibrary/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FAIMoveRequest/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UAITask_MoveTo/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UAIBlueprintHelperLibrary/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UNavigationPath/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/ARecastNavMesh/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UNavArea/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UNavigationQueryFilter/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FNavAgentProperties/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FTableRowBase/</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FDataTableRowHandle/</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UCompositeDataTable/</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UDataTableFunctionLibrary/</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UDeveloperSettings/</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FSoftClassPath/</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FObjectFinder/</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FClassFinder/</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UAssetImportTask/</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/IAssetTools/</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FActorSpawnParameters/</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FAttachmentTransformRules/</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FDetachmentTransformRules/</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FTimerHandle/</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FSubsystemCollectionBase/</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/ULevel/</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FWorldContext/</loc>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/search/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/learn/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/start/overview/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/start/install-setup/</loc>
@@ -2014,7 +2082,7 @@
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/start/learning-paths/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/tutorials/build-tetris-cpp-umg/</loc>
@@ -2038,11 +2106,11 @@
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/editor/content-browser-assets/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/editor/actors-levels-outliner/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/editor/play-in-editor/</loc>
@@ -2066,7 +2134,7 @@
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/editor/asset-import-modeling/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/blueprints/overview/</loc>
@@ -2078,7 +2146,7 @@
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/blueprints/advanced-patterns/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/blueprints/hands-on-hud/</loc>
@@ -2098,7 +2166,7 @@
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/architecture-and-lifecycle/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/strings-containers-memory/</loc>
@@ -2110,7 +2178,7 @@
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/cookbook/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/build-debugging/</loc>
@@ -2118,7 +2186,7 @@
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/performance-style/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/cpp-and-blueprints-together/</loc>
@@ -2130,7 +2198,7 @@
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/async-loading-multithreading/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/garbage-collection-crash-prevention/</loc>
@@ -2138,7 +2206,7 @@
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/framework/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/enhanced-input/</loc>
@@ -2174,7 +2242,7 @@
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/data-assets-tables/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/cameras-cine-camera/</loc>
@@ -2338,7 +2406,7 @@
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/reference/api-guide/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/reference/shortcuts/</loc>
@@ -2346,7 +2414,7 @@
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/reference/understanding-engine-symbols/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://toddriggins.github.io/unreal-5-9-docs/dist/docs/reference/console-commands-cvars/</loc>

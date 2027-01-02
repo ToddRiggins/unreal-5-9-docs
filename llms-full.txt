@@ -12,7 +12,7 @@
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/start/overview/
 Section: Getting Started
-Updated: 2027-01-01
+Updated: 2027-01-02
 
 Unreal Engine 5.9 shipped on **December 10, 2026**. It continues the UE5 toolset rather than resetting it: existing 5.x knowledge still applies, while the release pushes more of the workflow into the editor with AI agents, wider Python automation, browser export, and new animation and rendering tools.
 
@@ -30,10 +30,10 @@ New to Unreal? Follow [Install & Set Up](https://toddriggins.github.io/unreal-5-
 | Release date | December 10, 2026 |
 | Primary sources | Epic Developer Community 5.9 docs and release notes, Epic’s release announcement, and the locally installed UE 5.9 engine |
 | Guides & diagrams | **96 guides** across **13 sections**, illustrated with **96 Unreal-style Blueprint node-graph SVGs** |
-| Class & Module Reference | [**492 dedicated C++ class pages**](../../../api/classes/) across **71 engine modules** |
+| Class & Module Reference | [**509 dedicated C++ class pages**](../../../api/classes/) across **73 engine modules** |
 | API Explorer | [**64,355 indexed classes, structs, enums, and interfaces**](../../../api/) parsed from the local UE 5.9 headers |
 | AI & offline ready | Full [`llms.txt`](../../../llms.txt) / [`llms-full.txt`](../../../llms-full.txt), **Copy as Markdown** on every page, an [RSS feed](../../../feed.xml), and an installable offline PWA |
-| Documentation updated | January 1, 2027 |
+| Documentation updated | January 2, 2027 |
 
 :::note Not affiliated with Epic Games
 This is an unofficial community manual. Unreal Engine is a trademark of Epic Games, Inc. Official pages remain the source of truth; every guide links to the Epic documentation it was checked against.
@@ -86,7 +86,7 @@ The same pattern repeats for Enhanced Input, save games, interfaces, replication
   <a class="doc-card accent-indigo" href="../../../docs/reference/shortcuts/"><span class="dc-icon">📚</span><strong>Reference</strong><span>Specifier Finder, CVar &amp; Console Command Finder, When to Use What, API guide, 64k engine symbols, Blueprint nodes, shortcuts, glossary.</span></a>
   <a class="doc-card accent-fuchsia" href="../../../docs/release/whats-new-5-9/"><span class="dc-icon">🆕</span><strong>5.9 Release</strong><span>Headline features, categorized release-note digest, 5.8 → 5.9 upgrade checklist, migration guide, known issues.</span></a>
   <a class="doc-card accent-cyan" href="../../../docs/tutorials/build-tetris-cpp-umg/"><span class="dc-icon">🕹️</span><strong>Build-a-Game Tutorials</strong><span>Hands-on C++ &amp; UMG mini-game walkthroughs, starting with Build Tetris in UE 5.9.</span></a>
-  <a class="doc-card accent-blue" href="../../../api/classes/"><span class="dc-icon">🧱</span><strong>Class &amp; Module Reference</strong><span>492 dedicated UE 5.9 C++ class pages across 71 modules, with plain-English explanations and Unity/Godot-style code examples.</span></a>
+  <a class="doc-card accent-blue" href="../../../api/classes/"><span class="dc-icon">🧱</span><strong>Class &amp; Module Reference</strong><span>509 dedicated UE 5.9 C++ class pages across 73 modules, with plain-English explanations and Unity/Godot-style code examples.</span></a>
   <a class="doc-card accent-violet" href="../../../api/"><span class="dc-icon">🔎</span><strong>C++ API Explorer</strong><span>Fast searchable index of 64,355 UE 5.9 classes, structs, enums, and interfaces.</span></a>
   <a class="doc-card accent-amber" href="../../../history/"><span class="dc-icon">📰</span><strong>News &amp; Update Archive</strong><span>Monthly archive and RSS feed of every verified 5.9 docs update, with links to each new page.</span></a>
 </div>
@@ -1723,7 +1723,7 @@ Before sending your build folder to friends, test it on a machine without Unreal
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/start/learning-paths/
 Section: Getting Started
-Updated: 2027-01-01
+Updated: 2027-01-02
 
 Unreal Engine 5.9 covers everything from visual scripting and C++ gameplay architecture to Lumen, Nanite, and large-world streaming. Rather than reading guides in alphabetical order, pick the track below that matches your background and goal. Check off each step as you finish it—your completion state is stored locally in your browser via `localStorage`, so you can return anytime and pick up right where you left off.
 
@@ -2606,7 +2606,7 @@ Unreal Engine 5.9 covers everything from visual scripting and C++ gameplay archi
 3. **Profile early, not at the end.** Even in beginner prototypes, get in the habit of opening the PIE console (`~`) and typing `stat unit` so you develop an intuition for Game Thread vs. GPU time.
 4. **Mix Blueprints and C++ intentionally.** Shipping UE 5.9 projects rarely use 100% Blueprint or 100% C++. Put heavy math, core base classes, replication, and data structures in C++, and let Blueprints handle level wiring, asset references, UI layout, and rapid iteration.
 
-When you finish a track, explore the [Class & Module Reference](../../../api/classes/) (492 classes across 71 modules) and [C++ API Explorer](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/reference/api-guide/), bookmark the interactive [Specifier Finder](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/reference/specifier-finder/), [C++ / UHT / Linker Error Decoder](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/cpp-error-decoder/), and [CVar & Console Command Finder](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/reference/cvar-console-finder/), or dive into specialized C++ guides like [UMG GUI Mastery](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/audio-ui/umg-gui-mastery/), [Procedural Mesh & Geometry Script](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/rendering/procedural-mesh-geometry-script/), [Async Loading & Multithreading](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/async-loading-multithreading/), [Garbage Collection & Crash Prevention](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/garbage-collection-crash-prevention/), [Plugins & Modular C++ Architecture](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/plugins-modules-architecture/), and [Chaos Vehicles & Physics Destruction](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/chaos-vehicles-destruction/).
+When you finish a track, explore the [Class & Module Reference](../../../api/classes/) (509 classes across 73 modules) and [C++ API Explorer](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/reference/api-guide/), bookmark the interactive [Specifier Finder](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/reference/specifier-finder/), [C++ / UHT / Linker Error Decoder](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/build/cpp-error-decoder/), and [CVar & Console Command Finder](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/reference/cvar-console-finder/), or dive into specialized C++ guides like [UMG GUI Mastery](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/audio-ui/umg-gui-mastery/), [Procedural Mesh & Geometry Script](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/rendering/procedural-mesh-geometry-script/), [Async Loading & Multithreading](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/async-loading-multithreading/), [Garbage Collection & Crash Prevention](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/garbage-collection-crash-prevention/), [Plugins & Modular C++ Architecture](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/plugins-modules-architecture/), and [Chaos Vehicles & Physics Destruction](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/chaos-vehicles-destruction/).
 
 
 ---
@@ -5061,7 +5061,7 @@ Because UE 5.9 upgrades its embedded Python runtime to **Python 3.13**, any Stud
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/editor/content-browser-assets/
 Section: Unreal Editor
-Updated: 2027-01-01
+Updated: 2027-01-02
 
 The Content Browser is the Unreal Editor's project explorer and asset workshop. Every Blueprint, Static or Skeletal Mesh, Material, Texture, sound, animation, Sequence, input asset, and Data Asset is created, imported, organized, and managed here. Its search syntax, reference tools, and folder conventions quickly repay the time spent learning them.
 
@@ -5152,9 +5152,9 @@ Before deleting or moving an asset, right-click it and open the **Reference View
 
 ### The C++ way
 
-For assets that must be ready when an actor is constructed, use `ConstructorHelpers::FObjectFinder` in the constructor. It is a hard reference: the asset loads with the class and is cooked with it. The path is `Package.AssetName`, so a mesh at `Content/Props/SM_Crate` is `/Game/Props/SM_Crate.SM_Crate`.
+For assets that must be ready when an actor is constructed, use [`ConstructorHelpers::FObjectFinder`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FObjectFinder/) in the constructor. It is a hard reference: the asset loads with the class and is cooked with it. The path is `Package.AssetName`, so a mesh at `Content/Props/SM_Crate` is `/Game/Props/SM_Crate.SM_Crate`.
 
-`FObjectFinder` runs only inside a constructor. Save the mesh in the Content Browser before that constructor runs. If the asset is missing, `Succeeded()` is false and the component stays empty until you compile again or restart the editor, which builds the class default object once more.
+`FObjectFinder` runs only inside a constructor. Save the mesh in the Content Browser before that constructor runs. If the asset is missing, `Succeeded()` is false and the component stays empty until you compile again or restart the editor, which builds the class default object once more. The equivalent helper for loading a default class is [`ConstructorHelpers::FClassFinder`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FClassFinder/).
 
 `MYPROJECT_API` is the export macro for a module named `MyProject` (the module name in capitals, plus `_API`).
 
@@ -5360,7 +5360,7 @@ Next, see [Actors, Levels & the Outliner](https://toddriggins.github.io/unreal-5
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/editor/actors-levels-outliner/
 Section: Unreal Editor
-Updated: 2026-12-17
+Updated: 2027-01-02
 
 A level is the world the player sees and touches; Actors are the individual things in it. Before building gameplay you need a clear mental model of how classes, assets, actors, and components relate, plus fluency with the Place Actors panel, the Level Viewport, and the Outliner.
 
@@ -5453,6 +5453,8 @@ The Outliner, docked upper-right by default, lists every Actor in the level as a
 Searching filters live; multiple terms must all match, and the Content Browser's advanced operators work (`-Sky` excludes skylights, `+Sky` matches "Sky" exactly). Search covers all columns, even hidden ones. Save searches as custom filters under the Filter dropdown (stored per user across projects). Right-click column headers to show or hide columns.
 
 ## Levels
+
+In C++, each loaded level is a [`ULevel`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/ULevel/), which contains the level's actors.
 
 A Level is all or part of the game world, saved as a `.umap` file — hence Levels are often called Maps. A minimal level holds the `.umap`, environment Actors (Static Mesh Actors, Landscape, and so on), a player character (typically a Pawn with a Skeletal Mesh), lights, and sounds; complex levels add streaming, post-processing, and VFX.
 
@@ -6148,7 +6150,7 @@ The official 5.9 documentation page for Lore is only a pointer to Lore.org, so e
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/editor/asset-import-modeling/
 Section: Unreal Editor
-Updated: 2026-12-26
+Updated: 2027-01-02
 
 Getting 3D models cleanly into Unreal Engine—and fixing pivots, UVs, collision, or proportions without round-tripping back to an external DCC tool—saves hours every week. In Unreal Engine 5.9, asset importing is powered by the **Interchange Framework**, and in-editor geometry work lives in **Modeling Mode**.
 
@@ -6191,6 +6193,8 @@ In UE 5.9, **Interchange** is the unified, extensible import framework replacing
 - In **Blender**, apply transforms (`Ctrl + A → All Transforms`) before exporting, keep unit scale at `1.0` meters, and name custom collision meshes `UCX_<MeshName>_01` (convex), `UBX_<MeshName>_01` (box), or `USP_<MeshName>_01` (sphere) if exporting FBX.
 - If a custom tool exports **vertex-colored** meshes (such as voxel models), make sure **Vertex Color Import Option** is set to **Replace** in the Interchange mesh pipeline, and multiply a **Vertex Color** node into **Base Color** in your Material (see [Materials & Substrate](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/rendering/materials/)).
 :::
+
+For an editor tool that imports files automatically, configure a [`UAssetImportTask`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UAssetImportTask/) for each file and submit the tasks through [`IAssetTools`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/IAssetTools/). Both require an editor-only module.
 
 ## Static Mesh Editor Essentials
 
@@ -6838,7 +6842,7 @@ For interfaces, invoke a `UFUNCTION(BlueprintCallable, BlueprintNativeEvent)` fr
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/blueprints/advanced-patterns/
 Section: Blueprints
-Updated: 2026-12-28
+Updated: 2027-01-02
 
 Advanced Blueprint work is mostly architecture: keeping actors small, decoupling systems with interfaces and events, loading content on demand, and not running logic every frame. This page covers patterns that keep Blueprint projects maintainable and fast, plus the replication, profiling, and debugging basics needed beyond the prototype stage.
 
@@ -7118,7 +7122,7 @@ public:
 };
 ```
 
-**DataTables** are row-based tables (CSV/JSON import or edited in the editor) for large flat lookups such as loot tables. Define a `USTRUCT` inheriting `FTableRowBase`, mark it `BlueprintType`, then create a Data Table asset with that row struct. C++ lookup uses `FindRow<FItemRow>(RowName, TEXT("ItemLookup"))`; Blueprint has **Get Data Table Row**.
+**DataTables** are row-based tables (CSV/JSON import or edited in the editor) for large flat lookups such as loot tables. Define a `USTRUCT` inheriting [`FTableRowBase`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FTableRowBase/), mark it `BlueprintType`, then create a Data Table asset with that row struct. C++ lookup uses `FindRow<FItemRow>(RowName, TEXT("ItemLookup"))`; Blueprint has **Get Data Table Row**.
 
 **Gameplay Tags** (`GameplayTags` module; `Project Settings → Gameplay Tags`) provide hierarchical identifiers such as `State.Door.Open` or `Damage.Fire`. Use an `FGameplayTag` or `FGameplayTagContainer` in Blueprint, or `UPROPERTY(EditAnywhere) FGameplayTag RequiredTag;` in C++. Tags are stable, designer-editable, and safer than comparing strings; they pair well with DataTable rows, ability filters, and save data.
 
@@ -8595,7 +8599,7 @@ Continue to [Using C++ and Blueprints Together](https://toddriggins.github.io/un
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/architecture-and-lifecycle/
 Section: C++ Programming
-Updated: 2026-12-17
+Updated: 2027-01-02
 
 `UObject` is the root of everything managed by reflection and garbage collection. `AActor` is a `UObject` that can be placed in or spawned into a level and holds a transform. Components are `UObject`s owned by an actor: `UActorComponent` provides reusable logic, while `USceneComponent` adds a transform and attachment hierarchy. `UWorld` owns the level, its actors, and world subsystems.
 
@@ -8634,6 +8638,8 @@ Use `OnConstruction(const FTransform&)` for placement/spawn construction logic, 
 | `UWorld` | One map/level session, including PIE | `GetWorld()` |
 | `ULocalPlayer` | One local player | `GetLocalPlayer()` on a player controller |
 | `UEngine` | Engine process | `GEngine` |
+| [`ULevel`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/ULevel/) | One loaded level or sublevel | `Actor->GetLevel()` |
+| [`FWorldContext`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FWorldContext/) | One world tracked by the engine | `GEngine->GetWorldContextFromWorld(World)` |
 
 Subsystems follow these lifetimes: a `UGameInstanceSubsystem` lives as long as the game instance, a `UWorldSubsystem` as long as its world, a `ULocalPlayerSubsystem` as long as its local player, and a `UEngineSubsystem` for the engine process.
 
@@ -8722,7 +8728,7 @@ The official Actor Lifecycle notes that an actor from a streaming sublevel unloa
 
 ## Components: creation, attachment, and ticking
 
-Create components in the actor's constructor, configure them, and call `SetupAttachment` for children before registration. Assign the root with `RootComponent = ...`.
+Create components in the actor's constructor, configure them, and call `SetupAttachment` for children before registration. Assign the root with `RootComponent = ...`. For attachment during gameplay, [`FAttachmentTransformRules`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FAttachmentTransformRules/) controls the child's transform, and [`FDetachmentTransformRules`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FDetachmentTransformRules/) controls it when the child is separated.
 
 ```cpp
 AOrbitingPlatform::AOrbitingPlatform()
@@ -8784,6 +8790,8 @@ void UHealthComponent::InitializeComponent()
 - `AddTickPrerequisiteActor` / `AddTickPrerequisiteComponent` enforce tick order when one object must update first.
 
 ## Spawning and destroying
+
+Pass [`FActorSpawnParameters`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FActorSpawnParameters/) to `UWorld::SpawnActor` to set the new actor's owner, instigator, level, and collision handling.
 
 ```cpp
 void AOrbSpawner::SpawnOrb()
@@ -9493,7 +9501,7 @@ See [C++ Cookbook: Recipes for Gameplay](doc/cpp/cookbook) for end-to-end uses o
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/cookbook/
 Section: C++ Programming
-Updated: 2026-12-17
+Updated: 2027-01-02
 
 Each recipe below is a self-contained pattern you can drop into a 5.9 module. They assume the default module is named `MyGame`. Use the **Build.cs** note in each recipe to know which module dependencies to add; keep `#include "...generated.h"` last in every reflected header, and do full rebuilds with the editor closed after adding reflected classes.
 
@@ -9790,7 +9798,7 @@ void ARift::ScheduleHint()
 }
 ```
 
-**Pitfalls:** clear timers in `EndPlay`; timers belong to the world's `FTimerManager`, so pause/game-time behavior follows the world; reusing an active `FTimerHandle` replaces the old timer; lambdas capturing raw `this` need `CreateWeakLambda` or a `UObject` binding.
+**Pitfalls:** clear timers in `EndPlay`; timers belong to the world's `FTimerManager`, so pause/game-time behavior follows the world; reusing an active [`FTimerHandle`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FTimerHandle/) replaces the old timer; lambdas capturing raw `this` need `CreateWeakLambda` or a `UObject` binding.
 
 ## 6. A GameInstanceSubsystem service
 
@@ -10305,7 +10313,7 @@ Continue with [How C++ & Blueprints Compile Into a Build](https://toddriggins.gi
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/performance-style/
 Section: C++ Programming
-Updated: 2026-12-17
+Updated: 2027-01-02
 
 Unreal C++ has a house style that keeps engine and gameplay code readable, and performance rules shaped by garbage collection, reflection, Blueprint interop, and a frame budget measured in milliseconds. The highest-leverage optimizations happen before profiling: don't tick when a timer or delegate will do, cache lookups instead of repeating them each frame, pass containers by reference, reserve known sizes, and keep expensive work out of Blueprint pure getters.
 
@@ -10350,7 +10358,7 @@ Ticking is off by default; enable it only when an object needs per-frame updates
 
 | Need | Better tool |
 |---|---|
-| Do something after a delay | `FTimerManager::SetTimer` with an `FTimerHandle` |
+| Do something after a delay | `FTimerManager::SetTimer` with an [`FTimerHandle`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FTimerHandle/) |
 | Repeat a check every second | Looping timer, or `SetActorTickInterval` |
 | React to collision or triggers | `OnComponentBeginOverlap` / `OnComponentHit` delegates |
 | React to state change | Native or dynamic multicast delegates |
@@ -11119,7 +11127,7 @@ void AMyBaseCharacter::EndPlay(const EEndPlayReason::Type EndPlayReason)
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/async-loading-multithreading/
 Section: C++ Programming
-Updated: 2026-12-28
+Updated: 2027-01-02
 
 Two silent killers of frame rate in Unreal Engine C++ projects are **synchronous asset loading** (a hard pointer chain loading 400 MB of textures the moment a character spawns) and **heavy CPU work on the Game Thread** (procedural chunk generation, pathfinding batches, or file parsing stalling a 16.6 ms frame). UE 5.9 gives you clean, modern tools for both: soft references + [FStreamableManager](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FStreamableManager/) for streaming assets, and `UE::Tasks::Launch` for parallel C++ work.
 
@@ -11137,6 +11145,7 @@ Switch to **soft references** whenever an asset is optional, level-specific, or 
 | [TSoftObjectPtr](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/TSoftObjectPtr/)`<UStaticMesh>` | [FSoftObjectPath](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FSoftObjectPath/) + weak pointer cache | **No** | `RequestAsyncLoad` (or `LoadSynchronous` only during loading screens) |
 | `TSoftClassPtr<AActor>` | Path to a Blueprint/C++ class | **No** | `RequestAsyncLoad` → `.Get()` returns `UClass*` |
 | [FSoftObjectPath](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FSoftObjectPath/) | Raw asset path string | **No** | Pass array of paths to [FStreamableManager](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FStreamableManager/) |
+| [FSoftClassPath](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FSoftClassPath/) | Raw class path string | **No** | `ResolveClass()` checks for an already loaded class; `TryLoadClass<T>()` loads synchronously |
 
 ---
 
@@ -11459,7 +11468,7 @@ Always use `IsValid(TargetActor)` (or `if (AActor* Target = WeakTarget.Get())`) 
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/framework/
 Section: Gameplay Systems
-Updated: 2027-01-01
+Updated: 2027-01-02
 
 Unreal's **Gameplay Framework** is the small set of classes that every project inherits from whether it uses them consciously or not. They separate the rules of a match (GameMode), the shared state of a match (GameState), the control of a player or AI (Controller), the physical body in the world (Pawn/Character), and the per-player record (PlayerState). Once you know which class owns which data and how long each lives, most "where does this code go?" questions answer themselves.
 
@@ -11662,6 +11671,8 @@ if (UGameInstance* GI = GetGameInstance())
     }
 }
 ```
+
+When one subsystem depends on another in the same collection, call `Collection.InitializeDependency<T>()` on the [`FSubsystemCollectionBase`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FSubsystemCollectionBase/) passed to `Initialize`.
 
 Use a **`UWorldSubsystem`** instead when the service should reset with each level (e.g., per-map nav helpers or encounter trackers). `UWorld::GetSubsystem<T>()` resolves world subsystems; `GetGameInstance()->GetSubsystem<T>()` resolves game-instance ones. Online services, audio managers, and save systems are typical GameInstance subsystem candidates; the official docs also cite the Online Subsystem as the canonical example.
 
@@ -14547,7 +14558,7 @@ The 5.9 release notes add the experimental **DebugDraw** plugin (`UE::DebugDraw`
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/gameplay/data-assets-tables/
 Section: Gameplay Systems
-Updated: 2026-12-28
+Updated: 2027-01-02
 
 Hard-coding item stats, enemy waves, or weapon definitions inside Blueprints or C++ works for a prototype, but quickly becomes painful to balance and expensive in memory. Unreal Engine 5.9 gives you three complementary tools for **data-driven design**: **Data Assets** for rich object-oriented definitions, **Data Tables** (and **Curve Tables**) for spreadsheet-style rows, and the **Asset Manager** for discovering and asynchronously streaming those assets without loading your whole game at startup.
 
@@ -14559,7 +14570,7 @@ Choosing the right container upfront prevents painful migrations later.
 | --- | --- | --- | --- |
 | **`UDataAsset`** | Simple standalone config objects (e.g., recoil profile, camera preset, loot rules) | Clean Details panel, supports inheritance and inline subobjects, no row-name lookups | Not tracked by Asset Manager as a Primary Asset unless you subclass `UPrimaryDataAsset` |
 | **`UPrimaryDataAsset`** | First-class game entities: items, characters, abilities, quests, maps | Discovered automatically by `UAssetManager`, supports **Asset Bundles** and async chunked loading | Slightly more setup (registering Primary Asset Types in Project Settings) |
-| **`UDataTable` (`FTableRowBase`)** | Flat, uniform rows you want to author or balance in Excel/Google Sheets (CSV/JSON) | Fast CSV/JSON import & reimport, easy bulk editing, works with `FDataTableRowHandle` | All rows share one C++/Blueprint struct; loading a Data Table loads every **hard** reference inside every row |
+| **`UDataTable` (`FTableRowBase`)** | Flat, uniform rows you want to author or balance in Excel/Google Sheets (CSV/JSON) | Fast CSV/JSON import & reimport, easy bulk editing, works with [`FDataTableRowHandle`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FDataTableRowHandle/) | All rows share one C++/Blueprint struct; loading a Data Table loads every **hard** reference inside every row |
 | **`UCurveTable`** | Numeric scaling curves by level or difficulty (XP thresholds, damage falloff) | Supports linear, constant, and cubic interpolation directly from CSV/JSON | Numeric values only (no meshes, textures, or strings) |
 
 :::warning Watch out for Data Table hard references
@@ -14622,7 +14633,7 @@ public:
 
 ## Creating and Querying a Data Table
 
-A `UDataTable` is backed by a struct deriving from `FTableRowBase` (in C++) or a Blueprint **Structure** asset.
+A `UDataTable` is backed by a struct deriving from [`FTableRowBase`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FTableRowBase/) (in C++) or a Blueprint **Structure** asset. Use [`UDataTableFunctionLibrary`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UDataTableFunctionLibrary/) to list rows or import and export table data in the editor, and [`UCompositeDataTable`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UCompositeDataTable/) to combine several tables that share a row type. For project-wide configuration, see [`UDeveloperSettings`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UDeveloperSettings/).
 
 ### Data Table in C++
 
@@ -23904,7 +23915,7 @@ Local sessions do not normally need this setting. Read more in Epic's [Updating 
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/reference/api-guide/
 Section: Reference
-Updated: 2027-01-01
+Updated: 2027-01-02
 
 Unreal’s C++ API is large because the engine ships with decades of systems, plugins, and platform code. The **API Explorer** on this site makes that surface navigable: it indexes **64,355 classes, structs, enums, and interfaces** parsed directly from the Unreal Engine 5.9 headers installed on this machine.
 
@@ -23921,7 +23932,7 @@ Open the [API Explorer](../../../api/) or press **Ctrl+K** and switch to the **A
 | **Group / path** | Subfolder and group used to construct the official Epic API URL |
 | **Header path** | Where the symbol is declared in the local engine tree (shown in the detail drawer) |
 
-For deep, practical C++ usage, browse the [Class & Module Reference](../../../api/classes/) — **492 handcrafted class pages across 71 UE 5.9 modules** with `#include` headers, `Build.cs` module dependencies, key properties, method signatures, and copy-ready C++ snippets. The API Explorer also includes **27 curated class tours** (`AActor`, `UGameplayStatics`, `UEnhancedInputComponent`, `UAbilitySystemComponent`, `UUserWidget`, and more) and a **Has Class Reference** filter to jump straight to documented classes.
+For deep, practical C++ usage, browse the [Class & Module Reference](../../../api/classes/) — **509 handcrafted class pages across 73 UE 5.9 modules** with `#include` headers, `Build.cs` module dependencies, key properties, method signatures, and copy-ready C++ snippets. The API Explorer also includes **27 curated class tours** (`AActor`, `UGameplayStatics`, `UEnhancedInputComponent`, `UAbilitySystemComponent`, `UUserWidget`, and more) and a **Has Class Reference** filter to jump straight to documented classes.
 
 :::note What the index does not contain
 The index covers type names, not every member function, property, or Blueprint node. For complete per-member signatures, inheritance diagrams, and deprecation notes, follow the **Official API reference** link in the symbol drawer. The index also does not enumerate the Python API or every Blueprint-exposed node.
@@ -24270,7 +24281,7 @@ Keyboard shortcuts are stored in editor preferences and apply to your user profi
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/reference/understanding-engine-symbols/
 Section: Reference
-Updated: 2027-01-01
+Updated: 2027-01-02
 
 When you open the [C++ API Explorer](../../../api/) and see **64,355 indexed symbols**, it can feel intimidating—especially if you are coming from Unity or Godot where the everyday API fits in a few hundred classes.
 
@@ -24373,7 +24384,7 @@ Every symbol in the 64k index follows a strict one-letter prefix convention that
 
 ## Next steps
 
-- Browse the [Friendly Class & Module Reference](../../../api/classes/) (492 core classes across Gameplay, Modular Gameplay, Replays & Game Features, Match Flow & Volumes, Combat/Damage & GAS Execution, Player Settings/Input & Haptics, UI/UMG, Inventory & Interactive Widgets, CommonUI & Slate Core, AI Tasks/Senses/EQS/Smart Objects & Dynamic Navigation, Animation, Motion Matching & IK, Audio/Mixing/MetaSounds/Quartz/Media & VFX, Physics & Chaos, World Partition & PCG, Splines & Dynamic Meshes, Sequencer, Camera Rigs & Mover, Rendering, Materials, Capture, Clouds, Foliage & Lighting, Mass Entity, Core C++ Types, Localization & Math, HTTP/JSON/WebSockets & File I/O, Editor Subsystems, Asset Registry & Data Validation, and Networking & Online + 71 major modules)
+- Browse the [Friendly Class & Module Reference](../../../api/classes/) (509 core classes across Gameplay, Modular Gameplay, Replays & Game Features, Match Flow & Volumes, Combat/Damage & GAS Execution, Player Settings/Input & Haptics, UI/UMG, Inventory & Interactive Widgets, CommonUI & Slate Core, AI Tasks/Senses/EQS/Smart Objects & Dynamic Navigation, Animation, Motion Matching & IK, Audio/Mixing/MetaSounds/Quartz/Media & VFX, Physics & Chaos, World Partition & PCG, Splines & Dynamic Meshes, Sequencer, Camera Rigs & Mover, Rendering, Materials, Capture, Clouds, Foliage & Lighting, Mass Entity, Core C++ Types, Localization & Math, HTTP/JSON/WebSockets & File I/O, Editor Subsystems, Asset Registry & Data Validation, and Networking & Online + 73 major modules)
 - Search all 64,355 symbols in the [C++ API Explorer](../../../api/)
 - Read the [C++ API Guide](../../../docs/reference/api-guide/) for tips on reading Unreal headers and `Build.cs` dependencies
 

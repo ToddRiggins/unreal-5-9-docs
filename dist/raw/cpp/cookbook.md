@@ -4,7 +4,7 @@
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/cpp/cookbook/
 Section: C++ Programming
-Updated: 2026-12-17
+Updated: 2027-01-02
 
 Each recipe below is a self-contained pattern you can drop into a 5.9 module. They assume the default module is named `MyGame`. Use the **Build.cs** note in each recipe to know which module dependencies to add; keep `#include "...generated.h"` last in every reflected header, and do full rebuilds with the editor closed after adding reflected classes.
 
@@ -301,7 +301,7 @@ void ARift::ScheduleHint()
 }
 ```
 
-**Pitfalls:** clear timers in `EndPlay`; timers belong to the world's `FTimerManager`, so pause/game-time behavior follows the world; reusing an active `FTimerHandle` replaces the old timer; lambdas capturing raw `this` need `CreateWeakLambda` or a `UObject` binding.
+**Pitfalls:** clear timers in `EndPlay`; timers belong to the world's `FTimerManager`, so pause/game-time behavior follows the world; reusing an active [`FTimerHandle`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FTimerHandle/) replaces the old timer; lambdas capturing raw `this` need `CreateWeakLambda` or a `UObject` binding.
 
 ## 6. A GameInstanceSubsystem service
 

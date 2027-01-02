@@ -5,7 +5,7 @@ section: cpp
 order: 3
 level: Intermediate
 tags: [cpp, uobject, aactor, lifecycle, garbage-collection, components]
-updated: "2026-12-17"
+updated: "2027-01-02"
 official:
   - title: "Unreal Engine Actor Lifecycle"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-actor-lifecycle?application_version=5.9"
@@ -52,6 +52,8 @@ Use `OnConstruction(const FTransform&)` for placement/spawn construction logic, 
 | `UWorld` | One map/level session, including PIE | `GetWorld()` |
 | `ULocalPlayer` | One local player | `GetLocalPlayer()` on a player controller |
 | `UEngine` | Engine process | `GEngine` |
+| [`ULevel`](../../../api/classes/ULevel/index.html) | One loaded level or sublevel | `Actor->GetLevel()` |
+| [`FWorldContext`](../../../api/classes/FWorldContext/index.html) | One world tracked by the engine | `GEngine->GetWorldContextFromWorld(World)` |
 
 Subsystems follow these lifetimes: a `UGameInstanceSubsystem` lives as long as the game instance, a `UWorldSubsystem` as long as its world, a `ULocalPlayerSubsystem` as long as its local player, and a `UEngineSubsystem` for the engine process.
 
@@ -140,7 +142,7 @@ The official Actor Lifecycle notes that an actor from a streaming sublevel unloa
 
 ## Components: creation, attachment, and ticking
 
-Create components in the actor's constructor, configure them, and call `SetupAttachment` for children before registration. Assign the root with `RootComponent = ...`.
+Create components in the actor's constructor, configure them, and call `SetupAttachment` for children before registration. Assign the root with `RootComponent = ...`. For attachment during gameplay, [`FAttachmentTransformRules`](../../../api/classes/FAttachmentTransformRules/index.html) controls the child's transform, and [`FDetachmentTransformRules`](../../../api/classes/FDetachmentTransformRules/index.html) controls it when the child is separated.
 
 ```cpp
 AOrbitingPlatform::AOrbitingPlatform()
@@ -202,6 +204,8 @@ void UHealthComponent::InitializeComponent()
 - `AddTickPrerequisiteActor` / `AddTickPrerequisiteComponent` enforce tick order when one object must update first.
 
 ## Spawning and destroying
+
+Pass [`FActorSpawnParameters`](../../../api/classes/FActorSpawnParameters/index.html) to `UWorld::SpawnActor` to set the new actor's owner, instigator, level, and collision handling.
 
 ```cpp
 void AOrbSpawner::SpawnOrb()

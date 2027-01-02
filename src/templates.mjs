@@ -644,7 +644,7 @@ export function classRefIndexPage({ classes, modules, categories }) {
       }
       return `<a class="cref-mod-link cref-mod-link-api" href="../#class=${encodeURIComponent(cn)}" title="View in 64k API Explorer">${esc(cn)}</a>`;
     }).join('');
-    return `<article class="cref-mod-card accent-${m.accent}">
+    return `<article class="cref-mod-card accent-${m.accent}" id="module-${esc(m.name)}">
       <div class="cref-mod-head">
         <h3>${esc(m.name)}</h3>
         <span class="cref-area-pill">${esc(m.area)}</span>
@@ -720,7 +720,7 @@ ${cards}
       <div>
         <span class="kicker accent-violet">${icon('boxes', 'icon icon-sm')} Engine Architecture</span>
         <h2>Major UE 5.9 Modules Overview</h2>
-        <p>Every Unreal C++ class lives in a module. Here are the 12 modules game programmers use most, what each one does, and the exact name to add in your <code>.Build.cs</code> file.</p>
+        <p>Every Unreal C++ class lives in a module. Here are ${modules.length} modules used by game programmers, describing what each one does and the exact name to add in your <code>.Build.cs</code> file.</p>
       </div>
       <a class="btn btn-outline btn-sm" href="../../docs/reference/understanding-engine-symbols/">Read 64k Symbols Guide ${icon('arrow-right', 'icon icon-sm')}</a>
     </div>
@@ -896,7 +896,7 @@ ${topbar({ prefix, active: 'classes', page: 'classes' })}
   </nav>
 
   <header class="doc-header">
-    <div class="doc-eyebrow">${icon('braces', 'icon icon-sm')} ${esc(cls.category)} · ${esc(cls.module)} Module</div>
+    <div class="doc-eyebrow">${icon('braces', 'icon icon-sm')} ${esc(cls.category)} · <a style="text-decoration: underline" href="../index.html#module-${encodeURIComponent(cls.module)}">${esc(cls.module)} Module</a></div>
     <h1>${esc(cls.name)}</h1>
     <p class="lead">${esc(cls.oneLiner)}</p>
     <div class="doc-meta">

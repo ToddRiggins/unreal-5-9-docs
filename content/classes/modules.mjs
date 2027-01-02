@@ -7,7 +7,7 @@ export const MODULES = [
     accent: 'blue',
     summary: 'The core gameplay runtime: actors, pawns, characters, components, world management, timers, cameras, physics constraints, World Partition, curves, animation, audio, lights, materials, save games, asset streaming, and networking.',
     whenToAdd: 'Included by default in every Unreal C++ project template.',
-    keyClasses: ['AActor', 'APawn', 'ACharacter', 'UWorld', 'UGameplayStatics', 'UAnimInstance', 'UAudioComponent', 'UAssetManager', 'USaveGame', 'UMaterialInstanceDynamic', 'ULightComponent', 'UWorldSubsystem', 'UNetDriver', 'APlayerCameraManager', 'AHUD', 'UPhysicsConstraintComponent', 'UPhysicsHandleComponent', 'URadialForceComponent', 'UPhysicsAsset', 'UWorldPartitionSubsystem', 'UWorldPartitionStreamingSourceComponent', 'UDataLayerManager', 'UCameraShakeBase', 'APostProcessVolume', 'UPrimaryDataAsset', 'UCurveFloat', 'UCurveTable', 'FStreamableManager', 'UNetConnection', 'UActorChannel', 'AGameSession', 'AGameNetworkManager', 'UNetPushModelHelpers', 'USplineComponent', 'USplineMeshComponent', 'UDecalComponent', 'UInstancedStaticMeshComponent', 'USoundSubmix', 'USoundAttenuation', 'UDirectionalLightComponent', 'UPointLightComponent', 'USkyLightComponent', 'USkyAtmosphereComponent', 'UExponentialHeightFogComponent', 'UTickableWorldSubsystem', 'UTimelineComponent', 'UAnimNotify', 'UAnimNotifyState', 'USpotLightComponent', 'URectLightComponent', 'UVolumetricCloudComponent', 'USceneCaptureComponent2D', 'UTextureRenderTarget2D', 'UTexture2D', 'UMaterialParameterCollection', 'UHierarchicalInstancedStaticMeshComponent', 'ULocalPlayerSubsystem', 'UEngineSubsystem', 'UChildActorComponent', 'UFloatingPawnMovement', 'URotatingMovementComponent', 'ATriggerBox', 'APlayerStart', 'ULevelStreamingDynamic', 'UDamageType', 'UGameUserSettings', 'UPlayerInput', 'ULocalPlayer', 'UForceFeedbackEffect', 'ASpectatorPawn', 'UCheatManager', 'UMovementComponent', 'UNavMovementComponent', 'UPawnMovementComponent', 'AGameMode', 'AGameState', 'AWorldSettings', 'APhysicsVolume', 'APainCausingVolume', 'ATriggerVolume', 'ABlockingVolume', 'UCameraModifier', 'UInterpToMovementComponent', 'FStreamableHandle', 'FUniqueNetIdRepl', 'UChannel', 'UChildConnection', 'FRepMovement', 'UPhysicalAnimationComponent', 'FCollisionQueryParams', 'UPhysicsThrusterComponent', 'FSceneViewExtensionBase', 'UCanvasRenderTarget2D', 'FTextureRenderTargetResource', 'UMaterialExpressionCustom', 'FPrimitiveSceneProxy', 'UBlendSpace1D', 'UAimOffsetBlendSpace', 'USkeleton', 'FAnimNode_Base', 'UAnimComposite', 'UPoseAsset', 'UMorphTarget', 'UAnimBoneCompressionSettings', 'UAnimCurveCompressionSettings', 'UAnimStreamable', 'USoundWave', 'USoundConcurrency', 'USoundEffectSubmixPreset', 'USoundEffectSourcePreset', 'UAudioBus', 'UReverbEffect', 'USoundNode', 'UDialogueWave', 'USoundWaveProcedural', 'USoundSourceBus', 'UOnlineEngineInterface', 'UInputComponent', 'AController', 'FNavAgentProperties'],
+    keyClasses: ['AActor', 'APawn', 'ACharacter', 'UWorld', 'UGameplayStatics', 'UAnimInstance', 'UAudioComponent', 'UAssetManager', 'USaveGame', 'UMaterialInstanceDynamic', 'ULightComponent', 'UWorldSubsystem', 'UNetDriver', 'APlayerCameraManager', 'AHUD', 'UPhysicsConstraintComponent', 'UPhysicsHandleComponent', 'URadialForceComponent', 'UPhysicsAsset', 'UWorldPartitionSubsystem', 'UWorldPartitionStreamingSourceComponent', 'UDataLayerManager', 'UCameraShakeBase', 'APostProcessVolume', 'UPrimaryDataAsset', 'UCurveFloat', 'UCurveTable', 'FStreamableManager', 'UNetConnection', 'UActorChannel', 'AGameSession', 'AGameNetworkManager', 'UNetPushModelHelpers', 'USplineComponent', 'USplineMeshComponent', 'UDecalComponent', 'UInstancedStaticMeshComponent', 'USoundSubmix', 'USoundAttenuation', 'UDirectionalLightComponent', 'UPointLightComponent', 'USkyLightComponent', 'USkyAtmosphereComponent', 'UExponentialHeightFogComponent', 'UTickableWorldSubsystem', 'UTimelineComponent', 'UAnimNotify', 'UAnimNotifyState', 'USpotLightComponent', 'URectLightComponent', 'UVolumetricCloudComponent', 'USceneCaptureComponent2D', 'UTextureRenderTarget2D', 'UTexture2D', 'UMaterialParameterCollection', 'UHierarchicalInstancedStaticMeshComponent', 'ULocalPlayerSubsystem', 'UEngineSubsystem', 'UChildActorComponent', 'UFloatingPawnMovement', 'URotatingMovementComponent', 'ATriggerBox', 'APlayerStart', 'ULevelStreamingDynamic', 'UDamageType', 'UGameUserSettings', 'UPlayerInput', 'ULocalPlayer', 'UForceFeedbackEffect', 'ASpectatorPawn', 'UCheatManager', 'UMovementComponent', 'UNavMovementComponent', 'UPawnMovementComponent', 'AGameMode', 'AGameState', 'AWorldSettings', 'APhysicsVolume', 'APainCausingVolume', 'ATriggerVolume', 'ABlockingVolume', 'UCameraModifier', 'UInterpToMovementComponent', 'FStreamableHandle', 'FUniqueNetIdRepl', 'UChannel', 'UChildConnection', 'FRepMovement', 'UPhysicalAnimationComponent', 'FCollisionQueryParams', 'UPhysicsThrusterComponent', 'FSceneViewExtensionBase', 'UCanvasRenderTarget2D', 'FTextureRenderTargetResource', 'UMaterialExpressionCustom', 'FPrimitiveSceneProxy', 'UBlendSpace1D', 'UAimOffsetBlendSpace', 'USkeleton', 'FAnimNode_Base', 'UAnimComposite', 'UPoseAsset', 'UMorphTarget', 'UAnimBoneCompressionSettings', 'UAnimCurveCompressionSettings', 'UAnimStreamable', 'USoundWave', 'USoundConcurrency', 'USoundEffectSubmixPreset', 'USoundEffectSourcePreset', 'UAudioBus', 'UReverbEffect', 'USoundNode', 'UDialogueWave', 'USoundWaveProcedural', 'USoundSourceBus', 'UOnlineEngineInterface', 'UInputComponent', 'AController', 'FNavAgentProperties', 'FTableRowBase', 'FDataTableRowHandle', 'UCompositeDataTable', 'UDataTableFunctionLibrary', 'FActorSpawnParameters', 'FAttachmentTransformRules', 'FDetachmentTransformRules', 'FTimerHandle', 'FSubsystemCollectionBase', 'ULevel', 'FWorldContext'],
   },
   {
     name: 'Core',
@@ -25,7 +25,7 @@ export const MODULES = [
     accent: 'violet',
     summary: "Unreal's reflection, garbage collection, and serialization layer: UObject, UClass, UPROPERTY/UFUNCTION reflection, soft object pointers, and asset loading.",
     whenToAdd: 'Included by default in every Unreal C++ project template.',
-    keyClasses: ['UObject', 'UClass', 'FSoftObjectPath', 'TSoftObjectPtr', 'TSubclassOf', 'UObject', 'FSoftObjectPath', 'FPrimaryAssetId', 'FGCObject', 'TScriptInterface', 'FInstancedStruct', 'FNetBitWriter'],
+    keyClasses: ['UObject', 'UClass', 'FSoftObjectPath', 'TSoftObjectPtr', 'TSubclassOf', 'UObject', 'FSoftObjectPath', 'FPrimaryAssetId', 'FGCObject', 'TScriptInterface', 'FInstancedStruct', 'FNetBitWriter', 'FSoftClassPath', 'FObjectFinder', 'FClassFinder'],
   },
   {
     name: 'EnhancedInput',
@@ -639,5 +639,27 @@ export const MODULES = [
     summary: 'Editor Details panel framework, including IDetailCustomization for custom class layouts.',
     whenToAdd: 'Add "PropertyEditor" to an Editor-only module Build.cs when implementing IDetailCustomization.',
     keyClasses: ['IDetailCustomization'],
+  },
+  {
+    "name": "DeveloperSettings",
+    "buildCs": "DeveloperSettings",
+    "area": "Runtime",
+    "accent": "teal",
+    "summary": "Automatically discovered settings objects for adding project-wide or editor-specific configuration pages.",
+    "whenToAdd": "Add \"DeveloperSettings\" to Build.cs when defining UDeveloperSettings subclasses for Project Settings or Editor Preferences.",
+    "keyClasses": [
+      "UDeveloperSettings"
+    ]
+  },
+  {
+    "name": "AssetTools",
+    "buildCs": "AssetTools",
+    "area": "Developer",
+    "accent": "orange",
+    "summary": "Editor tools for creating, duplicating, renaming, and importing assets through IAssetTools.",
+    "whenToAdd": "Add \"AssetTools\" only to an Editor-only module Build.cs when creating or importing assets from editor tools.",
+    "keyClasses": [
+      "IAssetTools"
+    ]
   },
 ];

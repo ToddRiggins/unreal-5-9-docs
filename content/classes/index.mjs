@@ -1,4 +1,4 @@
-// Master Class & Module Reference Registry (Waves 1–12 plus Learning Path & Reflection Essentials — 492 Core UE 5.9 Classes)
+// Master Class & Module Reference Registry (Waves 1–13 plus Learning Path & Reflection Essentials — 509 Core UE 5.9 Classes)
 import { MODULES } from './modules.mjs';
 import { CORE_ACTORS } from './core-actors.mjs';
 import { COMPONENTS_BASE } from './components-base.mjs';
@@ -62,6 +62,8 @@ import { WAVE11_ENHANCED_INPUT } from './wave11-enhanced-input.mjs';
 import { WAVE11_GAMEPLAY_ABILITIES } from './wave11-gameplay-abilities.mjs';
 import { WAVE12_AI_PERCEPTION_BEHAVIOR } from './wave12-ai-perception-behavior.mjs';
 import { WAVE12_AI_NAVIGATION } from './wave12-ai-navigation.mjs';
+import { WAVE13_DATA_ASSETS_SETTINGS } from './wave13-data-assets-settings.mjs';
+import { WAVE13_SPAWNING_TIMERS_LEVELS } from './wave13-spawning-timers-levels.mjs';
 
 export { MODULES };
 
@@ -128,6 +130,8 @@ export const CLASS_CATEGORIES = [
   { id: 'wave11-gameplay-abilities', label: 'Gameplay Abilities Attributes, Events & Effect Queries', accent: 'fuchsia' },
   { id: 'wave12-ai-perception-behavior', label: 'AI Controllers, Perception Setup & Behavior Tree Assets', accent: 'orange' },
   { id: 'wave12-ai-navigation', label: 'AI Movement Requests, Paths & Navigation Areas', accent: 'lime' },
+  { id: 'wave13-data-assets-settings', label: 'Data Tables, Project Settings & Asset Loading', accent: 'teal' },
+  { id: 'wave13-spawning-timers-levels', label: 'Actor Spawning, Attachment, Timers & Levels', accent: 'indigo' },
 ];
 
 export const CLASSES = [
@@ -193,6 +197,51 @@ export const CLASSES = [
   ...WAVE11_GAMEPLAY_ABILITIES,
   ...WAVE12_AI_PERCEPTION_BEHAVIOR,
   ...WAVE12_AI_NAVIGATION,
+  ...WAVE13_DATA_ASSETS_SETTINGS,
+  ...WAVE13_SPAWNING_TIMERS_LEVELS,
 ];
 
 export const CLASS_BY_NAME = new Map(CLASSES.map((c) => [c.name, c]));
+
+// Reverse links from existing class pages to Wave 13.
+const WAVE13_REVERSE_LINKS = {
+  "UDataTable": [
+    "FTableRowBase",
+    "FDataTableRowHandle",
+    "UCompositeDataTable",
+    "UDataTableFunctionLibrary"
+  ],
+  "FSoftObjectPath": [
+    "FSoftClassPath"
+  ],
+  "FTimerManager": [
+    "FTimerHandle"
+  ],
+  "UWorld": [
+    "FActorSpawnParameters",
+    "ULevel",
+    "FWorldContext"
+  ],
+  "USceneComponent": [
+    "FAttachmentTransformRules",
+    "FDetachmentTransformRules"
+  ],
+  "UGameInstanceSubsystem": [
+    "FSubsystemCollectionBase"
+  ],
+  "UEditorAssetSubsystem": [
+    "IAssetTools",
+    "UAssetImportTask"
+  ],
+  "UStaticMeshComponent": [
+    "FObjectFinder",
+    "FClassFinder"
+  ],
+  "UGameUserSettings": [
+    "UDeveloperSettings"
+  ]
+};
+for (const [name, links] of Object.entries(WAVE13_REVERSE_LINKS)) {
+  const c = CLASS_BY_NAME.get(name);
+  c.related = [...new Set([...(c.related || []), ...links])];
+}

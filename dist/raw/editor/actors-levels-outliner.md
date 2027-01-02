@@ -4,7 +4,7 @@
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/editor/actors-levels-outliner/
 Section: Unreal Editor
-Updated: 2026-12-17
+Updated: 2027-01-02
 
 A level is the world the player sees and touches; Actors are the individual things in it. Before building gameplay you need a clear mental model of how classes, assets, actors, and components relate, plus fluency with the Place Actors panel, the Level Viewport, and the Outliner.
 
@@ -97,6 +97,8 @@ The Outliner, docked upper-right by default, lists every Actor in the level as a
 Searching filters live; multiple terms must all match, and the Content Browser's advanced operators work (`-Sky` excludes skylights, `+Sky` matches "Sky" exactly). Search covers all columns, even hidden ones. Save searches as custom filters under the Filter dropdown (stored per user across projects). Right-click column headers to show or hide columns.
 
 ## Levels
+
+In C++, each loaded level is a [`ULevel`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/ULevel/), which contains the level's actors.
 
 A Level is all or part of the game world, saved as a `.umap` file — hence Levels are often called Maps. A minimal level holds the `.umap`, environment Actors (Static Mesh Actors, Landscape, and so on), a player character (typically a Pawn with a Skeletal Mesh), lights, and sounds; complex levels add streaming, post-processing, and VFX.
 

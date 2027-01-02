@@ -4,7 +4,7 @@
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/editor/asset-import-modeling/
 Section: Unreal Editor
-Updated: 2026-12-26
+Updated: 2027-01-02
 
 Getting 3D models cleanly into Unreal Engine—and fixing pivots, UVs, collision, or proportions without round-tripping back to an external DCC tool—saves hours every week. In Unreal Engine 5.9, asset importing is powered by the **Interchange Framework**, and in-editor geometry work lives in **Modeling Mode**.
 
@@ -47,6 +47,8 @@ In UE 5.9, **Interchange** is the unified, extensible import framework replacing
 - In **Blender**, apply transforms (`Ctrl + A → All Transforms`) before exporting, keep unit scale at `1.0` meters, and name custom collision meshes `UCX_<MeshName>_01` (convex), `UBX_<MeshName>_01` (box), or `USP_<MeshName>_01` (sphere) if exporting FBX.
 - If a custom tool exports **vertex-colored** meshes (such as voxel models), make sure **Vertex Color Import Option** is set to **Replace** in the Interchange mesh pipeline, and multiply a **Vertex Color** node into **Base Color** in your Material (see [Materials & Substrate](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/rendering/materials/)).
 :::
+
+For an editor tool that imports files automatically, configure a [`UAssetImportTask`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/UAssetImportTask/) for each file and submit the tasks through [`IAssetTools`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/IAssetTools/). Both require an editor-only module.
 
 ## Static Mesh Editor Essentials
 

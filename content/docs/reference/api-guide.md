@@ -5,7 +5,7 @@ section: reference
 order: 1
 level: Intermediate
 tags: [api, c++, reference, classes, headers]
-updated: "2027-01-01"
+updated: "2027-01-02"
 official:
   - title: "Unreal Engine C++ API Reference"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/API?application_version=5.9"
@@ -28,7 +28,7 @@ Open the [API Explorer](../../../api/) or press **Ctrl+K** and switch to the **A
 | **Group / path** | Subfolder and group used to construct the official Epic API URL |
 | **Header path** | Where the symbol is declared in the local engine tree (shown in the detail drawer) |
 
-For deep, practical C++ usage, browse the [Class & Module Reference](../../../api/classes/) — **492 handcrafted class pages across 71 UE 5.9 modules** with `#include` headers, `Build.cs` module dependencies, key properties, method signatures, and copy-ready C++ snippets. The API Explorer also includes **27 curated class tours** (`AActor`, `UGameplayStatics`, `UEnhancedInputComponent`, `UAbilitySystemComponent`, `UUserWidget`, and more) and a **Has Class Reference** filter to jump straight to documented classes.
+For deep, practical C++ usage, browse the [Class & Module Reference](../../../api/classes/) — **509 handcrafted class pages across 73 UE 5.9 modules** with `#include` headers, `Build.cs` module dependencies, key properties, method signatures, and copy-ready C++ snippets. The API Explorer also includes **27 curated class tours** (`AActor`, `UGameplayStatics`, `UEnhancedInputComponent`, `UAbilitySystemComponent`, `UUserWidget`, and more) and a **Has Class Reference** filter to jump straight to documented classes.
 
 :::note What the index does not contain
 The index covers type names, not every member function, property, or Blueprint node. For complete per-member signatures, inheritance diagrams, and deprecation notes, follow the **Official API reference** link in the symbol drawer. The index also does not enumerate the Python API or every Blueprint-exposed node.

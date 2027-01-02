@@ -5,7 +5,7 @@ section: editor
 order: 1
 level: Beginner
 tags: [content-browser, assets, asset-management, editor]
-updated: "2027-01-01"
+updated: "2027-01-02"
 official:
   - title: "Content Browser in Unreal Engine"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/content-browser-in-unreal-engine?application_version=5.9"
@@ -108,9 +108,9 @@ Before deleting or moving an asset, right-click it and open the **Reference View
 
 ### The C++ way
 
-For assets that must be ready when an actor is constructed, use `ConstructorHelpers::FObjectFinder` in the constructor. It is a hard reference: the asset loads with the class and is cooked with it. The path is `Package.AssetName`, so a mesh at `Content/Props/SM_Crate` is `/Game/Props/SM_Crate.SM_Crate`.
+For assets that must be ready when an actor is constructed, use [`ConstructorHelpers::FObjectFinder`](../../../api/classes/FObjectFinder/index.html) in the constructor. It is a hard reference: the asset loads with the class and is cooked with it. The path is `Package.AssetName`, so a mesh at `Content/Props/SM_Crate` is `/Game/Props/SM_Crate.SM_Crate`.
 
-`FObjectFinder` runs only inside a constructor. Save the mesh in the Content Browser before that constructor runs. If the asset is missing, `Succeeded()` is false and the component stays empty until you compile again or restart the editor, which builds the class default object once more.
+`FObjectFinder` runs only inside a constructor. Save the mesh in the Content Browser before that constructor runs. If the asset is missing, `Succeeded()` is false and the component stays empty until you compile again or restart the editor, which builds the class default object once more. The equivalent helper for loading a default class is [`ConstructorHelpers::FClassFinder`](../../../api/classes/FClassFinder/index.html).
 
 `MYPROJECT_API` is the export macro for a module named `MyProject` (the module name in capitals, plus `_API`).
 

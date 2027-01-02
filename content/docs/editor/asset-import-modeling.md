@@ -5,7 +5,7 @@ section: editor
 order: 8
 level: Beginner
 tags: [interchange, import, fbx, gltf, glb, usd, static-mesh, lod, collision, modeling-mode, uv]
-updated: "2026-12-26"
+updated: "2027-01-02"
 official:
   - title: "Interchange Framework in Unreal Engine"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/interchange-framework-in-unreal-engine?application_version=5.9"
@@ -54,6 +54,8 @@ In UE 5.9, **Interchange** is the unified, extensible import framework replacing
 - In **Blender**, apply transforms (`Ctrl + A → All Transforms`) before exporting, keep unit scale at `1.0` meters, and name custom collision meshes `UCX_<MeshName>_01` (convex), `UBX_<MeshName>_01` (box), or `USP_<MeshName>_01` (sphere) if exporting FBX.
 - If a custom tool exports **vertex-colored** meshes (such as voxel models), make sure **Vertex Color Import Option** is set to **Replace** in the Interchange mesh pipeline, and multiply a **Vertex Color** node into **Base Color** in your Material (see [Materials & Substrate](doc:rendering/materials)).
 :::
+
+For an editor tool that imports files automatically, configure a [`UAssetImportTask`](../../../api/classes/UAssetImportTask/index.html) for each file and submit the tasks through [`IAssetTools`](../../../api/classes/IAssetTools/index.html). Both require an editor-only module.
 
 ## Static Mesh Editor Essentials
 

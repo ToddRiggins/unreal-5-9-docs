@@ -5,7 +5,7 @@ section: blueprints
 order: 3
 level: Advanced
 tags: [blueprints, architecture, replication, optimization, debugging]
-updated: "2026-12-28"
+updated: "2027-01-02"
 official:
   - title: "Interfaces in Unreal Engine"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/interfaces-in-unreal-engine?application_version=5.9"
@@ -295,7 +295,7 @@ public:
 };
 ```
 
-**DataTables** are row-based tables (CSV/JSON import or edited in the editor) for large flat lookups such as loot tables. Define a `USTRUCT` inheriting `FTableRowBase`, mark it `BlueprintType`, then create a Data Table asset with that row struct. C++ lookup uses `FindRow<FItemRow>(RowName, TEXT("ItemLookup"))`; Blueprint has **Get Data Table Row**.
+**DataTables** are row-based tables (CSV/JSON import or edited in the editor) for large flat lookups such as loot tables. Define a `USTRUCT` inheriting [`FTableRowBase`](../../../api/classes/FTableRowBase/index.html), mark it `BlueprintType`, then create a Data Table asset with that row struct. C++ lookup uses `FindRow<FItemRow>(RowName, TEXT("ItemLookup"))`; Blueprint has **Get Data Table Row**.
 
 **Gameplay Tags** (`GameplayTags` module; `Project Settings → Gameplay Tags`) provide hierarchical identifiers such as `State.Door.Open` or `Damage.Fire`. Use an `FGameplayTag` or `FGameplayTagContainer` in Blueprint, or `UPROPERTY(EditAnywhere) FGameplayTag RequiredTag;` in C++. Tags are stable, designer-editable, and safer than comparing strings; they pair well with DataTable rows, ability filters, and save data.
 

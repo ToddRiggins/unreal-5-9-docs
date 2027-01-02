@@ -4,7 +4,7 @@
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/blueprints/advanced-patterns/
 Section: Blueprints
-Updated: 2026-12-28
+Updated: 2027-01-02
 
 Advanced Blueprint work is mostly architecture: keeping actors small, decoupling systems with interfaces and events, loading content on demand, and not running logic every frame. This page covers patterns that keep Blueprint projects maintainable and fast, plus the replication, profiling, and debugging basics needed beyond the prototype stage.
 
@@ -284,7 +284,7 @@ public:
 };
 ```
 
-**DataTables** are row-based tables (CSV/JSON import or edited in the editor) for large flat lookups such as loot tables. Define a `USTRUCT` inheriting `FTableRowBase`, mark it `BlueprintType`, then create a Data Table asset with that row struct. C++ lookup uses `FindRow<FItemRow>(RowName, TEXT("ItemLookup"))`; Blueprint has **Get Data Table Row**.
+**DataTables** are row-based tables (CSV/JSON import or edited in the editor) for large flat lookups such as loot tables. Define a `USTRUCT` inheriting [`FTableRowBase`](https://toddriggins.github.io/unreal-5-9-docs/dist/api/classes/FTableRowBase/), mark it `BlueprintType`, then create a Data Table asset with that row struct. C++ lookup uses `FindRow<FItemRow>(RowName, TEXT("ItemLookup"))`; Blueprint has **Get Data Table Row**.
 
 **Gameplay Tags** (`GameplayTags` module; `Project Settings → Gameplay Tags`) provide hierarchical identifiers such as `State.Door.Open` or `Damage.Fire`. Use an `FGameplayTag` or `FGameplayTagContainer` in Blueprint, or `UPROPERTY(EditAnywhere) FGameplayTag RequiredTag;` in C++. Tags are stable, designer-editable, and safer than comparing strings; they pair well with DataTable rows, ability filters, and save data.
 

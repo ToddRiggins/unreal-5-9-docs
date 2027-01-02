@@ -5,7 +5,7 @@ section: gameplay
 order: 10
 level: Intermediate
 tags: [data-asset, data-table, asset-manager, soft-reference, async-loading, cpp, blueprint]
-updated: "2026-12-28"
+updated: "2027-01-02"
 official:
   - title: "Asset Management in Unreal Engine"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/asset-management-in-unreal-engine?application_version=5.9"
@@ -25,7 +25,7 @@ Choosing the right container upfront prevents painful migrations later.
 | --- | --- | --- | --- |
 | **`UDataAsset`** | Simple standalone config objects (e.g., recoil profile, camera preset, loot rules) | Clean Details panel, supports inheritance and inline subobjects, no row-name lookups | Not tracked by Asset Manager as a Primary Asset unless you subclass `UPrimaryDataAsset` |
 | **`UPrimaryDataAsset`** | First-class game entities: items, characters, abilities, quests, maps | Discovered automatically by `UAssetManager`, supports **Asset Bundles** and async chunked loading | Slightly more setup (registering Primary Asset Types in Project Settings) |
-| **`UDataTable` (`FTableRowBase`)** | Flat, uniform rows you want to author or balance in Excel/Google Sheets (CSV/JSON) | Fast CSV/JSON import & reimport, easy bulk editing, works with `FDataTableRowHandle` | All rows share one C++/Blueprint struct; loading a Data Table loads every **hard** reference inside every row |
+| **`UDataTable` (`FTableRowBase`)** | Flat, uniform rows you want to author or balance in Excel/Google Sheets (CSV/JSON) | Fast CSV/JSON import & reimport, easy bulk editing, works with [`FDataTableRowHandle`](../../../api/classes/FDataTableRowHandle/index.html) | All rows share one C++/Blueprint struct; loading a Data Table loads every **hard** reference inside every row |
 | **`UCurveTable`** | Numeric scaling curves by level or difficulty (XP thresholds, damage falloff) | Supports linear, constant, and cubic interpolation directly from CSV/JSON | Numeric values only (no meshes, textures, or strings) |
 
 :::warning Watch out for Data Table hard references
@@ -88,7 +88,7 @@ public:
 
 ## Creating and Querying a Data Table
 
-A `UDataTable` is backed by a struct deriving from `FTableRowBase` (in C++) or a Blueprint **Structure** asset.
+A `UDataTable` is backed by a struct deriving from [`FTableRowBase`](../../../api/classes/FTableRowBase/index.html) (in C++) or a Blueprint **Structure** asset. Use [`UDataTableFunctionLibrary`](../../../api/classes/UDataTableFunctionLibrary/index.html) to list rows or import and export table data in the editor, and [`UCompositeDataTable`](../../../api/classes/UCompositeDataTable/index.html) to combine several tables that share a row type. For project-wide configuration, see [`UDeveloperSettings`](../../../api/classes/UDeveloperSettings/index.html).
 
 ### Data Table in C++
 
