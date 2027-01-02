@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="../../../assets/css/site.css?v=ba5ad5cc">
 
 </head>
-<body data-search-v="bbd07e04" data-page="doc" data-root="../../../">
+<body data-search-v="78c7da5c" data-page="doc" data-root="../../../">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar">
   <div class="topbar-inner">
@@ -378,17 +378,17 @@
     <p class="lead">Master the Unreal Editor Content Browser: interface, search and filters, collections, importing, references, migration, naming conventions, and loading assets from C++.</p>
     <div class="doc-meta">
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
-  <path d="M12 6v6l4 2" /></svg> 6 min read</span>
+  <path d="M12 6v6l4 2" /></svg> 8 min read</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg> 1,385 words</span>
+  <path d="M16 17H8" /></svg> 1,801 words</span>
       <span class="meta-pill">Beginner</span>
       <span><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
   <path d="M16 2v3" />
   <rect x="3" y="3" width="18" height="18" rx="2" />
-  <path d="M3 9h18" /></svg> Updated 2026-12-28</span>
+  <path d="M3 9h18" /></svg> Updated 2027-01-01</span>
       <button class="copy-md-btn" type="button" data-copy-md="../../../raw/editor/content-browser-assets.md" title="Copy this guide as clean Markdown for AI tools"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
   <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg> <span>Copy as Markdown</span></button>
       <button class="copy-md-btn report-btn" type="button" data-report-open data-guide-title="Content Browser &amp; Asset Management" data-guide-url="https://toddriggins.github.io/unreal-5-9-docs/dist/docs/editor/content-browser-assets/" title="Report outdated info or suggest an edit for this guide" aria-haspopup="dialog"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" />
@@ -556,9 +556,32 @@
 </ul>
 <h2 id="using-assets-from-c-and-blueprint"><a class="heading-anchor" href="#using-assets-from-c-and-blueprint" aria-label="Link to Using assets from C++ and Blueprint">#</a>Using assets from C++ and Blueprint</h2>
 <h3 id="the-c-way"><a class="heading-anchor" href="#the-c-way" aria-label="Link to The C++ way">#</a>The C++ way</h3>
-<p>For assets that must be ready when an actor is constructed, use <code>ConstructorHelpers::FObjectFinder</code> in the constructor. It is a hard reference loaded with the class and cooked with the actor.</p>
-<div class="code-block"><div class="cb-head"><span class="cb-lang">C++</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-cpp"><span class="hljs-comment">// MyCrate.cpp</span>
-<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"MyCrate.h"</span></span>
+<p>For assets that must be ready when an actor is constructed, use <code>ConstructorHelpers::FObjectFinder</code> in the constructor. It is a hard reference: the asset loads with the class and is cooked with it. The path is <code>Package.AssetName</code>, so a mesh at <code>Content/Props/SM_Crate</code> is <code>/Game/Props/SM_Crate.SM_Crate</code>.</p>
+<p><code>FObjectFinder</code> runs only inside a constructor. Save the mesh in the Content Browser before that constructor runs. If the asset is missing, <code>Succeeded()</code> is false and the component stays empty until you compile again or restart the editor, which builds the class default object once more.</p>
+<p><code>MYPROJECT_API</code> is the export macro for a module named <code>MyProject</code> (the module name in capitals, plus <code>_API</code>).</p>
+<p><strong><code>MyCrate.h</code></strong></p>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">C++</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">pragma</span> once</span>
+
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"CoreMinimal.h"</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"GameFramework/Actor.h"</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"MyCrate.generated.h"</span></span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">UStaticMeshComponent</span>;
+
+<span class="hljs-built_in">UCLASS</span>()
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">MYPROJECT_API</span> AMyCrate : <span class="hljs-keyword">public</span> AActor
+{
+    <span class="hljs-built_in">GENERATED_BODY</span>()
+
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-built_in">AMyCrate</span>();
+
+<span class="hljs-keyword">protected</span>:
+    <span class="hljs-built_in">UPROPERTY</span>(VisibleAnywhere, Category = <span class="hljs-string">"Assets"</span>)
+    TObjectPtr&lt;UStaticMeshComponent&gt; Mesh;
+};</code></pre></div>
+<p><strong><code>MyCrate.cpp</code></strong></p>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">C++</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"MyCrate.h"</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"UObject/ConstructorHelpers.h"</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"Engine/StaticMesh.h"</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"Components/StaticMeshComponent.h"</span></span>
@@ -575,9 +598,50 @@ AMyCrate::<span class="hljs-built_in">AMyCrate</span>()
         Mesh-&gt;<span class="hljs-built_in">SetStaticMesh</span>(MeshAsset.Object);
     }
 }</code></pre></div>
-<p>For optional content, use soft references: <code>FSoftObjectPath</code> stores a package path, and <code>TSoftObjectPtr&lt;T&gt;</code> adds type safety and Details-panel editing.</p>
-<div class="code-block"><div class="cb-head"><span class="cb-lang">C++</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-cpp"><span class="hljs-built_in">UPROPERTY</span>(EditAnywhere, Category = <span class="hljs-string">"Assets"</span>)
-TSoftObjectPtr&lt;UTexture2D&gt; Icon;
+<p>For optional content, use a soft reference. <code>FSoftObjectPath</code> stores the path, and <code>TSoftObjectPtr&lt;T&gt;</code> adds type safety and a picker in the Details panel. <code>LoadSynchronous()</code> blocks the game thread until the asset is in memory. Call it for small assets. For anything large, use the async load below.</p>
+<p><strong><code>MyActor.h</code></strong></p>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">C++</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">pragma</span> once</span>
+
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"CoreMinimal.h"</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"GameFramework/Actor.h"</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"MyActor.generated.h"</span></span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">UTexture2D</span>;
+
+<span class="hljs-built_in">UCLASS</span>()
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">MYPROJECT_API</span> AMyActor : <span class="hljs-keyword">public</span> AActor
+{
+    <span class="hljs-built_in">GENERATED_BODY</span>()
+
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-built_in">AMyActor</span>();
+
+    <span class="hljs-built_in">UPROPERTY</span>(EditAnywhere, Category = <span class="hljs-string">"Assets"</span>)
+    TSoftObjectPtr&lt;UTexture2D&gt; Icon;
+
+    <span class="hljs-built_in">UFUNCTION</span>(BlueprintCallable, Category = <span class="hljs-string">"Assets"</span>)
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">LoadIconIfNeeded</span><span class="hljs-params">()</span></span>;
+
+    <span class="hljs-built_in">UFUNCTION</span>(BlueprintCallable, Category = <span class="hljs-string">"Assets"</span>)
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">LoadIconAsync</span><span class="hljs-params">()</span></span>;
+
+    <span class="hljs-built_in">UPROPERTY</span>(VisibleAnywhere, Category = <span class="hljs-string">"Assets"</span>)
+    TObjectPtr&lt;UTexture2D&gt; LoadedIcon;
+
+<span class="hljs-keyword">private</span>:
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">OnIconLoaded</span><span class="hljs-params">()</span></span>;
+
+    TSharedPtr&lt;<span class="hljs-keyword">struct</span> <span class="hljs-title class_">FStreamableHandle</span>&gt; IconHandle;
+};</code></pre></div>
+<p><strong><code>MyActor.cpp</code></strong></p>
+<div class="code-block"><div class="cb-head"><span class="cb-lang">C++</span><button class="copy-btn" type="button" data-copy="" aria-label="Copy code"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copy</span></button></div><pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"MyActor.h"</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"Engine/AssetManager.h"</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"Engine/StreamableManager.h"</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">"Engine/Texture2D.h"</span></span>
+
+AMyActor::<span class="hljs-built_in">AMyActor</span>()
+{
+}
 
 <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">AMyActor::LoadIconIfNeeded</span><span class="hljs-params">()</span>
 </span>{
@@ -586,26 +650,51 @@ TSoftObjectPtr&lt;UTexture2D&gt; Icon;
         Icon = <span class="hljs-built_in">TSoftObjectPtr</span>&lt;UTexture2D&gt;(
             <span class="hljs-built_in">FSoftObjectPath</span>(<span class="hljs-built_in">TEXT</span>(<span class="hljs-string">"/Game/UI/T_MyIcon.T_MyIcon"</span>)));
     }
-    <span class="hljs-keyword">if</span> (UTexture2D* Texture = Icon.<span class="hljs-built_in">LoadSynchronous</span>()) <span class="hljs-comment">// Blocks; prefer async for large assets.</span>
+    <span class="hljs-keyword">if</span> (UTexture2D* Texture = Icon.<span class="hljs-built_in">LoadSynchronous</span>())
     {
-        <span class="hljs-comment">// Use Texture.</span>
+        LoadedIcon = Texture;
     }
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">AMyActor::LoadIconAsync</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-keyword">if</span> (Icon.<span class="hljs-built_in">IsNull</span>())
+    {
+        Icon = <span class="hljs-built_in">TSoftObjectPtr</span>&lt;UTexture2D&gt;(
+            <span class="hljs-built_in">FSoftObjectPath</span>(<span class="hljs-built_in">TEXT</span>(<span class="hljs-string">"/Game/UI/T_MyIcon.T_MyIcon"</span>)));
+    }
+
+    IconHandle = UAssetManager::<span class="hljs-built_in">GetStreamableManager</span>().<span class="hljs-built_in">RequestAsyncLoad</span>(
+        Icon.<span class="hljs-built_in">ToSoftObjectPath</span>(),
+        FStreamableDelegate::<span class="hljs-built_in">CreateUObject</span>(<span class="hljs-keyword">this</span>, &amp;AMyActor::OnIconLoaded));
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">AMyActor::OnIconLoaded</span><span class="hljs-params">()</span>
+</span>{
+    LoadedIcon = Icon.<span class="hljs-built_in">Get</span>();
 }</code></pre></div>
-<p>The <strong>Asset Manager</strong> (<code>UAssetManager</code>, in the <code>Engine</code> module) groups assets into Primary Assets and loads them asynchronously. Configure Primary Asset Types in <strong>Project Settings &gt; Asset Manager</strong> (<code>PrimaryAssetTypesToScan</code> in <code>DefaultGame.ini</code>), then use <code>GetPrimaryAssetIdForObject</code> and <code>GetStreamableManager().RequestAsyncLoad(...)</code> (<code>Engine/AssetManager.h</code>).</p>
+<p>Keep <code>IconHandle</code> until <code>OnIconLoaded</code> runs. <code>RequestAsyncLoad</code> lives on <code>UAssetManager::GetStreamableManager()</code> (<code>Engine/AssetManager.h</code>, <code>Engine/StreamableManager.h</code>). When the load finishes, <code>Icon.Get()</code> returns the texture.</p>
+<p>The same Asset Manager scans Primary Assets. Set the types in <strong>Project Settings &gt; Asset Manager</strong> (<code>PrimaryAssetTypesToScan</code> in <code>DefaultGame.ini</code>). <code>UAssetManager::GetPrimaryAssetIdForObject</code> returns the id of an object that scan registered.</p>
 <h3 id="the-blueprint-way"><a class="heading-anchor" href="#the-blueprint-way" aria-label="Link to The Blueprint way">#</a>The Blueprint way</h3>
-<p>Drag assets from the Content Browser into a level, a Blueprint's Components list, or a <strong>Set Static Mesh</strong> / <strong>Set Material</strong> input. Blueprint variables expose four reference kinds:</p>
+<p>Drag an asset from the Content Browser into a level, onto a component slot, or onto a <strong>Set Static Mesh</strong> / <strong>Set Material</strong> pin. A mesh dropped on a Static Mesh component is an <strong>Object Reference</strong>: a hard reference, loaded with the Blueprint.</p>
+<p>A variable's type picker has four reference kinds:</p>
 <ul>
-<li><strong>Object Reference</strong> — hard reference to an instance.</li>
-<li><strong>Class Reference</strong> — hard reference to a class (<code>TSubclassOf</code> in C++).</li>
-<li><strong>Soft Object Reference</strong> — path to an asset; load it with <strong>Async Load Asset</strong> (or synchronously on access).</li>
-<li><strong>Soft Class Reference</strong> — soft path to a class.</li>
+<li><strong>Object Reference</strong> — hard reference to an object. The asset loads with the Blueprint. In C++ this is <code>TObjectPtr&lt;UStaticMesh&gt;</code> or <code>UStaticMesh*</code>.</li>
+<li><strong>Class Reference</strong> — hard reference to a class. In C++ this is <code>TSubclassOf&lt;T&gt;</code>.</li>
+<li><strong>Soft Object Reference</strong> — a path. The asset does not load with the Blueprint. Load it with <strong>Async Load Asset</strong>, and use the <strong>Completed</strong> pin. The <strong>Then</strong> pin fires immediately, before the object exists. <strong>Load Asset Blocking</strong> loads on the same frame and stalls the game thread.</li>
+<li><strong>Soft Class Reference</strong> — a path to a class. Load it with <strong>Async Load Class Asset</strong>.</li>
 </ul>
-<p>Keep heavy textures and meshes soft so they are not pulled into memory when the Blueprint class loads.</p>
+<p>Keep heavy textures and meshes as soft references so opening the Blueprint does not pull them into memory.</p>
+<p><strong>Set Static Mesh</strong> assigns a hard object reference. In a Construction Script, the <strong>New Mesh</strong> pin is that reference:</p>
+<figure class="figure bp-figure" data-graph="Construction Script"><img class="bp-diagram" src="../../../assets/blueprints/editor-content-browser-assets-set-static-mesh.svg" alt="Construction Script calls Set Static Mesh on the Mesh component and passes SM_Crate to New Mesh" width="762" height="342" loading="lazy" decoding="async"><figcaption>Hard reference: Set Static Mesh on the Static Mesh component. New Mesh is an Object Reference, so SM_Crate loads with the Blueprint.</figcaption></figure>
+<p><strong>Async Load Asset</strong> is the soft-object load. Wire <strong>Completed</strong>, and read <strong>Object</strong> from that pin. Leave <strong>Then</strong> unconnected if you need the loaded asset.</p>
+<figure class="figure bp-figure" data-graph="Event Graph"><img class="bp-diagram" src="../../../assets/blueprints/editor-content-browser-assets-async-load-asset.svg" alt="BeginPlay feeds a Soft Object Reference to Async Load Asset, and Completed writes the loaded object into Loaded Icon" width="932" height="342" loading="lazy" decoding="async"><figcaption>Soft Object Reference: Async Load Asset. Then continues at once. Completed fires when the load finishes, and Object is the texture. Load Asset Blocking is the synchronous node and stalls the frame.</figcaption></figure>
 <h2 id="pitfalls-and-next-steps"><a class="heading-anchor" href="#pitfalls-and-next-steps" aria-label="Link to Pitfalls and next steps">#</a>Pitfalls and next steps</h2>
 <ul>
 <li>Deleting an asset from a Collection view can delete the asset, not just the Collection entry.</li>
 <li>Redirectors pile up after renames; fix them up and save before committing.</li>
 <li>Hard references in constructors keep an asset and its dependencies loaded; use soft references for optional content.</li>
+<li><code>FObjectFinder</code> only searches from a constructor. If <code>SM_Crate</code> is not saved yet, the mesh component stays empty until the class is constructed again.</li>
 <li>If a Content Browser stops following selection, check <strong>Lock Content Browser</strong> in its Settings menu.</li>
 </ul>
 <p>Next, see <a href="../../../docs/editor/actors-levels-outliner/index.html">Actors, Levels &amp; the Outliner</a> for placing assets in a world, and <a href="../../../docs/editor/python-scripting/index.html">Editor Automation with Python</a> for batch asset operations. For the viewport and overall layout, read <a href="../../../docs/start/editor-tour/index.html">Unreal Editor Tour &amp; Viewport Controls</a>.</p>

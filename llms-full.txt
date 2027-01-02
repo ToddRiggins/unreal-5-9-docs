@@ -5061,7 +5061,7 @@ Because UE 5.9 upgrades its embedded Python runtime to **Python 3.13**, any Stud
 
 Canonical URL: https://toddriggins.github.io/unreal-5-9-docs/dist/docs/editor/content-browser-assets/
 Section: Unreal Editor
-Updated: 2026-12-28
+Updated: 2027-01-01
 
 The Content Browser is the Unreal Editor's project explorer and asset workshop. Every Blueprint, Static or Skeletal Mesh, Material, Texture, sound, animation, Sequence, input asset, and Data Asset is created, imported, organized, and managed here. Its search syntax, reference tools, and folder conventions quickly repay the time spent learning them.
 
@@ -5152,10 +5152,40 @@ Before deleting or moving an asset, right-click it and open the **Reference View
 
 ### The C++ way
 
-For assets that must be ready when an actor is constructed, use `ConstructorHelpers::FObjectFinder` in the constructor. It is a hard reference loaded with the class and cooked with the actor.
+For assets that must be ready when an actor is constructed, use `ConstructorHelpers::FObjectFinder` in the constructor. It is a hard reference: the asset loads with the class and is cooked with it. The path is `Package.AssetName`, so a mesh at `Content/Props/SM_Crate` is `/Game/Props/SM_Crate.SM_Crate`.
+
+`FObjectFinder` runs only inside a constructor. Save the mesh in the Content Browser before that constructor runs. If the asset is missing, `Succeeded()` is false and the component stays empty until you compile again or restart the editor, which builds the class default object once more.
+
+`MYPROJECT_API` is the export macro for a module named `MyProject` (the module name in capitals, plus `_API`).
+
+**`MyCrate.h`**
 
 ```cpp
-// MyCrate.cpp
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/Actor.h"
+#include "MyCrate.generated.h"
+
+class UStaticMeshComponent;
+
+UCLASS()
+class MYPROJECT_API AMyCrate : public AActor
+{
+    GENERATED_BODY()
+
+public:
+    AMyCrate();
+
+protected:
+    UPROPERTY(VisibleAnywhere, Category = "Assets")
+    TObjectPtr<UStaticMeshComponent> Mesh;
+};
+```
+
+**`MyCrate.cpp`**
+
+```cpp
 #include "MyCrate.h"
 #include "UObject/ConstructorHelpers.h"
 #include "Engine/StaticMesh.h"
@@ -5175,11 +5205,57 @@ AMyCrate::AMyCrate()
 }
 ```
 
-For optional content, use soft references: `FSoftObjectPath` stores a package path, and `TSoftObjectPtr<T>` adds type safety and Details-panel editing.
+For optional content, use a soft reference. `FSoftObjectPath` stores the path, and `TSoftObjectPtr<T>` adds type safety and a picker in the Details panel. `LoadSynchronous()` blocks the game thread until the asset is in memory. Call it for small assets. For anything large, use the async load below.
+
+**`MyActor.h`**
 
 ```cpp
-UPROPERTY(EditAnywhere, Category = "Assets")
-TSoftObjectPtr<UTexture2D> Icon;
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/Actor.h"
+#include "MyActor.generated.h"
+
+class UTexture2D;
+
+UCLASS()
+class MYPROJECT_API AMyActor : public AActor
+{
+    GENERATED_BODY()
+
+public:
+    AMyActor();
+
+    UPROPERTY(EditAnywhere, Category = "Assets")
+    TSoftObjectPtr<UTexture2D> Icon;
+
+    UFUNCTION(BlueprintCallable, Category = "Assets")
+    void LoadIconIfNeeded();
+
+    UFUNCTION(BlueprintCallable, Category = "Assets")
+    void LoadIconAsync();
+
+    UPROPERTY(VisibleAnywhere, Category = "Assets")
+    TObjectPtr<UTexture2D> LoadedIcon;
+
+private:
+    void OnIconLoaded();
+
+    TSharedPtr<struct FStreamableHandle> IconHandle;
+};
+```
+
+**`MyActor.cpp`**
+
+```cpp
+#include "MyActor.h"
+#include "Engine/AssetManager.h"
+#include "Engine/StreamableManager.h"
+#include "Engine/Texture2D.h"
+
+AMyActor::AMyActor()
+{
+}
 
 void AMyActor::LoadIconIfNeeded()
 {
@@ -5188,31 +5264,91 @@ void AMyActor::LoadIconIfNeeded()
         Icon = TSoftObjectPtr<UTexture2D>(
             FSoftObjectPath(TEXT("/Game/UI/T_MyIcon.T_MyIcon")));
     }
-    if (UTexture2D* Texture = Icon.LoadSynchronous()) // Blocks; prefer async for large assets.
+    if (UTexture2D* Texture = Icon.LoadSynchronous())
     {
-        // Use Texture.
+        LoadedIcon = Texture;
     }
+}
+
+void AMyActor::LoadIconAsync()
+{
+    if (Icon.IsNull())
+    {
+        Icon = TSoftObjectPtr<UTexture2D>(
+            FSoftObjectPath(TEXT("/Game/UI/T_MyIcon.T_MyIcon")));
+    }
+
+    IconHandle = UAssetManager::GetStreamableManager().RequestAsyncLoad(
+        Icon.ToSoftObjectPath(),
+        FStreamableDelegate::CreateUObject(this, &AMyActor::OnIconLoaded));
+}
+
+void AMyActor::OnIconLoaded()
+{
+    LoadedIcon = Icon.Get();
 }
 ```
 
-The **Asset Manager** (`UAssetManager`, in the `Engine` module) groups assets into Primary Assets and loads them asynchronously. Configure Primary Asset Types in **Project Settings > Asset Manager** (`PrimaryAssetTypesToScan` in `DefaultGame.ini`), then use `GetPrimaryAssetIdForObject` and `GetStreamableManager().RequestAsyncLoad(...)` (`Engine/AssetManager.h`).
+Keep `IconHandle` until `OnIconLoaded` runs. `RequestAsyncLoad` lives on `UAssetManager::GetStreamableManager()` (`Engine/AssetManager.h`, `Engine/StreamableManager.h`). When the load finishes, `Icon.Get()` returns the texture.
+
+The same Asset Manager scans Primary Assets. Set the types in **Project Settings > Asset Manager** (`PrimaryAssetTypesToScan` in `DefaultGame.ini`). `UAssetManager::GetPrimaryAssetIdForObject` returns the id of an object that scan registered.
 
 ### The Blueprint way
 
-Drag assets from the Content Browser into a level, a Blueprint's Components list, or a **Set Static Mesh** / **Set Material** input. Blueprint variables expose four reference kinds:
+Drag an asset from the Content Browser into a level, onto a component slot, or onto a **Set Static Mesh** / **Set Material** pin. A mesh dropped on a Static Mesh component is an **Object Reference**: a hard reference, loaded with the Blueprint.
 
-- **Object Reference** — hard reference to an instance.
-- **Class Reference** — hard reference to a class (`TSubclassOf` in C++).
-- **Soft Object Reference** — path to an asset; load it with **Async Load Asset** (or synchronously on access).
-- **Soft Class Reference** — soft path to a class.
+A variable's type picker has four reference kinds:
 
-Keep heavy textures and meshes soft so they are not pulled into memory when the Blueprint class loads.
+- **Object Reference** — hard reference to an object. The asset loads with the Blueprint. In C++ this is `TObjectPtr<UStaticMesh>` or `UStaticMesh*`.
+- **Class Reference** — hard reference to a class. In C++ this is `TSubclassOf<T>`.
+- **Soft Object Reference** — a path. The asset does not load with the Blueprint. Load it with **Async Load Asset**, and use the **Completed** pin. The **Then** pin fires immediately, before the object exists. **Load Asset Blocking** loads on the same frame and stalls the game thread.
+- **Soft Class Reference** — a path to a class. Load it with **Async Load Class Asset**.
+
+Keep heavy textures and meshes as soft references so opening the Blueprint does not pull them into memory.
+
+**Set Static Mesh** assigns a hard object reference. In a Construction Script, the **New Mesh** pin is that reference:
+
+```blueprint
+{
+  "id": "set-static-mesh",
+  "graph": "Construction Script",
+  "gapX": 56,
+  "title": "Construction Script calls Set Static Mesh on the Mesh component and passes SM_Crate to New Mesh",
+  "caption": "Hard reference: Set Static Mesh on the Static Mesh component. New Mesh is an Object Reference, so SM_Crate loads with the Blueprint.",
+  "nodes": [
+    {"id":"cs","type":"event","title":"Construction Script","col":0,"row":0,"outputs":["exec"]},
+    {"id":"mesh","type":"pure","title":"Get Mesh","subtitle":"Static Mesh Component","col":1,"row":1,"outputs":["object:Mesh"]},
+    {"id":"set","type":"function","title":"Set Static Mesh","subtitle":"Target is Static Mesh Component","col":2,"row":0,"inputs":["exec","object:Target","object:New Mesh=SM_Crate"],"outputs":["exec","bool:Return Value"]}
+  ],
+  "links": ["cs -> set","mesh.mesh -> set.target"]
+}
+```
+
+**Async Load Asset** is the soft-object load. Wire **Completed**, and read **Object** from that pin. Leave **Then** unconnected if you need the loaded asset.
+
+```blueprint
+{
+  "id": "async-load-asset",
+  "graph": "Event Graph",
+  "gapX": 56,
+  "title": "BeginPlay feeds a Soft Object Reference to Async Load Asset, and Completed writes the loaded object into Loaded Icon",
+  "caption": "Soft Object Reference: Async Load Asset. Then continues at once. Completed fires when the load finishes, and Object is the texture. Load Asset Blocking is the synchronous node and stalls the frame.",
+  "nodes": [
+    {"id":"begin","type":"event","title":"Event BeginPlay","col":0,"row":0,"outputs":["exec"]},
+    {"id":"icon","type":"pure","title":"Get Icon","subtitle":"Soft Object Reference","col":1,"row":1,"outputs":["softobject:Icon"]},
+    {"id":"load","type":"function","title":"Async Load Asset","subtitle":"Latent","latent":true,"col":2,"row":0,"inputs":["exec","softobject:Asset"],"outputs":["exec","exec:Completed","object:Object"]},
+    {"id":"use","type":"function","title":"Set Loaded Icon","col":3,"row":0,"inputs":["exec","object:Loaded Icon"],"outputs":["exec"]}
+  ],
+  "links": ["begin -> load","icon.icon -> load.asset","load.completed -> use","load.object -> use.loadedicon"]
+}
+```
 
 ## Pitfalls and next steps
 
 - Deleting an asset from a Collection view can delete the asset, not just the Collection entry.
 - Redirectors pile up after renames; fix them up and save before committing.
 - Hard references in constructors keep an asset and its dependencies loaded; use soft references for optional content.
+- `FObjectFinder` only searches from a constructor. If `SM_Crate` is not saved yet, the mesh component stays empty until the class is constructed again.
 - If a Content Browser stops following selection, check **Lock Content Browser** in its Settings menu.
 
 Next, see [Actors, Levels & the Outliner](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/editor/actors-levels-outliner/) for placing assets in a world, and [Editor Automation with Python](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/editor/python-scripting/) for batch asset operations. For the viewport and overall layout, read [Unreal Editor Tour & Viewport Controls](https://toddriggins.github.io/unreal-5-9-docs/dist/docs/start/editor-tour/).
